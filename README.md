@@ -31,3 +31,7 @@ git add .
 git commit -m "Describe your changes"
 git push
 ```
+
+## Local past-paper PDFs
+
+Copy the existing PDF library’s `files/` directory into `ib-teaching-hub/past-papers/pdf-library/` to enable PDF-backed practice. The question index is included in the repository.

@@ -23,6 +23,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 HUB_ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = HUB_ROOT / "classes.json"
+PDF_LIBRARY = HUB_ROOT / "past-papers" / "pdf-library"
+PDF_QUESTION_INDEX = PDF_LIBRARY / "question-index.json"
 DATA_DIR = HUB_ROOT / "data"
 PROGRESS_PATH = DATA_DIR / "progress.json"
 PROGRESS_LOCK = threading.Lock()
@@ -57,6 +59,8 @@ def infer_question_type(q: Dict[str, Any]) -> str:
 
 def infer_paper(q: Dict[str, Any], pack: Dict[str, Any]) -> str:
     raw = str(q.get("paper") or pack.get("paper") or "").strip().lower()
+    if q.get("pdfUrl") and raw in {"1", "1a", "1b", "2", "3"}:
+        return f"paper{raw[0]}"
     if raw in ("paper1", "paper2", "paper3", "topic"):
         return raw
     if infer_question_type(q) == "mcq":
@@ -77,19 +81,21 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
     """Return (topics_summary, flat_questions_full) for a class."""
     root = resolve_class_root(cls)
     pp_dir = root / "past-papers"
-    if not pp_dir.is_dir():
-        return [], []
-
     slug = cls["slug"]
     topics_map: Dict[str, Dict[str, Any]] = {}
     questions_full: List[Dict[str, Any]] = []
 
-    pack_files = sorted(p for p in pp_dir.glob("*.json") if p.name != "manifest.json")
-    for pf in pack_files:
+    packs = []
+    for pf in sorted(p for p in pp_dir.glob("*.json") if p.name != "manifest.json"):
         try:
-            pack = json.loads(pf.read_text(encoding="utf-8"))
+            packs.append(json.loads(pf.read_text(encoding="utf-8")))
         except Exception:
             continue
+    if PDF_QUESTION_INDEX.is_file() and (PDF_LIBRARY / "files").is_dir():
+        pdf_index = json.loads(PDF_QUESTION_INDEX.read_text(encoding="utf-8"))
+        packs.extend(pdf_index.get(slug, []))
+
+    for pack in packs:
         tcode = pack.get("topicCode", "General")
         ttitle = pack.get("topicTitle", tcode)
         theme = pack.get("theme", "")
@@ -141,6 +147,8 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
             enriched_q["difficulty"] = diff
             enriched_q["questionType"] = qtype
             enriched_q["paper"] = qpaper
+            if q.get("pdfUrl"):
+                enriched_q["pdfPaper"] = q["paper"]
             enriched_q["section"] = qsection
             enriched_q["totalMarks"] = qmarks
             enriched_q["assetBase"] = f"/{slug}/"
@@ -159,8 +167,24 @@ def load_progress_raw() -> Dict[str, Any]:
             data = json.loads(PROGRESS_PATH.read_text(encoding="utf-8"))
             if isinstance(data, dict):
                 data.setdefault("schemaVersion", 1)
-                data.setdefault("solvedQuestions", {})
-                data.setdefault("dailyLog", {})
+                solved = data.setdefault("solvedQuestions", {})
+                daily_log = data.setdefault("dailyLog", {})
+                if "math-aa" in solved:
+                    solved["math-aa-hl"] = {
+                        **solved.pop("math-aa"),
+                        **solved.get("math-aa-hl", {}),
+                    }
+                for entry in daily_log.values():
+                    if not isinstance(entry, dict):
+                        continue
+                    assignments = entry.get("assignments", {})
+                    if "math-aa" in assignments:
+                        assignments.setdefault("math-aa-hl", assignments.pop("math-aa"))
+                    for key in ("requiredClasses", "completedClasses"):
+                        if "math-aa" in entry.get(key, []):
+                            entry[key] = list(dict.fromkeys(
+                                "math-aa-hl" if slug == "math-aa" else slug for slug in entry[key]
+                            ))
                 return data
         except Exception:
             pass
@@ -320,6 +344,8 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
                 "topicTitle": q.get("topicTitle", ""),
                 "difficulty": q.get("difficulty", "medium"),
                 "questionType": q.get("questionType", "structured"),
+                "paper": q.get("paper"),
+                "pdfPaper": q.get("pdfPaper"),
                 "totalMarks": q.get("totalMarks", 0),
                 "partCount": len(q.get("parts", [])),
             }
@@ -693,6 +719,12 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             return
 
         if req_path.startswith("/past-papers/"):
+            if req_path == "/past-papers/pdf-library/index.html" and not (PDF_LIBRARY / "files").is_dir():
+                self._send_bytes(
+                    b'<p>The local past-paper PDFs are not installed.</p><a href="/past-papers/">Back to practice</a>',
+                    "text/html; charset=utf-8",
+                )
+                return
             rel = req_path[len("/past-papers/"):]
             pp_root = (HUB_ROOT / "past-papers").resolve()
             target = (pp_root / ("viewer.html" if not rel or rel == "index.html" else rel)).resolve()
