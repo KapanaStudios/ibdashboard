@@ -38,6 +38,25 @@ PROGRESS_LOCK = threading.Lock()
 PDF_RENDER_LOCK = threading.Lock()
 
 
+def resolve_local_pdf(raw_file: str) -> Optional[Path]:
+    """Return the resolved local PDF path under pdf-library/files/ if it exists, else None."""
+    cleaned = urllib.parse.unquote(str(raw_file or "").split("#", 1)[0]).strip()
+    for prefix in ("/past-papers/pdf-library/files/", "past-papers/pdf-library/files/", "files/", "/"):
+        if cleaned.startswith(prefix):
+            cleaned = cleaned[len(prefix):]
+            break
+    if not cleaned:
+        return None
+    target = (PDF_FILES_DIR / cleaned).resolve()
+    try:
+        target.relative_to(PDF_FILES_DIR)
+    except ValueError:
+        return None
+    if not target.is_file() or target.suffix.lower() != ".pdf":
+        return None
+    return target
+
+
 def get_or_render_pdf_pages(raw_file: str) -> Dict[str, Any]:
     """Render a local PDF under pdf-library/files/ to cached PNG pages and return their URLs."""
     cleaned = urllib.parse.unquote(raw_file.split("#", 1)[0]).strip()
@@ -208,6 +227,15 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
         pack_archived = bool(pack.get("archived", False))
         pack_archive_note = pack.get("archiveNote", "")
 
+        valid_questions = []
+        for q in pack.get("questions", []):
+            if q.get("pdfUrl") and resolve_local_pdf(q["pdfUrl"]) is None:
+                continue
+            valid_questions.append(q)
+
+        if not valid_questions:
+            continue
+
         if tcode not in topics_map:
             topics_map[tcode] = {
                 "topicCode": tcode,
@@ -223,7 +251,7 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
                 "section": infer_section({}, pack),
             }
 
-        for q in pack.get("questions", []):
+        for q in valid_questions:
             diff = str(q.get("difficulty", "medium")).lower()
             qtype = infer_question_type(q)
             qpaper = infer_paper(q, pack)
@@ -241,6 +269,8 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
                 topics_map[tcode]["paperCounts"][qpaper] = topics_map[tcode]["paperCounts"].get(qpaper, 0) + 1
 
             enriched_q = dict(q)
+            if enriched_q.get("markschemeUrl") and resolve_local_pdf(enriched_q["markschemeUrl"]) is None:
+                enriched_q.pop("markschemeUrl", None)
             enriched_q["classSlug"] = slug
             enriched_q["className"] = cls["name"]
             enriched_q["topicCode"] = tcode
