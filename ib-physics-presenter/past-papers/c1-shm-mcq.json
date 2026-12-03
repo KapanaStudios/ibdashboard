@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "C.1",
+  "topicTitle": "Simple harmonic motion",
+  "theme": "Theme C: Wave Behaviour",
+  "source": "IB Physics HL Paper 1A Past Papers (May 2025 – May 2026)",
+  "questions": [
+    {
+      "id": "phys-c1-p1a-1",
+      "label": "P1A Q1 (May 2025 TZ1 Q17) — Parallel Mass-Spring Period",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ1 (Q17)",
+      "subtopics": ["Mass-Spring System"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c1-shm/p1a-1-springs.svg",
+          "alt": "Single mass-spring system with period T1 and two identical parallel springs with the same mass and period T2",
+          "caption": "Single spring vs. two identical springs in parallel"
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A mass–spring system oscillates with period $T_1$. A second identical spring is connected in parallel with the first spring while keeping the mass unchanged, giving a new period $T_2$. What is $\\frac{T_2}{T_1}$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{1}{2}$" },
+            { "key": "B", "text": "$\\frac{1}{\\sqrt{2}}$" },
+            { "key": "C", "text": "$\\sqrt{2}$" },
+            { "key": "D", "text": "$2$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Find the effective spring constant",
+              "explanation": "For two identical springs of constant $k$ in parallel, the restoring forces add for the same extension $x$: $F = kx + kx = 2kx$, so $k_{\\text{eff}} = 2k$."
+            },
+            {
+              "label": "Compare the periods",
+              "explanation": "Using $T = 2\\pi\\sqrt{\\frac{m}{k}}$, we obtain $\\frac{T_2}{T_1} = \\sqrt{\\frac{k}{2k}} = \\frac{1}{\\sqrt{2}}$ $\\Rightarrow$ **Option B**.",
+              "math": "\\frac{T_2}{T_1} = \\frac{2\\pi\\sqrt{m/(2k)}}{2\\pi\\sqrt{m/k}} = \\frac{1}{\\sqrt{2}}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $\\frac{1}{\\sqrt{2}}$; [1]"],
+          "examinerNotes": "Springs in parallel share the load and double the stiffness ($k_{\\text{eff}} = 2k$), which reduces the period by $\\sqrt{2}$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-2",
+      "label": "P1A Q2 (May 2025 TZ1 Q19) — Speed at Half Amplitude",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ1 (Q19)",
+      "subtopics": ["SHM Kinematics"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c1-shm/p1a-2-shm-line.svg",
+          "alt": "Linear SHM path of total length b between two extreme positions with equilibrium O at the midpoint",
+          "caption": "Distance $b$ between extreme positions"
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "An object performs simple harmonic motion with frequency $f$. The distance between the two extreme positions where the object is momentarily at rest is $b$. What is the speed of the object when it is halfway between the equilibrium position $\\text{O}$ and an extreme position?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{1}{4}\\pi f b$" },
+            { "key": "B", "text": "$\\frac{1}{2}\\pi f b$" },
+            { "key": "C", "text": "$\\frac{\\sqrt{3}}{4}\\pi f b$" },
+            { "key": "D", "text": "$\\frac{\\sqrt{3}}{2}\\pi f b$" }
+          ],
+          "correctOption": "D",
+          "steps": [
+            {
+              "label": "Express amplitude and displacement in terms of b",
+              "explanation": "The total distance between extremes is $2x_0 = b$, so the amplitude is $x_0 = \\frac{b}{2}$. Halfway to the extreme, $x = \\frac{x_0}{2} = \\frac{b}{4}$."
+            },
+            {
+              "label": "Substitute into the SHM speed equation",
+              "explanation": "With $\\omega = 2\\pi f$ and $v = \\omega\\sqrt{x_0^2 - x^2}$:",
+              "math": "v = 2\\pi f \\sqrt{\\left(\\frac{b}{2}\\right)^2 - \\left(\\frac{b}{4}\\right)^2} = 2\\pi f \\cdot \\frac{\\sqrt{3}}{4}b = \\frac{\\sqrt{3}}{2}\\pi f b"
+            },
+            {
+              "label": "Select the matching option",
+              "explanation": "This matches **Option D**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**D** — $\\frac{\\sqrt{3}}{2}\\pi f b$; [1]"],
+          "examinerNotes": "Always check whether a question gives the amplitude $x_0$ or the peak-to-peak distance $2x_0$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-3",
+      "label": "P1A Q3 (May 2025 TZ2 Q15) — Acceleration vs Displacement Graph",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ2 (Q15)",
+      "subtopics": ["Defining Equation of SHM"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c1-shm/p1a-3-accel-disp.svg",
+          "alt": "Four graphs A, B, C, D showing acceleration versus displacement",
+          "caption": "Candidate acceleration–displacement graphs"
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "A mass–spring system oscillates with simple harmonic motion. Which graph represents the variation of acceleration with displacement?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "Graph A" },
+            { "key": "B", "text": "Graph B" },
+            { "key": "C", "text": "Graph C" },
+            { "key": "D", "text": "Graph D" }
+          ],
+          "correctOption": "D",
+          "steps": [
+            {
+              "label": "Recall the defining equation of SHM",
+              "explanation": "In simple harmonic motion, acceleration is directly proportional to displacement and directed opposite to it: $a = -\\omega^2 x$."
+            },
+            {
+              "label": "Identify the graph shape",
+              "explanation": "$a = -\\omega^2 x$ is a straight line through the origin with a negative gradient ($-\\omega^2$) $\\Rightarrow$ **Option D**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**D** — straight line through origin with negative gradient; [1]"],
+          "examinerNotes": "A negative-slope straight line through $(0,0)$ on an $a$–$x$ graph is the signature of SHM."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-4",
+      "label": "P1A Q4 (May 2025 TZ2 Q16) — Scaling Maximum Elastic Potential Energy",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ2 (Q16)",
+      "subtopics": ["Energy in SHM"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A mass–spring system oscillates in simple harmonic motion with maximum elastic potential energy $E$. If the mass is tripled and the amplitude is doubled, what is the new maximum elastic potential energy of the system?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{4}{3}E$" },
+            { "key": "B", "text": "$4E$" },
+            { "key": "C", "text": "$6E$" },
+            { "key": "D", "text": "$12E$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Write the maximum elastic potential energy formula",
+              "explanation": "For a spring of constant $k$ and amplitude $x_0$, $E = \\frac{1}{2}kx_0^2$, which does not depend on the mass $m$."
+            },
+            {
+              "label": "Apply the scaling factor",
+              "explanation": "Doubling $x_0$ scales $E$ by $2^2 = 4$, giving $4E$ $\\Rightarrow$ **Option B**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $4E$; [1]"],
+          "examinerNotes": "Changing the mass changes $\\omega$ and $T$, not the spring constant $k$ or the maximum elastic potential energy $\\frac{1}{2}kx_0^2$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-5",
+      "label": "P1A Q5 (May 2025 TZ3 Q19) — Simple Pendulum on the Moon",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ3 (Q19)",
+      "subtopics": ["Simple Pendulum"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A simple pendulum oscillates with period $T$ on Earth. Its mass is doubled and it is taken to the Moon, where the acceleration due to gravity is $\\frac{1}{6}$ that on Earth, while its length remains unchanged. What is the period of the pendulum on the Moon?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\sqrt{12}\\,T$" },
+            { "key": "B", "text": "$\\sqrt{6}\\,T$" },
+            { "key": "C", "text": "$\\sqrt{3}\\,T$" },
+            { "key": "D", "text": "$\\sqrt{2}\\,T$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Recall the simple pendulum period",
+              "explanation": "The period is $T = 2\\pi\\sqrt{\\frac{L}{g}}$, which is independent of mass $m$."
+            },
+            {
+              "label": "Scale with gravitational field strength",
+              "explanation": "Replacing $g$ with $\\frac{g}{6}$ gives $T_{\\text{Moon}} = 2\\pi\\sqrt{\\frac{L}{g/6}} = \\sqrt{6}\\,T$ $\\Rightarrow$ **Option B**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $\\sqrt{6}\\,T$; [1]"],
+          "examinerNotes": "The period of a simple pendulum depends only on $L$ and $g$, never on the bob's mass."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-6",
+      "label": "P1A Q6 (May 2025 TZ3 Q20) — Total Energy of an Oscillating Body",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ3 (Q20)",
+      "subtopics": ["Energy in SHM"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Calculate",
+          "prompt": "A body of mass $2.0\\text{ kg}$ undergoes simple harmonic motion with a maximum displacement of $0.5\\text{ m}$ and a period of $\\frac{\\pi}{4}\\text{ s}$. What is the total energy of the body?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$2\\text{ J}$" },
+            { "key": "B", "text": "$8\\text{ J}$" },
+            { "key": "C", "text": "$16\\text{ J}$" },
+            { "key": "D", "text": "$32\\text{ J}$" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Find the angular frequency",
+              "explanation": "Using $\\omega = \\frac{2\\pi}{T}$:",
+              "math": "\\omega = \\frac{2\\pi}{\\pi/4} = 8\\text{ rad s}^{-1}"
+            },
+            {
+              "label": "Calculate total energy",
+              "explanation": "Substitute $m = 2.0\\text{ kg}$, $\\omega = 8\\text{ rad s}^{-1}$, and $x_0 = 0.5\\text{ m}$ into $E_T = \\frac{1}{2}m\\omega^2 x_0^2$:",
+              "math": "E_T = \\frac{1}{2}(2.0)(8)^2(0.5)^2 = 64 \\times 0.25 = 16\\text{ J}"
+            },
+            {
+              "label": "Select the matching option",
+              "explanation": "This gives **Option C**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — $16\\text{ J}$; [1]"],
+          "examinerNotes": "Notice how $\\pi$ cancels cleanly when computing $\\omega = \\frac{2\\pi}{\\pi/4} = 8\\text{ rad s}^{-1}$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-7",
+      "label": "P1A Q7 (Nov 2025 TZ1 Q17) — Restoring Force vs Displacement",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — November 2025 TZ1 (Q17)",
+      "subtopics": ["Defining Equation of SHM"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c1-shm/p1a-9-force-disp.svg",
+          "alt": "Four graphs A, B, C, D showing force F versus displacement x",
+          "caption": "Candidate force–displacement graphs"
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "A force $F$ acts on a particle with displacement $x$. Which variation of $F$ with $x$ results in simple harmonic motion?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "Graph A" },
+            { "key": "B", "text": "Graph B" },
+            { "key": "C", "text": "Graph C" },
+            { "key": "D", "text": "Graph D" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Apply Hooke's law / SHM restoring force condition",
+              "explanation": "For SHM, the net restoring force must satisfy $F = -kx$ (proportional to $x$ and in the opposite direction)."
+            },
+            {
+              "label": "Match the graph",
+              "explanation": "Graph B is a straight line through the origin with a negative gradient $\\Rightarrow$ **Option B**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — straight line through origin with negative gradient; [1]"],
+          "examinerNotes": "Graph A has a positive gradient, which would cause exponential runaway rather than oscillation."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-8",
+      "label": "P1A Q8 (Nov 2025 TZ3 Q18) — Frequency Squared from a–x Graph",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — November 2025 TZ3 (Q18)",
+      "subtopics": ["Defining Equation of SHM"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c1-shm/p1a-10-a-vs-x.svg",
+          "alt": "Graph of acceleration against displacement passing through (-0.2, 4) and (0.2, -4)",
+          "caption": "Acceleration vs. displacement"
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "An object undergoes simple harmonic motion with frequency $f$. From the acceleration–displacement graph shown, what is the value of $f^2$ in $\\text{s}^{-2}$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{5}{\\pi^2}$" },
+            { "key": "B", "text": "$\\frac{5}{\\pi}$" },
+            { "key": "C", "text": "$\\frac{100}{\\pi^2}$" },
+            { "key": "D", "text": "$\\frac{100}{\\pi}$" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Find the gradient of the a–x graph",
+              "explanation": "Using the endpoints $(-0.2\\text{ m}, 4\\text{ m s}^{-2})$ and $(0.2\\text{ m}, -4\\text{ m s}^{-2})$, the magnitude of the gradient is $\\omega^2 = \\frac{4 - (-4)}{0.2 - (-0.2)} = \\frac{8}{0.4} = 20\\text{ s}^{-2}$."
+            },
+            {
+              "label": "Convert ω² to f²",
+              "explanation": "Since $\\omega = 2\\pi f$, we have $\\omega^2 = 4\\pi^2 f^2 = 20$, so $f^2 = \\frac{20}{4\\pi^2} = \\frac{5}{\\pi^2}\\text{ s}^{-2}$ $\\Rightarrow$ **Option A**.",
+              "math": "f^2 = \\frac{\\omega^2}{4\\pi^2} = \\frac{20}{4\\pi^2} = \\frac{5}{\\pi^2}\\text{ s}^{-2}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — $\\frac{5}{\\pi^2}$; [1]"],
+          "examinerNotes": "Remember that the gradient magnitude of $a$ vs. $x$ equals $\\omega^2 = 4\\pi^2 f^2$, not $f^2$ directly."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-9",
+      "label": "P1A Q9 (Nov 2025 TZ3 Q19) — Energy & Speed at Half Amplitude",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — November 2025 TZ3 (Q19)",
+      "subtopics": ["Energy in SHM", "SHM Kinematics"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A mass oscillating vertically on a spring undergoes simple harmonic motion with amplitude $X$, total energy $E$, and maximum speed $v_{\\max}$. Which statement is correct about the elastic potential energy $E_H$ and speed $v$ when the displacement is $\\frac{X}{2}$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$E_H < \\frac{E}{2}$ and $v > \\frac{v_{\\max}}{2}$" },
+            { "key": "B", "text": "$E_H < \\frac{E}{2}$ and $v < \\frac{v_{\\max}}{2}$" },
+            { "key": "C", "text": "$E_H > \\frac{E}{2}$ and $v > \\frac{v_{\\max}}{2}$" },
+            { "key": "D", "text": "$E_H > \\frac{E}{2}$ and $v < \\frac{v_{\\max}}{2}$" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Compare elastic potential energy at x = X/2",
+              "explanation": "Since $E_H = \\frac{1}{2}kx^2 = \\frac{1}{2}k\\left(\\frac{X}{2}\\right)^2 = \\frac{1}{4}E$, we have $E_H < \\frac{E}{2}$."
+            },
+            {
+              "label": "Compare speed at x = X/2",
+              "explanation": "Using $v = \\omega\\sqrt{X^2 - x^2}$ at $x = \\frac{X}{2}$: $v = \\omega X\\sqrt{1 - \\frac{1}{4}} = \\frac{\\sqrt{3}}{2}v_{\\max} \\approx 0.866\\,v_{\\max} > \\frac{v_{\\max}}{2}$ $\\Rightarrow$ **Option A**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — $E_H < \\frac{E}{2}$ and $v > \\frac{v_{\\max}}{2}$; [1]"],
+          "examinerNotes": "Because energy scales with $x^2$, at half amplitude only $\\frac{1}{4}$ of the total energy is potential, leaving $\\frac{3}{4}$ as kinetic energy."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-10",
+      "label": "P1A Q10 (May 2026 TZB Q17) — Kinetic & Potential Energy vs Time",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZB (Q17)",
+      "subtopics": ["Energy in SHM"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c1-shm/p1a-13-energy-time.svg",
+          "alt": "Four graphs A, B, C, D showing kinetic energy (dashed) and potential energy (solid) against time",
+          "caption": "Kinetic energy (dashed) and potential energy (solid) vs. time"
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "An object undergoes simple harmonic motion. At $t = 0\\text{ s}$, the object passes through the equilibrium position. Kinetic energy is shown with a dashed line and potential energy with a solid line. Which graph correctly represents the variation of kinetic and potential energy with time?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "Graph A" },
+            { "key": "B", "text": "Graph B" },
+            { "key": "C", "text": "Graph C" },
+            { "key": "D", "text": "Graph D" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Check initial values at t = 0",
+              "explanation": "At the equilibrium position ($x = 0$), speed is maximum and displacement is zero, so $E_K$ (dashed) is maximum ($E$) and $E_P$ (solid) is $0$."
+            },
+            {
+              "label": "Check energy non-negativity",
+              "explanation": "Both $E_K$ and $E_P$ are always $\\ge 0$ and oscillate between $0$ and $E$ at twice the frequency of the motion. Only **Graph A** has the dashed curve starting at $E$ and the solid curve starting at $0$ $\\Rightarrow$ **Option A**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — Graph A (dashed KE starts at $E$, solid PE starts at $0$, both $\\ge 0$); [1]"],
+          "examinerNotes": "Always check $t = 0$ boundary conditions first: equilibrium means $E_K = E_{\\max}$ and $E_P = 0$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-11",
+      "label": "P1A Q11 (May 2026 TZB Q18) — Amplitude from Total Energy & Period",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZB (Q18)",
+      "subtopics": ["Energy in SHM"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Calculate",
+          "prompt": "A $1.0\\text{ kg}$ mass undergoes undamped simple harmonic motion with a period of $2.0\\text{ s}$ and a total energy of $72\\text{ J}$. What is the amplitude of the motion?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$15\\text{ m}$" },
+            { "key": "B", "text": "$12\\text{ m}$" },
+            { "key": "C", "text": "$7.6\\text{ m}$" },
+            { "key": "D", "text": "$3.8\\text{ m}$" }
+          ],
+          "correctOption": "D",
+          "steps": [
+            {
+              "label": "Find the angular frequency",
+              "explanation": "With $T = 2.0\\text{ s}$, $\\omega = \\frac{2\\pi}{2.0} = \\pi\\text{ rad s}^{-1}$."
+            },
+            {
+              "label": "Solve for amplitude x₀",
+              "explanation": "Using $E_T = \\frac{1}{2}m\\omega^2 x_0^2$:",
+              "math": "72 = \\frac{1}{2}(1.0)\\pi^2 x_0^2 \\implies x_0 = \\frac{12}{\\pi} \\approx 3.8\\text{ m}"
+            },
+            {
+              "label": "Select the matching option",
+              "explanation": "This matches **Option D**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**D** — $3.8\\text{ m}$; [1]"],
+          "examinerNotes": "Taking the square root of $\\frac{144}{\\pi^2}$ gives $\\frac{12}{\\pi} \\approx 3.82\\text{ m}$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c1-p1a-12",
+      "label": "P1A Q12 (May 2026 TZC Q17) — Acceleration from Displacement Equation",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZC (Q17)",
+      "subtopics": ["SHM Kinematics", "Defining Equation of SHM"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "The displacement $x$ at time $t$ of an object performing simple harmonic motion is $x = 0.04\\sin(5t + 0.1)$. What is the acceleration of the object?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$-0.2\\cos(5t + 0.1)$" },
+            { "key": "B", "text": "$-0.2\\sin(5t + 0.1)$" },
+            { "key": "C", "text": "$-\\cos(5t + 0.1)$" },
+            { "key": "D", "text": "$-\\sin(5t + 0.1)$" }
+          ],
+          "correctOption": "D",
+          "steps": [
+            {
+              "label": "Identify ω and x₀",
+              "explanation": "Comparing with $x = x_0\\sin(\\omega t + \\phi)$, we have $x_0 = 0.04\\text{ m}$ and $\\omega = 5\\text{ rad s}^{-1}$."
+            },
+            {
+              "label": "Apply a = −ω²x",
+              "explanation": "Using $a = -\\omega^2 x$:",
+              "math": "a = -(5)^2 \\times 0.04\\sin(5t + 0.1) = -1.0\\sin(5t + 0.1) = -\\sin(5t + 0.1)"
+            },
+            {
+              "label": "Select the matching option",
+              "explanation": "This matches **Option D**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**D** — $-\\sin(5t + 0.1)$; [1]"],
+          "examinerNotes": "Differentiating twice gives the same result: $v = 0.2\\cos(5t+0.1)$ and $a = -1.0\\sin(5t+0.1)$."
+        }
+      ]
+    }
+  ]
+}

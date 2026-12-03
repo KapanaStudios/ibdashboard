@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "A.4",
+  "topicTitle": "Rigid body mechanics",
+  "theme": "Theme A: Space, Time and Motion",
+  "source": "IB Physics HL Paper 1A Past Papers (May 2025 – May 2026)",
+  "questions": [
+    {
+      "id": "phys-a4-p1a-1",
+      "label": "P1A Q1 (May 2025 TZ1 Q7) — Angular Momentum After Four Rotations",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ1 (Q7)",
+      "subtopics": ["Rotational Kinematics", "Angular Momentum"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A rigid body of moment of inertia $I$ starts from rest and rotates about a fixed axis with constant angular acceleration $\\alpha$. What is the change in angular momentum after **four complete rotations**?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$2I\\sqrt{2\\pi\\alpha}$" },
+            { "key": "B", "text": "$4I\\sqrt{\\pi\\alpha}$" },
+            { "key": "C", "text": "$2I\\sqrt{2\\alpha}$" },
+            { "key": "D", "text": "$4I\\sqrt{\\alpha}$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Convert four complete rotations into radians",
+              "explanation": "Each full rotation is $2\\pi\\text{ rad}$, so four rotations give:",
+              "math": "\\theta = 4 \\times 2\\pi = 8\\pi\\text{ rad}"
+            },
+            {
+              "label": "Use rotational kinematics from rest",
+              "explanation": "With $\\omega_i = 0$, use $\\omega_f^2 = \\omega_i^2 + 2\\alpha\\theta$:",
+              "math": "\\omega_f = \\sqrt{2\\alpha(8\\pi)} = \\sqrt{16\\pi\\alpha} = 4\\sqrt{\\pi\\alpha}"
+            },
+            {
+              "label": "Calculate change in angular momentum",
+              "explanation": "Since $L_i = 0$, $\\Delta L = I\\omega_f - 0 = 4I\\sqrt{\\pi\\alpha}$ $\\Rightarrow$ **Option B**.",
+              "math": "\\Delta L = I\\omega_f = 4I\\sqrt{\\pi\\alpha}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $4I\\sqrt{\\pi\\alpha}$; [1]"],
+          "examinerNotes": "Always convert revolutions to radians ($\\theta = 2\\pi N$) before substituting into rotational kinematic equations."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-2",
+      "label": "P1A Q2 (May 2025 TZ1 Q8) — Moment of Inertia of Two-Sphere Rod",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ1 (Q8)",
+      "subtopics": ["Moment of Inertia"],
+      "context": "Two small $10\\text{ kg}$ spheres are fixed $8.0\\text{ m}$ apart at the ends of a massless rod. The system rotates about a perpendicular axis passing through the midpoint of the rod.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p2-dumbbell.svg",
+          "alt": "Two 10 kg spheres separated by 8.0 m rotating about the midpoint axis",
+          "caption": "Two point masses rotating about their midpoint axis."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Calculate",
+          "prompt": "What is the moment of inertia of the system about this midpoint axis?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$160\\text{ kg m}^2$" },
+            { "key": "B", "text": "$320\\text{ kg m}^2$" },
+            { "key": "C", "text": "$640\\text{ kg m}^2$" },
+            { "key": "D", "text": "$1280\\text{ kg m}^2$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Find the distance r of each sphere from the rotation axis",
+              "explanation": "Because the axis is halfway along the $8.0\\text{ m}$ rod, each sphere is at $r = \\frac{8.0}{2} = 4.0\\text{ m}$ from the axis."
+            },
+            {
+              "label": "Sum mr^2 for both spheres",
+              "explanation": "Using $I = \\sum m_i r_i^2$:",
+              "math": "I = (10)(4.0)^2 + (10)(4.0)^2 = 160 + 160 = 320\\text{ kg m}^2",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $320\\text{ kg m}^2$; [1]"],
+          "examinerNotes": "Common trap: using $r = 8.0\\text{ m}$ instead of $4.0\\text{ m}$ gives $1280\\text{ kg m}^2$ (Option D), or forgetting the second sphere gives $160\\text{ kg m}^2$ (Option A)."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-3",
+      "label": "P1A Q3 (May 2025 TZ2 Q6) — Revolutions of a Rolling Wheel",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ2 (Q6)",
+      "subtopics": ["Rotational Kinematics"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Calculate",
+          "prompt": "Starting from rest, a wheel rolls without slipping down an incline for $4.0\\text{ s}$, reaching a final angular velocity of $5\\pi\\text{ rad s}^{-1}$. How many revolutions did the wheel complete?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$5$" },
+            { "key": "B", "text": "$10$" },
+            { "key": "C", "text": "$15$" },
+            { "key": "D", "text": "$30$" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Calculate total angular displacement in radians",
+              "explanation": "With constant angular acceleration down the incline and $\\omega_i = 0$, use $\\theta = \\frac{\\omega_i + \\omega_f}{2}t$:",
+              "math": "\\theta = \\frac{0 + 5\\pi}{2}(4.0) = 10\\pi\\text{ rad}"
+            },
+            {
+              "label": "Convert radians to revolutions",
+              "explanation": "Divide by $2\\pi\\text{ rad rev}^{-1}$:",
+              "math": "N = \\frac{\\theta}{2\\pi} = \\frac{10\\pi}{2\\pi} = 5\\text{ revolutions}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — $5$; [1]"],
+          "examinerNotes": "Watch the factor of $\\frac{1}{2}$ in $\\theta = \\frac{1}{2}\\omega_f t$: forgetting it gives Option B ($10$)."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-4",
+      "label": "P1A Q4 (May 2025 TZ2 Q7) — SI Unit of Angular Impulse",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ2 (Q7)",
+      "subtopics": ["Angular Impulse & Angular Momentum"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "What is the unit of angular impulse?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\text{N s}$" },
+            { "key": "B", "text": "$\\text{N m}$" },
+            { "key": "C", "text": "$\\text{N m s}^{-1}$" },
+            { "key": "D", "text": "$\\text{N m s}$" }
+          ],
+          "correctOption": "D",
+          "steps": [
+            {
+              "label": "Recall the definition of angular impulse",
+              "explanation": "Angular impulse equals torque multiplied by time interval (and equals change in angular momentum $\\Delta L$):",
+              "math": "\\text{Angular impulse} = \\tau \\Delta t = \\Delta L"
+            },
+            {
+              "label": "Combine SI units of torque and time",
+              "explanation": "Torque $\\tau$ has unit $\\text{N m}$ and time $\\Delta t$ has unit $\\text{s}$, giving **$\\text{N m s}$** $\\Rightarrow$ **Option D**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**D** — $\\text{N m s}$; [1]"],
+          "examinerNotes": "Option A ($\\text{N s}$) is *linear* impulse, Option B ($\\text{N m}$) is torque, and Option C ($\\text{N m s}^{-1}$) is power ($\\text{W}$)."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-5",
+      "label": "P1A Q5 (May 2025 TZ2 Q8) — Rotational vs Translational Kinetic Energy of a Car",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ2 (Q8)",
+      "subtopics": ["Rotational Kinetic Energy", "Rolling Without Slipping"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A car of total mass $M$ moves at constant speed $v$. Each of its four wheels has mass $m$, radius $R$, moment of inertia $I = \\frac{1}{2}mR^2$, and rolls without slipping. What is the ratio $\\frac{\\text{sum of rotational kinetic energy of all four wheels}}{\\text{translational kinetic energy of the car}}$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{m}{2M}$" },
+            { "key": "B", "text": "$\\frac{m}{M}$" },
+            { "key": "C", "text": "$\\frac{2m}{M}$" },
+            { "key": "D", "text": "$\\frac{4m}{M}$" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Find rotational kinetic energy of one wheel",
+              "explanation": "Using the no-slip condition $\\omega = \\frac{v}{R}$ and $I = \\frac{1}{2}mR^2$:",
+              "math": "E_{\\text{rot, 1 wheel}} = \\frac{1}{2}I\\omega^2 = \\frac{1}{2}\\left(\\frac{1}{2}mR^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{4}mv^2"
+            },
+            {
+              "label": "Sum over all four wheels",
+              "explanation": "Multiply by $4$:",
+              "math": "E_{\\text{rot, total}} = 4 \\times \\frac{1}{4}mv^2 = mv^2"
+            },
+            {
+              "label": "Divide by translational kinetic energy of the car",
+              "explanation": "The car's translational KE is $E_{\\text{trans}} = \\frac{1}{2}Mv^2$:",
+              "math": "\\frac{E_{\\text{rot, total}}}{E_{\\text{trans}}} = \\frac{mv^2}{\\frac{1}{2}Mv^2} = \\frac{2m}{M}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — $\\frac{2m}{M}$; [1]"],
+          "examinerNotes": "Don't drop the $\\frac{1}{2}$ in $E_{\\text{trans}} = \\frac{1}{2}Mv^2$ — dividing $mv^2$ by $\\frac{1}{2}Mv^2$ multiplies by $2$ to give $\\frac{2m}{M}$."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-6",
+      "label": "P1A Q6 (May 2025 TZ3 Q7) — Release Height of a Rolling Solid Cylinder",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ3 (Q7)",
+      "subtopics": ["Rotational Kinetic Energy", "Rolling Without Slipping"],
+      "context": "A solid cylinder of mass $m$, radius $r$, and moment of inertia $I = \\frac{1}{2}mr^2$ is released from rest on an inclined plane and rolls without slipping, reaching linear speed $v$ at the bottom.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p6-cylinder-incline.svg",
+          "alt": "Solid cylinder at the top of an inclined plane of vertical height h",
+          "caption": "Solid cylinder rolling from rest down an inclined plane."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "What is the vertical height $h$ from which the cylinder was released?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{v^2}{g}$" },
+            { "key": "B", "text": "$\\frac{3v^2}{4g}$" },
+            { "key": "C", "text": "$\\frac{v^2}{2g}$" },
+            { "key": "D", "text": "$\\frac{v^2}{4g}$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Apply conservation of mechanical energy",
+              "explanation": "Initial gravitational potential energy converts into both translational and rotational kinetic energy:",
+              "math": "mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2"
+            },
+            {
+              "label": "Substitute I = (1/2)mr^2 and omega = v/r",
+              "explanation": "Combine the kinetic energy terms:",
+              "math": "mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}\\left(\\frac{1}{2}mr^2\\right)\\left(\\frac{v}{r}\\right)^2 = \\frac{1}{2}mv^2 + \\frac{1}{4}mv^2 = \\frac{3}{4}mv^2"
+            },
+            {
+              "label": "Solve for h",
+              "explanation": "Cancel $m$ and divide by $g$ $\\Rightarrow$ **Option B**.",
+              "math": "h = \\frac{3v^2}{4g}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $\\frac{3v^2}{4g}$; [1]"],
+          "examinerNotes": "Notice Option C ($\\frac{v^2}{2g}$) is the answer for a *sliding* frictionless block — rolling requires extra height to supply rotational KE."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-7",
+      "label": "P1A Q7 (May 2025 TZ3 Q8) — Ratio of Angular Momenta at Equal Rotational KE",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ3 (Q8)",
+      "subtopics": ["Angular Momentum", "Rotational Kinetic Energy"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "Two spinning spheres, X and Y, have the same rotational kinetic energy. Their moments of inertia are $I_X$ and $I_Y$. What is $\\frac{\\text{angular momentum of X}}{\\text{angular momentum of Y}}$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\sqrt{\\frac{I_X}{I_Y}}$" },
+            { "key": "B", "text": "$\\sqrt{\\frac{I_Y}{I_X}}$" },
+            { "key": "C", "text": "$\\frac{I_X}{I_Y}$" },
+            { "key": "D", "text": "$\\frac{I_Y}{I_X}$" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Relate rotational KE to angular momentum L",
+              "explanation": "From $E_{\\text{rot}} = \\frac{1}{2}I\\omega^2$ and $L = I\\omega$, express $E_{\\text{rot}}$ directly in terms of $L$ and $I$:",
+              "math": "E_{\\text{rot}} = \\frac{L^2}{2I} \\Rightarrow L = \\sqrt{2I E_{\\text{rot}}}"
+            },
+            {
+              "label": "Take the ratio for equal E_rot",
+              "explanation": "Since $E_{\\text{rot}}$ is identical for X and Y, $2E_{\\text{rot}}$ cancels $\\Rightarrow$ **Option A**.",
+              "math": "\\frac{L_X}{L_Y} = \\sqrt{\\frac{I_X}{I_Y}}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — $\\sqrt{\\frac{I_X}{I_Y}}$; [1]"],
+          "examinerNotes": "This is the exact rotational analogue of $E_k = \\frac{p^2}{2m} \\Rightarrow p = \\sqrt{2mE_k}$."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-8",
+      "label": "P1A Q8 (Nov 2025 TZ1 Q7) — Moment of Inertia from Alpha vs Torque Graph",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — Nov 2025 TZ1 (Q7)",
+      "subtopics": ["Torque & Rotational Dynamics", "Moment of Inertia"],
+      "context": "The graph shows how the angular acceleration $\\alpha$ of a flywheel varies with the applied torque $\\tau$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p9-alpha-vs-tau.svg",
+          "alt": "Linear graph of angular acceleration alpha versus torque tau passing through (0,0) and (4 N m, 20 rad s-2)",
+          "caption": "Angular acceleration vs applied torque for a flywheel."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "What is the moment of inertia of the flywheel?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$0.20\\text{ kg m}^2$" },
+            { "key": "B", "text": "$5.0\\text{ kg m}^2$" },
+            { "key": "C", "text": "$40\\text{ kg m}^2$" },
+            { "key": "D", "text": "$80\\text{ kg m}^2$" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Relate graph gradient to moment of inertia",
+              "explanation": "From Newton's second law for rotation, $\\tau = I\\alpha \\Rightarrow \\alpha = \\left(\\frac{1}{I}\\right)\\tau$. Thus the gradient equals $\\frac{1}{I}$."
+            },
+            {
+              "label": "Compute I from the line endpoints",
+              "explanation": "Reading $(0,0)$ to $(4\\text{ N m}, 20\\text{ rad s}^{-2})$:",
+              "math": "I = \\frac{\\tau}{\\alpha} = \\frac{4\\text{ N m}}{20\\text{ rad s}^{-2}} = 0.20\\text{ kg m}^2",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — $0.20\\text{ kg m}^2$; [1]"],
+          "examinerNotes": "Watch which variable is on the y-axis! Here $\\alpha$ is vertical and $\\tau$ is horizontal, so $I = \\frac{1}{\\text{gradient}}$, not the gradient itself ($5.0$ is distractor B)."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-9",
+      "label": "P1A Q9 (Nov 2025 TZ3 Q7) — Spinning Ice Skater Conservation Laws",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — Nov 2025 TZ3 (Q7)",
+      "subtopics": ["Conservation of Angular Momentum", "Rotational Kinetic Energy"],
+      "context": "An ice skater spins at constant angular velocity with arms outstretched, then quickly pulls their arms close to their body. Frictional effects are negligible.\n\nConsider three statements:\n**I.** The angular momentum of the ice skater remains constant.\n**II.** The rotational kinetic energy of the ice skater remains constant.\n**III.** The net torque acting on the ice skater is zero.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "Which of the statements are correct?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "I and II only" },
+            { "key": "B", "text": "I and III only" },
+            { "key": "C", "text": "II and III only" },
+            { "key": "D", "text": "I, II and III" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Evaluate Statements III and I",
+              "explanation": "Because friction is negligible and pulling the arms inward involves only internal forces, the **net external torque is zero** (**III is true**), so **angular momentum $L = I\\omega$ is conserved** (**I is true**)."
+            },
+            {
+              "label": "Evaluate Statement II (rotational KE)",
+              "explanation": "Using $E_{\\text{rot}} = \\frac{L^2}{2I}$: as the skater pulls their arms in, $I$ decreases while $L$ stays constant, so **$E_{\\text{rot}}$ increases** (the skater's muscles do positive internal work). Therefore **II is false** $\\Rightarrow$ **Option B**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — I and III only; [1]"],
+          "examinerNotes": "Classic HL conceptual check: pulling mass inward with zero external torque conserves $L$ but **increases** $E_{\\text{rot}}$ because internal muscular work is done."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-10",
+      "label": "P1A Q10 (May 2026 TZB Q8) — Radius of a Cylinder Rolling Five Full Turns",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZB (Q8)",
+      "subtopics": ["Rolling Without Slipping", "Rotational Kinematics"],
+      "context": "A cylinder of radius $R$ rolls without slipping along a surface, travelling $5.0\\text{ m}$ in $2.5\\text{ s}$ at constant speed while completing five full turns.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p13-rolling-cylinder.svg",
+          "alt": "Cylinder of radius R rolling without slipping on a flat surface",
+          "caption": "Cylinder of radius R rolling without slipping."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Calculate",
+          "prompt": "What is the radius $R$ of the cylinder?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$0.08\\text{ m}$" },
+            { "key": "B", "text": "$0.16\\text{ m}$" },
+            { "key": "C", "text": "$0.80\\text{ m}$" },
+            { "key": "D", "text": "$1.60\\text{ m}$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Relate linear distance to number of revolutions",
+              "explanation": "Rolling without slipping means one full turn advances the cylinder by one circumference $2\\pi R$, so five turns advance it by:",
+              "math": "s = 5(2\\pi R) = 10\\pi R"
+            },
+            {
+              "label": "Solve for R",
+              "explanation": "Set $10\\pi R = 5.0\\text{ m}$ (note that the $2.5\\text{ s}$ time is extra information not needed):",
+              "math": "R = \\frac{5.0}{10\\pi} = \\frac{1}{2\\pi} \\approx 0.159\\text{ m} \\approx 0.16\\text{ m}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $0.16\\text{ m}$ *(verified solution; May 2026 official MS not yet published)*; [1]"],
+          "examinerNotes": "Watch out for the $2.5\\text{ s}$ distractor — $s = N \\cdot 2\\pi R$ gives $R$ directly without needing speed or period."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-11",
+      "label": "P1A Q11 (May 2026 TZC Q7) — Rotational Energy Loss When Clay Sticks to a Disc",
+      "difficulty": "hard",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZC (Q7)",
+      "subtopics": ["Conservation of Angular Momentum", "Rotational Kinetic Energy"],
+      "context": "A disc of radius $R$ rotates freely about a vertical axis through its centre. A piece of clay falls vertically and sticks onto the disc at a radial distance $r$ from the axis, causing a loss $\\Delta E$ of rotational kinetic energy.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p14-disc-clay-graphs.svg",
+          "alt": "Rotating disc with clay dropping at distance r and four candidate graphs A B C D of Delta E versus r",
+          "caption": "Falling clay sticking onto a rotating disc at distance r, and graphs A–D of ΔE vs r."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Deduce",
+          "prompt": "Which graph (A, B, C, or D) correctly shows the variation of the rotational kinetic energy lost, $\\Delta E$, with distance $r$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "Graph A (starts high at $r = 0$, decreases to $0$ at $r = R$)" },
+            { "key": "B", "text": "Graph B (U-shaped, zero in the middle)" },
+            { "key": "C", "text": "Graph C (starts at $0$ with zero slope at $r = 0$, increases smoothly up to $r = R$)" },
+            { "key": "D", "text": "Graph D (inverted U-shape, zero at $r = 0$ and $r = R$)" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Apply conservation of angular momentum",
+              "explanation": "No external torque acts about the vertical axis, so $L = I_0\\omega_0$ is conserved. After the clay of mass $m$ sticks at radius $r$, the new moment of inertia is $I_f = I_0 + mr^2$."
+            },
+            {
+              "label": "Derive Delta E as a function of r",
+              "explanation": "Using $E_{\\text{rot}} = \\frac{L^2}{2I}$, subtract final KE from initial KE:",
+              "math": "\\Delta E = \\frac{L^2}{2I_0} - \\frac{L^2}{2(I_0 + mr^2)} = \\frac{L^2}{2I_0}\\left(\\frac{mr^2}{I_0 + mr^2}\\right)"
+            },
+            {
+              "label": "Analyze boundary behaviour and shape",
+              "explanation": "At $r = 0$, $\\Delta E = 0$ (clay lands on the axis, adding zero moment of inertia) and $\\frac{d(\\Delta E)}{dr} = 0$ (flat tangent at the origin). As $r$ increases toward $R$, $\\frac{mr^2}{I_0 + mr^2}$ increases monotonically with an S-curve shape $\\Rightarrow$ **Graph C**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — Graph C *(verified solution; May 2026 official MS not yet published)*; [1]"],
+          "examinerNotes": "Quick physical sanity check: dropping clay right on the rotation axis ($r = 0$) does not slow the disc at all ($\\Delta E = 0$), immediately ruling out A and B; dropping it at the rim ($r = R$) maximizes the added moment of inertia and energy loss, ruling out D."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p1a-12",
+      "label": "P1A Q12 (May 2026 TZC Q8) — Quantity Increasing Linearly With Time on an Incline",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZC (Q8)",
+      "subtopics": ["Torque & Rotational Dynamics", "Angular Momentum"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "A cylinder rolls without slipping down an incline. Which quantity increases **linearly with time**?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "Resultant torque" },
+            { "key": "B", "text": "Angular acceleration" },
+            { "key": "C", "text": "Angular momentum" },
+            { "key": "D", "text": "Rotational kinetic energy" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Check resultant torque and angular acceleration",
+              "explanation": "On a fixed incline, the gravitational component $mg\\sin\\theta$ and static friction are constant, so both **resultant torque $\\tau$** (A) and **angular acceleration $\\alpha = \\tau/I$** (B) are **constant**, not increasing."
+            },
+            {
+              "label": "Check angular momentum and rotational KE",
+              "explanation": "With constant $\\alpha$, $\\omega = \\omega_0 + \\alpha t$ increases linearly with $t$. Therefore **angular momentum $L = I\\omega = I\\omega_0 + I\\alpha t$** increases **linearly with time** (**Option C**), whereas $E_{\\text{rot}} = \\frac{1}{2}I\\omega^2 \\propto t^2$ increases quadratically (D).",
+              "math": "L(t) = I\\omega(t) = L_0 + \\tau t",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — Angular momentum; *(verified solution; May 2026 official MS not yet published)*; [1]"],
+          "examinerNotes": "Constant torque $\\tau = \\frac{\\Delta L}{\\Delta t}$ directly implies $L$ increases linearly with $t$."
+        }
+      ]
+    }
+  ]
+}

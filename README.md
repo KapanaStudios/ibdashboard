@@ -1,0 +1,33 @@
+# IB Dashboard
+
+A unified hub and set of interactive presenters and past-paper libraries for IB Diploma Programme classes.
+
+## Workspace Structure
+
+- `ib-teaching-hub/` — Unified hub (`serve.py`, `index.html`, `classes.json`, `rebuild_all.py`)
+- `ib-physics-presenter/` — IB Physics HL interactive lessons and past papers
+- `ib-chemistry-presenter/` — IB Chemistry HL interactive lessons and past papers
+- `ib-math-aa-hl-presenter/` — IB Math AA HL past exam papers and topic practice
+- `TODO.md` — Tracked backlog items
+
+## Running Locally
+
+Start the Teaching Hub server from `ib-teaching-hub/`:
+
+```bash
+python3 ib-teaching-hub/serve.py
+```
+
+By default, `classes.json` configures the hub on port `8765` (`http://localhost:8765`).
+
+## Syncing with GitHub
+
+```bash
+# Download latest changes from GitHub
+git pull
+
+# Save and upload local changes
+git add .
+git commit -m "Describe your changes"
+git push
+```

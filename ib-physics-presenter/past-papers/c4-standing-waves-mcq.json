@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "C.4",
+  "topicTitle": "Standing waves and resonance",
+  "theme": "Theme C: Wave Behaviour",
+  "source": "IB Physics HL Paper 1A Past Papers (May 2025 – May 2026)",
+  "questions": [
+    {
+      "id": "phys-c4-p1a-1",
+      "label": "P1A Q1 (May 2025 TZ1 Q22) — Fifth-Harmonic Wavelength in Closed-Open Pipe",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ1 (Q22)",
+      "subtopics": ["Standing Waves in Pipes"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A pipe of length $L$ is closed at one end. What is the wavelength of the fifth-harmonic standing wave in this pipe?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{8L}{5}$" },
+            { "key": "B", "text": "$\\frac{5L}{4}$" },
+            { "key": "C", "text": "$\\frac{4L}{5}$" },
+            { "key": "D", "text": "$\\frac{5L}{8}$" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Recall the boundary condition for a pipe closed at one end",
+              "explanation": "A pipe closed at one end and open at the other has a displacement node at the closed end and an antinode at the open end. Only odd harmonics ($n = 1, 3, 5, \\dots$) can form:",
+              "math": "\\lambda_n = \\frac{4L}{n}"
+            },
+            {
+              "label": "Substitute $n = 5$ for the fifth harmonic",
+              "explanation": "Setting $n = 5$ gives:",
+              "math": "\\lambda_5 = \\frac{4L}{5}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — $\\frac{4L}{5}$; [1]"],
+          "examinerNotes": "For a closed–open pipe, $L = \\frac{n\\lambda_n}{4}$ for odd $n$. Be careful not to confuse this with an open–open pipe ($\\lambda_n = \\frac{2L}{n}$)."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-2",
+      "label": "P1A Q2 (May 2025 TZ2 Q19) — Phase Difference in a Closed-Closed Pipe",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ2 (Q19)",
+      "subtopics": ["Standing Waves in Pipes", "Nodes, Antinodes & Phase"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A fifth-harmonic standing wave is formed in a pipe of length $25\\text{ cm}$ that is closed at both ends. What two points along the pipe have a phase difference of $\\pi$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$2\\text{ cm}$ and $7\\text{ cm}$" },
+            { "key": "B", "text": "$4\\text{ cm}$ and $21\\text{ cm}$" },
+            { "key": "C", "text": "$7\\text{ cm}$ and $9\\text{ cm}$" },
+            { "key": "D", "text": "$11\\text{ cm}$ and $14\\text{ cm}$" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Find the wavelength and node positions",
+              "explanation": "A pipe closed at both ends has nodes at both ends, so $\\lambda_n = \\frac{2L}{n}$. For $n = 5$ and $L = 25\\text{ cm}$:",
+              "math": "\\lambda_5 = \\frac{2(25\\text{ cm})}{5} = 10\\text{ cm} \\implies \\text{node-to-node spacing} = \\frac{\\lambda_5}{2} = 5\\text{ cm}"
+            },
+            {
+              "label": "Locate all nodes along the pipe",
+              "explanation": "Nodes are at $x = 0, 5, 10, 15, 20, 25\\text{ cm}$. Points in adjacent loops (separated by an odd number of nodes) have a phase difference of $\\pi$; points in the same loop or separated by an even number of nodes are in phase ($0$)."
+            },
+            {
+              "label": "Check each pair",
+              "explanation": "$2\\text{ cm}$ is in $[0, 5]\\text{ cm}$ (loop 1) and $7\\text{ cm}$ is in $[5, 10]\\text{ cm}$ (loop 2), separated by $1$ node at $5\\text{ cm}$, so their phase difference is $\\pi$ $\\Rightarrow$ **Option A**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — $2\\text{ cm}$ and $7\\text{ cm}$; [1]"],
+          "examinerNotes": "In a standing wave, all points between two adjacent nodes oscillate in phase; crossing a single node flips the phase by $\\pi$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-3",
+      "label": "P1A Q3 (May 2025 TZ2 Q20) — Lightly Damped Oscillation",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ2 (Q20)",
+      "subtopics": ["Damping"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "For a lightly damped oscillation...",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "the amplitude goes to zero within one period of oscillation." },
+            { "key": "B", "text": "the oscillation frequency does not change with time." },
+            { "key": "C", "text": "energy is transferred from the oscillation as quickly as possible." },
+            { "key": "D", "text": "the oscillation frequency equals the undamped oscillation frequency." }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Eliminate critical/heavy damping descriptions",
+              "explanation": "Options A and C describe **critical damping** (returning to equilibrium as quickly as possible without oscillating). Option D is false because damping slightly lowers the oscillation frequency compared to the undamped natural frequency."
+            },
+            {
+              "label": "Identify the property of light damping",
+              "explanation": "In a lightly damped oscillation, the amplitude decays exponentially over many cycles while the **oscillation frequency remains constant over time** $\\Rightarrow$ **Option B**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — the oscillation frequency does not change with time; [1]"],
+          "examinerNotes": "Light damping reduces amplitude gradually with a constant (slightly lower than natural) frequency."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-4",
+      "label": "P1A Q4 (May 2025 TZ3 Q25) — Comparing Open-Open and Open-Closed Pipes",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2025 TZ3 (Q25)",
+      "subtopics": ["Standing Waves in Pipes"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Calculate",
+          "prompt": "The frequency of the first harmonic for a pipe open at both ends is $f$. The length of the pipe is $0.4\\text{ m}$. A second pipe, open at one end and closed at the other, produces a first harmonic of the same frequency $f$. What is the length of the second pipe?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$0.1\\text{ m}$" },
+            { "key": "B", "text": "$0.2\\text{ m}$" },
+            { "key": "C", "text": "$0.4\\text{ m}$" },
+            { "key": "D", "text": "$0.8\\text{ m}$" }
+          ],
+          "correctOption": "B",
+          "steps": [
+            {
+              "label": "Equate wavelengths for the same frequency",
+              "explanation": "Since both pipes are in air at the same speed of sound $v$ and have the same frequency $f$, they must have the same wavelength $\\lambda = v/f$."
+            },
+            {
+              "label": "Relate lengths to $\\lambda$ for first harmonics",
+              "explanation": "For the open–open pipe, $\\lambda = 2L_1$. For the open–closed pipe, $\\lambda = 4L_2$. Equating them:",
+              "math": "4L_2 = 2L_1 \\implies L_2 = \\frac{L_1}{2} = \\frac{0.4\\text{ m}}{2} = 0.2\\text{ m}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**B** — $0.2\\text{ m}$; [1]"],
+          "examinerNotes": "An open–closed pipe only needs to be half as long as an open–open pipe to produce the same first-harmonic frequency."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-5",
+      "label": "P1A Q5 (Nov 2025 TZ1 Q21) — Open-Open Pipe with Two Nodes",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — November 2025 TZ1 (Q21)",
+      "subtopics": ["Standing Waves in Pipes"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A standing sound wave is formed in a pipe of length $L$ that is open at both ends. The standing wave has two nodes. What is the wavelength of the standing wave?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$\\frac{L}{2}$" },
+            { "key": "B", "text": "$\\frac{2L}{3}$" },
+            { "key": "C", "text": "$L$" },
+            { "key": "D", "text": "$2L$" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Identify the harmonic from the number of nodes",
+              "explanation": "An open–open pipe has antinodes at both ends. The first harmonic ($n = 1$) has $1$ node; the second harmonic ($n = 2$) has $2$ nodes."
+            },
+            {
+              "label": "Calculate the wavelength for $n = 2$",
+              "explanation": "Using $\\lambda_n = \\frac{2L}{n}$ with $n = 2$:",
+              "math": "\\lambda_2 = \\frac{2L}{2} = L",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — $L$; [1]"],
+          "examinerNotes": "Sketching the antinodes at both ends and placing two nodes inside immediately shows one full wavelength fits in length $L$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-6",
+      "label": "P1A Q6 (Nov 2025 TZ1 Q22) — Resonance Curve with Heavy Damping",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — November 2025 TZ1 (Q22)",
+      "subtopics": ["Resonance & Damping"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c4-standing-waves/p1a6-resonance-graphs.svg",
+          "alt": "Four amplitude versus driving frequency graphs A, B, C, D relative to natural frequency f0",
+          "caption": "Amplitude–frequency response curves A, B, C, and D."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Identify",
+          "prompt": "A heavily damped oscillator of natural frequency $f_0$ is driven by a periodic force of frequency $f$. Which graph shows how the amplitude of the oscillations varies with $f$?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "Graph A" },
+            { "key": "B", "text": "Graph B" },
+            { "key": "C", "text": "Graph C" },
+            { "key": "D", "text": "Graph D" }
+          ],
+          "correctOption": "A",
+          "steps": [
+            {
+              "label": "Recall the effect of heavy damping on resonance",
+              "explanation": "Damping **lowers and broadens** the resonance peak and **shifts the resonant frequency slightly below** the undamped natural frequency $f_0$."
+            },
+            {
+              "label": "Match to the correct graph",
+              "explanation": "Graph A shows a broad, lowered peak with its maximum at $f < f_0$, whereas B peaks above $f_0$, C peaks at $f_0$, and D is an undamped/lightly damped sharp peak $\\Rightarrow$ **Option A**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**A** — Graph A (broad peak shifted to $f < f_0$); [1]"],
+          "examinerNotes": "Remember: heavier damping $\\rightarrow$ lower peak, broader curve, and resonant frequency shifted to the left ($< f_0$)."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-7",
+      "label": "P1A Q7 (Nov 2025 TZ3 Q24) — Harmonic Frequencies of a Fixed String",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — November 2025 TZ3 (Q24)",
+      "subtopics": ["Standing Waves on Strings"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A string that is fixed at both ends oscillates in the second harmonic with frequency $100\\text{ Hz}$. What other harmonic frequencies, in $\\text{Hz}$, can this string oscillate at?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$25$ and $50$" },
+            { "key": "B", "text": "$25$ and $75$" },
+            { "key": "C", "text": "$50$ and $150$" },
+            { "key": "D", "text": "$75$ and $150$" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Find the first harmonic frequency $f_1$",
+              "explanation": "A string fixed at both ends supports all integer harmonics $f_n = n f_1$. Given $f_2 = 100\\text{ Hz}$:",
+              "math": "f_1 = \\frac{f_2}{2} = \\frac{100\\text{ Hz}}{2} = 50\\text{ Hz}"
+            },
+            {
+              "label": "List allowed harmonic frequencies",
+              "explanation": "Allowed frequencies are $n \\times 50\\text{ Hz} = 50, 100, 150, 200, \\dots\\text{ Hz}$. Thus $50\\text{ Hz}$ and $150\\text{ Hz}$ are possible $\\Rightarrow$ **Option C**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — $50$ and $150$; [1]"],
+          "examinerNotes": "Strings fixed at both ends have all integer multiples of $f_1$."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-8",
+      "label": "P1A Q8 (May 2026 TZB Q21) — Shortening a Resonance Tube with Movable Piston",
+      "difficulty": "medium",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZB (Q21)",
+      "subtopics": ["Standing Waves in Pipes"],
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/c4-standing-waves/p1a8-piston-tube.svg",
+          "alt": "Loudspeaker directing sound into a tube open at the left end and closed by a movable piston at the right end, showing a standing wave with one internal node and one node at the piston",
+          "caption": "Initial standing wave configuration in the resonance tube."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A loudspeaker is directed into a tube that is closed at one end by a movable piston. A standing wave is formed. In this configuration, the tube generates a loud sound with a constant frequency. The tube is shortened by moving the piston to the left until another loud sound is heard. What was the initial harmonic and what is the final harmonic?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "Initial: first; Final: first" },
+            { "key": "B", "text": "Initial: first; Final: second" },
+            { "key": "C", "text": "Initial: third; Final: first" },
+            { "key": "D", "text": "Initial: third; Final: second" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Identify the initial harmonic from the diagram",
+              "explanation": "The diagram shows an antinode at the open end, one internal node, one internal antinode, and a node at the closed piston. This spans $\\frac{3}{4}\\lambda$, which is the **third harmonic** ($n = 3$)."
+            },
+            {
+              "label": "Identify the final harmonic when shortened",
+              "explanation": "At constant frequency $f$, the wavelength $\\lambda$ is constant. Moving the piston left shortens the tube until the next resonance occurs at $L = \\frac{1}{4}\\lambda$, which is the **first harmonic** ($n = 1$) $\\Rightarrow$ **Option C**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — Initial: third, Final: first (no official MS; verified); [1]"],
+          "examinerNotes": "A closed–open tube only supports odd harmonics ($1, 3, 5, \\dots$), so second harmonic is never possible."
+        }
+      ]
+    },
+    {
+      "id": "phys-c4-p1a-9",
+      "label": "P1A Q9 (May 2026 TZC Q21) — Possible Wavelengths in a Closed-Open Pipe",
+      "difficulty": "easy",
+      "questionType": "mcq",
+      "totalMarks": 1,
+      "source": "IB Physics HL Paper 1A — May 2026 TZC (Q21)",
+      "subtopics": ["Standing Waves in Pipes"],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "A first harmonic standing wave of wavelength $60\\text{ cm}$ is set up in a pipe with one closed end and one open end. What is another possible wavelength of a standing wave formed in this pipe?",
+          "marks": 1,
+          "options": [
+            { "key": "A", "text": "$10\\text{ cm}$" },
+            { "key": "B", "text": "$15\\text{ cm}$" },
+            { "key": "C", "text": "$20\\text{ cm}$" },
+            { "key": "D", "text": "$45\\text{ cm}$" }
+          ],
+          "correctOption": "C",
+          "steps": [
+            {
+              "label": "Write the harmonic wavelengths for a closed–open pipe",
+              "explanation": "For a pipe with one closed end and one open end, only odd harmonics ($n = 1, 3, 5, \\dots$) are allowed:",
+              "math": "\\lambda_n = \\frac{\\lambda_1}{n} = \\frac{60\\text{ cm}}{n}"
+            },
+            {
+              "label": "Evaluate for $n = 3$",
+              "explanation": "For the third harmonic ($n = 3$):",
+              "math": "\\lambda_3 = \\frac{60\\text{ cm}}{3} = 20\\text{ cm}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["**C** — $20\\text{ cm}$ (no official MS; verified); [1]"],
+          "examinerNotes": "Divide $\\lambda_1 = 60\\text{ cm}$ by odd integers $n = 3, 5, 7, \\dots$ ($20\\text{ cm}, 12\\text{ cm}, \\dots$)."
+        }
+      ]
+    }
+  ]
+}

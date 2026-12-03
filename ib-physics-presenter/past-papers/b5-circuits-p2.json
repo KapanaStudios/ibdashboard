@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "B.5",
+  "topicTitle": "Current and circuits",
+  "theme": "Theme B: The Particulate Nature of Matter",
+  "source": "IB Physics HL Paper 1B & Paper 2 Past Papers (May 2025 – May 2026)",
+  "questions": [
+    {
+      "id": "phys-b5-p2-1",
+      "label": "P1B Q1 (May 2025 TZ2 Q1) — Resistivity of a Wire & Uncertainty Propagation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 11,
+      "source": "IB Physics HL Paper 1B — May 2025 TZ2 (Q1)",
+      "subtopics": ["Resistivity & Resistance", "Measurement & Uncertainties"],
+      "context": "A student investigates the resistivity $\\rho$ of a thin metal wire. The length of the wire is measured to be $L = (462 \\pm 2)\\text{ mm}$. Six measurements of the diameter $d$ are recorded at different positions along the wire: $0.18\\text{ mm}$, $0.20\\text{ mm}$, $0.21\\text{ mm}$, $0.22\\text{ mm}$, $0.26\\text{ mm}$, $0.18\\text{ mm}$. The resistance of the wire is measured as $R = 13.7\\text{ }\\Omega \\pm 1.5\\%$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Explain",
+          "prompt": "State why the diameter $d$ is measured at several different places along the wire.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify spatial non-uniformity",
+              "explanation": "The wire may not have a uniform cross-section (or may not be perfectly circular) along its length, so measuring at multiple places checks uniformity and reduces the effect of random/local variations by taking a mean.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["To check that the wire has uniform thickness / circular cross-section OR to obtain a representative mean diameter; [1]"],
+          "examinerNotes": "Always state *why* averaging across different positions helps—here, a wire can have kinks, manufacturing variations, or oval cross-sections."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "Suggest the measuring instruments used to measure $L$ and $d$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Instrument for L",
+              "explanation": "$L = 462 \\pm 2\\text{ mm}$ is measured with a **half-metre ruler** (or metre ruler) with millimetre graduations.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Instrument for d",
+              "explanation": "$d \\approx 0.20\\text{ mm}$ to $0.01\\text{ mm}$ precision is measured with a **micrometer screw gauge**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "For $L$: half-metre ruler / metre ruler; [1]",
+            "For $d$: micrometer screw gauge; [1]"
+          ],
+          "examinerNotes": "A vernier caliper typically reads to $0.05\\text{ mm}$ or $0.02\\text{ mm}$; $0.01\\text{ mm}$ precision on a thin $0.20\\text{ mm}$ wire specifically requires a micrometer."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the mean diameter $d$ of the wire, excluding any anomalous reading.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify and discard the anomaly",
+              "explanation": "The reading $0.26\\text{ mm}$ is an outlier compared with the cluster $0.18\\text{–}0.22\\text{ mm}$, so it is discarded.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Compute the mean of the remaining five readings",
+              "explanation": "Average the remaining five values:",
+              "math": "\\bar{d} = \\frac{0.18 + 0.20 + 0.21 + 0.22 + 0.18}{5} = \\frac{0.99}{5} = 0.198\\text{ mm} \\approx 0.20\\text{ mm}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Discards $0.26\\text{ mm}$ as anomalous; [1]",
+            "Mean $d = \\frac{0.99}{5} = 0.20\\text{ mm}$ ($0.198\\text{ mm}$); [1]"
+          ],
+          "examinerNotes": "Never include an obvious outlier in the mean or range unless explicitly instructed otherwise."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Determine the fractional uncertainty in the diameter $d$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the absolute uncertainty from half the range",
+              "explanation": "Using the five valid readings ($d_{\\max} = 0.22\\text{ mm}$, $d_{\\min} = 0.18\\text{ mm}$):",
+              "math": "\\Delta d = \\frac{d_{\\max} - d_{\\min}}{2} = \\frac{0.22 - 0.18}{2} = 0.02\\text{ mm}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Divide by the mean diameter",
+              "explanation": "Calculate the fractional (or percentage) uncertainty:",
+              "math": "\\frac{\\Delta d}{d} = \\frac{0.02}{0.20} = 0.1 \\quad (10\\%)",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$\\Delta d = \\frac{0.22 - 0.18}{2} = 0.02\\text{ mm}$; [1]",
+            "Fractional uncertainty $= \\frac{0.02}{0.20} = 0.1$ (or $10\\%$); [1]"
+          ],
+          "examinerNotes": "For repeated readings, the standard IB uncertainty estimate is half the range: $\\frac{\\max - \\min}{2}$."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Calculate",
+          "prompt": "Determine the fractional uncertainty in the length $L$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compute ΔL / L",
+              "explanation": "With $L = (462 \\pm 2)\\text{ mm}$:",
+              "math": "\\frac{\\Delta L}{L} = \\frac{2}{462} = 0.00433 \\approx 0.004 \\quad (0.4\\%)",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\frac{\\Delta L}{L} = \\frac{2}{462} = 0.004$ (or $0.4\\%$); [1]"],
+          "examinerNotes": "Notice how small $\\frac{\\Delta L}{L} = 0.4\\%$ is compared to $2\\frac{\\Delta d}{d} = 20\\%$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the resistivity $\\rho$ of the metal, including its absolute uncertainty to an appropriate number of significant figures.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Calculate resistivity ρ",
+              "explanation": "Using $R = \\rho \\frac{L}{A}$ with $A = \\frac{\\pi d^2}{4}$, $d = 0.20 \\times 10^{-3}\\text{ m}$, and $L = 0.462\\text{ m}$:",
+              "math": "\\rho = \\frac{R \\pi d^2}{4L} = \\frac{13.7 \\times \\pi \\times (0.20 \\times 10^{-3})^2}{4 \\times 0.462} = 9.32 \\times 10^{-7}\\text{ }\\Omega\\text{ m}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Combine fractional uncertainties",
+              "explanation": "Since $d$ is squared, its fractional uncertainty is doubled:",
+              "math": "\\frac{\\Delta \\rho}{\\rho} = \\frac{\\Delta R}{R} + 2\\frac{\\Delta d}{d} + \\frac{\\Delta L}{L} = 0.015 + 2(0.1) + 0.004 = 0.219 \\approx 22\\%",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Find absolute uncertainty and round consistently",
+              "explanation": "$\\Delta \\rho = 0.219 \\times 9.32 \\times 10^{-7} = 2.04 \\times 10^{-7}\\text{ }\\Omega\\text{ m}$. Rounding $\\Delta \\rho$ to $1\\text{ s.f.}$ ($2 \\times 10^{-7}\\text{ }\\Omega\\text{ m}$) and matching the decimal place of $\\rho$:",
+              "math": "\\rho = (9 \\pm 2) \\times 10^{-7}\\text{ }\\Omega\\text{ m}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$\\rho = \\frac{R\\pi d^2}{4L} = 9.3 \\times 10^{-7}\\text{ }\\Omega\\text{ m}$; [1]",
+            "$\\frac{\\Delta \\rho}{\\rho} = 0.015 + 2(0.1) + 0.004 = 0.22$ ($22\\%$); [1]",
+            "$\\Delta \\rho = 2 \\times 10^{-7}\\text{ }\\Omega\\text{ m} \\implies \\rho = (9 \\pm 2) \\times 10^{-7}\\text{ }\\Omega\\text{ m}$; [1]"
+          ],
+          "examinerNotes": "Never forget the factor of $2$ in $2\\frac{\\Delta d}{d}$ when $A \\propto d^2$. Also match the precision of $\\rho$ to the uncertainty ($1\\text{ s.f.}$ in $\\Delta\\rho$)."
+        }
+      ]
+    },
+    {
+      "id": "phys-b5-p2-2",
+      "label": "P2 Q2 (Nov 2025 TZ1 Q2) — EMF, Internal Resistance & Heating Element Entropy",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 8,
+      "source": "IB Physics HL Paper 2 — Nov 2025 TZ1 (Q2)",
+      "subtopics": ["EMF & Internal Resistance", "Thermal Energy & Entropy"],
+      "context": "A battery of electromotive force (emf) $\\varepsilon$ and internal resistance $r$ is connected to a variable resistor. The terminal potential difference $V$ is measured as a function of current $I$, yielding a straight line from $(I = 3.0\\text{ A},\\, V = 22.5\\text{ V})$ to $(I = 10.0\\text{ A},\\, V = 17.2\\text{ V})$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/b5-circuits/p11-vi-graph.svg",
+          "alt": "Linear V-I graph from (3.0 A, 22.5 V) to (10.0 A, 17.2 V) with dashed extrapolation to the V-axis",
+          "caption": "Terminal potential difference V versus current I for the battery."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why the terminal potential difference $V$ decreases as the current $I$ increases.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Reference internal resistance",
+              "explanation": "The battery has internal resistance $r$, so a potential difference $Ir$ is dropped across the internal resistance when current $I$ flows.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply V = ε − Ir",
+              "explanation": "Since $V = \\varepsilon - Ir$ and $\\varepsilon$ is constant, increasing $I$ increases the lost volts $Ir$, so the terminal p.d. $V$ decreases.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Potential difference $Ir$ is dropped across the internal resistance $r$; [1]",
+            "From $V = \\varepsilon - Ir$, as $I$ increases, $Ir$ increases so $V$ decreases; [1]"
+          ],
+          "examinerNotes": "Always quote $V = \\varepsilon - Ir$ explicitly and refer to the 'lost volts' $Ir$ across the internal resistance."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Using the graph, determine the internal resistance $r$ of the battery.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate gradient to −r",
+              "explanation": "Comparing $V = \\varepsilon - Ir$ with $y = c + mx$, the gradient of the $V$-$I$ graph is $-r$.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Calculate the magnitude of the gradient",
+              "explanation": "Using the endpoints $(3.0\\text{ A}, 22.5\\text{ V})$ and $(10.0\\text{ A}, 17.2\\text{ V})$:",
+              "math": "r = -\\frac{\\Delta V}{\\Delta I} = -\\frac{17.2 - 22.5}{10.0 - 3.0} = \\frac{5.3}{7.0} = 0.757\\text{ }\\Omega \\approx 0.76\\text{ }\\Omega \\text{ (or } 0.8\\text{ }\\Omega\\text{)}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Recognizes $r = |\\text{gradient}| = \\left|\\frac{\\Delta V}{\\Delta I}\\right|$; [1]",
+            "$r = \\frac{22.5 - 17.2}{10.0 - 3.0} = 0.76\\text{ }\\Omega$ (accept $0.75\\text{–}0.8\\text{ }\\Omega$); [1]"
+          ],
+          "examinerNotes": "Use a large triangle spanning the full plotted line to minimize reading uncertainty."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the emf $\\varepsilon$ of the battery.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute a data point and r into V = ε − Ir",
+              "explanation": "Using $(I = 3.0\\text{ A},\\, V = 22.5\\text{ V})$ and $r = 0.757\\text{ }\\Omega$:",
+              "math": "\\varepsilon = V + Ir = 22.5 + (3.0)(0.757) = 24.77\\text{ V}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Round to appropriate significant figures",
+              "explanation": "The $y$-intercept (at $I = 0$) is $\\varepsilon \\approx 24.8\\text{ V}$ (or $24.7\\text{ V}$ if $r = 0.75\\text{ }\\Omega$ is used).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Uses $\\varepsilon = V + Ir$ or extrapolates line to $I = 0$; [1]",
+            "$\\varepsilon = 24.8\\text{ V}$ (accept $24.7\\text{–}25\\text{ V}$); [1]"
+          ],
+          "examinerNotes": "Be careful not to read the vertical axis at the leftmost plotted point ($I = 3.0\\text{ A}$); you must extrapolate to $I = 0$ or solve $\\varepsilon = V + Ir$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Calculate",
+          "prompt": "The battery is connected to a heating element immersed in water boiling at $373\\text{ K}$. During a time interval, $27.6\\text{ kJ}$ of thermal energy is transferred to the water-steam mixture. Calculate the entropy change $\\Delta S$ of the water-steam mixture.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "State the entropy change equation for an isothermal process",
+              "explanation": "Since boiling occurs at constant temperature $T = 373\\text{ K}$:",
+              "math": "\\Delta S = \\frac{\\Delta Q}{T}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Substitute values in SI units",
+              "explanation": "Convert $\\Delta Q = 27.6\\text{ kJ} = 2.76 \\times 10^4\\text{ J}$:",
+              "math": "\\Delta S = \\frac{2.76 \\times 10^4\\text{ J}}{373\\text{ K}} = 74.0\\text{ J K}^{-1} \\approx 74\\text{ J K}^{-1}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$\\Delta S = \\frac{\\Delta Q}{T}$; [1]",
+            "$\\Delta S = \\frac{27600}{373} = 74\\text{ J K}^{-1}$; [1]"
+          ],
+          "examinerNotes": "Temperature in entropy calculations must always be in kelvin ($\\text{K}$), and $\\Delta Q$ must be in joules ($\\text{J}$)."
+        }
+      ]
+    },
+    {
+      "id": "phys-b5-p2-3",
+      "label": "P1B Q3 (May 2026 TZC Q2) — Resistance of a Metal Coil vs Temperature",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 11,
+      "source": "IB Physics HL Paper 1B — May 2026 TZC (Q2)",
+      "subtopics": ["Resistivity & Resistance", "Measurement & Uncertainties"],
+      "context": "A student investigates how the resistance $R$ of a metal coil varies with temperature $T$ between $20^\\circ\\text{C}$ and $95^\\circ\\text{C}$ as the water bath cools.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/b5-circuits/p15-coil-circuit-graph.svg",
+          "alt": "Circuit with metal coil in water bath, ammeter, voltmeter, and linear graph of resistance R versus temperature T",
+          "caption": "Experimental circuit and resistance-temperature graph."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "At $T = 54.0^\\circ\\text{C}$, the voltmeter reads $V = 0.950\\text{ V}$ and the ammeter reads $I = 263\\text{ mA}$. Calculate the resistance $R$ of the coil.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply R = V / I",
+              "explanation": "Convert $I = 263\\text{ mA} = 0.263\\text{ A}$:",
+              "math": "R = \\frac{V}{I} = \\frac{0.950\\text{ V}}{0.263\\text{ A}} = 3.612\\text{ }\\Omega \\approx 3.61\\text{ }\\Omega",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$R = \\frac{0.950}{0.263} = 3.61\\text{ }\\Omega$; [1]"],
+          "examinerNotes": "Convert $\\text{mA}$ to $\\text{A}$ ($\\times 10^{-3}$) and match the $3\\text{ s.f.}$ precision of the given data."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Construct",
+          "prompt": "Plot the point $(54.0^\\circ\\text{C},\\, 3.61\\text{ }\\Omega)$ on the graph and draw the line of best fit.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "T (°C)",
+            "yLabel": "R (Ω)",
+            "xMin": 0,
+            "xMax": 100,
+            "xStep": 20,
+            "yMin": 2.5,
+            "yMax": 4.5,
+            "yStep": 0.5,
+            "points": [[20, 3.16], [40, 3.43], [70, 3.83], [95, 4.16]]
+          },
+          "steps": [
+            {
+              "label": "Plot point and draw straight best-fit line",
+              "explanation": "Plot $(54.0,\\, 3.61)$ accurately and draw a single straight line of best fit passing evenly through all data points from $20^\\circ\\text{C}$ to $95^\\circ\\text{C}$ (as shown in the figure).",
+              "markTag": "[1 mark]",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/b5-circuits/p15-coil-circuit-answer.svg",
+                  "alt": "Completed resistance-temperature graph with point (54.0, 3.61) and line of best fit",
+                  "caption": "Completed graph showing (54.0, 3.61) plotted and the straight line of best fit."
+                }
+              ]
+            }
+          ],
+          "markscheme": ["Point $(54.0, 3.61)$ plotted correctly and straight line of best fit drawn through the points; [1]"],
+          "examinerNotes": "Use a transparent ruler so you can balance points evenly above and below the line."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Explain",
+          "prompt": "The student takes readings at regular time intervals as the water cools. Explain why the temperature intervals between consecutive readings decrease over time.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Relate cooling rate to temperature difference",
+              "explanation": "As the water temperature $T$ approaches room temperature ($\\approx 20^\\circ\\text{C}$), the temperature difference between the water and surroundings decreases, so the **rate of thermal energy loss decreases** and the water cools more slowly.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["Rate of heat loss decreases as the water temperature approaches room temperature; [1]"],
+          "examinerNotes": "By Newton's law of cooling, $\\frac{dT}{dt} \\propto -(T - T_{\\text{room}})$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest one improvement to the procedure to obtain evenly spaced data points across the temperature range.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take readings at equal ΔT intervals (or stir continuously)",
+              "explanation": "Record $V$ and $I$ at **equal temperature intervals** (e.g., every $5^\\circ\\text{C}$ or $10^\\circ\\text{C}$) rather than equal time intervals, while stirring the water bath to ensure thermal equilibrium.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["Take readings at equal temperature intervals (e.g. every $10^\\circ\\text{C}$) instead of equal time intervals (and stir water); [1]"],
+          "examinerNotes": "Measuring at fixed $\\Delta T$ intervals gives uniformly spaced points along the horizontal axis of the $R$-$T$ graph."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "The coil wire has length $l = (2.50 \\pm 0.01)\\text{ m}$ and cross-sectional area $A = (1.43 \\pm 0.01) \\times 10^{-8}\\text{ m}^2$. At $T = 50.0^\\circ\\text{C}$, the best-fit line gives $R = (3.56 \\pm 0.04)\\text{ }\\Omega$. Calculate the resistivity $\\rho$ of the metal at $50.0^\\circ\\text{C}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply ρ = RA / l",
+              "explanation": "Substitute the values at $50.0^\\circ\\text{C}$:",
+              "math": "\\rho = \\frac{RA}{l} = \\frac{3.56 \\times 1.43 \\times 10^{-8}}{2.50} = 2.036 \\times 10^{-8}\\text{ }\\Omega\\text{ m} \\approx 2.04 \\times 10^{-8}\\text{ }\\Omega\\text{ m}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\rho = \\frac{3.56 \\times 1.43 \\times 10^{-8}}{2.50} = 2.04 \\times 10^{-8}\\text{ }\\Omega\\text{ m}$; [1]"],
+          "examinerNotes": "This value is close to the resistivity of copper or aluminium at $50^\\circ\\text{C}$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the fractional (or percentage) uncertainty in $\\rho$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Sum the fractional uncertainties",
+              "explanation": "For $\\rho = \\frac{RA}{l}$, add the fractional uncertainties of $R$, $A$, and $l$:",
+              "math": "\\frac{\\Delta \\rho}{\\rho} = \\frac{\\Delta R}{R} + \\frac{\\Delta A}{A} + \\frac{\\Delta l}{l} = \\frac{0.04}{3.56} + \\frac{0.01}{1.43} + \\frac{0.01}{2.50}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Evaluate the sum",
+              "explanation": "Compute the total fractional and percentage uncertainty:",
+              "math": "\\frac{\\Delta \\rho}{\\rho} = 0.0112 + 0.0070 + 0.0040 = 0.0222 \\approx 0.022 \\quad (2.2\\%)",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Adds fractional uncertainties $\\frac{0.04}{3.56} + \\frac{0.01}{1.43} + \\frac{0.01}{2.50}$; [1]",
+            "$\\frac{\\Delta \\rho}{\\rho} = 0.022$ ($2.2\\%$); [1]"
+          ],
+          "examinerNotes": "All exponents of $l$, $A$, and $R$ are $1$, so no multipliers are needed here."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the resistivity $\\rho$ together with its absolute uncertainty.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Calculate absolute uncertainty Δρ",
+              "explanation": "Multiply $\\rho$ by the fractional uncertainty:",
+              "math": "\\Delta \\rho = 0.0222 \\times 2.036 \\times 10^{-8} = 0.045 \\times 10^{-8}\\text{ }\\Omega\\text{ m} \\approx 0.05 \\times 10^{-8}\\text{ }\\Omega\\text{ m}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Write final value with matching decimal places",
+              "explanation": "Round $\\Delta \\rho$ to $1\\text{ s.f.}$ and match $\\rho$ to the same decimal place:",
+              "math": "\\rho = (2.04 \\pm 0.05) \\times 10^{-8}\\text{ }\\Omega\\text{ m}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$\\Delta \\rho = 0.05 \\times 10^{-8}\\text{ }\\Omega\\text{ m}$; [1]",
+            "$\\rho = (2.04 \\pm 0.05) \\times 10^{-8}\\text{ }\\Omega\\text{ m}$; [1]"
+          ],
+          "examinerNotes": "Rounding $\\Delta \\rho$ to $0.05 \\times 10^{-8}$ gives $2$ decimal places in the mantissa, matching $2.04$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Identify",
+          "prompt": "After the experiment, the thermometer is placed in an ice-water mixture at $0.0^\\circ\\text{C}$ and reads $-0.6^\\circ\\text{C}$. Name this type of error.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify error type",
+              "explanation": "A constant offset across all readings is a **systematic error** (specifically, a **zero error**).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["Systematic error / zero error; [1]"],
+          "examinerNotes": "Zero errors shift every measurement by the same fixed amount and cannot be reduced by averaging."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Describe",
+          "prompt": "Describe how the corrected $R$-$T$ graph differs from the original graph.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Determine direction of shift",
+              "explanation": "Since the thermometer read $0.6^\\circ\\text{C}$ **too low**, every true temperature is $T_{\\text{true}} = T_{\\text{measured}} + 0.6^\\circ\\text{C}$. Wait—relative to the corrected graph, the **original** graph is shifted $0.6^\\circ\\text{C}$ to the **left** (or the corrected line shifts $0.6^\\circ\\text{C}$ to the **right** with the same gradient).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["The original graph is shifted $0.6^\\circ\\text{C}$ to the left (equivalently, the corrected graph shifts $0.6^\\circ\\text{C}$ to the right, with unchanged gradient); [1]"],
+          "examinerNotes": "Read the wording carefully: if asked how the *corrected* graph differs from the *original*, it shifts $+0.6^\\circ\\text{C}$ to the right; equivalently, the *original* graph is $0.6^\\circ\\text{C}$ to the left of the true line."
+        }
+      ]
+    },
+    {
+      "id": "phys-b5-p2-4",
+      "label": "P2 Q4 (May 2026 TZC Q1) — Potential Divider with a Thermistor",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 7,
+      "source": "IB Physics HL Paper 2 — May 2026 TZC (Q1)",
+      "subtopics": ["Potential Dividers & Sensors", "Resistors in Series and Parallel"],
+      "context": "A $12\\text{ V}$ battery of negligible internal resistance is connected to a resistor $R_1 = 180\\text{ }\\Omega$ in series with a parallel combination of $R_2 = 240\\text{ }\\Omega$ and a negative-temperature-coefficient (NTC) thermistor. An ideal voltmeter is connected across $R_2$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/b5-circuits/p16-thermistor-divider.svg",
+          "alt": "12 V battery, R1 = 180 ohm in series with parallel R2 = 240 ohm and thermistor, voltmeter across R2",
+          "caption": "Potential divider circuit with thermistor."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "At a certain temperature, the voltmeter reads $3.0\\text{ V}$. Calculate the current in $R_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find potential difference across R1",
+              "explanation": "By Kirchhoff's second law, the p.d. across $R_1$ is:",
+              "math": "V_{R_1} = \\varepsilon - V = 12.0 - 3.0 = 9.0\\text{ V}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Calculate current using Ohm's law",
+              "explanation": "Divide by $R_1 = 180\\text{ }\\Omega$:",
+              "math": "I = \\frac{V_{R_1}}{R_1} = \\frac{9.0\\text{ V}}{180\\text{ }\\Omega} = 0.050\\text{ A} = 50\\text{ mA}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$V_{R_1} = 12 - 3.0 = 9.0\\text{ V}$; [1]",
+            "$I = \\frac{9.0}{180} = 0.050\\text{ A}$ ($50\\text{ mA}$); [1]"
+          ],
+          "examinerNotes": "Using $V_{R_1} = 12 - 3.0 = 9.0\\text{ V}$ directly gives the main circuit current without needing the thermistor resistance first."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the resistance of the thermistor at this temperature.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find current in R2 and in the thermistor",
+              "explanation": "The p.d. across $R_2$ is $3.0\\text{ V}$, so $I_{R_2} = \\frac{3.0}{240} = 0.0125\\text{ A} = 12.5\\text{ mA}$. By Kirchhoff's first law:",
+              "math": "I_{\\text{th}} = I - I_{R_2} = 50\\text{ mA} - 12.5\\text{ mA} = 37.5\\text{ mA} = 0.0375\\text{ A}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Calculate thermistor resistance",
+              "explanation": "Since the thermistor also has $3.0\\text{ V}$ across it:",
+              "math": "R_{\\text{th}} = \\frac{V}{I_{\\text{th}}} = \\frac{3.0\\text{ V}}{0.0375\\text{ A}} = 80\\text{ }\\Omega",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$I_{R_2} = \\frac{3.0}{240} = 12.5\\text{ mA} \\implies I_{\\text{th}} = 50 - 12.5 = 37.5\\text{ mA}$; [1]",
+            "$R_{\\text{th}} = \\frac{3.0}{0.0375} = 80\\text{ }\\Omega$; [1]"
+          ],
+          "examinerNotes": "Alternatively, $R_{\\text{parallel}} = \\frac{3.0}{0.050} = 60\\text{ }\\Omega$, and $\\frac{1}{R_{\\text{th}}} = \\frac{1}{60} - \\frac{1}{240} = \\frac{3}{240} \\implies R_{\\text{th}} = 80\\text{ }\\Omega$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Explain",
+          "prompt": "The temperature of the thermistor increases. State and explain the effect on the voltmeter reading.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "State thermistor behaviour",
+              "explanation": "As temperature increases, the resistance $R_{\\text{th}}$ of the NTC thermistor **decreases**.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "State effect on parallel combination resistance",
+              "explanation": "The combined resistance $R_{\\text{parallel}}$ of $R_2$ and the thermistor therefore **decreases**.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply potential divider principle",
+              "explanation": "In series with fixed $R_1$, the parallel combination receives a **smaller share** of the $12\\text{ V}$ emf ($V = \\varepsilon \\frac{R_{\\text{parallel}}}{R_1 + R_{\\text{parallel}}}$), so the voltmeter reading **decreases**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Resistance of thermistor decreases as temperature increases; [1]",
+            "Total resistance of the parallel combination decreases; [1]",
+            "Smaller share of the $12\\text{ V}$ p.d. across the parallel pair, so voltmeter reading decreases; [1]"
+          ],
+          "examinerNotes": "You can also argue via current: lower $R_{\\text{parallel}} \\implies$ lower total resistance $\\implies$ larger main current $I \\implies$ larger $V_{R_1} = IR_1 \\implies$ smaller $V = 12 - V_{R_1}$."
+        }
+      ]
+    }
+  ]
+}

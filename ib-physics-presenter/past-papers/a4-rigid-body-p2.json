@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "A.4",
+  "topicTitle": "Rigid body mechanics",
+  "theme": "Theme A: Space, Time and Motion",
+  "source": "IB Physics HL Paper 2 Past Papers (May 2025 – May 2026)",
+  "questions": [
+    {
+      "id": "phys-a4-p2-1",
+      "label": "P2 Q1 (May 2025 TZ3 Q1) — Friction, Sliding Work & Tipping Torque",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 9,
+      "source": "IB Physics HL Paper 2 — May 2025 TZ3 (Q1)",
+      "subtopics": ["Torque & Rotational Equilibrium", "Friction & Work-Energy"],
+      "context": "A box of mass $1.2\\text{ kg}$ lies at rest on a horizontal surface. The coefficient of static friction is $\\mu_s = 0.36$ and the coefficient of dynamic friction is $\\mu_d = 0.28$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Outline",
+          "prompt": "Outline why the coefficients of friction have no units.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Express mu as a ratio of two forces",
+              "explanation": "Since $\\mu = \\frac{F_f}{F_N}$, the coefficient of friction is a **ratio of two forces** (both measured in newtons, $\\text{N}$), so the **units cancel out**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "It is a ratio of two forces ($\\mu = F_f / N$), therefore the units cancel out; [1]"
+          ],
+          "examinerNotes": "Always state both that it is a ratio of two forces (or show $\\mu = F_f / N$) and that the units cancel."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show",
+          "prompt": "Show that the minimum horizontal force needed to accelerate the box from rest is about $4\\text{ N}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Select static friction coefficient",
+              "explanation": "To start moving a stationary box, the applied force must overcome **maximum static friction**, using $\\mu_s = 0.36$ (not $\\mu_d$).",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Compute maximum static friction",
+              "explanation": "On a horizontal surface, $N = mg = 1.2 \\times 9.8 = 11.76\\text{ N}$:",
+              "math": "F_{\\text{min}} = \\mu_s mg = 0.36 \\times 1.2 \\times 9.8 = 4.23\\text{ N} \\approx 4.2\\text{ N} \\approx 4\\text{ N}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Uses static friction coefficient $\\mu_s = 0.36$; [1]",
+            "$F = 0.36 \\times 1.2 \\times 9.8 = 4.2\\text{ N}$ (full substitution or $\\ge 2$ s.f. value required); [1]"
+          ],
+          "examinerNotes": "For 'Show that' questions, always write out the full substitution and show at least one extra significant figure ($4.2\\text{ N}$) before rounding to $4\\text{ N}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "A horizontal force of $14.0\\text{ N}$ pushes the box over $0.35\\text{ m}$ and is then removed. The box slides to rest after a further displacement $d$. Determine $d$.",
+          "marks": 3,
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/a4-rigid-body/p8-sliding-box.svg",
+              "alt": "Box pushed by 14.0 N for 0.35 m then sliding a further distance d to rest",
+              "caption": "Horizontal push of 14.0 N over 0.35 m followed by coasting displacement d."
+            }
+          ],
+          "steps": [
+            {
+              "label": "Calculate dynamic friction force",
+              "explanation": "While sliding, dynamic friction uses $\\mu_d = 0.28$:",
+              "math": "F_f = \\mu_d mg = 0.28 \\times 1.2 \\times 9.8 = 3.29\\text{ N}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Find kinetic energy gained during the 0.35 m push",
+              "explanation": "Net work done over the $0.35\\text{ m}$ push equals the kinetic energy when the push stops:",
+              "math": "W_{\\text{net}} = (14.0 - 3.29) \\times 0.35 = 3.75\\text{ J}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Equate KE lost to work done by friction over d",
+              "explanation": "Friction dissipates all $3.75\\text{ J}$ over distance $d$:",
+              "math": "d = \\frac{W_{\\text{net}}}{F_f} = \\frac{3.75}{3.29} = 1.14\\text{ m}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "ALT 1 (Work-Energy): $F_f = 0.28 \\times 1.2 \\times 9.8 = 3.29\\text{ N}$ [1]; $W = (14.0 - 3.29)(0.35) = 3.75\\text{ J}$ [1]; $d = 3.75 / 3.29 = 1.14\\text{ m}$ [1].",
+            "ALT 2 (Kinematics): $a = (14.0 - 3.29)/1.2 = 8.92\\text{ m s}^{-2}$ [1]; $v = \\sqrt{2(8.92)(0.35)} = 2.50\\text{ m s}^{-1}$ [1]; $d = 2.50^2 / (2 \\times 0.28 \\times 9.8) = 1.14\\text{ m}$ [1]."
+          ],
+          "examinerNotes": "Work-energy is faster and less error-prone than two-stage kinematics: total push work $14.0(0.35) = F_f(0.35 + d)$ also yields $d = 1.14\\text{ m}$ directly!"
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Determine",
+          "prompt": "The box is now placed upright (height $15.0\\text{ cm}$, base $6.0\\text{ cm}$). A horizontal force $F$ is applied at the top edge and increased until the box just begins to tip about the lower right corner $V$ without sliding. Determine $F$.",
+          "marks": 2,
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/a4-rigid-body/p8-tipping-box.svg",
+              "alt": "Upright box 15.0 cm tall and 6.0 cm wide pushed at top by force F tipping about corner V",
+              "caption": "Box tipping about corner V under horizontal force F."
+            }
+          ],
+          "steps": [
+            {
+              "label": "Write torques about pivot corner V",
+              "explanation": "At the point of tipping, the normal force acts entirely at corner $V$ (zero torque about $V$). The clockwise tipping torque of $F$ has lever arm $0.15\\text{ m}$, while the counterclockwise restoring torque of weight $mg$ acts through the centre of mass at horizontal distance $0.030\\text{ m}$ from $V$:",
+              "math": "\\tau_F = F(0.15) \\qquad \\text{and} \\qquad \\tau_W = mg(0.030) = (1.2)(9.8)(0.030) = 0.353\\text{ N m}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Equate torques and solve for F",
+              "explanation": "Set $\\tau_F = \\tau_W$:",
+              "math": "F = \\frac{1.2 \\times 9.8 \\times 0.030}{0.15} = 2.35\\text{ N} \\approx 2.4\\text{ N}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$\\tau_F = F \\times 0.15$ OR $\\tau_W = 1.2 \\times 9.8 \\times 0.03$; [1]",
+            "Equates torques to obtain $F = 2.4\\text{ N}$; [1]"
+          ],
+          "examinerNotes": "Choosing the tipping corner $V$ as the pivot eliminates both friction and the normal force from the torque equation!"
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Outline",
+          "prompt": "Outline why the box tips without sliding.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare the tipping force F to maximum static friction",
+              "explanation": "From part (b), the maximum static friction force is $F_{s,\\max} = 4.2\\text{ N}$, whereas tipping only requires $F = 2.4\\text{ N}$. Because **maximum static friction ($4.2\\text{ N}$) is greater than $F$ ($2.4\\text{ N}$)**, the box tips before it can slide.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Maximum static friction ($4.2\\text{ N}$) is greater than the applied tipping force $F$ ($2.4\\text{ N}$); [1]"
+          ],
+          "examinerNotes": "You must explicitly compare $F$ with static friction (e.g., 'maximum static friction is larger than $F$')."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p2-2",
+      "label": "P2 Q2 (Nov 2025 TZ1 Q8) — Boat Launch Airbags, Rolling Rods & SHM",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "totalMarks": 20,
+      "source": "IB Physics HL Paper 2 — Nov 2025 TZ1 (Q8)",
+      "subtopics": ["Rolling Without Slipping", "Torque & Rotational Dynamics", "Rotational Kinematics"],
+      "context": "A boat is launched down a $4.0^\\circ$ slope by rolling it across a set of cylindrical airbags (and later rigid cylindrical rods). Each unloaded airbag has diameter $1.80\\text{ m}$, length $24.0\\text{ m}$, and holds $4200\\text{ mol}$ of gas at $15\\ ^\\circ\\text{C}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p11-boat-airbags.svg",
+          "alt": "Side view of boat on 15 airbags on a 4 degree slope and compressed airbag contact area 24 m by 1.8 m",
+          "caption": "Boat supported by 15 cylindrical airbags on a 4.0° slope and effective contact area."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show",
+          "prompt": "Show that the pressure inside a fully inflated unloaded airbag is about $0.2\\text{ MPa}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Calculate cylindrical volume of one airbag",
+              "explanation": "Radius $r = 1.80 / 2 = 0.90\\text{ m}$, length $h = 24.0\\text{ m}$:",
+              "math": "V = \\pi r^2 h = \\pi(0.90)^2(24.0) = 61.07\\text{ m}^3",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply the ideal gas law PV = nRT",
+              "explanation": "Convert $T = 15 + 273 = 288\\text{ K}$:",
+              "math": "P = \\frac{nRT}{V} = \\frac{(4200)(8.31)(288)}{61.07} = 1.65 \\times 10^5\\text{ Pa} \\approx 0.16\\text{ MPa} \\approx 0.2\\text{ MPa}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$V = \\pi(0.90)^2(24.0) = 61.07\\text{ m}^3$; [1]",
+            "$P = \\frac{(4200)(8.31)(273+15)}{61.07} = 0.16\\text{ MPa}$ ($\\approx 0.2\\text{ MPa}$); [1]"
+          ],
+          "examinerNotes": "Always convert Celsius to Kelvin ($288\\text{ K}$) and diameter to radius ($0.90\\text{ m}$)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Estimate",
+          "prompt": "Under load, each airbag has an effective flat contact area of $24\\text{ m} \\times 1.8\\text{ m}$ and a maximum safe pressure of $4$ times the value in (a)(i). Fifteen airbags support the boat on a $4.0^\\circ$ slope. Estimate the maximum safe mass of the boat.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Calculate maximum total upward normal force from 15 airbags",
+              "explanation": "Use $P_{\\max} = 4(1.6 \\times 10^5\\text{ Pa})$ and total contact area $A_{\\text{tot}} = 15 \\times 24 \\times 1.8 = 648\\text{ m}^2$:",
+              "math": "F_{\\max} = P_{\\max} A_{\\text{tot}} = 4(1.6 \\times 10^5)(15 \\times 24 \\times 1.8) = 4.15 \\times 10^8\\text{ N}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Relate normal force to boat weight on a 4.0° slope",
+              "explanation": "Perpendicular to the slope, $F_N = mg\\cos 4.0^\\circ$:",
+              "math": "F_N = m(9.8)\\cos 4.0^\\circ = 9.78m",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Solve for maximum mass m",
+              "explanation": "Divide $F_{\\max}$ by $g\\cos 4.0^\\circ$:",
+              "math": "m = \\frac{4.15 \\times 10^8}{9.78} \\approx 4.2 \\times 10^7\\text{ kg} \\quad (\\text{or } 4.3 \\times 10^7\\text{ kg})",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$F = 4(1.6 \\times 10^5)(15 \\times 24 \\times 1.8) = 4.14 \\times 10^8\\text{ N}$; [1]",
+            "$F = mg\\cos 4.0^\\circ$ (do not award if $\\cos\\theta$ is omitted); [1]",
+            "$m = \\frac{4.14 \\times 10^8}{9.8\\cos 4^\\circ} \\approx 4.3 \\times 10^7\\text{ kg}$ (allow ECF); [1]"
+          ],
+          "examinerNotes": "Even though $\\cos 4.0^\\circ = 0.9976 \\approx 1$, the official markscheme explicitly refuses MP2 if you omit $\\cos\\theta$!"
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Identify",
+          "prompt": "Identify **one** assumption made in this maximum-mass estimation.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State a valid physical assumption",
+              "explanation": "Valid assumptions include: **the boat's weight is distributed evenly across all 15 airbags**, the airbags do not touch/interfere with each other, or negligible end-deformation of the cylindrical airbags.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Even weight/mass distribution across all 15 airbags **OR** airbags do not touch **OR** neglect deformation at the ends of airbags; [1 max]"
+          ],
+          "examinerNotes": "Uniform load sharing across all 15 airbags is the cleanest assumption to state."
+        },
+        {
+          "part": "(a)(iv)",
+          "commandTerm": "Outline",
+          "prompt": "When the boat rolls off an airbag at the top of the slope, the airbag expands adiabatically. Outline the change in internal energy of the gas inside the airbag.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the First Law of Thermodynamics for an adiabatic expansion",
+              "explanation": "In an adiabatic process, no heat enters or leaves ($Q = 0$). As the gas expands, it does positive work on the surroundings ($W > 0$), so by $\\Delta U = Q - W = -W$:"
+            },
+            {
+              "label": "Conclude change in internal energy",
+              "explanation": "The **internal energy $U$ decreases** (and the gas temperature $T$ decreases).",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "Internal energy $U$ decreases; [1]",
+            "$Q = 0$ so $\\Delta U = -W$ (gas does work expanding) **OR** adiabatic expansion causes temperature $T$ to decrease; [1]"
+          ],
+          "examinerNotes": "Remember: adiabatic expansion $\\Rightarrow W > 0, Q = 0 \\Rightarrow \\Delta U < 0$ (cools down)."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "A boat of mass $4.5 \\times 10^6\\text{ kg}$ is released from rest and travels $14\\text{ m}$ down the $4.0^\\circ$ slope in $8.0\\text{ s}$. Calculate its average acceleration.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use s = (1/2)at^2 from rest",
+              "explanation": "Solve for $a$ with $u = 0$, $s = 14\\text{ m}$, $t = 8.0\\text{ s}$:",
+              "math": "a = \\frac{2s}{t^2} = \\frac{2(14)}{8.0^2} = 0.4375\\text{ m s}^{-2} \\approx 0.44\\text{ m s}^{-2}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$a = \\frac{2(14)}{8.0^2} = 0.44\\text{ m s}^{-2}$; [1]"],
+          "examinerNotes": "Keep $0.4375\\text{ m s}^{-2}$ unrounded in your calculator for part (b)(ii)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show",
+          "prompt": "Show that the net resistive force acting on the boat is about $1.1\\text{ MN}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute down-slope weight component and net force",
+              "explanation": "Along the $4.0^\\circ$ slope:",
+              "math": "F_g = mg\\sin 4.0^\\circ = (4.5 \\times 10^6)(9.8)\\sin 4.0^\\circ = 3.08 \\times 10^6\\text{ N}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Subtract F_net = ma to find net resistive force",
+              "explanation": "With $F_{\\text{net}} = ma = (4.5 \\times 10^6)(0.4375) = 1.97 \\times 10^6\\text{ N}$:",
+              "math": "F_{\\text{res}} = F_g - F_{\\text{net}} = (3.08 - 1.97) \\times 10^6\\text{ N} = 1.11 \\times 10^6\\text{ N} = 1.11\\text{ MN} \\approx 1.1\\text{ MN}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$F_g = mg\\sin 4.0^\\circ = 3.08 \\times 10^6\\text{ N}$ OR $F_{\\text{net}} = ma = 1.97 \\times 10^6\\text{ N}$; [1]",
+            "$F_{\\text{res}} = 3.08 - 1.97 = 1.11\\text{ MN}$ (must show full substitution or $\\ge 3$ s.f. for MP2); [1]"
+          ],
+          "examinerNotes": "For 'Show that' marks, write out $1.11\\text{ MN}$ (3 s.f.) before rounding to $1.1\\text{ MN}$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Draw",
+          "prompt": "Draw a labelled free-body diagram for the boat while it is moving down the slope.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Draw and label all three forces from the centre of mass",
+              "explanation": "1. **Weight ($W$ or $mg$)** pointing **vertically downward** (do not label as '$g$' or 'gravity').\n2. **Normal reaction force ($F_N$ or $N$)** pointing **perpendicular to the slope** (up and slightly left).\n3. **Resistive / friction / drag force ($F_f$ or $F_d$)** pointing **up and parallel to the slope**, opposing motion.",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/a4-rigid-body/p11-fbd-answer.svg",
+                  "alt": "Free-body diagram showing weight vertically downward, normal force perpendicular to slope, and friction up the slope",
+                  "caption": "Free-body diagram for the boat moving down the 4.0° slope."
+                }
+              ],
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "$F_N$/Normal force perpendicular to slope **AND** $mg$/$W$/Weight vertically downwards (do not allow '$g$' or 'gravity'); [1]",
+            "$F_f$/$F_d$/Friction/drag opposing motion and parallel to the slope; [1]"
+          ],
+          "examinerNotes": "Never label weight as just '$g$' or 'gravity' — IB physics markschemes penalize this every year!"
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show",
+          "prompt": "The boat is instead moved on rigid cylindrical rods of diameter $1.80\\text{ m}$ with the same boat acceleration as before (travelling $14\\text{ m}$ in $8.0\\text{ s}$). Show that the angular displacement of a rod during the first $8.0\\text{ s}$ is about $8\\text{ rad}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Relate boat displacement to rolling rod centre displacement",
+              "explanation": "When a roller rolls without slipping on both the ground below and the boat above, the top of the roller moves at **twice** the speed of the roller's centre ($v_{\\text{boat}} = 2v_{\\text{rod}}$). Thus when the boat moves $14\\text{ m}$, the rod's centre moves $s_{\\text{rod}} = \\frac{14}{2} = 7.0\\text{ m}$."
+            },
+            {
+              "label": "Calculate angular displacement theta = s_rod / r",
+              "explanation": "With radius $r = 1.80 / 2 = 0.90\\text{ m}$:",
+              "math": "\\theta = \\frac{s_{\\text{rod}}}{r} = \\frac{7.0}{0.90} = 7.78\\text{ rad} \\approx 8\\text{ rad}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$\\theta = \\frac{s_{\\text{rod}}}{r} = \\frac{7.0}{0.90} = 7.78\\text{ rad}$ ($\\approx 8\\text{ rad}$); [1]"
+          ],
+          "examinerNotes": "Key rolling-roller insight: the top of a rolling cylinder moves at $2v_{\\text{cm}}$ relative to the ground, so the cylinder rolls half the distance the boat travels!"
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Outline",
+          "prompt": "Outline how **two** frictional forces lead to the angular acceleration of the rod.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the two opposing frictional forces",
+              "explanation": "Friction from the boat pushes the **top of the rod down the slope**, while static friction from the ramp pushes the **bottom of the rod up the slope** — the two frictional forces act in **opposite directions**.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Connect to net torque and angular acceleration",
+              "explanation": "Both forces act tangentially on opposite sides of the rod's axis, so their torques add in the **same rotational sense**, creating a **net/unbalanced torque** that produces angular acceleration ($\\alpha = \\tau_{\\text{net}}/I$).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Frictional forces on the top and bottom of the rod act in opposite directions; [1]",
+            "This produces a net/unbalanced torque (causing angular acceleration); [1]"
+          ],
+          "examinerNotes": "Two antiparallel forces acting at the top and bottom form a torque couple!"
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "During testing, a rod of diameter $1.80\\text{ m}$ is rotated about its central axis so point $P$ on its surface has linear speed $v = 2.0\\text{ m s}^{-1}$ (starting at $45^\\circ$ above the horizontal at $t = 0$). Calculate the angular velocity $\\omega$ of $P$.",
+          "marks": 1,
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/a4-rigid-body/p11-rod-circle.svg",
+              "alt": "Rotating rod cross-section of diameter 1.80 m with point P at 45 degrees above horizontal and speed 2.0 m s-1",
+              "caption": "Point P on the surface of the rotating rod at t = 0."
+            }
+          ],
+          "steps": [
+            {
+              "label": "Use omega = v / r",
+              "explanation": "With radius $r = D/2 = 0.90\\text{ m}$:",
+              "math": "\\omega = \\frac{v}{r} = \\frac{2.0}{0.90} = 2.22\\text{ rad s}^{-1}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\omega = \\frac{2.0}{0.90} = 2.22\\text{ rad s}^{-1}$; [1]"],
+          "examinerNotes": "Remember to divide diameter $1.80\\text{ m}$ by $2$ to get radius $0.90\\text{ m}$."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the time it takes for $P$ to travel from $45^\\circ$ above the horizontal to the top of the circle.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Divide angular displacement by angular velocity",
+              "explanation": "From $45^\\circ$ to $90^\\circ$ (top) is $\\Delta\\theta = 45^\\circ = \\frac{\\pi}{4}\\text{ rad}$ (one-eighth of a circle):",
+              "math": "t = \\frac{\\Delta\\theta}{\\omega} = \\frac{\\pi / 4}{2.222} = 0.353\\text{ s} \\approx 0.35\\text{ s}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$t = \\frac{\\pi / 4}{2.22} = 0.35\\text{ s}$ (accept $0.35\\text{–}0.36\\text{ s}$); [1]"],
+          "examinerNotes": "Equivalently, arc length is $\\frac{2\\pi r}{8}$, giving $t = \\frac{2\\pi(0.90)/8}{2.0} = 0.35\\text{ s}$."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "The vertical displacement of $P$ is modelled by $x = x_0\\sin(\\omega t + \\phi)$. Determine the vertical velocity of $P$ at $t = 3.0\\text{ s}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate x(t) and identify amplitude and phase",
+              "explanation": "Here $x_0 = r = 0.90\\text{ m}$, $\\phi = 45^\\circ = \\frac{\\pi}{4}\\text{ rad}$, and the vertical velocity is $v_y = \\omega x_0\\cos(\\omega t + \\phi)$.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Substitute t = 3.0 s (in radians!)",
+              "explanation": "Compute the angle in radians: $(2.222)(3.0) + \\frac{\\pi}{4} = 6.667 + 0.785 = 7.452\\text{ rad}$:",
+              "math": "v_y = (2.222)(0.90)\\cos\\left(2.222 \\times 3.0 + \\frac{\\pi}{4}\\right) = 2.0\\cos(7.452\\text{ rad}) = 0.78\\text{ m s}^{-1} \\quad (\\text{or } 0.79\\text{ m s}^{-1})",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Uses $v = \\omega x_0\\cos(\\omega t + \\phi)$ with $\\phi = \\frac{\\pi}{4}$; [1]",
+            "$v = (2.22)(0.90)\\cos\\left((2.22)(3.0) + \\frac{\\pi}{4}\\right) = 0.79\\text{ m s}^{-1}$ (or $0.78\\text{ m s}^{-1}$ with unrounded $\\omega$); [1]"
+          ],
+          "examinerNotes": "Make sure your calculator is in **RADIANS** mode whenever evaluating $\\cos(\\omega t + \\phi)$!"
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p2-3",
+      "label": "P2 Q3 (Nov 2025 TZ3 Q6) — Massive Pulley Atwood Machine & Angular Momentum",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 4,
+      "source": "IB Physics HL Paper 2 — Nov 2025 TZ3 (Q6)",
+      "subtopics": ["Torque & Rotational Dynamics", "Rotational Kinetic Energy", "Conservation of Angular Momentum"],
+      "context": "Two blocks of mass $m$ and $2m$ hang from a string passing over a pulley of mass $m$, radius $r$, and moment of inertia $I = \\frac{mr^2}{2}$ about its fixed axle. The string does not slip on the pulley.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p12-atwood-pulley.svg",
+          "alt": "Atwood machine with pulley of mass m and hanging blocks m and 2m",
+          "caption": "Massive pulley (mass m, radius r) with hanging blocks m and 2m."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show",
+          "prompt": "Show that the linear acceleration $a$ of the blocks is given by $a = \\frac{2g}{7}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write Newton's second law for both hanging blocks",
+              "explanation": "Let $T_1$ be the tension on the $2m$ side (accelerating downward) and $T_2$ on the $m$ side (accelerating upward):",
+              "math": "2mg - T_1 = 2ma \\qquad \\text{and} \\qquad T_2 - mg = ma",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Write rotational Newton's second law for the pulley",
+              "explanation": "With no slipping ($\\alpha = a/r$) and $I = \\frac{1}{2}mr^2$:",
+              "math": "(T_1 - T_2)r = I\\alpha = \\left(\\frac{mr^2}{2}\\right)\\left(\\frac{a}{r}\\right) \\Rightarrow T_1 - T_2 = \\frac{ma}{2}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Combine equations to eliminate tensions and solve for a",
+              "explanation": "Adding the two block equations gives $mg - (T_1 - T_2) = 3ma$. Substitute $T_1 - T_2 = \\frac{ma}{2}$:",
+              "math": "mg = 3ma + \\frac{1}{2}ma = \\frac{7}{2}ma \\Rightarrow a = \\frac{2g}{7}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "ALT 1 (Energy): $\\frac{1}{2}\\left(\\frac{mr^2}{2}\\right)\\omega^2 + \\frac{1}{2}mv^2 + \\frac{1}{2}(2m)v^2 = 2mgh - mgh$ [1]; $\\omega = v/r \\Rightarrow v^2 = \\frac{4gh}{7}$ [1]; $v^2 = 2ah \\Rightarrow a = \\frac{2g}{7}$ [1].",
+            "ALT 2 (System torque): $I_{\\text{sys}} = \\frac{1}{2}mr^2 + mr^2 + 2mr^2 = \\frac{7}{2}mr^2$ [1]; $\\tau = mgr = \\frac{7}{2}mr^2\\alpha$ [1]; $\\alpha = a/r \\Rightarrow a = \\frac{2g}{7}$ [1].",
+            "ALT 3 (Forces): $2mg - T_1 = 2ma$ and $T_2 - mg = ma$ [1]; $T_1 - T_2 = \\frac{ma}{2}$ [1]; combine $\\Rightarrow a = \\frac{2g}{7}$ [1]."
+          ],
+          "examinerNotes": "Notice how the pulley's rotational inertia adds an 'effective mass' of $I/r^2 = \\frac{1}{2}m$ to the denominator: $a = \\frac{(2m - m)g}{2m + m + m/2} = \\frac{2g}{7}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest whether the angular momentum of the pulley–blocks system is conserved.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check for net external torque",
+              "explanation": "**No** — angular momentum is **not conserved** because there is a **non-zero net external torque** from gravity ($\\tau_{\\text{ext}} = 2mgr - mgr = mgr \\neq 0$), giving the system angular acceleration.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "No, because there is a non-zero external torque on the system / the system has angular acceleration; [1]"
+          ],
+          "examinerNotes": "Angular momentum is conserved only when $\\tau_{\\text{ext}} = 0$."
+        }
+      ]
+    },
+    {
+      "id": "phys-a4-p2-4",
+      "label": "P2 Q4 (May 2026 TZB Q1) — Sliding Box Friction vs Rolling Sphere & Ring",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 8,
+      "source": "IB Physics HL Paper 2 — May 2026 TZB (Q1)",
+      "subtopics": ["Rotational Kinetic Energy", "Rolling Without Slipping", "Moment of Inertia"],
+      "context": "A box of mass $1.3\\text{ kg}$ is at the top of a $1.6\\text{ m}$ long ramp inclined at $25^\\circ$ to the horizontal.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a4-rigid-body/p16-box-ramp.svg",
+          "alt": "1.3 kg box at the top of a 1.6 m ramp inclined at 25 degrees",
+          "caption": "1.3 kg box at the top of a 1.6 m ramp inclined at 25°."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show",
+          "prompt": "Show that the gravitational potential energy of the box at the top of the ramp (relative to the bottom) is about $9\\text{ J}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Find vertical height h of the ramp",
+              "explanation": "Using trigonometry: $h = L\\sin 25^\\circ = 1.6\\sin 25^\\circ = 0.676\\text{ m}$."
+            },
+            {
+              "label": "Calculate E_p = mgh",
+              "explanation": "Substitute $m = 1.3\\text{ kg}$ and $g = 9.8\\text{ m s}^{-2}$:",
+              "math": "E_p = mgh = (1.3)(9.8)(1.6\\sin 25^\\circ) = 8.62\\text{ J} \\approx 9\\text{ J}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$E_p = (1.3)(9.8)(1.6\\sin 25^\\circ) = 8.62\\text{ J} \\approx 9\\text{ J}$ *(verified solution; May 2026 official MS not yet published)*; [1]"
+          ],
+          "examinerNotes": "Always show the unrounded value ($8.62\\text{ J}$) before rounding to $9\\text{ J}$ in a 'Show that' question."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "The box slides down the ramp from rest and reaches the bottom with speed $2.4\\text{ m s}^{-1}$. Calculate the kinetic energy of the box at the bottom of the ramp.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply E_k = (1/2)mv^2",
+              "explanation": "Substitute $m = 1.3\\text{ kg}$ and $v = 2.4\\text{ m s}^{-1}$:",
+              "math": "E_k = \\frac{1}{2}mv^2 = \\frac{1}{2}(1.3)(2.4)^2 = 3.74\\text{ J} \\approx 3.7\\text{ J}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$E_k = \\frac{1}{2}(1.3)(2.4)^2 = 3.74\\text{ J}$ ($3.7\\text{ J}$ to 2 s.f.) *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Keep $3.744\\text{ J}$ unrounded for part (b)(ii)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the coefficient of dynamic friction $\\mu_d$ between the ramp and the box.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find energy dissipated by friction and friction force",
+              "explanation": "Work done against friction equals the mechanical energy lost over the $1.6\\text{ m}$ ramp:",
+              "math": "W_f = E_p - E_k = 8.615 - 3.744 = 4.87\\text{ J} \\Rightarrow F_f = \\frac{W_f}{L} = \\frac{4.87}{1.6} = 3.04\\text{ N}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Divide by normal reaction force N = mg cos 25°",
+              "explanation": "With $N = (1.3)(9.8)\\cos 25^\\circ = 11.55\\text{ N}$:",
+              "math": "\\mu_d = \\frac{F_f}{N} = \\frac{3.04}{11.55} = 0.264 \\approx 0.26",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$F_f = \\frac{8.62 - 3.74}{1.6} = 3.04\\text{ N}$ (or via kinematics $a = v^2/(2L) = 1.80\\text{ m s}^{-2}$); [1]",
+            "$\\mu_d = \\frac{3.04}{(1.3)(9.8)\\cos 25^\\circ} = 0.26$ *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Don't forget $\\cos 25^\\circ$ in the normal force $N = mg\\cos 25^\\circ$ on an inclined plane!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "The box is replaced by a solid sphere of the same mass $M$ and radius $R$ ($I = \\frac{2}{5}MR^2$), which rolls down the ramp from rest without slipping. Calculate the linear speed of the sphere at the bottom of the ramp.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up energy conservation for rolling without slipping",
+              "explanation": "Static friction does zero work during pure rolling, so all gravitational PE becomes translational + rotational KE:",
+              "math": "Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Substitute I = (2/5)MR^2 and omega = v/R",
+              "explanation": "Combine the kinetic energy terms and cancel $M$:",
+              "math": "Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}\\left(\\frac{2}{5}MR^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\left(\\frac{1}{2} + \\frac{1}{5}\\right)Mv^2 = \\frac{7}{10}Mv^2",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Solve numerically for v",
+              "explanation": "Using $h = 1.6\\sin 25^\\circ = 0.6762\\text{ m}$ and $g = 9.8\\text{ m s}^{-2}$:",
+              "math": "v = \\sqrt{\\frac{10}{7}gh} = \\sqrt{\\frac{10}{7}(9.8)(0.6762)} = 3.08\\text{ m s}^{-1} \\approx 3.1\\text{ m s}^{-1}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}\\left(\\frac{2}{5}MR^2\\right)\\left(\\frac{v}{R}\\right)^2$; [1]",
+            "$\\frac{7}{10}v^2 = gh \\Rightarrow v = \\sqrt{\\frac{10}{7}gh}$; [1]",
+            "$v = 3.1\\text{ m s}^{-1}$ ($3.08\\text{ m s}^{-1}$) *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Both $M$ and $R$ cancel out completely — any solid sphere of any size or mass reaches the exact same speed at the bottom!"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Explain",
+          "prompt": "The solid sphere is replaced by a ring of the same mass and radius. Explain, without calculation, why the linear speed of the ring at the bottom will be lower than that of the sphere.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare moments of inertia and energy partitioning",
+              "explanation": "A ring has all its mass concentrated at the rim (further from the axis), giving it a **larger moment of inertia** ($I = MR^2 > \\frac{2}{5}MR^2$). Therefore, a **greater fraction of the initial gravitational potential energy is transferred into rotational kinetic energy**, leaving **less translational kinetic energy** and hence a **lower linear speed**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "The ring has a larger moment of inertia (mass distributed further from the axis), so a greater proportion of initial $E_p$ becomes rotational KE, leaving less translational KE and a lower linear speed *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Always connect larger $I \\rightarrow$ greater share of $E_{\\text{rot}} \\rightarrow$ smaller share of $E_{\\text{trans}} \\rightarrow$ lower $v$."
+        }
+      ]
+    }
+  ]
+}

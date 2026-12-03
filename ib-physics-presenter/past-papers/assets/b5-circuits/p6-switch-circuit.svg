@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Circuit with three 2 ohm resistors R1, R2, R3 and switch S">
+  <style>
+    .w { stroke: currentColor; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .res { stroke: #2563eb; stroke-width: 2.1; fill: none; }
+    .dot { fill: currentColor; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 600; }
+  </style>
+
+  <!-- Cell on top -->
+  <line class="w" x1="60" y1="45" x2="188" y2="45" />
+  <line class="w" x1="188" y1="28" x2="188" y2="62" />
+  <line class="w" x1="198" y1="36" x2="198" y2="54" stroke-width="3.5" />
+  <line class="w" x1="198" y1="45" x2="340" y2="45" />
+
+  <!-- Left wire down to parallel junction -->
+  <line class="w" x1="60" y1="45" x2="60" y2="145" />
+  <circle class="dot" cx="60" cy="145" r="3.5" />
+
+  <!-- R1 branch (top of parallel) -->
+  <polyline class="w" points="60,145 60,110 105,110" />
+  <rect class="res" x="105" y="98" width="52" height="24" rx="2" />
+  <polyline class="w" points="157,110 215,110 215,145" />
+  <text class="lbl" x="131" y="90" text-anchor="middle">R₁ = 2 Ω</text>
+
+  <!-- R3 + Switch S branch (bottom of parallel) -->
+  <polyline class="w" points="60,145 60,185 88,185" />
+  <circle class="dot" cx="88" cy="185" r="2.8" />
+  <line class="w" x1="88" y1="185" x2="112" y2="170" />
+  <circle class="dot" cx="114" cy="185" r="2.8" />
+  <text class="lbl" x="101" y="206" text-anchor="middle">S</text>
+  <line class="w" x1="114" y1="185" x2="136" y2="185" />
+  <rect class="res" x="136" y="173" width="52" height="24" rx="2" />
+  <polyline class="w" points="188,185 215,185 215,145" />
+  <text class="lbl" x="162" y="216" text-anchor="middle">R₃ = 2 Ω</text>
+
+  <!-- Series R2 -->
+  <circle class="dot" cx="215" cy="145" r="3.5" />
+  <line class="w" x1="215" y1="145" x2="245" y2="145" />
+  <rect class="res" x="245" y="133" width="52" height="24" rx="2" />
+  <text class="lbl" x="271" y="124" text-anchor="middle">R₂ = 2 Ω</text>
+  <polyline class="w" points="297,145 340,145 340,45" />
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Velocity versus time graph for colliding carts X and Y showing X dropping from 6 to -2 m s-1 and Y rising from 0 to 4 m s-1, crossing at 30 ms and 2 m s-1">
+  <style>
+    .grid { stroke: currentColor; stroke-opacity: 0.16; stroke-width: 1; }
+    .axis { stroke: currentColor; stroke-width: 2; fill: none; }
+    .xline { stroke: #2563eb; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+    .yline { stroke: #059669; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+    .num { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; }
+    .sup { font-size: 9px; }
+  </style>
+  <!-- x: 76..436 (360px for 0..60ms -> 6px/ms), y: 40..256 (v from 6 down to -2: 8 units -> 27px per 1 m/s; v=0 is at y=202) -->
+  <g class="grid">
+    <line x1="136" y1="40" x2="136" y2="256" /><line x1="196" y1="40" x2="196" y2="256" /><line x1="256" y1="40" x2="256" y2="256" />
+    <line x1="316" y1="40" x2="316" y2="256" /><line x1="376" y1="40" x2="376" y2="256" /><line x1="436" y1="40" x2="436" y2="256" />
+    <line x1="76" y1="40" x2="436" y2="40" /><line x1="76" y1="94" x2="436" y2="94" />
+    <line x1="76" y1="148" x2="436" y2="148" /><line x1="76" y1="256" x2="436" y2="256" />
+  </g>
+  <line class="axis" x1="76" y1="30" x2="76" y2="266" />
+  <line class="axis" x1="76" y1="202" x2="448" y2="202" />
+  <!-- Cart X: 6 (y=40) flat to 10ms (136), curves smoothly through (30ms=256, v=2=148) to -2 (y=256) at 50ms (376), flat to 60ms -->
+  <path class="xline" d="M 76 40 L 136 40 C 196 40, 224 92, 256 148 C 288 204, 316 256, 376 256 L 436 256" />
+  <!-- Cart Y: 0 (y=202) flat to 10ms (136), curves smoothly through (30ms=256, v=2=148) to 4 (y=94) at 50ms (376), flat to 60ms -->
+  <path class="yline" d="M 76 202 L 136 202 C 196 202, 224 176, 256 148 C 288 120, 316 94, 376 94 L 436 94" />
+  <circle cx="256" cy="148" r="3.5" fill="currentColor" />
+  <text class="lbl" x="108" y="34" style="fill:#2563eb;">Cart X</text>
+  <text class="lbl" x="394" y="86" style="fill:#059669;">Cart Y</text>
+  <text class="num" x="68" y="44" text-anchor="end">6</text>
+  <text class="num" x="68" y="98" text-anchor="end">4</text>
+  <text class="num" x="68" y="152" text-anchor="end">2</text>
+  <text class="num" x="68" y="206" text-anchor="end">0</text>
+  <text class="num" x="68" y="260" text-anchor="end">−2</text>
+  <text class="num" x="136" y="218" text-anchor="middle">10</text>
+  <text class="num" x="196" y="218" text-anchor="middle">20</text>
+  <text class="num" x="256" y="218" text-anchor="middle">30</text>
+  <text class="num" x="316" y="218" text-anchor="middle">40</text>
+  <text class="num" x="376" y="218" text-anchor="middle">50</text>
+  <text class="num" x="436" y="218" text-anchor="middle">60</text>
+  <text class="lbl" x="28" y="26">v / m s<tspan class="sup" dy="-5">−1</tspan></text>
+  <text class="lbl" x="448" y="196" text-anchor="end">t / ms</text>
+  <text class="num" x="256" y="286" text-anchor="middle">duration of collision = 40 ms (10 ms to 50 ms)</text>
+</svg>

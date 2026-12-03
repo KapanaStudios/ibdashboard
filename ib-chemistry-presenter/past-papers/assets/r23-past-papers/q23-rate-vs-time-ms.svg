@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="Rate versus time graph showing forward rate decreasing and reverse rate increasing until they become equal at equilibrium">
+  <style>
+    .axis { stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .fwd { stroke: #2563eb; stroke-width: 2.8; fill: none; stroke-linecap: round; }
+    .rev { stroke: #059669; stroke-width: 2.8; fill: none; stroke-linecap: round; }
+    .eq { stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
+    .note { fill: currentColor; opacity: 0.78; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; }
+  </style>
+
+  <!-- Axes -->
+  <polyline class="axis" points="86,28 86,232 436,232" />
+
+  <!-- Equilibrium onset marker -->
+  <line class="eq" x1="290" y1="132" x2="290" y2="232" />
+  <text class="note" x="290" y="248" text-anchor="middle">t<tspan dy="3" style="font-size:10px;">eq</tspan></text>
+
+  <!-- Forward rate: starts high, curves down to y=132 at x=290, then horizontal -->
+  <path class="fwd" d="M 86 52 C 122 108, 196 128, 290 132 L 408 132" />
+  <text class="lbl" x="172" y="92" style="fill:#2563eb;">forward</text>
+
+  <!-- Reverse rate: starts at (86,232), curves up to y=132 at x=290, merges horizontally -->
+  <path class="rev" d="M 86 232 C 118 164, 196 136, 290 132 L 408 132" />
+  <text class="lbl" x="172" y="182" style="fill:#059669;">reverse</text>
+
+  <!-- Equilibrium label -->
+  <text class="note" x="350" y="122" text-anchor="middle">rate<tspan dy="3" style="font-size:9.5px;">fwd</tspan><tspan dy="-3"> = rate</tspan><tspan dy="3" style="font-size:9.5px;">rev</tspan></text>
+
+  <!-- Axis titles -->
+  <text class="lbl" x="48" y="136" text-anchor="middle">Rate</text>
+  <text class="lbl" x="260" y="268" text-anchor="middle">Time</text>
+</svg>

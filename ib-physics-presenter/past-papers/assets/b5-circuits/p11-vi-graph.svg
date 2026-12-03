@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" aria-label="Graph of terminal potential difference V against current I from (3.0 A, 22.5 V) to (10.0 A, 17.2 V)">
+  <style>
+    .grid { stroke: currentColor; stroke-opacity: 0.14; stroke-width: 1; }
+    .grid-m { stroke: currentColor; stroke-opacity: 0.28; stroke-width: 1.2; }
+    .axis { stroke: currentColor; stroke-width: 2.1; fill: none; }
+    .line { stroke: #2563eb; stroke-width: 2.8; fill: none; }
+    .dash { stroke: #ef4444; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+    .pt { fill: #2563eb; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 600; }
+    .num { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; }
+  </style>
+
+  <!-- Plot: x=80..410 (330px for 0..11 A -> 30px/A), y=260..30 (230px for 15..25 V -> 23px/V) -->
+  <!-- Gridlines -->
+  <g class="grid">
+    <line x1="110" y1="30" x2="110" y2="260" /><line x1="170" y1="30" x2="170" y2="260" /><line x1="230" y1="30" x2="230" y2="260" /><line x1="290" y1="30" x2="290" y2="260" /><line x1="350" y1="30" x2="350" y2="260" /><line x1="410" y1="30" x2="410" y2="260" />
+    <line x1="80" y1="237" x2="410" y2="237" /><line x1="80" y1="191" x2="410" y2="191" /><line x1="80" y1="145" x2="410" y2="145" /><line x1="80" y1="99" x2="410" y2="99" /><line x1="80" y1="53" x2="410" y2="53" />
+  </g>
+  <g class="grid-m">
+    <line x1="140" y1="30" x2="140" y2="260" /><line x1="200" y1="30" x2="200" y2="260" /><line x1="260" y1="30" x2="260" y2="260" /><line x1="320" y1="30" x2="320" y2="260" /><line x1="380" y1="30" x2="380" y2="260" />
+    <line x1="80" y1="214" x2="410" y2="214" /><line x1="80" y1="168" x2="410" y2="168" /><line x1="80" y1="122" x2="410" y2="122" /><line x1="80" y1="76" x2="410" y2="76" /><line x1="80" y1="30" x2="410" y2="30" />
+  </g>
+
+  <polyline class="axis" points="80,22 80,260 418,260" />
+
+  <!-- Extrapolated y-intercept at (0, 24.77) -> y = 260 - (24.77-15)*23 = 35.3 -->
+  <line class="dash" x1="80" y1="35.3" x2="170" y2="87.5" />
+  <!-- Solid data line from (3.0, 22.5) to (10.0, 17.2) -->
+  <!-- x=80+3*30=170, y=260-7.5*23=87.5; x=80+10*30=380, y=260-2.2*23=209.4 -->
+  <line class="line" x1="170" y1="87.5" x2="380" y2="209.4" />
+  <circle class="pt" cx="170" cy="87.5" r="4" />
+  <circle class="pt" cx="380" cy="209.4" r="4" />
+
+  <!-- Ticks -->
+  <text class="num" x="72" y="264" text-anchor="end">15</text>
+  <text class="num" x="72" y="218" text-anchor="end">17</text>
+  <text class="num" x="72" y="172" text-anchor="end">19</text>
+  <text class="num" x="72" y="126" text-anchor="end">21</text>
+  <text class="num" x="72" y="80" text-anchor="end">23</text>
+  <text class="num" x="72" y="34" text-anchor="end">25</text>
+
+  <text class="num" x="80" y="278" text-anchor="middle">0</text>
+  <text class="num" x="140" y="278" text-anchor="middle">2</text>
+  <text class="num" x="200" y="278" text-anchor="middle">4</text>
+  <text class="num" x="260" y="278" text-anchor="middle">6</text>
+  <text class="num" x="320" y="278" text-anchor="middle">8</text>
+  <text class="num" x="380" y="278" text-anchor="middle">10</text>
+
+  <text class="lbl" x="28" y="145" text-anchor="middle" transform="rotate(-90 28 145)">V / V</text>
+  <text class="lbl" x="245" y="302" text-anchor="middle">I / A</text>
+</svg>

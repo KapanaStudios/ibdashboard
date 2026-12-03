@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB Physics HL — Lesson &amp; Past Paper Library</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f8;
+      --border: #dde2ee;
+      --border-strong: #c5cde0;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #2563eb;
+      --accent-bg: #eff6ff;
+      --accent-border: #bfdbfe;
+      --hl: #059669;
+      --hl-bg: #ecfdf5;
+      --hl-border: #a7f3d0;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --solid: #7c3aed;
+      --solid-bg: #f5f3ff;
+      --solid-border: #ddd6fe;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1a2234;
+      --border: #263147;
+      --border-strong: #374563;
+      --text: #f3f4f6;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --accent: #60a5fa;
+      --accent-bg: rgba(37, 99, 235, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --hl: #34d399;
+      --hl-bg: rgba(5, 150, 105, 0.16);
+      --hl-border: rgba(52, 211, 153, 0.35);
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --solid: #a78bfa;
+      --solid-bg: rgba(124, 58, 237, 0.16);
+      --solid-border: rgba(167, 139, 250, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 24px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14.5px; margin: 0; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .pp-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pp-banner h2 { margin: 0 0 4px; font-size: 18px; }
+    .pp-banner p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .pp-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-action:hover { border-color: var(--accent); }
+    .btn-action.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-action.primary:hover { filter: brightness(1.08); }
+
+    .how-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 13px 17px;
+      margin-bottom: 26px;
+      font-size: 13.5px;
+    }
+    .how-box strong { color: var(--blue); }
+
+    /* Theme Rows (Netflix-style horizontal topic shelves) */
+    .theme-row { margin-bottom: 30px; }
+    .theme-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .theme-title { font-size: 18px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+    .theme-count { font-size: 12.5px; color: var(--subtle); font-weight: 600; }
+    .topic-shelf {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .topic-shelf::-webkit-scrollbar { height: 7px; }
+    .topic-shelf::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    .topic-shelf::-webkit-scrollbar-track { background: transparent; }
+
+    .topic-card {
+      flex: 0 0 258px;
+      scroll-snap-align: start;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .topic-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .topic-card:active { transform: translateY(0); }
+    .topic-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .topic-card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .topic-card-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topic-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Topic Detail View */
+    .detail-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .back-themes-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .back-themes-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .detail-header h2 { margin: 4px 0 2px; font-size: 22px; letter-spacing: -0.01em; }
+    .detail-theme-sub { font-size: 13px; color: var(--subtle); font-weight: 600; }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .lesson-card.pp-card {
+      border-top: 3px solid var(--solid);
+    }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .pill.accent { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+    .pill.hl { background: var(--hl-bg); color: var(--hl); border-color: var(--hl-border); }
+    .pill.solid { background: var(--solid-bg); color: var(--solid); border-color: var(--solid-border); }
+    .pill.easy { background: var(--hl-bg); color: var(--hl); border-color: transparent; }
+    .pill.medium { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .pill.hard { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+    .lesson-card h3 { margin: 0; font-size: 17px; line-height: 1.3; }
+    .lesson-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .meta-row { font-size: 12px; color: var(--subtle); display: flex; gap: 12px; flex-wrap: wrap; }
+    .launch-btn {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 14px;
+      border-radius: 9px;
+    }
+    .launch-btn.pp-btn { background: var(--solid); }
+    .launch-btn:hover { filter: brightness(1.08); }
+    .linked-banner {
+      font-size: 12px;
+      color: var(--solid);
+      background: var(--solid-bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div id="hub-back-wrap" style="margin-bottom:10px;display:none;">
+          <a href="/" class="pill accent" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;font-size:12px;">← All Classes &amp; Daily Calendar</a>
+        </div>
+        <h1>🔭 IB Physics HL — Topic Library &amp; Past Papers</h1>
+        <p class="sub">Interactive slide decks and step-by-step IB past paper question banks organized by topic.</p>
+      </div>
+      <div class="pills">
+        <span class="pill hl">Topic-Linked Ready</span>
+        <button type="button" class="theme-btn" id="btn-theme">🌙 Dark</button>
+      </div>
+    </header>
+
+    <section class="pp-banner" id="pp-banner">
+      <div>
+        <h2>📝 IB Physics HL Past Paper Question Bank</h2>
+        <p id="pp-banner-sub">Loading past paper bank...</p>
+      </div>
+      <div class="pp-banner-actions" id="pp-banner-actions"></div>
+    </section>
+
+    <div class="how-box">
+      <strong>Add lessons or past papers anytime:</strong> Attach any IB Physics HL Lesson PDF or Past Paper PDF (+ markscheme) in an Antigravity chat.
+      Items sharing the same IB topic code (e.g. <code>E.5</code>, <code>A.2</code>) are automatically grouped together here.
+    </div>
+
+    <main id="library-root">Loading topics...</main>
+  </div>
+
+  <script>
+    const CLASS_SLUG = 'physics';
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
+    function applyTheme(t) {
+      theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('ib-hub-theme', t);
+      document.getElementById('btn-theme').textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+    document.getElementById('btn-theme').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+    applyTheme(theme);
+
+    if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+      const wrap = document.getElementById('hub-back-wrap');
+      if (wrap) wrap.style.display = 'block';
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function launchRandom(topicCode) {
+      const params = new URLSearchParams({ class: CLASS_SLUG });
+      if (topicCode) params.set('topic', topicCode);
+      const res = await fetch(`/api/past-papers/random?${params.toString()}`);
+      if (res.ok) {
+        const d = await res.json();
+        if (d.url) window.location.href = d.url;
+      }
+    }
+
+    const THEME_ORDER = ['A', 'B', 'C', 'D', 'E'];
+    const THEME_NAMES = {
+      A: 'Theme A: Space, Time and Motion',
+      B: 'Theme B: The Particulate Nature of Matter',
+      C: 'Theme C: Wave Behaviour',
+      D: 'Theme D: Fields',
+      E: 'Theme E: Nuclear and Quantum Physics'
+    };
+
+    function getThemeInfo(topic) {
+      const code = String(topic.topicCode || '').trim().toUpperCase();
+      const prefix = code.charAt(0);
+      if (THEME_NAMES[prefix]) {
+        return {
+          key: prefix,
+          order: THEME_ORDER.indexOf(prefix),
+          title: topic.theme || THEME_NAMES[prefix]
+        };
+      }
+      const rawTheme = String(topic.theme || '').trim();
+      const match = rawTheme.match(/^Theme\s+([A-E])\b/i);
+      if (match) {
+        const k = match[1].toUpperCase();
+        return { key: k, order: THEME_ORDER.indexOf(k), title: rawTheme };
+      }
+      return {
+        key: rawTheme || 'Other',
+        order: 99,
+        title: rawTheme || 'Other Topics'
+      };
+    }
+
+    function getHashTopic() {
+      const h = window.location.hash || '';
+      const m = h.match(/^#topic=(.+)$/);
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+
+    Promise.all([
+      fetch('lessons/manifest.json').then((r) => (r.ok ? r.json() : { topics: [] })).catch(() => ({ topics: [] })),
+      fetch('past-papers/manifest.json').then((r) => (r.ok ? r.json() : { topics: [], totalQuestions: 0, totalMarks: 0 })).catch(() => ({ topics: [], totalQuestions: 0, totalMarks: 0 })),
+      fetch('/api/progress').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([lessonManifest, ppManifest, prog]) => {
+      const solvedMap = (prog && prog.solvedQuestions && prog.solvedQuestions[CLASS_SLUG]) || {};
+      const totalQ = ppManifest.totalQuestions || 0;
+      const totalM = ppManifest.totalMarks || 0;
+      const solvedTotal = (ppManifest.topics || []).reduce(
+        (acc, t) => acc + (t.questions || []).filter((q) => solvedMap[q.id]).length,
+        0
+      );
+
+      const subEl = document.getElementById('pp-banner-sub');
+      const actEl = document.getElementById('pp-banner-actions');
+      if (totalQ > 0) {
+        subEl.textContent = `${totalQ} structured questions (${totalM} marks) across ${(ppManifest.topics || []).length} topic(s) · ${solvedTotal} / ${totalQ} solved`;
+        actEl.innerHTML = `
+          <a class="btn-action primary" href="/past-papers/?class=${CLASS_SLUG}">Open Full Bank →</a>
+          <button type="button" class="btn-action" id="btn-rand-all">🎲 Random Question</button>
+        `;
+        document.getElementById('btn-rand-all').addEventListener('click', () => launchRandom(''));
+      } else {
+        subEl.textContent = 'No Physics past paper questions added yet. Attach a Physics past paper PDF in chat to unlock your bank & daily Physics questions.';
+        actEl.innerHTML = `<a class="btn-action" href="/past-papers/?class=${CLASS_SLUG}">View Empty Bank</a>`;
+      }
+
+      const merged = new Map();
+      (lessonManifest.topics || []).forEach((t) => {
+        merged.set(t.topicCode, {
+          topicCode: t.topicCode,
+          topicTitle: t.topicTitle,
+          theme: t.theme || '',
+          lessons: t.lessons || [],
+          pastPaperTopic: null
+        });
+      });
+      (ppManifest.topics || []).forEach((pt) => {
+        if (!merged.has(pt.topicCode)) {
+          merged.set(pt.topicCode, {
+            topicCode: pt.topicCode,
+            topicTitle: pt.topicTitle,
+            theme: pt.theme || '',
+            lessons: [],
+            pastPaperTopic: pt
+          });
+        } else {
+          const existing = merged.get(pt.topicCode);
+          existing.pastPaperTopic = pt;
+          if (!existing.theme && pt.theme) existing.theme = pt.theme;
+        }
+      });
+
+      const topics = Array.from(merged.values()).sort((a, b) =>
+        a.topicCode.localeCompare(b.topicCode, undefined, { numeric: true })
+      );
+      const root = document.getElementById('library-root');
+      if (!topics.length) {
+        root.innerHTML = '<p>No lessons or past papers added yet.</p>';
+        return;
+      }
+
+      const topicByCode = new Map(topics.map((t) => [t.topicCode, t]));
+
+      function renderThemeRows() {
+        const groups = new Map();
+        topics.forEach((topic) => {
+          const info = getThemeInfo(topic);
+          if (!groups.has(info.key)) {
+            groups.set(info.key, { ...info, topics: [] });
+          }
+          groups.get(info.key).topics.push(topic);
+        });
+
+        const sortedGroups = Array.from(groups.values()).sort((a, b) =>
+          a.order !== b.order ? a.order - b.order : a.title.localeCompare(b.title)
+        );
+
+        root.innerHTML = sortedGroups
+          .map((g) => {
+            const cardsHtml = g.topics
+              .map((topic) => {
+                const lessonCount = topic.lessons.length;
+                const pt = topic.pastPaperTopic;
+                const qCount = pt ? pt.questionCount || 0 : 0;
+                const solvedInTopic = pt ? (pt.questions || []).filter((q) => solvedMap[q.id]).length : 0;
+
+                const counts = [];
+                if (lessonCount > 0) {
+                  counts.push(`<span class="pill accent">${lessonCount} ${lessonCount === 1 ? 'Lesson' : 'Lessons'}</span>`);
+                }
+                if (qCount > 0) {
+                  counts.push(`<span class="pill solid">${qCount} Past Paper ${qCount === 1 ? 'Q' : 'Qs'}</span>`);
+                }
+
+                const progressBadge = qCount > 0
+                  ? `<span class="pill hl">${solvedInTopic} / ${qCount} solved</span>`
+                  : '';
+
+                return `
+                  <button type="button" class="topic-card" data-topic="${esc(topic.topicCode)}">
+                    <div class="pills">
+                      <span class="pill accent">${esc(topic.topicCode)}</span>
+                      ${progressBadge}
+                    </div>
+                    <h3 class="topic-card-title">${esc(topic.topicTitle)}</h3>
+                    <div class="topic-card-counts">${counts.join('')}</div>
+                    <div class="topic-card-footer">
+                      <span>Open Topic</span>
+                      <span>→</span>
+                    </div>
+                  </button>
+                `;
+              })
+              .join('');
+
+            return `
+              <section class="theme-row">
+                <div class="theme-head">
+                  <h2 class="theme-title">${esc(g.title)}</h2>
+                  <span class="theme-count">${g.topics.length} ${g.topics.length === 1 ? 'topic' : 'topics'}</span>
+                </div>
+                <div class="topic-shelf">${cardsHtml}</div>
+              </section>
+            `;
+          })
+          .join('');
+
+        root.querySelectorAll('.topic-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-topic');
+            if (code) window.location.hash = `topic=${encodeURIComponent(code)}`;
+          });
+        });
+      }
+
+      function renderTopicDetail(topic) {
+        const info = getThemeInfo(topic);
+        const cards = [];
+
+        topic.lessons.forEach((l) => {
+          const conceptPills = (l.concepts || [])
+            .slice(0, 4)
+            .map((c) => `<span class="pill">${esc(c)}</span>`)
+            .join('');
+          const links =
+            topic.lessons.length > 1
+              ? `<div class="linked-banner">Linked in ${esc(topic.topicCode)} unit sequence (${topic.lessons.length} PDFs)</div>`
+              : `<div class="linked-banner">Ready to link with future ${esc(topic.topicCode)} lessons</div>`;
+          cards.push(`
+            <article class="lesson-card">
+              <div class="pills">
+                <span class="pill accent">${esc(l.topicCode)} · Lesson ${esc(l.lessonNumber)}</span>
+                <span class="pill hl">${esc(l.level)}</span>
+              </div>
+              <h3>${esc(l.title)}</h3>
+              <p>${esc(l.goal || '')}</p>
+              <div class="meta-row">
+                <span>${l.slideCounts.total} slides</span>
+                <span>${l.slideCounts.learn} Learn · ${l.slideCounts.check} Check · ${l.slideCounts.solidify} Final</span>
+                <span>✨ ${l.generatedSlides} Generated HL</span>
+              </div>
+              <div class="pills">${conceptPills}</div>
+              ${links}
+              <a class="launch-btn" href="dist/${esc(l.id)}.html">Open Presentation →</a>
+            </article>
+          `);
+        });
+
+        if (topic.pastPaperTopic) {
+          const pt = topic.pastPaperTopic;
+          const dc = pt.difficultyCounts || {};
+          const tc = pt.typeCounts || {};
+          const solvedInTopic = (pt.questions || []).filter((q) => solvedMap[q.id]).length;
+          const diffPills = [
+            tc.structured ? `<span class="pill">${tc.structured} Paper 2</span>` : '',
+            tc.mcq ? `<span class="pill solid">${tc.mcq} Paper 1 (MCQ)</span>` : '',
+            dc.easy ? `<span class="pill easy">${dc.easy} Easy</span>` : '',
+            dc.medium ? `<span class="pill medium">${dc.medium} Medium</span>` : '',
+            dc.hard ? `<span class="pill hard">${dc.hard} Hard</span>` : ''
+          ].filter(Boolean).join('');
+
+          const hasBoth = tc.structured > 0 && tc.mcq > 0;
+          const actionLinks = hasBoth
+            ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+                <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${CLASS_SLUG}&topic=${encodeURIComponent(pt.topicCode)}&type=structured">Paper 2 (${tc.structured}) →</a>
+                <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${CLASS_SLUG}&topic=${encodeURIComponent(pt.topicCode)}&type=mcq">Paper 1 MCQ (${tc.mcq}) →</a>
+              </div>`
+            : `<a class="launch-btn pp-btn" href="/past-papers/?class=${CLASS_SLUG}&topic=${encodeURIComponent(pt.topicCode)}">Practice ${esc(pt.topicCode)} Past Papers →</a>`;
+
+          cards.push(`
+            <article class="lesson-card pp-card">
+              <div class="pills">
+                <span class="pill solid">📝 Past Paper Bank · ${esc(pt.topicCode)}</span>
+                <span class="pill hl">${solvedInTopic} / ${pt.questionCount} solved</span>
+              </div>
+              <h3>${esc(pt.topicTitle)} — Exam Questions</h3>
+              <p>Interactive Paper 2 structured questions and Paper 1 MCQs with revealable steps, graphs, and official IB markscheme notes.</p>
+              <div class="meta-row">
+                <span>${pt.questionCount} questions</span>
+                <span>${pt.totalMarks} total marks</span>
+              </div>
+              <div class="pills">${diffPills}</div>
+              ${actionLinks}
+            </article>
+          `);
+        }
+
+        const pt = topic.pastPaperTopic;
+        const solvedInTopic = pt ? (pt.questions || []).filter((q) => solvedMap[q.id]).length : 0;
+        const randTopicBtn = pt && pt.questionCount > 0
+          ? `<button type="button" class="btn-action" id="btn-rand-topic">🎲 Random ${esc(topic.topicCode)} Q</button>`
+          : '';
+
+        root.innerHTML = `
+          <div class="detail-bar">
+            <button type="button" class="back-themes-btn" id="btn-back-themes">← All Themes</button>
+            ${randTopicBtn}
+          </div>
+          <div class="detail-header">
+            <div>
+              <div class="pills" style="margin-bottom:6px;">
+                <span class="pill accent">${esc(topic.topicCode)}</span>
+                ${topic.lessons.length ? `<span class="pill">${topic.lessons.length} ${topic.lessons.length === 1 ? 'Lesson' : 'Lessons'}</span>` : ''}
+                ${pt ? `<span class="pill solid">${pt.questionCount} Past Paper Qs</span>` : ''}
+                ${pt ? `<span class="pill hl">${solvedInTopic} / ${pt.questionCount} solved</span>` : ''}
+              </div>
+              <h2>${esc(topic.topicCode)} — ${esc(topic.topicTitle)}</h2>
+              <div class="detail-theme-sub">${esc(info.title)}</div>
+            </div>
+          </div>
+          <div class="lesson-grid">${cards.join('')}</div>
+        `;
+
+        document.getElementById('btn-back-themes').addEventListener('click', () => {
+          history.pushState(null, '', window.location.pathname + window.location.search);
+          renderView();
+        });
+        const randBtn = document.getElementById('btn-rand-topic');
+        if (randBtn) {
+          randBtn.addEventListener('click', () => launchRandom(topic.topicCode));
+        }
+      }
+
+      function renderView() {
+        const code = getHashTopic();
+        if (code && topicByCode.has(code)) {
+          renderTopicDetail(topicByCode.get(code));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          renderThemeRows();
+        }
+      }
+
+      window.addEventListener('hashchange', renderView);
+      renderView();
+    });
+  </script>
+</body>
+</html>

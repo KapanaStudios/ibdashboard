@@ -1,0 +1,6 @@
+# IB Dashboard — Deferred To-Do List
+
+- [ ] **Backfill Question Tags (`subtopics`)**: Go through older Physics HL and Chemistry HL past paper JSON packs and add comprehensive, consistent concept tags (e.g., `circular motion`, `single-slit diffraction`, `rate law`) so tag-based search covers every historical question.
+- [ ] **Minimalist Architecture Refactor**: Streamline the overall IB Dashboard layout, CSS, and navigation across the Hub and class libraries for a cleaner, more minimalist aesthetic.
+- [ ] **Remove Meta/Onboarding Notes**: Remove remaining helper/onboarding blurbs from UI pages (such as *"Attach any new Lesson PDF in an Antigravity chat..."* on `index.html` and similar notes in class libraries/empty states).
+- [ ] **In-Viewer IB Data Booklet**: Add a quick-access **IB Data Booklet** modal/drawer inside the Past Paper Viewer (`/past-papers/`) containing official formulae, physical/chemical constants, unit conversions, and statistical tables per subject.

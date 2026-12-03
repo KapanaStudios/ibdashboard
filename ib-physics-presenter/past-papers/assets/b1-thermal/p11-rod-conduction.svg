@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Insulated copper rod between reservoirs X and Y, and four graphs A, B, C, D of heat transfer rate versus diameter d">
+  <style>
+    .res { fill: currentColor; fill-opacity: 0.1; stroke: currentColor; stroke-width: 1.8; }
+    .rod { fill: #f59e0b; fill-opacity: 0.35; stroke: #d97706; stroke-width: 1.8; }
+    .ins { fill: currentColor; fill-opacity: 0.18; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 3,2; }
+    .axis { stroke: currentColor; stroke-width: 1.6; fill: none; }
+    .curve { stroke: #2563eb; stroke-width: 2.3; fill: none; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 600; }
+    .sub { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; }
+  </style>
+  <!-- Top setup: X - insulated copper rod - Y -->
+  <rect class="res" x="65" y="20" width="60" height="58" rx="4" />
+  <text class="lbl" x="95" y="45" text-anchor="middle">X</text>
+  <text class="sub" x="95" y="64" text-anchor="middle">T_X</text>
+
+  <rect class="ins" x="125" y="28" width="210" height="42" />
+  <rect class="rod" x="125" y="38" width="210" height="22" />
+  <text class="sub" x="230" y="53" text-anchor="middle">Copper rod (diameter d)</text>
+
+  <rect class="res" x="335" y="20" width="60" height="58" rx="4" />
+  <text class="lbl" x="365" y="45" text-anchor="middle">Y</text>
+  <text class="sub" x="365" y="64" text-anchor="middle">T_Y</text>
+
+  <!-- Four graph options A, B, C, D -->
+  <!-- Graph A: horizontal -->
+  <g transform="translate(20, 105)">
+    <text class="lbl" x="5" y="14">A</text>
+    <polyline class="axis" points="25,10 25,80 95,80" />
+    <line class="curve" x1="25" y1="42" x2="90" y2="42" />
+    <text class="sub" x="15" y="18" text-anchor="end">ΔQ/Δt</text>
+    <text class="sub" x="60" y="95" text-anchor="middle">d</text>
+  </g>
+  <!-- Graph B: concave down -->
+  <g transform="translate(130, 105)">
+    <text class="lbl" x="5" y="14">B</text>
+    <polyline class="axis" points="25,10 25,80 95,80" />
+    <path class="curve" d="M 25,80 Q 45,30 90,22" />
+    <text class="sub" x="60" y="95" text-anchor="middle">d</text>
+  </g>
+  <!-- Graph C: linear -->
+  <g transform="translate(240, 105)">
+    <text class="lbl" x="5" y="14">C</text>
+    <polyline class="axis" points="25,10 25,80 95,80" />
+    <line class="curve" x1="25" y1="80" x2="90" y2="20" />
+    <text class="sub" x="60" y="95" text-anchor="middle">d</text>
+  </g>
+  <!-- Graph D: parabola -->
+  <g transform="translate(350, 105)">
+    <text class="lbl" x="5" y="14">D</text>
+    <polyline class="axis" points="25,10 25,80 95,80" />
+    <path class="curve" d="M 25,80 Q 65,75 90,18" />
+    <text class="sub" x="60" y="95" text-anchor="middle">d</text>
+  </g>
+</svg>

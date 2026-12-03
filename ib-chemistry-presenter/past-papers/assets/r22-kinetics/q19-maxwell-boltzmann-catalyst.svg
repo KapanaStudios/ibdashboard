@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Maxwell-Boltzmann distribution curve showing catalysed and uncatalysed activation energies">
+  <defs>
+    <marker id="arrow19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <style>
+    .axis { stroke: currentColor; stroke-width: 2; fill: none; }
+    .curve { stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: currentColor; font-size: 14px; font-weight: 600; }
+    .sub { font-size: 10.5px; }
+    .note { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 600; }
+  </style>
+
+  <!-- Axes -->
+  <line x1="92" y1="305" x2="92" y2="34" class="axis" marker-end="url(#arrow19)"/>
+  <line x1="92" y1="305" x2="598" y2="305" class="axis" marker-end="url(#arrow19)"/>
+
+  <!-- Origin label -->
+  <text x="80" y="322" class="label" text-anchor="end">0</text>
+
+  <!-- Shaded area under curve for E >= Ea (catalysed) and E >= Ea (uncatalysed) -->
+  <!-- Curve path points: (92,305) -> peak ~(215,82) -> (375,232) -> (450,275) -> (575,299) -->
+  <path d="M 375 305 L 375 232 C 402 252 426 266 450 275 L 450 305 Z" fill="#10b981" fill-opacity="0.28"/>
+  <path d="M 450 305 L 450 275 C 492 289 535 296 578 300 L 578 305 Z" fill="#3b82f6" fill-opacity="0.34"/>
+
+  <!-- Maxwell-Boltzmann curve -->
+  <path d="M 92 305
+           C 118 282, 146 156, 178 102
+           C 194 76, 214 70, 236 86
+           C 272 114, 318 188, 375 232
+           C 402 252, 426 266, 450 275
+           C 492 289, 535 296, 578 300"
+        class="curve"/>
+
+  <!-- Vertical activation energy markers -->
+  <line x1="375" y1="305" x2="375" y2="232" stroke="#10b981" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <line x1="450" y1="305" x2="450" y2="275" stroke="#3b82f6" stroke-width="2.4" stroke-dasharray="5,3"/>
+
+  <!-- Pointer lines and labels for Ea -->
+  <line x1="375" y1="228" x2="375" y2="145" stroke="#10b981" stroke-width="1.6"/>
+  <circle cx="375" cy="232" r="3.5" fill="#10b981"/>
+  <text x="375" y="135" class="note" fill="#10b981" text-anchor="middle">E<tspan class="sub" dy="3">a</tspan><tspan dy="-3"> (catalysed)</tspan></text>
+
+  <line x1="450" y1="271" x2="490" y2="205" stroke="#3b82f6" stroke-width="1.6"/>
+  <circle cx="450" cy="275" r="3.5" fill="#3b82f6"/>
+  <text x="498" y="198" class="note" fill="#3b82f6" text-anchor="middle">E<tspan class="sub" dy="3">a</tspan><tspan dy="-3"> (uncatalysed)</tspan></text>
+
+  <!-- Annotation box -->
+  <rect x="335" y="42" width="250" height="58" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="348" y="64" class="note" fill="#10b981">● Larger shaded area ≥ E<tspan class="sub" dy="2">a</tspan><tspan dy="-2"> (cat.)</tspan></text>
+  <text x="348" y="86" class="note" fill="currentColor" opacity="0.85">Curve itself is unchanged at same T</text>
+
+  <!-- Axis Labels -->
+  <text x="350" y="344" class="label" text-anchor="middle">Kinetic energy</text>
+  <text x="28" y="165" class="label" text-anchor="middle" transform="rotate(-90 28 165)">Probability / fraction of particles</text>
+  <text x="48" y="165" class="note" fill="currentColor" opacity="0.75" text-anchor="middle" transform="rotate(-90 48 165)">(with that kinetic energy)</text>
+</svg>

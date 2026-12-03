@@ -1,0 +1,936 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "r22-13-arrhenius-factor",
+    "title": "The Arrhenius Factor, A",
+    "subtitle": "Connecting collision frequency, molecular orientation, activation energy, and experimental rate-constant graphs",
+    "theme": "Reactivity 2: How much, how fast and how far?",
+    "topicCode": "R2.2",
+    "topicTitle": "How fast? The rate of chemical change",
+    "lessonNumber": 13,
+    "level": "HL",
+    "estimatedMinutes": 75,
+    "sourcePdf": "Reactivity 2.2.13: The Arrhenius factor, A (HL)"
+  },
+  "topicGraph": {
+    "concepts": [
+      "arrhenius-equation",
+      "arrhenius-factor-A",
+      "steric-orientation",
+      "boltzmann-energy-fraction",
+      "arrhenius-linear-plot",
+      "activation-energy-from-gradient"
+    ],
+    "prerequisites": [
+      "collision-theory",
+      "maxwell-boltzmann-distribution",
+      "rate-constant-and-order",
+      "activation-energy"
+    ],
+    "nextTopics": [
+      "two-temperature-arrhenius",
+      "reaction-mechanisms-and-catalysis"
+    ]
+  },
+  "learningGoals": {
+    "goal": "Interpret the physical meaning of the Arrhenius factor A and determine both activation energy Ea and A quantitatively from single-point and graphical kinetic data.",
+    "successCriteria": [
+      "Explain how the Arrhenius equation splits k into collision geometry/frequency (A) and the energy fraction (e^(−Ea/RT)).",
+      "Predict how molecular shape, symmetry, and overall reaction order affect the magnitude and units of A.",
+      "Calculate A from a single rate constant k (converting Ea from kJ mol⁻¹ to J mol⁻¹ first).",
+      "Plot and analyse ln k against 1/T to extract Ea from the gradient and A algebraically from c = y − mx (never reading a false y-intercept)."
+    ]
+  },
+  "dataBooklet": [
+    {
+      "category": "R2.2 (HL)",
+      "label": "Arrhenius equation (exponential form)",
+      "formula": "$$k = A\\,e^{-E_a / R\\,T}$$",
+      "notes": "$E_a$ in $\\text{J mol}^{-1}$, $T$ in $\\text{K}$, $A$ has the same units as $k$."
+    },
+    {
+      "category": "R2.2 (HL)",
+      "label": "Arrhenius equation (linear form)",
+      "formula": "$$\\ln k = -\\frac{E_a}{R} \\times \\frac{1}{T} + \\ln A$$",
+      "notes": "Straight line $y = m x + c$ with gradient $m = -E_a / R$ and $y$-intercept $c = \\ln A$ at $1/T = 0$."
+    },
+    {
+      "category": "R2.2 (HL)",
+      "label": "Two-temperature Arrhenius form",
+      "formula": "$$\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$$",
+      "notes": "Eliminates $A$ when comparing rate constants at two temperatures (HL Paper 2 favourite)."
+    },
+    {
+      "category": "Constants",
+      "label": "Universal gas constant, R",
+      "formula": "$$R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$$",
+      "notes": "Always convert $E_a$ from $\\text{kJ mol}^{-1}$ to $\\text{J mol}^{-1}$ ($\\times 1000$) to match $R$."
+    },
+    {
+      "category": "Units of k & A",
+      "label": "Units depend on overall order n",
+      "formula": "$$\\text{Units} = \\text{mol}^{1-n}\\text{ dm}^{3(n-1)}\\text{ s}^{-1}$$",
+      "notes": "1st order: $\\text{s}^{-1}$ · 2nd order: $\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ · 3rd order: $\\text{dm}^6\\text{ mol}^{-2}\\text{ s}^{-1}$."
+    }
+  ],
+  "slides": [
+    {
+      "id": "s01-hero",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 1 · Overview",
+      "slideType": "hero",
+      "title": "Reactivity 2.2.13: The Arrhenius Factor, A (HL)",
+      "subtitle": "Why rate constants surge with temperature — and how molecular shape hides inside the pre-exponential factor $A$",
+      "teacherScript": {
+        "talkingPoints": [
+          "Open by connecting to SL kinetics: students already know raising T increases reaction rate, and they've seen Maxwell–Boltzmann curves. Today we make that relationship quantitative.",
+          "Point out the three-phase structure (Learn → Check → Solidify) and remind students that the IB Chemistry Data Booklet drawer (press D) is available at any time.",
+          "Preview the two big exam pitfalls right at the start: forgetting to convert kJ to J, and reading a fake y-intercept off a zoomed-in Arrhenius graph."
+        ],
+        "differentiation": "Ask stronger HL students to recall the units of k for 1st, 2nd, and 3rd order reactions aloud while others check the Data Booklet drawer.",
+        "misconceptionAlert": "Many students think A is a universal constant like R. Emphasize immediately that A is unique to each reaction and carries the same units as k."
+      },
+      "content": {
+        "teacherIntro": "You already know from collision theory that heating a reaction speeds it up dramatically. Today we unpack **Svante Arrhenius's equation**, discover what the **Arrhenius factor $A$** physically measures inside every molecular collision, and master both experimental methods IB Chemistry HL exams use to find $E_a$ and $A$."
+      }
+    },
+    {
+      "id": "s02-warmup",
+      "phase": "check",
+      "source": "generated-hl",
+      "sourceLabel": "Generated IB HL · Retrieval Warm-Up",
+      "slideType": "question-group",
+      "title": "Warm-Up Retrieval: Rate Constant Units & Collision Theory",
+      "subtitle": "Two 60-second checks from earlier R2.2 lessons that you will need constantly today",
+      "teacherScript": {
+        "talkingPoints": [
+          "Have students vote on Q1 before clicking an option — units of k directly determine the units of A, which is worth a standalone mark on almost every Arrhenius calculation!",
+          "Use Q2 to bridge qualitative Maxwell–Boltzmann shading straight into the exponential term e^(−Ea/RT) on the next slide."
+        ],
+        "differentiation": "If students struggle with Q1, write Rate = k[X][Y] on the board and solve for k = (mol dm⁻³ s⁻¹) / (mol dm⁻³)².",
+        "misconceptionAlert": "Students often confuse the units of rate (mol dm⁻³ s⁻¹) with the units of the rate constant k."
+      },
+      "content": {
+        "teacherPrompt": "Before we introduce the Arrhenius equation, lock in two prerequisites from R2.2: deducing the **units of $k$** and explaining **why temperature increases $k$**.",
+        "questions": [
+          {
+            "id": "w1",
+            "part": "Q1",
+            "commandTerm": "Deduce",
+            "marks": 1,
+            "prompt": "A reaction has the rate expression $\\text{rate} = k[\\text{NO}]^2[\\text{O}_2]$. What are the units of the rate constant $k$ (and therefore also of its Arrhenius factor $A$)?",
+            "options": [
+              { "letter": "A", "text": "$\\text{s}^{-1}$" },
+              { "letter": "B", "text": "$\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$" },
+              { "letter": "C", "text": "$\\text{dm}^6\\text{ mol}^{-2}\\text{ s}^{-1}$" },
+              { "letter": "D", "text": "$\\text{mol}^2\\text{ dm}^{-6}\\text{ s}^{-1}$" }
+            ],
+            "correctOption": "C",
+            "howToAnswer": "Find the overall order ($2 + 1 = 3$), then rearrange $k = \\frac{\\text{rate}}{(\\text{concentration})^3}$ and cancel units carefully.",
+            "workedAnswer": "Overall order $= 2 + 1 = 3$.\n$$k = \\frac{\\text{mol dm}^{-3}\\text{ s}^{-1}}{(\\text{mol dm}^{-3})^3} = \\frac{\\text{s}^{-1}}{\\text{mol}^2\\text{ dm}^{-6}} = \\text{dm}^6\\text{ mol}^{-2}\\text{ s}^{-1}$$\nTherefore **C** is correct.",
+            "markscheme": [
+              "Correctly identifies overall order as 3 and deduces $\\text{dm}^6\\text{ mol}^{-2}\\text{ s}^{-1}$ (C) ✓"
+            ],
+            "commonTrap": "Picking D ($\\text{mol}^2\\text{ dm}^{-6}\\text{ s}^{-1}$) by forgetting to invert the exponents when moving $(\\text{mol dm}^{-3})^2$ from the denominator to the numerator."
+          },
+          {
+            "id": "w2",
+            "part": "Q2",
+            "commandTerm": "State",
+            "marks": 2,
+            "prompt": "State the **two** conditions a collision between reactant particles must satisfy in order to result in a chemical reaction.",
+            "howToAnswer": "Think of the two essential requirements of collision theory — one is about kinetic energy, and the other is about geometry.",
+            "workedAnswer": "1. Particles must collide with **sufficient kinetic energy** ($E \\ge E_a$, equal to or greater than the activation energy).\n2. Particles must collide with the **correct orientation (geometry)** so the reactive sites come close enough for bonds to break and form.",
+            "markscheme": [
+              "Kinetic energy equal to or greater than activation energy ($E \\ge E_a$) ✓",
+              "Correct collision geometry / orientation ✓"
+            ],
+            "losesMark": "Saying only 'particles must collide hard enough' without mentioning activation energy $E_a$ or correct orientation.",
+            "commonTrap": "Writing 'higher frequency of collisions' as one of the two conditions for an *individual* collision to be successful."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-arrhenius-eq",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 1 · Section 1",
+      "slideType": "concept",
+      "title": "1. The Arrhenius Equation: Exponential & Linear Forms",
+      "subtitle": "Quantifying exactly how the rate constant $k$ depends on temperature $T$ and activation energy $E_a$",
+      "teacherScript": {
+        "talkingPoints": [
+          "Walk through the exponential form first: point out that e ≈ 2.718, and trace the double-negative logic aloud — as T rises, Ea/RT shrinks, so −Ea/RT becomes less negative, so e^(−Ea/RT) grows exponentially!",
+          "Use the interactive simulator live: click 'Example 1', then click '+10 K (308 K)' and let students watch k more than double while A stays fixed. Then click 'Catalyst (−15 kJ)' to show the massive jump in the shaded tail.",
+          "Show how taking natural logs (ln) of both sides turns an exponential curve into a straight line y = mx + c — the backbone of experimental kinetics."
+        ],
+        "differentiation": "Challenge mathematically confident students to derive the linear form on scrap paper using ln(ab) = ln a + ln b and ln(e^x) = x.",
+        "misconceptionAlert": "Students frequently forget the minus sign in the exponent and think larger Ea makes k larger. Always check the sign with a sanity test: bigger barrier = slower reaction = smaller k!"
+      },
+      "content": {
+        "teacherExplanation": "When temperature increases, reactions go faster because the **rate constant $k$ increases**. Named after Swedish chemist Svante Arrhenius and provided in the IB Data Booklet, the Arrhenius equation connects $k$ directly to absolute temperature $T$ and activation energy $E_a$.\n\n**How to read the exponential:** $e \\approx 2.718$. As $T$ increases, $\\frac{E_a}{R\\,T}$ gets smaller, so $e^{-E_a / R\\,T}$ gets **larger** and $k$ increases. Conversely, a reaction with a larger $E_a$ has a smaller $e^{-E_a / R\\,T}$, so its $k$ is smaller and it runs slower at the same temperature.\n\nTaking the **natural logarithm ($\\ln$)** of both sides gives the **linear form**, which matches $y = m x + c$ and allows us to analyse experimental graphs straight away.",
+        "equations": [
+          {
+            "label": "Exponential Form (IB Data Booklet)",
+            "latex": "k = A\\,e^{-E_a / R\\,T}",
+            "caption": "Shows exponential sensitivity of $k$ to both temperature $T$ and activation energy $E_a$."
+          },
+          {
+            "label": "Linear Form (IB Data Booklet · matches y = mx + c)",
+            "latex": "\\ln k = -\\frac{E_a}{R} \\times \\frac{1}{T} + \\ln A",
+            "caption": "Here $y = \\ln k$, $x = \\frac{1}{T}$, gradient $m = -\\frac{E_a}{R}$, and $y$-intercept $c = \\ln A$."
+          }
+        ],
+        "diagram": {
+          "type": "arrhenius-explorer",
+          "title": "Explore k = A · e^(−Ea/RT) & the Maxwell–Boltzmann Energy Fraction",
+          "initialT": 298,
+          "initialEa": 75,
+          "initialA": 49800000000
+        },
+        "table": {
+          "headers": ["Symbol", "Meaning", "Units"],
+          "rows": [
+            ["$k$", "Rate constant", "Depend on overall order"],
+            ["$A$", "Arrhenius factor (pre-exponential factor)", "Same units as $k$"],
+            ["$E_a$", "Activation energy", "$\\text{J mol}^{-1}$ (**convert from $\\text{kJ mol}^{-1}$!**)"],
+            ["$R$", "Universal gas constant, $8.31$", "$\\text{J K}^{-1}\\text{ mol}^{-1}$"],
+            ["$T$", "Absolute temperature", "$\\text{K}$ ($T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$)"]
+          ]
+        },
+        "callouts": [
+          {
+            "kind": "trap",
+            "title": "Unit-Conversion Alert: kJ vs J",
+            "body": "Activation energies are almost always quoted in $\\text{kJ mol}^{-1}$, whereas $R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$ is in **joules**. Always multiply $E_a$ by $1000$ before substituting into $E_a / R\\,T$!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-what-a-represents",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF pp. 1–2 · Section 2",
+      "slideType": "concept",
+      "title": "2. What the Arrhenius Factor A Represents",
+      "subtitle": "Splitting $k$ into collision geometry & frequency ($A$) multiplied by the energy fraction ($e^{-E_a / R\\,T}$)",
+      "teacherScript": {
+        "talkingPoints": [
+          "Pause on the word equation: k = (collisions with correct orientation) × (fraction of collisions with enough energy). Ask students what k would equal if Ea = 0 (answer: e^0 = 1, so k = A!).",
+          "Click through all three tabs in the interactive collision diagram: show NO + O3 favourable vs unfavourable, then switch to H + H spherical symmetry so students immediately see why molecular complexity crushes A.",
+          "Stress the three bulleted 'Key facts about A': units match k, A is treated as constant over small experimental ΔT, and particle shape/symmetry governs the size of A."
+        ],
+        "differentiation": "Ask HL students why e^(−Ea/RT) has no units (the exponent Ea/RT is dimensionless: J mol⁻¹ ÷ (J K⁻¹ mol⁻¹ · K) = 1), proving rigorously why A must carry the exact units of k.",
+        "misconceptionAlert": "Students often write 'A is the orientation factor' and forget 'frequency of collisions'. In IB markschemes (see Exercise 1a!), BOTH frequency of collisions AND proportion with correct orientation are required for [2 marks]."
+      },
+      "content": {
+        "teacherExplanation": "Remember the two conditions for a successful collision: **(1) enough energy** ($E \\ge E_a$) and **(2) correct orientation**. The Arrhenius equation splits $k$ cleanly into two factors matching those exact two conditions:\n\n- **$e^{-E_a / R\\,T}$** is the **fraction of collisions with enough energy** ($E \\ge E_a$). It is always less than $1$, grows as $T$ increases or $E_a$ decreases, and equals the shaded tail area under the Maxwell–Boltzmann curve.\n- **$A$** takes into account the **frequency of collisions** AND the **fraction of those collisions with the correct orientation**. If every single collision had enough energy ($E_a = 0$), then $e^0 = 1$ and the rate constant would equal $A$.",
+        "equations": [
+          {
+            "label": "The Arrhenius Equation in Words",
+            "latex": "k = (\\text{collisions with correct orientation}) \\times (\\text{fraction with } E \\ge E_a)",
+            "caption": "Notice: $A$ carries frequency + geometry; $e^{-E_a / R\\,T}$ carries energy."
+          }
+        ],
+        "diagram": {
+          "type": "collision-orientation",
+          "title": "Orientation in Action: NO + O₃ → NO₂ + O₂ vs H + H → H₂"
+        },
+        "keyPoints": [
+          "**Units of $A$:** $A$ has the **exact same units as $k$**, because $e^{-E_a / R\\,T}$ is dimensionless. First-order: $\\text{s}^{-1}$; second-order: $\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$.",
+          "**Temperature dependence:** $A$ is treated as **constant** over the small temperature ranges used in school/lab experiments. Almost all of the temperature effect on $k$ comes from the exponential term $e^{-E_a / R\\,T}$.",
+          "**Particle shape & complexity:** For simple, symmetrical particles (e.g. two atoms like $\\text{H} + \\text{H}$), almost any orientation leads to reaction $\\Rightarrow$ **$A$ is high**. For large or complex organic molecules, only collisions hitting one specific reactive site work $\\Rightarrow$ **$A$ is low**."
+        ],
+        "callouts": [
+          {
+            "kind": "tip",
+            "title": "Textbook Example from PDF p. 2: NO + O₃ → NO₂ + O₂",
+            "body": "An oxygen atom must transfer from $\\text{O}_3$ directly to the **N atom** of $\\text{NO}$. A collision where $\\text{O}_3$ strikes the **O end** of $\\text{NO}$ cannot form the new $\\text{N–O}$ bond — even if its kinetic energy far exceeds $E_a$!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-check-ex1",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 3 & p. 5 · Exercise 1",
+      "slideType": "question-group",
+      "title": "In-Lesson Check 1: Physical Meaning & Molecular Shape",
+      "subtitle": "Direct conceptual check from PDF Exercise 1 [4 marks total]",
+      "teacherScript": {
+        "talkingPoints": [
+          "Give students 2 minutes to draft bullet points in their notebooks or scratchpads before revealing the IB markscheme.",
+          "Highlight the 2-mark structure of part (a): one mark for collision frequency, one mark for proportion with correct orientation/geometry.",
+          "In part (b), note the IB markscheme also accepts 'H atoms are lighter, so they move faster and collide more often' for 1 mark — great link to Maxwell–Boltzmann speeds!"
+        ],
+        "differentiation": "Encourage students to contrast both halves explicitly in (b): say what is true of H atoms AND what is true of large organic molecules.",
+        "misconceptionAlert": "Writing only 'H atoms are smaller so they react faster' without linking size/symmetry to collision orientation loses the core steric-factor mark."
+      },
+      "content": {
+        "teacherPrompt": "Test your conceptual understanding of $A$ right away using **Exercise 1** from the lesson packet. Watch the mark allocations: **[2]** means two distinct marking points!",
+        "questions": [
+          {
+            "id": "ex1a",
+            "part": "1(a)",
+            "commandTerm": "State",
+            "marks": 2,
+            "prompt": "State what the Arrhenius factor, $A$, represents.",
+            "howToAnswer": "Since this is worth [2 marks], name BOTH physical factors bundled inside $A$ — one about how often particles hit, and one about how they hit.",
+            "workedAnswer": "The Arrhenius factor $A$ represents:\n1. The **frequency of collisions** between reactant particles, and\n2. The **proportion (fraction) of those collisions that occur with the correct orientation (geometry)**.",
+            "markscheme": [
+              "Frequency of collisions ✓",
+              "The proportion / fraction of collisions with the correct orientation (geometry) ✓"
+            ],
+            "losesMark": "Stating only 'the orientation factor' (earns 1/2 marks — misses collision frequency) or including activation energy $E_a$ inside $A$ (incorrect: energy is in $e^{-E_a / R\\,T}$).",
+            "commonTrap": "Writing 'the fraction of successful collisions' — that actually describes the full product $k$, not just $A$."
+          },
+          {
+            "id": "ex1b",
+            "part": "1(b)",
+            "commandTerm": "Explain",
+            "marks": 2,
+            "prompt": "The reaction between two hydrogen atoms, $\\text{H} + \\text{H} \\to \\text{H}_2$, has a much larger value of $A$ than a reaction between two large organic molecules. Explain why.",
+            "howToAnswer": "Compare the geometry (steric accessibility) of single spherical H atoms directly against large, asymmetrical organic molecules.",
+            "workedAnswer": "- Hydrogen atoms are **small, single, spherical particles**, so almost every collision from any direction has a suitable orientation for bond formation.\n- **Large organic molecules** must collide at **one specific reactive part (functional group)** of the molecule, so a much smaller fraction of collisions have the correct orientation, giving a much lower value of $A$.",
+            "markscheme": [
+              "H atoms are small, single (spherical) particles, so almost every collision has a suitable orientation ✓",
+              "Large organic molecules must collide at one specific part of the molecule, so a much smaller fraction of collisions have the correct orientation ✓",
+              "*Accept:* H atoms are lighter, so they move faster and collide more often, for 1 mark."
+            ],
+            "losesMark": "Talking only about H atoms without explicitly contrasting with why large organic molecules have a smaller orientation fraction.",
+            "commonTrap": "Arguing that H + H has a lower activation energy $E_a$ — $E_a$ is NOT part of $A$!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-check-hl-mcq",
+      "phase": "check",
+      "source": "generated-hl",
+      "sourceLabel": "Generated IB HL · Paper 1A Bridge",
+      "slideType": "question-mcq",
+      "title": "IB HL Bridge Check: Reading Arrhenius Lines & Catalysts",
+      "subtitle": "Two Paper 1A-style conceptual MCQs linking $\\ln k = -(E_a / R)(1/T) + \\ln A$ to graphs and catalysis",
+      "teacherScript": {
+        "talkingPoints": [
+          "Project the dual-line diagram and ask students: 'Which line is steeper? What does steepness measure? Which line hits the y-axis higher? What does that measure?'",
+          "Use Q2 to preview how catalysts interact with the Arrhenius equation — lowering Ea makes the gradient less negative (shallower) without changing the gas constant R."
+        ],
+        "differentiation": "Ask fast finishers: 'At temperatures HIGHER than the intersection point (to the LEFT of the intersection!), which reaction has the larger rate constant k?' (Answer: Reaction X, because smaller 1/T means higher T!)",
+        "misconceptionAlert": "Students frequently assume moving right along the 1/T axis means higher temperature. Remind them that 1/T increases as T DECREASES!"
+      },
+      "content": {
+        "teacherPrompt": "Before we move into numerical calculations, test whether you can read $E_a$ and $A$ visually straight off an Arrhenius graph.",
+        "diagram": {
+          "type": "dual-arrhenius-compare",
+          "title": "Arrhenius Plots for Two Different Reactions (X and Y), Axes Starting at 1/T = 0"
+        },
+        "questions": [
+          {
+            "id": "hlm1",
+            "part": "HL-1",
+            "commandTerm": "Deduce",
+            "marks": 1,
+            "prompt": "Using the Arrhenius plot above (where the vertical axis is placed at $1/T = 0$), how do the activation energy $E_a$ and Arrhenius factor $A$ of **Reaction X** compare with **Reaction Y**?",
+            "options": [
+              { "letter": "A", "text": "Reaction X has a **larger $E_a$** and a **larger $A$**" },
+              { "letter": "B", "text": "Reaction X has a **larger $E_a$** and a **smaller $A$**" },
+              { "letter": "C", "text": "Reaction X has a **smaller $E_a$** and a **larger $A$**" },
+              { "letter": "D", "text": "Reaction X has a **smaller $E_a$** and a **smaller $A$**" }
+            ],
+            "correctOption": "A",
+            "howToAnswer": "Match the linear equation $\\ln k = -(E_a/R)(1/T) + \\ln A$ to $y = mx + c$: steepness $|m| = E_a/R$, and $y$-intercept $= \\ln A$.",
+            "workedAnswer": "- **Gradient** $= -E_a/R$. Reaction X has a **steeper negative slope** than Reaction Y, so $|\\text{gradient}_X| > |\\text{gradient}_Y| \\Rightarrow$ **$E_a(\\text{X}) > E_a(\\text{Y})$**.\n- **$y$-intercept** at $1/T = 0$ is $\\ln A$. Reaction X intercepts higher on the $\\ln k$ axis, so $\\ln A_X > \\ln A_Y \\Rightarrow$ **$A_X > A_Y$**.\n- Correct answer: **A**.",
+            "markscheme": [
+              "Steeper negative gradient $\\Rightarrow$ larger $E_a$, AND higher $y$-intercept at $1/T = 0$ $\\Rightarrow$ larger $A$ (Option A) ✓"
+            ],
+            "commonTrap": "Thinking a 'more negative' gradient means a smaller $E_a$. Remember $E_a = -\\text{gradient} \\times R$, so a steeper downward slope means a **larger** activation energy!"
+          },
+          {
+            "id": "hlm2",
+            "part": "HL-2",
+            "commandTerm": "Predict",
+            "marks": 1,
+            "prompt": "A catalyst is added to a reaction, providing an alternative pathway with a lower activation energy $E_a$ while leaving $A$ unchanged. How does the straight line of $\\ln k$ against $1/T$ change?",
+            "options": [
+              { "letter": "A", "text": "Becomes **steeper** (more negative gradient); same $y$-intercept" },
+              { "letter": "B", "text": "Becomes **less steep** (less negative gradient); same $y$-intercept" },
+              { "letter": "C", "text": "Same gradient; shifts vertically upward to a higher $y$-intercept" },
+              { "letter": "D", "text": "Becomes **less steep** and shifts downward to a lower $y$-intercept" }
+            ],
+            "correctOption": "B",
+            "howToAnswer": "Check which term in $\\ln k = -(E_a/R)(1/T) + \\ln A$ contains $E_a$ and which contains $A$.",
+            "workedAnswer": "- Lowering $E_a$ reduces the magnitude of the gradient $|-E_a/R|$, so the line becomes **less steep** (shallower downward slope, lying *above* the uncatalysed line at all finite temperatures).\n- Because $A$ is unchanged, the $y$-intercept $\\ln A$ at $1/T = 0$ stays the **same**.\n- Correct answer: **B**.",
+            "markscheme": [
+              "Lower $E_a \\Rightarrow$ less steep (less negative) gradient; unchanged $A \\Rightarrow$ same $y$-intercept $\\ln A$ (Option B) ✓"
+            ],
+            "commonTrap": "Picking C — confusing a parallel upward shift (which would mean increasing $A$ at constant $E_a$) with lowering $E_a$ (which pivots the line upward around the same $y$-intercept)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-finding-a-methods",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 2 · Section 3",
+      "slideType": "concept",
+      "title": "3. Finding A from Experimental Data: Two Methods",
+      "subtitle": "Single-point substitution vs linear graphical analysis — and the #1 Arrhenius graph trap",
+      "teacherScript": {
+        "talkingPoints": [
+          "Contrast the two experimental scenarios clearly: Method 1 is fast when Ea is already known and you have one (T, k) pair; Method 2 is used when neither Ea nor A is known and you measure k across several temperatures.",
+          "Spend extra emphasis on the red 'Watch Out' box! Almost every class has students who read the number on the left edge of a plotted graph (say ln k = −6) and write A = e^(−6) = 0.0025 instead of e^(+29.26) = 5.1 × 10^12!",
+          "Mention the 4-significant-figure rule for 1/T right now before Worked Example 2 so it's already in their minds."
+        ],
+        "differentiation": "Point out that A = k ÷ e^(−Ea/RT) can also be typed as A = k × e^(+Ea/RT) on a calculator — both give the exact same answer, and multiplying by e^(+Ea/RT) avoids rounding a tiny 10⁻¹⁴ intermediate number!",
+        "misconceptionAlert": "Students frequently drop the minus sign when computing Ea = −gradient × R and report a negative activation energy, or forget to invert ln A via e^c (leaving c = 29.26 as A)."
+      },
+      "content": {
+        "teacherExplanation": "In IB Chemistry HL exams, you will determine the Arrhenius factor $A$ in one of **two ways**, depending on what experimental data you are given:\n\n- **Method 1 (One value of $k$, with $E_a$ known):** Rearrange the exponential Arrhenius equation directly.\n- **Method 2 (Graph of $\\ln k$ against $1/T$):** Measure $k$ at several temperatures, plot $\\ln k$ on the $y$-axis against $1/T$ on the $x$-axis, and extract $E_a$ from the gradient and $A$ from the algebraic $y$-intercept.",
+        "equations": [
+          {
+            "label": "Method 1: One Value of k (Ea Known)",
+            "latex": "A = \\frac{k}{e^{-E_a / R\\,T}} = k\\,e^{+E_a / R\\,T}",
+            "caption": "Convert $E_a$ to $\\text{J mol}^{-1}$ first; give $A$ the same units as $k$."
+          },
+          {
+            "label": "Method 2: Straight-Line Graph (ln k vs 1/T)",
+            "latex": "\\text{gradient} = -\\frac{E_a}{R} \\;\\Rightarrow\\; E_a = -\\text{gradient} \\times R \\qquad\\text{and}\\qquad \\ln A = c \\;\\Rightarrow\\; A = e^{c}",
+            "caption": "Always compute the $y$-intercept algebraically from one point on the best-fit line: $c = y - m x$."
+          }
+        ],
+        "callouts": [
+          {
+            "kind": "trap",
+            "title": "CRITICAL WATCH OUT: Never Read the y-Intercept Off a Zoomed Graph!",
+            "body": "Experimental $1/T$ values sit around $3 \\times 10^{-3}\\text{ K}^{-1}$, so the true vertical axis at **$1/T = 0$** is **far to the left** of the plotted data. If you read where the line hits the left edge of your axes, you are reading $\\ln k$ at $1/T \\approx 2.9 \\times 10^{-3}$, **NOT** $\\ln A$! Always calculate:\n$$c = y - m x$$ using the gradient $m$ and one point $(x, y)$ on the best-fit line."
+          },
+          {
+            "kind": "warn",
+            "title": "Precision Tip: Keep ≥ 4 Significant Figures in 1/T",
+            "body": "Because $1/T$ values for $300\\text{–}340\\text{ K}$ are very close together ($3.333 \\times 10^{-3}$ to $2.941 \\times 10^{-3}\\text{ K}^{-1}$), rounding $1/T$ too early causes huge errors in $\\Delta x$, the gradient, and $A = e^c$."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-worked-ex1",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 2 · Worked Example 1",
+      "slideType": "worked-example",
+      "title": "Worked Example 1: Finding A from One Value of k",
+      "subtitle": "Step-by-step demonstration of Method 1 (second-order reaction at $298\\text{ K}$)",
+      "teacherScript": {
+        "talkingPoints": [
+          "In Presenter Mode, reveal one step at a time using Spacebar so students predict each calculation before seeing the answer.",
+          "After Step 3, pause on e^(−30.29) = 7.03 × 10⁻¹⁴: ask students 'Why is k (10⁻³) fourteen orders of magnitude smaller than A (10¹⁰)?' Answer: only ~7 collisions in every 100 million million have E ≥ Ea at room temperature!",
+          "Ask students to double-check the units in Step 4: second-order reaction ⇒ dm³ mol⁻¹ s⁻¹."
+        ],
+        "differentiation": "Have students verify on their calculators that typing 3.50e-3 × exp(+75000/(8.31×298)) gives 4.98 × 10¹⁰ directly without rounding error.",
+        "misconceptionAlert": "Watch for students forgetting parentheses around (8.31 × 298) in their calculator: typing 75000 / 8.31 × 298 multiplies by 298 instead of dividing!"
+      },
+      "content": {
+        "teacherExplanation": "Let's walk carefully through **Method 1** from the packet. Notice the disciplined four-step habit: **(1) Convert $E_a$ to $\\text{J mol}^{-1}$**, **(2) compute $E_a / R\\,T$**, **(3) evaluate $e^{-E_a / R\\,T}$**, and **(4) solve for $A$ with matching units**.",
+        "problem": "A second-order reaction has $E_a = 75.0\\text{ kJ mol}^{-1}$ and $k = 3.50 \\times 10^{-3}\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ at $298\\text{ K}$. **Determine $A$.**",
+        "steps": [
+          {
+            "label": "Convert activation energy to J mol⁻¹",
+            "explanation": "Because $R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$ is in joules, convert $E_a$ from $\\text{kJ mol}^{-1}$ to $\\text{J mol}^{-1}$ first.",
+            "math": "E_a = 75.0\\text{ kJ mol}^{-1} \\times 1000 = 75\\,000\\text{ J mol}^{-1}"
+          },
+          {
+            "label": "Calculate the dimensionless exponent Ea / RT",
+            "explanation": "Use parentheses around $(8.31 \\times 298)$ on your calculator so you divide by both $R$ and $T$.",
+            "math": "\\frac{E_a}{R\\,T} = \\frac{75\\,000}{8.31 \\times 298} = 30.29"
+          },
+          {
+            "label": "Calculate the exponential energy fraction",
+            "explanation": "Remember the negative sign in the exponent! This tiny number is the fraction of collisions with $E \\ge E_a$.",
+            "math": "e^{-E_a / R\\,T} = e^{-30.29} = 7.03 \\times 10^{-14}"
+          },
+          {
+            "label": "Rearrange for A and attach the units of k",
+            "explanation": "Divide $k$ by the exponential fraction. Since the reaction is **second order**, $A$ takes the exact same units as $k$.",
+            "math": "A = \\frac{k}{e^{-E_a / R\\,T}} = \\frac{3.50 \\times 10^{-3}}{7.03 \\times 10^{-14}} = 4.98 \\times 10^{10}\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}"
+          }
+        ],
+        "takeaway": "**What this number means physically:** At $298\\text{ K}$, only about **7 collisions in every 100 million million ($10^{14}$)** have enough kinetic energy to react — which is why the measured rate constant $k$ ($3.50 \\times 10^{-3}$) is 13 orders of magnitude smaller than $A$ ($4.98 \\times 10^{10}$)."
+      }
+    },
+    {
+      "id": "s09-check-ex2",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 3 & p. 5 · Exercise 2",
+      "slideType": "question-structured",
+      "title": "In-Lesson Check 2: Single-Point Calculation of A",
+      "subtitle": "Immediate solo practice on Method 1 from PDF Exercise 2 [3 marks]",
+      "timerMinutes": 3,
+      "teacherScript": {
+        "talkingPoints": [
+          "Run a 3-minute solo check right after Worked Example 1 while the 4-step workflow is fresh.",
+          "Circulate and check two things on student calculators: (1) did they convert 92.0 kJ to 92 000 J? (2) did they write s⁻¹ (first-order) rather than copying dm³ mol⁻¹ s⁻¹ from Example 1?",
+          "Reveal the IB markscheme and point out the acceptable rounding window (6.5 × 10⁹ to 6.6 × 10⁹ s⁻¹)."
+        ],
+        "differentiation": "Students who finish early: calculate what k becomes if T rises by just 10 K to 360 K using their value of A!",
+        "misconceptionAlert": "Students sometimes accidentally reuse the second-order units from Worked Example 1 instead of reading 'first-order reaction' in Exercise 2."
+      },
+      "content": {
+        "teacherPrompt": "Apply the exact 4-step workflow from Worked Example 1 to **Exercise 2**. Show all working clearly and check the reaction order for the units!",
+        "questions": [
+          {
+            "id": "ex2",
+            "part": "Ex 2",
+            "commandTerm": "Determine",
+            "marks": 3,
+            "prompt": "A **first-order** reaction has an activation energy of $92.0\\text{ kJ mol}^{-1}$. At $350\\text{ K}$, its rate constant is $1.20 \\times 10^{-4}\\text{ s}^{-1}$.\n\nDetermine the value of the Arrhenius factor, $A$, and state its units.",
+            "howToAnswer": "1. Convert $92.0\\text{ kJ mol}^{-1}$ to $\\text{J mol}^{-1}$.\n2. Compute $E_a / (R\\,T)$ with $R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$ and $T = 350\\text{ K}$.\n3. Find $e^{-E_a / R\\,T}$, then $A = k \\div e^{-E_a / R\\,T}$ with **first-order** units.",
+            "workedAnswer": "**Step 1:** $E_a = 92.0 \\times 1000 = 92\\,000\\text{ J mol}^{-1}$\n\n**Step 2:** $\\frac{E_a}{R\\,T} = \\frac{92\\,000}{8.31 \\times 350} = 31.63$ (or $31.6$)\n\n**Step 3:** $e^{-31.63} = 1.83 \\times 10^{-14}$\n\n**Step 4:**\n$$A = \\frac{1.20 \\times 10^{-4}}{1.83 \\times 10^{-14}} = 6.55 \\times 10^{9}\\text{ s}^{-1}$$\n*(First-order reaction, so $A$ has units of $\\text{s}^{-1}$.)*",
+            "markscheme": [
+              "$E_a = 92\\,000\\text{ J mol}^{-1}$ AND $E_a / R\\,T = 92\\,000 \\div (8.31 \\times 350) = 31.6$ ✓",
+              "$e^{-31.6} = 1.83 \\times 10^{-14}$ ✓",
+              "$A = 1.20 \\times 10^{-4} \\div 1.83 \\times 10^{-14} = 6.55 \\times 10^{9}\\text{ s}^{-1}$ ✓ *(Units required for the 3rd mark; accept $6.5 \\times 10^9$ to $6.6 \\times 10^9\\text{ s}^{-1}$.)*"
+            ],
+            "losesMark": "Writing $6.55 \\times 10^9$ without $\\text{s}^{-1}$ drops the final mark (2/3).",
+            "commonTrap": "Forgetting to multiply $92.0$ by $1000$, which gives $E_a / R\\,T = 0.0316$ and a completely unrealistic $A = 1.24 \\times 10^{-4}\\text{ s}^{-1}$!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-worked-ex2",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF pp. 2–3 · Worked Example 2",
+      "slideType": "worked-example",
+      "title": "Worked Example 2: Finding Ea and A from an Arrhenius Graph",
+      "subtitle": "Full 5-temperature kinetic analysis of a first-order decomposition — including the **Zoom Out to $1/T = 0$** reveal",
+      "teacherScript": {
+        "talkingPoints": [
+          "Click a couple of blue points on the interactive plot to show how each row of the table maps onto (1/T, ln k). Note the negative slope!",
+          "NOW click 'Zoom Out to 1/T = 0' in the diagram header — this is the 'aha!' moment of the lesson! Let students see how tiny the blue data cluster is and how the red dashed line climbs all the way to ln A = +29.26 at 1/T = 0.",
+          "Step through Steps 1–5 with Spacebar. Point out in Step 4 that using the unrounded gradient (−1.204 × 10⁴) gives c = 29.26 and A = 5.1 × 10¹² s⁻¹, whereas rounding too early shifts e^c noticeably."
+        ],
+        "differentiation": "Ask HL students why A = e^c is so extraordinarily sensitive to tiny rounding changes in c: a change of just ±0.1 in c multiplies or divides A by e^(0.1) ≈ 10%!",
+        "misconceptionAlert": "Students frequently forget the 10⁻³ factor on the x-axis label `(1/T) / 10⁻³ K⁻¹`, making their gradient 1000× too small (−12.0 instead of −1.20 × 10⁴ K)!"
+      },
+      "content": {
+        "teacherExplanation": "When neither $E_a$ nor $A$ is known, we measure $k$ at several temperatures and plot **$\\ln k$ ($y$-axis) against $1/T$ ($x$-axis)**. Click the **Zoom Out to $1/T = 0$** button on the graph below to see visually why we *must* compute the $y$-intercept algebraically via $c = y - m x$ rather than reading the left axis!",
+        "problem": "The rate constant of a **first-order decomposition** was measured at five temperatures ($300\\text{–}340\\text{ K}$), tabulated below. **Determine both $E_a$ (in $\\text{kJ mol}^{-1}$) and $A$ (with units).**",
+        "table": {
+          "headers": ["$T / \\text{K}$", "$k / \\text{s}^{-1}$", "$1/T / \\text{K}^{-1}$", "$\\ln k$"],
+          "rows": [
+            ["$300$", "$1.90 \\times 10^{-5}$", "$3.333 \\times 10^{-3}$", "$-10.87$"],
+            ["$310$", "$6.92 \\times 10^{-5}$", "$3.226 \\times 10^{-3}$", "$-9.58$"],
+            ["$320$", "$2.33 \\times 10^{-4}$", "$3.125 \\times 10^{-3}$", "$-8.36$"],
+            ["$330$", "$7.28 \\times 10^{-4}$", "$3.030 \\times 10^{-3}$", "$-7.23$"],
+            ["$340$", "$2.13 \\times 10^{-3}$", "$2.941 \\times 10^{-3}$", "$-6.15$"]
+          ]
+        },
+        "diagram": {
+          "type": "arrhenius-plot-interactive",
+          "title": "Example 2: ln k against 1/T (Click Points or Zoom Out to 1/T = 0)",
+          "gradient": -12040.8,
+          "intercept": 29.26,
+          "units": "s⁻¹",
+          "points": [
+            { "T": 300, "k": 1.90e-5, "invT": 3.333e-3, "lnk": -10.87 },
+            { "T": 310, "k": 6.92e-5, "invT": 3.226e-3, "lnk": -9.58 },
+            { "T": 320, "k": 2.33e-4, "invT": 3.125e-3, "lnk": -8.36 },
+            { "T": 330, "k": 7.28e-4, "invT": 3.030e-3, "lnk": -7.23 },
+            { "T": 340, "k": 2.13e-3, "invT": 2.941e-3, "lnk": -6.15 }
+          ]
+        },
+        "steps": [
+          {
+            "label": "Transform T → 1/T and k → ln k, then plot",
+            "explanation": "Keep **at least 4 significant figures** in $1/T$ because the values sit very close together. Plotting $\\ln k$ against $1/T$ yields a clean straight line.",
+            "math": "y = \\ln k \\qquad\\text{vs}\\qquad x = \\frac{1}{T}"
+          },
+          {
+            "label": "Find the gradient using two points far apart on the line",
+            "explanation": "Using widely spaced points minimizes reading error. Remember to include the $\\times 10^{-3}$ factor in the $1/T$ coordinates!",
+            "math": "\\text{gradient} = \\frac{-6.15 - (-10.87)}{2.941 \\times 10^{-3} - 3.333 \\times 10^{-3}} = \\frac{4.72}{-3.92 \\times 10^{-4}} = -1.20 \\times 10^{4}\\text{ K}"
+          },
+          {
+            "label": "Calculate activation energy Ea from the gradient",
+            "explanation": "Since $\\text{gradient} = -E_a / R$, multiply the negative of the gradient by $R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$, then divide by $1000$ for $\\text{kJ mol}^{-1}$.",
+            "math": "E_a = -\\text{gradient} \\times R = 1.20 \\times 10^{4} \\times 8.31 = 1.00 \\times 10^{5}\\text{ J mol}^{-1} = 100\\text{ kJ mol}^{-1}"
+          },
+          {
+            "label": "Calculate the true y-intercept algebraically (c = y − mx)",
+            "explanation": "Substitute one point on the line (e.g. $x = 3.333 \\times 10^{-3}\\text{ K}^{-1}, y = -10.87$) and the unrounded gradient ($-1.204 \\times 10^{4}\\text{ K}$).",
+            "math": "c = y - m x = -10.87 - (-1.204 \\times 10^{4} \\times 3.333 \\times 10^{-3}) = -10.87 + 40.13 = 29.26"
+          },
+          {
+            "label": "Invert ln A to find A (with first-order units)",
+            "explanation": "Because $c = \\ln A$, exponentiate $c$ using $e^c$. First-order decomposition $\\Rightarrow$ units are $\\text{s}^{-1}$.",
+            "math": "A = e^{29.26} = 5.1 \\times 10^{12}\\text{ s}^{-1}"
+          }
+        ],
+        "takeaway": "**Exam Habit:** Always keep ≥ 4 significant figures in $1/T$ and retain unrounded gradient digits when computing $c = y - m x$, because $A = e^c$ amplifies small rounding errors exponentially."
+      }
+    },
+    {
+      "id": "s11-check-ex3",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "PDF pp. 3–4 & p. 5 · Exercise 3",
+      "slideType": "question-group",
+      "title": "In-Lesson Check 3: Extracting Ea and A from Slope & Intercept",
+      "subtitle": "Quick consolidation of Method 2 from PDF Exercise 3 [4 marks]",
+      "timerMinutes": 3,
+      "teacherScript": {
+        "talkingPoints": [
+          "Give students 3 minutes to work through Exercise 3(a) and (b). Because the gradient and true y-intercept are already supplied, this checks pure Method 2 fluency.",
+          "Check two details when reviewing: (1) did they convert Ea from J mol⁻¹ to kJ mol⁻¹ as requested? (2) did they include second-order units (dm³ mol⁻¹ s⁻¹) in (b)?"
+        ],
+        "differentiation": "Ask students to check if the final value A = 9.7 × 10¹⁰ dm³ mol⁻¹ s⁻¹ looks physically sensible compared to Example 1 (4.98 × 10¹⁰).",
+        "misconceptionAlert": "Watch for students computing 10^(25.3) instead of e^(25.3) — remind them the Arrhenius linear form uses natural logs (ln), not base-10 logs (log₁₀)!"
+      },
+      "content": {
+        "teacherPrompt": "Now practise **Method 2** with **Exercise 3** from the packet — read the required units in both parts carefully.",
+        "context": "A student measured the rate constant of a **second-order** reaction at several temperatures and plotted $\\ln k$ against $1/T$ ($k$ in $\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$). The best-fit line had a **gradient of $-1.15 \\times 10^4\\text{ K}$** and a **$y$-intercept of $25.3$**.",
+        "questions": [
+          {
+            "id": "ex3a",
+            "part": "3(a)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the activation energy, in $\\text{kJ mol}^{-1}$.",
+            "howToAnswer": "Use $E_a = -\\text{gradient} \\times R$ to get $\\text{J mol}^{-1}$, then divide by $1000$ to convert to $\\text{kJ mol}^{-1}$.",
+            "workedAnswer": "$$E_a = -\\text{gradient} \\times R = -(-1.15 \\times 10^4) \\times 8.31 = 9.56 \\times 10^4\\text{ J mol}^{-1}$$\n$$E_a = 95.6\\text{ kJ mol}^{-1}$$",
+            "markscheme": [
+              "$E_a = -\\text{gradient} \\times R = 1.15 \\times 10^4 \\times 8.31 = 9.56 \\times 10^4\\text{ J mol}^{-1}$ ✓",
+              "$= 95.6\\text{ kJ mol}^{-1}$ ✓"
+            ],
+            "losesMark": "Stopping at $9.56 \\times 10^4\\text{ J mol}^{-1}$ without converting to $\\text{kJ mol}^{-1}$ as instructed.",
+            "commonTrap": "Leaving a minus sign on $E_a$ ($-95.6\\text{ kJ mol}^{-1}$): activation energies for elementary steps are positive barriers!"
+          },
+          {
+            "id": "ex3b",
+            "part": "3(b)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the Arrhenius factor, $A$, with its units.",
+            "howToAnswer": "Since $y$-intercept $= \\ln A$, compute $A = e^{25.3}$ and attach the **second-order** units of $k$.",
+            "workedAnswer": "$$\\ln A = 25.3 \\;\\Rightarrow\\; A = e^{25.3} = 9.7 \\times 10^{10}\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$$",
+            "markscheme": [
+              "$\\ln A = y\\text{-intercept}$, so $A = e^{25.3}$ ✓",
+              "$A = 9.7 \\times 10^{10}\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ ✓ *(Units required for the second mark — second order.)*"
+            ],
+            "losesMark": "Omitting $\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ or writing $\\text{s}^{-1}$ loses the second mark.",
+            "commonTrap": "Pressing $10^{25.3}$ instead of $e^{25.3}$ on the calculator, giving $2.0 \\times 10^{25}$!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-solidify-ex4",
+      "phase": "solidify",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 4 & pp. 5–6 · Exercise 4",
+      "slideType": "question-group",
+      "title": "Final Exam Drill (PDF Exercise 4): Full Graphical Analysis [10 Marks]",
+      "subtitle": "End-to-end IB Chemistry HL data processing, calculation, prediction, and evaluation",
+      "timerMinutes": 12,
+      "teacherScript": {
+        "talkingPoints": [
+          "Set the built-in 12-minute countdown timer and have students complete parts (a)–(e) independently under exam conditions.",
+          "When reviewing, use the interactive plot right on this slide: first verify the 5 transformed points in Data Window, click 'Zoom Out to 1/T = 0' to confirm c = 21.41, then click '+ 350 K Extrapolation' to visually illustrate part (d) and part (e)!",
+          "Emphasize Error Carried Forward (ECF) in IB marking for parts (c) and (d): A is very sensitive to the student's gradient, so consistent working still earns full marks."
+        ],
+        "differentiation": "For scaffolding, allow students who finish the table in (a) to check their 5 values of 1/T and ln k before committing to the gradient in (b).",
+        "misconceptionAlert": "In part (e), students often write vague lab excuses like 'human error' or 'equipment inaccurate'. The mark specifically requires noting that 350 K is an **extrapolation** outside the measured 290–330 K range, assuming constant Ea and A."
+      },
+      "content": {
+        "teacherPrompt": "Put every skill together on **Exercise 4** from the packet — a complete 10-mark IB Chemistry HL graphical kinetics question. Click **Timed: 12 min — Start** above when ready!",
+        "examPaper": "PDF Final Consolidation · Exercise 4 · 10 Marks",
+        "context": "The rate constant of a **second-order** reaction was measured at five temperatures:",
+        "table": {
+          "headers": ["$T / \\text{K}$", "$290$", "$300$", "$310$", "$320$", "$330$"],
+          "rows": [
+            ["$k / \\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$", "$0.0308$", "$0.0706$", "$0.153$", "$0.318$", "$0.629$"]
+          ]
+        },
+        "diagram": {
+          "type": "arrhenius-plot-interactive",
+          "title": "Review Graph for Exercise 4 (Toggle Origin & 350 K Extrapolation During Debrief)",
+          "gradient": -7215.3,
+          "intercept": 21.41,
+          "units": "dm³ mol⁻¹ s⁻¹",
+          "points": [
+            { "T": 290, "k": 0.0308, "invT": 3.448e-3, "lnk": -3.480 },
+            { "T": 300, "k": 0.0706, "invT": 3.333e-3, "lnk": -2.651 },
+            { "T": 310, "k": 0.153, "invT": 3.226e-3, "lnk": -1.877 },
+            { "T": 320, "k": 0.318, "invT": 3.125e-3, "lnk": -1.146 },
+            { "T": 330, "k": 0.629, "invT": 3.030e-3, "lnk": -0.464 }
+          ],
+          "extrapolation": {
+            "T": 350,
+            "invT": 2.857e-3,
+            "lnk": 0.788,
+            "k": 2.2
+          }
+        },
+        "questions": [
+          {
+            "id": "ex4a",
+            "part": "4(a)",
+            "commandTerm": "Calculate",
+            "marks": 3,
+            "prompt": "Calculate $1/T$ and $\\ln k$ for each temperature, and plot a graph of $\\ln k$ against $1/T$.",
+            "howToAnswer": "Keep at least **4 significant figures** in $1/T$ (e.g. $3.448 \\times 10^{-3}\\text{ K}^{-1}$), compute $\\ln k$ to 3 decimal places, label both axes with units, and draw a straight line of best fit.",
+            "workedAnswer": "- $290\\text{ K}$: $1/T = 3.448 \\times 10^{-3}\\text{ K}^{-1}$, $\\ln k = -3.480$\n- $300\\text{ K}$: $1/T = 3.333 \\times 10^{-3}\\text{ K}^{-1}$, $\\ln k = -2.651$\n- $310\\text{ K}$: $1/T = 3.226 \\times 10^{-3}\\text{ K}^{-1}$, $\\ln k = -1.877$\n- $320\\text{ K}$: $1/T = 3.125 \\times 10^{-3}\\text{ K}^{-1}$, $\\ln k = -1.146$\n- $330\\text{ K}$: $1/T = 3.030 \\times 10^{-3}\\text{ K}^{-1}$, $\\ln k = -0.464$\n\nPlot $\\ln k$ ($y$-axis) against $1/T$ ($x$-axis) and draw a straight best-fit line (verify against the interactive graph above).",
+            "markscheme": [
+              "All five values of $1/T$ correct (at least 4 sig figs) ✓",
+              "All five values of $\\ln k$ correct ✓",
+              "Axes labelled ($\\ln k$ against $1/T$), points plotted correctly and a straight best-fit line drawn ✓"
+            ],
+            "losesMark": "Rounding $1/T$ to 2 sig figs ($3.4 \\times 10^{-3}, 3.3 \\times 10^{-3}$) or omitting axis labels/units.",
+            "commonTrap": "Plotting $\\log_{10} k$ instead of natural log $\\ln k$."
+          },
+          {
+            "id": "ex4b",
+            "part": "4(b)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Use your graph to determine the activation energy, in $\\text{kJ mol}^{-1}$.",
+            "howToAnswer": "Pick two widely spaced points on your best-fit line to find $\\text{gradient} = \\Delta(\\ln k) / \\Delta(1/T)$, then calculate $E_a = -\\text{gradient} \\times 8.31$ and convert to $\\text{kJ mol}^{-1}$.",
+            "workedAnswer": "$$\\text{gradient} = \\frac{-0.464 - (-3.480)}{3.030 \\times 10^{-3} - 3.448 \\times 10^{-3}} = \\frac{3.016}{-4.18 \\times 10^{-4}} = -7.22 \\times 10^3\\text{ K}$$\n$$E_a = -(-7.22 \\times 10^3) \\times 8.31 = 6.00 \\times 10^4\\text{ J mol}^{-1} = 60.0\\text{ kJ mol}^{-1}$$",
+            "markscheme": [
+              "$\\text{gradient} = (-0.464 - (-3.480)) \\div (3.030 \\times 10^{-3} - 3.448 \\times 10^{-3}) = -7.22 \\times 10^3\\text{ K}$ ✓",
+              "$E_a = 7.22 \\times 10^3 \\times 8.31 = 6.00 \\times 10^4\\text{ J mol}^{-1} = 60.0\\text{ kJ mol}^{-1}$ ✓ *(Accept $58$ to $62\\text{ kJ mol}^{-1}$ from a gradient read off the student's graph.)*"
+            ],
+            "commonTrap": "Dropping the $10^{-3}$ from the $1/T$ axis, giving $E_a = 0.060\\text{ kJ mol}^{-1}$."
+          },
+          {
+            "id": "ex4c",
+            "part": "4(c)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the Arrhenius factor, $A$, with its units.",
+            "howToAnswer": "Calculate the $y$-intercept at $1/T = 0$ algebraically using $c = y - m x$ with one point on your line, then compute $A = e^c$ with **second-order** units.",
+            "workedAnswer": "$$c = y - m x = -3.480 - (-7.22 \\times 10^3 \\times 3.448 \\times 10^{-3}) = -3.480 + 24.89 = 21.41$$\n$$A = e^{21.41} = 2.0 \\times 10^9\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$$",
+            "markscheme": [
+              "$c = y - m x = -3.480 - (-7.22 \\times 10^3 \\times 3.448 \\times 10^{-3}) = 21.41$ ✓",
+              "$A = e^{21.41} = 2.0 \\times 10^9\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ ✓ *(Units required for 2nd mark; apply ECF from (b) since $A$ is very sensitive to the gradient.)*"
+            ],
+            "losesMark": "Reading the left edge of the zoomed graph ($\\approx -0.4$) as $\\ln A$, or forgetting $\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$."
+          },
+          {
+            "id": "ex4d",
+            "part": "4(d)",
+            "commandTerm": "Predict",
+            "marks": 2,
+            "prompt": "Use your values of $E_a$ and $A$ to predict the rate constant at $350\\text{ K}$.",
+            "howToAnswer": "Substitute $A$, $E_a$ (in $\\text{J mol}^{-1}$!), $R = 8.31$, and $T = 350\\text{ K}$ back into $k = A\\,e^{-E_a / R\\,T}$.",
+            "workedAnswer": "$$k = A\\,e^{-E_a / R\\,T} = 2.0 \\times 10^9 \\times e^{-60\\,000 / (8.31 \\times 350)} = 2.0 \\times 10^9 \\times e^{-20.63}$$\n$$k = 2.2\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$$",
+            "markscheme": [
+              "Correct substitution into $k = A\\,e^{-E_a / R\\,T}$ with $E_a$ in $\\text{J mol}^{-1}$: $2.0 \\times 10^9 \\times e^{-20.63}$ ✓",
+              "$k = 2.2\\text{ dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$ ✓ *(Apply ECF from (b) and (c).)*"
+            ],
+            "commonTrap": "Sanity-check your answer! At $330\\text{ K}$, $k = 0.629$; since $k$ roughly doubles every $10\\text{ K}$, at $350\\text{ K}$ ($+20\\text{ K}$) we expect $k \\approx 0.63 \\times 4 \\approx 2.5$ — so $2.2$ makes complete physical sense!"
+          },
+          {
+            "id": "ex4e",
+            "part": "4(e)",
+            "commandTerm": "Suggest",
+            "marks": 1,
+            "prompt": "Suggest why the value in (d) is less reliable than the values in the table.",
+            "howToAnswer": "Compare $350\\text{ K}$ to the measured temperature range ($290\\text{–}330\\text{ K}$) and state what assumption is being made.",
+            "workedAnswer": "$350\\text{ K}$ lies **outside the measured temperature range** ($290\\text{–}330\\text{ K}$), so the value is an **extrapolation** that assumes the linear relationship (constant $E_a$ and $A$, and unchanged reaction mechanism) continues at higher temperature.",
+            "markscheme": [
+              "$350\\text{ K}$ is outside the range of measurements, so the value is an **extrapolation** that assumes the straight line (constant $E_a$ and $A$) continues ✓"
+            ],
+            "losesMark": "Writing generic comments like 'temperature is hard to measure' or 'human error' without mentioning extrapolation beyond the experimental range."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-solidify-hl-paper2",
+      "phase": "solidify",
+      "source": "generated-hl",
+      "sourceLabel": "Generated IB HL · Paper 2 Mastery",
+      "slideType": "question-group",
+      "title": "IB HL Paper 2 Synthesis: Two-Temperature Form, Catalysts & Sterics [8 Marks]",
+      "subtitle": "Original exam-authentic IB Chemistry HL Paper 2 question extending today's lesson to Data Booklet R2.2 mastery",
+      "timerMinutes": 10,
+      "teacherScript": {
+        "talkingPoints": [
+          "Introduce this as a genuine HL Paper 2 stretch: what if you only have TWO temperatures instead of five? You don't need a graph — you use the two-temperature Arrhenius equation in the Data Booklet!",
+          "Part (c) is a classic HL trick: students think they need to recompute k_uncat and k_cat separately, when taking the ratio k_cat / k_uncat cancels A AND Ea cleanly, leaving simply e^(+ΔEa / RT) = 338!",
+          "Part (d) links Reactivity 2.2 (Arrhenius factor A) directly to Organic Chemistry (steric hindrance in S_N2 reactions of haloalkanes) — classic IB cross-topic synthesis."
+        ],
+        "differentiation": "Hint for (c): write k_cat / k_uncat = [A · e^(−(Ea − 15000)/RT)] / [A · e^(−Ea/RT)] and simplify using exponent rules!",
+        "misconceptionAlert": "In part (a), watch the order of temperatures carefully: ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂). Swapping T₁ and T₂ flips the sign of Ea!"
+      },
+      "content": {
+        "teacherPrompt": "Tackle this original **8-mark IB Chemistry HL Paper 2** question combining the two-temperature Arrhenius equation, catalysis, and organic steric hindrance.",
+        "examPaper": "Generated IB Chemistry HL Paper 2 · Reactivity 2.2.13 · 8 Marks",
+        "context": "The first-order thermal decomposition of dinitrogen pentoxide, $2\\text{N}_2\\text{O}_5(\\text{g}) \\to 4\\text{NO}_2(\\text{g}) + \\text{O}_2(\\text{g})$, was studied at two temperatures:\n- At $T_1 = 310\\text{ K}$, $k_1 = 1.75 \\times 10^{-4}\\text{ s}^{-1}$\n- At $T_2 = 330\\text{ K}$, $k_2 = 1.93 \\times 10^{-3}\\text{ s}^{-1}$",
+        "questions": [
+          {
+            "id": "hlp2a",
+            "part": "(a)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Using the two-temperature form of the Arrhenius equation from the IB Data Booklet, determine the activation energy $E_a$ in $\\text{kJ mol}^{-1}$.",
+            "howToAnswer": "Use $\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$ with $T_1 = 310\\text{ K}$, $T_2 = 330\\text{ K}$, and $R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+            "workedAnswer": "$$\\ln\\left(\\frac{1.93 \\times 10^{-3}}{1.75 \\times 10^{-4}}\\right) = \\ln(11.03) = 2.400$$\n$$\\frac{1}{310} - \\frac{1}{330} = 3.2258 \\times 10^{-3} - 3.0303 \\times 10^{-3} = 1.955 \\times 10^{-4}\\text{ K}^{-1}$$\n$$E_a = \\frac{2.400 \\times 8.31}{1.955 \\times 10^{-4}} = 1.020 \\times 10^5\\text{ J mol}^{-1} = 102\\text{ kJ mol}^{-1}$$",
+            "markscheme": [
+              "Correct substitution into $\\ln(k_2/k_1) = (E_a/R)(1/T_1 - 1/T_2)$ giving $\\ln(11.03) = 2.400$ and $(1/T_1 - 1/T_2) = 1.955 \\times 10^{-4}\\text{ K}^{-1}$ ✓",
+              "$E_a = 1.02 \\times 10^5\\text{ J mol}^{-1} = 102\\text{ kJ mol}^{-1}$ ✓ *(Accept $102.0\\text{ kJ mol}^{-1}$.)*"
+            ],
+            "commonTrap": "Writing $(1/T_2 - 1/T_1)$ instead of $(1/T_1 - 1/T_2)$, which yields a negative $E_a$."
+          },
+          {
+            "id": "hlp2b",
+            "part": "(b)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the Arrhenius factor, $A$, for this decomposition, stating its units.",
+            "howToAnswer": "Substitute $E_a = 102\\,000\\text{ J mol}^{-1}$ and either $(T_1, k_1)$ or $(T_2, k_2)$ into $A = k \\div e^{-E_a / R\\,T}$.",
+            "workedAnswer": "Using $T_1 = 310\\text{ K}$ and $E_a = 102\\,000\\text{ J mol}^{-1}$:\n$$\\frac{E_a}{R\\,T_1} = \\frac{102\\,000}{8.31 \\times 310} = 39.595 \\;\\Rightarrow\\; e^{-39.595} = 6.37 \\times 10^{-18}$$\n$$A = \\frac{1.75 \\times 10^{-4}}{6.37 \\times 10^{-18}} = 2.75 \\times 10^{13}\\text{ s}^{-1}$$\n*(First-order reaction $\\Rightarrow$ units $\\text{s}^{-1}$; using unrounded $E_a = 102.03\\text{ kJ mol}^{-1}$ gives $2.78 \\times 10^{13}\\text{ s}^{-1}$.)*",
+            "markscheme": [
+              "Correct rearrangement $A = k_1 / e^{-E_a / R\\,T_1}$ with $E_a$ converted to $\\text{J mol}^{-1}$ ✓",
+              "$A = 2.75 \\times 10^{13}\\text{ s}^{-1}$ (accept $2.7 \\times 10^{13}$ to $2.8 \\times 10^{13}\\text{ s}^{-1}$ with units $\\text{s}^{-1}$) ✓"
+            ],
+            "losesMark": "Forgetting $\\text{s}^{-1}$ or failing to convert $102\\text{ kJ mol}^{-1}$ back to $102\\,000\\text{ J mol}^{-1}$."
+          },
+          {
+            "id": "hlp2c",
+            "part": "(c)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "A heterogeneous catalyst lowers the activation energy of this reaction by $15.0\\text{ kJ mol}^{-1}$ without altering the value of $A$. Calculate the **factor** by which the rate constant $k$ increases at $310\\text{ K}$.",
+            "howToAnswer": "Take the ratio $\\frac{k_{\\text{cat}}}{k_{\\text{uncat}}} = \\frac{A\\,e^{-(E_a - \\Delta E_a) / R\\,T}}{A\\,e^{-E_a / R\\,T}} = e^{+\\Delta E_a / R\\,T}$ — notice $A$ and $E_a$ cancel out completely!",
+            "workedAnswer": "$$\\frac{k_{\\text{cat}}}{k_{\\text{uncat}}} = \\frac{A\\,e^{-(E_a - \\Delta E_a)/R\\,T}}{A\\,e^{-E_a/R\\,T}} = e^{\\Delta E_a / R\\,T}$$\n$$\\frac{\\Delta E_a}{R\\,T} = \\frac{15\\,000}{8.31 \\times 310} = 5.823$$\n$$\\frac{k_{\\text{cat}}}{k_{\\text{uncat}}} = e^{5.823} = 338$$\nThe rate constant increases by a factor of **$338$** (nearly $340\\times$ faster!).",
+            "markscheme": [
+              "Correct ratio $\\frac{k_{\\text{cat}}}{k_{\\text{uncat}}} = e^{\\Delta E_a / R\\,T}$ (or calculates $k_{\\text{cat}} = 0.0591\\text{ s}^{-1}$ and divides by $1.75 \\times 10^{-4}\\text{ s}^{-1}$) ✓",
+              "$= 338$ (accept $335\\text{–}340$; dimensionless factor) ✓"
+            ],
+            "commonTrap": "Computing $e^{-5.823} = 2.96 \\times 10^{-3}$ instead of $e^{+5.823}$ — a catalyst makes the reaction *faster*, so the ratio must be $> 1$!"
+          },
+          {
+            "id": "hlp2d",
+            "part": "(d)",
+            "commandTerm": "Explain",
+            "marks": 2,
+            "prompt": "In a separate nucleophilic substitution ($\\text{S}_{\\text{N}}2$) study, replacing bromomethane ($\\text{CH}_3\\text{Br}$) with a bulkier secondary haloalkane reduces the Arrhenius factor $A$ significantly, even at the same collision frequency. Explain this observation in terms of collision geometry.",
+            "howToAnswer": "Connect steric hindrance around the reactive carbon atom directly to the fraction of collisions with the correct orientation inside $A$.",
+            "workedAnswer": "- In an $\\text{S}_{\\text{N}}2$ reaction, the nucleophile must collide with the reactive carbon atom from the **specific backside** opposite the leaving $\\text{Br}$ atom.\n- Bulky alkyl groups on the secondary haloalkane **sterically hinder (block)** the reactive site, so a **much smaller fraction of collisions have the correct orientation**, reducing $A$.",
+            "markscheme": [
+              "Bulky alkyl groups sterically hinder / shield the reactive carbon centre ✓",
+              "A smaller fraction / proportion of collisions have the correct orientation (geometry) for reaction, so $A$ decreases ✓"
+            ],
+            "losesMark": "Mentioning only 'bigger molecules move slower' — the question specifically states 'even at the same collision frequency', so your explanation must focus on **steric orientation**!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-synthesis",
+      "phase": "solidify",
+      "source": "teacher-note",
+      "sourceLabel": "Teacher Synthesis · Exam Toolkit",
+      "slideType": "synthesis-table",
+      "title": "Synthesis: Connecting Theory, Equations & Graphs",
+      "subtitle": "Lock in the complete mental map of Reactivity 2.2.13 before your next quiz or Paper 2",
+      "teacherScript": {
+        "talkingPoints": [
+          "Have students fill in the 4 synthesis columns in Student Mode (or discuss in pairs in Presenter Mode) before clicking Reveal Model Row.",
+          "Walk through the 4 high-yield exam reminder boxes at the bottom — these are the exact 4 places IB examiners report losing marks on Arrhenius questions every May/November session."
+        ],
+        "differentiation": "Ask students to pick the ONE exam trap they are most likely to fall for and circle/highlight it in their revision notes.",
+        "misconceptionAlert": "Remind students that 'constant A' is an approximation over narrow temperature windows — which leads cleanly into our final slide on model limits!"
+      },
+      "content": {
+        "teacherPrompt": "Summarise the entire lesson in one row — connecting **physical meaning**, **mathematical form**, **graphical extraction**, and **units**.",
+        "columns": [
+          "Quantity / Term",
+          "Physical Meaning in Collision Theory",
+          "How to Find from ln k vs 1/T Graph",
+          "Units & Sensitivity"
+        ],
+        "modelButtonLabel": "Reveal Model R2.2.13 Synthesis Row",
+        "modelTitle": "Model Row — R2.2.13 The Arrhenius Factor, A (HL)",
+        "modelRow": [
+          "$k = A\\,e^{-E_a / R\\,T}$ (Exponential) & $\\ln k = -\\frac{E_a}{R}\\left(\\frac{1}{T}\\right) + \\ln A$ (Linear)",
+          "$A$ = collision frequency $\\times$ fraction with **correct orientation**; $e^{-E_a / R\\,T}$ = fraction of collisions with **enough energy** ($E \\ge E_a$).",
+          "$E_a = -\\text{gradient} \\times R$; $c = y - m x$ (at $1/T = 0$), then $A = e^c$.",
+          "$E_a$ in $\\text{J mol}^{-1}$ (for $R = 8.31$); $A$ has the **same units as $k$**; $e^{-E_a / R\\,T}$ is dimensionless and $< 1$."
+        ],
+        "commonTrap": "Reading the $y$-value where the best-fit line meets the left edge of a zoomed graph ($1/T \\neq 0$) instead of solving $c = y - m x$ algebraically!",
+        "bonusHeading": "Top 4 IB Chemistry HL Arrhenius Mark-Savers",
+        "bonusBoxes": [
+          {
+            "kind": "trap",
+            "title": "1. Always Convert kJ → J",
+            "body": "$R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$ is in **joules**. Multiply $E_a$ in $\\text{kJ mol}^{-1}$ by $1000$ before computing $E_a / R\\,T$, and divide by $1000$ at the end if the question asks for $\\text{kJ mol}^{-1}$."
+          },
+          {
+            "kind": "warn",
+            "title": "2. Keep ≥ 4 Sig Figs in 1/T",
+            "body": "Values of $1/T$ span a tiny range (e.g. $3.333 \\times 10^{-3}$ to $2.941 \\times 10^{-3}\\text{ K}^{-1}$). Premature rounding corrupts $\\Delta x$, the gradient, and $A = e^c$."
+          },
+          {
+            "kind": "tip",
+            "title": "3. Match A's Units to Reaction Order",
+            "body": "Since $e^{-E_a / R\\,T}$ is dimensionless, $A$ ALWAYS carries the exact units of $k$: 1st order $\\text{s}^{-1}$, 2nd order $\\text{dm}^3\\text{ mol}^{-1}\\text{ s}^{-1}$, 3rd order $\\text{dm}^6\\text{ mol}^{-2}\\text{ s}^{-1}$."
+          },
+          {
+            "kind": "tip",
+            "title": "4. Use ln & eˣ (Never log₁₀ & 10ˣ)",
+            "body": "The IB Data Booklet Arrhenius forms use **natural logarithms** ($\\ln k$, $\\ln A$). Invert $\\ln A = c$ with $A = e^c$, never $10^c$."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-summary",
+      "phase": "solidify",
+      "source": "teacher-note",
+      "sourceLabel": "Teacher Wrap-Up · Model Limits",
+      "slideType": "summary",
+      "title": "Lesson Wrap-Up & Limits of the Arrhenius Model",
+      "subtitle": "Where the Arrhenius approximation excels — and where Nature of Science (NOS) shows its boundaries",
+      "teacherScript": {
+        "talkingPoints": [
+          "Close the loop back to our Lesson Goal and Success Criteria: check how students rated themselves in the left rail (Self-Check Progress).",
+          "Spend 60 seconds on the Nature of Science note: over huge temperature spans, collision theory predicts A actually grows weakly as √T (faster molecules collide slightly more often), and catalysts or competing mechanisms can curve the Arrhenius plot — which explains why Exercise 4(e) warned against far extrapolation!"
+        ],
+        "differentiation": "Extension question for curious HL students: if A ∝ √T, why does ln k vs 1/T still look almost perfectly linear between 290 K and 340 K? (Because √(340/290) ≈ 1.08 — an 8% change in A is dwarfed by a 2000% jump in e^(−Ea/RT)!)",
+        "misconceptionAlert": "Make sure students know that for all standard IB calculations, A IS treated as constant over typical experimental ranges — the NOS nuance is for evaluation/extrapolation questions like Exercise 4(e)."
+      },
+      "content": {
+        "teacherExplanation": "You now have the full IB Chemistry HL toolkit for **Reactivity 2.2.13**: from interpreting what $A$ means at the molecular level to extracting $E_a$ and $A$ cleanly from both single-point and graphical data.",
+        "keyPoints": [
+          "**Two halves of $k$:** $k = A\\,e^{-E_a / R\\,T}$ multiplies collision frequency & orientation ($A$) by the Maxwell–Boltzmann energy fraction ($e^{-E_a / R\\,T}$).",
+          "**Geometry matters:** Simple symmetrical atoms ($\\text{H} + \\text{H}$) have large $A$; sterically complex molecules or directional collisions ($\\text{NO} + \\text{O}_3$) have smaller $A$.",
+          "**Two experimental routes:** Use $A = k \\div e^{-E_a / R\\,T}$ when $E_a$ is known, or plot $\\ln k$ vs $1/T$ to get $E_a = -\\text{gradient} \\times R$ and $A = e^{y - m x}$.",
+          "**Units & precision:** Convert $E_a$ to $\\text{J mol}^{-1}$, keep $\\ge 4$ sig figs in $1/T$, and always state $A$'s units matching the overall reaction order."
+        ],
+        "callouts": [
+          {
+            "kind": "warn",
+            "title": "Nature of Science: Limits of the Arrhenius Model",
+            "body": "Over narrow laboratory temperature ranges (e.g. $290\\text{–}340\\text{ K}$), $A$ is effectively constant and $\\ln k$ vs $1/T$ is a straight line. Over **very wide temperature ranges**, however, collision frequency increases slightly with $\\sqrt{T}$, phase changes or enzyme denaturation can occur, or a competing reaction mechanism can take over — causing the Arrhenius plot to curve and making far extrapolations (like Exercise 4(e)) less reliable."
+          },
+          {
+            "kind": "tip",
+            "title": "Self-Check Before You Close",
+            "body": "Check your **Self-Check Progress** in the bottom-left sidebar. Revisit any question you marked *Second try ★★* or *Ask for help*, or switch to the **Final** tab at the top to re-run the timed exam drills."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "A.3",
+  "topicTitle": "Work, energy and power",
+  "theme": "Theme A: Space, Time and Motion",
+  "source": "IB Physics HL Paper 1B & Paper 2 Past Papers (May 2025 – May 2026)",
+  "questions": [
+    {
+      "id": "phys-a3-p2-1",
+      "label": "P1B Q1 (May 2025 TZ3 Q1) — Compressed-Air Nail Depth & Uncertainty Analysis",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 13,
+      "source": "IB Physics HL Paper 1B — May 2025 TZ3 (Q1)",
+      "subtopics": ["Work & Energy Conservation", "Experimental Uncertainties & Graphing"],
+      "context": "Students use compressed air at gauge pressure $P$ to drive a piston that pushes a nail perpendicularly into a wooden block. They measure the length of nail remaining above the wood with a ruler (uncertainty $\\pm 1\\text{ mm}$) to determine the embedded depth $d$.",
+      "table": {
+        "headers": ["Pressure $P\\ /\\ \\text{kPa}$", "Nail depth $d\\ /\\ 10^{-3}\\text{ m}$"],
+        "rows": [
+          ["50", "15"],
+          ["100", "21"],
+          ["150", "26"],
+          ["200", "30"],
+          ["250", "33"],
+          ["300", "37"]
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a3-work-energy/p1-nail-piston-graph.svg",
+          "alt": "Scatter plot of nail depth d versus square root of pressure sqrt(P) with one point missing",
+          "caption": "Plot of d vs √P (the point for P = 200 kPa is missing)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Describe",
+          "prompt": "Describe **one** consideration when placing the ruler to ensure the exposed nail length is measured accurately.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State a valid experimental alignment or zero-error check",
+              "explanation": "Place the ruler **perpendicular/vertical to the wood surface** (parallel and close to the nail), or **account for any zero-end offset** on the ruler.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Place ruler vertical/perpendicular to wood surface **OR** parallel/close to nail **OR** allow for ruler zero error; [1]"
+          ],
+          "examinerNotes": "Keep it concrete — specify vertical alignment or compensating for the ungraduated end of the ruler."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "State",
+          "prompt": "State **one** variable that must be controlled while collecting the data.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify a physical control variable",
+              "explanation": "Keep the **nail dimensions/type/sharpness** constant, **type/density of wood** constant, or the **duration/rate** at which pressure is applied constant.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Nail diameter/length/mass/sharpness **OR** wood type/density **OR** time/rate of pressure application; [1]"
+          ],
+          "examinerNotes": "Official MS rejects vague mentions of temperature or atmospheric pressure."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Outline",
+          "prompt": "Outline how the students determined the embedded depth $d$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Subtract exposed length from total nail length",
+              "explanation": "Measure the **total length of the nail** before firing and **subtract the exposed length** remaining above the wood surface.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Measure total length of the nail and subtract the length remaining above the wood surface; [1]"
+          ],
+          "examinerNotes": "This subtraction is why part (b)(iii) has double the ruler uncertainty!"
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the absolute uncertainty of $d$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add absolute uncertainties of both length measurements",
+              "explanation": "Since $d = L_{\\text{total}} - L_{\\text{exposed}}$ and each ruler reading has $\\pm 1\\text{ mm}$:",
+              "math": "\\Delta d = 1\\text{ mm} + 1\\text{ mm} = \\pm 2\\text{ mm} \\quad (\\text{or } \\pm 0.002\\text{ m})",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\pm 2\\text{ mm}$ (or $0.002\\text{ m}$); [1]"],
+          "examinerNotes": "When subtracting two measured quantities, their absolute uncertainties **add**."
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "Show",
+          "prompt": "Using two sets of data from the table, show that $d$ and $P$ are **not** directly proportional.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Test ratio P/d for two non-adjacent rows",
+              "explanation": "If $d \\propto P$, then $P/d$ would be constant. At $P = 50\\text{ kPa}$, $P/d = 50 / 15 = 3.3\\text{ kPa mm}^{-1}$. At $P = 300\\text{ kPa}$, $P/d = 300 / 37 = 8.1\\text{ kPa mm}^{-1}$.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Conclude ratios are unequal",
+              "explanation": "Since $3.3 \\neq 8.1$ (when $P$ increases by a factor of $6$, $d$ increases by only $2.47$), **$d$ is not directly proportional to $P$**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Calculates ratio $P/d$ (or $d/P$) for one data pair; [1]",
+            "Calculates ratio for a second non-adjacent pair and concludes they are unequal; [1]"
+          ],
+          "examinerNotes": "Always pick two **non-adjacent** points when testing proportionality."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "prompt": "To test $d = k\\sqrt{P}$, $d$ is plotted against $\\sqrt{P}$ (in $\\text{Pa}^{1/2}$). Determine the coordinates of the missing point ($P = 200\\text{ kPa}$).",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert 200 kPa to Pa and take square root",
+              "explanation": "$P = 200\\,000\\text{ Pa} \\Rightarrow \\sqrt{P} = \\sqrt{200\\,000} = 447\\text{ Pa}^{1/2}$, with $d = 30 \\times 10^{-3}\\text{ m}$ $\\Rightarrow$ **$(447,\\ 30)$**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$(447 \\pm 3,\\ 30)$ plotted on the graph; [1]"],
+          "examinerNotes": "Convert $\\text{kPa}$ to $\\text{Pa}$ before taking the square root!"
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "The percentage uncertainty in $P$ is $\\pm 8\\%$. Determine the absolute uncertainty in $\\sqrt{P}$ when $d = 33\\text{ mm}$ ($P = 250\\text{ kPa}$).",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply power rule for percentage uncertainty",
+              "explanation": "Since $\\sqrt{P} = P^{1/2}$, its percentage uncertainty is half that of $P$:",
+              "math": "\\%\\Delta(\\sqrt{P}) = \\frac{1}{2} \\times 8\\% = \\pm 4\\%",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Calculate absolute uncertainty at sqrt(P) = 500 Pa^(1/2)",
+              "explanation": "At $P = 250\\,000\\text{ Pa}$, $\\sqrt{P} = 500\\text{ Pa}^{1/2}$:",
+              "math": "\\Delta(\\sqrt{P}) = 0.04 \\times 500 = \\pm 20\\text{ Pa}^{1/2}",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "Percentage uncertainty in $\\sqrt{P}$ is $\\frac{1}{2}(8\\%) = 4\\%$; [1]",
+            "Absolute uncertainty $= 0.04 \\times 500 = \\pm 20\\text{ Pa}^{1/2}$; [1]",
+            "Horizontal error bar extending $\\pm 20$ on each side of $(500,\\ 33)$; [1]"
+          ],
+          "examinerNotes": "Because $\\sqrt{P}$ is on the horizontal axis, the uncertainty bar is drawn **horizontally** from $480$ to $520$."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "The SI base units of $k$ in $d = k\\sqrt{P}$ are written as $\\text{kg}^{-1/2}\\text{ m}^x\\text{ s}^y$. Determine $x$ and $y$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Express sqrt(P) in SI base units",
+              "explanation": "$[P] = \\text{N m}^{-2} = \\text{kg m}^{-1}\\text{ s}^{-2}$, so $[\\sqrt{P}] = \\text{kg}^{1/2}\\text{ m}^{-1/2}\\text{ s}^{-1}$."
+            },
+            {
+              "label": "Divide [d] by [sqrt(P)]",
+              "explanation": "Match exponents of $\\text{m}$ and $\\text{s}$:",
+              "math": "[k] = \\frac{\\text{m}}{\\text{kg}^{1/2}\\text{ m}^{-1/2}\\text{ s}^{-1}} = \\text{kg}^{-1/2}\\text{ m}^{3/2}\\text{ s}^{1} \\Rightarrow x = \\frac{3}{2},\\ y = 1",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$x = \\frac{3}{2}$ (or $1.5$); [1]", "$y = 1$; [1]"],
+          "examinerNotes": "Always check that $k\\sqrt{P}$ multiplies back to $\\text{m}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Suggest",
+          "prompt": "The students collect only one value of $d$ for each pressure $P$. Suggest why this is a poor method.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify random error / wood-variation limitation",
+              "explanation": "A single trial **cannot detect outliers or reduce random uncertainty** caused by variations in wood grain/density or nail properties; multiple trials should be averaged.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Does not account for random uncertainty/outliers/variations in wood or nails (averaging repeats reduces random error); [1]"
+          ],
+          "examinerNotes": "Always tie repeated trials to reducing **random** uncertainty (never systematic error)."
+        }
+      ]
+    },
+    {
+      "id": "phys-a3-p2-2",
+      "label": "P2 Q2 (May 2026 TZC Q8) — Hooke's Law Elastic Rope Drop & Two-Source Waves",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "totalMarks": 20,
+      "source": "IB Physics HL Paper 2 — May 2026 TZC (Q8)",
+      "subtopics": ["Elastic Potential Energy & Hooke's Law", "Work & Energy Conservation", "SHM & Wave Interference"],
+      "context": "Part (a)–(b): A $4.0\\text{ kg}$ ball attached to an elastic rope (unstretched length $2.2\\text{ m}$) is dropped from rest at $S$, falls freely to $A$, and stretches the rope by $0.58\\text{ m}$ to its lowest point $B$.\nPart (c)–(d): Two identical wedges ($m = 0.200\\text{ kg}$, $k = 504\\text{ N m}^{-1}$) oscillate in phase on a water surface at $S_1$ and $S_2$, creating waves of speed $1.6\\text{ m s}^{-1}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/a3-work-energy/p12-elastic-rope-wedges.svg",
+          "alt": "Ball falling on elastic rope from S to A and B, and two oscillating wedges S1 and S2 with point P at 1.8 m and 1.4 m",
+          "caption": "Elastic rope fall (part b) and two-source water wave interference geometry (part c)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "State what is meant by Hooke's law.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Give the proportionality statement and limit",
+              "explanation": "The **extension (or compression) of a spring/elastic object is directly proportional to the applied force**, provided the **limit of proportionality (elastic limit) is not exceeded** ($F = kx$).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Extension is directly proportional to applied force up to the limit of proportionality *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Never omit 'within the limit of proportionality'!"
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "The $4.0\\text{ kg}$ ball falls freely through $2.2\\text{ m}$ from $S$ to $A$ before the rope begins to stretch. Calculate its speed at $A$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use energy conservation or v^2 = 2gh",
+              "explanation": "With $u = 0$, $h = 2.2\\text{ m}$, $g = 9.8\\text{ m s}^{-2}$:",
+              "math": "v_A = \\sqrt{2gh} = \\sqrt{2(9.8)(2.2)} = 6.57\\text{ m s}^{-1} \\approx 6.6\\text{ m s}^{-1}",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "$v_A = \\sqrt{2(9.8)(2.2)} = 6.6\\text{ m s}^{-1}$ ($6.57\\text{ m s}^{-1}$) *(verified solution)*; [2]"
+          ],
+          "examinerNotes": "Keep $6.57\\text{ m s}^{-1}$ unrounded for part (b)(iv)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show",
+          "prompt": "At $B$, the rope reaches its maximum extension of $0.58\\text{ m}$. Show that the spring constant $k$ is about $650\\text{ N m}^{-1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate total GPE lost (S to B) to elastic PE stored",
+              "explanation": "Total vertical drop from rest at $S$ to instantaneous rest at $B$ is $H = 2.2 + 0.58 = 2.78\\text{ m}$:",
+              "math": "mgH = \\frac{1}{2}kx^2 \\Rightarrow k = \\frac{2mgH}{x^2}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Substitute values",
+              "explanation": "Evaluate $k$:",
+              "math": "k = \\frac{2(4.0)(9.8)(2.78)}{(0.58)^2} = 648\\text{ N m}^{-1} \\approx 650\\text{ N m}^{-1}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$mg(2.2 + 0.58) = \\frac{1}{2}k(0.58)^2$; [1]",
+            "$k = 648\\text{ N m}^{-1} \\approx 650\\text{ N m}^{-1}$ *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Don't forget to include the extra $0.58\\text{ m}$ drop from $A$ to $B$ in the GPE loss!"
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State and explain",
+          "prompt": "State and explain whether the ball is in equilibrium at position $B$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare upward elastic force to downward weight at B",
+              "explanation": "**No**, the ball is **not in equilibrium** at $B$. Although its instantaneous velocity is zero, the upward elastic tension $kx = (648)(0.58) \\approx 376\\text{ N}$ is **much greater than its downward weight** $mg = 39.2\\text{ N}$, giving a large **net upward force (and upward acceleration)**.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "No, not in equilibrium; [1]",
+            "Upward elastic force ($kx \\approx 376\\text{ N}$) $>$ downward weight ($39\\text{ N}$), so net force $\\neq 0$ *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Zero velocity at a turning point does NOT mean equilibrium!"
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "Estimate",
+          "prompt": "The time taken to fall from $A$ to $B$ is $0.13\\text{ s}$. Estimate the average force exerted on the ball by the rope.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find average net upward force from impulse",
+              "explanation": "From $A$ ($v = 6.57\\text{ m s}^{-1}$ downward) to $B$ ($v = 0$):",
+              "math": "F_{\\text{net, avg}} = \\frac{\\Delta p}{\\Delta t} = \\frac{(4.0)(6.57)}{0.13} = 202\\text{ N} \\text{ (upward)}",
+              "markTag": "[2 marks]"
+            },
+            {
+              "label": "Add weight mg to obtain average rope force",
+              "explanation": "Since $F_{\\text{net, avg}} = F_{\\text{rope, avg}} - mg$:",
+              "math": "F_{\\text{rope, avg}} = 202 + (4.0)(9.8) = 241\\text{ N} \\approx 240\\text{ N}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$F_{\\text{net}} = \\frac{4.0 \\times 6.57}{0.13} = 202\\text{ N}$; [2]",
+            "$F_{\\text{rope}} = 202 + 39.2 = 241\\text{ N} \\approx 240\\text{ N}$ *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Always remember to add $mg$ when converting average *net* force to average *rope* force!"
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show",
+          "prompt": "Each wedge has mass $0.200\\text{ kg}$ and spring constant $504\\text{ N m}^{-1}$ (negligible damping). Show that the oscillation frequency is about $8\\text{ Hz}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply mass-spring frequency formula",
+              "explanation": "Use $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$:",
+              "math": "f = \\frac{1}{2\\pi}\\sqrt{\\frac{504}{0.200}} = \\frac{1}{2\\pi}\\sqrt{2520} = 7.99\\text{ Hz} \\approx 8\\text{ Hz}",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "$f = \\frac{1}{2\\pi}\\sqrt{\\frac{504}{0.200}} = 7.99\\text{ Hz} \\approx 8\\text{ Hz}$ *(verified solution)*; [2]"
+          ],
+          "examinerNotes": "Show $7.99\\text{ Hz}$ before rounding to $8\\text{ Hz}$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show",
+          "prompt": "The water wave speed is $1.6\\text{ m s}^{-1}$. Show that the wavelength is $0.20\\text{ m}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use v = f * lambda",
+              "explanation": "Divide speed by frequency:",
+              "math": "\\lambda = \\frac{v}{f} = \\frac{1.6}{8.0} = 0.20\\text{ m}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\lambda = \\frac{1.6}{8.0} = 0.20\\text{ m}$ *(verified solution)*; [1]"],
+          "examinerNotes": "Clean 1-mark application of $v = f\\lambda$."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Explain",
+          "prompt": "Point $P$ is $1.8\\text{ m}$ from $S_1$ and $1.4\\text{ m}$ from $S_2$. Explain why the amplitude of oscillations at $P$ is a maximum.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute path difference in wavelengths",
+              "explanation": "$\\Delta d = 1.8 - 1.4 = 0.40\\text{ m} = 2\\lambda$ (an **integer multiple of $\\lambda$**).",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Conclude constructive interference",
+              "explanation": "Because $S_1$ and $S_2$ oscillate in phase, the waves arrive **in phase** at $P$ and undergo **constructive interference**, giving maximum amplitude.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Path difference $= 1.8 - 1.4 = 0.40\\text{ m} = 2\\lambda$ (integer multiple of $\\lambda$); [1]",
+            "Waves arrive in phase $\\Rightarrow$ constructive interference / maximum amplitude *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Always state both the path difference in terms of $\\lambda$ and 'constructive interference'."
+        },
+        {
+          "part": "(c)(iv)",
+          "commandTerm": "State and explain",
+          "prompt": "At another point $Q$ on the water surface, a wavefront (crest) from $S_1$ meets the midpoint between two wavefronts (a trough) from $S_2$. State and explain what is observed at $Q$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify destructive interference at Q",
+              "explanation": "A crest from $S_1$ superposes with a trough from $S_2$ (path difference $= (n + \\frac{1}{2})\\lambda$, $180^\\circ$ out of phase), producing **destructive interference**.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "State observation",
+              "explanation": "Therefore **minimum (zero) amplitude** is observed — the water surface at $Q$ remains **calm / undisturbed**.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Minimum / zero amplitude (water remains calm/stationary); [1]",
+            "Crest meets trough (out of phase / path difference $= (n+\\frac{1}{2})\\lambda$) $\\Rightarrow$ destructive interference *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "On wavefront diagrams, lines represent crests and midpoints between lines represent troughs."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "The oscillation frequency of both wedges is increased. Determine the next frequency above $8\\text{ Hz}$ for which the amplitude at $P$ is again a maximum.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify next constructive interference order n = 3",
+              "explanation": "At $8\\text{ Hz}$, the path difference $\\Delta d = 0.40\\text{ m} = 2\\lambda$. Raising $f$ shortens $\\lambda$, so the next maximum occurs when $\\Delta d = 3\\lambda_{\\text{next}}$:",
+              "math": "\\lambda_{\\text{next}} = \\frac{0.40}{3}\\text{ m} = 0.133\\text{ m}",
+              "markTag": "[2 marks]"
+            },
+            {
+              "label": "Calculate the corresponding frequency",
+              "explanation": "Using constant wave speed $v = 1.6\\text{ m s}^{-1}$:",
+              "math": "f_{\\text{next}} = \\frac{v}{\\lambda_{\\text{next}}} = \\frac{1.6}{0.40 / 3} = 12\\text{ Hz}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Next maximum corresponds to path difference $= 3\\lambda$; [1]",
+            "$\\lambda = \\frac{0.40}{3}\\text{ m}$; [1]",
+            "$f = \\frac{1.6}{0.40/3} = 12\\text{ Hz}$ *(verified solution)*; [1]"
+          ],
+          "examinerNotes": "Notice how $f_n = n\\frac{v}{\\Delta d} = 4n\\text{ Hz}$, giving maxima at $4, 8, 12, 16\\text{ Hz}, \\dots$!"
+        }
+      ]
+    }
+  ]
+}

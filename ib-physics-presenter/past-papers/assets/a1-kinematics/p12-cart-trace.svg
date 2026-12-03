@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Dynamics cart on 8.0 degree ramp with oscillating pen and 3-cycle trace from M to N covering 14.0 cm">
+  <style>
+    .line { stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .grid { stroke: currentColor; stroke-opacity: 0.16; stroke-width: 1; }
+    .grid-m { stroke: currentColor; stroke-opacity: 0.34; stroke-width: 1.2; }
+    .trace { stroke: #2563eb; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+    .sub { fill: currentColor; opacity: 0.78; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; }
+  </style>
+  <!-- Left: Side view of cart on 8 deg ramp -->
+  <text class="lbl" x="150" y="24" text-anchor="middle">Side view (8.0° ramp)</text>
+  <line class="line" x1="34" y1="220" x2="278" y2="220" />
+  <line class="line" x1="42" y1="184" x2="272" y2="220" />
+  <text class="lbl" x="96" y="213">8.0°</text>
+  <!-- Cart on ramp -->
+  <g transform="translate(106,158) rotate(8.9)">
+    <rect class="line" x="0" y="0" width="112" height="30" />
+    <circle class="line" cx="22" cy="34" r="10" />
+    <circle class="line" cx="90" cy="34" r="10" />
+  </g>
+  <!-- Support + metal strip + pen -->
+  <line class="line" x1="56" y1="186" x2="66" y2="96" />
+  <line class="line" x1="64" y1="118" x2="188" y2="138" style="stroke:#059669;stroke-width:2.6;" />
+  <line class="line" x1="184" y1="138" x2="181" y2="168" />
+  <text class="sub" x="112" y="108" style="fill:#059669;">oscillating metal strip</text>
+  <text class="sub" x="196" y="144">pen (f = 6.3 Hz)</text>
+  <text class="sub" x="160" y="252" text-anchor="middle">dynamics cart accelerating</text>
+
+  <!-- Right: Paper trace M to N (14.0 cm = 7 blocks of 2.0 cm, each block 36px -> 252px tall) -->
+  <text class="lbl" x="455" y="24" text-anchor="middle">Pen trace on paper (M → N)</text>
+  <g class="grid-m">
+    <rect x="380" y="42" width="150" height="252" fill="none" />
+    <line x1="380" y1="78" x2="530" y2="78" /><line x1="380" y1="114" x2="530" y2="114" /><line x1="380" y1="150" x2="530" y2="150" />
+    <line x1="380" y1="186" x2="530" y2="186" /><line x1="380" y1="222" x2="530" y2="222" /><line x1="380" y1="258" x2="530" y2="258" />
+    <line x1="417.5" y1="42" x2="417.5" y2="294" /><line x1="455" y1="42" x2="455" y2="294" /><line x1="492.5" y1="42" x2="492.5" y2="294" />
+  </g>
+  <!-- 2.0 cm scale bar (1 block = 36px) -->
+  <polyline class="line" points="368,186 360,186 360,222 368,222" />
+  <text class="lbl" x="352" y="209" text-anchor="end">2.0 cm</text>
+  <!-- 3 full oscillations from M (bottom right, y=294, s=0) to N (top right, y=42, s=14.0 cm): s(t) proportional to t^2 -->
+  <!-- Cycle 1 (0..1T): s = 14/9 = 1.56 cm (28px -> y=266); Cycle 2 (1T..2T): s = 4*14/9 = 6.22 cm (112px -> y=182); Cycle 3 (2T..3T): s = 14 cm (y=42) -->
+  <path class="trace" d="M 518 294 C 440 294, 392 290, 392 287 C 392 281, 518 274, 518 266 C 518 254, 392 240, 392 224 C 392 206, 518 198, 518 182 C 518 158, 392 142, 392 114 C 392 84, 518 68, 518 42" />
+  <circle cx="518" cy="294" r="4" fill="#dc2626" /><text class="lbl" x="536" y="298" style="fill:#dc2626;">M</text>
+  <circle cx="518" cy="42" r="4" fill="#dc2626" /><text class="lbl" x="536" y="46" style="fill:#dc2626;">N</text>
+  <text class="sub" x="455" y="312" text-anchor="middle">3 full oscillations · total length = 14.0 cm</text>
+</svg>

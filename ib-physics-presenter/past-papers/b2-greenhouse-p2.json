@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "B.2",
+  "topicTitle": "Greenhouse effect",
+  "theme": "Theme B: The Particulate Nature of Matter",
+  "source": "IB Physics HL Paper 2 Past Papers (May 2025)",
+  "questions": [
+    {
+      "id": "phys-b2-p2-1",
+      "label": "P2 Q1 (May 2025 TZ1 Q8) — Earth Energy Balance & Stellar Evolution",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "totalMarks": 20,
+      "source": "IB Physics HL Paper 2 — May 2025 TZ1 (Q8)",
+      "subtopics": ["Solar Constant & Albedo", "Greenhouse Effect", "Stellar Fusion & Evolution"],
+      "context": "Earth orbits the Sun at an average distance $r = 1.5 \\times 10^{11}\\text{ m}$. The Earth–atmosphere system has an average planetary albedo of $0.30$ and Earth's surface has an average temperature $T_{\\text{surf}} = 288\\text{ K}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/b2-greenhouse/p4-earth-energy-balance.svg",
+          "alt": "Sun-Earth radiation schematic showing orbital distance 1.5e11 m, solar constant S, and Earth albedo 0.30 at 288 K",
+          "caption": "Sun–Earth energy balance system (albedo 0.30, surface temperature 288 K)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Define",
+          "prompt": "State what is meant by the solar constant.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State the definition of solar constant",
+              "explanation": "The **solar constant** is the solar power received per unit area (intensity) incident normally on a surface just above Earth's atmosphere at Earth's mean distance from the Sun ($S \\approx 1.36 \\times 10^3\\text{ W m}^{-2}$).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["Power per unit area / intensity of solar radiation incident normally on Earth (at top of atmosphere / at Earth's mean orbital distance); [1]"],
+          "examinerNotes": "Include both 'power per unit area' (or intensity) and 'perpendicular/normal to the radiation at Earth's distance'."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Explain",
+          "prompt": "Explain how greenhouse gases in the atmosphere cause Earth's surface temperature to be higher than it would be without an atmosphere.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Resonance and absorption of outgoing IR",
+              "explanation": "Greenhouse gas molecules have natural vibrational frequencies matching **outgoing infrared (IR)** radiation emitted by Earth's surface, so they absorb this IR radiation via resonance.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Isotropic re-radiation back to surface",
+              "explanation": "The excited molecules re-radiate the IR energy in **random directions**, returning a significant fraction back toward Earth's surface, which increases net energy input to the surface and raises its equilibrium temperature.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Greenhouse gases absorb outgoing infrared radiation emitted by Earth's surface (due to resonance with molecular vibrational frequencies); [1]",
+            "They re-radiate energy in all/random directions, including back toward Earth's surface; [1]"
+          ],
+          "examinerNotes": "Mention both **absorption of outgoing IR** and **re-radiation in all directions (back to surface)**."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the average intensity of solar radiation absorbed by Earth is approximately $240\\text{ W m}^{-2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Account for spherical geometry (factor of 1/4)",
+              "explanation": "Earth intercepts solar radiation over cross-sectional area $\\pi R^2$ and distributes it over surface area $4\\pi R^2$, giving average incident intensity $S/4$:",
+              "math": "I_{\\text{incident, avg}} = \\frac{S}{4} = \\frac{1360}{4} = 340\\text{ W m}^{-2}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Multiply by absorptivity (1 - albedo)",
+              "explanation": "With planetary albedo $\\alpha = 0.30$, the absorbed fraction is $1 - 0.30 = 0.70$:",
+              "math": "I_{\\text{absorbed}} = \\frac{S}{4}(1 - \\alpha) = 340 \\times 0.70 = 238\\text{ W m}^{-2} \\approx 240\\text{ W m}^{-2}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Divides solar constant by $4$ ($\\pi R^2 / 4\\pi R^2 = 1/4$) to get $340\\text{ W m}^{-2}$; [1]",
+            "Multiplies by $(1 - 0.30) = 0.70$ to obtain $238\\text{ W m}^{-2} \\approx 240\\text{ W m}^{-2}$; [1]"
+          ],
+          "examinerNotes": "Using $S = 1360\\text{ W m}^{-2}$ (IB Data Booklet) gives $238\\text{ W m}^{-2}$, which rounds cleanly to $240\\text{ W m}^{-2}$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Calculate",
+          "prompt": "Earth's surface has an emissivity of $\\varepsilon = 0.90$. Calculate the average intensity radiated back to Earth's surface by the atmosphere.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Calculate intensity radiated by Earth's surface",
+              "explanation": "Using the Stefan–Boltzmann law with $\\varepsilon = 0.90$ and $T_{\\text{surf}} = 288\\text{ K}$:",
+              "math": "I_{\\text{surface}} = \\varepsilon \\sigma T_{\\text{surf}}^4 = 0.90 \\times 5.67 \\times 10^{-8} \\times 288^4 = 351\\text{ W m}^{-2}",
+              "markTag": "[2 marks]"
+            },
+            {
+              "label": "Apply surface thermal equilibrium balance",
+              "explanation": "At equilibrium, total intensity absorbed by the surface (solar + atmospheric back-radiation) equals $I_{\\text{surface}}$:",
+              "math": "I_{\\text{back}} = I_{\\text{surface}} - I_{\\text{absorbed}} = 351 - 238 = 113\\text{ W m}^{-2}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Uses $I = \\varepsilon\\sigma T^4$ with $\\varepsilon = 0.90$ and $T = 288\\text{ K}$; [1]",
+            "$I_{\\text{surface}} = 351\\text{ W m}^{-2}$; [1]",
+            "$I_{\\text{back}} = 351 - 238 = 113\\text{ W m}^{-2}$ (accept $111\\text{ W m}^{-2}$ if using $240$); [1]"
+          ],
+          "examinerNotes": "Keep unrounded $238\\text{ W m}^{-2}$ from (b)(ii) or clearly state if using $240\\text{ W m}^{-2}$; both are accepted."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the total power radiated by the Sun.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate solar constant to luminosity at distance r",
+              "explanation": "Solar power spreads uniformly over a sphere of radius $r = 1.5 \\times 10^{11}\\text{ m}$:",
+              "math": "P_{\\text{Sun}} = S \\cdot 4\\pi r^2",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Substitute values",
+              "explanation": "Evaluating with $S = 1360\\text{ W m}^{-2}$:",
+              "math": "P_{\\text{Sun}} = 1360 \\times 4\\pi (1.5 \\times 10^{11})^2 = 3.85 \\times 10^{26}\\text{ W} \\approx 4 \\times 10^{26}\\text{ W}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Uses $P = S \\times 4\\pi r^2$; [1]",
+            "$P = 3.85 \\times 10^{26}\\text{ W}$ (or $3.9 \\times 10^{26}\\text{ W}$); [1]"
+          ],
+          "examinerNotes": "Remember to square $r = 1.5 \\times 10^{11}\\text{ m}$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "State",
+          "prompt": "In the Sun's core, hydrogen nuclei fuse to form helium-4 via the proton–proton chain. State the energy released per helium-4 nucleus formed.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "State net p-p chain reaction and mass-energy equivalence",
+              "explanation": "Four protons fuse into one $^4\\text{He}$ nucleus (plus positrons, neutrinos, and gamma rays), converting mass defect $\\Delta m$ into energy ($E = \\Delta m c^2$).",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "State energy released",
+              "explanation": "The total energy released per $^4\\text{He}$ nucleus formed is approximately **$26.7\\text{ MeV}$** ($\\approx 4.28 \\times 10^{-12}\\text{ J}$).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Mass defect converts to energy via $E = \\Delta m c^2$ in $4\\,^1_1\\text{H} \\to \\,^4_2\\text{He} + 2e^+ + 2\\nu_e$; [1]",
+            "Energy released $\\approx 26.7\\text{ MeV}$ (accept $26\\text{–}27\\text{ MeV}$); [1]"
+          ],
+          "examinerNotes": "Know the standard p–p chain yield ($\\approx 26.7\\text{ MeV}$) or compute it from nuclear masses."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why the radius of the Sun remains approximately constant during its main-sequence stage.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify competing inward and outward forces",
+              "explanation": "Inward **gravitational attraction** pulls the stellar plasma toward the core, while outward **thermal gas pressure and radiation pressure** generated by core fusion push outward.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "State hydrostatic equilibrium",
+              "explanation": "These two pressures are in **hydrostatic equilibrium** (balanced), so the Sun neither collapses nor expands.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Inward gravitational force/pressure is balanced by outward thermal gas pressure and radiation pressure (from fusion); [1]",
+            "This balance is hydrostatic equilibrium, maintaining constant radius; [1]"
+          ],
+          "examinerNotes": "Name both **radiation pressure** and **thermal gas pressure** balancing **gravity**."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Explain",
+          "prompt": "Explain how the presence of helium in the Sun's outer layers is determined from its light.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify absorption spectrum mechanism",
+              "explanation": "Continuous light from the Sun's photosphere passes through cooler outer layers, where helium atoms absorb specific photon energies corresponding to discrete electronic transitions.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Compare dark absorption lines to reference spectrum",
+              "explanation": "This produces dark **absorption lines** at characteristic wavelengths that match the known laboratory emission/absorption spectrum of helium.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Helium atoms in the outer layers absorb specific wavelengths matching discrete electron energy transitions; [1]",
+            "Dark absorption lines appear in the solar spectrum at wavelengths unique to helium; [1]"
+          ],
+          "examinerNotes": "Specify **absorption** lines (dark lines on a continuous spectrum) rather than emission lines."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Identify",
+          "prompt": "Antares is a star with a much greater luminosity and a lower surface temperature than the Sun. State the evolutionary stage of Antares.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Locate Antares on the H–R diagram",
+              "explanation": "High luminosity combined with low surface temperature (cool/red) places Antares in the top-right region of the Hertzsprung–Russell diagram: it is a **red supergiant** (or red giant).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["Red supergiant (accept red giant); [1]"],
+          "examinerNotes": "Top-right of the H–R diagram = cool surface + huge radius = red giant / supergiant."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Describe",
+          "prompt": "Describe the nuclear fusion processes occurring inside a massive star like Antares near the end of its life.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Successive fusion of heavier elements",
+              "explanation": "After core hydrogen is exhausted, higher core temperatures and pressures allow fusion of successively heavier elements: helium into carbon/oxygen, then carbon, neon, oxygen, and silicon.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Concentric shell structure",
+              "explanation": "This produces an 'onion-like' **concentric shell structure**, with lighter elements fusing in outer shells and heavier elements in deeper shells.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Termination at iron",
+              "explanation": "Fusion stops at **iron** ($^{56}\\text{Fe}$) because iron has the highest binding energy per nucleon, so fusing heavier nuclei is endothermic.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Successively heavier elements fuse (helium $\\to$ carbon $\\to$ oxygen $\\to$ ... $\\to$ silicon); [1]",
+            "Fusion occurs in concentric shells around the core; [1]",
+            "Fusion ceases at iron (maximum binding energy per nucleon); [1]"
+          ],
+          "examinerNotes": "Three clear points: (1) heavier elements fuse, (2) concentric shells, (3) stops at iron."
+        }
+      ]
+    }
+  ]
+}

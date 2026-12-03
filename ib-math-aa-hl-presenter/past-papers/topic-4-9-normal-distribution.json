@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 4.9",
+  "topicTitle": "Normal distribution",
+  "theme": "Topic 4 — Statistics and Probability",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 4 Statistics & Probability — SL 4.9",
+  "questions": [
+    {
+      "id": "math-t4-4.9-q1",
+      "label": "May 2025 P1 TZ3 Q5 (Normal Symmetry & 68-95-99.7 Rule)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 1, TZ3, Q5",
+      "subtopics": ["normal distribution", "symmetry", "68-95-99.7 rule"],
+      "context": "The random variables $X$ and $Y$ are normally distributed with $X \\sim N(7, a^2)$ and $Y \\sim N(19, a^2)$, where $a > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $b$ such that $P(X > b) = P(Y > 22)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Match standard deviations above the mean",
+              "explanation": "Both distributions have the same standard deviation $a$. Since $22$ is $22 - 19 = 3$ above the mean of $Y$, $b$ must be $3$ above the mean of $X$.",
+              "math": "$$\\frac{b - 7}{a} = \\frac{22 - 19}{a} \\implies b = 7 + 3 = 10$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $\\frac{b - 7}{a} = \\frac{22 - 19}{a}$ or shift by $12$", "A1 $b = 10$"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the approximate value of $P(7 - a < X < 7 + a)$, correct to two significant figures.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use empirical rule",
+              "explanation": "Approximately $68\\%$ of data in a normal distribution lies within $1$ standard deviation of the mean.",
+              "math": "$$P(7 - a < X < 7 + a) \\approx 0.68$$",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": ["A1 $0.68$"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "Given that $a = 3$, calculate the approximate value of $P(Y < 22)$, correct to two significant figures.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify $22 = 19 + 3$ as one standard deviation above the mean",
+              "explanation": "By symmetry, the area between $\\mu$ and $\\mu + \\sigma$ is $\\frac{0.68}{2} = 0.34$.",
+              "math": "$$P(Y < 22) \\approx 0.5 + 0.34 = 0.84$$",
+              "markTag": "M1M1A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognise $22$ is $1\\sigma$ above $19$",
+            "(M1)(A1) $0.5 + 0.34$ or $1 - 0.16$",
+            "A1 $0.84$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.9-q4",
+      "label": "Nov 2025 P2 TZ3 Q4 (Large & Giant Sunflowers)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 2, TZ3, Q4",
+      "subtopics": ["normal distribution", "standardization", "inverse normal"],
+      "context": "A garden centre sells seeds for two varieties of sunflowers: large and giant. The heights of large sunflowers are normally distributed with mean $m$ and standard deviation $s$. It is known that $25\\%$ of large sunflowers have a height of over $180\\text{ cm}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given that $m + As = 180$, where $A \\in \\mathbb{R}$, find the value of $A$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use inverse standard normal",
+              "explanation": "Since $P(X > 180) = 0.25$, $P(X < 180) = 0.75$, so $A = \\Phi^{-1}(0.75)$.",
+              "math": "$$A = 0.674489\\dots \\approx 0.674$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $P(\\text{large} > 180) = 0.25$",
+            "(A1) $A = 0.674489\\dots$",
+            "A1 $A = 0.674$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "The heights of giant sunflowers are also normally distributed, with a mean height that is $35\\text{ cm}$ more than that of the large sunflowers and a standard deviation that is double that of the large sunflowers. It is known that $98\\%$ of giant sunflowers have a height greater than $180\\text{ cm}$. Determine $m$ and $s$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Standardize giant sunflower height",
+              "explanation": "Giant sunflowers follow $N(m + 35, (2s)^2)$, and $P(G < 180) = 0.02$.",
+              "math": "$$\\frac{180 - (m + 35)}{2s} = \\Phi^{-1}(0.02) = -2.05374\\dots$$",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Solve simultaneously with $m + 0.674489\\dots s = 180$",
+              "explanation": "Substitute $180 - m = 0.674489\\dots s$ into $180 - m - 35 = -4.10749\\dots s$.",
+              "math": "$$m = 175.063\\dots \\approx 175, \\qquad s = 7.31913\\dots \\approx 7.32$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) parameters $m+35$ and $2s$",
+            "(A1) $\\frac{180 - (m+35)}{2s} = -2.05374\\dots$",
+            "(M1) solve simultaneous equations",
+            "A1 $m = 175$, $s = 7.32$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.9-ex1",
+      "label": "Extra Practice 1 (GDC Normal & Inverse Normal)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 4.9 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": ["normal distribution", "inverse normal"],
+      "context": "(Calculator allowed.) $X \\sim N(50, 8^2)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $P(X > 60)$, $P(42 < X < 58)$, and the value exceeded by the top $10\\%$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate on GDC",
+              "explanation": "Use normCdf and invNorm(0.90, 50, 8).",
+              "math": "$$P(X > 60) \\approx 0.106, \\qquad P(42 < X < 58) \\approx 0.683, \\qquad x_{90} \\approx 60.3$$",
+              "markTag": "A1A1A1"
+            }
+          ],
+          "markscheme": ["$0.106$; $0.683$; $60.3$."]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.9-ex2",
+      "label": "Extra Practice 2 (68-95-99.7 Rule Without Calculator)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 2,
+      "source": "SL 4.9 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": ["normal distribution", "68-95-99.7 rule"],
+      "context": "(No calculator.) Heights are modelled by $N(165, 6^2)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Estimate",
+          "prompt": "Estimate the percentage of heights between $153$ and $171$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Count standard deviations from the mean $165$",
+              "explanation": "$153 = 165 - 2(6)$ ($\\frac{95\\%}{2} = 47.5\\%$ below the mean) and $171 = 165 + 6$ ($\\frac{68\\%}{2} = 34\\%$ above the mean).",
+              "math": "$$47.5\\% + 34\\% = 81.5\\%$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["$47.5\\% + 34\\% = 81.5\\%$"]
+        }
+      ]
+    }
+  ]
+}

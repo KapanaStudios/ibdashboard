@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" role="img" aria-label="Density of pure water versus temperature from 0 to 50 degrees Celsius">
+  <style>
+    .grid { stroke: currentColor; stroke-opacity: 0.16; stroke-width: 1; }
+    .axis { stroke: currentColor; stroke-width: 2; fill: none; }
+    .curve { stroke: #2563eb; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+    .ref { stroke: #059669; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+    .num { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; }
+    .sup { font-size: 9px; }
+  </style>
+  <!-- x: 90..410 (320px for 0..50C -> 6.4px/C), y: 230..40 (190px for 980..1000 -> 9.5px per kg m^-3) -->
+  <g class="grid">
+    <line x1="154" y1="40" x2="154" y2="230" /><line x1="218" y1="40" x2="218" y2="230" />
+    <line x1="282" y1="40" x2="282" y2="230" /><line x1="346" y1="40" x2="346" y2="230" /><line x1="410" y1="40" x2="410" y2="230" />
+    <line x1="90" y1="40" x2="410" y2="40" /><line x1="90" y1="87.5" x2="410" y2="87.5" />
+    <line x1="90" y1="135" x2="410" y2="135" /><line x1="90" y1="182.5" x2="410" y2="182.5" />
+  </g>
+  <polyline class="axis" points="90,30 90,230 422,230" />
+  <!-- Curve: (0,1000)->(90,40), (10,999.7)->(154,43), (20,998.2)->(218,57), (30,995.7)->(282,81), (35,994.0)->(314,97), (40,992.2)->(346,114), (50,988.0)->(410,154) -->
+  <path class="curve" d="M 90 40 C 142 40, 210 52, 282 81 C 330 102, 372 128, 410 154" />
+  <!-- Reference at 35 C -> 994 -->
+  <line class="ref" x1="314" y1="230" x2="314" y2="97" />
+  <line class="ref" x1="90" y1="97" x2="314" y2="97" />
+  <circle cx="314" cy="97" r="3.5" fill="#059669" />
+  <text class="num" x="82" y="44" text-anchor="end">1000</text>
+  <text class="num" x="82" y="139" text-anchor="end">990</text>
+  <text class="num" x="82" y="234" text-anchor="end">980</text>
+  <text class="num" x="154" y="248" text-anchor="middle">10</text>
+  <text class="num" x="218" y="248" text-anchor="middle">20</text>
+  <text class="num" x="282" y="248" text-anchor="middle">30</text>
+  <text class="num" x="346" y="248" text-anchor="middle">40</text>
+  <text class="num" x="410" y="248" text-anchor="middle">50</text>
+  <text class="lbl" transform="translate(28,135) rotate(-90)" text-anchor="middle">density of pure water / kg m<tspan class="sup" dy="-5">−3</tspan></text>
+  <text class="lbl" x="250" y="270" text-anchor="middle">temperature / °C</text>
+</svg>

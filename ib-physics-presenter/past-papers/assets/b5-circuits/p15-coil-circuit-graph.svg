@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Circuit for measuring coil resistance and graph of resistance R versus temperature T">
+  <style>
+    .w { stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .meter { stroke: #2563eb; stroke-width: 1.9; fill: none; }
+    .bath { fill: #2563eb; fill-opacity: 0.10; stroke: #2563eb; stroke-width: 1.8; }
+    .grid { stroke: currentColor; stroke-opacity: 0.15; stroke-width: 1; }
+    .axis { stroke: currentColor; stroke-width: 2; fill: none; }
+    .fit { stroke: #2563eb; stroke-width: 2.4; fill: none; }
+    .pt { fill: #ef4444; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+    .num { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; }
+  </style>
+
+  <!-- Left side: Circuit -->
+  <line class="w" x1="40" y1="55" x2="120" y2="55" />
+  <line class="w" x1="120" y1="40" x2="120" y2="70" />
+  <line class="w" x1="130" y1="47" x2="130" y2="63" stroke-width="3.2" />
+  <line class="w" x1="130" y1="55" x2="210" y2="55" />
+  <circle class="meter" cx="168" cy="55" r="14" />
+  <text class="lbl" x="168" y="59" text-anchor="middle">A</text>
+
+  <!-- Water bath & coil -->
+  <rect class="bath" x="60" y="135" width="130" height="80" rx="4" />
+  <text class="num" x="125" y="205" text-anchor="middle">Water bath</text>
+  <polyline class="w" points="40,55 40,165 88,165" />
+  <path class="meter" d="M88,165 Q95,152 102,165 Q109,178 116,165 Q123,152 130,165 Q137,178 144,165 Q151,152 158,165" />
+  <polyline class="w" points="158,165 210,165 210,55" />
+  <text class="num" x="123" y="148" text-anchor="middle">Metal coil</text>
+
+  <!-- Voltmeter across coil -->
+  <polyline class="w" points="72,165 72,245 109,245" />
+  <circle class="meter" cx="123" cy="245" r="14" />
+  <text class="lbl" x="123" y="249" text-anchor="middle">V</text>
+  <polyline class="w" points="137,245 174,245 174,165" />
+
+  <!-- Right side: R vs T Graph -->
+  <!-- x=295..605 (310px for 0..100 C -> 3.1px/C), y=245..35 (210px for 2.5..4.6 Ohm -> 100px/Ohm) -->
+  <g class="grid">
+    <line x1="357" y1="35" x2="357" y2="245" /><line x1="419" y1="35" x2="419" y2="245" /><line x1="481" y1="35" x2="481" y2="245" /><line x1="543" y1="35" x2="543" y2="245" /><line x1="605" y1="35" x2="605" y2="245" />
+    <line x1="295" y1="195" x2="605" y2="195" /><line x1="295" y1="145" x2="605" y2="145" /><line x1="295" y1="95" x2="605" y2="95" /><line x1="295" y1="45" x2="605" y2="45" />
+  </g>
+  <polyline class="axis" points="295,28 295,245 612,245" />
+
+  <!-- Sample data points (excluding T=54.0, R=3.61 and best-fit line) -->
+  <circle class="pt" cx="357" cy="179" r="3.5" />
+  <circle class="pt" cx="419" cy="152" r="3.5" />
+  <circle class="pt" cx="512" cy="112" r="3.5" />
+  <circle class="pt" cx="589.5" cy="79" r="3.5" />
+
+  <text class="num" x="287" y="249" text-anchor="end">2.5</text>
+  <text class="num" x="287" y="199" text-anchor="end">3.0</text>
+  <text class="num" x="287" y="149" text-anchor="end">3.5</text>
+  <text class="num" x="287" y="99" text-anchor="end">4.0</text>
+  <text class="num" x="287" y="49" text-anchor="end">4.5</text>
+
+  <text class="num" x="295" y="263" text-anchor="middle">0</text>
+  <text class="num" x="357" y="263" text-anchor="middle">20</text>
+  <text class="num" x="419" y="263" text-anchor="middle">40</text>
+  <text class="num" x="481" y="263" text-anchor="middle">60</text>
+  <text class="num" x="543" y="263" text-anchor="middle">80</text>
+  <text class="num" x="605" y="263" text-anchor="middle">100</text>
+
+  <text class="lbl" x="246" y="140" text-anchor="middle" transform="rotate(-90 246 140)">R / Ω</text>
+  <text class="lbl" x="450" y="286" text-anchor="middle">T / °C</text>
+</svg>

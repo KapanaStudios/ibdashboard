@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 4.10",
+  "topicTitle": "Regression of x on y",
+  "theme": "Topic 4 — Statistics and Probability",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 4 Statistics & Probability — SL 4.10",
+  "questions": [
+    {
+      "id": "math-t4-4.10-q1",
+      "label": "May 2025 P2 TZ1 Q4 (Arm Span & Foot Length Regression)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2025, Paper 2, TZ1, Q4",
+      "subtopics": ["regression of x on y", "mean point", "normal distribution"],
+      "context": "In a study, measurements for arm span, $A\\text{ cm}$, and foot length, $F\\text{ cm}$, are taken from a large group of adults. For this group, the regression line of $F$ on $A$ is found to be $F = 0.335A - 32.6$, and the regression line of $A$ on $F$ is found to be $A = 2.89F + 99.3$. Each regression line passes through the mean point.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "By using an appropriate regression line, find an estimate of the arm span for an adult with a foot length of $19.8\\text{ cm}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Select the $A$ on $F$ regression line",
+              "explanation": "To estimate $A$ from a given $F$, you must use the regression line of $A$ on $F$.",
+              "math": "$$A = 2.89(19.8) + 99.3 = 156.522\\text{ cm} \\approx 157\\text{ cm}$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitute $F = 19.8$ into $A = 2.89F + 99.3$",
+            "A1 arm span $= 157\\text{ cm}$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "For this group of adults, find the mean arm span and the mean foot length.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate at the intersection $(\\bar{A}, \\bar{F})$",
+              "explanation": "Both regression lines pass through the mean point $(\\bar{A}, \\bar{F})$, so solve simultaneously.",
+              "math": "$$\\bar{A} = 2.89(0.335\\bar{A} - 32.6) + 99.3$$",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\bar{A}$ and $\\bar{F}$",
+              "explanation": "Evaluate both coordinates to 3 significant figures.",
+              "math": "$$\\bar{A} = 159.686\\dots \\approx 160\\text{ cm}, \\qquad \\bar{F} = 20.8948\\dots \\approx 20.9\\text{ cm}$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that the lines intersect at the mean point",
+            "A1A1 mean arm span $= 160\\text{ cm}$, mean foot length $= 20.9\\text{ cm}$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "The heights, $H\\text{ cm}$, of adults in the group can be modelled by a normal distribution with mean $163\\text{ cm}$ and standard deviation $s\\text{ cm}$. It is found that $88\\%$ of the group have a height between $153\\text{ cm}$ and $173\\text{ cm}$. Find the value of $s$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use symmetry around $\\mu = 163$",
+              "explanation": "Since $153$ and $173$ are symmetric around $163$, each tail has area $\\frac{1 - 0.88}{2} = 0.06$, so $P(H < 173) = 0.94$.",
+              "math": "$$\\frac{173 - 163}{s} = \\Phi^{-1}(0.94) = 1.55477\\dots$$",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $s$",
+              "explanation": "Divide $10$ by $1.55477\\dots$.",
+              "math": "$$s = \\frac{10}{1.55477\\dots} = 6.43181\\dots \\approx 6.43\\text{ cm}$$",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition of symmetry: $P(H < 153) = 0.06$ or $P(H < 173) = 0.94$",
+            "(A1) $\\frac{173 - 163}{s} = 1.55477\\dots$",
+            "A1 $s = 6.43\\text{ cm}$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.10-ex1",
+      "label": "Extra Practice 1 (GDC Regression of x on y)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 4.10 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": ["regression of x on y", "prediction"],
+      "context": "(Calculator allowed.) For $x: 2, 4, 5, 7, 9, 10$ and $y: 15, 19, 22, 25, 31, 33$:",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the regression line of $x$ on $y$ and estimate $x$ when $y = 28$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Swap lists on GDC ($y$ as explanatory, $x$ as response)",
+              "explanation": "Run LinReg with $y$ in $L_1$ and $x$ in $L_2$.",
+              "math": "$$x \\approx 0.439y - 4.45 \\implies x(28) \\approx 7.85$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["$x \\approx 0.439y - 4.45$; at $y = 28$, $x \\approx 7.85$."]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.10-ex2",
+      "label": "Extra Practice 2 (Mean Point from Two Regression Lines)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 4.10 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": ["regression of x on y", "mean point"],
+      "context": "The regression lines of $y$ on $x$ and $x$ on $y$ are $y = 0.8x + 4$ and $x = 1.1y - 3$ respectively.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\bar{x}$ and $\\bar{y}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Solve simultaneously",
+              "explanation": "Substitute $y = 0.8x + 4$ into $x = 1.1y - 3$.",
+              "math": "$$\\bar{x} = 1.1(0.8\\bar{x} + 4) - 3 = 0.88\\bar{x} + 1.4 \\implies 0.12\\bar{x} = 1.4 \\implies \\bar{x} = \\frac{1.4}{0.12} = 11.\\overline{6}$$",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find $\\bar{y}$",
+              "explanation": "Substitute $\\bar{x} = 11.\\overline{6}$ into $y = 0.8x + 4$.",
+              "math": "$$\\bar{y} = 0.8(11.\\overline{6}) + 4 = 13.\\overline{3}$$",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": ["$\\bar{x} = 11.\\overline{6}$ ($\\frac{35}{3}$), $\\bar{y} = 13.\\overline{3}$ ($\\frac{40}{3}$)."]
+        }
+      ]
+    }
+  ]
+}

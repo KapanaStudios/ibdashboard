@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB Math AA HL — Past Papers &amp; Topic Bank</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f8;
+      --border: #dde2ee;
+      --border-strong: #c5cde0;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --hl: #059669;
+      --hl-bg: #ecfdf5;
+      --hl-border: #a7f3d0;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1a2234;
+      --border: #263147;
+      --border-strong: #374563;
+      --text: #f3f4f6;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --accent: #a78bfa;
+      --accent-soft: rgba(124, 58, 237, 0.20);
+      --hl: #34d399;
+      --hl-bg: rgba(5, 150, 105, 0.16);
+      --hl-border: rgba(52, 211, 153, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 34px 24px 72px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14.5px; margin: 0; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 14px;
+    }
+    .section-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+    .section-note { font-size: 13px; color: var(--subtle); }
+
+    /* Part 1: Past Exam Papers Grid (Paper 1 / Paper 2 / Paper 3) */
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .paper-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .paper-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .paper-title { margin: 0; font-size: 19px; font-weight: 800; }
+    .paper-desc { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .prog-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--subtle);
+    }
+    .prog-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .prog-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    .paper-actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+    .paper-actions .btn { flex: 1; justify-content: center; }
+
+    /* Part 2: Topic Practice Grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s, border-color 0.14s;
+    }
+    .topic-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .topic-code {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .topic-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .topic-meta {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">IB MATHEMATICS · HIGHER LEVEL</div>
+        <h1>📐 IB Math AA HL</h1>
+        <p class="sub">Analysis &amp; Approaches HL — Past Exam Papers (by Paper) &amp; Topic Practice.</p>
+      </div>
+      <div class="header-actions">
+        <a href="/" class="btn">← Hub</a>
+        <a href="/past-papers/?class=math-aa-hl" class="btn primary">Open Full Bank →</a>
+        <button type="button" class="btn" id="btn-theme">🌙 Dark</button>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2 class="section-title">1. Past Exam Papers</h2>
+      <span class="section-note">Grouped by Paper 1, Paper 2, and Paper 3 · All timezones pooled</span>
+    </div>
+    <section class="papers-grid" id="papers-grid">Loading past papers...</section>
+
+    <div class="section-head" id="topics">
+      <h2 class="section-title">2. Topic 4 — Statistics &amp; Probability</h2>
+      <span class="section-note">Structured syllabus subtopics (SL 4.1 – AHL 4.14)</span>
+    </div>
+    <section class="topics-grid" id="topics-grid">Loading topics...</section>
+  </div>
+
+  <script>
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
+    function applyTheme(t) {
+      theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('ib-hub-theme', t);
+      document.getElementById('btn-theme').textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+    applyTheme(theme);
+    document.getElementById('btn-theme').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const PAPER_DEFS = [
+      {
+        key: 'paper1',
+        badge: 'Non-Calculator',
+        title: 'Paper 1',
+        desc: 'Section A short-response & Section B extended-response without GDC.'
+      },
+      {
+        key: 'paper2',
+        badge: 'GDC Required',
+        title: 'Paper 2',
+        desc: 'Section A & Section B problems requiring a graphic display calculator.'
+      },
+      {
+        key: 'paper3',
+        badge: 'HL Investigation',
+        title: 'Paper 3',
+        desc: 'Extended HL problem-solving & proof-based mathematical investigations.'
+      }
+    ];
+
+    async function launchRandomPaper(paperKey) {
+      const res = await fetch(`/api/past-papers/random?class=math-aa-hl&paper=${encodeURIComponent(paperKey)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.url) window.location.href = data.url;
+    }
+
+    Promise.all([
+      fetch('/api/past-papers?class=math-aa-hl').then((r) => r.json()),
+      fetch('/api/progress').then((r) => r.json())
+    ]).then(([bank, prog]) => {
+      const questions = (bank.questions || []).filter((q) => !q.archived);
+      const solvedMap = (prog.solvedQuestions && prog.solvedQuestions['math-aa-hl']) || {};
+
+      // Render Part 1: Paper 1, 2, 3
+      document.getElementById('papers-grid').innerHTML = PAPER_DEFS.map((p) => {
+        const qs = questions.filter((q) => q.paper === p.key);
+        const solved = qs.filter((q) => Boolean(solvedMap[q.id])).length;
+        const marks = qs.reduce((s, q) => s + (q.totalMarks || 0), 0);
+        const pct = qs.length ? Math.round((solved / qs.length) * 100) : 0;
+        return `
+          <article class="paper-card">
+            <div class="paper-top">
+              <span class="paper-badge">${esc(p.badge)}</span>
+              <span style="font-size:12px;font-weight:700;color:var(--subtle);">${qs.length} Qs · ${marks}m</span>
+            </div>
+            <h3 class="paper-title">${esc(p.title)}</h3>
+            <p class="paper-desc">${esc(p.desc)}</p>
+            <div class="prog-row">
+              <span>${solved}/${qs.length} solved</span>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+              <span>${pct}%</span>
+            </div>
+            <div class="paper-actions">
+              <a class="btn primary" href="/past-papers/?class=math-aa-hl&paper=${esc(p.key)}">Practice ${esc(p.title)} →</a>
+              <button type="button" class="btn" data-rand-paper="${esc(p.key)}" ${qs.length ? '' : 'disabled'}>🎲 Random</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-rand-paper]').forEach((btn) => {
+        btn.addEventListener('click', () => launchRandomPaper(btn.dataset.randPaper));
+      });
+
+      // Render Part 2: Topic Practice
+      const topicItems = (bank.topics || []).filter((t) => t.section === 'topic-practice' || !['P1', 'P2', 'P3'].includes(t.topicCode));
+      document.getElementById('topics-grid').innerHTML = topicItems.length
+        ? topicItems.map((t) => {
+            const qs = questions.filter((q) => q.topicCode === t.topicCode);
+            const solved = qs.filter((q) => Boolean(solvedMap[q.id])).length;
+            return `
+              <a class="topic-card" href="/past-papers/?class=math-aa-hl&topic=${encodeURIComponent(t.topicCode)}">
+                <span class="topic-code">${esc(t.topicCode)}</span>
+                <h3 class="topic-title">${esc(t.topicTitle)}</h3>
+                <div class="topic-meta">
+                  <span>${t.questionCount} questions · ${t.totalMarks}m</span>
+                  <span style="color:var(--hl);">${solved}/${t.questionCount} solved</span>
+                </div>
+              </a>
+            `;
+          }).join('')
+        : '<p style="color:var(--subtle);">No topic packs loaded yet.</p>';
+    });
+  </script>
+</body>
+</html>

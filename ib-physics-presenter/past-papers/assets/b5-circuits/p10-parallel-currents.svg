@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 230" role="img" aria-label="Cell with current I1 feeding parallel branches R (I3) and 3R (I2)">
+  <style>
+    .w { stroke: currentColor; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .res { stroke: #2563eb; stroke-width: 2.1; fill: none; }
+    .dot { fill: currentColor; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 600; }
+    .arr { stroke: #ef4444; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="arR" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#ef4444" />
+    </marker>
+  </defs>
+
+  <!-- Cell on top -->
+  <line class="w" x1="70" y1="45" x2="184" y2="45" />
+  <line class="w" x1="184" y1="28" x2="184" y2="62" />
+  <line class="w" x1="194" y1="36" x2="194" y2="54" stroke-width="3.5" />
+  <line class="w" x1="194" y1="45" x2="310" y2="45" />
+
+  <!-- Current I1 -->
+  <line class="arr" x1="110" y1="45" x2="138" y2="45" marker-end="url(#arR)" />
+  <text class="lbl" x="124" y="32" text-anchor="middle">I₁</text>
+
+  <!-- Vertical rails -->
+  <line class="w" x1="70" y1="45" x2="70" y2="185" />
+  <line class="w" x1="310" y1="45" x2="310" y2="185" />
+  <circle class="dot" cx="70" cy="115" r="3.5" />
+  <circle class="dot" cx="310" cy="115" r="3.5" />
+
+  <!-- Middle branch: R with I3 -->
+  <line class="w" x1="70" y1="115" x2="162" y2="115" />
+  <rect class="res" x="162" y="103" width="56" height="24" rx="2" />
+  <text class="lbl" x="190" y="94" text-anchor="middle">R</text>
+  <line class="w" x1="218" y1="115" x2="310" y2="115" />
+  <line class="arr" x1="100" y1="115" x2="128" y2="115" marker-end="url(#arR)" />
+  <text class="lbl" x="114" y="102" text-anchor="middle">I₃</text>
+
+  <!-- Bottom branch: 3R with I2 -->
+  <line class="w" x1="70" y1="185" x2="162" y2="185" />
+  <rect class="res" x="162" y="173" width="56" height="24" rx="2" />
+  <text class="lbl" x="190" y="164" text-anchor="middle">3R</text>
+  <line class="w" x1="218" y1="185" x2="310" y2="185" />
+  <line class="arr" x1="100" y1="185" x2="128" y2="185" marker-end="url(#arR)" />
+  <text class="lbl" x="114" y="172" text-anchor="middle">I₂</text>
+</svg>

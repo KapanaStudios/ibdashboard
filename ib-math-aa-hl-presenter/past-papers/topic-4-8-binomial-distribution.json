@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 4.8",
+  "topicTitle": "Binomial distribution",
+  "theme": "Topic 4 — Statistics and Probability",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 4 Statistics & Probability — SL 4.8",
+  "questions": [
+    {
+      "id": "math-t4-4.8-q1",
+      "label": "May 2025 P2 TZ2 Q10 (Orchard Apples: Normal + Binomial)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 2, TZ2, Q10",
+      "subtopics": ["binomial distribution", "normal distribution", "inverse normal"],
+      "context": "At Adam's Apple Orchard the weights of apples, $W$, in grams, are normally distributed with a mean $175\\text{ g}$ and standard deviation $8\\text{ g}$. All orchards classify an apple as premium when its weight is between $170$ and $185$ grams.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a randomly chosen apple weighs less than $170$ grams.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $P(W < 170)$ on GDC",
+              "explanation": "Use $\\text{normCdf}(-\\infty, 170, 175, 8)$.",
+              "math": "$$P(W < 170) = 0.265985\\dots \\approx 0.266$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) recognising $P(W < 170)$", "A1 $0.266$"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "It is found that $20\\%$ of the apples weigh more than $w$ grams. Find $w$, correct to four significant figures.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use inverse normal with $P(W < w) = 0.80$",
+              "explanation": "Evaluate $\\text{invNorm}(0.80, 175, 8)$ and round to 4 s.f.",
+              "math": "$$w = 181.732\\dots \\approx 181.7\\text{ g}$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $P(W > w) = 0.2$", "A1 $181.7$ (must be 4 s.f.)"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the percentage of apples that are classified as premium at Adam's Apple Orchard.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $P(170 < W < 185)$",
+              "explanation": "Use $\\text{normCdf}(170, 185, 175, 8)$.",
+              "math": "$$P(170 < W < 185) = 0.628364\\dots \\approx 62.8\\%$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $P(170 < W < 185)$", "A1 $62.8\\%$"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Boxes are filled with $40$ randomly chosen left-over apples. Find the probability that a randomly chosen box contains at least $30$ premium apples.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Model with $X \\sim B(40, 0.628364\\dots)$",
+              "explanation": "Compute $P(X \\ge 30) = 1 - P(X \\le 29)$ on GDC.",
+              "math": "$$P(X \\ge 30) = 1 - 0.926139\\dots = 0.073861\\dots \\approx 0.0739$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["(M1) binomial", "(A1) $X \\sim B(40, 0.628364\\dots)$", "A1 $0.0739$"]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "If $10$ of these boxes are randomly selected, find the probability that exactly $4$ boxes have at least $30$ premium apples.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Model with $Y \\sim B(10, 0.073861\\dots)$",
+              "explanation": "Use $\\text{binomPdf}(10, 0.073861\\dots, 4)$.",
+              "math": "$$P(Y = 4) = 0.003944\\dots \\approx 0.00394$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": ["(A1) $Y \\sim B(10, 0.073861\\dots)$", "A1 $0.00394$"]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "At a neighbouring orchard the weights of apples, $M$, are normally distributed with mean $m$ and standard deviation $s$. It is known that $82\\%$ of their apples are classified as premium, and the percentage of apples that weigh less than $170$ grams is twice the percentage of apples that weigh more than $185$ grams. Find the value of $m$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find tail probabilities",
+              "explanation": "The two tails sum to $1 - 0.82 = 0.18$, and $P(M < 170) = 2P(M > 185)$, so $P(M > 185) = 0.06$ and $P(M < 170) = 0.12$.",
+              "math": "$$\\frac{170 - m}{s} = \\Phi^{-1}(0.12) = -1.174986\\dots, \\qquad \\frac{185 - m}{s} = \\Phi^{-1}(0.94) = 1.554773\\dots$$",
+              "markTag": "A1M1A1A1"
+            },
+            {
+              "label": "Solve simultaneously for $m$",
+              "explanation": "Divide or eliminate $s$: $185 - m = \\frac{1.554773\\dots}{1.174986\\dots}(m - 170)$.",
+              "math": "$$m = 176.456\\dots \\approx 176\\text{ g}$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $P(M < 170) = 0.12$ or $P(M > 185) = 0.06$",
+            "(M1)(A1)(A1) $z$-scores $-1.174986\\dots$ and $1.554773\\dots$",
+            "(M1) solve simultaneous equations",
+            "A1 $m = 176$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.8-q2",
+      "label": "May 2025 P2 TZ3 Q11 (Survey Data Entry)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2025, Paper 2, TZ3, Q11",
+      "subtopics": ["binomial distribution", "conditional probability", "total probability", "Bayes' theorem"],
+      "context": "Amanda enters data from surveys into a database. It can be assumed that the accuracy of any survey entered is independent of all other surveys entered. From previous records, it is known that Amanda enters $8\\%$ of the surveys inaccurately.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "On a particular day Amanda enters data from $50$ surveys. Find the probability that Amanda entered at most six surveys inaccurately.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Model $E \\sim B(50, 0.08)$",
+              "explanation": "Use $\\text{binomCdf}(50, 0.08, 0, 6)$.",
+              "math": "$$P(E \\le 6) = 0.898128\\dots \\approx 0.898$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $E \\sim B(50, 0.08)$", "A1 $0.898$"]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Given that at most six surveys were entered inaccurately, find the probability that exactly four surveys were entered inaccurately.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use conditional probability within $B(50, 0.08)$",
+              "explanation": "Compute $P(E = 4 \\mid E \\le 6) = \\frac{P(E = 4)}{P(E \\le 6)}$.",
+              "math": "$$P(E = 4 \\mid E \\le 6) = \\frac{0.203654\\dots}{0.898128\\dots} = 0.22675\\dots \\approx 0.227$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["(M1) conditional probability", "(A1) $\\frac{0.203654\\dots}{0.898128\\dots}$", "A1 $0.227$"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "On a different day Amanda enters data from $n$ surveys. On this day, the probability that at most six surveys were entered inaccurately is approximately $0.367$. Find the value of $n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use GDC table of $\\text{binomCdf}(n, 0.08, 6)$",
+              "explanation": "Test integer values of $n$ until $P(E \\le 6) \\approx 0.367$.",
+              "math": "$$n = 94 \\implies P(E \\le 6) = 0.366746\\dots \\approx 0.367 \\implies n = 94$$",
+              "markTag": "M1A2"
+            }
+          ],
+          "markscheme": ["(M1) use of tables", "A2 $n = 94$"]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Bryce ($6\\%$ inaccurate) and Carmen ($11\\%$ inaccurate) also enter surveys. Amanda enters $55\\%$, Bryce $25\\%$, and Carmen $20\\%$. Find the probability that a randomly selected survey was entered inaccurately.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply law of total probability",
+              "explanation": "Sum over Amanda, Bryce, and Carmen.",
+              "math": "$$P(I) = 0.55(0.08) + 0.25(0.06) + 0.20(0.11) = 0.081$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["(M1)(A1) $0.55(0.08)+0.25(0.06)+0.2(0.11)$", "A1 $0.081$"]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a randomly selected survey was entered by Amanda, given that the survey was entered inaccurately.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply Bayes' theorem",
+              "explanation": "Divide Amanda's inaccurate contribution by $P(I)$.",
+              "math": "$$P(A \\mid I) = \\frac{0.55(0.08)}{0.081} = 0.543209\\dots \\approx 0.543$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["(M1)(A1) $\\frac{0.55\\times 0.08}{0.081}$", "A1 $0.543$"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "The following year, Carmen's probability of entering a survey inaccurately was $x\\%$, and the overall probability of an inaccurate survey was also $x\\%$. Find the value of $x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Equate total probability to $\\frac{x}{100}$",
+              "explanation": "Set $0.55(0.08) + 0.25(0.06) + 0.20\\left(\\frac{x}{100}\\right) = \\frac{x}{100}$.",
+              "math": "$$0.059 + 0.20y = y \\implies 0.80y = 0.059 \\implies y = 0.07375 \\implies x = 7.375 \\approx 7.38$$",
+              "markTag": "M1A1M1A1"
+            }
+          ],
+          "markscheme": ["(M1)(A1)(M1) set up and solve linear equation", "A1 $x = 7.38$ ($7.375$ exact)"]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.8-q3",
+      "label": "Nov 2025 P2 TZ1 Q7 (Two-Machine Binomial Mixture)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 2, TZ1, Q7",
+      "subtopics": ["binomial distribution", "total probability", "conditional probability"],
+      "context": "Two machines are used in a factory to manufacture semiconductors. Machine A manufactures defective semiconductors $10\\%$ of the time, while machine B manufactures defective semiconductors $5\\%$ of the time. A randomly selected machine manufactures ten semiconductors. Both machines are equally likely to be selected.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that exactly two semiconductors are defective.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Combine $B(10, 0.1)$ and $B(10, 0.05)$ with weights $0.5$",
+              "explanation": "Calculate $0.5 P(X_A = 2) + 0.5 P(X_B = 2)$.",
+              "math": "$$0.5(0.193710\\dots) + 0.5(0.0746347\\dots) = 0.134172\\dots \\approx 0.134$$",
+              "markTag": "M1M1A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) binomial distribution $B(10, p)$",
+            "(M1) consider both $p=0.1$ and $p=0.05$",
+            "(A1) $0.5(0.19371\\dots) + 0.5(0.07463\\dots)$",
+            "A1 $0.134$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Given that exactly two semiconductors are defective, find the probability that they were manufactured by machine A.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply Bayes' theorem",
+              "explanation": "Divide machine A's contribution by total probability.",
+              "math": "$$P(A \\mid 2\\text{ defective}) = \\frac{0.5(0.193710\\dots)}{0.134172\\dots} = 0.72187\\dots \\approx 0.722$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) conditional probability",
+            "(A1) $\\frac{0.09685\\dots}{0.13417\\dots}$",
+            "A1 $0.722$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.8-ex1",
+      "label": "Extra Practice 1 (GDC Binomial Basics)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "SL 4.8 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": ["binomial distribution", "expected value", "variance"],
+      "context": "(Calculator allowed.) $X \\sim B(12, 0.3)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $P(X = 4)$, $P(X \\le 3)$, $P(X \\ge 6)$, $E(X)$, and $\\text{Var}(X)$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Evaluate probabilities and moments",
+              "explanation": "Use binomPdf/binomCdf, $np$, and $np(1-p)$.",
+              "math": "$$P(X=4) \\approx 0.231,\\; P(X\\le 3) \\approx 0.493,\\; P(X\\ge 6) = 1 - P(X\\le 5) \\approx 0.118,$$ $$E(X) = 3.6,\\; \\text{Var}(X) = 2.52$$",
+              "markTag": "A5"
+            }
+          ],
+          "markscheme": ["$0.231$; $0.493$; $0.118$; $3.6$; $2.52$."]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.8-ex2",
+      "label": "Extra Practice 2 (Smallest n with Logarithms)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 4.8 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": ["binomial distribution", "logarithms"],
+      "context": "(Calculator allowed.) A fair six-sided die is rolled $n$ times.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the smallest $n$ such that the probability of at least one six in $n$ rolls exceeds $0.95$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use complement and solve with logarithms",
+              "explanation": "$P(\\text{at least one } 6) = 1 - \\left(\\frac{5}{6}\\right)^n > 0.95$.",
+              "math": "$$\\left(\\frac{5}{6}\\right)^n < 0.05 \\implies n > \\frac{\\ln 0.05}{\\ln(5/6)} = 16.43\\dots \\implies n = 17$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["$n = 17$"]
+        }
+      ]
+    }
+  ]
+}

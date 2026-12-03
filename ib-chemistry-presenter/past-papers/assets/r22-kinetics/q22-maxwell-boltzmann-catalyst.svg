@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Maxwell-Boltzmann energy distribution curve for a reaction with and without a catalyst">
+  <defs>
+    <marker id="arrow22" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <style>
+    .axis { stroke: currentColor; stroke-width: 2; fill: none; }
+    .curve { stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: currentColor; font-size: 14px; font-weight: 600; }
+    .sub { font-size: 10.5px; }
+    .note { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 600; }
+  </style>
+
+  <!-- Axes -->
+  <line x1="88" y1="305" x2="88" y2="34" class="axis" marker-end="url(#arrow22)"/>
+  <line x1="88" y1="305" x2="598" y2="305" class="axis" marker-end="url(#arrow22)"/>
+  <text x="76" y="322" class="label" text-anchor="end">0</text>
+
+  <!-- Shaded regions -->
+  <path d="M 368 305 L 368 228 C 398 250 424 265 452 276 L 452 305 Z" fill="#10b981" fill-opacity="0.28"/>
+  <path d="M 452 305 L 452 276 C 492 290 536 297 578 300 L 578 305 Z" fill="#3b82f6" fill-opacity="0.34"/>
+
+  <!-- Maxwell-Boltzmann curve -->
+  <path d="M 88 305
+           C 114 282, 144 156, 176 102
+           C 192 76, 212 70, 234 86
+           C 270 114, 314 186, 368 228
+           C 398 250, 424 265, 452 276
+           C 492 290, 536 297, 578 300"
+        class="curve"/>
+
+  <!-- Vertical lines for Ea -->
+  <line x1="368" y1="305" x2="368" y2="228" stroke="#10b981" stroke-width="2.4"/>
+  <line x1="452" y1="305" x2="452" y2="276" stroke="#3b82f6" stroke-width="2.4"/>
+
+  <!-- Labels for Ea -->
+  <line x1="368" y1="224" x2="368" y2="145" stroke="#10b981" stroke-width="1.6"/>
+  <circle cx="368" cy="228" r="3.5" fill="#10b981"/>
+  <text x="368" y="134" class="note" fill="#10b981" text-anchor="middle">E<tspan class="sub" dy="3">a</tspan><tspan dy="-3"> (with catalyst)</tspan></text>
+
+  <line x1="452" y1="272" x2="492" y2="205" stroke="#3b82f6" stroke-width="1.6"/>
+  <circle cx="452" cy="276" r="3.5" fill="#3b82f6"/>
+  <text x="500" y="196" class="note" fill="#3b82f6" text-anchor="middle">E<tspan class="sub" dy="3">a</tspan><tspan dy="-3"> (no catalyst)</tspan></text>
+
+  <!-- Legend / Key -->
+  <rect x="342" y="42" width="246" height="60" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="356" y="65" class="note" fill="#10b981">■ Extra particles able to react (with H<tspan class="sub" dy="-4">+</tspan><tspan dy="4">)</tspan></text>
+  <text x="356" y="88" class="note" fill="#3b82f6">■ Particles with E ≥ E<tspan class="sub" dy="3">a</tspan><tspan dy="-3"> (uncatalysed)</tspan></text>
+
+  <!-- Axis labels -->
+  <text x="348" y="344" class="label" text-anchor="middle">Energy</text>
+  <text x="34" y="170" class="label" text-anchor="middle" transform="rotate(-90 34 170)">Number of particles</text>
+</svg>

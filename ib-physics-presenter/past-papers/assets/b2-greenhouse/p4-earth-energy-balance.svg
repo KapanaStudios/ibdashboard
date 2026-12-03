@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240" role="img" aria-label="Sun-Earth radiation and energy balance schematic">
+  <style>
+    .sun { fill: #f59e0b; fill-opacity: 0.3; stroke: #d97706; stroke-width: 2.2; }
+    .earth { fill: #2563eb; fill-opacity: 0.22; stroke: #2563eb; stroke-width: 2; }
+    .atm { fill: none; stroke: #38bdf8; stroke-width: 1.8; stroke-dasharray: 5 3; }
+    .ray { stroke: #d97706; stroke-width: 2; fill: none; marker-end: url(#ah-sun); }
+    .ref { stroke: #6366f1; stroke-width: 2; fill: none; marker-end: url(#ah-ref); }
+    .dist { stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 600; }
+    .sub { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; }
+    .sup { font-size: 9px; }
+  </style>
+  <defs>
+    <marker id="ah-sun" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
+    <marker id="ah-ref" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6366f1"/></marker>
+  </defs>
+
+  <!-- Sun -->
+  <circle class="sun" cx="75" cy="115" r="46"/>
+  <text class="lbl" x="75" y="120" text-anchor="middle">Sun</text>
+
+  <!-- Distance r -->
+  <line class="dist" x1="125" y1="185" x2="405" y2="185"/>
+  <text class="sub" x="265" y="205" text-anchor="middle">r = 1.5 × 10<tspan class="sup" dy="-4">11</tspan><tspan dy="4"> m</tspan></text>
+
+  <!-- Incoming solar rays -->
+  <line class="ray" x1="140" y1="85" x2="365" y2="85"/>
+  <line class="ray" x1="140" y1="115" x2="365" y2="115"/>
+  <line class="ray" x1="140" y1="145" x2="365" y2="145"/>
+  <text class="sub" x="255" y="72" text-anchor="middle">Solar constant S</text>
+
+  <!-- Earth + Atmosphere -->
+  <circle class="atm" cx="420" cy="115" r="46"/>
+  <circle class="earth" cx="420" cy="115" r="34"/>
+  <text class="lbl" x="420" y="112" text-anchor="middle">Earth</text>
+  <text class="sub" x="420" y="129" text-anchor="middle">288 K</text>
+
+  <!-- Reflected 0.30 -->
+  <path class="ref" d="M 380,95 Q 355,65 320,55"/>
+  <text class="sub" x="345" y="45" text-anchor="middle">Albedo α = 0.30</text>
+</svg>

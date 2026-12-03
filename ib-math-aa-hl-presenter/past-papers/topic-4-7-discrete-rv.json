@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 4.7",
+  "topicTitle": "Discrete random variables",
+  "theme": "Topic 4 — Statistics and Probability",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 4 Statistics & Probability — SL 4.7",
+  "questions": [
+    {
+      "id": "math-t4-4.7-q2",
+      "label": "May 2025 P3 TZ1 Q1 (Probability Generating Polynomials)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 23,
+      "source": "May 2025, Paper 3, TZ1, Q1",
+      "subtopics": ["discrete random variables", "expected value", "probability generating function", "without replacement"],
+      "context": "This question asks you to use polynomial functions to model some situations in probability. Two unbiased tetrahedral (four-sided) dice with faces labelled $1, 2, 3$ and $4$ are thrown and the scores recorded. The random variable $M$ denotes the maximum of these two scores.",
+      "table": {
+        "headers": ["$m$", "$1$", "$2$", "$3$", "$4$"],
+        "rows": [
+          ["$P(M=m)$", "$\\frac{1}{16}$", "$\\frac{3}{16}$", "$\\frac{5}{16}$", "$\\frac{7}{16}$"]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $E(M)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $\\sum m \\, P(M=m)$",
+              "explanation": "Multiply each value by its probability and sum.",
+              "math": "$$E(M) = 1\\left(\\frac{1}{16}\\right) + 2\\left(\\frac{3}{16}\\right) + 3\\left(\\frac{5}{16}\\right) + 4\\left(\\frac{7}{16}\\right) = \\frac{50}{16} = \\frac{25}{8} = 3.125$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) attempt to use $E(M) = \\sum m P(M=m)$", "A1 $\\frac{25}{8}$ ($3.125$ or $3.13$)"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "An alternative way to represent the probability distribution of $M$ is $G(t) = \\frac{1}{16}t + \\frac{3}{16}t^2 + \\frac{5}{16}t^3 + \\frac{7}{16}t^4$. Find $G(1)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 1$",
+              "explanation": "The sum of all probabilities is $1$.",
+              "math": "$$G(1) = \\frac{1 + 3 + 5 + 7}{16} = 1$$",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": ["A1 $G(1) = 1$"]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $G'(t)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate term-by-term",
+              "explanation": "Differentiate the polynomial with respect to $t$.",
+              "math": "$$G'(t) = \\frac{1}{16} + \\frac{3}{8}t + \\frac{15}{16}t^2 + \\frac{7}{4}t^3$$",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": ["A2 $G'(t) = \\frac{1}{16} + \\frac{3}{8}t + \\frac{15}{16}t^2 + \\frac{7}{4}t^3$"]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $G'(1) = E(M)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate $G'(1)$",
+              "explanation": "Substitute $t = 1$ into $G'(t)$.",
+              "math": "$$G'(1) = \\frac{1}{16} + \\frac{6}{16} + \\frac{15}{16} + \\frac{28}{16} = \\frac{50}{16} = \\frac{25}{8} = E(M)$$",
+              "markTag": "M1A1A1AG"
+            }
+          ],
+          "markscheme": ["(M1) substitute $t=1$", "A1 $\\frac{50}{16}$", "A1 $= \\frac{25}{8} = E(M)$ AG"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "A bag contains $2$ red balls and $3$ yellow balls. Two balls are selected at random without replacement. $X$ is the total number of red balls selected, with $G_X(t) = \\sum_{x=0}^2 P(X=x)t^x$. Show that $G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2$, making it clear how the coefficients have been determined.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute $P(X=0)$, $P(X=1)$, $P(X=2)$ without replacement",
+              "explanation": "Multiply along the branches for YY, RY + YR, and RR.",
+              "math": "$$P(X=0) = \\frac{3}{5}\\cdot\\frac{2}{4} = \\frac{3}{10}, \\quad P(X=1) = \\frac{2}{5}\\cdot\\frac{3}{4} + \\frac{3}{5}\\cdot\\frac{2}{4} = \\frac{3}{5}, \\quad P(X=2) = \\frac{2}{5}\\cdot\\frac{1}{4} = \\frac{1}{10}$$",
+              "markTag": "M1A1A2A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt at one probability",
+            "A1 $P(X=0) = \\frac{3}{10}$",
+            "A2 $P(X=1) = \\frac{3}{5}$",
+            "A1 $P(X=2) = \\frac{1}{10}$ leading to $G_X(t)$ AG"
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "prompt": "An unbiased coin and a biased coin are tossed. The probability of obtaining a tail on the biased coin is $p$. $Y$ is the total number of tails, with $G_Y(t) = \\sum_{y=0}^2 P(Y=y)t^y$. Given that the coefficient of $t^2$ in $G_Y(t)$ is $\\frac{1}{3}$, find the value of $p$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate $P(Y=2) = \\frac{1}{2}p$ to $\\frac{1}{3}$",
+              "explanation": "Two tails requires tail on the unbiased coin ($\\frac{1}{2}$) and tail on the biased coin ($p$).",
+              "math": "$$\\frac{1}{2}p = \\frac{1}{3} \\implies p = \\frac{2}{3}$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": ["(A1) $\\frac{1}{2}p = \\frac{1}{3}$", "A1 $p = \\frac{2}{3}$"]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $G_Y(t)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute $P(Y=0)$ and $P(Y=1)$",
+              "explanation": "With $p = \\frac{2}{3}$, $P(Y=0) = \\frac{1}{2}\\cdot\\frac{1}{3} = \\frac{1}{6}$ and $P(Y=1) = \\frac{1}{2}\\cdot\\frac{2}{3} + \\frac{1}{2}\\cdot\\frac{1}{3} = \\frac{1}{2}$.",
+              "math": "$$G_Y(t) = \\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2$$",
+              "markTag": "M1A1A1A1"
+            }
+          ],
+          "markscheme": ["(M1) use $P(Y=y)t^y$", "(A1) $P(Y=0)=\\frac{1}{6}$", "(A1) $P(Y=1)=\\frac{1}{2}$", "A1 $G_Y(t) = \\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2$"]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Let $Z = X + Y$, with $G_Z(t) = G_X(t)G_Y(t)$. Given that $G_Z'(1) = E(Z)$, find $E(Z)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use product rule or $E(Z) = E(X) + E(Y)$",
+              "explanation": "Since $G_Z'(1) = G_X'(1)G_Y(1) + G_X(1)G_Y'(1) = G_X'(1) + G_Y'(1)$:",
+              "math": "$$E(X) = \\frac{3}{5} + \\frac{2}{10} = \\frac{4}{5}, \\quad E(Y) = \\frac{1}{2} + \\frac{2}{3} = \\frac{7}{6} \\implies E(Z) = \\frac{4}{5} + \\frac{7}{6} = \\frac{59}{30} \\approx 1.97$$",
+              "markTag": "A1M1M1A1"
+            }
+          ],
+          "markscheme": ["(A1) $G_Z(t)$ or $E(X), E(Y)$", "(M1)(M1) differentiate / evaluate at $t=1$", "A1 $\\frac{59}{30}$ ($1.97$)"]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.7-q3",
+      "label": "Nov 2025 P1 TZ3 Q7 (Parameter Range & Variance)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "November 2025, Paper 1, TZ3, Q7",
+      "subtopics": ["discrete random variables", "variance", "linear transformation"],
+      "context": "The discrete random variable $X$ has the probability distribution shown below.",
+      "table": {
+        "headers": ["$x$", "$1$", "$2$", "$3$"],
+        "rows": [
+          ["$P(X=x)$", "$0.6 - 2a$", "$3a$", "$0.4 - a$"]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the range of possible values of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Require every probability to be in $[0, 1]$",
+              "explanation": "The probabilities already sum to $1$. Require $0.6 - 2a \\ge 0$, $3a \\ge 0$, and $0.4 - a \\ge 0$.",
+              "math": "$$a \\le 0.3,\\; a \\ge 0,\\; a \\le 0.4 \\implies 0 \\le a \\le 0.3$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) consider $0.6 - 2a \\ge 0$, $3a \\ge 0$, $0.4 - a \\ge 0$", "A1 $0 \\le a \\le 0.3$"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "In the case where $a = 0.2$, determine $\\text{Var}(2 - X)$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Use $\\text{Var}(2 - X) = \\text{Var}(X)$",
+              "explanation": "Shifting by $2$ and negating does not change variance: $(-1)^2 \\text{Var}(X) = \\text{Var}(X)$.",
+              "math": "$$\\text{Var}(2 - X) = \\text{Var}(X)$$",
+              "markTag": "R1"
+            },
+            {
+              "label": "Compute $E(X)$ and $E(X^2)$ for $a = 0.2$",
+              "explanation": "The probabilities are $0.2, 0.6, 0.2$. By symmetry, $E(X) = 2$.",
+              "math": "$$E(X^2) = 1^2(0.2) + 2^2(0.6) + 3^2(0.2) = 0.2 + 2.4 + 1.8 = 4.4$$",
+              "markTag": "A1M1A1"
+            },
+            {
+              "label": "Compute variance",
+              "explanation": "Use $\\text{Var}(X) = E(X^2) - (E(X))^2$.",
+              "math": "$$\\text{Var}(2 - X) = 4.4 - 2^2 = 0.4$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "R1 $\\text{Var}(2 - X) = \\text{Var}(X)$",
+            "A1 $E(X) = 2$",
+            "(M1)(A1) $E(X^2) = 4.4$",
+            "(M1) $\\text{Var}(X) = E(X^2) - (E(X))^2$",
+            "A1 $0.4$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.7-ex1",
+      "label": "Extra Practice 1 (Probability Formula & Mean)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 4.7 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": ["discrete random variables", "expected value"],
+      "context": "A discrete random variable $X$ has $P(X = x) = kx$ for $x = 1, 2, 3, 4$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $k$ and $E(X)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Sum probabilities to $1$ and find $E(X)$",
+              "explanation": "$k(1+2+3+4) = 10k = 1$.",
+              "math": "$$k = \\frac{1}{10}, \\qquad E(X) = \\frac{1^2 + 2^2 + 3^2 + 4^2}{10} = \\frac{30}{10} = 3$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["$k = \\frac{1}{10}$; $E(X) = 3$."]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.7-ex2",
+      "label": "Extra Practice 2 (Fair Game)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 2,
+      "source": "SL 4.7 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": ["fair game", "expected value"],
+      "context": "A game costs $\\$c$ to play. The player wins $\\$10$ with probability $0.15$ and nothing otherwise.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $c$ for a fair game.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set expected net gain to $0$",
+              "explanation": "A game is fair when expected winnings equal the entry cost.",
+              "math": "$$10(0.15) - c = 0 \\implies c = \\$1.50$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["$c = 1.50$"]
+        }
+      ]
+    }
+  ]
+}

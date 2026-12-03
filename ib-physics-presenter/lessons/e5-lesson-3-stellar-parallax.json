@@ -1,0 +1,1262 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "e5-lesson-3-stellar-parallax",
+    "title": "Stellar Parallax, Distance and Radius",
+    "subtitle": "Finding how far away nearby stars are — and measuring their size without ever visiting them",
+    "theme": "Theme E: Nuclear and Quantum Physics",
+    "topicCode": "E.5",
+    "topicTitle": "Fusion and Stars",
+    "lessonNumber": 3,
+    "level": "HL",
+    "estimatedMinutes": 75,
+    "sourcePdf": "E.5 Lesson 3 — Stellar parallax, distance and radius (43 pp.)"
+  },
+  "topicGraph": {
+    "concepts": [
+      "stellar-parallax",
+      "parsec-definition",
+      "astronomical-unit-conversions",
+      "stefan-boltzmann-stellar-radius",
+      "hr-diagram-classification",
+      "parallax-uncertainty-hl"
+    ],
+    "prerequisites": [
+      "absorption-spectra",
+      "wien-displacement-law",
+      "apparent-brightness-inverse-square",
+      "stellar-evolution-basics"
+    ],
+    "nextTopics": [
+      "E.5-hr-diagram-evolution-tracks",
+      "E.5-standard-candles-beyond-100pc"
+    ]
+  },
+  "learningGoals": {
+    "goal": "Find the distance to a nearby star from its parallax angle, convert fluently between astronomical distance units, and determine a star's radius from its luminosity and surface temperature.",
+    "successCriteria": [
+      "Distinguish the six-month total shift ($2p$) from the parallax angle ($p$) and apply $d = \\frac{1}{p}$.",
+      "Convert cleanly between parsecs ($\\text{pc}$), light years ($\\text{ly}$), metres ($\\text{m}$), and astronomical units ($\\text{AU}$).",
+      "Rearrange the Stefan–Boltzmann law to determine stellar radius in terms of $R_{\\odot}$ and metres, and classify stars on the HR diagram.",
+      "Propagate parallax measurement uncertainties and solve unseen IB Physics HL multi-step synthesis problems under timed conditions."
+    ]
+  },
+  "dataBooklet": [
+    {
+      "category": "Stellar Parallax (E.5)",
+      "label": "Distance from parallax angle",
+      "formula": "$$d\\text{ (pc)} = \\frac{1}{p\\text{ (arc-seconds)}}$$",
+      "notes": "Remember: total 6-month shift $= 2p$. Always halve a 6-month shift first."
+    },
+    {
+      "category": "Astronomical Units (Fundamental Constants)",
+      "label": "Parsec, light year, and AU",
+      "formula": "$1\\text{ pc} = 3.26\\text{ ly}$, $1\\text{ ly} = 9.46 \\times 10^{15}\\text{ m}$, $1\\text{ AU} = 1.50 \\times 10^{11}\\text{ m}$",
+      "notes": "Notice the Data Booklet gives $1\\text{ pc}$ in light years, not directly in metres."
+    },
+    {
+      "category": "Luminosity & Brightness (E.5)",
+      "label": "Apparent brightness (inverse-square law)",
+      "formula": "$$b = \\frac{L}{4\\pi d^2}$$",
+      "notes": "$b$ in $\\text{W m}^{-2}$, $L$ in $\\text{W}$, $d$ in $\\text{m}$."
+    },
+    {
+      "category": "Thermal Radiation (B.1 / E.5)",
+      "label": "Stefan–Boltzmann Law for a spherical star",
+      "formula": "$$L = \\sigma A T^4 = 4\\pi \\sigma R^2 T^4$$",
+      "notes": "$\\sigma = 5.67 \\times 10^{-8}\\text{ W m}^{-2}\\text{ K}^{-4}$; ratio form: $\\frac{R}{R_{\\odot}} = \\sqrt{\\frac{L}{L_{\\odot}}} \\times \\left(\\frac{T_{\\odot}}{T}\\right)^2$."
+    },
+    {
+      "category": "Thermal Radiation (B.1 / E.5)",
+      "label": "Wien's Displacement Law",
+      "formula": "$$\\lambda_{\\max} T = 2.90 \\times 10^{-3}\\text{ m K}$$",
+      "notes": "Peak wavelength $\\lambda_{\\max}$ gives surface temperature $T$; absorption line positions give composition."
+    },
+    {
+      "category": "Solar Reference Values",
+      "label": "The Sun",
+      "formula": "$L_{\\odot} = 3.8 \\times 10^{26}\\text{ W}$, $T_{\\odot} = 5800\\text{ K}$, $R_{\\odot} = 6.96 \\times 10^8\\text{ m}$",
+      "notes": "Check exact values printed in a specific IB question stem."
+    }
+  ],
+  "slides": [
+    {
+      "id": "s01-hero",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 1 · Lesson Overview",
+      "slideType": "hero",
+      "title": "E.5 Lesson 3 — Stellar Parallax, Distance and Radius",
+      "subtitle": "How astronomers measure distances and sizes of stars they can never visit.",
+      "teacherScript": {
+        "talkingPoints": [
+          "Frame today's lesson around the Theme E big question: we only receive tiny points of light from stars, yet from light + geometry we deduce distance, luminosity, temperature, and radius.",
+          "Tell students this lesson splits into two core ideas — Parallax Distance (Part 1) and Stellar Radius from L and T (Part 2) — each immediately followed by active practice, ending with timed IB HL questions."
+        ],
+        "differentiation": "Remind students that Task 1 (next slide) acts as a diagnostic: anyone who nails both 1(c) and 1(e) can jump ahead to Task 7 during Worked Example 1, then rejoin for Task 3.",
+        "misconceptionAlert": "Students often confuse the total 6-month angular shift (2p) with the parallax angle (p) — flag 'measure the shift, then halve it' as today's recurring theme."
+      },
+      "content": {
+        "teacherIntro": "Welcome to **E.5 Lesson 3**. No spacecraft will ever fly a tape measure to Vega or Proxima Centauri — yet physicists know their distances and radii to remarkable precision. Today we will master the two geometric and thermodynamic tools that make this possible: **stellar parallax** and the **Stefan–Boltzmann radius relation**."
+      }
+    },
+    {
+      "id": "s02-warmup",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 1–2 · Task 1",
+      "slideType": "question-group",
+      "title": "Retrieval Warm-Up: Five Questions from Memory",
+      "subtitle": "Test what you already remember before we introduce new working — no notes!",
+      "timerMinutes": 4,
+      "teacherScript": {
+        "talkingPoints": [
+          "Give students 3–4 minutes in silence to attempt all five 1-mark questions from memory.",
+          "Check answers briskly and highlight the diagnostic fork on PDF page 2: students who got BOTH 1(c) and 1(e) correct already grasp $d = \\frac{1}{p}$ and unit conversions."
+        ],
+        "differentiation": "Got both 1(c) and 1(e) right? You may skip the guided walk-through on Worked Example 1 and start Task 7 (Slide 14), rejoining at Task 3 (Slide 7).",
+        "misconceptionAlert": "Watch 1(a): students frequently answer 'temperature' instead of 'composition'. Absorption line positions identify elements; the continuum peak gives temperature."
+      },
+      "content": {
+        "teacherPrompt": "Before learning anything new, warm up your recall from earlier E.5 lessons. Try each 1-mark question honestly, then reveal the worked answer and markscheme traps.",
+        "questions": [
+          {
+            "id": "t1a",
+            "part": "1(a)",
+            "commandTerm": "State",
+            "marks": 1,
+            "prompt": "State which property of a star the positions of its absorption lines give.",
+            "howToAnswer": "Each chemical element absorbs its own unique set of wavelengths, creating a barcode in the star's spectrum.",
+            "workedAnswer": "**Its chemical composition** (the elements present in the star's cooler outer layers).",
+            "markscheme": [
+              "Its composition / the elements present."
+            ],
+            "commonTrap": "**Its surface temperature.** The peak wavelength of the continuous blackbody curve gives temperature (Wien's law); the dark line positions give composition."
+          },
+          {
+            "id": "t1b",
+            "part": "1(b)",
+            "commandTerm": "Calculate",
+            "marks": 1,
+            "prompt": "Two stars have the same surface temperature. One is 9 times as luminous. Calculate the ratio of their radii.",
+            "howToAnswer": "From $L = 4\\pi \\sigma R^2 T^4$, at constant $T$, $L \\propto R^2$. Take the square root of the luminosity ratio.",
+            "workedAnswer": "At constant temperature, $L \\propto R^2$, so:\n$$\\frac{R_2}{R_1} = \\sqrt{\\frac{L_2}{L_1}} = \\sqrt{9} = 3$$",
+            "markscheme": [
+              "$3$ (or $3:1$)."
+            ],
+            "commonTrap": "**9.** That forgets the square in $R^2$. Luminosity scales with surface area ($4\\pi R^2$), so you must take the square root."
+          },
+          {
+            "id": "t1c",
+            "part": "1(c)",
+            "commandTerm": "State",
+            "marks": 1,
+            "prompt": "State how the distance to a star changes when its parallax angle is doubled.",
+            "howToAnswer": "Use $d = \\frac{1}{p}$: distance and parallax angle are inversely proportional.",
+            "workedAnswer": "**It halves** (the star is half as far away).",
+            "markscheme": [
+              "It halves / becomes half as far."
+            ],
+            "commonTrap": "**It doubles.** Think of holding your thumb close to your nose vs. at arm's length: a *closer* object jumps through a *larger* angle."
+          },
+          {
+            "id": "t1d",
+            "part": "1(d)",
+            "commandTerm": "State",
+            "marks": 1,
+            "prompt": "State what is left after a supernova.",
+            "howToAnswer": "Recall the final compact remnant left by the collapsed core of a high-mass star.",
+            "workedAnswer": "**A neutron star or a black hole** (depending on the mass of the remaining core).",
+            "markscheme": [
+              "A neutron star or a black hole."
+            ],
+            "commonTrap": "**A white dwarf.** A white dwarf is left gently behind by a low-mass (Sun-like) star via a planetary nebula — with no supernova explosion."
+          },
+          {
+            "id": "t1e",
+            "part": "1(e)",
+            "commandTerm": "Calculate",
+            "marks": 1,
+            "prompt": "Calculate the number of astronomical units in one parsec.",
+            "howToAnswer": "Convert $1\\text{ pc}$ to metres via light years ($3.26 \\times 9.46 \\times 10^{15}\\text{ m}$), then divide by $1\\text{ AU} = 1.50 \\times 10^{11}\\text{ m}$.",
+            "workedAnswer": "$$\\frac{3.26 \\times 9.46 \\times 10^{15}\\text{ m}}{1.50 \\times 10^{11}\\text{ m}} = 2.06 \\times 10^5\\text{ AU}$$",
+            "markscheme": [
+              "$2.06 \\times 10^5\\text{ AU}$ (allow $2.05 \\times 10^5$ to $2.06 \\times 10^5$)."
+            ],
+            "commonTrap": "**3.26.** That is the number of *light years* in a parsec, not astronomical units."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-units",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 2 & p. 4 · Core Content",
+      "slideType": "concept",
+      "title": "Astronomical Distance Units & Definitions",
+      "subtitle": "Why metres are awkward in space — and how to convert cleanly using the IB Data Booklet",
+      "teacherScript": {
+        "talkingPoints": [
+          "Emphasize that ALL three units (AU, ly, pc) are units of DISTANCE — never time! Students love falling for 'light year' or 'parsec' sounding like time.",
+          "Point out the Data Booklet bridge: the booklet tells you $1\\text{ pc} = 3.26\\text{ ly}$ and $1\\text{ ly} = 9.46 \\times 10^{15}\\text{ m}$, so to go from pc to m, always step through light years."
+        ],
+        "misconceptionAlert": "Watch the direction of conversion: 1 pc is LONGER than 1 ly (3.26 ly). So when converting parsecs → light years, the number gets BIGGER (multiply by 3.26)."
+      },
+      "content": {
+        "teacherExplanation": "Even the nearest star beyond our Sun (Proxima Centauri) is over $4 \\times 10^{16}\\text{ m}$ away. Astronomers use three nested distance scales — **AU** for solar systems, **light years** for intuitive light-travel time, and **parsecs** because they plug directly into the parallax formula $d = \\frac{1}{p}$.",
+        "equations": [
+          {
+            "label": "The IB Data Booklet Conversion Chain",
+            "latex": "1\\text{ pc} = 3.26\\text{ ly} \\qquad 1\\text{ ly} = 9.46 \\times 10^{15}\\text{ m} \\qquad 1\\text{ AU} = 1.50 \\times 10^{11}\\text{ m}",
+            "caption": "To convert parsecs into metres: multiply by $3.26$, then multiply by $9.46 \\times 10^{15}\\text{ m}$."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "Astronomical Unit (AU)",
+            "definition": "The **mean distance from the Earth to the Sun** ($1.50 \\times 10^{11}\\text{ m}$).",
+            "example": "Earth's orbital diameter across 6 months is $2\\text{ AU}$."
+          },
+          {
+            "term": "Light Year (ly)",
+            "definition": "The **distance** light travels in a vacuum in one year ($9.46 \\times 10^{15}\\text{ m}$).",
+            "example": "If a star is $72\\text{ ly}$ away, its light takes $72\\text{ years}$ to reach Earth."
+          },
+          {
+            "term": "Arc-second (\")",
+            "definition": "One three-thousand-six-hundredth of a degree: $1\" = \\frac{1}{3600}^\\circ$.",
+            "example": "Proxima Centauri has a parallax angle of just $0.77\"$."
+          },
+          {
+            "term": "Parsec (pc)",
+            "definition": "The **distance** at which the mean radius of Earth's orbit ($1\\text{ AU}$) subtends an angle of exactly **one arc-second** ($1\\text{ pc} = 3.26\\text{ ly}$).",
+            "example": "Name origin: **par**allax of one arc-**sec**ond."
+          }
+        ],
+        "callouts": [
+          {
+            "kind": "warn",
+            "title": "Sanity Check Rule",
+            "body": "A parsec is larger than a light year ($1\\text{ pc} = 3.26\\text{ ly}$). Whenever you convert $\\text{pc} \\to \\text{ly}$, your number must get **larger** ($\\times 3.26$). Whenever you convert $\\text{ly} \\to \\text{pc}$, your number must get **smaller** ($\\div 3.26$)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-parallax-sim",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 3–4 · Interactive Visual",
+      "slideType": "concept",
+      "title": "Stellar Parallax & the Factor of Two",
+      "subtitle": "Measure the six-month shift against distant stars, then halve it to get p",
+      "teacherScript": {
+        "talkingPoints": [
+          "Use the interactive simulator below in real time: toggle January and July to show how the star shifts through a TOTAL angle of 2p.",
+          "Slide the distance out to 100 pc and ask the class what happens to p: it drops to 0.01\", which is the resolution limit of ground-based telescopes blurred by Earth's atmosphere."
+        ],
+        "misconceptionAlert": "Biggest exam error in E.5: plugging the full six-month shift (2p) directly into $d = \\frac{1}{p}$. Always ask: 'Did the question give me the parallax angle p, or the total six-month shift 2p?'"
+      },
+      "content": {
+        "teacherExplanation": "Hold your thumb at arm's length and blink left eye, right eye — your thumb jumps against the distant wall. Astronomers do the exact same thing using **Earth's orbit as a baseline**: in January and July, Earth is on opposite sides of the Sun ($2\\text{ AU}$ apart). The nearby star shifts through a **total angle $2p$** against very distant background stars. The **parallax angle $p$** is **half** of that shift — the angle subtended by $1\\text{ AU}$ at the star.",
+        "equations": [
+          {
+            "label": "Core Parallax Relations",
+            "latex": "\\text{total 6-month shift} = 2p \\qquad \\text{and} \\qquad d = \\frac{1}{p}",
+            "caption": "Valid ONLY when $d$ is in **parsecs ($\\text{pc}$)** and $p$ is in **arc-seconds ($\"$)**."
+          }
+        ],
+        "diagram": {
+          "type": "parallax-interactive",
+          "title": "Interactive Stellar Parallax Simulator — Drag Star Distance & Toggle Months",
+          "initialDistancePc": 10
+        },
+        "keyPoints": [
+          "**Closer star $\\Rightarrow$ larger parallax angle $p$**; **farther star $\\Rightarrow$ smaller $p$** ($d \\propto \\frac{1}{p}$).",
+          "Parallax works **only for relatively nearby stars** — beyond $\\sim 100\\text{ pc}$ from the ground ($p < 0.01\"$), atmospheric blurring hides the tiny shift."
+        ]
+      }
+    },
+    {
+      "id": "s05-worked-ex-1",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 5 · Worked Example 1 (Solved)",
+      "slideType": "worked-example",
+      "title": "Worked Example 1: One Parallax Angle, Three Distances",
+      "subtitle": "Step-by-step teacher walk-through of the blank worked example on PDF page 5",
+      "teacherScript": {
+        "talkingPoints": [
+          "Press Space (or click 'Reveal Next Step') one line at a time while asking students what conversion factor comes next.",
+          "Highlight immediately that the problem says 'parallax angle of 0.025 arc-seconds' — so p is ALREADY given and nothing is halved!"
+        ],
+        "differentiation": "Check in with students who started Task 7 early — remind them we all come back together on Slide 7 (Task 3).",
+        "misconceptionAlert": "Students often try to divide by 3.26 when converting pc to ly, or jump straight from pc to metres using $9.46 \\times 10^{15}$ without multiplying by 3.26."
+      },
+      "content": {
+        "teacherExplanation": "Notice how carefully we read the stem first: it gives the **parallax angle** ($p = 0.025\"$), NOT the six-month shift. That means we do **not** halve it. Then we step smoothly along the Data Booklet conversion chain: $\\text{pc} \\to \\text{ly} \\to \\text{m} \\to \\text{AU}$.",
+        "problem": "A star has a **parallax angle** of $0.025\\text{ arc-seconds}$. Calculate the distance to the star in **parsecs**, in **metres**, and in **astronomical units**.",
+        "steps": [
+          {
+            "label": "Distance in parsecs (p is given — do NOT halve)",
+            "explanation": "Apply $d = \\frac{1}{p}$ directly with $p = 0.025\\text{ arc-seconds}$:",
+            "math": "d = \\frac{1}{0.025} = 40\\text{ pc}"
+          },
+          {
+            "label": "Bridge step: Distance in light years",
+            "explanation": "The IB Data Booklet defines the parsec in light years ($1\\text{ pc} = 3.26\\text{ ly}$), not directly in metres:",
+            "math": "d = 40\\text{ pc} \\times 3.26\\text{ ly pc}^{-1} = 130.4\\text{ ly} \\approx 130\\text{ ly}"
+          },
+          {
+            "label": "Distance in metres",
+            "explanation": "Keep the unrounded value ($130.4\\text{ ly}$) and multiply by $1\\text{ ly} = 9.46 \\times 10^{15}\\text{ m}$:",
+            "math": "d = 130.4 \\times 9.46 \\times 10^{15}\\text{ m} = 1.23 \\times 10^{18}\\text{ m} \\approx 1.2 \\times 10^{18}\\text{ m}"
+          },
+          {
+            "label": "Distance in astronomical units (AU)",
+            "explanation": "Divide the distance in metres by $1\\text{ AU} = 1.50 \\times 10^{11}\\text{ m}$:",
+            "math": "d = \\frac{1.234 \\times 10^{18}\\text{ m}}{1.50 \\times 10^{11}\\text{ m AU}^{-1}} = 8.22 \\times 10^6\\text{ AU} \\approx 8.2 \\times 10^6\\text{ AU}"
+          }
+        ],
+        "takeaway": "Keep extra significant figures during intermediate steps ($130.4\\text{ ly}$, $1.234 \\times 10^{18}\\text{ m}$), and round cleanly to 2 s.f. at the end to match $0.025\"$."
+      }
+    },
+    {
+      "id": "s06-check-task2",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 5 · Task 2 (In-Lesson Check)",
+      "slideType": "question-group",
+      "title": "Checkpoint 1: Working Backwards to the Six-Month Shift",
+      "subtitle": "Reversing the conversion chain — and remembering to double p at the end!",
+      "teacherScript": {
+        "talkingPoints": [
+          "Have students attempt 1(a) and 1(b) independently right after Worked Example 1.",
+          "In 1(b), ask the room: 'Did I stop at 0.075\"? Why not?' Reinforce that January-to-July is the TOTAL shift 2p."
+        ],
+        "misconceptionAlert": "Two classic traps appear back-to-back here: forgetting the 3.26 factor in 1(a) (giving 43 pc), and stopping at p = 0.075\" instead of doubling to 2p = 0.15\" in 1(b)."
+      },
+      "content": {
+        "teacherPrompt": "Now flip the process backwards! You are given the distance in metres and asked for the **total six-month shift** between January and July.",
+        "context": "A star is $4.1 \\times 10^{17}\\text{ m}$ from the Earth.",
+        "questions": [
+          {
+            "id": "t2_1a",
+            "part": "1(a)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Calculate the distance to the star in parsecs.",
+            "howToAnswer": "Divide the distance in metres by the number of metres in **one parsec** ($3.26 \\times 9.46 \\times 10^{15}\\text{ m}$).",
+            "workedAnswer": "One parsec in metres is $3.26 \\times 9.46 \\times 10^{15}\\text{ m} = 3.084 \\times 10^{16}\\text{ m}$.\n$$d = \\frac{4.1 \\times 10^{17}\\text{ m}}{3.26 \\times 9.46 \\times 10^{15}\\text{ m pc}^{-1}} = 13.3\\text{ pc} \\approx 13\\text{ pc}$$",
+            "markscheme": [
+              "Uses $1\\text{ pc} = 3.26\\text{ ly}$ and $1\\text{ ly} = 9.46 \\times 10^{15}\\text{ m}$. [1]",
+              "$13\\text{ pc}$ (allow $13.3\\text{ pc}$). [1]"
+            ],
+            "commonTrap": "**43 pc.** That divides by the metres in a *light year* and forgets to also divide by $3.26$."
+          },
+          {
+            "id": "t2_1b",
+            "part": "1(b)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Calculate the total angle the star shifts through between January and July.",
+            "howToAnswer": "Find $p = \\frac{1}{d}$ using your unrounded distance in parsecs ($13.3\\text{ pc}$), then **double** $p$ for the six-month shift ($2p$).",
+            "workedAnswer": "Step 1 — Parallax angle $p$:\n$$p = \\frac{1}{13.3} = 0.075\\text{ arc-seconds}$$\nStep 2 — Total six-month shift $2p$:\n$$2p = 2 \\times 0.075 = 0.15\\text{ arc-seconds}$$",
+            "markscheme": [
+              "$p = \\frac{1}{13.3} = 0.075\\text{ arc-seconds}$. [1]",
+              "Total shift $= 2p = 0.15\\text{ arc-seconds}$. [1]"
+            ],
+            "commonTrap": "**0.075 arc-seconds.** That is $p$ (the angle subtended by $1\\text{ AU}$). Between January and July Earth moves $2\\text{ AU}$, so the star shifts through $2p$."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-check-task3",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 6–8 & p. 22 · Task 3",
+      "slideType": "question-group",
+      "title": "Checkpoint 2: Asymmetric Parallax Shift & Telescope Limits",
+      "subtitle": "Reading an asymmetric sky diagram (Figure 3) and understanding why parallax has a range limit",
+      "teacherScript": {
+        "talkingPoints": [
+          "Everyone rejoins together here! Point out Figure 3: the distant reference star isn't directly behind the midpoint — Star W is 0.034\" to the LEFT in Jan and 0.012\" to the RIGHT in Jul.",
+          "Ask: 'How far did Star W move in total across the sky?' Because it crossed from left to right of the reference line, we ADD the two angles (0.034 + 0.012 = 0.046\"), then HALVE for p.",
+          "Connect briefly to the Gaia space telescope box (PDF p. 22): ground limit ~0.01\" (100 pc) because air blurs images; ESA's Gaia in space pushed precision hundreds of times finer!"
+        ],
+        "misconceptionAlert": "In 3(b), students say 'the distant star does not move'. Wrong! All stars move in the galaxy — the real reason is that its distance is so huge that its OWN parallax angle is negligibly small / too small to measure."
+      },
+      "content": {
+        "teacherPrompt": "Real astronomical measurements rarely sit symmetrically around a reference star. Use Figure 3 below to find Star W's distance, then explain why distant stars serve as fixed references.",
+        "context": "Figure 3 shows the directions from the Earth to **Star W** and to a distant reference star in January and July. In January Star W is $0.034\\text{ arc-seconds}$ **to the left** of the distant star. In July it is $0.012\\text{ arc-seconds}$ **to the right** of it.",
+        "diagram": {
+          "type": "angle-reference",
+          "title": "Figure 3 — Asymmetric Shift of Star W Against a Distant Reference Star",
+          "starName": "Star W",
+          "leftAngle": "0.012\"",
+          "rightAngle": "0.034\""
+        },
+        "questions": [
+          {
+            "id": "t3_3a",
+            "part": "3(a)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the distance to star W in parsecs.",
+            "howToAnswer": "Star W moves from one side of the distant star to the other, so **add** the two angles for the total 6-month shift $2p$, **halve** it to get $p$, then apply $d = \\frac{1}{p}$.",
+            "workedAnswer": "Total six-month shift:\n$$2p = 0.034 + 0.012 = 0.046\\text{ arc-seconds}$$\nParallax angle:\n$$p = \\frac{0.046}{2} = 0.023\\text{ arc-seconds}$$\nDistance:\n$$d = \\frac{1}{0.023} = 43.5\\text{ pc} \\approx 43\\text{ pc}$$",
+            "markscheme": [
+              "Total shift $= 0.034 + 0.012 = 0.046\"$, so $p = 0.023\"$. [1]",
+              "$d = \\frac{1}{0.023} = 43\\text{ pc}$ (allow $43.5\\text{ pc}$). [1]"
+            ],
+            "losesMark": "Writing `$d = 1 \\div 0.023 = 43\\text{ ly}$` scores **1 of 2** — $d = \\frac{1}{p}$ always outputs **parsecs**, not light years!",
+            "commonTrap": "**22 pc.** That plugs the whole six-month shift ($0.046\"$) into $d = \\frac{1}{p}$ without halving."
+          },
+          {
+            "id": "t3_3b",
+            "part": "3(b)",
+            "commandTerm": "Explain",
+            "marks": 2,
+            "prompt": "Explain why the direction to the distant star can be used as a fixed reference.",
+            "howToAnswer": "Link the distant star's huge distance to the size of its own parallax angle ($p = 1/d$), and then to what is observed in January vs. July.",
+            "workedAnswer": "1. The distant star is so far away that its **own parallax angle is negligibly small** (too small to measure).\n2. Therefore it appears in the **same direction** in both January and July.",
+            "markscheme": [
+              "Distant star is very far away, so its own parallax angle is too small to measure / negligible. [1]",
+              "So it appears in the same direction (fixed position) in January and July. [1]"
+            ],
+            "commonTrap": "**'The distant star does not move.'** Every star orbits the galaxy and Earth moves too — what matters is that its *parallax shift* is too small to detect."
+          }
+        ],
+        "extensionBox": {
+          "title": "Real-World Limit & ESA Gaia Telescope (PDF p. 6 & p. 22)",
+          "body": "A ground-based telescope blurred by Earth's atmosphere cannot measure angles smaller than $\\sim 0.01\"$, setting a hard limit of $d_{\\max} = \\frac{1}{0.01} = 100\\text{ pc}$ ($3.08 \\times 10^{18}\\text{ m}$). ESA's **Gaia** space telescope (processed in part on Barcelona's MareNostrum supercomputer) escaped the atmosphere and measured parallax angles down to a few hundred-thousandths of an arc-second for ~2 billion stars!"
+        }
+      }
+    },
+    {
+      "id": "s08-gen-hl-bridge",
+      "phase": "check",
+      "source": "generated-hl",
+      "sourceLabel": "Generated IB HL · Bridge Check",
+      "slideType": "question-group",
+      "title": "HL Bridge Check: Small-Angle Derivation & Uncertainty Propagation",
+      "subtitle": "Connecting stellar parallax to IB Physics HL mathematical rigor and measurement uncertainties",
+      "teacherScript": {
+        "talkingPoints": [
+          "This generated HL slide bridges two classic IB Physics HL skills: deriving $d = \\frac{1}{p}$ using small-angle trigonometry in radians, and propagating fractional uncertainties for an inverse law.",
+          "Point out that even though $d = \\frac{1}{p} = p^{-1}$ has a negative exponent, uncertainties ALWAYS add in magnitude: $\\frac{\\Delta d}{d} = \\frac{\\Delta p}{p}$."
+        ],
+        "misconceptionAlert": "Students sometimes convert arc-seconds to radians incorrectly (forgetting either 3600 or π/180), or report uncertainty to too many significant figures."
+      },
+      "content": {
+        "teacherPrompt": "In **IB Physics HL**, you are expected to understand *where* $1\\text{ pc} \\approx 2.06 \\times 10^5\\text{ AU}$ comes from geometrically and how telescope angle uncertainties propagate into distance uncertainties.",
+        "questions": [
+          {
+            "id": "hl_b1",
+            "part": "(a)",
+            "commandTerm": "Derive",
+            "marks": 2,
+            "prompt": "Using the small-angle approximation $\\tan(p) \\approx p$ (for $p$ in radians), show that $1\\text{ pc} \\approx 2.06 \\times 10^5\\text{ AU}$.",
+            "howToAnswer": "Form the right triangle with opposite side $1\\text{ AU}$ and adjacent side $d = 1\\text{ pc}$. Convert $p = 1\\text{ arc-second}$ from degrees to radians, then evaluate $d = \\frac{1\\text{ AU}}{p_{\\text{rad}}}$.",
+            "workedAnswer": "Step 1 — Convert $1\\text{ arc-second}$ into radians:\n$$1\" = \\frac{1}{3600}^\\circ \\times \\frac{\\pi}{180}\\text{ rad} = 4.848 \\times 10^{-6}\\text{ rad}$$\nStep 2 — Use $\\tan(p) = \\frac{1\\text{ AU}}{d} \\approx p_{\\text{rad}}$:\n$$d = \\frac{1\\text{ AU}}{4.848 \\times 10^{-6}} = 2.063 \\times 10^5\\text{ AU} \\approx 2.06 \\times 10^5\\text{ AU}$$",
+            "markscheme": [
+              "Converts $1\"$ to radians: $\\frac{1}{3600} \\times \\frac{\\pi}{180} = 4.85 \\times 10^{-6}\\text{ rad}$. [1]",
+              "Applies $\\tan(p) \\approx p = \\frac{1\\text{ AU}}{d} \\Rightarrow d = 2.06 \\times 10^5\\text{ AU}$. [1]"
+            ],
+            "commonTrap": "Leaving $p$ in degrees ($\\frac{1}{1/3600} = 3600\\text{ AU}$). The small-angle approximation $\\tan(p) \\approx p$ ONLY holds in **radians**."
+          },
+          {
+            "id": "hl_b2",
+            "part": "(b)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "A star's parallax angle is measured as $p = (0.040 \\pm 0.002)\\text{ arc-seconds}$. Determine the distance to the star in parsecs, including its absolute uncertainty.",
+            "howToAnswer": "Find $d = \\frac{1}{p}$, then use the IB power-law uncertainty rule: since $d = p^{-1}$, $\\frac{\\Delta d}{d} = \\frac{\\Delta p}{p}$.",
+            "workedAnswer": "Step 1 — Central value:\n$$d = \\frac{1}{0.040} = 25.0\\text{ pc}$$\nStep 2 — Fractional & absolute uncertainty:\n$$\\frac{\\Delta d}{d} = \\frac{\\Delta p}{p} = \\frac{0.002}{0.040} = 0.05 \\text{ (5\\%)}$$\n$$\\Delta d = 0.05 \\times 25.0 = 1.25\\text{ pc} \\approx 1\\text{ pc}$$\n(Check via max/min bounds: $\\frac{1}{0.038} = 26.3\\text{ pc}$ and $\\frac{1}{0.042} = 23.8\\text{ pc} \\Rightarrow \\text{half-range} = 1.25\\text{ pc}$.)\nFinal answer: **$d = (25 \\pm 1)\\text{ pc}$** (or $(25.0 \\pm 1.3)\\text{ pc}$).",
+            "markscheme": [
+              "$d = 25\\text{ pc}$ AND fractional uncertainty $\\frac{\\Delta p}{p} = 5\\%$ (or max/min bounds $26.3\\text{ pc}, 23.8\\text{ pc}$). [1]",
+              "$\\Delta d = 1.3\\text{ pc}$ (or $1\\text{ pc}$ to 1 s.f.) expressed consistently with $d$: $(25 \\pm 1)\\text{ pc}$. [1]"
+            ],
+            "commonTrap": "Taking $\\Delta d = \\frac{1}{\\Delta p} = \\frac{1}{0.002} = 500\\text{ pc}$! Never invert an absolute uncertainty — always propagate **fractional** uncertainties or compute max/min bounds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-radius-concept",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 8 · Core Content (Part 2)",
+      "slideType": "concept",
+      "title": "Finding a Star's Radius from Luminosity and Temperature",
+      "subtitle": "Rearranging the Stefan–Boltzmann law into a clean solar-ratio formula",
+      "teacherScript": {
+        "talkingPoints": [
+          "Pause and build the physical intuition FIRST before touching the algebra: imagine two lightbulbs giving out the exact same total watts (same L). If Bulb A is much hotter (glows blue-white) than Bulb B (glows dull red), which one must have the smaller surface area?",
+          "Because every square metre of a hotter surface radiates power as $T^4$, a hotter star needs LESS surface area — that is why $T_{\\odot}$ goes ON TOP in $\\left(\\frac{T_{\\odot}}{T}\\right)^2$!"
+        ],
+        "misconceptionAlert": "Flipping the temperature ratio upside down ($\\left(\\frac{T}{T_{\\odot}}\\right)^2$) or forgetting to square it are the #1 and #2 errors in Task 4 and Task 5. Always do a physical sanity check: 'Hotter star → smaller radius for the same L'."
+      },
+      "content": {
+        "teacherExplanation": "Even through the largest telescopes, almost every star looks like a single point of light — we cannot see its disk directly. Instead, we use the **Stefan–Boltzmann law** ($L = 4\\pi \\sigma R^2 T^4$). By taking a **ratio with the Sun**, the constants $4\\pi$ and $\\sigma$ cancel completely!",
+        "equations": [
+          {
+            "label": "Start from the Solar Ratio of Stefan–Boltzmann's Law",
+            "latex": "\\frac{L}{L_{\\odot}} = \\left(\\frac{R}{R_{\\odot}}\\right)^2 \\left(\\frac{T}{T_{\\odot}}\\right)^4"
+          },
+          {
+            "label": "Rearrange for the Radius Ratio (Take Square Root of Both Sides)",
+            "latex": "\\frac{R}{R_{\\odot}} = \\sqrt{\\frac{L}{L_{\\odot}}} \\times \\left(\\frac{T_{\\odot}}{T}\\right)^2",
+            "caption": "Multiply $\\frac{R}{R_{\\odot}}$ by $R_{\\odot} = 6.96 \\times 10^8\\text{ m}$ to get the radius in metres."
+          }
+        ],
+        "keyPoints": [
+          "**Why is $T_{\\odot}$ on top?** A hotter star ($T > T_{\\odot}$) radiates *much* more power per square metre ($\\propto T^4$), so it needs **less surface area** (smaller $R$) to achieve the same luminosity.",
+          "**Why is the temperature ratio squared, not to the 4th power?** When we take the square root of both sides to isolate $R$ from $R^2$, $\\sqrt{T^4}$ becomes $T^2$!",
+          "If a question gives $L$ in **watts** instead of $L_{\\odot}$, you can solve directly from $L = 4\\pi \\sigma R^2 T^4 \\Rightarrow R = \\sqrt{\\frac{L}{4\\pi \\sigma T^4}}$."
+        ],
+        "callouts": [
+          {
+            "kind": "tip",
+            "title": "Physical Sanity Check Before Writing Down Your Answer",
+            "body": "Compare your star's temperature $T$ with $T_{\\odot} = 5800\\text{ K}$: if your star is **hotter**, your temperature factor $\\left(\\frac{T_{\\odot}}{T}\\right)^2$ must be **less than 1**. If your star is **cooler**, it must be **greater than 1**."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-worked-ex-2",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 9 · Worked Example 2 (Solved)",
+      "slideType": "worked-example",
+      "title": "Worked Example 2: A Star's Radius from L and T",
+      "subtitle": "Step-by-step teacher walk-through of the blank worked example on PDF page 9",
+      "teacherScript": {
+        "talkingPoints": [
+          "Before revealing Step 2, ask the class: 'Star A is 7200 K — hotter than the Sun (5800 K). Should the temperature factor shrink or grow our radius?' (Shrink! So 5800 goes on top.)",
+          "Emphasize keeping track of units: the first answer is a multiple of solar radii (R☉), and multiplying by $6.96 \\times 10^8\\text{ m}$ converts it into metres."
+        ],
+        "misconceptionAlert": "Students often compute √18 = 4.24 and stop, forgetting the temperature factor, OR write '2.8 m' instead of '2.8 R☉'."
+      },
+      "content": {
+        "teacherExplanation": "Let's solve the worked example on PDF page 9 step by step. Because luminosity is already given in terms of $L_{\\odot}$, the solar-ratio formula is much faster and less error-prone than converting everything into watts and $\\sigma$.",
+        "problem": "**Star A** has a luminosity of $18\\,L_{\\odot}$ and a surface temperature of $7200\\text{ K}$. The surface temperature of the Sun is $5800\\text{ K}$ and its radius is $6.96 \\times 10^8\\text{ m}$. Determine the radius of star A **in terms of $R_{\\odot}$** and **in metres**.",
+        "steps": [
+          {
+            "label": "Square root of the luminosity ratio",
+            "explanation": "With $\\frac{L}{L_{\\odot}} = 18$, take its square root:",
+            "math": "\\sqrt{\\frac{L}{L_{\\odot}}} = \\sqrt{18} = 4.243"
+          },
+          {
+            "label": "Temperature ratio squared (T☉ goes on top)",
+            "explanation": "Star A ($7200\\text{ K}$) is **hotter** than the Sun ($5800\\text{ K}$), so it needs less surface area — meaning the factor must be $< 1$:",
+            "math": "\\left(\\frac{T_{\\odot}}{T}\\right)^2 = \\left(\\frac{5800}{7200}\\right)^2 = (0.8056)^2 = 0.6489"
+          },
+          {
+            "label": "Multiply for radius in terms of R☉",
+            "explanation": "Combine both factors:",
+            "math": "\\frac{R}{R_{\\odot}} = 4.243 \\times 0.6489 = 2.75 \\Rightarrow R = 2.8\\,R_{\\odot}"
+          },
+          {
+            "label": "Convert to metres",
+            "explanation": "Multiply the unrounded ratio ($2.753$) by $R_{\\odot} = 6.96 \\times 10^8\\text{ m}$:",
+            "math": "R = 2.753 \\times 6.96 \\times 10^8\\text{ m} = 1.92 \\times 10^9\\text{ m} \\approx 1.9 \\times 10^9\\text{ m}"
+          }
+        ],
+        "takeaway": "Star A is 18× as luminous as the Sun, yet only $2.8\\times$ as wide — because its hotter $7200\\text{ K}$ surface already radiates $(7200/5800)^4 \\approx 2.4\\times$ as much power per square metre!"
+      }
+    },
+    {
+      "id": "s11-check-task4",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 10 · Task 4 (In-Lesson Check)",
+      "slideType": "question-group",
+      "title": "Checkpoint 3: Finish the Working for Star X",
+      "subtitle": "Scaffolded practice — the first line is printed for you, complete the rest",
+      "teacherScript": {
+        "talkingPoints": [
+          "Give students 3 minutes to finish 1(a) and 1(b) using the printed first line.",
+          "Highlight the common trap in 1(b): putting 'm' directly onto the ratio '2.0' instead of multiplying by R☉."
+        ],
+        "misconceptionAlert": "Watch for students who stop at 3.46 (ignoring T) or forget to square (5800/7600)."
+      },
+      "content": {
+        "teacherPrompt": "Apply the exact method from Worked Example 2 to **Star X**. The first step is already started for you.",
+        "context": "**Star X** has a luminosity of $12\\,L_{\\odot}$ and a surface temperature of $7600\\text{ K}$. The surface temperature of the Sun is $5800\\text{ K}$ and its radius is $6.96 \\times 10^8\\text{ m}$.",
+        "questions": [
+          {
+            "id": "t4_1a",
+            "part": "1(a)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the radius of star X in terms of $R_{\\odot}$.",
+            "starterLine": "$$\\sqrt{\\frac{L}{L_{\\odot}}} = \\sqrt{12} = 3.46$$",
+            "howToAnswer": "Multiply $\\sqrt{12}$ by the temperature ratio squared, $\\left(\\frac{T_{\\odot}}{T}\\right)^2$, with $5800\\text{ K}$ on top.",
+            "workedAnswer": "$$\\frac{R}{R_{\\odot}} = \\sqrt{12} \\times \\left(\\frac{5800}{7600}\\right)^2 = 3.464 \\times 0.5824 = 2.02 \\approx 2.0\\,R_{\\odot}$$",
+            "markscheme": [
+              "Uses $\\frac{R}{R_{\\odot}} = \\sqrt{\\frac{L}{L_{\\odot}}} \\times \\left(\\frac{T_{\\odot}}{T}\\right)^2$. [1]",
+              "$2.0\\,R_{\\odot}$ (allow $2.02\\,R_{\\odot}$). [1]"
+            ],
+            "commonTrap": "**3.5.** That leaves out the temperature completely. Star X is hotter than the Sun, so it needs less surface area."
+          },
+          {
+            "id": "t4_1b",
+            "part": "1(b)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Calculate the radius of star X in metres.",
+            "howToAnswer": "Multiply your solar-radius ratio from (a) by $R_{\\odot} = 6.96 \\times 10^8\\text{ m}$.",
+            "workedAnswer": "$$R = 2.02 \\times 6.96 \\times 10^8\\text{ m} = 1.4 \\times 10^9\\text{ m}$$",
+            "markscheme": [
+              "Multiplies ratio from (a) by $R_{\\odot} = 6.96 \\times 10^8\\text{ m}$. [1]",
+              "$1.4 \\times 10^9\\text{ m}$. [1]"
+            ],
+            "commonTrap": "**2.0 m.** That slaps the unit 'metres' onto a dimensionless ratio! Always multiply by $R_{\\odot}$."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-gen-hl-trap",
+      "phase": "check",
+      "source": "generated-hl",
+      "sourceLabel": "Generated IB HL · Conceptual Trap Check",
+      "slideType": "question-group",
+      "title": "HL Proportional Reasoning Check: Linking b, d, L, T, and R",
+      "subtitle": "A classic IB Physics HL Paper 1A ratio puzzle — no calculator needed!",
+      "teacherScript": {
+        "talkingPoints": [
+          "Ask students to vote A/B/C/D before touching a calculator! This forces clean proportional reasoning.",
+          "Walk through the two steps: same apparent brightness + 4× distance ⇒ 16× luminosity; then 16× luminosity with 2× temperature gives $\\sqrt{16} \\times \\left(\\frac{1}{2}\\right)^2 = 4 \\times \\frac{1}{4} = 1.0$!"
+        ],
+        "misconceptionAlert": "Students often forget that $b = \\frac{L}{4\\pi d^2}$ has $d^2$, OR they forget to square $\\frac{T_N}{T_M}$ when finding the radius ratio."
+      },
+      "content": {
+        "teacherPrompt": "Before we move to the final consolidation section, test whether you can chain **apparent brightness** ($b = \\frac{L}{4\\pi d^2}$) and **Stefan–Boltzmann** ($L \\propto R^2 T^4$) together in one clean IB HL ratio problem.",
+        "questions": [
+          {
+            "id": "hl_c1",
+            "part": "Q1",
+            "commandTerm": "Determine",
+            "marks": 1,
+            "prompt": "Star M and Star N have the **same apparent brightness** at Earth. Star M is **4 times as far away** as Star N ($d_M = 4\\,d_N$) and has **twice the surface temperature** ($T_M = 2\\,T_N$). What is the ratio $\\frac{R_M}{R_N}$?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "$0.25$"
+              },
+              {
+                "letter": "B",
+                "text": "$1.0$"
+              },
+              {
+                "letter": "C",
+                "text": "$2.0$"
+              },
+              {
+                "letter": "D",
+                "text": "$4.0$"
+              }
+            ],
+            "correctOption": "B",
+            "howToAnswer": "First use $b = \\frac{L}{4\\pi d^2}$ with equal $b$ to find $\\frac{L_M}{L_N}$. Then substitute $\\frac{L_M}{L_N}$ and $\\frac{T_N}{T_M}$ into $\\frac{R_M}{R_N} = \\sqrt{\\frac{L_M}{L_N}} \\left(\\frac{T_N}{T_M}\\right)^2$.",
+            "workedAnswer": "1. Same apparent brightness $b \\Rightarrow L \\propto d^2$:\n$$\\frac{L_M}{L_N} = \\left(\\frac{d_M}{d_N}\\right)^2 = 4^2 = 16$$\n2. Apply the radius ratio formula:\n$$\\frac{R_M}{R_N} = \\sqrt{16} \\times \\left(\\frac{1}{2}\\right)^2 = 4 \\times \\frac{1}{4} = 1.0$$\nThe two stars have the **exact same radius**! (**Answer: B**)",
+            "markscheme": [
+              "Correct answer: **B ($1.0$)**."
+            ],
+            "commonTrap": "**D ($4.0$)** ignores the temperature doubling; **C ($2.0$)** uses $\\frac{T_N}{T_M}$ to the first power instead of squaring it."
+          },
+          {
+            "id": "hl_c2",
+            "part": "Q2",
+            "commandTerm": "Explain",
+            "marks": 2,
+            "prompt": "Star P and Star Q have the same surface temperature, yet Star P lies high above the main sequence while Star Q lies far below it on the HR diagram. Explain how their radii compare.",
+            "howToAnswer": "State how luminosity compares vertically on the HR diagram at fixed $T$, then link luminosity to radius via $L = 4\\pi \\sigma R^2 T^4$.",
+            "workedAnswer": "1. At the same surface temperature $T$, Star P (higher on the HR diagram) has a much **greater luminosity** than Star Q.\n2. Since $L = 4\\pi \\sigma R^2 T^4$ and $T$ is identical, $L \\propto R^2$, so **Star P must have a much larger radius** (a giant/supergiant) while **Star Q has a very small radius** (a white dwarf).",
+            "markscheme": [
+              "Same $T$ and higher on HR diagram $\\Rightarrow L_P \\gg L_Q$. [1]",
+              "From $L = 4\\pi \\sigma R^2 T^4$, at constant $T$, $L \\propto R^2$, so $R_P \\gg R_Q$. [1]"
+            ],
+            "commonTrap": "Saying 'Star P is brighter because it is closer.' The HR diagram plots **luminosity** (intrinsic power), not apparent brightness."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-solidify-timed",
+      "phase": "solidify",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 11 · Task 5 (Timed Consolidation)",
+      "slideType": "question-group",
+      "title": "Final Consolidation 1: The Timed Section (Star T)",
+      "subtitle": "Put distance, light-travel time, radius, and HR classification together under exam timing",
+      "timerMinutes": 11,
+      "teacherScript": {
+        "talkingPoints": [
+          "Click the red 'Timed: 11 min — Start' badge to launch the class countdown timer. Students work silently without notes.",
+          "After time is up, highlight Error Carried Forward (ECF) in 1(b): even if a student slipped in 1(a), correctly converting their own distance to light years earns the mark."
+        ],
+        "misconceptionAlert": "In 1(a), parallax angle 0.045\" is ALREADY given — do NOT halve it! In 1(b), don't read parsecs directly as years (22 years is wrong; convert to light years → 72 years)."
+      },
+      "content": {
+        "teacherPrompt": "We are now in the **SOLIDIFY** phase. Work through all four parts for **Star T** without notes using the 11-minute timer, then self-mark strictly against the IB markscheme.",
+        "context": "**Star T** has a **parallax angle** of $0.045\\text{ arc-seconds}$. Its luminosity is $6.8\\,L_{\\odot}$ and its surface temperature is $6900\\text{ K}$. The surface temperature of the Sun is $5800\\text{ K}$.",
+        "questions": [
+          {
+            "id": "t5_1a",
+            "part": "1(a)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Calculate the distance to star T in metres.",
+            "howToAnswer": "Find $d$ in parsecs from $d = \\frac{1}{p}$ (do NOT halve $0.045\"$), then convert $\\text{pc} \\to \\text{ly} \\to \\text{m}$.",
+            "workedAnswer": "$$d = \\frac{1}{0.045} = 22.22\\text{ pc}$$\n$$d = 22.22 \\times 3.26 \\times 9.46 \\times 10^{15}\\text{ m} = 6.85 \\times 10^{17}\\text{ m} \\approx 6.9 \\times 10^{17}\\text{ m}$$",
+            "markscheme": [
+              "$d = \\frac{1}{0.045} = 22.2\\text{ pc}$. [1]",
+              "$6.9 \\times 10^{17}\\text{ m}$ (allow $6.8 \\times 10^{17}\\text{ m}$ from rounded $22\\text{ pc}$). [1]"
+            ],
+            "commonTrap": "**$1.4 \\times 10^{18}\\text{ m}$.** That halves $0.045\"$, even though the parallax angle $p$ was already given."
+          },
+          {
+            "id": "t5_1b",
+            "part": "1(b)",
+            "commandTerm": "Calculate",
+            "marks": 1,
+            "prompt": "Calculate the time light from star T takes to reach the Earth.",
+            "howToAnswer": "Convert the distance in parsecs to **light years** — the numerical value in light years equals the light-travel time in years!",
+            "workedAnswer": "$$d = 22.22\\text{ pc} \\times 3.26 = 72.4\\text{ ly} \\Rightarrow \\text{time} \\approx 72\\text{ years}$$",
+            "markscheme": [
+              "About **72 years** (allow $72.4\\text{ years}$, or ECF from part (a) divided by $c$). [1]"
+            ],
+            "commonTrap": "**22 years.** That reads parsecs as if they were light years."
+          },
+          {
+            "id": "t5_1c",
+            "part": "1(c)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the radius of star T in terms of $R_{\\odot}$.",
+            "howToAnswer": "Use $\\frac{R}{R_{\\odot}} = \\sqrt{\\frac{L}{L_{\\odot}}} \\times \\left(\\frac{T_{\\odot}}{T}\\right)^2$ with $5800\\text{ K}$ on top.",
+            "workedAnswer": "$$\\frac{R}{R_{\\odot}} = \\sqrt{6.8} \\times \\left(\\frac{5800}{6900}\\right)^2 = 2.608 \\times 0.7066 = 1.84 \\approx 1.8\\,R_{\\odot}$$",
+            "markscheme": [
+              "Uses $\\frac{R}{R_{\\odot}} = \\sqrt{\\frac{L}{L_{\\odot}}} \\times \\left(\\frac{T_{\\odot}}{T}\\right)^2$. [1]",
+              "$1.8\\,R_{\\odot}$ (allow $1.84\\,R_{\\odot}$). [1]"
+            ],
+            "losesMark": "Writing `$\\sqrt{6.8} \\times (6900/5800)^2 = 3.7$` scores **1 of 2**: the temperature ratio is upside down.",
+            "commonTrap": "**2.2.** That uses the temperature ratio once instead of squaring it."
+          },
+          {
+            "id": "t5_1d",
+            "part": "1(d)",
+            "commandTerm": "State",
+            "marks": 1,
+            "prompt": "State the region of the HR diagram that contains star T.",
+            "howToAnswer": "Compare Star T ($6900\\text{ K}$, $6.8\\,L_{\\odot}$, $1.8\\,R_{\\odot}$) with the Sun ($5800\\text{ K}$, $1\\,L_{\\odot}$, $1\\,R_{\\odot}$): moderately hotter, moderately brighter, moderately larger.",
+            "workedAnswer": "**The main sequence.**",
+            "markscheme": [
+              "The main sequence. [1]"
+            ],
+            "commonTrap": "**Red giants.** Red giants are *cooler* than the Sun, whereas Star T ($6900\\text{ K}$) is hotter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-solidify-ib-p2",
+      "phase": "solidify",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 13–14 · Task 7 Q1 (Real IB Paper 2)",
+      "slideType": "question-group",
+      "title": "Final Consolidation 2: Real IB Past Paper 2 (Vega & β Ori)",
+      "subtitle": "IB Physics November 2023 · Paper 2 · TZ1 · Question 112 (with real IB markscheme)",
+      "timerMinutes": 16,
+      "teacherScript": {
+        "talkingPoints": [
+          "Remind students of IB markscheme notation (PDF p. 33): 'Show that' requires every arithmetic step; 'Discuss' requires comparing BOTH temperature AND luminosity before concluding.",
+          "Point out in (b)(ii) that distances are a distractor in the table — luminosity and temperature alone determine the radius ratio!"
+        ],
+        "misconceptionAlert": "In (c)(ii), saying 'β Ori is not main sequence because it is much more luminous' only gets 1/2! You MUST mention that its TEMPERATURE is comparable to Vega's."
+      },
+      "content": {
+        "teacherPrompt": "Tackle this authentic **IB Physics Paper 2** question at real exam pace (16 minutes). Pay close attention to the **command terms** (`Describe`, `Show that`, `Calculate`, `Discuss`).",
+        "examPaper": "IB Physics · November 2023 · Paper 2 · Time Zone 1 · Question 112",
+        "context": "The parallax angle of the star **Vega** is $0.131\\text{ arc-seconds}$. The table below gives data for Vega and **$\\beta$ Ori** ($L_{\\odot}$ is the luminosity of the Sun). Vega is a main-sequence star with a mass of about three solar masses.",
+        "table": {
+          "headers": [
+            "Star",
+            "Distance / ly",
+            "Luminosity",
+            "Temperature / K"
+          ],
+          "rows": [
+            [
+              "Vega",
+              "$25$",
+              "$54\\,L_{\\odot}$",
+              "$9600$"
+            ],
+            [
+              "$\\beta$ Ori",
+              "$780$",
+              "$40\\,000\\,L_{\\odot}$",
+              "$11\\,000$"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "id": "t7_ai",
+            "part": "(a)(i)",
+            "commandTerm": "Describe",
+            "marks": 1,
+            "prompt": "Describe what is meant by parallax angle.",
+            "howToAnswer": "State clearly which angle it is: either the angle subtended by $1\\text{ AU}$ at the star, OR half the apparent shift over 6 months.",
+            "workedAnswer": "The parallax angle is **half the angle through which the star appears to shift between two observations six months apart** (equivalently, **the angle at which $1\\text{ AU}$ is subtended at the star**).",
+            "markscheme": [
+              "The angle at which the star subtends $1\\text{ AU}$ **OR** half the angle between star and Earth measured six months apart. [1]"
+            ],
+            "commonTrap": "Describing the *whole* 6-month shift (that is $2p$, not $p$)."
+          },
+          {
+            "id": "t7_aii",
+            "part": "(a)(ii)",
+            "commandTerm": "Show that",
+            "marks": 1,
+            "prompt": "Show that the distance to Vega is $25\\text{ light years}$.",
+            "howToAnswer": "Write out EVERY step from $p = 0.131\"$ to an unrounded value ($\\approx 24.9\\text{ ly}$) that rounds to $25\\text{ ly}$.",
+            "workedAnswer": "$$d = \\frac{1}{0.131} = 7.63\\text{ pc}$$\n$$d = 7.63 \\times 3.26 = 24.9\\text{ ly} \\approx 25\\text{ ly}$$",
+            "markscheme": [
+              "$d = \\frac{1}{0.131} \\times 3.26$ **OR** $d = 24.9\\text{ ly}$. [1]"
+            ],
+            "commonTrap": "**2.3 ly** (dividing by $3.26$ instead of multiplying), or just writing '$= 25\\text{ ly}$' without showing $24.9\\text{ ly}$."
+          },
+          {
+            "id": "t7_bii",
+            "part": "(b)(ii)",
+            "commandTerm": "Calculate",
+            "marks": 3,
+            "prompt": "Calculate the ratio $\\frac{\\text{radius of }\\beta\\text{ Ori}}{\\text{radius of Vega}}$.",
+            "howToAnswer": "Ignore the distances! Write $\\frac{L_{\\beta}}{L_V} = \\left(\\frac{R_{\\beta}}{R_V}\\right)^2 \\left(\\frac{T_{\\beta}}{T_V}\\right)^4$ and rearrange for $\\frac{R_{\\beta}}{R_V}$.",
+            "workedAnswer": "1. Luminosity ratio: $\\frac{40\\,000}{54} = 740.7$\n2. Temperature ratio squared (Vega on top since $\\beta$ Ori is hotter):\n$$\\frac{R_{\\beta}}{R_V} = \\sqrt{\\frac{40\\,000}{54}} \\times \\left(\\frac{9600}{11\\,000}\\right)^2 = 27.22 \\times 0.7616 = 20.7 \\approx 21$$",
+            "markscheme": [
+              "$\\frac{L_{\\beta}}{L_V} = \\frac{40\\,000}{54} = 741$. [1]",
+              "$\\frac{R_{\\beta}}{R_V} = \\sqrt{\\frac{40\\,000}{54}} \\times \\left(\\frac{9600}{11\\,000}\\right)^2$. [1]",
+              "$= 21$ (allow $20.7$). [1]"
+            ],
+            "losesMark": "Multiplying by $(11\\,000/9600)^4$ instead of dividing gives ratio $36$ — scores only **1 of 3**.",
+            "commonTrap": "**27** ($\\sqrt{741}$, forgetting temperature completely)."
+          },
+          {
+            "id": "t7_cii",
+            "part": "(c)(ii)",
+            "commandTerm": "Discuss",
+            "marks": 2,
+            "prompt": "Discuss whether $\\beta$ Ori is a main sequence star.",
+            "howToAnswer": "Compare BOTH temperature AND luminosity against Vega (a known main-sequence star), then state a clear conclusion.",
+            "workedAnswer": "1. $\\beta$ Ori has a **similar surface temperature** to Vega ($11\\,000\\text{ K}$ vs. $9600\\text{ K}$), **yet its luminosity is ~740 times greater** (or its radius is ~21× larger).\n2. Therefore $\\beta$ Ori lies far above the main sequence and **cannot be a main-sequence star** (it is a blue supergiant).",
+            "markscheme": [
+              "Luminosity of $\\beta$ Ori is far too high **AND** its temperature is comparable to Vega's (or radius is ~21× Vega's at similar $T$). [1]",
+              "So it **cannot** be a main-sequence star (requires first point). [1]"
+            ],
+            "losesMark": "Saying only 'it is not main sequence because it is much more luminous' omits the temperature comparison and scores only **1 of 2**.",
+            "commonTrap": "Answering 'Yes, because it is hotter than Vega' — a small $T$ rise on the main sequence cannot produce $740\\times$ luminosity."
+          },
+          {
+            "id": "t7_ciii",
+            "part": "(c)(iii)",
+            "commandTerm": "Describe",
+            "marks": 2,
+            "prompt": "Describe the most likely final stage in the evolution of Vega.",
+            "howToAnswer": "Check Vega's mass (~3 solar masses → low-mass path, no supernova). Give TWO distinct points (stage + property).",
+            "workedAnswer": "Vega (~$3\\,M_{\\odot}$) is a low-mass star: after leaving the main sequence it expands into a **red giant**, sheds its outer layers as a planetary nebula, and ends as a **white dwarf** — a very **small, dense, hot, low-luminosity** core remnant.",
+            "markscheme": [
+              "Any **two** of: Vega is a low-mass star / goes through a red-giant phase; evolves to become a **white dwarf**; described as very small / dense / hot / dead / low-luminosity. [2]"
+            ],
+            "losesMark": "Writing only 'Vega will end as a white dwarf' gives only one point — scores **1 of 2**.",
+            "commonTrap": "'A neutron star after a supernova' — $3\\,M_{\\odot}$ is below the high-mass supernova threshold."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s15-solidify-mcqs",
+      "phase": "solidify",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 15 & p. 17 · Paper 1 MCQs",
+      "slideType": "question-group",
+      "title": "Final Consolidation 3: Rapid-Fire IB Paper 1 MCQs",
+      "subtitle": "Test your speed on authentic IB Paper 1 scaling problems",
+      "teacherScript": {
+        "talkingPoints": [
+          "Click directly on the options to test answers live with the class. Challenge students to solve Q2 without a calculator!",
+          "In Challenge Q2, trace the chain: R → 4R ⇒ L → 16L ⇒ for same b, d → 4d ⇒ $p = \\frac{1}{d} \\Rightarrow \\frac{p}{4} = 0.25$."
+        ],
+        "misconceptionAlert": "In Q1 (PDF p. 15), students forget to take the FOURTH root of $\\frac{L}{R^2}$ when solving for $T$."
+      },
+      "content": {
+        "teacherPrompt": "Paper 1A rewards fast, clean proportional reasoning. Pick an option for each question below to check instantly, then open the worked algebra.",
+        "questions": [
+          {
+            "id": "t7_q2",
+            "part": "MCQ 1",
+            "commandTerm": "Calculate",
+            "marks": 1,
+            "prompt": "(IB Questionbank Paper 1 Q27) A star has a radius $13$ times that of the Sun and a luminosity $400\\,000$ times that of the Sun. The surface temperature of the Sun is $5700\\text{ K}$. What is the surface temperature of the star?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "$4.0 \\times 10^4\\text{ K}$"
+              },
+              {
+                "letter": "B",
+                "text": "$7.6 \\times 10^4\\text{ K}$"
+              },
+              {
+                "letter": "C",
+                "text": "$1.0 \\times 10^5\\text{ K}$"
+              },
+              {
+                "letter": "D",
+                "text": "$1.4 \\times 10^7\\text{ K}$"
+              }
+            ],
+            "correctOption": "A",
+            "howToAnswer": "From $L \\propto R^2 T^4$, isolate $T$: $\\frac{T}{T_{\\odot}} = \\frac{(L/L_{\\odot})^{1/4}}{(R/R_{\\odot})^{1/2}}$.",
+            "workedAnswer": "$$\\frac{T}{T_{\\odot}} = \\frac{(400\\,000)^{1/4}}{\\sqrt{13}} = \\frac{25.15}{3.606} = 6.97$$\n$$T = 5700\\text{ K} \\times 6.97 = 3.97 \\times 10^4\\text{ K} \\approx 4.0 \\times 10^4\\text{ K}$$ (**Answer: A**)",
+            "markscheme": [
+              "**A** ($4.0 \\times 10^4\\text{ K}$)."
+            ]
+          },
+          {
+            "id": "ch_q2",
+            "part": "MCQ 2",
+            "commandTerm": "Determine",
+            "marks": 1,
+            "prompt": "(PDF p. 17 Challenge Q2) Star X and Star Y have the **same surface temperature** and the **same apparent brightness**. The radius of X is **4 times** the radius of Y. What is $\\frac{\\text{parallax angle of X}}{\\text{parallax angle of Y}}$?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "$0.063$"
+              },
+              {
+                "letter": "B",
+                "text": "$0.25$"
+              },
+              {
+                "letter": "C",
+                "text": "$0.50$"
+              },
+              {
+                "letter": "D",
+                "text": "$4.0$"
+              }
+            ],
+            "correctOption": "B",
+            "howToAnswer": "Chain three proportionalities: $R \\to L$ (at fixed $T$), $L \\to d$ (at fixed $b$), and $d \\to p$.",
+            "workedAnswer": "1. Same $T$ and $R_X = 4 R_Y \\Rightarrow L_X = 4^2 L_Y = 16 L_Y$.\n2. Same $b = \\frac{L}{4\\pi d^2} \\Rightarrow d_X = \\sqrt{16}\\,d_Y = 4 d_Y$.\n3. Since $p = \\frac{1}{d}$, $p_X = \\frac{1}{4} p_Y = 0.25\\,p_Y$. (**Answer: B**)",
+            "markscheme": [
+              "**B** ($0.25$)."
+            ],
+            "commonTrap": "**A ($0.063 = 1/16$)** forgets the square root in $d \\propto \\sqrt{L}$; **D ($4.0$)** forgets that $p$ is inversely proportional to $d$."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-solidify-challenge",
+      "phase": "solidify",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 16–17 · Challenge (Binary Pair P & Q)",
+      "slideType": "question-group",
+      "title": "Final Consolidation 4: Binary Star Challenge (P & Q)",
+      "subtitle": "Chaining parallax, apparent brightness, Wien's law, Stefan–Boltzmann, and white-dwarf identification",
+      "teacherScript": {
+        "talkingPoints": [
+          "Highlight the clever physics insight in 1(c): because P and Q orbit each other, they are at the SAME distance d — so the ratio of apparent brightnesses bQ/bP equals the ratio of luminosities LQ/LP immediately!",
+          "Show how Wien's law $\\lambda_{\\max} T = \\text{constant}$ gives $\\frac{T_P}{T_Q} = \\frac{\\lambda_Q}{\\lambda_P} = \\frac{250}{410} = 0.610$ without even needing to calculate both temperatures in kelvins."
+        ],
+        "misconceptionAlert": "In 1(d), students claim 'Q is dim because it is far away'. Wrong — P and Q are a binary pair at the exact same distance! Q is dim despite being hotter because it is tiny (a white dwarf)."
+      },
+      "content": {
+        "teacherPrompt": "This multi-part challenge ties together **every** E.5 equation in one astrophysical system: a binary star pair orbiting each other (so $d_P = d_Q$).",
+        "context": "Star **P** and Star **Q** orbit each other at the same distance from Earth. Star P is on the main sequence. Figure 4 shows the pair's angular position in January ($-0.029\"$) and July ($+0.047\"$).",
+        "table": {
+          "headers": [
+            "Star",
+            "Apparent brightness $b$ / $\\text{W m}^{-2}$",
+            "Peak wavelength $\\lambda_{\\max}$ / $\\text{nm}$"
+          ],
+          "rows": [
+            [
+              "P",
+              "$2.6 \\times 10^{-10}$",
+              "$410$"
+            ],
+            [
+              "Q",
+              "$1.1 \\times 10^{-13}$",
+              "$250$"
+            ]
+          ]
+        },
+        "diagram": {
+          "type": "number-line-shift",
+          "title": "Figure 4 — Position of Binary Pair P & Q Against Distant Reference Star",
+          "leftVal": -0.029,
+          "rightVal": 0.047,
+          "leftLabel": "Pair in January",
+          "rightLabel": "Pair in July"
+        },
+        "questions": [
+          {
+            "id": "ch_1a",
+            "part": "1(a)",
+            "commandTerm": "Show that",
+            "marks": 2,
+            "prompt": "Show that the distance to the pair is about $8 \\times 10^{17}\\text{ m}$.",
+            "howToAnswer": "Find the total span from $-0.029\"$ to $+0.047\"$, halve for $p$, compute $d = \\frac{1}{p}$ in parsecs, and convert to metres.",
+            "workedAnswer": "Total shift $2p = 0.029 + 0.047 = 0.076\" \\Rightarrow p = 0.038\"$.\n$$d = \\frac{1}{0.038} = 26.32\\text{ pc}$$\n$$d = 26.32 \\times 3.26 \\times 9.46 \\times 10^{15}\\text{ m} = 8.12 \\times 10^{17}\\text{ m} \\approx 8 \\times 10^{17}\\text{ m}$$",
+            "markscheme": [
+              "Total shift $= 0.076\"$, $p = 0.038\"$, $d = 26.3\\text{ pc}$. [1]",
+              "$26.32 \\times 3.26 \\times 9.46 \\times 10^{15} = 8.12 \\times 10^{17}\\text{ m}$. [1]"
+            ],
+            "losesMark": "Stopping at $26.3\\text{ pc}$ and writing 'about $8 \\times 10^{17}\\text{ m}$' without showing the metre conversion scores only **1 of 2**."
+          },
+          {
+            "id": "ch_1b",
+            "part": "1(b)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Calculate the luminosity of star P in terms of $L_{\\odot}$.",
+            "howToAnswer": "Rearrange $b = \\frac{L}{4\\pi d^2}$ for $L$, then divide by $L_{\\odot} = 3.8 \\times 10^{26}\\text{ W}$.",
+            "workedAnswer": "$$L_P = 4\\pi d^2 b_P = 4\\pi (8.12 \\times 10^{17})^2 (2.6 \\times 10^{-10}) = 2.15 \\times 10^{27}\\text{ W}$$\n$$\\frac{L_P}{L_{\\odot}} = \\frac{2.15 \\times 10^{27}}{3.8 \\times 10^{26}} = 5.7\\,L_{\\odot}$$",
+            "markscheme": [
+              "$L = 4\\pi d^2 b = 2.15 \\times 10^{27}\\text{ W}$ (allow $2.1\\text{ to }2.2 \\times 10^{27}\\text{ W}$). [1]",
+              "$5.7\\,L_{\\odot}$ (allow $5.5\\text{ to }5.7\\,L_{\\odot}$). [1]"
+            ],
+            "commonTrap": "Forgetting to square $d$, or stopping in watts instead of dividing by $L_{\\odot}$."
+          },
+          {
+            "id": "ch_1c",
+            "part": "1(c)",
+            "commandTerm": "Determine",
+            "marks": 3,
+            "prompt": "Determine the radius of star Q divided by the radius of star P ($\\frac{R_Q}{R_P}$).",
+            "howToAnswer": "Same distance $\\Rightarrow \\frac{L_Q}{L_P} = \\frac{b_Q}{b_P}$. Wien's law $\\Rightarrow \\frac{T_P}{T_Q} = \\frac{\\lambda_Q}{\\lambda_P}$. Plug into $\\frac{R_Q}{R_P} = \\sqrt{\\frac{L_Q}{L_P}} \\left(\\frac{T_P}{T_Q}\\right)^2$.",
+            "workedAnswer": "1. $\\frac{L_Q}{L_P} = \\frac{b_Q}{b_P} = \\frac{1.1 \\times 10^{-13}}{2.6 \\times 10^{-10}} = 4.23 \\times 10^{-4}$\n2. Wien's law: $\\frac{T_P}{T_Q} = \\frac{\\lambda_Q}{\\lambda_P} = \\frac{250}{410} = 0.610$\n3. Radius ratio:\n$$\\frac{R_Q}{R_P} = \\sqrt{4.23 \\times 10^{-4}} \\times (0.610)^2 = 0.0206 \\times 0.372 = 7.6 \\times 10^{-3}$$",
+            "markscheme": [
+              "Same distance $\\Rightarrow \\frac{L_Q}{L_P} = \\frac{b_Q}{b_P} = 4.2 \\times 10^{-4}$. [1]",
+              "Wien's law $\\Rightarrow \\frac{T_P}{T_Q} = \\frac{250}{410} = 0.610$. [1]",
+              "$\\frac{R_Q}{R_P} = \\sqrt{4.23 \\times 10^{-4}} \\times 0.610^2 = 7.6 \\times 10^{-3}$ (allow $7.6\\text{ to }7.7 \\times 10^{-3}$). [1]"
+            ],
+            "commonTrap": "**0.055** (inverting $\\lambda_P/\\lambda_Q$) or forgetting the square root on $\\frac{b_Q}{b_P}$."
+          },
+          {
+            "id": "ch_1d",
+            "part": "1(d)",
+            "commandTerm": "Explain",
+            "marks": 3,
+            "prompt": "Explain which region of the HR diagram contains star Q.",
+            "howToAnswer": "Compare Q against main-sequence star P across three steps: temperature (from $\\lambda_{\\max}$), luminosity/radius, and resulting HR region.",
+            "workedAnswer": "1. Q has a shorter $\\lambda_{\\max}$ ($250\\text{ nm} < 410\\text{ nm}$), so **Q is hotter** than main-sequence star P ($\\sim 11\\,600\\text{ K}$ vs. $7100\\text{ K}$).\n2. Yet Q is **~2400 times less luminous** than P, meaning its **radius is ~130 times smaller**.\n3. Hot, very small, and dim places Star Q in the **white dwarf** region.",
+            "markscheme": [
+              "Q is hotter than main-sequence star P (shorter $\\lambda_{\\max}$). [1]",
+              "Q's luminosity is much smaller (~2400×) so its radius is much smaller (~130×). [1]",
+              "Hot, small, dim $\\Rightarrow$ **white dwarf**. [1]"
+            ],
+            "commonTrap": "'Q is dim because it is far away' — P and Q are orbiting each other at the exact same distance!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17-gen-hl-mastery",
+      "phase": "solidify",
+      "source": "generated-hl",
+      "sourceLabel": "Generated IB HL · Paper 2 Mastery (8 Marks)",
+      "slideType": "question-group",
+      "title": "Final Consolidation 5: Unseen IB HL Paper 2 Synthesis (Star Z)",
+      "subtitle": "Original 8-mark HL exam problem combining 6-month shift, uncertainty propagation, Wien's Law, Stefan–Boltzmann, and HR classification",
+      "timerMinutes": 10,
+      "teacherScript": {
+        "talkingPoints": [
+          "Use this newly generated HL question to verify genuine transfer (students cannot memorize numbers from the worksheet!).",
+          "Notice the HL twist in (c): because $L = 4\\pi d^2 b$ and $d = \\frac{1}{p}$, $L \\propto p^{-2}$, so $\\frac{\\Delta L}{L} = 2\\frac{\\Delta p}{p} = 2 \\times 5\\% = 10\\%$!"
+        ],
+        "misconceptionAlert": "Watch all three traps simultaneously: forgetting to halve $2p = 0.080\"$, forgetting the factor of 2 in $\\frac{\\Delta L}{L} = 2\\frac{\\Delta p}{p}$, and forgetting the $4\\pi$ inside $R = \\sqrt{\\frac{L}{4\\pi \\sigma T^4}}$."
+      },
+      "content": {
+        "teacherPrompt": "Prove complete mastery on this **unseen IB Physics HL** problem. It deliberately tests every skill from today's lesson plus HL uncertainty propagation.",
+        "examPaper": "Generated IB Physics HL · Paper 2 Style · 8 Marks (Recommended: 10 minutes)",
+        "context": "Photographs of an isolated star **Star Z**, taken six months apart against distant background stars, measure a **total angular shift** of $(0.080 \\pm 0.004)\\text{ arc-seconds}$. The apparent brightness of Star Z at Earth is $b = 3.2 \\times 10^{-9}\\text{ W m}^{-2}$, and its blackbody spectrum peaks at $\\lambda_{\\max} = 725\\text{ nm}$.",
+        "questions": [
+          {
+            "id": "hl_m1",
+            "part": "(a)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Determine the distance to Star Z in metres, and state the percentage uncertainty in this distance.",
+            "howToAnswer": "Halve the total shift ($2p \\to p$) AND halve its uncertainty (notice the fractional uncertainty stays identical!). Compute $d$ in parsecs, convert to metres, and calculate $\\frac{\\Delta p}{p} \\times 100\\%$.",
+            "workedAnswer": "1. Parallax angle: $p = \\frac{0.080 \\pm 0.004}{2} = (0.040 \\pm 0.002)\"$.\n2. Distance:\n$$d = \\frac{1}{0.040} = 25.0\\text{ pc}$$\n$$d = 25.0 \\times 3.26 \\times 9.46 \\times 10^{15}\\text{ m} = 7.71 \\times 10^{17}\\text{ m}$$\n3. Percentage uncertainty:\n$$\\frac{\\Delta d}{d} = \\frac{\\Delta p}{p} = \\frac{0.002}{0.040} = 0.05 = 5\\%$$",
+            "markscheme": [
+              "Halves total shift to $p = 0.040\" \\Rightarrow d = 25.0\\text{ pc} = 7.7 \\times 10^{17}\\text{ m}$. [1]",
+              "Percentage uncertainty $= \\frac{0.004}{0.080} = 5\\%$. [1]"
+            ],
+            "commonTrap": "Using $p = 0.080\"$ directly (gives half the real distance: $3.85 \\times 10^{17}\\text{ m}$)."
+          },
+          {
+            "id": "hl_m2",
+            "part": "(b)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Calculate the luminosity $L$ (in watts) and surface temperature $T$ (in kelvins) of Star Z.",
+            "howToAnswer": "Use $L = 4\\pi d^2 b$ for luminosity, and Wien's displacement law $T = \\frac{2.90 \\times 10^{-3}}{\\lambda_{\\max}}$ (converting $\\text{nm}$ to $\\text{m}$).",
+            "workedAnswer": "1. Luminosity:\n$$L = 4\\pi (7.71 \\times 10^{17}\\text{ m})^2 (3.2 \\times 10^{-9}\\text{ W m}^{-2}) = 2.39 \\times 10^{28}\\text{ W} \\approx 2.4 \\times 10^{28}\\text{ W}$$\n(Notice: $\\frac{L}{L_{\\odot}} \\approx \\frac{2.39 \\times 10^{28}}{3.8 \\times 10^{26}} \\approx 63\\,L_{\\odot}$.)\n2. Surface temperature:\n$$T = \\frac{2.90 \\times 10^{-3}\\text{ m K}}{725 \\times 10^{-9}\\text{ m}} = 4000\\text{ K}$$",
+            "markscheme": [
+              "$L = 4\\pi d^2 b = 2.4 \\times 10^{28}\\text{ W}$ (allow ECF from (a)). [1]",
+              "$T = \\frac{2.90 \\times 10^{-3}}{7.25 \\times 10^{-7}} = 4000\\text{ K}$. [1]"
+            ],
+            "commonTrap": "Forgetting to convert $725\\text{ nm}$ to $725 \\times 10^{-9}\\text{ m}$."
+          },
+          {
+            "id": "hl_m3",
+            "part": "(c)",
+            "commandTerm": "Estimate",
+            "marks": 2,
+            "prompt": "Assuming the uncertainty in $b$ is negligible, estimate the percentage uncertainty in $L$, and calculate the radius of Star Z in metres.",
+            "howToAnswer": "Since $L = 4\\pi d^2 b$, the exponent on $d$ is $2$, so $\\frac{\\Delta L}{L} = 2\\frac{\\Delta d}{d}$. Then solve $R = \\sqrt{\\frac{L}{4\\pi \\sigma T^4}}$.",
+            "workedAnswer": "1. Percentage uncertainty in $L$:\n$$\\frac{\\Delta L}{L} = 2\\frac{\\Delta d}{d} = 2 \\times 5\\% = 10\\%$$\n2. Radius from Stefan–Boltzmann law:\n$$R = \\sqrt{\\frac{2.39 \\times 10^{28}}{4\\pi (5.67 \\times 10^{-8})(4000)^4}} = \\sqrt{1.31 \\times 10^{20}} = 1.14 \\times 10^{10}\\text{ m} \\approx 1.1 \\times 10^{10}\\text{ m}$$\n(That is $\\approx 16\\,R_{\\odot}$!)",
+            "markscheme": [
+              "$\\frac{\\Delta L}{L} = 2 \\times 5\\% = 10\\%$. [1]",
+              "$R = \\sqrt{\\frac{L}{4\\pi \\sigma T^4}} = 1.1 \\times 10^{10}\\text{ m}$ (allow $1.14 \\times 10^{10}\\text{ m}$). [1]"
+            ],
+            "losesMark": "Omitting $4\\pi$ inside the square root (like the PDF Homework Q1a trap!) gives $4.0 \\times 10^{10}\\text{ m}$ and loses the radius mark.",
+            "commonTrap": "Saying $\\frac{\\Delta L}{L} = 5\\%$ (forgetting that $d$ is **squared** in $L = 4\\pi d^2 b$)."
+          },
+          {
+            "id": "hl_m4",
+            "part": "(d)",
+            "commandTerm": "Explain",
+            "marks": 2,
+            "prompt": "Explain which region of the HR diagram contains Star Z.",
+            "howToAnswer": "Compare Star Z's temperature ($4000\\text{ K}$) and luminosity ($63\\,L_{\\odot}$) / radius ($16\\,R_{\\odot}$) with the Sun ($5800\\text{ K}, 1\\,L_{\\odot}$).",
+            "workedAnswer": "1. Star Z is **cooler** than the Sun ($4000\\text{ K} < 5800\\text{ K}$) yet **far more luminous** ($\\sim 63\\,L_{\\odot}$), requiring a much larger radius ($\\sim 16\\,R_{\\odot}$).\n2. Cool, luminous, and large places Star Z in the **Red Giant** region.",
+            "markscheme": [
+              "Cooler than the Sun ($4000\\text{ K}$) yet much more luminous ($63\\,L_{\\odot}$) / large radius ($16\\,R_{\\odot}$). [1]",
+              "Therefore Star Z is a **Red Giant**. [1]"
+            ],
+            "commonTrap": "Calling it a Main Sequence star — along the main sequence, a cooler star must be *less* luminous than the Sun."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s18-synthesis",
+      "phase": "solidify",
+      "source": "pdf",
+      "sourceLabel": "PDF p. 12, 13, 20–21 · Task 6 & E.5 Wrap-Up",
+      "slideType": "synthesis-table",
+      "title": "Lesson Synthesis: The Theme E Model Table & High-Yield E.5 Traps",
+      "subtitle": "Zooming out to see how observations reveal unseen stellar properties — and where the model stops",
+      "teacherScript": {
+        "talkingPoints": [
+          "Have students draft their own 4-column Theme E row before revealing the model row. Remind them: EVERY row in Theme E must end with 'What the model cannot do'!",
+          "Use the Interactive HR Diagram below to recap where every single star from today's lesson sits (Sun, Star T, Vega, β Ori, Star K, Star Q, Star Z).",
+          "Finish with the three high-yield IB exam wording reminders from PDF pages 13 & 20–21: fission vs. fusion per kilogram, red giant 'core' hydrogen, and planetary nebulae drifting away (not exploding!)."
+        ],
+        "misconceptionAlert": "Students regularly write that a planetary nebula is an explosion (even some textbooks slip up — PDF p. 21 explicitly corrects this!). The ONLY explosion in IB stellar evolution is the supernova."
+      },
+      "content": {
+        "teacherPrompt": "Complete the **E.5 row** of the Theme E table in your own words, then reveal the model answer and explore all of today's stars on the interactive HR diagram.",
+        "columns": [
+          "What cannot be seen",
+          "What was observed",
+          "What we concluded",
+          "What the model cannot do"
+        ],
+        "modelRow": [
+          "The **composition, temperature, distance, and radius** of stars nobody can visit.",
+          "**Absorption spectra**, the **six-month parallax shift**, and **apparent brightness**.",
+          "Mostly H & He; $T$ from $\\lambda_{\\max}$; $d = \\frac{1}{p}$; $L$ from $b$ and $d$; $R$ from $L$ and $T$.",
+          "Cannot give the distance of a **distant star** whose parallax angle is too small to measure."
+        ],
+        "commonTrap": "Leaving the fourth column blank — every model in IB Physics has a stated **domain of validity / limit**.",
+        "diagram": {
+          "type": "hr-diagram",
+          "title": "Interactive HR Map of Every Star We Analyzed Today",
+          "stars": [
+            {
+              "name": "Sun",
+              "T": 5800,
+              "L": 1,
+              "region": "Main Sequence",
+              "color": "#facc15",
+              "note": "Reference star: 1 L☉, 5800 K, 1 R☉"
+            },
+            {
+              "name": "Star T (Task 5)",
+              "T": 6900,
+              "L": 6.8,
+              "region": "Main Sequence",
+              "color": "#38bdf8",
+              "note": "Hotter & slightly larger (1.8 R☉)"
+            },
+            {
+              "name": "Vega (Task 7)",
+              "T": 9600,
+              "L": 54,
+              "region": "Main Sequence",
+              "color": "#60a5fa",
+              "note": "Main sequence (~3 M☉) → will end as a White Dwarf"
+            },
+            {
+              "name": "β Ori (Task 7)",
+              "T": 11000,
+              "L": 40000,
+              "region": "Blue Supergiant",
+              "color": "#818cf8",
+              "note": "Similar T to Vega, 740× L → 21× Vega's radius"
+            },
+            {
+              "name": "Star Z (HL Gen)",
+              "T": 4000,
+              "L": 63,
+              "region": "Red Giant",
+              "color": "#fb923c",
+              "note": "Cooler (4000 K) yet 63 L☉ → 16 R☉ Red Giant"
+            },
+            {
+              "name": "Star Q (Challenge)",
+              "T": 11600,
+              "L": 0.0024,
+              "region": "White Dwarf",
+              "color": "#e2e8f0",
+              "note": "Hot (11 600 K), 130× smaller than P → White Dwarf"
+            }
+          ]
+        },
+        "bonusBoxes": [
+          {
+            "kind": "warn",
+            "title": "Fission vs. Fusion Energy (PDF p. 13 & 20)",
+            "body": "**Per reaction**, U-235 fission releases more (~$200\\text{ MeV}$ across ~230 nucleons) than one fusion ($< 30\\text{ MeV}$). **Per kilogram** (per nucleon), H-1 → He-4 fusion releases far more (~$7\\text{ MeV/nucleon}$ vs. ~$0.85\\text{ MeV/nucleon}$). Always compare fuels per kilogram!"
+          },
+          {
+            "kind": "trap",
+            "title": "Red Giant & Planetary Nebula Wording (PDF p. 20–21)",
+            "body": "Write that hydrogen runs out in the **core** (not the whole star!). And a planetary nebula is **not an explosion** — the outer layers drift away gently. Only a **supernova** is an explosion."
+          },
+          {
+            "kind": "tip",
+            "title": "Hydrostatic Equilibrium & Fusion Conditions (PDF p. 20)",
+            "body": "Equilibrium balances **outward thermal/radiation pressure** against **inward gravitational pressure** (set pressure against pressure). Core fusion needs **high temperature** (overcome electrostatic repulsion) AND **high density** (frequent collisions)."
+          }
+        ]
+      }
+    }
+  ]
+}

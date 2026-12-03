@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (HL Investigation)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics: Analysis & Approaches HL — May 2025 Paper 3 (TZ1, TZ2, TZ3)",
+  "questions": [
+    {
+      "id": "math-may25-p3-tz1-q1",
+      "label": "May 2025 P3 Q1 (TZ1) — Probability Generating Functions",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 23,
+      "source": "IB Math AA HL Paper 3 — May 2025 TZ1 (Q1)",
+      "subtopics": ["probability generating functions", "discrete random variables", "expected value"],
+      "context": "Two unbiased tetrahedral (four-sided) dice with faces $1, 2, 3, 4$ are thrown. The random variable $M$ denotes the maximum of these two scores.",
+      "table": {
+        "headers": ["$m$", "1", "2", "3", "4"],
+        "rows": [["$P(M=m)$", "$\\frac{1}{16}$", "$\\frac{3}{16}$", "$\\frac{5}{16}$", "$\\frac{7}{16}$"]]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $E(M)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute ∑ m P(M = m)",
+              "explanation": "Evaluate $1(\\frac{1}{16}) + 2(\\frac{3}{16}) + 3(\\frac{5}{16}) + 4(\\frac{7}{16})$:",
+              "math": "E(M) = \\frac{1 + 6 + 15 + 28}{16} = \\frac{50}{16} = \\frac{25}{8} = 3.125",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$\\frac{25}{8}$ ($3.125$ or $3.13$); [(M1)A1]"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Using $G(t) = \\frac{1}{16}t + \\frac{3}{16}t^2 + \\frac{5}{16}t^3 + \\frac{7}{16}t^4$, find $G(1)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum all probabilities at t = 1",
+              "explanation": "Evaluate $G(1)$:",
+              "math": "G(1) = \\frac{1 + 3 + 5 + 7}{16} = 1",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$1$; [A1]"]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $G'(t)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate G(t) term by term",
+              "explanation": "Apply power rule:",
+              "math": "G'(t) = \\frac{1}{16} + \\frac{6}{16}t + \\frac{15}{16}t^2 + \\frac{28}{16}t^3 = \\frac{1}{16} + \\frac{3}{8}t + \\frac{15}{16}t^2 + \\frac{7}{4}t^3",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$\\frac{1}{16} + \\frac{3}{8}t + \\frac{15}{16}t^2 + \\frac{7}{4}t^3$; [A2]"]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $G'(1) = E(M)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute t = 1 into G'(t)",
+              "explanation": "Evaluate $G'(1)$:",
+              "math": "G'(1) = \\frac{1 + 6 + 15 + 28}{16} = \\frac{25}{8} = E(M)",
+              "markTag": "[3 marks]"
+            }
+          ],
+          "markscheme": ["$G'(1) = \\frac{50}{16} = \\frac{25}{8} = E(M)$; [(M1)A1A1 AG]"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "A bag contains $2$ red and $3$ yellow balls; $2$ are drawn without replacement. $X$ is the number of red balls. Show that $G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute P(X=0), P(X=1), P(X=2)",
+              "explanation": "$P(X=0) = \\frac{3}{5}\\cdot\\frac{2}{4} = \\frac{3}{10}$; $P(X=1) = 2\\cdot\\frac{2}{5}\\cdot\\frac{3}{4} = \\frac{3}{5}$; $P(X=2) = \\frac{2}{5}\\cdot\\frac{1}{4} = \\frac{1}{10}$.",
+              "math": "G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["Shows $P(X=0)=\\frac{3}{10}, P(X=1)=\\frac{3}{5}, P(X=2)=\\frac{1}{10}$; [(M1)A1A1A1A1A1 AG]"]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "prompt": "An unbiased coin and a biased coin (tail probability $p$) are tossed. $Y$ is the total number of tails. Given the coefficient of $t^2$ in $G_Y(t)$ is $\\frac{1}{3}$, find $p$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set P(Y=2) = 1/2 * p = 1/3",
+              "explanation": "Two tails require tail on both coins:",
+              "math": "\\frac{1}{2}p = \\frac{1}{3} \\implies p = \\frac{2}{3}",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$p = \\frac{2}{3}$; [(A1)A1]"]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $G_Y(t)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute P(Y=0) and P(Y=1)",
+              "explanation": "$P(Y=0) = \\frac{1}{2}\\cdot\\frac{1}{3} = \\frac{1}{6}$, $P(Y=1) = \\frac{1}{2}\\cdot\\frac{2}{3} + \\frac{1}{2}\\cdot\\frac{1}{3} = \\frac{1}{2}$.",
+              "math": "G_Y(t) = \\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["$G_Y(t) = \\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2$; [(M1)(A1)(A1)A1]"]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Let $Z = X + Y$ with $G_Z(t) = G_X(t)G_Y(t)$ and $G_Z'(1) = E(Z)$. Find $E(Z)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use product rule at t = 1: G_Z'(1) = G_X'(1) + G_Y'(1)",
+              "explanation": "Since $G_X(1) = G_Y(1) = 1$, $E(Z) = E(X) + E(Y) = \\left(\\frac{3}{5} + \\frac{1}{5}\\right) + \\left(\\frac{1}{2} + \\frac{2}{3}\\right)$:",
+              "math": "E(Z) = \\frac{4}{5} + \\frac{7}{6} = \\frac{59}{30} \\approx 1.97",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["$\\frac{59}{30} \\approx 1.97$; [(A1)(M1)A2]"]
+        }
+      ]
+    },
+    {
+      "id": "math-may25-p3-tz1-q2",
+      "label": "May 2025 P3 Q2 (TZ1) — Curvature of Curves",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 32,
+      "source": "IB Math AA HL Paper 3 — May 2025 TZ1 (Q2)",
+      "subtopics": ["curvature", "differentiation", "optimization", "implicit differentiation"],
+      "context": "The curvature $k$ of any twice-differentiable function $f$ is defined by $k(x) = \\frac{|f''(x)|}{\\left(1 + (f'(x))^2\\right)^{3/2}}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "For $g(x) = mx + c$ ($m, c \\in \\mathbb{R}$), show that $k(x) = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate g'(x) = m and g''(x) = 0",
+              "explanation": "Numerator is $|g''(x)| = 0$ and denominator $(1 + m^2)^{3/2} > 0$, so $k(x) = 0$.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$g''(x) = 0$ and denominator $(1+m^2)^{3/2} \\neq 0 \\implies k(x) = 0$; [(A1)A1 AG]"]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "For $h(x) = ax^2 + bx + c$ ($a \\neq 0$), $k(x) = \\frac{2|a|}{(1 + (2ax + b)^2)^{3/2}}$ and $k'(x) = \\frac{-12a|a|(2ax + b)}{(1 + (2ax + b)^2)^{5/2}}$. Find the value of $x$ where $k_{\\max}$ occurs.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set k'(x) = 0",
+              "explanation": "Solve $2ax + b = 0$:",
+              "math": "x = -\\frac{b}{2a}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$x = -\\frac{b}{2a}$; [A1]"]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine an expression for $k_{\\max}$ in terms of $a$ only.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute x = -b/(2a) into k(x)",
+              "explanation": "The $(2ax + b)$ term vanishes:",
+              "math": "k_{\\max} = \\frac{2|a|}{(1 + 0)^{3/2}} = 2|a|",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$k_{\\max} = 2|a|$; [(M1)A1]"]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the value of $\\lim_{x \\to \\infty} k(x)$ and explain briefly the significance of this result.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Limit is 0; curve flattens to a straight line",
+              "explanation": "$\\lim_{x\\to\\infty} k(x) = 0$. For large $x$, a quadratic function behaves almost like a straight line.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$0$; for large $x$, quadratic functions are close to being straight; [A1R1]"]
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "State",
+          "prompt": "Compare $p(x) = -2x^2 + 2x - 10$ and $q(x) = 2x^2 + 5x + 25$. State whether $k_{\\max}(p) > k_{\\max}(q)$, $k_{\\max}(p) < k_{\\max}(q)$, or $k_{\\max}(p) = k_{\\max}(q)$, and justify.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equal: 2|-2| = 2|2| = 4",
+              "explanation": "Statement **C** ($k_{\\max}$ of $p$ = $k_{\\max}$ of $q$) is true because $2|-2| = 4 = 2|2|$.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["C ($k_{\\max}$ of $p = k_{\\max}$ of $q$) since $2|-2| = 2|2| = 4$; [A1R1]"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "For $v(x) = \\ln x$ ($x > 0$), $k(x) = \\frac{x}{(x^2 + 1)^{3/2}}$ and $k'(x) = \\frac{1 - 2x^2}{(x^2 + 1)^{5/2}}$. (i) Find exact $x$ for $k_{\\max}$; (ii) Show $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Solve 1 - 2x² = 0 => x = 1/√2",
+              "explanation": "(i) Since $x > 0$, $x = \\frac{1}{\\sqrt{2}}$. (ii) Substitute into $k(x)$:",
+              "math": "k_{\\max} = \\frac{1/\\sqrt{2}}{(3/2)^{3/2}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "[6 marks]"
+            }
+          ],
+          "markscheme": ["(i) $x = \\frac{1}{\\sqrt{2}}$ [(M1)A1], (ii) $k_{\\max} = \\frac{2\\sqrt{3}}{9}$ [(M1)(A1)A1A1 AG]"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "For $w(x) = e^x$, $k(x) = \\frac{e^x}{(1 + e^{2x})^{3/2}}$ and $k'(x) = \\frac{e^x(1 - 2e^{2x})}{(1 + e^{2x})^{5/2}}$. (i) Show $k_{\\max} = \\frac{2\\sqrt{3}}{9}$; (ii) Suggest why $v$ and $w$ have the same $k_{\\max}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Set 1 - 2e^(2x) = 0 => e^x = 1/√2",
+              "explanation": "(i) $e^{2x} = \\frac{1}{2} \\implies e^x = \\frac{1}{\\sqrt{2}}$, giving $k_{\\max} = \\frac{2\\sqrt{3}}{9}$. (ii) $\\ln x$ and $e^x$ are inverse functions (reflections in $y = x$, so identical shape).",
+              "markTag": "[6 marks]"
+            }
+          ],
+          "markscheme": ["(i) $e^x = \\frac{1}{\\sqrt{2}} \\implies \\frac{2\\sqrt{3}}{9}$ [(M1)A1(M1)A1A1 AG], (ii) inverse functions / reflections in $y=x$ [R1]"]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Consider the circle $y = \\sqrt{r^2 - x^2}$ ($-r < x < r$, $y > 0$). Show that $\\frac{d^2y}{dx^2} = -\\frac{r^2}{y^3}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate y = (r² - x²)^(1/2) twice",
+              "explanation": "$\\frac{dy}{dx} = -\\frac{x}{y}$. Differentiate implicitly or by quotient rule:",
+              "math": "\\frac{d^2y}{dx^2} = -\\frac{y - x\\frac{dy}{dx}}{y^2} = -\\frac{y + \\frac{x^2}{y}}{y^2} = -\\frac{y^2 + x^2}{y^3} = -\\frac{r^2}{y^3}",
+              "markTag": "[6 marks]"
+            }
+          ],
+          "markscheme": ["Shows $\\frac{dy}{dx} = -\\frac{x}{y}$ and $\\frac{d^2y}{dx^2} = -\\frac{r^2}{y^3}$; [(M1)A1(M1)A1A1A1 AG]"]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that the curvature $k$ is constant for this family of curves.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute dy/dx and d²y/dx² into k(x)",
+              "explanation": "Using $1 + \\left(-\\frac{x}{y}\\right)^2 = \\frac{y^2 + x^2}{y^2} = \\frac{r^2}{y^2}$:",
+              "math": "k(x) = \\frac{r^2 / y^3}{(r^2 / y^2)^{3/2}} = \\frac{r^2 / y^3}{r^3 / y^3} = \\frac{1}{r} \\; (\\text{constant})",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["$k(x) = \\frac{1}{r}$, which is independent of $x$ (constant); [(M1)A1A1A1R1 AG]"]
+        }
+      ]
+    },
+    {
+      "id": "math-may25-p3-tz2-q1",
+      "label": "May 2025 P3 Q1 (TZ2) — Rational Curve Family & Homogeneous ODE",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 28,
+      "source": "IB Math AA HL Paper 3 — May 2025 TZ2 (Q1)",
+      "subtopics": ["rational functions", "partial fractions", "differential equations", "asymptotes"],
+      "context": "Consider the curve given by $y = \\frac{x^3 - 16x}{x^2 + 16}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -10,
+            "yMax": 10,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Sketch odd curve passing through (-4, 0), (0, 0), (4, 0)",
+              "explanation": "Plot on GDC for $-10 \\le x \\le 10$.",
+              "markTag": "[1 mark]",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2025-paper-3/tz2-q1a-curve-answer.svg",
+                  "alt": "Sketch of y = (x^3 - 16x)/(x^2 + 16)",
+                  "caption": "Graph of the curve on [-10, 10] with intercepts (-4, 0), (0, 0), (4, 0)."
+                }
+              ]
+            }
+          ],
+          "markscheme": ["General shape passing through $(0, 0)$; [A1]"]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve x(x² - 16) = 0",
+              "explanation": "Roots at $x = -4, 0, 4$:",
+              "math": "(-4, 0), \\quad (0, 0), \\quad (4, 0)",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$(-4, 0), (0, 0), (4, 0)$; [A1]"]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the local maximum point and the local minimum point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find extrema on GDC",
+              "explanation": "Read coordinates to 3 s.f.:",
+              "math": "\\text{Local max: } (-1.94, 1.20), \\quad \\text{Local min: } (1.94, -1.20)",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["Max $(-1.94, 1.20)$, Min $(1.94, -1.20)$; [A1A1]"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State whether $f(x) = \\frac{x^3 - 16x}{x^2 + 16}$ is odd, even or neither. Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Odd function since f(-x) = -f(x)",
+              "explanation": "$f(-x) = \\frac{-x^3 + 16x}{x^2 + 16} = -f(x)$, so $f$ is **odd**.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["Odd, since $f(-x) = -f(x)$; [A1R1]"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "prompt": "For $f(x) = \\frac{x^3 - Ax}{x^2 + A}$ ($A > 0$), prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate by quotient rule and substitute x = √A",
+              "explanation": "$f'(x) = \\frac{(3x^2 - A)(x^2 + A) - (x^3 - Ax)(2x)}{(x^2 + A)^2} = \\frac{x^4 + 4Ax^2 - A^2}{(x^2 + A)^2}$. At $x = \\sqrt{A}$:",
+              "math": "f'(\\sqrt{A}) = \\frac{A^2 + 4A^2 - A^2}{(2A)^2} = \\frac{4A^2}{4A^2} = 1",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["$f'(\\sqrt{A}) = 1$, independent of $A$; [(M1)A1A1A1 AG]"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "(i) Show $\\frac{x^3 - Ax}{x^2 + A} = x - \\frac{2Ax}{x^2 + A}$. (ii) State the oblique asymptote. (iii) Write down a point where the tangent is parallel to the oblique asymptote.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Divide and read asymptote y = x",
+              "explanation": "(i) $\\frac{x(x^2 + A) - 2Ax}{x^2 + A} = x - \\frac{2Ax}{x^2 + A}$. (ii) Oblique asymptote is $y = x$. (iii) By part (c), $f'(\\sqrt{A}) = 1$, so $(\\sqrt{A}, 0)$ (or $(-\\sqrt{A}, 0)$) has tangent parallel to $y = x$.",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["(i) Algebraic division [M1A1 AG], (ii) $y = x$ [A1], (iii) $(\\sqrt{A}, 0)$ or $(-\\sqrt{A}, 0)$ [A1]"]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "For $x\\frac{dv}{dx} = \\frac{1 - v^2}{v}$? Wait: $\\int \\frac{1}{1 - v^2}\\, dv = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ ($A > 0$) using partial fractions.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Split 1/(1 - v²) into 1/(2(1+v)) + 1/(2(1-v))",
+              "explanation": "Integrate:",
+              "math": "\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["Partial fractions $\\frac{1}{2(1+v)} + \\frac{1}{2(1-v)}$; [(M1)A1(M1)A1A1 AG]"]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that a solution to the original ODE $x^2 - y^2 = \\dots$ may be expressed as $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$?",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Integrate dx/x and substitute v = y/x",
+              "explanation": "From $\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|$:",
+              "math": "x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["$\\ln(x^2) = \\ln\\left|\\frac{A(x+y)}{x-y}\\right| \\implies x^2 = \\left|\\frac{A(x+y)}{x-y}\\right|$; [(M1)A1(M1)A1A1 AG]"]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "prompt": "When $\\frac{A(x+y)}{x-y} > 0$, show that $y = \\frac{x^3 - Ax}{x^2 + A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Solve x²(x - y) = A(x + y) for y",
+              "explanation": "Collect $y$ terms: $x^3 - Ax = (x^2 + A)y$:",
+              "math": "y = \\frac{x^3 - Ax}{x^2 + A}",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["$x^3 - x^2y = Ax + Ay \\implies y = \\frac{x^3 - Ax}{x^2 + A}$; [(A1)M1M1A1 AG]"]
+        }
+      ]
+    },
+    {
+      "id": "math-may25-p3-tz2-q2",
+      "label": "May 2025 P3 Q2 (TZ2) — Spherical Geometry: Bogotá, Moscow & Nairobi",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 27,
+      "source": "IB Math AA HL Paper 3 — May 2025 TZ2 (Q2)",
+      "subtopics": ["vectors", "cross product", "spherical geometry", "bearings"],
+      "context": "Compare distances and bearings between Bogotá, Moscow, and Nairobi on a flat surface versus a spherical Earth of radius $6000\\text{ km}$ (coordinates in thousands of km).",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2025-paper-3/tz2-q2-flat.png",
+          "alt": "Flat surface model of Nairobi, Moscow, and Bogota",
+          "caption": "Flat-surface triangle of Nairobi, Moscow (6000 km N), and Bogotá (12,500 km W)."
+        },
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2025-paper-3/tz2-q2-sphere3.png",
+          "alt": "Spherical coordinate system with North Pole P, Nairobi N, and Moscow M",
+          "caption": "Spherical Earth model with origin O at Earth's centre."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "On the flat surface, find the distance from Bogotá to Moscow.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply Pythagoras' theorem",
+              "explanation": "$\\sqrt{12500^2 + 6000^2}$:",
+              "math": "13\\,865.4\\dots \\approx 13\\,900\\text{ km}",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$13\\,900\\text{ km}$; [(M1)A1]"]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the bearing of Moscow from Bogotá in degrees.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute arctan(12500 / 6000)",
+              "explanation": "Measured clockwise from North:",
+              "math": "\\arctan\\left(\\frac{12500}{6000}\\right) \\approx 064.4^\\circ",
+              "markTag": "[3 marks]"
+            }
+          ],
+          "markscheme": ["$064.4^\\circ$ (or $64.4^\\circ$); [(M1)(M1)A1]"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "With $\\mathbf{p} = (0,0,6)^T$ and $\\mathbf{n} = (0,6,0)^T$: (i) find the angle between $\\mathbf{p}$ and $\\mathbf{n}$; (ii) show arc $PN = 3000\\pi\\text{ km}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Dot product = 0 => 90°, quarter circle = 3000π km",
+              "explanation": "(i) $\\mathbf{p} \\cdot \\mathbf{n} = 0 \\implies 90^\\circ$ ($\\frac{\\pi}{2}$ rad). (ii) $s = 6000 \\cdot \\frac{\\pi}{2} = 3000\\pi\\text{ km}$.",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["(i) $90^\\circ$ [M1A1], (ii) $3000\\pi\\text{ km}$ [(M1)A1 AG]"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "For $\\mathbf{a} = (6,0,0)^T$: (i) find $\\mathbf{a} \\times \\mathbf{p}$; (ii) show that the angle at vertex $A$ in spherical triangle $PNA$ is $90^\\circ$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute a × p = (0, -36, 0)^T and (a × p)·(a × n) = 0",
+              "explanation": "(i) $\\mathbf{a} \\times \\mathbf{p} = (0, -36, 0)^T$. (ii) $\\mathbf{a} \\times \\mathbf{n} = (0, 0, 36)^T$, and their dot product is $0$, so angle at $A$ is $90^\\circ$.",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["(i) $(0, -36, 0)^T$ [(M1)A1], (ii) $(\\mathbf{a}\\times\\mathbf{p})\\cdot(\\mathbf{a}\\times\\mathbf{n}) = 0 \\implies 90^\\circ$ [A1M1A1 AG]"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Moscow $M$ has $\\mathbf{m} = (0, 6\\cos\\theta, 6\\sin\\theta)^T$ and arc $MN = 6000\\text{ km}$. Show that $\\theta = 57.3^\\circ$ (3 s.f.).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use s = r θ => θ = 1 rad",
+              "explanation": "$6\\theta = 6 \\implies \\theta = 1\\text{ rad} = 57.2957\\dots^\\circ \\approx 57.3^\\circ$.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$\\theta = 1\\text{ rad} = 57.2957\\dots^\\circ \\approx 57.3^\\circ$; [(M1)A1 AG]"]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Bogotá $B$ has $\\mathbf{b} = (-6\\sin 120^\\circ, 6\\cos 120^\\circ, 0)^T$. Find the shortest distance from Bogotá to Moscow on the sphere.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find angle BOM via b · m and multiply by 6000 km",
+              "explanation": "$\\cos(\\widehat{BOM}) = \\cos 120^\\circ\\cos 57.3^\\circ \\implies \\widehat{BOM} \\approx 105.673^\\circ = 1.8443\\text{ rad}$.",
+              "math": "\\text{Distance} = 6000 \\times 1.84434 \\approx 11\\,066 \\approx 11\\,100\\text{ km}",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["$11.1$ thousand km (or $11\\,100\\text{ km}$); [(M1)(A1)(A1)(M1)A1]"]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Given $\\mathbf{b} \\times \\mathbf{p} = (36\\cos 120^\\circ, 36\\sin 120^\\circ, 0)^T$, find the spherical bearing from Bogotá to Moscow.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Compute angle between b × m and b × p",
+              "explanation": "Find $\\mathbf{b} \\times \\mathbf{m} \\approx (-15.146, -26.234, 16.845)^T$ and take dot product with $\\mathbf{b} \\times \\mathbf{p}$:",
+              "math": "\\cos\\theta = \\frac{1090.54\\dots}{34.6614 \\times 36} \\implies \\text{Bearing} \\approx 029.1^\\circ",
+              "markTag": "[6 marks]"
+            }
+          ],
+          "markscheme": ["$029.1^\\circ$ (or $29.1^\\circ$); [(M1)(A1)(M1)(A1)(A1)A1]"]
+        }
+      ]
+    },
+    {
+      "id": "math-may25-p3-tz3-q1",
+      "label": "May 2025 P3 Q1 (TZ3) — Self-Composite Linear Functions",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 27,
+      "source": "IB Math AA HL Paper 3 — May 2025 TZ3 (Q1)",
+      "subtopics": ["functions", "composite functions", "proof by induction", "geometric series"],
+      "context": "Consider the linear function $f(x) = mx + c$ ($x, m, c \\in \\mathbb{R}$), and let $f^n$ denote the $n$-th self-composition of $f$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that (i) $f^2(x) = m^2 x + c(1 + m)$ and (ii) $f^3(x) = m^3 x + c(1 + m + m^2)$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compose f(f(x)) and f(f²(x))",
+              "explanation": "$f^2(x) = m(mx + c) + c = m^2x + c(1 + m)$; $f^3(x) = m(m^2x + c(1+m)) + c = m^3x + c(1 + m + m^2)$.",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["Shows $f^2$ and $f^3$ algebraically; [(M1)A1A1(M1)A1A1 AG]"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "(i) Write down $f^4(x)$. (ii) Suggest an expression for $f^n(x)$. (iii) Find $f^n(x)$ when $m = 1$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Generalize pattern and set m = 1",
+              "explanation": "(i) $f^4(x) = m^4x + c(1 + m + m^2 + m^3)$. (ii) $f^n(x) = m^nx + c\\sum_{i=0}^{n-1} m^i$. (iii) For $m = 1$, $f^n(x) = x + nc$.",
+              "markTag": "[6 marks]"
+            }
+          ],
+          "markscheme": ["(i) $m^4x + c(1+m+m^2+m^3)$ [A1], (ii) $m^nx + c(1+\\dots+m^{n-1})$ [A1A1], (iii) $x + nc$ [(M1)(A1)A1]"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "prompt": "For $m \\neq 1$, use mathematical induction to prove that $f^n(x) = m^n x + c\\left(\\frac{1 - m^n}{1 - m}\\right)$ for $n \\in \\mathbb{Z}^+$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Base case n = 1, inductive hypothesis, and step n = k + 1",
+              "explanation": "For $n=1$: $mx + c\\frac{1-m}{1-m} = mx + c$. Assume true for $n = k$; then $f^{k+1}(x) = m\\left(m^kx + c\\frac{1-m^k}{1-m}\\right) + c$:",
+              "math": "f^{k+1}(x) = m^{k+1}x + c\\left(\\frac{m - m^{k+1} + 1 - m}{1 - m}\\right) = m^{k+1}x + c\\left(\\frac{1 - m^{k+1}}{1 - m}\\right)",
+              "markTag": "[8 marks]"
+            }
+          ],
+          "markscheme": ["Full induction proof ($n=1$, assume $n=k$, prove $n=k+1$, conclude); [R1M1(M1)A1(M1)A1A1R1]"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "For $-1 < m < 1$, as $n \\to \\infty$, $y = f^n(x)$ approaches a straight line $L$. Determine the equation of $L$ in terms of $c$ and $m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Take limit m^n -> 0 as n -> ∞",
+              "explanation": "Since $|m| < 1$, $\\lim_{n\\to\\infty} m^n = 0$:",
+              "math": "y = \\frac{c}{1 - m}",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["$y = \\frac{c}{1 - m}$; [(M1)(A1)A1A1]"]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "For $m = -1$: (i) show $f^n(x) = -x + c$ when $n$ is odd; (ii) find $f^n(x)$ when $n$ is even.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Evaluate (-1)^n for odd and even n",
+              "explanation": "(i) For $n$ odd, $(-1)^n = -1$, so $f^n(x) = -x + c\\frac{1 - (-1)}{2} = -x + c$. (ii) For $n$ even, $(-1)^n = 1$, so $f^n(x) = x$.",
+              "markTag": "[4 marks]"
+            }
+          ],
+          "markscheme": ["(i) $(-1)^n = -1 \\implies -x + c$ [A1R1 AG], (ii) $f^n(x) = x$ [(M1)A1]"]
+        }
+      ]
+    },
+    {
+      "id": "math-may25-p3-tz3-q2",
+      "label": "May 2025 P3 Q2 (TZ3) — Open-Topped Box Integer Optimization",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 28,
+      "source": "IB Math AA HL Paper 3 — May 2025 TZ3 (Q2)",
+      "subtopics": ["optimization", "differentiation", "number theory", "algebra"],
+      "context": "Squares of side $x\\text{ cm}$ ($0 \\le x \\le \\frac{a}{2}$) are cut from an $a \\times b$ cardboard sheet ($a < b$) and folded into an open-topped box of volume $V = x(a - 2x)(b - 2x)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2025-paper-3/tz3-q2-box.png",
+          "alt": "Cardboard sheet a by b with square corners of side x cut out to form an open box",
+          "caption": "Open-topped box formed by cutting x × x corners from an a × b sheet."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $V$ when (i) $x = 0$ and (ii) $x = \\frac{a}{2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Both give V = 0",
+              "explanation": "At $x = 0$ and $x = \\frac{a}{2}$, a factor of $V$ is $0$, so $V = 0$ in both cases.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["(i) $0$, (ii) $0$; [A1A1]"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $V = 4x^3 - 2(a + b)x^2 + abx$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand x(a - 2x)(b - 2x)",
+              "explanation": "Multiply out brackets:",
+              "math": "V = x(ab - 2(a + b)x + 4x^2) = 4x^3 - 2(a + b)x^2 + abx",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["Expands brackets cleanly; [(M1)A1 AG]"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the only solutions of $\\frac{dV}{dx} = 0$ are $x = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate and apply quadratic formula",
+              "explanation": "$\\frac{dV}{dx} = 12x^2 - 4(a + b)x + ab = 0$:",
+              "math": "x = \\frac{4(a + b) \\pm \\sqrt{16(a+b)^2 - 48ab}}{24} = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}",
+              "markTag": "[6 marks]"
+            }
+          ],
+          "markscheme": ["$\\frac{dV}{dx} = 12x^2 - 4(a+b)x + ab = 0$ + quadratic formula; [(M1)A1(M1)(A1)(M1)A1 AG]"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Let $x_m = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$. Use $\\frac{d^2V}{dx^2}$ to show that there is a local maximum of $V$ at $x = x_m$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Evaluate V''(x_m) < 0",
+              "explanation": "$\\frac{d^2V}{dx^2} = 24x - 4(a + b)$. Substituting $x_m$:",
+              "math": "\\left.\\frac{d^2V}{dx^2}\\right|_{x=x_m} = -4\\sqrt{a^2 - ab + b^2} < 0",
+              "markTag": "[5 marks]"
+            }
+          ],
+          "markscheme": ["$V''(x_m) = -4\\sqrt{a^2 - ab + b^2} < 0$; [(M1)A1R1(M1)A1 AG]"]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Explain",
+          "prompt": "Use your answers to parts (a) and (d) to explain why $x_m$ will give the maximum volume $V_m$ of the box.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Global max on [0, a/2]",
+              "explanation": "Since $V = 0$ at both endpoints $x = 0$ and $x = a/2$, and $V(x_m) > 0$ at the only interior stationary point, $x_m$ gives the global maximum.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$V = 0$ at both endpoints and $V(x_m) > 0$ at the unique interior local max; [R1 AG]"]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "prompt": "Consider $a = 2st - s^2$ and $b = t^2 - s^2$ ($s, t \\in \\mathbb{Z}^+$). Given $a < b$, show that $t > 2s$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve 2st - s² < t² - s²",
+              "explanation": "Cancel $-s^2$ and divide by $t > 0$: $2s < t$, i.e., $t > 2s$.",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": ["$2st < t^2 \\implies t > 2s$ since $t > 0$; [A1R1 AG]"]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "prompt": "Using $a^2 - ab + b^2 = (s^2 - st + t^2)^2$, show that $x_m = \\frac{s(t - s)}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute a, b, and √(a² - ab + b²) into x_m",
+              "explanation": "Since $t > 2s$, $s^2 - st + t^2 > 0$:",
+              "math": "x_m = \\frac{(2st - 2s^2 + t^2) - (s^2 - st + t^2)}{6} = \\frac{3st - 3s^2}{6} = \\frac{s(t - s)}{2}",
+              "markTag": "[3 marks]"
+            }
+          ],
+          "markscheme": ["Substitutes and simplifies to $\\frac{s(t-s)}{2}$; [(M1)A1A1 AG]"]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "prompt": "(i) Explain why $s$ being even implies $V_m$ is an integer. (ii) State another parity condition on $s$ and $t$ so both $x_m$ and $V_m$ are integers. (iii) Find an integer value of $x_m$ and corresponding $V_m$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Parity of s(t - s)/2 and example (s=1, t=3)",
+              "explanation": "(i) If $s$ is even, $x_m$ is an integer, so $V_m = x_m(a - 2x_m)(b - 2x_m)$ is a product of integers. (ii) Both $s$ odd and $t$ odd (so $t - s$ is even). (iii) Taking $s = 1, t = 3$ ($t > 2s$): $a = 5, b = 8, x_m = 1, V_m = 1(3)(6) = 18$.",
+              "markTag": "[7 marks]"
+            }
+          ],
+          "markscheme": ["(i) $x_m \\in \\mathbb{Z}$ [R1R1], (ii) $s$ odd and $t$ odd [A1], (iii) e.g. $x_m = 1, V_m = 18$ [(M1)A1(A1)A1]"]
+        }
+      ]
+    }
+  ]
+}

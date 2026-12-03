@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" role="img" aria-label="Graph 1 showing density vs temperature for a typical substance and Graph 2 showing density vs temperature for water peaking at 4 degrees Celsius">
+  <style>
+    .axis { stroke: currentColor; stroke-width: 1.8; fill: none; }
+    .curve1 { stroke: #2563eb; stroke-width: 2.5; fill: none; }
+    .curve2 { stroke: #0284c7; stroke-width: 2.5; fill: none; }
+    .dash { stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.2; stroke-dasharray: 3,3; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 600; }
+    .sub { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; }
+  </style>
+  <!-- Graph 1: Typical substance -->
+  <g transform="translate(20, 15)">
+    <text class="lbl" x="105" y="14" text-anchor="middle">Graph 1 (Typical Substance)</text>
+    <polyline class="axis" points="40,25 40,165 200,165" />
+    <!-- Solid (high density, gently decreasing) -> drop at T_m -> Liquid (lower density) -->
+    <polyline class="curve1" points="45,45 110,55 110,115 185,135" />
+    <line class="dash" x1="110" y1="115" x2="110" y2="165" />
+    <text class="sub" x="78" y="42" text-anchor="middle">Solid</text>
+    <text class="sub" x="155" y="118" text-anchor="middle">Liquid</text>
+    <text class="sub" x="110" y="180" text-anchor="middle">T_m</text>
+    <text class="sub" x="18" y="95" text-anchor="middle" transform="rotate(-90 18 95)">Density ρ</text>
+    <text class="sub" x="120" y="196" text-anchor="middle">Temperature</text>
+  </g>
+  <!-- Graph 2: Water -->
+  <g transform="translate(245, 15)">
+    <text class="lbl" x="105" y="14" text-anchor="middle">Graph 2 (Water)</text>
+    <polyline class="axis" points="40,25 40,165 200,165" />
+    <!-- Ice (<0 C, lower density) -> jump up at 0 C -> peak at 4 C -> gentle decrease -->
+    <polyline class="curve2" points="45,118 95,122 95,62" />
+    <path class="curve2" d="M 95,62 Q 112,42 125,44 Q 155,50 190,82" />
+    <line class="dash" x1="95" y1="122" x2="95" y2="165" />
+    <line class="dash" x1="118" y1="43" x2="118" y2="165" />
+    <text class="sub" x="70" y="110" text-anchor="middle">Ice</text>
+    <text class="sub" x="160" y="48" text-anchor="middle">Water</text>
+    <text class="sub" x="95" y="180" text-anchor="middle">0°C</text>
+    <text class="sub" x="122" y="180" text-anchor="middle">4°C</text>
+    <text class="sub" x="18" y="95" text-anchor="middle" transform="rotate(-90 18 95)">Density ρ</text>
+    <text class="sub" x="120" y="196" text-anchor="middle">Temperature</text>
+  </g>
+</svg>

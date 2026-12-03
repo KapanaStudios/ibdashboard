@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB Past Papers — Step-by-Step Practice</title>
+  <link rel="stylesheet" href="/past-papers/viewer.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="icon-btn" title="All Classes & Daily Calendar">⌂ Hub</a>
+        <a href="#" id="btn-class-home" class="icon-btn" title="Back to Class Library">← Class</a>
+        <select id="class-select" class="top-select" aria-label="Select Class"></select>
+        <span id="mode-pill" class="mode-pill" style="display:none;"></span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="icon-btn accent-btn" id="btn-random-top" title="Open a random practice question">🎲 Random Question</button>
+        <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">🌙 Dark</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="question-rail" aria-label="Past Paper Questions">
+        <div class="rail-filters">
+          <div class="rail-header-row">
+            <span class="rail-heading">Question Bank</span>
+            <span class="rail-progress" id="rail-progress">0 / 0 solved</span>
+          </div>
+          <select id="filter-topic" class="filter-select" aria-label="Filter by Topic">
+            <option value="">All Topics</option>
+          </select>
+          <div class="filter-pills type-pills" id="filter-type" role="group" aria-label="Filter by Paper Format">
+            <button type="button" class="f-pill active" data-type="all">All Papers</button>
+            <button type="button" class="f-pill" data-type="structured">Paper 2</button>
+            <button type="button" class="f-pill" data-type="mcq">Paper 1 (MCQ)</button>
+          </div>
+          <div class="filter-pills" id="filter-diff" role="group" aria-label="Filter by Difficulty">
+            <button type="button" class="f-pill active" data-diff="all">All</button>
+            <button type="button" class="f-pill" data-diff="easy">Easy</button>
+            <button type="button" class="f-pill" data-diff="medium">Medium</button>
+            <button type="button" class="f-pill" data-diff="hard">Hard</button>
+          </div>
+          <div class="filter-row-2">
+            <select id="filter-status" class="filter-select compact" aria-label="Filter by Status">
+              <option value="all">All Status</option>
+              <option value="unsolved">Unsolved Only</option>
+              <option value="solved">Solved Only</option>
+            </select>
+            <input type="search" id="filter-search" class="filter-input" placeholder="Search..." aria-label="Search questions" />
+          </div>
+          <div class="tag-filter-row">
+            <input type="search" id="filter-tag" class="filter-input" list="tag-suggestions" placeholder="Filter by tag (e.g. circular motion)..." aria-label="Filter by tag" />
+            <datalist id="tag-suggestions"></datalist>
+          </div>
+          <button type="button" class="archive-toggle-btn" id="btn-toggle-archived" style="display:none;" aria-pressed="false">
+            <span id="archive-toggle-label">📦 Show Archived Secondary (0)</span>
+          </button>
+        </div>
+        <div class="rail-list" id="rail-list">
+          <div class="rail-empty">Loading questions...</div>
+        </div>
+      </aside>
+
+      <main class="stage-wrap">
+        <div id="daily-banner" class="daily-banner" style="display:none;"></div>
+        <div class="stage-scroll" id="stage-scroll">
+          <article class="question-card" id="question-stage">
+            <div class="empty-state">Loading past paper bank...</div>
+          </article>
+        </div>
+
+        <footer class="bottombar">
+          <button type="button" class="btn" id="btn-prev">← Previous</button>
+          <div class="bottom-center">
+            <button type="button" class="btn btn-solve" id="btn-toggle-solved">✓ Mark Question as Solved</button>
+            <span class="q-counter" id="q-counter">0 / 0</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-next">Next →</button>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Images/Graphs -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+      <div id="lightbox-content"></div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="/past-papers/math-renderer.js"></script>
+  <script src="/past-papers/viewer.js"></script>
+</body>
+</html>

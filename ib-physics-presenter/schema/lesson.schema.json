@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IB Physics HL Interactive Lesson Schema",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "topicGraph", "learningGoals", "dataBooklet", "slides"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["id", "title", "theme", "topicCode", "topicTitle", "lessonNumber", "level"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "theme": { "type": "string", "description": "IB Physics Theme letter and name, e.g. 'Theme E: Nuclear and Quantum Physics'" },
+        "topicCode": { "type": "string", "description": "Syllabus subtopic code, e.g. 'E.5'" },
+        "topicTitle": { "type": "string", "description": "Subtopic title, e.g. 'Fusion and Stars'" },
+        "lessonNumber": { "type": "integer" },
+        "level": { "type": "string", "enum": ["HL", "SL+HL", "SL"] },
+        "estimatedMinutes": { "type": "integer" },
+        "sourcePdf": { "type": "string" }
+      }
+    },
+    "topicGraph": {
+      "type": "object",
+      "required": ["concepts", "prerequisites"],
+      "properties": {
+        "concepts": { "type": "array", "items": { "type": "string" } },
+        "prerequisites": { "type": "array", "items": { "type": "string" } },
+        "nextTopics": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "learningGoals": {
+      "type": "object",
+      "required": ["goal", "successCriteria"],
+      "properties": {
+        "goal": { "type": "string" },
+        "successCriteria": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dataBooklet": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "label", "formula"],
+        "properties": {
+          "category": { "type": "string" },
+          "label": { "type": "string" },
+          "formula": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "phase", "source", "slideType", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "phase": { "type": "string", "enum": ["learn", "check", "solidify"] },
+          "source": { "type": "string", "enum": ["pdf", "generated-hl", "teacher-note"] },
+          "sourceLabel": { "type": "string" },
+          "slideType": {
+            "type": "string",
+            "enum": [
+              "hero",
+              "concept",
+              "worked-example",
+              "question-mcq",
+              "question-structured",
+              "question-group",
+              "synthesis-table",
+              "summary"
+            ]
+          },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "timerMinutes": { "type": "integer" },
+          "teacherScript": {
+            "type": "object",
+            "properties": {
+              "talkingPoints": { "type": "array", "items": { "type": "string" } },
+              "differentiation": { "type": "string" },
+              "misconceptionAlert": { "type": "string" }
+            }
+          },
+          "content": { "type": "object" }
+        }
+      }
+    }
+  }
+}

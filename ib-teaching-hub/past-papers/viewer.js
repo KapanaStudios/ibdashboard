@@ -1,0 +1,1534 @@
+/**
+ * IB Past Paper Practice Viewer — Core Interactive Controller
+ */
+(function () {
+  const M = window.PhysicsMath;
+
+  const COMMAND_TERMS = {
+    State: 'Give a specific name, value or other brief answer without explanation or calculation.',
+    Give: 'Provide a concise, specific answer without extended explanation.',
+    Write: 'Present the required formula, equation, or expression clearly.',
+    Calculate: 'Obtain a numerical answer showing the relevant stages in the working.',
+    Determine: 'Obtain the only possible answer, showing working from given data or graphs.',
+    Explain: 'Give a detailed account including reasons or causes (cause → effect).',
+    Describe: 'Give a detailed account of what happens or what is observed.',
+    Deduce: 'Reach a conclusion from the information given.',
+    Predict: 'Give an expected result based on established theory or trends.',
+    'Predict and explain': 'Give the expected result and explain the chemical/physical reasoning behind it.',
+    'State and explain': 'Give a concise statement followed by a detailed cause-and-effect explanation.',
+    Suggest: 'Propose a solution, hypothesis or other possible answer.',
+    Outline: 'Give a brief account or summary.',
+    Sketch: 'Represent by means of a diagram or graph showing key features and trends.',
+    Justify: 'Give valid reasons or evidence to support an answer or conclusion.',
+    Comment: 'Give a judgment based on a given statement or numerical result.'
+  };
+
+  function localDateISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  // Theme sync with Hub
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
+  function applyTheme(t) {
+    theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('ib-hub-theme', t);
+    const btn = document.getElementById('btn-theme');
+    if (btn) btn.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+  }
+  applyTheme(theme);
+
+  const svgCache = new Map();
+
+  const state = {
+    today: localDateISO(),
+    classSlug: '',
+    classInfo: null,
+    allClasses: [],
+    topics: [],
+    questions: [],
+    progress: null,
+    activeQuestionId: '',
+    mode: 'bank', // 'bank' | 'daily' | 'random'
+    dailyDate: '',
+    filters: {
+      topic: '',
+      type: 'all',
+      paper: 'all',
+      section: '',
+      difficulty: 'all',
+      status: 'all',
+      search: '',
+      tag: '',
+      showArchived: false
+    },
+    scratchpads: {},
+    mcqAnswers: {},
+    drawings: {}
+  };
+
+  function loadLocalScratchpads() {
+    try {
+      state.scratchpads = JSON.parse(localStorage.getItem('ib-pp-scratchpads') || '{}');
+    } catch {
+      state.scratchpads = {};
+    }
+    try {
+      state.mcqAnswers = JSON.parse(localStorage.getItem('ib-pp-mcq-answers') || '{}');
+    } catch {
+      state.mcqAnswers = {};
+    }
+    try {
+      state.drawings = JSON.parse(localStorage.getItem('ib-pp-drawings') || '{}');
+    } catch {
+      state.drawings = {};
+    }
+  }
+  function saveDrawing(key, items) {
+    if (!items || !items.length) {
+      delete state.drawings[key];
+    } else {
+      state.drawings[key] = items;
+    }
+    try {
+      localStorage.setItem('ib-pp-drawings', JSON.stringify(state.drawings));
+    } catch {}
+  }
+  function saveScratchpad(key, val) {
+    state.scratchpads[key] = val;
+    try {
+      localStorage.setItem('ib-pp-scratchpads', JSON.stringify(state.scratchpads));
+    } catch {}
+  }
+  function saveMcqAnswer(key, entry) {
+    if (entry === null) {
+      delete state.mcqAnswers[key];
+    } else {
+      state.mcqAnswers[key] = entry;
+    }
+    try {
+      localStorage.setItem('ib-pp-mcq-answers', JSON.stringify(state.mcqAnswers));
+    } catch {}
+  }
+
+  function isSolved(slug, qid) {
+    const map = (state.progress && state.progress.solvedQuestions && state.progress.solvedQuestions[slug]) || {};
+    return Boolean(map[qid]);
+  }
+
+  function getTodayDailyId(slug) {
+    const cards = (state.progress && state.progress.dailyCards) || [];
+    const card = cards.find((c) => c.classSlug === slug);
+    return card && card.dailyQuestion ? card.dailyQuestion.id : null;
+  }
+
+  function isTodayDailyCompleted(slug) {
+    const cards = (state.progress && state.progress.dailyCards) || [];
+    const card = cards.find((c) => c.classSlug === slug);
+    return Boolean(card && card.completedToday);
+  }
+
+  function matchesCoreFilters(q) {
+    if (state.filters.topic && q.topicCode !== state.filters.topic) return false;
+    const qtype = q.questionType || 'structured';
+    if (state.classInfo && state.classInfo.layout === 'math-dual') {
+      const qpaper = q.paper || 'paper2';
+      if (state.filters.paper !== 'all' && qpaper !== state.filters.paper) return false;
+      if (state.filters.section && (q.section || 'past-paper') !== state.filters.section) return false;
+    } else {
+      if (state.filters.type !== 'all' && qtype !== state.filters.type) return false;
+    }
+    if (state.filters.difficulty !== 'all' && q.difficulty !== state.filters.difficulty) return false;
+    const solved = isSolved(state.classSlug, q.id);
+    if (state.filters.status === 'solved' && !solved) return false;
+    if (state.filters.status === 'unsolved' && solved) return false;
+    if (state.filters.tag) {
+      const tNeedle = state.filters.tag.toLowerCase();
+      const tags = (q.subtopics || []).map((s) => String(s).toLowerCase());
+      if (!tags.some((t) => t.includes(tNeedle))) return false;
+    }
+    if (state.filters.search) {
+      const needle = state.filters.search.toLowerCase();
+      const hay = `${q.label} ${q.topicCode} ${q.topicTitle} ${qtype} ${(q.subtopics || []).join(' ')} ${q.context || ''} ${q.source || ''}`.toLowerCase();
+      if (!hay.includes(needle)) return false;
+    }
+    return true;
+  }
+
+  function getFilteredQuestions() {
+    const matched = state.questions.filter((q) => {
+      if (q.archived && !state.filters.showArchived) return false;
+      return matchesCoreFilters(q);
+    });
+    // Ensure active (official past papers) always come before archived secondary ones
+    return matched.sort((a, b) => (a.archived ? 1 : 0) - (b.archived ? 1 : 0));
+  }
+
+  function getHiddenArchivedCount() {
+    if (state.filters.showArchived) return 0;
+    return state.questions.filter((q) => q.archived && matchesCoreFilters(q)).length;
+  }
+
+  function updateUrl() {
+    const params = new URLSearchParams();
+    if (state.classSlug) params.set('class', state.classSlug);
+    if (state.filters.topic) params.set('topic', state.filters.topic);
+    if (state.filters.type && state.filters.type !== 'all') params.set('type', state.filters.type);
+    if (state.filters.paper && state.filters.paper !== 'all') params.set('paper', state.filters.paper);
+    if (state.filters.section) params.set('section', state.filters.section);
+    if (state.filters.tag) params.set('tag', state.filters.tag);
+    if (state.activeQuestionId) params.set('q', state.activeQuestionId);
+    if (state.mode && state.mode !== 'bank') params.set('mode', state.mode);
+    if (state.mode === 'daily' && state.dailyDate) params.set('date', state.dailyDate);
+    const nextUrl = `/past-papers/?${params.toString()}`;
+    window.history.replaceState(null, '', nextUrl);
+  }
+
+  function getQuestionFormatBadge(q) {
+    if (state.classInfo && state.classInfo.layout === 'math-dual') {
+      const p = q.paper || 'paper2';
+      if (p === 'paper1') return { cls: 'mcq-tag', shortLabel: 'P1', longLabel: 'Paper 1 · Non-Calc' };
+      if (p === 'paper2') return { cls: 'p2-tag', shortLabel: 'P2', longLabel: 'Paper 2 · GDC' };
+      if (p === 'paper3') return { cls: 'daily-tag', shortLabel: 'P3', longLabel: 'Paper 3 · HL' };
+      return { cls: 'p2-tag', shortLabel: 'Topic', longLabel: 'Topic Practice' };
+    }
+    const isMcq = q.questionType === 'mcq';
+    return isMcq
+      ? { cls: 'mcq-tag', shortLabel: 'P1 MCQ', longLabel: 'Paper 1 · MCQ' }
+      : { cls: 'p2-tag', shortLabel: 'P2', longLabel: 'Paper 2 · Structured' };
+  }
+
+  function renderTableHtml(table) {
+    if (!table || !table.headers) return '';
+    const head = table.headers.map((h) => `<th>${M.formatRichText(h)}</th>`).join('');
+    const rows = (table.rows || [])
+      .map((r) => `<tr>${r.map((c) => `<td>${M.formatRichText(c)}</td>`).join('')}</tr>`)
+      .join('');
+    return `<table class="rules-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function renderMediaHtml(mediaList, assetBase) {
+    if (!mediaList || !mediaList.length) return '';
+    return `<div class="media-gallery">${mediaList
+      .map((item) => {
+        const url = item.src.startsWith('/') ? item.src : `${assetBase}${item.src}`;
+        const isSvg = url.toLowerCase().endsWith('.svg');
+        const cap = item.caption ? `<figcaption class="media-caption">${M.escapeHtml(item.caption)}</figcaption>` : '';
+        if (isSvg) {
+          return `
+            <figure class="media-figure" data-zoom-src="${M.escapeHtml(url)}" data-zoom-svg="1" data-zoom-cap="${M.escapeHtml(item.caption || item.alt || '')}">
+              <div class="media-svg-wrap" data-svg-src="${M.escapeHtml(url)}">Loading diagram...</div>
+              ${cap}
+            </figure>
+          `;
+        }
+        return `
+          <figure class="media-figure" data-zoom-src="${M.escapeHtml(url)}" data-zoom-svg="0" data-zoom-cap="${M.escapeHtml(item.caption || item.alt || '')}">
+            <img src="${M.escapeHtml(url)}" alt="${M.escapeHtml(item.alt || 'Diagram')}" loading="lazy" />
+            ${cap}
+          </figure>
+        `;
+      })
+      .join('')}</div>`;
+  }
+
+  async function hydrateInlineSvgs(container) {
+    const slots = container.querySelectorAll('[data-svg-src]');
+    await Promise.all(
+      Array.from(slots).map(async (slot) => {
+        const url = slot.dataset.svgSrc;
+        try {
+          if (!svgCache.has(url)) {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            svgCache.set(url, await res.text());
+          }
+          slot.innerHTML = svgCache.get(url);
+        } catch (err) {
+          slot.innerHTML = `<span style="color:var(--danger);font-size:12px;">Could not load diagram (${M.escapeHtml(url)})</span>`;
+        }
+      })
+    );
+  }
+
+  function renderDailyBanner() {
+    const banner = document.getElementById('daily-banner');
+    const pill = document.getElementById('mode-pill');
+    const q = state.questions.find((x) => x.id === state.activeQuestionId);
+    const dailyId = getTodayDailyId(state.classSlug);
+    const isTodayDailyQ = q && dailyId && q.id === dailyId;
+
+    if (state.mode === 'daily' || isTodayDailyQ) {
+      const done = isTodayDailyCompleted(state.classSlug);
+      const dayChecked = Boolean(state.progress && state.progress.todayChecked);
+      pill.style.display = 'inline-flex';
+      pill.className = 'mode-pill daily';
+      pill.textContent = `📅 Daily Challenge · ${state.dailyDate || state.today}`;
+
+      banner.style.display = 'flex';
+      banner.className = `daily-banner${done ? ' done' : ''}`;
+      if (done) {
+        banner.innerHTML = `
+          <div>
+            <strong>✓ Today's ${M.escapeHtml(state.classInfo.name)} daily question is complete!</strong>
+            ${dayChecked ? ' All active daily challenges finished — today is checked off on your Hub Calendar.' : ' Finish your remaining class daily on the Hub to check off today.'}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a href="/" class="btn btn-primary" style="text-decoration:none;">View Calendar on Hub →</a>
+            <button type="button" class="btn" id="banner-random-btn">🎲 Try a Random Question</button>
+          </div>
+        `;
+      } else {
+        banner.innerHTML = `
+          <div>
+            <strong>📅 Today's Pinned Daily Question (${M.escapeHtml(state.classInfo.name)}):</strong>
+            Work through the sub-parts below, then click <strong>Mark Question as Solved</strong> at the bottom to check off your calendar.
+          </div>
+          <a href="/" class="btn" style="text-decoration:none;">Back to Hub</a>
+        `;
+      }
+      const randBtn = document.getElementById('banner-random-btn');
+      if (randBtn) randBtn.addEventListener('click', openRandomQuestion);
+    } else if (state.mode === 'random') {
+      pill.style.display = 'inline-flex';
+      pill.className = 'mode-pill random';
+      pill.textContent = '🎲 Random Practice';
+      banner.style.display = 'flex';
+      banner.className = 'daily-banner';
+      banner.innerHTML = `
+        <div>
+          <strong>🎲 Random Practice Mode:</strong> Marking this solved updates your overall ${M.escapeHtml(state.classInfo.name)} progress.
+          ${dailyId && !isTodayDailyCompleted(state.classSlug) ? ' To check off today on the calendar, finish today\'s pinned Daily Question.' : ''}
+        </div>
+        ${
+          dailyId && !isTodayDailyCompleted(state.classSlug)
+            ? `<button type="button" class="btn btn-primary" id="banner-goto-daily">Go to Today's Daily →</button>`
+            : ''
+        }
+      `;
+      const gotoBtn = document.getElementById('banner-goto-daily');
+      if (gotoBtn) {
+        gotoBtn.addEventListener('click', () => {
+          state.mode = 'daily';
+          state.dailyDate = state.today;
+          state.filters.topic = '';
+          state.filters.type = 'all';
+          state.filters.difficulty = 'all';
+          state.filters.status = 'all';
+          state.filters.search = '';
+          syncFilterControls();
+          selectQuestion(dailyId);
+        });
+      }
+    } else {
+      pill.style.display = 'none';
+      banner.style.display = 'none';
+    }
+  }
+
+  function renderRail() {
+    const list = getFilteredQuestions();
+    const hiddenArchived = getHiddenArchivedCount();
+    const rail = document.getElementById('rail-list');
+    const activeAll = state.questions.filter((q) => !q.archived);
+    const total = activeAll.length || state.questions.length;
+    const solvedCount = (activeAll.length ? activeAll : state.questions).filter((q) => isSolved(state.classSlug, q.id)).length;
+    document.getElementById('rail-progress').textContent = `${solvedCount} / ${total} solved`;
+
+    const totalArchivedInClass = state.questions.filter((q) => q.archived).length;
+    const archBtn = document.getElementById('btn-toggle-archived');
+    const archLbl = document.getElementById('archive-toggle-label');
+    if (archBtn && archLbl) {
+      if (totalArchivedInClass > 0) {
+        archBtn.style.display = 'block';
+        archBtn.classList.toggle('active', state.filters.showArchived);
+        archBtn.setAttribute('aria-pressed', state.filters.showArchived ? 'true' : 'false');
+        archLbl.textContent = state.filters.showArchived
+          ? `📦 Showing Archived Secondary (${totalArchivedInClass}) — Hide`
+          : `📦 Show Archived Secondary (${totalArchivedInClass})`;
+      } else {
+        archBtn.style.display = 'none';
+      }
+    }
+
+    if (!list.length) {
+      rail.innerHTML = `<div class="rail-empty">No questions match these filters.</div>` +
+        (hiddenArchived > 0
+          ? `<button type="button" class="rail-archive-hint" id="rail-show-archived-btn">📦 ${hiddenArchived} archived secondary ${hiddenArchived === 1 ? 'question matches' : 'questions match'} — Click to show</button>`
+          : '');
+      const hintBtn = document.getElementById('rail-show-archived-btn');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', () => {
+          state.filters.showArchived = true;
+          syncFilterControls();
+          renderRail();
+          renderStage();
+        });
+      }
+      return;
+    }
+
+    const dailyId = getTodayDailyId(state.classSlug);
+    const archivedInList = list.filter((q) => q.archived).length;
+    let dividerInserted = false;
+    let html = '';
+
+    list.forEach((q) => {
+      if (q.archived && !dividerInserted) {
+        dividerInserted = true;
+        html += `<div class="rail-divider"><span>📦 Archived · Secondary Practice</span><span>${archivedInList}</span></div>`;
+      }
+      const active = q.id === state.activeQuestionId;
+      const solved = isSolved(state.classSlug, q.id);
+      const isDaily = q.id === dailyId;
+      const fmt = getQuestionFormatBadge(q);
+      html += `
+        <button type="button" class="rail-item ${active ? 'active' : ''} ${q.archived ? 'is-archived' : ''}" data-qid="${M.escapeHtml(q.id)}">
+          <span class="rail-check ${solved ? 'solved' : ''}">${solved ? '✓' : ''}</span>
+          <span class="rail-meta">
+            <span class="rail-title">${M.escapeHtml(q.label)}</span>
+            <span class="rail-sub">
+              <span class="diff-badge ${fmt.cls}">${fmt.shortLabel}</span>
+              <span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>
+              ${q.archived ? '<span class="diff-badge archived-tag">Archived</span>' : ''}
+              <span>${M.escapeHtml(q.topicCode)}</span>
+              <span>· ${q.totalMarks}m</span>
+              ${isDaily ? '<span class="diff-badge daily-tag">Daily</span>' : ''}
+            </span>
+          </span>
+        </button>
+      `;
+    });
+
+    if (hiddenArchived > 0) {
+      html += `<button type="button" class="rail-archive-hint" id="rail-show-archived-btn">📦 ${hiddenArchived} archived secondary ${hiddenArchived === 1 ? 'question' : 'questions'} hidden — Click to show</button>`;
+    }
+
+    rail.innerHTML = html;
+
+    const hintBtn = document.getElementById('rail-show-archived-btn');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', () => {
+        state.filters.showArchived = true;
+        syncFilterControls();
+        renderRail();
+        renderStage();
+      });
+    }
+
+    rail.querySelectorAll('.rail-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextId = btn.dataset.qid;
+        if (nextId === getTodayDailyId(state.classSlug)) {
+          state.mode = 'daily';
+          state.dailyDate = state.today;
+        } else {
+          state.mode = 'bank';
+        }
+        selectQuestion(nextId);
+      });
+    });
+  }
+
+  function renderMcqHtml(padKey, part) {
+    if (!part.options || !part.options.length) return '';
+    const saved = state.mcqAnswers[padKey] || null;
+    const chosen = saved ? saved.choice : '';
+    const checked = Boolean(saved && saved.checked);
+    const correctKey = String(part.correctOption || '').trim().toUpperCase();
+
+    const optsHtml = part.options
+      .map((opt) => {
+        const key = String(opt.key || '').trim().toUpperCase();
+        let cls = 'mcq-option';
+        if (checked) {
+          if (key === correctKey) cls += ' correct';
+          else if (key === chosen && key !== correctKey) cls += ' wrong';
+        } else if (key === chosen) {
+          cls += ' selected';
+        }
+        return `
+          <button type="button" class="${cls}" data-mcq-choice="${M.escapeHtml(key)}" ${checked ? 'disabled' : ''}>
+            <span class="mcq-key">${M.escapeHtml(key)}</span>
+            <span class="mcq-opt-body">${M.formatRichText(opt.text)}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    let fbCls = 'mcq-feedback';
+    let fbText = '';
+    if (checked && chosen) {
+      if (chosen === correctKey) {
+        fbCls += ' show ok';
+        fbText = `✓ Correct! Option ${correctKey} is right.`;
+      } else {
+        fbCls += ' show bad';
+        fbText = `✗ You selected ${chosen} — the correct answer is ${correctKey}. Reveal the steps below to see why.`;
+      }
+    }
+
+    return `
+      <div class="mcq-box" data-mcq-box data-mcq-key="${M.escapeHtml(padKey)}" data-mcq-correct="${M.escapeHtml(correctKey)}">
+        <div class="mcq-options">${optsHtml}</div>
+        <div class="mcq-actions">
+          <button type="button" class="btn btn-primary" data-mcq-check ${!chosen || checked ? 'disabled' : ''}>Check Answer</button>
+          <button type="button" class="btn" data-mcq-reset ${!chosen ? 'disabled' : ''}>Reset Choice</button>
+          <span class="${fbCls}" data-mcq-feedback>${M.escapeHtml(fbText)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function resolveDrawConfig(part) {
+    if (part.drawCanvas && typeof part.drawCanvas === 'object') {
+      return {
+        mode: part.drawCanvas.mode || 'graph',
+        xLabel: part.drawCanvas.xLabel || 'x',
+        yLabel: part.drawCanvas.yLabel || 'y',
+        xMin: part.drawCanvas.xMin ?? -5,
+        xMax: part.drawCanvas.xMax ?? 5,
+        xStep: part.drawCanvas.xStep ?? 1,
+        yMin: part.drawCanvas.yMin ?? -5,
+        yMax: part.drawCanvas.yMax ?? 5,
+        yStep: part.drawCanvas.yStep ?? 1,
+        points: part.drawCanvas.points || [],
+        backgroundImage: part.drawCanvas.backgroundImage || ''
+      };
+    }
+    if (part.options && part.options.length) return null;
+    const ct = (part.commandTerm || '').toLowerCase();
+    const pr = (part.prompt || '').toLowerCase();
+    const isDraw =
+      ['draw', 'sketch', 'plot', 'construct', 'draw and label', 'sketch and label'].some((w) => ct === w || ct.startsWith(w)) ||
+      /(draw (a|the|an)|sketch (a|the|on)|plot (the|these)|free-body|free body|on the axes|on the grid)/.test(pr);
+    if (!isDraw) return null;
+    const isFbdOrSketch = /(free-body|free body|diagram|circuit|ray|wave)/.test(pr) && !/(graph|plot|axes|curve|sketch the graph|line of best fit)/.test(pr);
+    return {
+      mode: isFbdOrSketch ? 'sketch' : 'graph',
+      xLabel: 'x',
+      yLabel: 'y',
+      xMin: -5,
+      xMax: 5,
+      xStep: 1,
+      yMin: -5,
+      yMax: 5,
+      yStep: 1,
+      points: [],
+      backgroundImage: ''
+    };
+  }
+
+  function renderDrawCanvasHtml(padKey, cfg, assetBase) {
+    if (!cfg) return '';
+    const bgUrl = cfg.backgroundImage
+      ? cfg.backgroundImage.startsWith('/') ? cfg.backgroundImage : `${assetBase}${cfg.backgroundImage}`
+      : '';
+    const cfgJson = M.escapeHtml(JSON.stringify({ ...cfg, backgroundImage: bgUrl }));
+    const isGraph = cfg.mode === 'graph';
+    return `
+      <div class="draw-pad" data-draw-pad data-draw-key="${M.escapeHtml(padKey)}" data-draw-cfg="${cfgJson}">
+        <div class="draw-toolbar">
+          <div class="draw-tools-group">
+            <button type="button" class="draw-tool-btn active" data-tool="pen">✏️ Pen</button>
+            <button type="button" class="draw-tool-btn" data-tool="line">📏 Line</button>
+            <button type="button" class="draw-tool-btn" data-tool="arrow">↗ Arrow</button>
+            <button type="button" class="draw-tool-btn" data-tool="point">✕ Point</button>
+            <button type="button" class="draw-tool-btn" data-tool="label">🅰 Label</button>
+          </div>
+          <div class="draw-tools-group">
+            <button type="button" class="draw-color-dot active" data-color="#2563eb" style="background:#2563eb;" title="Blue"></button>
+            <button type="button" class="draw-color-dot" data-color="#dc2626" style="background:#dc2626;" title="Red"></button>
+            <button type="button" class="draw-color-dot" data-color="#059669" style="background:#059669;" title="Green"></button>
+            <button type="button" class="draw-color-dot" data-color="ink" style="background:#475569;" title="Ink"></button>
+            <button type="button" class="draw-tool-btn" data-draw-act="undo" title="Undo">↩ Undo</button>
+            <button type="button" class="draw-tool-btn" data-draw-act="redo" title="Redo">↪ Redo</button>
+            <button type="button" class="draw-tool-btn" data-draw-act="clear" title="Clear canvas">🗑 Clear</button>
+          </div>
+        </div>
+        <div class="draw-canvas-wrap">
+          <canvas class="draw-canvas" width="640" height="${isGraph ? 380 : 300}"></canvas>
+        </div>
+        <div class="draw-footer">
+          <span>${isGraph ? 'Interactive Graph Canvas — plot points, sketch curves, or draw lines of best fit.' : 'Interactive Sketch Canvas — draw vectors, free-body diagrams, or labels.'}</span>
+          <span class="draw-coords" data-draw-coords>${isGraph ? 'Hover for (x, y)' : 'Sketch mode'}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPartHtml(q, part, pIdx) {
+    const steps = part.steps || [];
+    const padKey = `${q.id}::${pIdx}`;
+    const savedPad = state.scratchpads[padKey] || '';
+    const cmdDef = COMMAND_TERMS[part.commandTerm] || 'IB exam command term.';
+    const msBullets = (part.markscheme || []).map((pt) => `<li>${M.formatRichText(pt)}</li>`).join('');
+    const hasMs = Boolean(msBullets || part.examinerNotes);
+    const hasMcq = Boolean(part.options && part.options.length);
+    const drawCfg = resolveDrawConfig(part);
+
+    return `
+      <section class="part-card">
+        <div class="q-header">
+          <div class="q-prompt-wrap">
+            ${part.part ? `<span class="q-part-label">${M.escapeHtml(part.part)}</span>` : ''}
+            ${part.commandTerm ? `<span class="cmd-pill" title="${M.escapeHtml(cmdDef)}">${M.escapeHtml(part.commandTerm)}</span>` : ''}
+            <span>${M.formatRichText(part.prompt)}</span>
+          </div>
+          ${part.marks ? `<span class="marks-badge">[${part.marks} ${part.marks === 1 ? 'mark' : 'marks'}]</span>` : ''}
+        </div>
+
+        ${renderMediaHtml(part.media, q.assetBase)}
+
+        ${drawCfg ? renderDrawCanvasHtml(padKey, drawCfg, q.assetBase) : ''}
+
+        ${
+          hasMcq
+            ? renderMcqHtml(padKey, part)
+            : `<textarea class="student-scratchpad" data-pad-key="${M.escapeHtml(padKey)}" placeholder="Jot down your working or key bullet points before revealing the steps...">${M.escapeHtml(savedPad)}</textarea>`
+        }
+
+        <div class="stepper-box" data-stepper data-revealed="0" data-total="${steps.length}">
+          <div class="stepper-controls">
+            <span class="stepper-status" data-stepper-status>Showing 0 of ${steps.length} steps</span>
+            <div class="stepper-btns">
+              <button type="button" class="btn btn-primary" data-step-action="next">Reveal Next Step →</button>
+              <button type="button" class="btn" data-step-action="all">Reveal All</button>
+              <button type="button" class="btn" data-step-action="reset">Hide Steps</button>
+            </div>
+          </div>
+          <div class="stepper-steps empty-steps" data-steps-container>
+            ${steps
+              .map(
+                (st, sIdx) => `
+              <div class="step-row hidden-step" data-step-idx="${sIdx}">
+                <div class="step-head">
+                  <span class="step-badge">Step ${sIdx + 1}: ${M.escapeHtml(st.label)}</span>
+                  ${st.markTag ? `<span class="step-mark-tag">${M.escapeHtml(st.markTag)}</span>` : ''}
+                </div>
+                ${st.explanation ? `<div>${M.formatRichText(st.explanation)}</div>` : ''}
+                ${st.math ? M.renderBlock(st.math) : ''}
+                ${renderMediaHtml(st.media, q.assetBase)}
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        ${
+          hasMs
+            ? `
+          <div class="ms-wrap">
+            <button type="button" class="btn btn-accent" data-toggle-ms="ms-${pIdx}">📋 Official Markscheme &amp; Notes</button>
+            <div class="ms-panel" id="ms-${pIdx}">
+              ${msBullets ? `<div class="ms-title">Official Markscheme Points</div><ul class="ms-list">${msBullets}</ul>` : ''}
+              ${part.examinerNotes ? `<div class="examiner-note"><strong>💡 Examiner Tip:</strong> ${M.formatRichText(part.examinerNotes)}</div>` : ''}
+            </div>
+          </div>
+        `
+            : ''
+        }
+      </section>
+    `;
+  }
+
+  async function renderStage() {
+    const stage = document.getElementById('question-stage');
+    const list = getFilteredQuestions();
+
+    if (!state.questions.length) {
+      stage.innerHTML = `
+        <div class="empty-state">
+          <h2>No past papers in ${M.escapeHtml(state.classInfo ? state.classInfo.name : 'this class')} yet</h2>
+          <p>Attach a past paper PDF (and optional markscheme) in an Antigravity chat and say <em>"Add these past papers to ${M.escapeHtml(state.classInfo ? state.classInfo.name : 'this class')}"</em>.</p>
+          <p style="margin-top:16px;"><a href="/" class="btn btn-primary" style="text-decoration:none;">← Return to IB Teaching Hub</a></p>
+        </div>
+      `;
+      updateBottomBar(null, list);
+      renderDailyBanner();
+      return;
+    }
+
+    let q = list.find((x) => x.id === state.activeQuestionId);
+    if (!q && list.length) {
+      q = list[0];
+      state.activeQuestionId = q.id;
+    } else if (!q) {
+      stage.innerHTML = `
+        <div class="empty-state">
+          <h2>No matching questions</h2>
+          <p>Adjust or clear your topic, difficulty, or status filters on the left to view questions.</p>
+        </div>
+      `;
+      updateBottomBar(null, list);
+      renderDailyBanner();
+      return;
+    }
+
+    const solved = isSolved(state.classSlug, q.id);
+    const fmt = getQuestionFormatBadge(q);
+    const subtopicPills = (q.subtopics || [])
+      .map((st) => {
+        const activeTag = state.filters.tag && state.filters.tag.toLowerCase() === String(st).toLowerCase();
+        return `<button type="button" class="pill tag-pill ${activeTag ? 'active-tag' : ''}" data-tag-pill="${M.escapeHtml(st)}" title="Filter by tag: ${M.escapeHtml(st)}">${M.escapeHtml(st)}</button>`;
+      })
+      .join('');
+
+    stage.innerHTML = `
+      <div class="q-top-head">
+        <div>
+          <div class="q-top-pills">
+            <span class="pill topic">${M.escapeHtml(q.topicCode)} · ${M.escapeHtml(q.topicTitle)}</span>
+            <span class="diff-badge ${fmt.cls}">${fmt.longLabel}</span>
+            <span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>
+            ${q.archived ? '<span class="diff-badge archived-tag">Archived · Secondary</span>' : ''}
+            <span class="marks-badge">Total: ${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span>
+            ${solved ? '<span class="pill solved-pill">✓ Solved</span>' : ''}
+          </div>
+          <h1 class="q-title">${M.escapeHtml(q.label)}</h1>
+          ${q.source ? `<div class="q-source">${M.escapeHtml(q.source)}</div>` : ''}
+        </div>
+        <div class="q-top-pills">${subtopicPills}</div>
+      </div>
+
+      ${
+        q.archived
+          ? `<div class="archive-banner"><strong>📦 Archived Secondary Practice:</strong> ${M.escapeHtml(q.archiveNote || 'Non-past-paper practice question kept for optional extra revision. Official IB past papers are prioritized in the main bank and daily challenges.')}</div>`
+          : ''
+      }
+
+      ${
+        q.context || q.table || (q.media && q.media.length)
+          ? `
+        <div class="context-box">
+          ${q.context ? `<div>${M.formatRichText(q.context)}</div>` : ''}
+          ${q.table ? renderTableHtml(q.table) : ''}
+          ${renderMediaHtml(q.media, q.assetBase)}
+        </div>
+      `
+          : ''
+      }
+
+      ${(q.parts || []).map((part, idx) => renderPartHtml(q, part, idx)).join('')}
+    `;
+
+    bindStageInteractions(stage);
+    await hydrateInlineSvgs(stage);
+    updateBottomBar(q, list);
+    renderDailyBanner();
+    document.getElementById('stage-scroll').scrollTop = 0;
+  }
+
+  function bindStageInteractions(stage) {
+    // Scratchpads
+    stage.querySelectorAll('.student-scratchpad').forEach((ta) => {
+      ta.addEventListener('input', () => saveScratchpad(ta.dataset.padKey, ta.value));
+    });
+
+    // Interactive MCQ option pickers
+    stage.querySelectorAll('[data-mcq-box]').forEach((box) => {
+      const key = box.dataset.mcqKey;
+      const correct = box.dataset.mcqCorrect;
+      const optBtns = Array.from(box.querySelectorAll('[data-mcq-choice]'));
+      const checkBtn = box.querySelector('[data-mcq-check]');
+      const resetBtn = box.querySelector('[data-mcq-reset]');
+      const fb = box.querySelector('[data-mcq-feedback]');
+
+      function renderMcqState(entry) {
+        const chosen = entry ? entry.choice : '';
+        const checked = Boolean(entry && entry.checked);
+        optBtns.forEach((btn) => {
+          const k = btn.dataset.mcqChoice;
+          btn.disabled = checked;
+          btn.classList.remove('selected', 'correct', 'wrong');
+          if (checked) {
+            if (k === correct) btn.classList.add('correct');
+            else if (k === chosen && k !== correct) btn.classList.add('wrong');
+          } else if (k === chosen) {
+            btn.classList.add('selected');
+          }
+        });
+        checkBtn.disabled = !chosen || checked;
+        resetBtn.disabled = !chosen;
+        if (checked && chosen) {
+          fb.className = `mcq-feedback show ${chosen === correct ? 'ok' : 'bad'}`;
+          fb.textContent =
+            chosen === correct
+              ? `✓ Correct! Option ${correct} is right.`
+              : `✗ You selected ${chosen} — the correct answer is ${correct}. Reveal the steps below to see why.`;
+        } else {
+          fb.className = 'mcq-feedback';
+          fb.textContent = '';
+        }
+      }
+
+      optBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = state.mcqAnswers[key];
+          if (cur && cur.checked) return;
+          const next = { choice: btn.dataset.mcqChoice, checked: false };
+          saveMcqAnswer(key, next);
+          renderMcqState(next);
+        });
+      });
+
+      checkBtn.addEventListener('click', () => {
+        const cur = state.mcqAnswers[key];
+        if (!cur || !cur.choice) return;
+        const next = { choice: cur.choice, checked: true };
+        saveMcqAnswer(key, next);
+        renderMcqState(next);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        saveMcqAnswer(key, null);
+        renderMcqState(null);
+      });
+    });
+
+    // Step-by-step steppers
+    stage.querySelectorAll('[data-stepper]').forEach((box) => {
+      const total = Number(box.dataset.total || 0);
+      const statusEl = box.querySelector('[data-stepper-status]');
+      const stepsContainer = box.querySelector('[data-steps-container]');
+      const rows = Array.from(box.querySelectorAll('.step-row'));
+      const nextBtn = box.querySelector('[data-step-action="next"]');
+
+      function sync(revealed, highlightIdx) {
+        box.dataset.revealed = String(revealed);
+        statusEl.textContent = `Showing ${revealed} of ${total} ${total === 1 ? 'step' : 'steps'}`;
+        stepsContainer.classList.toggle('empty-steps', revealed === 0);
+        rows.forEach((r, idx) => {
+          r.classList.toggle('hidden-step', idx >= revealed);
+          r.classList.toggle('newly-revealed', idx === highlightIdx);
+        });
+        if (nextBtn) {
+          nextBtn.disabled = revealed >= total;
+          nextBtn.textContent = revealed >= total ? 'All Steps Revealed' : `Reveal Step ${revealed + 1} →`;
+        }
+      }
+
+      sync(0, -1);
+
+      box.querySelectorAll('[data-step-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = Number(box.dataset.revealed || 0);
+          const act = btn.dataset.stepAction;
+          if (act === 'next' && cur < total) {
+            sync(cur + 1, cur);
+            const targetRow = rows[cur];
+            if (targetRow) {
+              const scroller = document.getElementById('stage-scroll');
+              if (scroller) {
+                const rRect = targetRow.getBoundingClientRect();
+                const sRect = scroller.getBoundingClientRect();
+                if (rRect.bottom > sRect.bottom - 12 || rRect.top < sRect.top + 56) {
+                  targetRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+              }
+            }
+          } else if (act === 'all') {
+            sync(total, -1);
+          } else if (act === 'reset') {
+            sync(0, -1);
+          }
+        });
+      });
+    });
+
+    // Clickable tag pills on question header
+    stage.querySelectorAll('[data-tag-pill]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tagVal = btn.dataset.tagPill;
+        state.filters.tag = state.filters.tag.toLowerCase() === tagVal.toLowerCase() ? '' : tagVal;
+        syncFilterControls();
+        updateUrl();
+        renderRail();
+        renderStage();
+      });
+    });
+
+    // Interactive Graph & Sketch Drawing Canvases
+    stage.querySelectorAll('[data-draw-pad]').forEach(bindDrawCanvas);
+
+    // Markscheme toggles
+    stage.querySelectorAll('[data-toggle-ms]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById(btn.dataset.toggleMs);
+        if (panel) panel.classList.toggle('open');
+      });
+    });
+
+    // Lightbox click-to-zoom on diagrams & images
+    stage.querySelectorAll('.media-figure').forEach((fig) => {
+      fig.addEventListener('click', async () => {
+        const lb = document.getElementById('lightbox');
+        const content = document.getElementById('lightbox-content');
+        const caption = document.getElementById('lightbox-caption');
+        const src = fig.dataset.zoomSrc;
+        const isSvg = fig.dataset.zoomSvg === '1';
+        caption.textContent = fig.dataset.zoomCap || '';
+        if (isSvg) {
+          content.innerHTML = svgCache.get(src) || '';
+        } else {
+          content.innerHTML = `<img src="${M.escapeHtml(src)}" alt="${M.escapeHtml(fig.dataset.zoomCap || 'Diagram')}" />`;
+        }
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      });
+    });
+  }
+
+  function bindDrawCanvas(pad) {
+    const key = pad.dataset.drawKey;
+    const cfg = JSON.parse(pad.dataset.drawCfg || '{}');
+    const canvas = pad.querySelector('canvas');
+    const coordsEl = pad.querySelector('[data-draw-coords]');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const isGraph = cfg.mode === 'graph';
+    const margin = isGraph ? { l: 48, r: 24, t: 24, b: 40 } : { l: 16, r: 16, t: 16, b: 16 };
+    const plotW = W - margin.l - margin.r;
+    const plotH = H - margin.t - margin.b;
+
+    let items = Array.isArray(state.drawings[key]) ? [...state.drawings[key]] : [];
+    let redoStack = [];
+    let tool = 'pen';
+    let color = '#2563eb';
+    let drawing = false;
+    let draft = null;
+    let bgImg = null;
+
+    if (cfg.backgroundImage) {
+      const img = new Image();
+      img.onload = () => {
+        bgImg = img;
+        redraw();
+      };
+      img.src = cfg.backgroundImage;
+    }
+
+    function toCanvasX(wx) {
+      return margin.l + ((wx - cfg.xMin) / (cfg.xMax - cfg.xMin)) * plotW;
+    }
+    function toCanvasY(wy) {
+      return margin.t + (1 - (wy - cfg.yMin) / (cfg.yMax - cfg.yMin)) * plotH;
+    }
+    function toWorldX(cx) {
+      return cfg.xMin + ((cx - margin.l) / plotW) * (cfg.xMax - cfg.xMin);
+    }
+    function toWorldY(cy) {
+      return cfg.yMin + (1 - (cy - margin.t) / plotH) * (cfg.yMax - cfg.yMin);
+    }
+
+    function resolveStrokeColor(c) {
+      if (c === 'ink') return theme === 'dark' ? '#f3f4f6' : '#111827';
+      return c;
+    }
+
+    function drawArrowHead(x1, y1, x2, y2, col) {
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const len = 11;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - len * Math.cos(angle - Math.PI / 6), y2 - len * Math.sin(angle - Math.PI / 6));
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - len * Math.cos(angle + Math.PI / 6), y2 - len * Math.sin(angle + Math.PI / 6));
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+    }
+
+    function drawItem(it) {
+      const col = resolveStrokeColor(it.color || '#2563eb');
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (it.type === 'pen' && it.pts && it.pts.length) {
+        ctx.beginPath();
+        ctx.moveTo(it.pts[0][0], it.pts[0][1]);
+        for (let i = 1; i < it.pts.length; i++) ctx.lineTo(it.pts[i][0], it.pts[i][1]);
+        ctx.stroke();
+      } else if (it.type === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(it.x1, it.y1);
+        ctx.lineTo(it.x2, it.y2);
+        ctx.stroke();
+      } else if (it.type === 'arrow') {
+        ctx.beginPath();
+        ctx.moveTo(it.x1, it.y1);
+        ctx.lineTo(it.x2, it.y2);
+        ctx.stroke();
+        drawArrowHead(it.x1, it.y1, it.x2, it.y2, col);
+      } else if (it.type === 'point') {
+        ctx.beginPath();
+        ctx.moveTo(it.x - 5, it.y - 5);
+        ctx.lineTo(it.x + 5, it.y + 5);
+        ctx.moveTo(it.x + 5, it.y - 5);
+        ctx.lineTo(it.x - 5, it.y + 5);
+        ctx.stroke();
+      } else if (it.type === 'label') {
+        ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(it.text || '', it.x, it.y);
+      }
+    }
+
+    function redraw() {
+      const isDark = theme === 'dark';
+      ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      if (bgImg) {
+        const scale = Math.min(plotW / bgImg.width, plotH / bgImg.height);
+        const dw = bgImg.width * scale;
+        const dh = bgImg.height * scale;
+        ctx.drawImage(bgImg, margin.l + (plotW - dw) / 2, margin.t + (plotH - dh) / 2, dw, dh);
+      }
+
+      if (isGraph) {
+        const gridCol = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.28)';
+        const axisCol = isDark ? '#cbd5e1' : '#334155';
+        const textCol = isDark ? '#94a3b8' : '#64748b';
+        ctx.font = '600 11px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+
+        const xStep = cfg.xStep || 1;
+        for (let gx = Math.ceil(cfg.xMin / xStep) * xStep; gx <= cfg.xMax + 1e-9; gx += xStep) {
+          const px = toCanvasX(gx);
+          ctx.beginPath();
+          ctx.moveTo(px, margin.t);
+          ctx.lineTo(px, margin.t + plotH);
+          ctx.strokeStyle = gridCol;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = textCol;
+          ctx.fillText(Number(gx.toFixed(2)), px, margin.t + plotH + 6);
+        }
+
+        const yStep = cfg.yStep || 1;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let gy = Math.ceil(cfg.yMin / yStep) * yStep; gy <= cfg.yMax + 1e-9; gy += yStep) {
+          const py = toCanvasY(gy);
+          ctx.beginPath();
+          ctx.moveTo(margin.l, py);
+          ctx.lineTo(margin.l + plotW, py);
+          ctx.strokeStyle = gridCol;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = textCol;
+          ctx.fillText(Number(gy.toFixed(2)), margin.l - 6, py);
+        }
+
+        // Axes (at 0 if in range, else box edges)
+        const ox = cfg.xMin <= 0 && cfg.xMax >= 0 ? toCanvasX(0) : margin.l;
+        const oy = cfg.yMin <= 0 && cfg.yMax >= 0 ? toCanvasY(0) : margin.t + plotH;
+        ctx.strokeStyle = axisCol;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(margin.l, oy);
+        ctx.lineTo(margin.l + plotW, oy);
+        ctx.moveTo(ox, margin.t);
+        ctx.lineTo(ox, margin.t + plotH);
+        ctx.stroke();
+
+        // Axis labels
+        ctx.fillStyle = axisCol;
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(cfg.xLabel || 'x', margin.l + plotW, oy - 6);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(cfg.yLabel || 'y', ox + 6, margin.t);
+
+        // Pre-plotted exam data points
+        if (Array.isArray(cfg.points)) {
+          cfg.points.forEach(([px, py]) => {
+            const cx = toCanvasX(px);
+            const cy = toCanvasY(py);
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+            ctx.fillStyle = axisCol;
+            ctx.fill();
+          });
+        }
+      }
+
+      items.forEach(drawItem);
+      if (draft) drawItem(draft);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return [
+        ((e.clientX - rect.left) / rect.width) * W,
+        ((e.clientY - rect.top) / rect.height) * H
+      ];
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const [x, y] = getPos(e);
+      if (tool === 'point') {
+        redoStack = [];
+        items.push({ type: 'point', x, y, color });
+        saveDrawing(key, items);
+        redraw();
+        return;
+      }
+      if (tool === 'label') {
+        const txt = window.prompt('Enter label text (e.g. T, mg, y = 2x):');
+        if (txt && txt.trim()) {
+          redoStack = [];
+          items.push({ type: 'label', x, y, text: txt.trim(), color });
+          saveDrawing(key, items);
+          redraw();
+        }
+        return;
+      }
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      redoStack = [];
+      if (tool === 'pen') {
+        draft = { type: 'pen', pts: [[x, y]], color };
+      } else if (tool === 'line' || tool === 'arrow') {
+        draft = { type: tool, x1: x, y1: y, x2: x, y2: y, color };
+      }
+      redraw();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const [x, y] = getPos(e);
+      if (isGraph && coordsEl) {
+        const wx = toWorldX(x);
+        const wy = toWorldY(y);
+        coordsEl.textContent = `(${wx.toFixed(1)}, ${wy.toFixed(1)})`;
+      }
+      if (!drawing || !draft) return;
+      if (draft.type === 'pen') {
+        draft.pts.push([x, y]);
+      } else {
+        draft.x2 = x;
+        draft.y2 = y;
+      }
+      redraw();
+    });
+
+    function finishStroke() {
+      if (!drawing || !draft) return;
+      drawing = false;
+      items.push(draft);
+      draft = null;
+      saveDrawing(key, items);
+      redraw();
+    }
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+
+    pad.querySelectorAll('[data-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tool = btn.dataset.tool;
+        pad.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+    pad.querySelectorAll('[data-color]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        color = btn.dataset.color;
+        pad.querySelectorAll('[data-color]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+    pad.querySelectorAll('[data-draw-act]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.drawAct;
+        if (act === 'undo' && items.length) {
+          redoStack.push(items.pop());
+          saveDrawing(key, items);
+          redraw();
+        } else if (act === 'redo' && redoStack.length) {
+          items.push(redoStack.pop());
+          saveDrawing(key, items);
+          redraw();
+        } else if (act === 'clear') {
+          if (items.length) {
+            redoStack = [];
+            items = [];
+            saveDrawing(key, items);
+            redraw();
+          }
+        }
+      });
+    });
+
+    redraw();
+  }
+
+  function updateBottomBar(activeQ, list) {
+    const prevBtn = document.getElementById('btn-prev');
+    const nextBtn = document.getElementById('btn-next');
+    const solveBtn = document.getElementById('btn-toggle-solved');
+    const counter = document.getElementById('q-counter');
+
+    if (!activeQ || !list.length) {
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      solveBtn.disabled = true;
+      counter.textContent = '0 / 0';
+      return;
+    }
+
+    const idx = list.findIndex((x) => x.id === activeQ.id);
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx < 0 || idx >= list.length - 1;
+    counter.textContent = `Question ${idx + 1} / ${list.length}`;
+
+    const solved = isSolved(state.classSlug, activeQ.id);
+    solveBtn.disabled = false;
+    solveBtn.classList.toggle('is-solved', solved);
+    solveBtn.textContent = solved ? '✓ Solved (Click to Undo)' : '✓ Mark Question as Solved';
+  }
+
+  function selectQuestion(qid) {
+    state.activeQuestionId = qid;
+    updateUrl();
+    renderRail();
+    renderStage();
+  }
+
+  async function toggleSolved() {
+    const q = state.questions.find((x) => x.id === state.activeQuestionId);
+    if (!q) return;
+    const currentlySolved = isSolved(state.classSlug, q.id);
+    const nextSolved = !currentlySolved;
+
+    const res = await fetch('/api/progress/solve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        classSlug: state.classSlug,
+        questionId: q.id,
+        solved: nextSolved,
+        date: state.today,
+        dailyDate: state.mode === 'daily' && state.dailyDate ? state.dailyDate : state.today
+      })
+    });
+    if (res.ok) {
+      state.progress = await res.json();
+      renderRail();
+      renderStage();
+    }
+  }
+
+  async function openRandomQuestion() {
+    const params = new URLSearchParams({
+      class: state.classSlug,
+      date: state.today
+    });
+    if (state.filters.topic) params.set('topic', state.filters.topic);
+    if (state.classInfo && state.classInfo.layout === 'math-dual') {
+      if (state.filters.paper && state.filters.paper !== 'all') params.set('paper', state.filters.paper);
+      if (state.filters.section) params.set('section', state.filters.section);
+    } else if (state.filters.type && state.filters.type !== 'all') {
+      params.set('type', state.filters.type);
+    }
+    if (state.filters.tag) params.set('tag', state.filters.tag);
+    if (state.activeQuestionId) params.set('exclude', state.activeQuestionId);
+
+    const res = await fetch(`/api/past-papers/random?${params.toString()}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    state.mode = 'random';
+    state.dailyDate = '';
+    if (state.filters.status === 'solved' || state.filters.difficulty !== 'all') {
+      state.filters.status = 'all';
+      state.filters.difficulty = 'all';
+      syncFilterControls();
+    }
+    selectQuestion(data.questionId);
+  }
+
+  function renderTypeFilterPills() {
+    const wrap = document.getElementById('filter-type');
+    if (!wrap) return;
+    const isMathDual = Boolean(state.classInfo && state.classInfo.layout === 'math-dual');
+    wrap.classList.toggle('math-pills', isMathDual);
+    if (isMathDual) {
+      wrap.innerHTML = `
+        <button type="button" class="f-pill" data-paper="all" data-section="">All</button>
+        <button type="button" class="f-pill" data-paper="paper1" data-section="past-paper">P1</button>
+        <button type="button" class="f-pill" data-paper="paper2" data-section="past-paper">P2</button>
+        <button type="button" class="f-pill" data-paper="paper3" data-section="past-paper">P3</button>
+        <button type="button" class="f-pill" data-paper="topic" data-section="topic-practice">Topics</button>
+      `;
+      wrap.querySelectorAll('.f-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filters.paper = btn.dataset.paper || 'all';
+          state.filters.section = btn.dataset.section || '';
+          syncFilterControls();
+          updateUrl();
+          renderRail();
+          renderStage();
+        });
+      });
+    } else {
+      wrap.innerHTML = `
+        <button type="button" class="f-pill" data-type="all">All Papers</button>
+        <button type="button" class="f-pill" data-type="structured">Paper 2</button>
+        <button type="button" class="f-pill" data-type="mcq">Paper 1 (MCQ)</button>
+      `;
+      wrap.querySelectorAll('.f-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filters.type = btn.dataset.type || 'all';
+          syncFilterControls();
+          updateUrl();
+          renderRail();
+          renderStage();
+        });
+      });
+    }
+  }
+
+  function populateTagSuggestions() {
+    const dl = document.getElementById('tag-suggestions');
+    if (!dl) return;
+    const tagSet = new Set();
+    state.questions.forEach((q) => {
+      (q.subtopics || []).forEach((st) => {
+        if (st && String(st).trim()) tagSet.add(String(st).trim());
+      });
+    });
+    dl.innerHTML = Array.from(tagSet)
+      .sort((a, b) => a.localeCompare(b))
+      .map((t) => `<option value="${M.escapeHtml(t)}"></option>`)
+      .join('');
+  }
+
+  function syncFilterControls() {
+    document.getElementById('filter-topic').value = state.filters.topic;
+    document.getElementById('filter-status').value = state.filters.status;
+    document.getElementById('filter-search').value = state.filters.search;
+    const tagEl = document.getElementById('filter-tag');
+    if (tagEl) tagEl.value = state.filters.tag;
+    if (state.classInfo && state.classInfo.layout === 'math-dual') {
+      document.querySelectorAll('#filter-type .f-pill').forEach((b) => {
+        const matchPaper = (b.dataset.paper || 'all') === state.filters.paper;
+        const matchSec = !state.filters.section || (b.dataset.section || '') === state.filters.section;
+        b.classList.toggle('active', matchPaper && matchSec);
+      });
+    } else {
+      document.querySelectorAll('#filter-type .f-pill').forEach((b) => {
+        b.classList.toggle('active', b.dataset.type === state.filters.type);
+      });
+    }
+    document.querySelectorAll('#filter-diff .f-pill').forEach((b) => {
+      b.classList.toggle('active', b.dataset.diff === state.filters.difficulty);
+    });
+  }
+
+  async function loadClass(slug, initialQid, initialTopic, initialType, initialPaper = 'all', initialSection = '', initialTag = '') {
+    state.classSlug = slug;
+    const [bankRes, progRes] = await Promise.all([
+      fetch(`/api/past-papers?class=${encodeURIComponent(slug)}`),
+      fetch(`/api/progress?date=${encodeURIComponent(state.today)}`)
+    ]);
+    if (!bankRes.ok) {
+      document.getElementById('question-stage').innerHTML = `<div class="empty-state"><h2>Class not found</h2></div>`;
+      return;
+    }
+
+    const bank = await bankRes.json();
+    state.progress = progRes.ok ? await progRes.json() : null;
+    state.classInfo = bank.class;
+    state.allClasses = bank.allClasses || [];
+    state.topics = bank.topics || [];
+    state.questions = bank.questions || [];
+
+    // Apply class accent color
+    document.documentElement.style.setProperty('--cls-accent', state.classInfo.accent || '#2563eb');
+    document.documentElement.style.setProperty('--cls-soft', state.classInfo.accentSoft || 'rgba(37,99,235,0.14)');
+    document.title = `${state.classInfo.name} — Past Paper Practice`;
+
+    const backLink = document.getElementById('btn-class-home');
+    backLink.href = state.classInfo.homeUrl || `/${slug}/`;
+    backLink.textContent = `← ${state.classInfo.shortCode || state.classInfo.name}`;
+
+    // Populate class dropdown
+    const clsSelect = document.getElementById('class-select');
+    clsSelect.innerHTML = state.allClasses
+      .map((c) => `<option value="${M.escapeHtml(c.slug)}" ${c.slug === slug ? 'selected' : ''}>${M.escapeHtml(c.icon)} ${M.escapeHtml(c.name)}</option>`)
+      .join('');
+
+    // Populate topic dropdown (active counts)
+    const activeCountAll = state.questions.filter((q) => !q.archived).length;
+    const topicSelect = document.getElementById('filter-topic');
+    topicSelect.innerHTML = `<option value="">All Topics (${activeCountAll})</option>` +
+      state.topics
+        .map((t) => `<option value="${M.escapeHtml(t.topicCode)}">${M.escapeHtml(t.topicCode)} — ${M.escapeHtml(t.topicTitle)} (${t.questionCount})</option>`)
+        .join('');
+
+    const targetInitialQ = initialQid ? state.questions.find((x) => x.id === initialQid) : null;
+    state.filters.topic = initialTopic || '';
+    state.filters.type = initialType && ['structured', 'mcq'].includes(initialType) ? initialType : 'all';
+    state.filters.paper = initialPaper && ['paper1', 'paper2', 'paper3', 'topic'].includes(initialPaper) ? initialPaper : 'all';
+    state.filters.section = initialSection || '';
+    state.filters.tag = initialTag || '';
+    state.filters.difficulty = 'all';
+    state.filters.status = 'all';
+    state.filters.search = '';
+    state.filters.showArchived = Boolean(targetInitialQ && targetInitialQ.archived);
+    renderTypeFilterPills();
+    populateTagSuggestions();
+    syncFilterControls();
+
+    const filtered = getFilteredQuestions();
+    if (targetInitialQ) {
+      state.activeQuestionId = initialQid;
+    } else if (filtered.length) {
+      state.activeQuestionId = filtered[0].id;
+    } else {
+      state.activeQuestionId = '';
+    }
+
+    updateUrl();
+    renderRail();
+    await renderStage();
+  }
+
+  function bindGlobalEvents() {
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(theme === 'dark' ? 'light' : 'dark');
+      renderStage();
+    });
+
+    document.getElementById('class-select').addEventListener('change', (e) => {
+      state.mode = 'bank';
+      state.dailyDate = '';
+      loadClass(e.target.value, '', '', 'all', 'all', '', '');
+    });
+
+    document.getElementById('filter-topic').addEventListener('change', (e) => {
+      state.filters.topic = e.target.value;
+      updateUrl();
+      renderRail();
+      renderStage();
+    });
+
+    document.querySelectorAll('#filter-diff .f-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filters.difficulty = btn.dataset.diff;
+        syncFilterControls();
+        renderRail();
+        renderStage();
+      });
+    });
+
+    document.getElementById('filter-status').addEventListener('change', (e) => {
+      state.filters.status = e.target.value;
+      renderRail();
+      renderStage();
+    });
+
+    document.getElementById('filter-search').addEventListener('input', (e) => {
+      state.filters.search = e.target.value.trim();
+      renderRail();
+      renderStage();
+    });
+
+    const tagInput = document.getElementById('filter-tag');
+    if (tagInput) {
+      tagInput.addEventListener('input', (e) => {
+        state.filters.tag = e.target.value.trim();
+        updateUrl();
+        renderRail();
+        renderStage();
+      });
+    }
+
+    const archBtn = document.getElementById('btn-toggle-archived');
+    if (archBtn) {
+      archBtn.addEventListener('click', () => {
+        state.filters.showArchived = !state.filters.showArchived;
+        syncFilterControls();
+        renderRail();
+        renderStage();
+      });
+    }
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      const idx = list.findIndex((x) => x.id === state.activeQuestionId);
+      if (idx > 0) {
+        state.mode = 'bank';
+        selectQuestion(list[idx - 1].id);
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      const idx = list.findIndex((x) => x.id === state.activeQuestionId);
+      if (idx >= 0 && idx < list.length - 1) {
+        state.mode = 'bank';
+        selectQuestion(list[idx + 1].id);
+      }
+    });
+
+    document.getElementById('btn-toggle-solved').addEventListener('click', toggleSolved);
+    document.getElementById('btn-random-top').addEventListener('click', openRandomQuestion);
+
+    // Lightbox close
+    const lb = document.getElementById('lightbox');
+    function closeLb() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLb();
+    });
+  }
+
+  async function init() {
+    loadLocalScratchpads();
+    bindGlobalEvents();
+
+    const params = new URLSearchParams(window.location.search);
+    let slug = params.get('class') || '';
+    const qid = params.get('q') || '';
+    const topic = params.get('topic') || '';
+    const qtype = (params.get('type') || 'all').toLowerCase();
+    const paper = (params.get('paper') || 'all').toLowerCase();
+    const section = (params.get('section') || '').toLowerCase();
+    const tag = params.get('tag') || '';
+    state.mode = params.get('mode') || 'bank';
+    state.dailyDate = params.get('date') || (state.mode === 'daily' ? state.today : '');
+
+    if (!slug) {
+      // Default to first class that has past papers, or first registered class
+      const res = await fetch(`/api/classes?date=${encodeURIComponent(state.today)}`);
+      if (res.ok) {
+        const data = await res.json();
+        const withPP = (data.classes || []).find((c) => c.pastPaperCount > 0);
+        slug = (withPP || (data.classes || [])[0] || { slug: 'chemistry' }).slug;
+      } else {
+        slug = 'chemistry';
+      }
+    }
+
+    await loadClass(slug, qid, topic, qtype, paper, section, tag);
+  }
+
+  init();
+})();

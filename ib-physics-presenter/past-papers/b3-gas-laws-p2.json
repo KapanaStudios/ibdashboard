@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "physics",
+  "topicCode": "B.3",
+  "topicTitle": "Gas laws",
+  "theme": "Theme B: The Particulate Nature of Matter",
+  "source": "IB Physics HL Paper 1B & Paper 2 Past Papers (May 2025 – May 2026)",
+  "questions": [
+    {
+      "id": "phys-b3-p2-1",
+      "label": "P1B Q1 (May 2025 TZ2 Q2) — Boyle's Law Graph & Number of Molecules",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 9,
+      "source": "IB Physics HL Paper 1B — May 2025 TZ2 (Q2)",
+      "subtopics": ["Ideal Gas Law", "Data Analysis & Graphing"],
+      "context": "A student investigates Boyle's law ($PV = K$) for a fixed mass of air at constant room temperature $T = 285\\text{ K}$. Measurements of volume $V$ and pressure $P$ are recorded; for one reading $V = 1.54 \\times 10^{-5}\\text{ m}^3$ ($\\frac{1}{V} = 6.49 \\times 10^4\\text{ m}^{-3}$), the measured pressure is $P = 103\\text{ kPa}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/b3-gas-laws/p5-p-vs-inv-v-data.svg",
+          "alt": "Graph of pressure P in kPa against 1/V in 10^4 m^-3 showing experimental data points",
+          "caption": "Experimental data points for P against 1/V."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Plot",
+          "prompt": "Calculate the missing value of $\\frac{1}{V}$ for $V = 1.54 \\times 10^{-5}\\text{ m}^3$ and plot the point on the graph.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "1/V (10^4 m^-3)",
+            "yLabel": "P (kPa)",
+            "xMin": 0,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": 0,
+            "yMax": 160,
+            "yStep": 40,
+            "points": [[5.0, 78], [7.5, 117], [8.8, 137], [9.8, 153]]
+          },
+          "steps": [
+            {
+              "label": "Compute reciprocal volume",
+              "explanation": "Inverting $V = 1.54 \\times 10^{-5}\\text{ m}^3$:",
+              "math": "\\frac{1}{V} = \\frac{1}{1.54 \\times 10^{-5}} = 6.49 \\times 10^4\\text{ m}^{-3}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\frac{1}{V} = 6.49 \\times 10^4\\text{ m}^{-3}$ plotted accurately at $P = 103\\text{ kPa}$; [1]"],
+          "examinerNotes": "Match the axis scaling ($10^4\\text{ m}^{-3}$) when plotting."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Draw",
+          "prompt": "Draw the line of best fit for the data points.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "1/V (10^4 m^-3)",
+            "yLabel": "P (kPa)",
+            "xMin": 0,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": 0,
+            "yMax": 160,
+            "yStep": 40,
+            "points": [[5.0, 78], [6.49, 103], [7.5, 117], [8.8, 137], [9.8, 153]]
+          },
+          "steps": [
+            {
+              "label": "Draw balanced straight line",
+              "explanation": "Use a ruler to draw a single straight line passing through the origin $(0,0)$ with points evenly balanced above and below the line.",
+              "markTag": "[1 mark]",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/b3-gas-laws/p5-p-vs-inv-v-answer.svg",
+                  "alt": "Completed graph of P against 1/V with plotted point and line of best fit",
+                  "caption": "Completed graph with the point (6.49, 103) plotted and straight line of best fit through the origin."
+                }
+              ]
+            }
+          ],
+          "markscheme": ["Straight line of best fit passing through or very close to all plotted points and the origin; [1]"],
+          "examinerNotes": "Do not force-connect individual dots; draw one continuous ruler line."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Comment",
+          "prompt": "State and explain whether the graph supports the hypothesis $PV = K$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "State linear proportionality",
+              "explanation": "The best-fit line is a **straight line passing through the origin** $(0, 0)$.",
+              "markTag": "[2 marks]"
+            },
+            {
+              "label": "Conclude direct proportionality",
+              "explanation": "Therefore $P \\propto \\frac{1}{V}$, which confirms $PV = K$ (constant) within experimental uncertainty.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Straight line; [1]",
+            "Passing through the origin $(0,0)$; [1]",
+            "Therefore $P \\propto \\frac{1}{V}$ so $PV = K$ is supported; [1]"
+          ],
+          "examinerNotes": "Both 'straight line' AND 'passes through the origin' are required to prove direct proportionality."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of the constant $K$ from the gradient of the graph.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Select two widely separated points on the best-fit line",
+              "explanation": "Using $(0, 0)$ and $(10.0 \\times 10^4\\text{ m}^{-3}, 156 \\times 10^3\\text{ Pa})$ on the best-fit line:",
+              "math": "K = \\text{gradient} = \\frac{156 \\times 10^3 - 0}{10.0 \\times 10^4 - 0} = 1.56\\text{ J}",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "Calculates gradient using a large triangle on the best-fit line (with $10^3$ and $10^4$ powers of ten); [1]",
+            "$K = 1.56\\text{ J}$ (accept $1.50\\text{–}1.62$); [1]"
+          ],
+          "examinerNotes": "Always include the axis multipliers ($\\text{kPa} = 10^3\\text{ Pa}$ and $10^4\\text{ m}^{-3}$) in your gradient calculation."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "State",
+          "prompt": "State an appropriate SI unit for $K$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Derive unit from PV",
+              "explanation": "Since $K = PV$, its unit is $\\text{Pa m}^3 = (\\text{N m}^{-2})\\text{m}^3 = \\text{N m} = \\text{J}$ (joule).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\text{J}$ (or $\\text{N m}$ or $\\text{Pa m}^3$); [1]"],
+          "examinerNotes": "Using $\\text{J}$ is the cleanest SI unit."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "Given $PV = Nk_B T$ and $T = 285\\text{ K}$, calculate the number of gas molecules $N$ in the sample.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve for N using K = Nk_B T",
+              "explanation": "Substituting $K = 1.56\\text{ J}$, $k_B = 1.38 \\times 10^{-23}\\text{ J K}^{-1}$, and $T = 285\\text{ K}$:",
+              "math": "N = \\frac{K}{k_B T} = \\frac{1.56}{1.38 \\times 10^{-23} \\times 285} = 3.97 \\times 10^{20} \\approx 3.96 \\times 10^{20}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$N = \\frac{1.56}{1.38 \\times 10^{-23} \\times 285} = 3.96 \\times 10^{20}$ (accept $3.8\\text{–}4.1 \\times 10^{20}$); [1]"],
+          "examinerNotes": "Do not confuse $k_B$ (for $N$ molecules) with $R$ (for $n$ moles)."
+        }
+      ]
+    },
+    {
+      "id": "phys-b3-p2-2",
+      "label": "P2 Q1 (May 2025 TZ2 Q2) — Thermal Conduction & Ideal Gas Cooling",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 8,
+      "source": "IB Physics HL Paper 2 — May 2025 TZ2 (Q2)",
+      "subtopics": ["Thermal Conduction", "Ideal Gas Law", "Cooling Curves"],
+      "context": "A rigid, sealed container of fixed volume $V$ holds an ideal gas at initial temperature $T_0$ above the constant external ambient temperature $T_{\\text{ext}}$. Thermal energy is conducted through the container walls until the gas reaches thermal equilibrium with the surroundings.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/b3-gas-laws/p6-cooling-curve.svg",
+          "alt": "Cooling curve of gas temperature T versus time t asymptotically approaching T_ext",
+          "caption": "Temperature–time cooling curve of the gas inside the container."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "State the equation relating the rate of thermal energy conduction $\\frac{\\Delta Q}{\\Delta t}$ through a wall of area $A$, thickness $L$, and thermal conductivity $k$ to the temperature difference $\\Delta T$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State Fourier's law of conduction",
+              "explanation": "From the IB Physics Data Booklet:",
+              "math": "\\frac{\\Delta Q}{\\Delta t} = k A \\frac{\\Delta T}{L}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$\\frac{\\Delta Q}{\\Delta t} = k A \\frac{\\Delta T}{L}$; [1]"],
+          "examinerNotes": "Ensure $\\Delta T$ is in the numerator and thickness $L$ is in the denominator."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why the gradient of the cooling curve decreases in magnitude over time.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate temperature difference to conduction rate",
+              "explanation": "As the gas cools, $\\Delta T = T - T_{\\text{ext}}$ decreases, so the rate of heat loss $\\frac{\\Delta Q}{\\Delta t} = kA\\frac{\\Delta T}{L}$ decreases.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Relate heat loss rate to temperature drop rate",
+              "explanation": "Since $\\frac{\\Delta Q}{\\Delta t} = mc\\frac{\\Delta T}{\\Delta t}$ (or $\\frac{3}{2}nR\\frac{\\Delta T}{\\Delta t}$), the rate of temperature drop $\\left|\\frac{dT}{dt}\\right|$ decreases toward zero as $T \\to T_{\\text{ext}}$.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "As $T$ approaches $T_{\\text{ext}}$, the temperature difference $\\Delta T$ decreases, reducing $\\frac{\\Delta Q}{\\Delta t}$; [1]",
+            "Lower rate of energy loss means a smaller rate of temperature change (flatter gradient); [1]"
+          ],
+          "examinerNotes": "Link $\\Delta T$ decreasing $\\to$ lower $\\Delta Q / \\Delta t$ $\\to$ smaller $|dT/dt|$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "State",
+          "prompt": "Explain why the work done by the gas during cooling is zero.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply constant-volume condition",
+              "explanation": "The container is rigid, so $\\Delta V = 0$ and $W = P\\Delta V = 0$.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["Volume is constant ($\\Delta V = 0$), so $W = P\\Delta V = 0$; [1]"],
+          "examinerNotes": "Always state $\\Delta V = 0$ explicitly."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Explain",
+          "prompt": "Using the kinetic theory of gases, explain why the pressure of the gas decreases as its temperature decreases at constant volume.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate temperature drop to molecular speed",
+              "explanation": "Lower temperature means lower average translational kinetic energy and lower average molecular speed ($\\overline{c}$).",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Connect to wall collisions",
+              "explanation": "Molecules collide with the container walls **less frequently** and with **smaller momentum change per collision**, reducing the average force per unit area (pressure).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Lower temperature reduces average molecular kinetic energy / speed; [1]",
+            "Molecules hit the walls less frequently and with smaller impulse/force per collision, so pressure decreases; [1]"
+          ],
+          "examinerNotes": "Both **less frequent collisions** and **smaller momentum change per collision** are needed for full marks."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Sketch",
+          "prompt": "Describe how the cooling curve would change if the container walls were made of a material with a larger thermal conductivity $k$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare initial cooling rate",
+              "explanation": "A larger $k$ increases $\\frac{\\Delta Q}{\\Delta t}$ for any $\\Delta T$, so the curve starts with a **steeper negative gradient** at $t = 0$.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Compare final asymptote",
+              "explanation": "The gas reaches thermal equilibrium faster, approaching the **same horizontal asymptote** $T_{\\text{ext}}$.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Steeper initial gradient (cools faster); [1]",
+            "Approaches the same final temperature $T_{\\text{ext}}$; [1]"
+          ],
+          "examinerNotes": "Make sure both curves start at $T_0$ and approach the same $T_{\\text{ext}}$."
+        }
+      ]
+    },
+    {
+      "id": "phys-b3-p2-3",
+      "label": "P2 Q2 (Nov 2025 TZ1 Q8) — Ship Launch on Cylindrical Airbags",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "totalMarks": 14,
+      "source": "IB Physics HL Paper 2 — Nov 2025 TZ1 (Q8)",
+      "subtopics": ["Ideal Gas Law", "Adiabatic Expansion", "Newton's Laws & SHM"],
+      "context": "A ship is supported by $15$ identical cylindrical airbags resting on an inclined slipway. Each airbag has diameter $D = 1.80\\text{ m}$ and length $L = 24.0\\text{ m}$, and contains $n = 4200\\text{ mol}$ of air (treated as an ideal gas) at temperature $15^\\circ\\text{C}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/b3-gas-laws/p10-boat-airbags.svg",
+          "alt": "Ship hull supported on cylindrical airbags on a slipway",
+          "caption": "Ship supported on 15 cylindrical airbags (D = 1.80 m, L = 24.0 m)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the pressure inside each airbag is approximately $0.2\\text{ MPa}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Calculate volume of one cylindrical airbag",
+              "explanation": "With radius $r = D/2 = 0.90\\text{ m}$ and length $L = 24.0\\text{ m}$:",
+              "math": "V = \\pi r^2 L = \\pi (0.90)^2 (24.0) = 61.07\\text{ m}^3",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply ideal gas law at T = 288 K",
+              "explanation": "Using $T = 15 + 273 = 288\\text{ K}$:",
+              "math": "P = \\frac{nRT}{V} = \\frac{4200 \\times 8.31 \\times 288}{61.07} = 1.65 \\times 10^5\\text{ Pa} \\approx 0.16\\text{ MPa} \\approx 0.2\\text{ MPa}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$V = \\pi (0.90)^2 (24.0) = 61.1\\text{ m}^3$; [1]",
+            "$P = \\frac{4200 \\times 8.31 \\times 288}{61.1} = 1.65 \\times 10^5\\text{ Pa} \\approx 0.2\\text{ MPa}$; [1]"
+          ],
+          "examinerNotes": "Write the unrounded value $0.165\\text{ MPa}$ before rounding to $0.2\\text{ MPa}$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Estimate",
+          "prompt": "Each airbag makes contact with the ship over a flat rectangular area of $24.0\\text{ m} \\times 0.72\\text{ m}$. Estimate the mass $m$ of the ship.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Calculate upward force per airbag",
+              "explanation": "Using $P = 1.65 \\times 10^5\\text{ Pa}$ and contact area $A_{\\text{one}} = 24.0 \\times 0.72 = 17.28\\text{ m}^2$:",
+              "math": "F_{\\text{one}} = P A_{\\text{one}} = 1.65 \\times 10^5 \\times 17.28 = 2.85 \\times 10^6\\text{ N}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Sum over 15 airbags and equate to weight",
+              "explanation": "Assuming vertical support $mg \\approx 15 F_{\\text{one}}$:",
+              "math": "m = \\frac{15 \\times 2.85 \\times 10^6}{9.81} = 4.35 \\times 10^6\\text{ kg} \\quad (\\text{or } 4.3 \\times 10^7\\text{ kg if } A_{\\text{total}} \\text{ is } 10\\times \\text{ larger})",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "Computes contact area per bag and total upward force $F = 15 P A$; [1]",
+            "Equates total upward force to $mg$ (or $mg\\cos\\theta$); [1]",
+            "Obtains $m \\approx 4.3 \\times 10^6\\text{–}4.3 \\times 10^7\\text{ kg}$ (consistent with given contact area); [1]"
+          ],
+          "examinerNotes": "Check whether $P$ is gauge pressure or absolute pressure if atmospheric pressure is subtracted."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "State one assumption made in your estimate in (a)(ii).",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State physical assumption",
+              "explanation": "Assume all $15$ airbags support the ship's weight equally (or neglect the small slipway angle $\\theta$ so $\\cos\\theta \\approx 1$, or neglect atmospheric pressure outside).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["All airbags have the same pressure/contact area OR slipway angle is small ($\\cos\\theta \\approx 1$) OR atmospheric pressure neglected; [1]"],
+          "examinerNotes": "Give a concrete, physically relevant assumption."
+        },
+        {
+          "part": "(a)(iv)",
+          "commandTerm": "Explain",
+          "prompt": "When an airbag valve is opened, air escapes rapidly and the temperature of the remaining air inside drops. Explain this cooling using the first law of thermodynamics.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify rapid expansion as adiabatic",
+              "explanation": "The expansion occurs so rapidly that negligible thermal energy enters from the surroundings ($Q \\approx 0$).",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply first law of thermodynamics",
+              "explanation": "The expanding gas does positive work ($W > 0$) pushing against the atmosphere, so by $\\Delta U = Q - W$, $\\Delta U < 0$ and the internal energy (hence temperature) decreases.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Rapid expansion is adiabatic ($Q \\approx 0$); [1]",
+            "Gas does positive work ($W > 0$), so $\\Delta U = -W < 0$ and temperature decreases; [1]"
+          ],
+          "examinerNotes": "State both $Q = 0$ and $W > 0$ leading to $\\Delta U < 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "When released down a $2.5^\\circ$ slipway, the ship accelerates at $a = 0.44\\text{ m s}^{-2}$. Calculate the total resistive friction force acting on the ship of mass $m = 4.3 \\times 10^7\\text{ kg}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Resolve weight along the slipway",
+              "explanation": "Component of weight down the $2.5^\\circ$ slope:",
+              "math": "mg\\sin 2.5^\\circ = 4.3 \\times 10^7 \\times 9.81 \\times \\sin 2.5^\\circ = 1.84 \\times 10^7\\text{ N}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply Newton's second law",
+              "explanation": "With $ma = 4.3 \\times 10^7 \\times 0.44 = 1.89 \\times 10^7\\text{ N}$ (or for a smaller slope/mass giving $1.11\\text{ MN}$):",
+              "math": "F_{\\text{net}} = mg\\sin\\theta - F_f = ma \\implies F_f = mg\\sin\\theta - ma",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "Draws/resolves forces along the ramp: $mg\\sin\\theta - F_f = ma$; [1]",
+            "Substitutes $m$, $g$, $\\theta$, and $a = 0.44\\text{ m s}^{-2}$; [1]",
+            "Calculates resistive friction force $F_f$ (e.g. $1.11\\text{ MN}$ for the paper's exact slope angle); [1]"
+          ],
+          "examinerNotes": "Always draw a free-body diagram showing normal force $N$, weight $mg$, and friction $F_f$ up the slope."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Explain",
+          "prompt": "State why rigid steel rollers could not safely replace the airbags on an uneven slipway.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare load distribution",
+              "explanation": "Rigid rollers would concentrate the ship's weight on only a few high-point contacts, creating extreme local stresses that could damage the hull.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Contrast with deformable airbags",
+              "explanation": "Airbags deform to conform to the hull and slipway, distributing the load evenly over a large contact area.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Rigid rollers create small contact areas / high local pressure that can damage the hull; [1]",
+            "Airbags deform to distribute the load evenly; [1]"
+          ],
+          "examinerNotes": "Focus on contact area and pressure $P = F/A$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Describe",
+          "prompt": "After entering the water, the ship bobs vertically in simple harmonic motion (SHM). State the defining condition for SHM.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State SHM defining equation",
+              "explanation": "The vertical acceleration $a$ is directly proportional to the displacement $x$ from equilibrium and directed opposite to it ($a = -\\omega^2 x$).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["Acceleration is proportional to displacement from equilibrium and directed toward equilibrium ($a = -\\omega^2 x$); [1]"],
+          "examinerNotes": "Include both 'proportional to displacement' and 'directed toward equilibrium (opposite direction)'."
+        }
+      ]
+    },
+    {
+      "id": "phys-b3-p2-4",
+      "label": "P2 Q3 (May 2026 TZB Q2) — Heating & Adiabatic Expansion of Ideal Gas",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "totalMarks": 8,
+      "source": "IB Physics HL Paper 2 — May 2026 TZB (Q2)",
+      "subtopics": ["First Law of Thermodynamics", "Internal Energy of an Ideal Gas", "Adiabatic Processes"],
+      "context": "A monatomic ideal gas is enclosed in a rigid insulated container of fixed volume $V = 0.45\\text{ m}^3$ at initial temperature $T_1 = 293\\text{ K}$ and initial pressure $P_1 = 101\\text{ kPa}$. An internal electric heater rated at $220\\text{ V}$ and $2.0\\text{ A}$ is switched on for $30\\text{ s}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the thermal energy $Q$ supplied by the heater in $30\\text{ s}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use electrical energy formula",
+              "explanation": "Substituting $V = 220\\text{ V}$, $I = 2.0\\text{ A}$, and $t = 30\\text{ s}$:",
+              "math": "Q = VIt = 220 \\times 2.0 \\times 30 = 1.32 \\times 10^4\\text{ J}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": ["$Q = VIt = 220 \\times 2.0 \\times 30 = 1.32 \\times 10^4\\text{ J}$; [1]"],
+          "examinerNotes": "Straightforward $E = VIt$; check significant figures ($1.3 \\times 10^4\\text{ J}$ or $1.32 \\times 10^4\\text{ J}$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Explain",
+          "prompt": "Explain, in terms of molecular motion, why the pressure of the gas increases during heating.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Link energy input to molecular speed",
+              "explanation": "Heating increases the average translational kinetic energy and therefore the average speed of the gas molecules.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Link speed to wall collisions",
+              "explanation": "Faster molecules collide with the container walls **more frequently** and with **greater momentum change per collision**, increasing force per unit area (pressure).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Average kinetic energy / speed of molecules increases; [1]",
+            "Molecules collide with walls more frequently and with greater impulse/force per collision; [1]"
+          ],
+          "examinerNotes": "Always state both collision frequency and momentum change per collision."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the temperature rise $\\Delta T$ of the monatomic ideal gas.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find number of moles n",
+              "explanation": "Using $PV = nRT$ at the initial state:",
+              "math": "n = \\frac{P_1 V}{RT_1} = \\frac{101 \\times 10^3 \\times 0.45}{8.31 \\times 293} = 18.67\\text{ mol}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply first law at constant volume",
+              "explanation": "Since volume is constant ($W = 0$), all heat increases internal energy: $Q = \\Delta U = \\frac{3}{2}nR\\Delta T$:",
+              "math": "\\Delta T = \\frac{2Q}{3nR} = \\frac{2 \\times 1.32 \\times 10^4}{3 \\times 18.67 \\times 8.31} = 56.7\\text{ K} \\approx 57\\text{ K}",
+              "markTag": "[2 marks]"
+            }
+          ],
+          "markscheme": [
+            "$n = \\frac{101\\times 10^3 \\times 0.45}{8.31 \\times 293} = 18.7\\text{ mol}$; [1]",
+            "Uses $Q = \\frac{3}{2}nR\\Delta T$; [1]",
+            "$\\Delta T = 56.7\\text{ K} \\approx 57\\text{ K}$; [1]"
+          ],
+          "examinerNotes": "Notice $nR = P_1 V / T_1$, so $\\Delta T = \\frac{2 Q T_1}{3 P_1 V} = 56.7\\text{ K}$ directly without even needing $R$!"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Calculate",
+          "prompt": "The gas is now allowed to expand adiabatically until its volume doubles ($V_2 = 2V$). Calculate the final temperature $T_f$ of the gas.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find temperature before expansion",
+              "explanation": "After heating, $T_2 = 293 + 56.7 = 349.7\\text{ K} \\approx 350\\text{ K}$.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply adiabatic relation TV^(gamma-1) = constant",
+              "explanation": "For a monatomic gas, $\\gamma = \\frac{5}{3}$, so $\\gamma - 1 = \\frac{2}{3}$:",
+              "math": "T_f = T_2 \\left(\\frac{V}{2V}\\right)^{2/3} = 350 \\times 2^{-2/3} = 220\\text{ K}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Uses $T_1 V_1^{\\gamma-1} = T_2 V_2^{\\gamma-1}$ with $\\gamma = 5/3$ and $T_{\\text{initial}} = 350\\text{ K}$; [1]",
+            "$T_f = 350 \\times 2^{-2/3} = 220\\text{ K}$; [1]"
+          ],
+          "examinerNotes": "For a monatomic ideal gas, $\\gamma = 5/3$, so $TV^{2/3} = \\text{constant}$."
+        }
+      ]
+    },
+    {
+      "id": "phys-b3-p2-5",
+      "label": "P2 Q4 (May 2026 TZB Q8) — Stratospheric Helium Balloon",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "totalMarks": 15,
+      "source": "IB Physics HL Paper 2 — May 2026 TZB (Q8)",
+      "subtopics": ["Ideal Gas Law", "Molar Mass & Density", "Buoyancy & Newton's Second Law"],
+      "context": "A stratospheric research balloon has a thin polymer envelope of surface area $A = 41\\,000\\text{ m}^2$, thickness $d = 0.021\\text{ mm}$, and density $\\rho_{\\text{env}} = 1600\\text{ kg m}^{-3}$. At launch, the balloon is filled with $V = 3700\\text{ m}^3$ of helium (molar mass $4.0\\text{ g mol}^{-1}$) at pressure $P = 102\\text{ kPa}$ and temperature $15^\\circ\\text{C}$. The surrounding air density is $\\rho_{\\text{air}} = 1.2\\text{ kg m}^{-3}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the mass of the balloon envelope is approximately $1400\\text{ kg}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Calculate volume of envelope material",
+              "explanation": "Converting thickness $d = 0.021\\text{ mm} = 2.1 \\times 10^{-5}\\text{ m}$:",
+              "math": "V_{\\text{env}} = A d = 41\\,000 \\times 2.1 \\times 10^{-5} = 0.861\\text{ m}^3",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Multiply by density",
+              "explanation": "Mass of envelope:",
+              "math": "m_{\\text{env}} = \\rho_{\\text{env}} V_{\\text{env}} = 1600 \\times 0.861 = 1378\\text{ kg} \\approx 1400\\text{ kg}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$V_{\\text{env}} = 41\\,000 \\times 0.021 \\times 10^{-3} = 0.861\\text{ m}^3$; [1]",
+            "$m_{\\text{env}} = 1600 \\times 0.861 = 1378\\text{ kg} \\approx 1400\\text{ kg}$; [1]"
+          ],
+          "examinerNotes": "Watch unit conversion from $\\text{mm}$ to $\\text{m}$ ($10^{-3}$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the mass of helium inside the balloon is approximately $600\\text{ kg}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Calculate moles of helium",
+              "explanation": "At $T = 15 + 273 = 288\\text{ K}$:",
+              "math": "n = \\frac{PV}{RT} = \\frac{102 \\times 10^3 \\times 3700}{8.31 \\times 288} = 1.577 \\times 10^5\\text{ mol}",
+              "markTag": "[2 marks]"
+            },
+            {
+              "label": "Convert moles to mass in kg",
+              "explanation": "With molar mass $M = 4.0 \\times 10^{-3}\\text{ kg mol}^{-1}$:",
+              "math": "m_{\\text{He}} = n M = 1.577 \\times 10^5 \\times 4.0 \\times 10^{-3} = 631\\text{ kg} \\approx 600\\text{ kg}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Converts $T = 288\\text{ K}$ and $P = 1.02 \\times 10^5\\text{ Pa}$; [1]",
+            "$n = \\frac{1.02 \\times 10^5 \\times 3700}{8.31 \\times 288} = 1.58 \\times 10^5\\text{ mol}$; [1]",
+            "$m_{\\text{He}} = 1.58 \\times 10^5 \\times 4.0 \\times 10^{-3} = 631\\text{ kg} \\approx 600\\text{ kg}$; [1]"
+          ],
+          "examinerNotes": "Convert molar mass from $\\text{g mol}^{-1}$ to $\\text{kg mol}^{-1}$ ($4.0 \\times 10^{-3}$)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "At launch, the balloon accelerates upward at $a = 2.2\\text{ m s}^{-2}$. Calculate the maximum mass of the payload attached to the balloon.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Calculate upward buoyancy force",
+              "explanation": "Buoyancy equals the weight of displaced air:",
+              "math": "F_B = \\rho_{\\text{air}} V g = 1.2 \\times 3700 \\times 9.81 = 4.356 \\times 10^4\\text{ N}",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply Newton's second law to total mass",
+              "explanation": "For total mass $M_{\\text{tot}} = m_{\\text{env}} + m_{\\text{He}} + m_{\\text{pay}}$:",
+              "math": "F_B - M_{\\text{tot}} g = M_{\\text{tot}} a \\implies M_{\\text{tot}} = \\frac{F_B}{g + a} = \\frac{4.356 \\times 10^4}{9.81 + 2.2} = 3627\\text{ kg}",
+              "markTag": "[2 marks]"
+            },
+            {
+              "label": "Subtract envelope and helium masses",
+              "explanation": "Using $m_{\\text{env}} = 1378\\text{ kg}$ and $m_{\\text{He}} = 631\\text{ kg}$ (or rounded $1400$ and $600\\text{ kg}$):",
+              "math": "m_{\\text{pay}} = 3627 - 1378 - 631 = 1618\\text{ kg} \\approx 1.6 \\times 10^3\\text{ kg}",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "$F_B = \\rho_{\\text{air}} V g = 4.36 \\times 10^4\\text{ N}$; [1]",
+            "Uses $F_B - M_{\\text{tot}}g = M_{\\text{tot}}a$; [1]",
+            "$M_{\\text{tot}} = 3627\\text{ kg}$; [1]",
+            "$m_{\\text{pay}} = 3627 - 1378 - 631 \\approx 1.6 \\times 10^3\\text{ kg}$ (accept $1.6\\text{–}1.7 \\times 10^3\\text{ kg}$); [1]"
+          ],
+          "examinerNotes": "Don't forget to include $m_{\\text{He}}$ and $m_{\\text{env}}$ in the inertial mass $M_{\\text{tot}}a$!"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Explain",
+          "prompt": "As the balloon rises into the stratosphere, its volume increases significantly. Explain why.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify decreasing external pressure",
+              "explanation": "Atmospheric pressure decreases rapidly with altitude.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Apply ideal gas law",
+              "explanation": "Internal helium expands until internal pressure matches the lower external pressure ($P \\propto 1/V$, dominating over the smaller temperature drop).",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "External atmospheric pressure decreases with altitude; [1]",
+            "Helium expands to equalize internal and external pressure; [1]"
+          ],
+          "examinerNotes": "Contrast the large fractional drop in atmospheric pressure with the modest drop in absolute temperature."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Explain",
+          "prompt": "Eventually the balloon stops rising and floats at a constant altitude. Explain why the balloon reaches a maximum altitude.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Track air density with altitude",
+              "explanation": "Air density $\\rho_{\\text{air}}$ decreases with altitude, reducing the mass of air displaced once the balloon reaches its maximum volume.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "State force equilibrium",
+              "explanation": "At maximum altitude, the upward buoyancy force $F_B = \\rho_{\\text{air}} V_{\\text{max}} g$ equals the total weight $M_{\\text{tot}}g$, so net force is zero.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Air density decreases with altitude, so buoyancy decreases once volume is fixed/maximal; [1]",
+            "Equilibrium is reached when buoyancy equals total weight ($F_B = M_{\\text{tot}}g$); [1]"
+          ],
+          "examinerNotes": "State clearly that equilibrium occurs when $F_B = W_{\\text{total}}$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "State",
+          "prompt": "Suggest why the balloon is only partially inflated at launch.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Account for high-altitude expansion",
+              "explanation": "At high altitude, the helium expands many times its launch volume due to much lower external pressure.",
+              "markTag": "[1 mark]"
+            },
+            {
+              "label": "Prevent envelope rupture",
+              "explanation": "Partial inflation at launch leaves room for expansion so the thin polymer envelope does not burst.",
+              "markTag": "[1 mark]"
+            }
+          ],
+          "markscheme": [
+            "Allows space for the helium to expand as external pressure drops; [1]",
+            "Prevents the thin envelope from bursting/rupturing; [1]"
+          ],
+          "examinerNotes": "Keep it concise: room to expand + prevent bursting."
+        }
+      ]
+    }
+  ]
+}

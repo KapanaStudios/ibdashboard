@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 4.4",
+  "topicTitle": "Correlation and regression of y on x",
+  "theme": "Topic 4 — Statistics and Probability",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 4 Statistics & Probability — SL 4.4",
+  "questions": [
+    {
+      "id": "math-t4-4.4-q1",
+      "label": "May 2025 P2 TZ2 Q1 (Play Time vs Sleep Time)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "May 2025, Paper 2, TZ2, Q1",
+      "subtopics": ["regression line", "linear regression", "prediction"],
+      "context": "The following table shows the number of hours of play time, $x$, and sleep time, $y$, for a group of six children, over the period of one week.",
+      "table": {
+        "headers": ["Play time ($x$)", "$11$", "$13$", "$14$", "$17$", "$22$", "$24$"],
+        "rows": [
+          ["Sleep time ($y$)", "$62$", "$65$", "$68$", "$75$", "$84$", "$87$"]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "The regression line of $y$ on $x$ for this data can be written in the form $y = ax + b$. Find the value of $a$ and the value of $b$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute linear regression on GDC",
+              "explanation": "Enter the six $(x, y)$ pairs into lists and run LinReg($ax+b$).",
+              "math": "$$a = 1.97651\\dots \\approx 1.98, \\qquad b = 40.2286\\dots \\approx 40.2$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": ["A1A1 $a = 1.98$, $b = 40.2$ ($y = 1.98x + 40.2$)"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Estimate",
+          "prompt": "Use the equation of the regression line to estimate the sleep time of a child whose weekly play time is $20$ hours.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = 20$ using unrounded coefficients",
+              "explanation": "Evaluate $y = 1.97651\\dots(20) + 40.2286\\dots$.",
+              "math": "$$y = 79.7589\\dots \\approx 79.8\\text{ hours}$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) substitute $x=20$", "A1 $79.8$ (hours)"]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.4-ex1",
+      "label": "Extra Practice 1 (Correlation, Regression & Extrapolation)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 4.4 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": ["Pearson correlation coefficient", "regression line", "extrapolation"],
+      "context": "(Calculator allowed.) Consider the bivariate data: $x: 2, 4, 5, 7, 9, 10$ and $y: 15, 19, 22, 25, 31, 33$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $r$ and the regression line of $y$ on $x$, and estimate $y$ when $x = 6$. Comment on the reliability of an estimate at $x = 30$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute $r$ and regression line on GDC",
+              "explanation": "Use GDC linear regression.",
+              "math": "$$r \\approx 0.997 \\text{ (very strong positive)}, \\qquad y \\approx 2.26x + 10.2$$",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Predict at $x = 6$ and assess $x = 30$",
+              "explanation": "$x = 6$ is interpolation within $[2, 10]$; $x = 30$ is far outside the data range.",
+              "math": "$$y(6) \\approx 23.8; \\qquad x = 30 \\text{ is unreliable (extrapolation)}$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$r \\approx 0.997$; $y \\approx 2.26x + 10.2$; $y(6) \\approx 23.8$; $x=30$ is unreliable extrapolation."
+          ]
+        }
+      ]
+    }
+  ]
+}

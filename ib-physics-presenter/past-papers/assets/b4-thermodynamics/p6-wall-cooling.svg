@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-label="Thermal conduction through a wall and temperature vs time cooling curve">
+  <style>
+    .axis { stroke: currentColor; stroke-width: 2; fill: none; }
+    .wall { fill: currentColor; fill-opacity: 0.14; stroke: currentColor; stroke-width: 1.8; }
+    .curve { stroke: #2563eb; stroke-width: 2.6; fill: none; }
+    .dash { stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 4,4; opacity: 0.55; }
+    .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+    .small { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; }
+  </style>
+  <!-- Left: Wall conduction schematic -->
+  <g transform="translate(20, 20)">
+    <rect class="wall" x="105" y="35" width="42" height="160" />
+    <text class="lbl" x="50" y="95" text-anchor="middle">Inside</text>
+    <text class="small" x="50" y="115" text-anchor="middle">T<tspan dy="3" font-size="9">in</tspan><tspan dy="-3"> = 22 °C</tspan></text>
+    <text class="lbl" x="205" y="95" text-anchor="middle">Outside</text>
+    <text class="small" x="205" y="115" text-anchor="middle">T<tspan dy="3" font-size="9">out</tspan><tspan dy="-3"> = 5 °C</tspan></text>
+    <line stroke="#ef4444" stroke-width="2.4" x1="80" y1="145" x2="170" y2="145" />
+    <polygon fill="#ef4444" points="178,145 167,139 167,151" />
+    <text class="small" x="126" y="164" text-anchor="middle">Heat flow</text>
+    <text class="small" x="126" y="212" text-anchor="middle">Wall thickness d</text>
+  </g>
+  <!-- Right: Cooling curve T vs t -->
+  <g transform="translate(310, 20)">
+    <polyline class="axis" points="55,20 55,205 295,205" />
+    <text class="lbl" x="22" y="30">T / °C</text>
+    <text class="lbl" x="285" y="225">t</text>
+    <line class="dash" x1="55" y1="165" x2="285" y2="165" />
+    <text class="small" x="48" y="169" text-anchor="end">5</text>
+    <text class="small" x="48" y="54" text-anchor="end">22</text>
+    <path class="curve" d="M 55,50 Q 115,148 285,163" />
+  </g>
+</svg>

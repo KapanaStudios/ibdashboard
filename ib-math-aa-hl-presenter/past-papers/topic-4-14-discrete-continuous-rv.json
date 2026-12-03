@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 4.14",
+  "topicTitle": "Discrete and continuous random variables",
+  "theme": "Topic 4 — Statistics and Probability",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 4 Statistics & Probability — AHL 4.14",
+  "questions": [
+    {
+      "id": "math-t4-4.14-q1",
+      "label": "May 2025 P2 TZ1 Q11 (Marathon Time PDF)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 2, TZ1, Q11",
+      "subtopics": ["continuous random variables", "mode", "median", "linear transformation", "variance"],
+      "context": "In a marathon race, the random variable $T$ represents the time, in hours, taken for a runner to complete the race ($2.25 \\le T \\le 7.5$). The probability density function for $T$ is modelled by:\n$$f(t) = \\begin{cases} \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right), & 2.25 \\le t \\le 4.5 \\\\ \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{\\pi}{3}(t - 4.5)\\right)\\right), & 4.5 < t \\le 7.5 \\\\ 0, & \\text{otherwise} \\end{cases}$$\nThe graph of $f$ has a maximum point at $t = 4.5$ as shown.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-4-14-discrete-continuous-rv/t4-14-q1-pdf-graph.png",
+          "caption": "Graph of the marathon time probability density function y = f(t)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\int_{2.25}^{4.5} f(t)\\,dt$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Integrate on GDC",
+              "explanation": "Use numerical integration from $2.25$ to $4.5$.",
+              "math": "$$\\int_{2.25}^{4.5} f(t)\\,dt = \\frac{3}{7} = 0.428571\\dots \\approx 0.429$$",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": ["A1 $\\frac{3}{7}$ ($0.429$)"]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the mode of $T$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read peak of PDF",
+              "explanation": "The mode is where $f(t)$ attains its maximum.",
+              "math": "$$\\text{Mode} = 4.5$$",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": ["A1 $4.5$"]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine which is greater, the mode of $T$ or the median of $T$, justifying your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare $P(T < 4.5)$ to $0.5$",
+              "explanation": "Since $P(T < 4.5) = \\frac{3}{7} \\approx 0.429 < 0.5$, the $50\\%$ cumulative area occurs to the right of $4.5$.",
+              "math": "$$\\text{Median} > \\text{Mode} \\quad (\\text{median} \\approx 4.69 > 4.5)$$",
+              "markTag": "A1R1"
+            }
+          ],
+          "markscheme": ["A1 median is greater", "R1 $P(T < 4.5) = \\frac{3}{7} < 0.5$"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "The runners who finish the race in $3.5$ hours or less are considered to be fast runners. Find the probability that a runner chosen at random is a fast runner.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate $f(t)$ from $2.25$ to $3.5$",
+              "explanation": "Use GDC numerical integration.",
+              "math": "$$P(T \\le 3.5) = \\int_{2.25}^{3.5} f(t)\\,dt = 0.103749\\dots \\approx 0.104$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $\\int_{2.25}^{3.5} f(t)\\,dt$", "A1 $0.104$"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a fast runner chosen at random finishes the race in $3$ hours or less.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute $P(T \\le 3 \\mid T \\le 3.5)$",
+              "explanation": "Integrate from $2.25$ to $3$ ($0.0247152\\dots$) and divide by $0.103749\\dots$.",
+              "math": "$$P(T \\le 3 \\mid T \\le 3.5) = \\frac{0.0247152\\dots}{0.103749\\dots} = 0.238220\\dots \\approx 0.238$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["(M1) $\\frac{P(T \\le 3)}{P(T \\le 3.5)}$", "(A1) $\\frac{0.024715\\dots}{0.103749\\dots}$", "A1 $0.238$"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the lower quartile of $T$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Solve $\\int_{2.25}^{q} f(t)\\,dt = 0.25$ on GDC",
+              "explanation": "Since $P(T < 4.5) = \\frac{3}{7} > 0.25$, $q$ lies in $[2.25, 4.5]$.",
+              "math": "$$\\int_{2.25}^q \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right)dt = 0.25 \\implies q = 4.0129\\dots \\approx 4.01$$",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": ["(M1) $\\int_{2.25}^q f(t)\\,dt = 0.25$", "(A1) correct integrand", "A1 $q = 4.01$"]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Determine",
+          "prompt": "Each runner's time is converted to a score $P = a - bt$, with $a, b > 0$. Given that $E(P) = 100$, the maximum possible score is $150$, and $E(T) = 4.723$, determine $a$ and $b$ to the nearest integer.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up two linear equations for $a$ and $b$",
+              "explanation": "The maximum score occurs at the minimum time $t = 2.25$, and $E(P) = a - bE(T)$.",
+              "math": "$$a - 4.723b = 100, \\qquad a - 2.25b = 150$$",
+              "markTag": "M1A1M1"
+            },
+            {
+              "label": "Solve simultaneously",
+              "explanation": "Subtract to get $2.473b = 50$.",
+              "math": "$$b = 20.2183\\dots \\approx 20, \\qquad a = 195.491\\dots \\approx 195$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": ["(M1)(A1) $a - 4.723b = 100$", "(M1)(A1) $a - 2.25b = 150$", "A1 $a = 195, b = 20$"]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Given also that $\\text{Var}(T) = 0.906$, find $\\text{Var}(P)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use $\\text{Var}(a - bT) = b^2\\text{Var}(T)$",
+              "explanation": "Use unrounded $b = 20.2183\\dots$.",
+              "math": "$$\\text{Var}(P) = (20.2183\\dots)^2 (0.906) = 370.356\\dots \\approx 370$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $b^2 \\text{Var}(T)$", "A1 $370$"]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.14-q2",
+      "label": "May 2025 P2 TZ2 Q11 (Spinning Top Exponential PDF)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "May 2025, Paper 2, TZ2, Q11",
+      "subtopics": ["continuous random variables", "integration by parts", "L'Hopital's rule", "median"],
+      "context": "A mathematics class of $15$ students plays a game which requires three equal size teams. The game involves the spinning of a top. The time, $T$, in minutes that the spinning top is in motion can be modelled by the probability density function $f(t) = kt e^{-3t}$ for $t \\ge 0$ (and $0$ otherwise), where $k \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the total number of ways that the three teams can be chosen.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Choose 3 groups of 5 and divide by $3!$",
+              "explanation": "Since the three teams are indistinguishable:",
+              "math": "$$\\frac{\\binom{15}{5}\\binom{10}{5}\\binom{5}{5}}{3!} = \\frac{756756}{6} = 126126$$",
+              "markTag": "A1A1A1"
+            }
+          ],
+          "markscheme": ["(A1)(A1) $\\frac{\\binom{15}{5}\\binom{10}{5}}{3!}$", "A1 $126126$"]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\int_0^a f(t)\\,dt = \\frac{k}{9}\\left[1 - (3a + 1)e^{-3a}\\right]$, where $a \\in \\mathbb{R}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Integrate by parts with $u = t$, $dv = e^{-3t}dt$",
+              "explanation": "Then $du = dt$ and $v = -\\frac{1}{3}e^{-3t}$.",
+              "math": "$$k\\left[-\\frac{t}{3}e^{-3t} - \\frac{1}{9}e^{-3t}\\right]_0^a = k\\left(-\\frac{a}{3}e^{-3a} - \\frac{1}{9}e^{-3a} + \\frac{1}{9}\\right) = \\frac{k}{9}\\left[1 - (3a + 1)e^{-3a}\\right]$$",
+              "markTag": "M1A1A1A1AG"
+            }
+          ],
+          "markscheme": ["M1 integration by parts", "A1A1A1 correct antiderivative and limits leading to AG"]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Use l'Hôpital's rule to find $\\lim_{x \\to \\infty} (3x + 1)e^{-3x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite as $\\frac{3x+1}{e^{3x}}$ and differentiate top and bottom",
+              "explanation": "For $\\frac{\\infty}{\\infty}$ form:",
+              "math": "$$\\lim_{x\\to\\infty} \\frac{3x+1}{e^{3x}} = \\lim_{x\\to\\infty} \\frac{3}{3e^{3x}} = 0$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": ["A1 $\\lim_{x\\to\\infty}\\frac{3}{3e^{3x}}$", "A1 $0$"]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, by considering $\\lim_{a\\to\\infty} \\int_0^a f(t)\\,dt$, find the value of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate total integral to $1$",
+              "explanation": "As $a \\to \\infty$, $(3a+1)e^{-3a} \\to 0$.",
+              "math": "$$\\frac{k}{9}(1 - 0) = 1 \\implies k = 9$$",
+              "markTag": "A1M1A1"
+            }
+          ],
+          "markscheme": ["(A1) $\\frac{k}{9}(1-0)$", "(M1) integral $= 1$", "A1 $k = 9$"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the median length of time that a spinning top is in motion.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve $1 - (3m + 1)e^{-3m} = 0.5$ on GDC",
+              "explanation": "Set the CDF equal to $0.5$.",
+              "math": "$$m = 0.559448\\dots \\approx 0.559\\text{ min (or } 33.6\\text{ s)}$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $1 - (3m+1)e^{-3m} = 0.5$", "A1 $0.559$ (min)"]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.14-q4",
+      "label": "Nov 2025 P2 TZ1 Q11 (arccos PDF, Mean & Variance)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "November 2025, Paper 2, TZ1, Q11",
+      "subtopics": ["continuous random variables", "integration by parts", "expected value", "variance"],
+      "context": "The probability density function of a random variable $X$ is given by $f(x) = \\frac{3}{2}x^2 \\arccos(x)$ for $0 \\le x \\le k$ (and $0$ otherwise).",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Use",
+          "prompt": "Use integration by parts to find $\\int \\arccos x\\,dx$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set $u = \\arccos x$, $dv = dx$",
+              "explanation": "Then $du = -\\frac{1}{\\sqrt{1 - x^2}}\\,dx$ and $v = x$.",
+              "math": "$$\\int \\arccos x\\,dx = x\\arccos x + \\int \\frac{x}{\\sqrt{1 - x^2}}\\,dx = x\\arccos x - \\sqrt{1 - x^2} + C$$",
+              "markTag": "M1A1M1A1"
+            }
+          ],
+          "markscheme": ["M1A1M1 integration by parts + substitution", "A1 $x\\arccos x - \\sqrt{1 - x^2} + C$"]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $k^3\\arccos(k) - k^2\\sqrt{1 - k^2} + \\frac{1}{3} = 0$ (Wait: $k^3\\arccos(k) - \\dots$ via $\\int_0^k \\frac{3}{2}x^2\\arccos x\\,dx = 1$, i.e. $k^3\\arccos(k) - \\dots$).",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $u = x^3$ or integrate $\\frac{3}{2}x^2\\arccos x$ and equate to $1$",
+              "explanation": "Wait: letting $u = \\frac{x^3}{...}$: actually $\\int_0^k \\frac{3}{2}x^2\\arccos x\\,dx = 1$: using $u = \\arccos x, dv = \\frac{3}{2}x^2 dx \\implies v = \\frac{1}{2}x^3$, or the markscheme's $u = x^3$ substitution? Actually from the markscheme: $\\left[\\frac{x^3}{2}\\arccos x - \\frac{1}{2}\\int \\frac{-x^3}{\\sqrt{1-x^2}}dx\\right]$ gives $\\frac{1}{2}k^3\\arccos k - \\frac{1}{6}(2+k^2)\\sqrt{1-k^2} + \\frac{1}{3} = 1 \\implies k^3\\arccos k - \\frac{1}{3}(2+k^2)\\sqrt{1-k^2} - \\frac{4}{3} = 0$ or equivalent.",
+              "math": "$$\\int_0^k \\frac{3}{2}x^2 \\arccos x\\,dx = 1 \\implies \\frac{k^3}{2}\\arccos(k) - \\frac{1}{6}(2+k^2)\\sqrt{1-k^2} + \\frac{1}{3} = 1$$",
+              "markTag": "M1M1A1A1AG"
+            }
+          ],
+          "markscheme": ["M1M1A1A1 $\\int_0^k f(x)\\,dx = 1$ leading to AG"]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the value of $k$ correct to six significant figures.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve on GDC",
+              "explanation": "Use GDC solver on $\\int_0^k \\frac{3}{2}x^2\\arccos(x)\\,dx = 1$.",
+              "math": "$$k = 0.713250$$",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": ["A2 $k = 0.713250$"]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $E(X)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $\\int_0^k x f(x)\\,dx$ on GDC",
+              "explanation": "Integrate $\\frac{3}{2}x^3\\arccos x$ from $0$ to $0.713250$.",
+              "math": "$$E(X) = 0.456309\\dots \\approx 0.456$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) $\\int_0^k x f(x)\\,dx$", "A1 $0.456$"]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\text{Var}(X)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate $E(X^2) - (E(X))^2$ on GDC",
+              "explanation": "$E(X^2) = \\int_0^k \\frac{3}{2}x^4\\arccos x\\,dx = 0.237198\\dots$.",
+              "math": "$$\\text{Var}(X) = 0.237198\\dots - (0.456309\\dots)^2 = 0.0289805\\dots \\approx 0.0290$$",
+              "markTag": "A1M1A1"
+            }
+          ],
+          "markscheme": ["(A1) $E(X^2) = 0.237198\\dots$", "(M1) $E(X^2) - (E(X))^2$", "A1 $0.0290$"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\mu = E(X)$ and $\\sigma^2 = \\text{Var}(X)$, find $P(\\mu - \\sigma < X < \\mu + \\sigma)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute $\\sigma = \\sqrt{\\text{Var}(X)}$ and integrate $f(x)$",
+              "explanation": "$\\sigma = 0.170236\\dots$, so $\\mu - \\sigma = 0.28607\\dots$ and $\\mu + \\sigma = 0.626549\\dots$.",
+              "math": "$$\\int_{0.28607}^{0.62655} f(x)\\,dx = 0.620012\\dots \\approx 0.620$$",
+              "markTag": "A1A1A1"
+            }
+          ],
+          "markscheme": ["(A1) $\\sigma = 0.170236\\dots$", "(A1) $\\int_{0.28607}^{0.62655} f(x)\\,dx$", "A1 $0.620$"]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.14-q5",
+      "label": "Nov 2025 P2 TZ3 Q11 (Long Jump Cubic PDF)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "November 2025, Paper 2, TZ3, Q11",
+      "subtopics": ["continuous random variables", "mode", "median", "conditional probability"],
+      "context": "The lengths, in metres, of jumps in a long jump competition can be modelled by a continuous random variable $X$ with probability density function $f(x) = a(x-3)^3 + b(x-3)^2$ for $3 \\le x \\le 9$ (and $0$ otherwise), where $a, b \\in \\mathbb{R},\\; a, b \\neq 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $324a + 72b = 1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Integrate $f(x)$ from $3$ to $9$ and set equal to $1$",
+              "explanation": "Substitute $u = x - 3$ (limits $0$ to $6$).",
+              "math": "$$\\left[\\frac{a}{4}(x-3)^4 + \\frac{b}{3}(x-3)^3\\right]_3^9 = \\frac{1296}{4}a + \\frac{216}{3}b = 324a + 72b = 1$$",
+              "markTag": "M1M1A1A1AG"
+            }
+          ],
+          "markscheme": ["M1M1A1A1 $\\int_3^9 f(x)\\,dx = 1 \\implies 324a + 72b = 1$ AG"]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "It is given that $f(9) = 0$. Show that $6a + b = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = 9$",
+              "explanation": "$a(6)^3 + b(6)^2 = 216a + 36b = 0$. Divide by $36$.",
+              "math": "$$6a + b = 0$$",
+              "markTag": "M1A1AG"
+            }
+          ],
+          "markscheme": ["M1 substitute $x=9$", "A1 $6a + b = 0$ AG"]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $a$ and the value of $b$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve simultaneously",
+              "explanation": "Substitute $b = -6a$ into $324a + 72b = 1$ to get $-108a = 1$.",
+              "math": "$$a = -\\frac{1}{108} \\approx -0.00926, \\qquad b = \\frac{1}{18} \\approx 0.0556$$",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": ["(M1) solve linear system", "A1 $a = -\\frac{1}{108}$, $b = \\frac{1}{18}$"]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the median of $X$ is less than the mode of $X$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the mode (maximum of $f$)",
+              "explanation": "Set $f'(x) = 3a(x-3)^2 + 2b(x-3) = 0$ for $x > 3$: $x - 3 = -\\frac{2b}{3a} = 4 \\implies \\text{mode} = 7$.",
+              "math": "$$\\text{Mode} = 7$$",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Check $P(X < 7)$ or compute median",
+              "explanation": "Integrate $f(x)$ from $3$ to $7$: area $= 0.59259\\dots > 0.5$ (and median $= 6.6856\\dots < 7$).",
+              "math": "$$\\text{Median} \\approx 6.69 < 7 = \\text{Mode}$$",
+              "markTag": "M1A1R1"
+            }
+          ],
+          "markscheme": ["(M1)A1 mode $= 7$", "(M1)A1R1 area $(3\\text{ to }7) = 0.593 > 0.5$ (or median $= 6.69 < 7$)"]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Matt needs to jump at least $8.52\\text{ m}$ to win. Given that he jumps over $8\\text{ m}$, use the model to find the probability that he wins.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Evaluate $P(X \\ge 8.52 \\mid X > 8) = \\frac{P(8.52 \\le X \\le 9)}{P(8 < X \\le 9)}$",
+              "explanation": "Integrate $f(x)$ on GDC.",
+              "math": "$$\\frac{\\int_{8.52}^9 f(x)\\,dx}{\\int_8^9 f(x)\\,dx} = \\frac{0.03442688\\dots}{0.13194444\\dots} = 0.260919\\dots \\approx 0.261$$",
+              "markTag": "M1M1A1A1"
+            }
+          ],
+          "markscheme": ["(M1)(M1)(A1) $\\frac{0.03442688\\dots}{0.13194444\\dots}$", "A1 $0.261$"]
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.14-q6",
+      "label": "May 2026 P2 TZA Q7 (Triangular PDF)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2026, Paper 2, TZA, Q7",
+      "subtopics": ["continuous random variables", "expected value", "triangular distribution"],
+      "context": "The continuous random variable $X$ has a probability distribution $f$ defined as\n$$f(x) = \\begin{cases} \\frac{b}{a}x, & 0 \\le x \\le a \\\\ \\frac{b}{a-5}(x-5), & a < x \\le 5 \\end{cases}$$\nwhere $0 < a < 5$ and $b \\in \\mathbb{Q}^+$. The graph of $f$ is shown in the diagram.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-4-14-discrete-continuous-rv/t4-14-q6-triangle.png",
+          "caption": "Triangular PDF f(x) on [0, 5] with peak at (a, b)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $b = 0.4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use total area under PDF $= 1$",
+              "explanation": "The region is a triangle of base $5$ and height $b$.",
+              "math": "$$\\frac{1}{2} \\times 5 \\times b = 1 \\implies 2.5b = 1 \\implies b = 0.4$$",
+              "markTag": "M1A1AG"
+            }
+          ],
+          "markscheme": ["Official markscheme unavailable (May 2026 phone scan). Triangle area $\\frac{1}{2}(5)b = 1 \\implies b = 0.4$."]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "It is given that $E(X) = 3.2$. Find the value of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Evaluate $E(X) = \\int_0^5 x f(x)\\,dx = 3.2$",
+              "explanation": "Integrating $\\int_0^a \\frac{0.4}{a}x^2\\,dx + \\int_a^5 \\frac{0.4}{a-5}(x^2 - 5x)\\,dx$ simplifies to $\\frac{0 + a + 5}{3}$.",
+              "math": "$$E(X) = \\frac{a + 5}{3} = 3.2 \\implies a + 5 = 9.6 \\implies a = 4.6$$",
+              "markTag": "M1A1M1A1"
+            }
+          ],
+          "markscheme": ["Official markscheme unavailable. Solving $\\int_0^5 x f(x)\\,dx = 3.2$ gives $a = 4.6$."],
+          "examinerNotes": "May 2026 phone scan without official markscheme."
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.14-ex1",
+      "label": "Extra Practice 1 (Quadratic PDF: k, Mean, Variance)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "AHL 4.14 Knowledge & Practice — Extra Practice Q1 & Q2",
+      "subtopics": ["continuous random variables", "expected value", "variance", "linear transformation"],
+      "context": "(No calculator.) $f(x) = kx(4 - x)$ for $0 \\le x \\le 4$, and $0$ otherwise.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $k$, $E(X)$, $\\text{Var}(X)$, and $P(X < 1)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find $k$ and $E(X)$ by symmetry",
+              "explanation": "$k\\int_0^4 (4x - x^2)\\,dx = k\\cdot\\frac{32}{3} = 1 \\implies k = \\frac{3}{32}$. By symmetry about $x = 2$, $E(X) = 2$.",
+              "math": "$$k = \\frac{3}{32}, \\qquad E(X) = 2$$",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find $\\text{Var}(X)$ and $P(X < 1)$",
+              "explanation": "$E(X^2) = \\frac{3}{32}\\int_0^4 (4x^3 - x^4)\\,dx = 4.8$, so $\\text{Var}(X) = 4.8 - 4 = 0.8$.",
+              "math": "$$\\text{Var}(X) = 0.8, \\qquad P(X < 1) = \\frac{3}{32}\\left[2x^2 - \\frac{x^3}{3}\\right]_0^1 = \\frac{5}{32}$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": ["$k = \\frac{3}{32}$; $E(X) = 2$; $\\text{Var}(X) = 0.8$; $P(X < 1) = \\frac{5}{32}$."]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $E(3X - 1)$ and $\\text{Var}(3X - 1)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply linear transformation rules",
+              "explanation": "$E(3X-1) = 3E(X)-1$ and $\\text{Var}(3X-1) = 3^2\\text{Var}(X)$.",
+              "math": "$$E(3X - 1) = 3(2) - 1 = 5, \\qquad \\text{Var}(3X - 1) = 9(0.8) = 7.2$$",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": ["$E(3X - 1) = 5$; $\\text{Var}(3X - 1) = 7.2$."]
+        }
+      ]
+    }
+  ]
+}
