@@ -230,5 +230,21 @@
 <li><a href="files/math-aa/topics/5%20Calculus/AHL%205.19%20Maclaurin%20series%20-%20problems.pdf" target="_blank" rel="noopener">AHL 5.19 Maclaurin series</a></li>
 </ul></details></section>
   </main>
+  <script>
+    document.querySelectorAll('li').forEach((li) => {
+      const links = Array.from(li.querySelectorAll('a[href^="files/"]'));
+      if (links.length >= 2 && links[1].textContent.toLowerCase().includes('markscheme')) {
+        const paperLink = links[0];
+        const msLink = links[1];
+        const section = li.closest('section')?.querySelector('h2')?.textContent || '';
+        const group = li.closest('details')?.querySelector('summary')?.textContent || '';
+        const title = [section, group, paperLink.textContent].filter(Boolean).join(' · ');
+        const url = `viewer.html?paper=${encodeURIComponent(paperLink.getAttribute('href'))}&markscheme=${encodeURIComponent(msLink.getAttribute('href'))}&title=${encodeURIComponent(title)}`;
+        paperLink.setAttribute('href', url);
+        paperLink.removeAttribute('target');
+        paperLink.removeAttribute('rel');
+      }
+    });
+  </script>
 </body>
 </html>

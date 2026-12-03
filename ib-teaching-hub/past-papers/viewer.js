@@ -722,7 +722,13 @@
       ${q.pdfUrl ? `
         <div class="context-box">
           <div class="q-top-pills">
-            <a class="icon-btn accent-btn" href="${M.escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener">Open Question PDF</a>
+            ${q.markschemeUrl ? (() => {
+              const pMatch = q.pdfUrl.match(/#page=(\d+)/);
+              const mMatch = q.markschemeUrl.match(/#page=(\d+)/);
+              const sideUrl = `/past-papers/pdf-library/viewer.html?paper=${encodeURIComponent(q.pdfUrl.split('#')[0])}&markscheme=${encodeURIComponent(q.markschemeUrl.split('#')[0])}${pMatch ? `&paperPage=${pMatch[1]}` : ''}${mMatch ? `&msPage=${mMatch[1]}` : ''}&title=${encodeURIComponent(q.label || 'PDF Practice')}`;
+              return `<a class="icon-btn accent-btn" href="${M.escapeHtml(sideUrl)}">Side-by-Side Practice</a>`;
+            })() : ''}
+            <a class="icon-btn ${q.markschemeUrl ? '' : 'accent-btn'}" href="${M.escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener">Open Question PDF</a>
             ${q.markschemeUrl ? `<a class="icon-btn" href="${M.escapeHtml(q.markschemeUrl)}" target="_blank" rel="noopener">Open Markscheme</a>` : ''}
           </div>
           <p>Work the question in the PDF, then mark it as solved here.</p>

@@ -16,6 +16,7 @@ import json
 import mimetypes
 import random
 import socketserver
+import subprocess
 import threading
 import urllib.parse
 from pathlib import Path
@@ -24,10 +25,57 @@ from typing import Any, Dict, List, Optional, Tuple
 HUB_ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = HUB_ROOT / "classes.json"
 PDF_LIBRARY = HUB_ROOT / "past-papers" / "pdf-library"
+PDF_FILES_DIR = (PDF_LIBRARY / "files").resolve()
+PDF_PAGE_CACHE_DIR = PDF_LIBRARY / ".page-cache"
+PDF_RENDER_SCRIPT = HUB_ROOT / "scripts" / "render_pdf_pages.swift"
 PDF_QUESTION_INDEX = PDF_LIBRARY / "question-index.json"
 DATA_DIR = HUB_ROOT / "data"
 PROGRESS_PATH = DATA_DIR / "progress.json"
 PROGRESS_LOCK = threading.Lock()
+
+
+PDF_RENDER_LOCK = threading.Lock()
+
+
+def get_or_render_pdf_pages(raw_file: str) -> Dict[str, Any]:
+    """Render a local PDF under pdf-library/files/ to cached PNG pages and return their URLs."""
+    cleaned = urllib.parse.unquote(raw_file.split("#", 1)[0]).strip()
+    for prefix in ("/past-papers/pdf-library/files/", "past-papers/pdf-library/files/", "files/", "/"):
+        if cleaned.startswith(prefix):
+            cleaned = cleaned[len(prefix):]
+            break
+    if not cleaned:
+        raise ValueError("Missing 'file' parameter")
+    target = (PDF_FILES_DIR / cleaned).resolve()
+    try:
+        rel = target.relative_to(PDF_FILES_DIR)
+    except ValueError as exc:
+        raise ValueError("Invalid PDF path") from exc
+    if not target.is_file() or target.suffix.lower() != ".pdf":
+        raise FileNotFoundError(f"PDF not found: {rel.as_posix()}")
+
+    stat = target.stat()
+    cache_key = hashlib.sha256(f"{rel.as_posix()}:{stat.st_mtime_ns}:{stat.st_size}".encode("utf-8")).hexdigest()[:20]
+    cache_dir = PDF_PAGE_CACHE_DIR / cache_key
+    meta_path = cache_dir / "meta.json"
+
+    with PDF_RENDER_LOCK:
+        if not meta_path.is_file():
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            proc = subprocess.run(
+                ["swift", "-module-cache-path", "/tmp/swift-module-cache", str(PDF_RENDER_SCRIPT), str(target), str(cache_dir)],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+            if proc.returncode != 0 or not meta_path.is_file():
+                raise RuntimeError(proc.stderr.strip() or proc.stdout.strip() or "Swift PDF render failed")
+
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    page_count = int(meta.get("pageCount", 0))
+    pages = [f"/past-papers/pdf-library/.page-cache/{cache_key}/page-{i}.png" for i in range(1, page_count + 1)]
+    pdf_url = "/past-papers/pdf-library/files/" + urllib.parse.quote(rel.as_posix())
+    return {"pageCount": page_count, "pages": pages, "pdfUrl": pdf_url}
 
 
 def load_config() -> Dict[str, Any]:
@@ -734,6 +782,19 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 self._send_bytes(b"403 Forbidden", "text/plain; charset=utf-8", status=403)
                 return
             self._send_file(target)
+            return
+
+        if req_path == "/api/pdf-pages":
+            raw_file = (qs_params.get("file") or [""])[0].strip()
+            try:
+                payload = get_or_render_pdf_pages(raw_file)
+                self._send_json(payload)
+            except FileNotFoundError as exc:
+                self._send_json({"error": str(exc)}, status=404)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"Failed to render PDF: {exc}"}, status=500)
             return
 
         # 3. API: classes & lessons + past paper counts
