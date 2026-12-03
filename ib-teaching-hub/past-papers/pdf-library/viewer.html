@@ -56,6 +56,10 @@
       background: rgba(16, 185, 129, 0.12);
       color: #10b981;
     }
+    .sync-btn.active {
+      border-color: var(--learn);
+      color: var(--learn);
+    }
     .split-grid {
       flex: 1;
       min-height: 0;
@@ -73,6 +77,9 @@
       min-height: 0;
       background: var(--bg);
       position: relative;
+    }
+    .pdf-pane.hidden {
+      display: none;
     }
     .pane-header {
       display: flex;
@@ -99,7 +106,7 @@
     .pdf-page-wrap {
       flex-shrink: 0;
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -111,43 +118,6 @@
       width: 100%;
       height: auto;
     }
-    .ms-lock-overlay {
-      position: absolute;
-      inset: 37px 0 0 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 24px;
-      text-align: center;
-      background: var(--surface);
-      z-index: 5;
-    }
-    .ms-lock-overlay.hidden { display: none; }
-    .ms-lock-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-    .ms-lock-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      max-width: 320px;
-      line-height: 1.45;
-    }
-    .scroll-bar-track {
-      width: 220px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-    .scroll-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--learn);
-      transition: width 120ms ease;
-    }
     .pane-msg {
       padding: 24px;
       color: var(--text-muted);
@@ -155,6 +125,7 @@
     }
     @media (max-width: 900px) {
       .split-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+      .split-grid.single { grid-template-rows: 1fr; }
     }
   </style>
 </head>
@@ -167,15 +138,16 @@
         <span class="pdf-title" id="viewer-title">PDF Practice</span>
       </div>
       <div class="pdf-topbar-right">
-        <span class="status-pill" id="lock-status">Scroll to bottom of test to unlock markscheme</span>
+        <span class="status-pill" id="lock-status">Markscheme locked · 0%</span>
+        <button type="button" class="icon-btn sync-btn active" id="btn-sync" style="display:none;">Auto-sync: ON</button>
         <a class="icon-btn" id="raw-paper-link" href="#" target="_blank" rel="noopener">Raw PDF</a>
       </div>
     </header>
 
-    <main class="split-grid" id="split-grid">
+    <main class="split-grid single" id="split-grid">
       <section class="pdf-pane" id="paper-pane">
         <div class="pane-header">
-          <span>Question Paper</span>
+          <span id="paper-heading">Question Paper</span>
           <span id="paper-meta">Loading…</span>
         </div>
         <div class="pdf-scroll" id="paper-scroll">
@@ -183,19 +155,13 @@
         </div>
       </section>
 
-      <section class="pdf-pane" id="ms-pane">
+      <section class="pdf-pane hidden" id="ms-pane">
         <div class="pane-header">
-          <span>Markscheme</span>
+          <span id="ms-heading">Markscheme</span>
           <span id="ms-meta">Locked</span>
         </div>
-        <div class="ms-lock-overlay" id="ms-lock">
-          <div class="ms-lock-title">Markscheme Locked</div>
-          <div class="ms-lock-sub">Scroll all the way to the bottom of the question paper on the left to unlock and view the markscheme side by side.</div>
-          <div class="scroll-bar-track"><div class="scroll-bar-fill" id="scroll-progress-fill"></div></div>
-          <div class="ms-lock-sub" id="scroll-progress-pct">0%</div>
-        </div>
         <div class="pdf-scroll" id="ms-scroll">
-          <div class="pane-msg">Waiting to unlock…</div>
+          <div class="pane-msg">Loading markscheme…</div>
         </div>
       </section>
     </main>
@@ -215,32 +181,73 @@
 
       const splitGrid = document.getElementById('split-grid');
       const paperScroll = document.getElementById('paper-scroll');
+      const paperHeading = document.getElementById('paper-heading');
       const paperMeta = document.getElementById('paper-meta');
       const rawPaperLink = document.getElementById('raw-paper-link');
       const msPane = document.getElementById('ms-pane');
       const msScroll = document.getElementById('ms-scroll');
+      const msHeading = document.getElementById('ms-heading');
       const msMeta = document.getElementById('ms-meta');
-      const msLock = document.getElementById('ms-lock');
       const lockStatus = document.getElementById('lock-status');
-      const progressFill = document.getElementById('scroll-progress-fill');
-      const progressPct = document.getElementById('scroll-progress-pct');
+      const btnSync = document.getElementById('btn-sync');
+
+      function normalizeKey(raw) {
+        let s = decodeURIComponent((raw || '').split('#')[0]).trim();
+        for (const prefix of ['/past-papers/pdf-library/files/', 'past-papers/pdf-library/files/', 'files/', '/']) {
+          if (s.startsWith(prefix)) {
+            s = s.slice(prefix.length);
+            break;
+          }
+        }
+        return s;
+      }
 
       if (!paperParam) {
         paperScroll.innerHTML = '<div class="pane-msg">No paper specified.</div>';
-        msPane.style.display = 'none';
-        splitGrid.classList.add('single');
+        lockStatus.style.display = 'none';
         return;
       }
 
       if (!msParam) {
-        msPane.style.display = 'none';
-        splitGrid.classList.add('single');
         lockStatus.style.display = 'none';
       }
 
       let unlocked = !msParam;
       let msLoaded = false;
       let paperImagesReady = false;
+      let autoSync = true;
+      let paperWraps = [];
+      let msWraps = [];
+      let pageTagMap = new Map(); // paperPage (1-based) -> { q, msPage }
+      let lastSyncedMsPage = 0;
+
+      btnSync.addEventListener('click', () => {
+        autoSync = !autoSync;
+        btnSync.textContent = autoSync ? 'Auto-sync: ON' : 'Auto-sync: OFF';
+        btnSync.classList.toggle('active', autoSync);
+        if (autoSync) syncMarkschemeToVisibleQuestion(true);
+      });
+
+      async function loadSyncTags() {
+        try {
+          const res = await fetch('/past-papers/pdf-library/sync-tags.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const allTags = await res.json();
+          const key = normalizeKey(paperParam);
+          const entry = allTags[key];
+          if (!entry || !Array.isArray(entry.questions)) return;
+          entry.questions.forEach((item) => {
+            if (item.paperPage && item.msPage) {
+              pageTagMap.set(Number(item.paperPage), {
+                q: String(item.q || ''),
+                msPage: Number(item.msPage),
+              });
+            }
+          });
+        } catch (_) {
+          // Optional sync tags
+        }
+      }
 
       async function fetchPages(filePath) {
         const res = await fetch(`/api/pdf-pages?file=${encodeURIComponent(filePath)}`);
@@ -269,14 +276,56 @@
           if (firstImg.complete) jump();
           else firstImg.addEventListener('load', jump, { once: true });
         }
+        return wraps;
+      }
+
+      function getVisiblePaperPage() {
+        if (!paperWraps.length) return 1;
+        const containerRect = paperScroll.getBoundingClientRect();
+        const anchorY = containerRect.top + containerRect.height * 0.25;
+        let bestPage = 1;
+        let bestDist = Infinity;
+        for (const wrap of paperWraps) {
+          const rect = wrap.getBoundingClientRect();
+          if (rect.top <= anchorY && rect.bottom >= anchorY) {
+            return Number(wrap.dataset.page);
+          }
+          const dist = Math.min(Math.abs(rect.top - anchorY), Math.abs(rect.bottom - anchorY));
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestPage = Number(wrap.dataset.page);
+          }
+        }
+        return bestPage;
+      }
+
+      function syncMarkschemeToVisibleQuestion(force = false) {
+        const currentPage = getVisiblePaperPage();
+        const tag = pageTagMap.get(currentPage);
+        paperHeading.textContent = tag ? `Question Paper · Q${tag.q}` : `Question Paper · Page ${currentPage}`;
+
+        if (!unlocked || !msWraps.length || !autoSync || !tag) return;
+        const targetMsPage = tag.msPage;
+        if (!force && targetMsPage === lastSyncedMsPage) return;
+        const targetWrap = msWraps[targetMsPage - 1];
+        if (!targetWrap) return;
+
+        lastSyncedMsPage = targetMsPage;
+        msHeading.textContent = `Markscheme · Q${tag.q}`;
+        targetWrap.scrollIntoView({ behavior: force ? 'auto' : 'smooth', block: 'start' });
       }
 
       async function unlockMarkscheme() {
         if (unlocked) return;
         unlocked = true;
-        msLock.classList.add('hidden');
+        splitGrid.classList.remove('single');
+        msPane.classList.remove('hidden');
         lockStatus.textContent = '✓ Markscheme unlocked';
         lockStatus.classList.add('unlocked');
+        if (pageTagMap.size > 0) {
+          btnSync.style.display = '';
+        }
+
         if (!msLoaded && msParam) {
           msLoaded = true;
           msMeta.textContent = 'Loading…';
@@ -284,7 +333,17 @@
           try {
             const msData = await fetchPages(msParam);
             msMeta.textContent = `${msData.pageCount} pages`;
-            renderPages(msScroll, msData.pages, msPage);
+            msWraps = renderPages(msScroll, msData.pages, msPage);
+            const msImgs = Array.from(msScroll.querySelectorAll('img'));
+            await Promise.all(msImgs.map((img) => (
+              img.complete ? Promise.resolve() : new Promise((resolve) => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              })
+            )));
+            if (!msPage) {
+              syncMarkschemeToVisibleQuestion(true);
+            }
           } catch (err) {
             msMeta.textContent = 'Unavailable';
             msScroll.innerHTML = `<div class="pane-msg">${err.message}</div>`;
@@ -292,30 +351,30 @@
         }
       }
 
-      function checkScrollBottom() {
+      function handlePaperScroll() {
+        syncMarkschemeToVisibleQuestion(false);
         if (unlocked || !paperImagesReady) return;
         const maxScroll = paperScroll.scrollHeight - paperScroll.clientHeight;
         if (maxScroll <= 24) {
-          progressFill.style.width = '100%';
-          progressPct.textContent = '100%';
+          lockStatus.textContent = 'Markscheme locked · 100%';
           unlockMarkscheme();
           return;
         }
         const ratio = Math.min(1, Math.max(0, paperScroll.scrollTop / maxScroll));
         const pct = Math.round(ratio * 100);
-        progressFill.style.width = `${pct}%`;
-        progressPct.textContent = `${pct}%`;
+        lockStatus.textContent = `Markscheme locked · ${pct}%`;
         if (paperScroll.scrollTop + paperScroll.clientHeight >= paperScroll.scrollHeight - 40) {
           unlockMarkscheme();
         }
       }
 
       try {
+        await loadSyncTags();
         const paperData = await fetchPages(paperParam);
         paperMeta.textContent = `${paperData.pageCount} pages`;
         rawPaperLink.href = paperData.pdfUrl;
-        renderPages(paperScroll, paperData.pages, paperPage);
-        paperScroll.addEventListener('scroll', checkScrollBottom, { passive: true });
+        paperWraps = renderPages(paperScroll, paperData.pages, paperPage);
+        paperScroll.addEventListener('scroll', handlePaperScroll, { passive: true });
         const imgs = Array.from(paperScroll.querySelectorAll('img'));
         await Promise.all(imgs.map((img) => (
           img.complete ? Promise.resolve() : new Promise((resolve) => {
@@ -324,7 +383,7 @@
           })
         )));
         paperImagesReady = true;
-        checkScrollBottom();
+        handlePaperScroll();
       } catch (err) {
         paperMeta.textContent = 'Error';
         paperScroll.innerHTML = `<div class="pane-msg">${err.message}</div>`;
