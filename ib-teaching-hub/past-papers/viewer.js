@@ -198,6 +198,10 @@
       return { cls: 'p2-tag', shortLabel: 'Topic', longLabel: 'Topic Practice' };
     }
     const isMcq = q.questionType === 'mcq';
+    if (q.pdfPaper) {
+      const cls = isMcq ? 'mcq-tag' : 'p2-tag';
+      return { cls, shortLabel: `P${M.escapeHtml(q.pdfPaper)}`, longLabel: `Paper ${M.escapeHtml(q.pdfPaper)}` };
+    }
     return isMcq
       ? { cls: 'mcq-tag', shortLabel: 'P1 MCQ', longLabel: 'Paper 1 · MCQ' }
       : { cls: 'p2-tag', shortLabel: 'P2', longLabel: 'Paper 2 · Structured' };
@@ -394,10 +398,10 @@
             <span class="rail-title">${M.escapeHtml(q.label)}</span>
             <span class="rail-sub">
               <span class="diff-badge ${fmt.cls}">${fmt.shortLabel}</span>
-              <span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>
+              ${q.pdfUrl ? '' : `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>`}
               ${q.archived ? '<span class="diff-badge archived-tag">Archived</span>' : ''}
               <span>${M.escapeHtml(q.topicCode)}</span>
-              <span>· ${q.totalMarks}m</span>
+              ${q.totalMarks ? `<span>· ${q.totalMarks}m</span>` : ''}
               ${isDaily ? '<span class="diff-badge daily-tag">Daily</span>' : ''}
             </span>
           </span>
@@ -686,9 +690,9 @@
           <div class="q-top-pills">
             <span class="pill topic">${M.escapeHtml(q.topicCode)} · ${M.escapeHtml(q.topicTitle)}</span>
             <span class="diff-badge ${fmt.cls}">${fmt.longLabel}</span>
-            <span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>
+            ${q.pdfUrl ? '' : `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>`}
             ${q.archived ? '<span class="diff-badge archived-tag">Archived · Secondary</span>' : ''}
-            <span class="marks-badge">Total: ${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span>
+            ${q.totalMarks ? `<span class="marks-badge">Total: ${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span>` : ''}
             ${solved ? '<span class="pill solved-pill">✓ Solved</span>' : ''}
           </div>
           <h1 class="q-title">${M.escapeHtml(q.label)}</h1>
@@ -715,7 +719,15 @@
           : ''
       }
 
-      ${(q.parts || []).map((part, idx) => renderPartHtml(q, part, idx)).join('')}
+      ${q.pdfUrl ? `
+        <div class="context-box">
+          <div class="q-top-pills">
+            <a class="icon-btn accent-btn" href="${M.escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener">Open Question PDF</a>
+            ${q.markschemeUrl ? `<a class="icon-btn" href="${M.escapeHtml(q.markschemeUrl)}" target="_blank" rel="noopener">Open Markscheme</a>` : ''}
+          </div>
+          <p>Work the question in the PDF, then mark it as solved here.</p>
+        </div>
+      ` : (q.parts || []).map((part, idx) => renderPartHtml(q, part, idx)).join('')}
     `;
 
     bindStageInteractions(stage);
@@ -1336,6 +1348,7 @@
   }
 
   async function loadClass(slug, initialQid, initialTopic, initialType, initialPaper = 'all', initialSection = '', initialTag = '') {
+    if (slug === 'math-aa') slug = 'math-aa-hl';
     state.classSlug = slug;
     const [bankRes, progRes] = await Promise.all([
       fetch(`/api/past-papers?class=${encodeURIComponent(slug)}`),

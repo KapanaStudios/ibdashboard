@@ -767,6 +767,7 @@
       </div>
       <div class="header-actions">
         <a href="/past-papers/" class="theme-btn" style="text-decoration:none;">📝 Past Paper Bank</a>
+        <a href="/past-papers/pdf-library/index.html" class="theme-btn" style="text-decoration:none;">Past Paper PDFs</a>
         <span class="address-pill" id="hub-addr">http://127.0.0.1:8765/</span>
         <button type="button" class="theme-btn" id="btn-theme">🌙 Dark</button>
       </div>
@@ -785,7 +786,7 @@
           <span class="day-status-pill" id="today-status-pill">Loading...</span>
         </div>
         <div class="daily-rule-note">
-          <strong>How it works:</strong> Finish today's pinned <strong>Daily Question</strong> (mostly Paper 2 structured, with occasional Paper 1 MCQs) for each active class to check off today on the calendar.
+          <strong>How it works:</strong> Finish today's pinned <strong>Daily Question</strong> for each active class to check off today on the calendar.
           Want extra practice? Hit <strong>🎲 Random Practice</strong> anytime — random questions still count toward your class progress!
         </div>
         <div class="daily-cards-list" id="daily-cards-list">Loading daily questions...</div>
@@ -897,7 +898,7 @@
     function renderDailyCards(prog) {
       document.getElementById('daily-heading').textContent = `Today's Daily Questions · ${formatNiceDate(prog.today)}`;
       const pill = document.getElementById('today-status-pill');
-      const activeCards = (prog.dailyCards || []).filter((c) => c.hasQuestions);
+      const activeCards = (prog.dailyCards || []).filter((c) => c.dailyQuestion);
       const doneCount = activeCards.filter((c) => c.completedToday).length;
 
       if (!activeCards.length) {
@@ -942,18 +943,19 @@
                 }
               </div>
               <div>
-                <div class="daily-q-title">${esc(dq.label)}</div>
+                <div class="daily-q-title">${dq ? esc(dq.label) : 'Daily practice starts tomorrow'}</div>
+                ${dq ? `
                 <div class="daily-q-meta" style="margin-top:4px;">
                   <span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${esc(dq.topicCode)}</span>
-                  <span class="pill" style="font-size:10.5px;padding:1.5px 7px;${isMcq ? 'background:rgba(124,58,237,0.12);color:#7c3aed;border-color:rgba(124,58,237,0.28);' : ''}">${isMcq ? 'Paper 1 · MCQ' : 'Paper 2'}</span>
-                  <span class="diff-badge ${esc(dq.difficulty)}">${esc(dq.difficulty)}</span>
-                  <span>${dq.totalMarks} ${dq.totalMarks === 1 ? 'mark' : 'marks'} · ${dq.partCount} ${dq.partCount === 1 ? 'part' : 'parts'}</span>
-                </div>
+                  <span class="pill" style="font-size:10.5px;padding:1.5px 7px;${isMcq ? 'background:rgba(124,58,237,0.12);color:#7c3aed;border-color:rgba(124,58,237,0.28);' : ''}">${dq.pdfPaper ? `Paper ${esc(dq.pdfPaper)}` : dq.paper === 'topic' ? 'Topic Practice' : /^paper[123]$/.test(dq.paper) ? `Paper ${dq.paper.at(-1)}` : isMcq ? 'Paper 1 · MCQ' : 'Paper 2'}</span>
+                  ${dq.difficulty !== 'unrated' ? `<span class="diff-badge ${esc(dq.difficulty)}">${esc(dq.difficulty)}</span>` : ''}
+                  ${dq.totalMarks ? `<span>${dq.totalMarks} ${dq.totalMarks === 1 ? 'mark' : 'marks'}</span>` : ''}
+                </div>` : ''}
               </div>
               <div class="daily-actions">
-                <a class="btn-sm ${card.completedToday ? 'done-btn' : 'primary'}" href="${esc(card.dailyUrl)}">
+                ${dq ? `<a class="btn-sm ${card.completedToday ? 'done-btn' : 'primary'}" href="${esc(card.dailyUrl)}">
                   ${card.completedToday ? '✓ Review Today\'s Daily' : 'Solve Today\'s Daily →'}
-                </a>
+                </a>` : ''}
                 <button type="button" class="btn-sm" data-random-slug="${esc(card.classSlug)}">🎲 New Random Question</button>
                 <a class="btn-sm" href="${esc(card.bankUrl)}">Browse All (${card.totalQuestions})</a>
               </div>
