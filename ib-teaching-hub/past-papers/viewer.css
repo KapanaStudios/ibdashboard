@@ -211,6 +211,219 @@ button { font-family: inherit; cursor: pointer; }
   padding: 6px 9px;
   border-radius: 7px;
 }
+
+/* Hierarchical Multi-Select Topic & Section Picker */
+.topic-picker {
+  position: relative;
+  width: 100%;
+}
+.topic-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 9px;
+  border-radius: 7px;
+  text-align: left;
+  transition: border-color 0.12s, background 0.12s;
+}
+.topic-picker-trigger:hover,
+.topic-picker.open .topic-picker-trigger {
+  border-color: var(--cls-accent);
+}
+.topic-picker-trigger.has-filter {
+  border-color: var(--cls-accent);
+  background: var(--cls-soft);
+  font-weight: 600;
+}
+.topic-picker-label {
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topic-picker-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.topic-picker-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.topic-picker-clear:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.topic-picker-caret {
+  font-size: 11px;
+  color: var(--text-subtle);
+  transition: transform 0.14s;
+}
+.topic-picker.open .topic-picker-caret {
+  transform: rotate(180deg);
+}
+.topic-picker-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  max-height: min(400px, calc(100vh - 220px));
+  overflow: hidden;
+}
+.topic-picker-panel[hidden] {
+  display: none;
+}
+.topic-picker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.tp-bar-btn {
+  border: none;
+  background: transparent;
+  color: var(--cls-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.tp-bar-btn:hover {
+  background: var(--cls-soft);
+}
+.topic-picker-tree {
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tp-group {
+  display: flex;
+  flex-direction: column;
+}
+.tp-group-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px;
+  border-radius: 6px;
+}
+.tp-group-row:hover {
+  background: var(--surface-alt);
+}
+.tp-expand {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  flex-shrink: 0;
+  padding: 0;
+}
+.tp-expand:hover {
+  background: var(--border);
+  color: var(--text);
+}
+.tp-check-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.tp-check-label input[type="checkbox"] {
+  accent-color: var(--cls-accent);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.tp-group-name {
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tp-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-subtle);
+  flex-shrink: 0;
+}
+.tp-children {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 0 4px 24px;
+}
+.tp-children[hidden] {
+  display: none;
+}
+.tp-child-row {
+  display: flex;
+  align-items: center;
+  padding: 3.5px 6px;
+  border-radius: 6px;
+}
+.tp-child-row:hover {
+  background: var(--surface-alt);
+}
+.tp-child-text {
+  color: var(--text-muted);
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tp-child-code {
+  font-weight: 700;
+  color: var(--text);
+}
 .filter-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

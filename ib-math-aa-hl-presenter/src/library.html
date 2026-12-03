@@ -87,14 +87,21 @@
 
     .section-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 28px 0 14px;
+      margin: 30px 0 14px;
+    }
+    .section-head-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .section-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
     .section-note { font-size: 13px; color: var(--subtle); }
+    .btn.compact { font-size: 12.5px; padding: 6px 11px; }
 
     /* Part 1: Past Exam Papers Grid (Paper 1 / Paper 2 / Paper 3) */
     .papers-grid {
@@ -210,11 +217,12 @@
     </div>
     <section class="papers-grid" id="papers-grid">Loading past papers...</section>
 
-    <div class="section-head" id="topics">
-      <h2 class="section-title">2. Topic 4 — Statistics &amp; Probability</h2>
-      <span class="section-note">Structured syllabus subtopics (SL 4.1 – AHL 4.14)</span>
+    <div id="topic-sections">
+      <div class="section-head" id="topics">
+        <h2 class="section-title">Syllabus Topics</h2>
+        <span class="section-note">Loading topics...</span>
+      </div>
     </div>
-    <section class="topics-grid" id="topics-grid">Loading topics...</section>
   </div>
 
   <script>
@@ -299,21 +307,63 @@
         btn.addEventListener('click', () => launchRandomPaper(btn.dataset.randPaper));
       });
 
-      // Render Part 2: Topic Practice
-      const topicItems = (bank.topics || []).filter((t) => t.section === 'topic-practice' || !['P1', 'P2', 'P3'].includes(t.topicCode));
-      document.getElementById('topics-grid').innerHTML = topicItems.length
-        ? topicItems.map((t) => {
-            const qs = questions.filter((q) => q.topicCode === t.topicCode);
-            const solved = qs.filter((q) => Boolean(solvedMap[q.id])).length;
+      // Render Syllabus Topic Sections grouped by overarching theme
+      const THEME_ORDER = [
+        'Topic 1 — Number & Algebra',
+        'Topic 2 — Functions',
+        'Topic 3 — Geometry & Trigonometry',
+        'Topic 4 — Statistics & Probability',
+        'Topic 5 — Calculus'
+      ];
+      const topicItems = (bank.topics || []).filter(
+        (t) => !['P1', 'P2', 'P3'].includes(t.topicCode) && t.theme !== 'Past Exam Papers'
+      );
+      const groupsMap = new Map();
+      topicItems.forEach((t) => {
+        const themeName = t.theme || 'Other Topics';
+        if (!groupsMap.has(themeName)) groupsMap.set(themeName, []);
+        groupsMap.get(themeName).push(t);
+      });
+      const orderedThemes = Array.from(groupsMap.keys()).sort((a, b) => {
+        const ia = THEME_ORDER.indexOf(a);
+        const ib = THEME_ORDER.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      const sectionsRoot = document.getElementById('topic-sections');
+      sectionsRoot.innerHTML = orderedThemes.length
+        ? orderedThemes.map((themeName, idx) => {
+            const items = groupsMap.get(themeName) || [];
+            const themeCodes = new Set(items.map((t) => t.topicCode));
+            const themeQs = questions.filter((q) => themeCodes.has(q.topicCode));
+            const themeSolved = themeQs.filter((q) => Boolean(solvedMap[q.id])).length;
+            const totalQs = items.reduce((s, t) => s + (t.questionCount || 0), 0);
+            const cardsHtml = items.map((t) => {
+              const qs = questions.filter((q) => q.topicCode === t.topicCode);
+              const solved = qs.filter((q) => Boolean(solvedMap[q.id])).length;
+              return `
+                <a class="topic-card" href="/past-papers/?class=math-aa-hl&topic=${encodeURIComponent(t.topicCode)}">
+                  <span class="topic-code">${esc(t.topicCode)}</span>
+                  <h3 class="topic-title">${esc(t.topicTitle)}</h3>
+                  <div class="topic-meta">
+                    <span>${t.questionCount} ${t.questionCount === 1 ? 'question' : 'questions'} · ${t.totalMarks}m</span>
+                    <span style="color:var(--hl);">${solved}/${t.questionCount} solved</span>
+                  </div>
+                </a>
+              `;
+            }).join('');
             return `
-              <a class="topic-card" href="/past-papers/?class=math-aa-hl&topic=${encodeURIComponent(t.topicCode)}">
-                <span class="topic-code">${esc(t.topicCode)}</span>
-                <h3 class="topic-title">${esc(t.topicTitle)}</h3>
-                <div class="topic-meta">
-                  <span>${t.questionCount} questions · ${t.totalMarks}m</span>
-                  <span style="color:var(--hl);">${solved}/${t.questionCount} solved</span>
+              <div class="section-head"${idx === 0 ? ' id="topics"' : ''}>
+                <h2 class="section-title">${idx + 2}. ${esc(themeName)}</h2>
+                <div class="section-head-right">
+                  <span class="section-note">${items.length} ${items.length === 1 ? 'subtopic' : 'subtopics'} · ${totalQs} questions · ${themeSolved}/${totalQs} solved</span>
+                  <a class="btn compact primary" href="/past-papers/?class=math-aa-hl&theme=${encodeURIComponent(themeName)}">Practice All →</a>
                 </div>
-              </a>
+              </div>
+              <section class="topics-grid">${cardsHtml}</section>
             `;
           }).join('')
         : '<p style="color:var(--subtle);">No topic packs loaded yet.</p>';

@@ -15,6 +15,7 @@ import http.server
 import json
 import mimetypes
 import random
+import re
 import socketserver
 import subprocess
 import threading
@@ -125,6 +126,62 @@ def infer_section(q: Dict[str, Any], pack: Dict[str, Any]) -> str:
     return "past-paper"
 
 
+MATH_AA_THEMES = {
+    "1": "Topic 1 — Number & Algebra",
+    "2": "Topic 2 — Functions",
+    "3": "Topic 3 — Geometry & Trigonometry",
+    "4": "Topic 4 — Statistics & Probability",
+    "5": "Topic 5 — Calculus",
+}
+
+PHYSICS_THEMES = {
+    "A": "Theme A: Space, Time and Motion",
+    "B": "Theme B: The Particulate Nature of Matter",
+    "C": "Theme C: Wave Behaviour",
+    "D": "Theme D: Fields",
+    "E": "Theme E: Nuclear and Quantum Physics",
+}
+
+
+def normalize_theme(slug: str, topic_code: str, raw_theme: str) -> str:
+    tc = str(topic_code or "").strip()
+    th = str(raw_theme or "").strip()
+    if slug == "math-aa-hl":
+        if tc in ("P1", "P2", "P3") or th.lower() == "past exam papers":
+            return "Past Exam Papers"
+        m = re.search(r"\b([1-5])\.\d+\b", tc)
+        if m:
+            return MATH_AA_THEMES[m.group(1)]
+        m2 = re.match(r"^(?:topic\s+)?([1-5])\b", th, re.IGNORECASE)
+        if m2:
+            return MATH_AA_THEMES[m2.group(1)]
+        return th or "Other Topics"
+    if slug == "physics":
+        m = re.match(r"^([A-E])\.\d+", tc)
+        if m:
+            return PHYSICS_THEMES[m.group(1)]
+        m2 = re.match(r"^(?:theme\s+)?([A-E])\b", th, re.IGNORECASE)
+        if m2:
+            return PHYSICS_THEMES[m2.group(1)]
+    return th or "General"
+
+
+def topic_sort_key(topic_code: str) -> Tuple[int, str, int, int, str]:
+    tc = str(topic_code or "").strip()
+    if re.fullmatch(r"P\d+", tc):
+        return (0, "P", int(tc[1:]), 0, tc)
+    m_math = re.match(r"^(?:SL|AHL|HL)\s+(\d+)\.(\d+)", tc)
+    if m_math:
+        return (1, "", int(m_math.group(1)), int(m_math.group(2)), tc)
+    m_alpha = re.match(r"^([A-Za-z]+)(\d*)\.(\d+)", tc)
+    if m_alpha:
+        prefix = m_alpha.group(1).upper()
+        major = int(m_alpha.group(2)) if m_alpha.group(2) else 0
+        minor = int(m_alpha.group(3))
+        return (2, prefix, major, minor, tc)
+    return (3, tc, 0, 0, tc)
+
+
 def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Return (topics_summary, flat_questions_full) for a class."""
     root = resolve_class_root(cls)
@@ -146,7 +203,7 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
     for pack in packs:
         tcode = pack.get("topicCode", "General")
         ttitle = pack.get("topicTitle", tcode)
-        theme = pack.get("theme", "")
+        theme = normalize_theme(slug, tcode, pack.get("theme", ""))
         pack_source = pack.get("source", "")
         pack_archived = bool(pack.get("archived", False))
         pack_archive_note = pack.get("archiveNote", "")
@@ -203,8 +260,8 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
             questions_full.append(enriched_q)
 
     # Always keep active (primary past-paper) questions ahead of archived secondary ones
-    questions_full.sort(key=lambda item: (1 if item.get("archived") else 0, item.get("topicCode", "")))
-    topics_list = sorted(topics_map.values(), key=lambda t: t["topicCode"])
+    questions_full.sort(key=lambda item: (1 if item.get("archived") else 0, topic_sort_key(item.get("topicCode", ""))))
+    topics_list = sorted(topics_map.values(), key=lambda t: topic_sort_key(t["topicCode"]))
     return topics_list, questions_full
 
 
@@ -573,7 +630,7 @@ def build_classes_payload(today_str: str) -> Dict[str, Any]:
                 merged_topics[tc]["pastPaperCount"] = pt["questionCount"]
                 merged_topics[tc]["pastPaperMarks"] = pt["totalMarks"]
 
-        merged_topics_list = sorted(merged_topics.values(), key=lambda x: x["topicCode"])
+        merged_topics_list = sorted(merged_topics.values(), key=lambda x: topic_sort_key(x["topicCode"]))
         cls_slides = sum((l.get("slideCounts") or {}).get("total", 0) for l in lessons_flat)
         cls_pp_count = len(active_pp)
         cls_pp_marks = sum(q.get("totalMarks", 0) for q in active_pp)
@@ -811,7 +868,18 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
         if req_path == "/api/past-papers":
             cfg = load_config()
             req_class = (qs_params.get("class") or [""])[0].strip()
-            req_topic = (qs_params.get("topic") or [""])[0].strip()
+            req_topics_set = set()
+            for raw_t in qs_params.get("topic", []) + qs_params.get("topics", []):
+                for item in str(raw_t).split(","):
+                    cleaned = item.strip()
+                    if cleaned:
+                        req_topics_set.add(cleaned)
+            req_themes_set = set()
+            for raw_th in qs_params.get("theme", []) + qs_params.get("themes", []):
+                for item in str(raw_th).split(","):
+                    cleaned = item.strip()
+                    if cleaned:
+                        req_themes_set.add(cleaned)
             req_paper = (qs_params.get("paper") or [""])[0].strip().lower()
             req_section = (qs_params.get("section") or [""])[0].strip().lower()
             req_tag = (qs_params.get("tag") or [""])[0].strip().lower()
@@ -823,8 +891,11 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     self._send_json({"error": f"Unknown class '{req_class}'"}, status=404)
                     return
                 topics, questions = load_class_past_papers(cls)
-                if req_topic:
-                    questions = [q for q in questions if q.get("topicCode") == req_topic]
+                if req_topics_set or req_themes_set:
+                    questions = [
+                        q for q in questions
+                        if (q.get("topicCode") in req_topics_set) or (q.get("theme") in req_themes_set)
+                    ]
                 if req_paper:
                     questions = [q for q in questions if q.get("paper") == req_paper]
                 if req_section:
@@ -882,7 +953,18 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
         if req_path == "/api/past-papers/random":
             cfg = load_config()
             req_class = (qs_params.get("class") or [""])[0].strip()
-            req_topic = (qs_params.get("topic") or [""])[0].strip()
+            req_topics_set = set()
+            for raw_t in qs_params.get("topic", []) + qs_params.get("topics", []):
+                for item in str(raw_t).split(","):
+                    cleaned = item.strip()
+                    if cleaned:
+                        req_topics_set.add(cleaned)
+            req_themes_set = set()
+            for raw_th in qs_params.get("theme", []) + qs_params.get("themes", []):
+                for item in str(raw_th).split(","):
+                    cleaned = item.strip()
+                    if cleaned:
+                        req_themes_set.add(cleaned)
             req_type = (qs_params.get("type") or [""])[0].strip().lower()
             req_paper = (qs_params.get("paper") or [""])[0].strip().lower()
             req_section = (qs_params.get("section") or [""])[0].strip().lower()
@@ -905,8 +987,11 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             candidates: List[Dict[str, Any]] = []
             for c in target_classes:
                 _, qs = load_class_past_papers(c)
-                if req_topic:
-                    qs = [q for q in qs if q.get("topicCode") == req_topic]
+                if req_topics_set or req_themes_set:
+                    qs = [
+                        q for q in qs
+                        if (q.get("topicCode") in req_topics_set) or (q.get("theme") in req_themes_set)
+                    ]
                 if req_type in ("structured", "mcq"):
                     qs = [q for q in qs if q.get("questionType", "structured") == req_type]
                 if req_paper in ("paper1", "paper2", "paper3", "topic"):

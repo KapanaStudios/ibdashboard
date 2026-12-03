@@ -57,7 +57,7 @@
     mode: 'bank', // 'bank' | 'daily' | 'random'
     dailyDate: '',
     filters: {
-      topic: '',
+      topics: new Set(),
       type: 'all',
       paper: 'all',
       section: '',
@@ -67,6 +67,7 @@
       tag: '',
       showArchived: false
     },
+    expandedThemes: new Set(),
     scratchpads: {},
     mcqAnswers: {},
     drawings: {}
@@ -134,7 +135,7 @@
   }
 
   function matchesCoreFilters(q) {
-    if (state.filters.topic && q.topicCode !== state.filters.topic) return false;
+    if (state.filters.topics.size > 0 && !state.filters.topics.has(q.topicCode)) return false;
     const qtype = q.questionType || 'structured';
     if (state.classInfo && state.classInfo.layout === 'math-dual') {
       const qpaper = q.paper || 'paper2';
@@ -177,7 +178,20 @@
   function updateUrl() {
     const params = new URLSearchParams();
     if (state.classSlug) params.set('class', state.classSlug);
-    if (state.filters.topic) params.set('topic', state.filters.topic);
+    if (state.filters.topics.size > 0) {
+      const groups = getThemeGroups();
+      const matchedFullThemes = groups.filter(
+        (g) => g.topics.length > 0 && g.topics.every((t) => state.filters.topics.has(t.topicCode))
+      );
+      const matchedFullCount = matchedFullThemes.reduce((s, g) => s + g.topics.length, 0);
+      if (matchedFullThemes.length === 1 && matchedFullCount === state.filters.topics.size) {
+        params.set('theme', matchedFullThemes[0].theme);
+      } else if (state.filters.topics.size === 1) {
+        params.set('topic', Array.from(state.filters.topics)[0]);
+      } else {
+        params.set('topics', Array.from(state.filters.topics).join(','));
+      }
+    }
     if (state.filters.type && state.filters.type !== 'all') params.set('type', state.filters.type);
     if (state.filters.paper && state.filters.paper !== 'all') params.set('paper', state.filters.paper);
     if (state.filters.section) params.set('section', state.filters.section);
@@ -320,7 +334,7 @@
         gotoBtn.addEventListener('click', () => {
           state.mode = 'daily';
           state.dailyDate = state.today;
-          state.filters.topic = '';
+          state.filters.topics.clear();
           state.filters.type = 'all';
           state.filters.difficulty = 'all';
           state.filters.status = 'all';
@@ -1252,7 +1266,7 @@
       class: state.classSlug,
       date: state.today
     });
-    if (state.filters.topic) params.set('topic', state.filters.topic);
+    if (state.filters.topics.size > 0) params.set('topics', Array.from(state.filters.topics).join(','));
     if (state.classInfo && state.classInfo.layout === 'math-dual') {
       if (state.filters.paper && state.filters.paper !== 'all') params.set('paper', state.filters.paper);
       if (state.filters.section) params.set('section', state.filters.section);
@@ -1331,8 +1345,203 @@
       .join('');
   }
 
+  const THEME_ORDER_HINTS = [
+    'Topic 1 — Number & Algebra',
+    'Topic 2 — Functions',
+    'Topic 3 — Geometry & Trigonometry',
+    'Topic 4 — Statistics & Probability',
+    'Topic 5 — Calculus',
+    'Theme A: Space, Time and Motion',
+    'Theme B: The Particulate Nature of Matter',
+    'Theme C: Wave Behaviour',
+    'Theme D: Fields',
+    'Theme E: Nuclear and Quantum Physics'
+  ];
+
+  function getThemeGroups() {
+    const map = new Map();
+    state.topics.forEach((t) => {
+      const th = t.theme || 'Other Topics';
+      if (!map.has(th)) map.set(th, []);
+      map.get(th).push(t);
+    });
+    const keys = Array.from(map.keys()).sort((a, b) => {
+      if (a === 'Past Exam Papers' && b !== 'Past Exam Papers') return 1;
+      if (b === 'Past Exam Papers' && a !== 'Past Exam Papers') return -1;
+      const ia = THEME_ORDER_HINTS.indexOf(a);
+      const ib = THEME_ORDER_HINTS.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+    return keys.map((theme) => {
+      const topics = map.get(theme) || [];
+      const count = topics.reduce((s, t) => s + (t.questionCount || 0), 0);
+      return { theme, topics, count };
+    });
+  }
+
+  function setTopicPickerOpen(isOpen) {
+    const picker = document.getElementById('topic-picker');
+    const trigger = document.getElementById('topic-picker-trigger');
+    const panel = document.getElementById('topic-picker-panel');
+    if (!picker || !trigger || !panel) return;
+    picker.classList.toggle('open', isOpen);
+    trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    panel.hidden = !isOpen;
+  }
+
+  function renderTopicPicker() {
+    const labelEl = document.getElementById('topic-picker-label');
+    const triggerEl = document.getElementById('topic-picker-trigger');
+    const clearEl = document.getElementById('topic-picker-clear');
+    const expandBtn = document.getElementById('tp-expand-btn');
+    const treeEl = document.getElementById('topic-picker-tree');
+    if (!labelEl || !triggerEl || !treeEl) return;
+
+    const groups = getThemeGroups();
+    const selected = state.filters.topics;
+    const activeCountAll = state.questions.filter((q) => !q.archived).length;
+
+    // Trigger summary label
+    if (selected.size === 0) {
+      labelEl.textContent = `All Topics (${activeCountAll})`;
+      triggerEl.classList.remove('has-filter');
+      if (clearEl) clearEl.style.display = 'none';
+    } else {
+      triggerEl.classList.add('has-filter');
+      if (clearEl) clearEl.style.display = 'inline-flex';
+      const selectedCount = state.topics
+        .filter((t) => selected.has(t.topicCode))
+        .reduce((s, t) => s + (t.questionCount || 0), 0);
+      const fullGroups = groups.filter(
+        (g) => g.topics.length > 0 && g.topics.every((t) => selected.has(t.topicCode))
+      );
+      const fullTopicCount = fullGroups.reduce((s, g) => s + g.topics.length, 0);
+      if (fullGroups.length === 1 && fullTopicCount === selected.size) {
+        labelEl.textContent = `${fullGroups[0].theme} (${selectedCount})`;
+      } else if (fullGroups.length > 1 && fullTopicCount === selected.size) {
+        labelEl.textContent = `${fullGroups.length} sections (${selectedCount})`;
+      } else if (selected.size === 1) {
+        const onlyCode = Array.from(selected)[0];
+        const t = state.topics.find((x) => x.topicCode === onlyCode);
+        labelEl.textContent = t
+          ? `${t.topicCode} — ${t.topicTitle} (${t.questionCount})`
+          : `${onlyCode} (${selectedCount})`;
+      } else {
+        labelEl.textContent = `${selected.size} topics selected (${selectedCount})`;
+      }
+    }
+
+    if (expandBtn) {
+      const allExpanded = groups.length > 0 && groups.every((g) => state.expandedThemes.has(g.theme));
+      expandBtn.textContent = allExpanded ? 'Collapse all' : 'Expand all';
+    }
+
+    treeEl.innerHTML = groups
+      .map((g, gi) => {
+        const expanded = state.expandedThemes.has(g.theme);
+        const selInGroup = g.topics.filter((t) => selected.has(t.topicCode)).length;
+        const allChecked = g.topics.length > 0 && selInGroup === g.topics.length;
+        const childrenHtml = g.topics
+          .map((t) => {
+            const isChecked = selected.has(t.topicCode);
+            return `
+              <div class="tp-child-row">
+                <label class="tp-check-label" title="${M.escapeHtml(t.topicCode)} — ${M.escapeHtml(t.topicTitle)}">
+                  <input type="checkbox" class="tp-topic-cb" data-topic="${M.escapeHtml(t.topicCode)}" ${isChecked ? 'checked' : ''} />
+                  <span class="tp-child-text"><span class="tp-child-code">${M.escapeHtml(t.topicCode)}</span> — ${M.escapeHtml(t.topicTitle)}</span>
+                  <span class="tp-count">${t.questionCount}</span>
+                </label>
+              </div>
+            `;
+          })
+          .join('');
+        return `
+          <div class="tp-group" data-group-idx="${gi}">
+            <div class="tp-group-row">
+              <button type="button" class="tp-expand" data-theme="${M.escapeHtml(g.theme)}" aria-label="${expanded ? 'Collapse' : 'Expand'} ${M.escapeHtml(g.theme)}" aria-expanded="${expanded ? 'true' : 'false'}">${expanded ? '▾' : '▸'}</button>
+              <label class="tp-check-label" title="${M.escapeHtml(g.theme)}">
+                <input type="checkbox" class="tp-theme-cb" data-theme="${M.escapeHtml(g.theme)}" ${allChecked ? 'checked' : ''} />
+                <span class="tp-group-name">${M.escapeHtml(g.theme)}</span>
+                <span class="tp-count">${g.count}</span>
+              </label>
+            </div>
+            <div class="tp-children" ${expanded ? '' : 'hidden'}>
+              ${childrenHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    // Set indeterminate state on partially selected overarching sections
+    treeEl.querySelectorAll('.tp-theme-cb').forEach((cb) => {
+      const themeName = cb.dataset.theme;
+      const grp = groups.find((g) => g.theme === themeName);
+      if (!grp) return;
+      const selInGroup = grp.topics.filter((t) => selected.has(t.topicCode)).length;
+      cb.indeterminate = selInGroup > 0 && selInGroup < grp.topics.length;
+    });
+
+    // Bind expand/collapse buttons
+    treeEl.querySelectorAll('.tp-expand').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const th = btn.dataset.theme;
+        if (state.expandedThemes.has(th)) {
+          state.expandedThemes.delete(th);
+        } else {
+          state.expandedThemes.add(th);
+        }
+        renderTopicPicker();
+      });
+    });
+
+    // Bind overarching section checkboxes
+    treeEl.querySelectorAll('.tp-theme-cb').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const th = cb.dataset.theme;
+        const grp = groups.find((g) => g.theme === th);
+        if (!grp) return;
+        const allCurrentlySelected = grp.topics.every((t) => state.filters.topics.has(t.topicCode));
+        if (allCurrentlySelected) {
+          grp.topics.forEach((t) => state.filters.topics.delete(t.topicCode));
+        } else {
+          grp.topics.forEach((t) => state.filters.topics.add(t.topicCode));
+        }
+        onTopicFilterChanged();
+      });
+    });
+
+    // Bind individual subsection checkboxes
+    treeEl.querySelectorAll('.tp-topic-cb').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const code = cb.dataset.topic;
+        if (cb.checked) {
+          state.filters.topics.add(code);
+        } else {
+          state.filters.topics.delete(code);
+        }
+        onTopicFilterChanged();
+      });
+    });
+  }
+
+  function onTopicFilterChanged() {
+    const filtered = getFilteredQuestions();
+    if (filtered.length && !filtered.some((q) => q.id === state.activeQuestionId)) {
+      state.activeQuestionId = filtered[0].id;
+    }
+    renderTopicPicker();
+    updateUrl();
+    renderRail();
+    renderStage();
+  }
+
   function syncFilterControls() {
-    document.getElementById('filter-topic').value = state.filters.topic;
+    renderTopicPicker();
     document.getElementById('filter-status').value = state.filters.status;
     document.getElementById('filter-search').value = state.filters.search;
     const tagEl = document.getElementById('filter-tag');
@@ -1353,7 +1562,16 @@
     });
   }
 
-  async function loadClass(slug, initialQid, initialTopic, initialType, initialPaper = 'all', initialSection = '', initialTag = '') {
+  async function loadClass(
+    slug,
+    initialQid,
+    initialTopics = [],
+    initialType = 'all',
+    initialPaper = 'all',
+    initialSection = '',
+    initialTag = '',
+    initialThemes = []
+  ) {
     if (slug === 'math-aa') slug = 'math-aa-hl';
     state.classSlug = slug;
     const [bankRes, progRes] = await Promise.all([
@@ -1387,16 +1605,36 @@
       .map((c) => `<option value="${M.escapeHtml(c.slug)}" ${c.slug === slug ? 'selected' : ''}>${M.escapeHtml(c.icon)} ${M.escapeHtml(c.name)}</option>`)
       .join('');
 
-    // Populate topic dropdown (active counts)
-    const activeCountAll = state.questions.filter((q) => !q.archived).length;
-    const topicSelect = document.getElementById('filter-topic');
-    topicSelect.innerHTML = `<option value="">All Topics (${activeCountAll})</option>` +
-      state.topics
-        .map((t) => `<option value="${M.escapeHtml(t.topicCode)}">${M.escapeHtml(t.topicCode)} — ${M.escapeHtml(t.topicTitle)} (${t.questionCount})</option>`)
-        .join('');
-
     const targetInitialQ = initialQid ? state.questions.find((x) => x.id === initialQid) : null;
-    state.filters.topic = initialTopic || '';
+    const validTopicCodes = new Set(state.topics.map((t) => t.topicCode));
+    const nextSelected = new Set();
+    (initialTopics || []).forEach((tc) => {
+      if (validTopicCodes.has(tc)) nextSelected.add(tc);
+    });
+    if (initialThemes && initialThemes.length) {
+      const themeSet = new Set(initialThemes.map((th) => th.toLowerCase()));
+      state.topics.forEach((t) => {
+        if (themeSet.has(String(t.theme || '').toLowerCase())) {
+          nextSelected.add(t.topicCode);
+        }
+      });
+    }
+    state.filters.topics = nextSelected;
+    state.expandedThemes = new Set();
+    const groups = getThemeGroups();
+    if (groups.length <= 2) {
+      groups.forEach((g) => state.expandedThemes.add(g.theme));
+    } else {
+      // Auto-expand any section that has a partial selection so checked subsections are visible
+      groups.forEach((g) => {
+        const sel = g.topics.filter((t) => nextSelected.has(t.topicCode)).length;
+        if (sel > 0 && sel < g.topics.length) {
+          state.expandedThemes.add(g.theme);
+        }
+      });
+    }
+    setTopicPickerOpen(false);
+
     state.filters.type = initialType && ['structured', 'mcq'].includes(initialType) ? initialType : 'all';
     state.filters.paper = initialPaper && ['paper1', 'paper2', 'paper3', 'topic'].includes(initialPaper) ? initialPaper : 'all';
     state.filters.section = initialSection || '';
@@ -1432,14 +1670,57 @@
     document.getElementById('class-select').addEventListener('change', (e) => {
       state.mode = 'bank';
       state.dailyDate = '';
-      loadClass(e.target.value, '', '', 'all', 'all', '', '');
+      loadClass(e.target.value, '', [], 'all', 'all', '', '', []);
     });
 
-    document.getElementById('filter-topic').addEventListener('change', (e) => {
-      state.filters.topic = e.target.value;
-      updateUrl();
-      renderRail();
-      renderStage();
+    const picker = document.getElementById('topic-picker');
+    const pickerTrigger = document.getElementById('topic-picker-trigger');
+    const pickerClear = document.getElementById('topic-picker-clear');
+    const tpClearBtn = document.getElementById('tp-clear-btn');
+    const tpExpandBtn = document.getElementById('tp-expand-btn');
+
+    if (pickerTrigger && picker) {
+      pickerTrigger.addEventListener('click', (e) => {
+        if (pickerClear && (e.target === pickerClear || pickerClear.contains(e.target))) return;
+        setTopicPickerOpen(!picker.classList.contains('open'));
+      });
+    }
+    if (pickerClear) {
+      const clearHandler = (e) => {
+        e.stopPropagation();
+        state.filters.topics.clear();
+        onTopicFilterChanged();
+      };
+      pickerClear.addEventListener('click', clearHandler);
+      pickerClear.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          clearHandler(e);
+        }
+      });
+    }
+    if (tpClearBtn) {
+      tpClearBtn.addEventListener('click', () => {
+        state.filters.topics.clear();
+        onTopicFilterChanged();
+      });
+    }
+    if (tpExpandBtn) {
+      tpExpandBtn.addEventListener('click', () => {
+        const groups = getThemeGroups();
+        const allExpanded = groups.length > 0 && groups.every((g) => state.expandedThemes.has(g.theme));
+        if (allExpanded) {
+          state.expandedThemes.clear();
+        } else {
+          groups.forEach((g) => state.expandedThemes.add(g.theme));
+        }
+        renderTopicPicker();
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (picker && picker.classList.contains('open') && !picker.contains(e.target)) {
+        setTopicPickerOpen(false);
+      }
     });
 
     document.querySelectorAll('#filter-diff .f-pill').forEach((btn) => {
@@ -1515,7 +1796,10 @@
       if (e.target === lb) closeLb();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLb();
+      if (e.key === 'Escape') {
+        closeLb();
+        setTopicPickerOpen(false);
+      }
     });
   }
 
@@ -1526,7 +1810,20 @@
     const params = new URLSearchParams(window.location.search);
     let slug = params.get('class') || '';
     const qid = params.get('q') || '';
-    const topic = params.get('topic') || '';
+    const initialTopics = [];
+    params.getAll('topic').concat(params.getAll('topics')).forEach((raw) => {
+      String(raw).split(',').forEach((item) => {
+        const cleaned = item.trim();
+        if (cleaned) initialTopics.push(cleaned);
+      });
+    });
+    const initialThemes = [];
+    params.getAll('theme').concat(params.getAll('themes')).forEach((raw) => {
+      String(raw).split(',').forEach((item) => {
+        const cleaned = item.trim();
+        if (cleaned) initialThemes.push(cleaned);
+      });
+    });
     const qtype = (params.get('type') || 'all').toLowerCase();
     const paper = (params.get('paper') || 'all').toLowerCase();
     const section = (params.get('section') || '').toLowerCase();
@@ -1546,7 +1843,7 @@
       }
     }
 
-    await loadClass(slug, qid, topic, qtype, paper, section, tag);
+    await loadClass(slug, qid, initialTopics, qtype, paper, section, tag, initialThemes);
   }
 
   init();

@@ -29,9 +29,22 @@
             <span class="rail-progress" id="rail-progress">0 / 0 solved</span>
           </div>
           <a href="/past-papers/pdf-library/index.html" class="icon-btn">Past Paper PDFs</a>
-          <select id="filter-topic" class="filter-select" aria-label="Filter by Topic">
-            <option value="">All Topics</option>
-          </select>
+          <div class="topic-picker" id="topic-picker">
+            <button type="button" class="topic-picker-trigger" id="topic-picker-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Filter by Topics and Sections">
+              <span class="topic-picker-label" id="topic-picker-label">All Topics</span>
+              <span class="topic-picker-right">
+                <span class="topic-picker-clear" id="topic-picker-clear" title="Clear topic filter" role="button" tabindex="0" style="display:none;">✕</span>
+                <span class="topic-picker-caret" aria-hidden="true">▾</span>
+              </span>
+            </button>
+            <div class="topic-picker-panel" id="topic-picker-panel" hidden>
+              <div class="topic-picker-bar">
+                <button type="button" class="tp-bar-btn" id="tp-clear-btn">All Topics</button>
+                <button type="button" class="tp-bar-btn" id="tp-expand-btn">Expand all</button>
+              </div>
+              <div class="topic-picker-tree" id="topic-picker-tree"></div>
+            </div>
+          </div>
           <div class="filter-pills type-pills" id="filter-type" role="group" aria-label="Filter by Paper Format">
             <button type="button" class="f-pill active" data-type="all">All Papers</button>
             <button type="button" class="f-pill" data-type="structured">Structured</button>
