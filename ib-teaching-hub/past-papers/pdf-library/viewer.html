@@ -97,6 +97,7 @@
       gap: 14px;
     }
     .pdf-page-wrap {
+      flex-shrink: 0;
       width: 100%;
       max-width: 820px;
       background: #fff;
@@ -239,6 +240,7 @@
 
       let unlocked = !msParam;
       let msLoaded = false;
+      let paperImagesReady = false;
 
       async function fetchPages(filePath) {
         const res = await fetch(`/api/pdf-pages?file=${encodeURIComponent(filePath)}`);
@@ -291,7 +293,7 @@
       }
 
       function checkScrollBottom() {
-        if (unlocked) return;
+        if (unlocked || !paperImagesReady) return;
         const maxScroll = paperScroll.scrollHeight - paperScroll.clientHeight;
         if (maxScroll <= 24) {
           progressFill.style.width = '100%';
@@ -314,10 +316,15 @@
         rawPaperLink.href = paperData.pdfUrl;
         renderPages(paperScroll, paperData.pages, paperPage);
         paperScroll.addEventListener('scroll', checkScrollBottom, { passive: true });
-        paperScroll.querySelectorAll('img').forEach((img) => {
-          img.addEventListener('load', checkScrollBottom, { once: true });
-        });
-        setTimeout(checkScrollBottom, 150);
+        const imgs = Array.from(paperScroll.querySelectorAll('img'));
+        await Promise.all(imgs.map((img) => (
+          img.complete ? Promise.resolve() : new Promise((resolve) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+          })
+        )));
+        paperImagesReady = true;
+        checkScrollBottom();
       } catch (err) {
         paperMeta.textContent = 'Error';
         paperScroll.innerHTML = `<div class="pane-msg">${err.message}</div>`;
