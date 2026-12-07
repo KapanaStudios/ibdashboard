@@ -134,10 +134,14 @@
     return Boolean(card && card.completedToday);
   }
 
+  function usesPaperFilter() {
+    return state.classSlug === 'computer-science' || state.classInfo?.layout === 'math-dual';
+  }
+
   function matchesCoreFilters(q) {
     if (state.filters.topics.size > 0 && !state.filters.topics.has(q.topicCode)) return false;
     const qtype = q.questionType || 'structured';
-    if (state.classInfo && state.classInfo.layout === 'math-dual') {
+    if (usesPaperFilter()) {
       const qpaper = q.paper || 'paper2';
       if (state.filters.paper !== 'all' && qpaper !== state.filters.paper) return false;
       if (state.filters.section && (q.section || 'past-paper') !== state.filters.section) return false;
@@ -1285,7 +1289,7 @@
       date: state.today
     });
     if (state.filters.topics.size > 0) params.set('topics', Array.from(state.filters.topics).join(','));
-    if (state.classInfo && state.classInfo.layout === 'math-dual') {
+    if (usesPaperFilter()) {
       if (state.filters.paper && state.filters.paper !== 'all') params.set('paper', state.filters.paper);
       if (state.filters.section) params.set('section', state.filters.section);
     } else if (state.filters.type && state.filters.type !== 'all') {
@@ -1312,14 +1316,20 @@
     if (!wrap) return;
     const isMathDual = Boolean(state.classInfo && state.classInfo.layout === 'math-dual');
     wrap.classList.toggle('math-pills', isMathDual);
-    if (isMathDual) {
-      wrap.innerHTML = `
-        <button type="button" class="f-pill" data-paper="all" data-section="">All</button>
-        <button type="button" class="f-pill" data-paper="paper1" data-section="past-paper">P1</button>
-        <button type="button" class="f-pill" data-paper="paper2" data-section="past-paper">P2</button>
-        <button type="button" class="f-pill" data-paper="paper3" data-section="past-paper">P3</button>
-        <button type="button" class="f-pill" data-paper="topic" data-section="topic-practice">Topics</button>
-      `;
+    if (usesPaperFilter()) {
+      wrap.innerHTML = isMathDual
+        ? `
+          <button type="button" class="f-pill" data-paper="all" data-section="">All</button>
+          <button type="button" class="f-pill" data-paper="paper1" data-section="past-paper">P1</button>
+          <button type="button" class="f-pill" data-paper="paper2" data-section="past-paper">P2</button>
+          <button type="button" class="f-pill" data-paper="paper3" data-section="past-paper">P3</button>
+          <button type="button" class="f-pill" data-paper="topic" data-section="topic-practice">Topics</button>
+        `
+        : `
+          <button type="button" class="f-pill" data-paper="all">All Papers</button>
+          <button type="button" class="f-pill" data-paper="paper1">Paper 1</button>
+          <button type="button" class="f-pill" data-paper="paper2">Paper 2</button>
+        `;
       wrap.querySelectorAll('.f-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.filters.paper = btn.dataset.paper || 'all';
@@ -1564,7 +1574,7 @@
     document.getElementById('filter-search').value = state.filters.search;
     const tagEl = document.getElementById('filter-tag');
     if (tagEl) tagEl.value = state.filters.tag;
-    if (state.classInfo && state.classInfo.layout === 'math-dual') {
+    if (usesPaperFilter()) {
       document.querySelectorAll('#filter-type .f-pill').forEach((b) => {
         const matchPaper = (b.dataset.paper || 'all') === state.filters.paper;
         const matchSec = !state.filters.section || (b.dataset.section || '') === state.filters.section;
@@ -1616,6 +1626,14 @@
     const backLink = document.getElementById('btn-class-home');
     backLink.href = state.classInfo.homeUrl || `/${slug}/`;
     backLink.textContent = `← ${state.classInfo.shortCode || state.classInfo.name}`;
+
+    const isComputerScience = slug === 'computer-science';
+    const paperLibraryLink = document.getElementById('paper-library-link');
+    paperLibraryLink.href = isComputerScience ? '/computer-science/' : '/past-papers/pdf-library/index.html';
+    paperLibraryLink.textContent = isComputerScience ? 'Computer Science Papers' : 'Past Paper PDFs';
+    const hasRatedQuestions = state.questions.some((q) => ['easy', 'medium', 'hard'].includes(q.difficulty));
+    document.getElementById('filter-diff').style.display = isComputerScience && !hasRatedQuestions ? 'none' : '';
+
 
     // Populate class dropdown
     const clsSelect = document.getElementById('class-select');
