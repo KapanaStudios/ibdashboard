@@ -2,6 +2,8 @@
 
 A unified hub and set of interactive presenters and past-paper libraries for IB Diploma Programme classes.
 
+[Open the live IB Teaching Hub](https://ib-dashboard.onrender.com/)
+
 ## Workspace Structure
 
 - `ib-teaching-hub/` — Unified hub (`serve.py`, `index.html`, `classes.json`, `rebuild_all.py`)
