@@ -59,6 +59,18 @@ def resolve_local_pdf(raw_file: str) -> Optional[Path]:
     return target
 
 
+def is_available_question_pdf(raw_file: str) -> bool:
+    url = urllib.parse.urlsplit(raw_file)
+    if url.scheme or url.netloc:
+        return (
+            url.scheme == "https"
+            and url.netloc == "ibdocs.re"
+            and url.path.startswith("/p/")
+            and url.path.lower().endswith(".pdf")
+        )
+    return resolve_local_pdf(raw_file) is not None
+
+
 def get_or_render_pdf_pages(raw_file: str) -> Dict[str, Any]:
     """Render a local PDF under pdf-library/files/ to cached PNG pages and return their URLs."""
     cleaned = urllib.parse.unquote(raw_file.split("#", 1)[0]).strip()
@@ -231,7 +243,7 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
 
         valid_questions = []
         for q in pack.get("questions", []):
-            if q.get("pdfUrl") and resolve_local_pdf(q["pdfUrl"]) is None:
+            if q.get("pdfUrl") and not is_available_question_pdf(q["pdfUrl"]):
                 continue
             valid_questions.append(q)
 
@@ -271,8 +283,9 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
                 topics_map[tcode]["paperCounts"][qpaper] = topics_map[tcode]["paperCounts"].get(qpaper, 0) + 1
 
             enriched_q = dict(q)
-            if enriched_q.get("markschemeUrl") and resolve_local_pdf(enriched_q["markschemeUrl"]) is None:
-                enriched_q.pop("markschemeUrl", None)
+            for field in ("markschemeUrl", "caseStudyUrl"):
+                if enriched_q.get(field) and not is_available_question_pdf(enriched_q[field]):
+                    enriched_q.pop(field)
             enriched_q["classSlug"] = slug
             enriched_q["className"] = cls["name"]
             enriched_q["topicCode"] = tcode
