@@ -20,6 +20,7 @@ import socketserver
 import subprocess
 import threading
 import urllib.parse
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -32,6 +33,7 @@ PDF_RENDER_SCRIPT = HUB_ROOT / "scripts" / "render_pdf_pages.swift"
 PDF_QUESTION_INDEX = PDF_LIBRARY / "question-index.json"
 DATA_DIR = HUB_ROOT / "data"
 PROGRESS_PATH = DATA_DIR / "progress.json"
+REQUEST_PROGRESS_PATH: ContextVar[Optional[Path]] = ContextVar("request_progress_path", default=None)
 PROGRESS_LOCK = threading.Lock()
 
 
@@ -296,10 +298,10 @@ def load_class_past_papers(cls: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], L
 
 
 def load_progress_raw() -> Dict[str, Any]:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if PROGRESS_PATH.is_file():
+    path = REQUEST_PROGRESS_PATH.get() or PROGRESS_PATH
+    if path.is_file():
         try:
-            data = json.loads(PROGRESS_PATH.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(data, dict):
                 data.setdefault("schemaVersion", 1)
                 solved = data.setdefault("solvedQuestions", {})
@@ -331,10 +333,11 @@ def load_progress_raw() -> Dict[str, Any]:
 
 
 def save_progress_raw(data: Dict[str, Any]) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    tmp = PROGRESS_PATH.with_suffix(".json.tmp")
+    path = REQUEST_PROGRESS_PATH.get() or PROGRESS_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(PROGRESS_PATH)
+    tmp.replace(path)
 
 
 DAILY_MCQ_PERCENT = 20  # ~80% Paper 2 (structured), ~20% Paper 1 (MCQ) when both exist
