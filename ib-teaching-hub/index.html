@@ -767,7 +767,7 @@
       </div>
       <div class="header-actions">
         <a href="/past-papers/" class="theme-btn" style="text-decoration:none;">📝 Past Paper Bank</a>
-        <a href="/past-papers/pdf-library/index.html" class="theme-btn" style="text-decoration:none;">Past Paper PDFs</a>
+        <a id="local-pdf-link" href="/past-papers/pdf-library/index.html" class="theme-btn" style="text-decoration:none;">Past Paper PDFs</a>
         <span class="address-pill" id="hub-addr">http://127.0.0.1:8765/</span>
         <button type="button" class="theme-btn" id="btn-theme">🌙 Dark</button>
       </div>
@@ -777,7 +777,7 @@
 
     <div class="section-head">
       <h2 class="section-title">Daily Past Papers &amp; Progress Calendar</h2>
-      <span class="section-note">100% offline · Saved locally to <code>data/progress.json</code></span>
+      <span class="section-note" id="progress-storage-note">100% offline · Saved locally to <code>data/progress.json</code></span>
     </div>
     <section class="daily-hub-grid">
       <div class="daily-panel">
@@ -830,7 +830,7 @@
     </div>
     <section class="quick-grid" id="quick-grid"></section>
 
-    <div class="grow-box">
+    <div class="grow-box" id="local-setup-note">
       <strong>Built to grow with you:</strong> Save just <code>http://127.0.0.1:8765/</code> as your single bookmark.
       Attach any new Lesson PDF or Past Paper PDF (+ markscheme) in an Antigravity chat — it is parsed into step-by-step LaTeX solutions,
       stored locally with all its graphs/diagrams, and wired into your Daily Questions and Class Topic Library automatically.
@@ -838,6 +838,14 @@
   </div>
 
   <script>
+    const localHub = ['', 'localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+    if (!localHub) {
+      document.getElementById('local-pdf-link').remove();
+      document.getElementById('local-setup-note').remove();
+      document.getElementById('progress-storage-note').textContent =
+        'Progress is specific to this browser and may reset when the service restarts.';
+    }
+
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
 
@@ -1239,9 +1247,13 @@
       })
       .catch((err) => {
         document.getElementById('class-grid').innerHTML =
-          '<p>Could not load classes. Make sure <code>serve.py</code> is running from <code>ib-teaching-hub</code>.</p>';
+          localHub
+            ? '<p>Could not load classes. Make sure <code>serve.py</code> is running from <code>ib-teaching-hub</code>.</p>'
+            : '<p>Could not load classes. Refresh the page to try again.</p>';
         document.getElementById('daily-cards-list').innerHTML =
-          '<p style="color:var(--subtle)">Start <code>serve.py</code> to load your Daily Past Papers.</p>';
+          localHub
+            ? '<p style="color:var(--subtle)">Start <code>serve.py</code> to load your Daily Past Papers.</p>'
+            : '<p style="color:var(--subtle)">Could not load daily questions. Refresh the page to try again.</p>';
         console.error(err);
       });
   </script>
