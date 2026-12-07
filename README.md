@@ -4,6 +4,8 @@ A unified hub and set of interactive presenters and past-paper libraries for IB 
 
 [Open the live IB Teaching Hub](https://ib-dashboard.onrender.com/)
 
+[IB Computer Science — HL and SL specimen practice](https://ib-dashboard.onrender.com/computer-science/)
+
 ## Workspace Structure
 
 - `ib-teaching-hub/` — Unified hub (`serve.py`, `index.html`, `classes.json`, `rebuild_all.py`)
