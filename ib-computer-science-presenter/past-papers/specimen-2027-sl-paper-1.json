@@ -18,6 +18,170 @@
       "subtopics": [
         "SL",
         "2027 specimen"
+      ],
+      "context": "A hospital IT team maintains and repairs computers and software.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Identify",
+          "prompt": "Name the bus used to transfer the contents of the program counter (PC) to the memory address register (MAR).",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify the value being transferred",
+              "explanation": "The PC holds the memory address of the next instruction. The bus carrying this address to the MAR is the address bus."
+            }
+          ],
+          "markscheme": [
+            "1 mark for identifying the address bus."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Outline",
+          "prompt": "Give a brief account of the role of the accumulator in a processor.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Place the accumulator in the CPU",
+              "explanation": "The accumulator is a register that provides temporary storage during processing."
+            },
+            {
+              "label": "Specify what it holds",
+              "explanation": "It can hold an operand or the result of an arithmetic or logic operation. Keeping an intermediate result there lets the CPU reuse it without first saving it to main memory."
+            }
+          ],
+          "markscheme": [
+            "1 mark for temporary storage during processing.",
+            "1 mark for a valid detail, such as holding ALU results or operands, or avoiding repeated access to main memory."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "Give the base-2 representation of hexadecimal AC.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert each digit into four bits",
+              "explanation": "A represents ten, or 1010. C represents twelve, or 1100."
+            },
+            {
+              "label": "Join the groups in the same order",
+              "explanation": "The eight-bit answer is 10101100."
+            }
+          ],
+          "markscheme": [
+            "1 mark for 10101100."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Construct",
+          "prompt": "Complete the truth table for the circuit below. Each bracketed name is a logic gate.",
+          "marks": 2,
+          "code": "X ─────────┐\n            ├─ [XOR] ─ Difference\nY ─────────┘\n\nX ─ [NOT] ─┐\n            ├─ [AND] ─ Borrow\nY ─────────┘",
+          "table": {
+            "headers": [
+              "X",
+              "Y",
+              "Difference",
+              "Borrow"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "0",
+                "1",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "1",
+                "",
+                ""
+              ]
+            ]
+          },
+          "steps": [
+            {
+              "label": "Trace Difference",
+              "explanation": "Both inputs go directly to XOR, so Difference is 1 exactly when X and Y differ."
+            },
+            {
+              "label": "Trace Borrow",
+              "explanation": "The inverter feeds NOT X into the AND gate. Its other input is Y, so Borrow is 1 only when X is 0 and Y is 1."
+            },
+            {
+              "label": "Record all four input combinations",
+              "explanation": "Read the columns as X, Y, Difference and Borrow.",
+              "code": "X   Y   Difference   Borrow\n0   0       0          0\n0   1       1          1\n1   0       1          0\n1   1       0          0"
+            }
+          ],
+          "markscheme": [
+            "1 mark for the entire Difference column.",
+            "1 mark for the entire Borrow column."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Compare and contrast",
+          "prompt": "The team is considering laptops that store the BIOS in flash memory. Compare and contrast flash memory and a read-only memory (ROM) chip for this purpose.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the shared requirement",
+              "explanation": "Both are non-volatile, so the computer can read the start-up firmware after a power cycle."
+            },
+            {
+              "label": "Consider firmware updates",
+              "explanation": "A read-only ROM chip has fixed contents. Flash can be erased and reprogrammed electronically, allowing the BIOS to be updated in place."
+            },
+            {
+              "label": "Consider integrity",
+              "explanation": "The fixed contents of ROM resist unintended changes. Rewritable flash needs safeguards to protect the BIOS from unauthorized or failed writes."
+            },
+            {
+              "label": "Consider wear",
+              "explanation": "Flash supports a finite number of program/erase cycles. Ordinary reading of fixed ROM does not incur that write-cycle wear."
+            }
+          ],
+          "markscheme": [
+            "Up to 3 marks for distinct, paired differences. Credit updateability, protection from modification and write endurance as separate comparisons."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Outline",
+          "prompt": "Describe the role of queues in multilevel queue scheduling.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Group the processes",
+              "explanation": "The operating system places ready processes into separate queues by class, such as interactive work and background jobs."
+            },
+            {
+              "label": "Schedule by queue",
+              "explanation": "The queues let the scheduler give interactive work earlier access to the CPU, keeping the system responsive while background work waits."
+            }
+          ],
+          "markscheme": [
+            "1 mark for separating processes into different queues.",
+            "1 mark for an expansion such as the basis for assignment or the effect of queue priority."
+          ]
+        }
       ]
     },
     {
@@ -34,6 +198,75 @@
       "subtopics": [
         "SL",
         "2027 specimen"
+      ],
+      "context": "A hospital router links its local area network (LAN) directly to the internet service provider over optical fibre.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "List",
+          "prompt": "Give three advantages of fibre-optic cable over twisted-pair copper cable.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Capacity",
+              "explanation": "Fibre can carry more data per second because it supports higher bandwidth."
+            },
+            {
+              "label": "Reach",
+              "explanation": "An optical signal can travel a greater distance before it needs regeneration."
+            },
+            {
+              "label": "Interference",
+              "explanation": "The pulses of light are immune to electromagnetic interference that can affect signals in copper."
+            }
+          ],
+          "markscheme": [
+            "1 mark per distinct advantage, up to 3. Treat higher bandwidth and higher transmission speed as one point."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Describe",
+          "prompt": "Describe how packet switching delivers data to its destination.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Divide and label",
+              "explanation": "The sender splits the message into small packets. A header provides routing information such as the source and destination IP addresses."
+            },
+            {
+              "label": "Route",
+              "explanation": "Each router forwards a packet using its destination address. Packets from the same message travel independently and may take different routes."
+            },
+            {
+              "label": "Reassemble",
+              "explanation": "Packets can arrive out of order. The receiving system can use sequence information supplied by the transport protocol to reconstruct the original message."
+            }
+          ],
+          "markscheme": [
+            "1 mark each for splitting the data, adding header information, forwarding packets independently along possible different routes, and reassembling the message at the destination."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Explain",
+          "prompt": "The hospital splits its LAN into smaller subnets. Explain two ways this can reduce congestion.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Reduce routine broadcast traffic",
+              "explanation": "Routers separate broadcast domains. A local broadcast reaches a smaller group of devices, so links elsewhere carry less irrelevant traffic and have more bandwidth available."
+            },
+            {
+              "label": "Keep departmental traffic local",
+              "explanation": "Put the devices that frequently communicate within a department on a subnet with its own local switch. Transfers between those devices stay within the department, leaving more capacity on the shared links that join the departments."
+            }
+          ],
+          "markscheme": [
+            "1 mark per valid mechanism and 1 mark for linking each mechanism to reduced congestion.",
+            "For the second explanation, the scheme also accepts containing a broadcast storm or applying quality of service to protect critical traffic from congestion."
+          ]
+        }
       ]
     },
     {
@@ -50,6 +283,158 @@
       "subtopics": [
         "SL",
         "2027 specimen"
+      ],
+      "context": "The hospital stores patient information in a relational database. Its VISITS view lists appointments. VisitDate records the appointment date.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Outline",
+          "prompt": "Outline one advantage of storing patient information in a relational database.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Name the benefit",
+              "explanation": "A normalized relational design reduces repeated data."
+            },
+            {
+              "label": "Apply it to the hospital",
+              "explanation": "Store each patient's name and date of birth once in PATIENT. Each appointment then references that patient through PatID, so updating a name requires changing one patient row."
+            }
+          ],
+          "markscheme": [
+            "1 mark for a benefit, such as reduced redundancy, and 1 mark for explaining how it is achieved."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Identify",
+          "prompt": "Name two issues that can arise as a relational database scales up.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Growing data volume",
+              "explanation": "Queries over much larger tables can require more work and respond more slowly."
+            },
+            {
+              "label": "More concurrent access",
+              "explanation": "More simultaneous users can cause transactions to compete for locks or other database resources."
+            }
+          ],
+          "markscheme": [
+            "1 mark per distinct scalability issue, up to 2."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Construct",
+          "prompt": "Write an SQL SELECT query using VISITS to return each patient name once if any of their recorded treatments includes the word “therapy”.",
+          "marks": 3,
+          "table": {
+            "headers": [
+              "PatID",
+              "PatientName",
+              "PatientDOB",
+              "DocID",
+              "Doctor",
+              "VisitDate",
+              "Treatment"
+            ],
+            "rows": [
+              [
+                "1",
+                "Samuel Moody",
+                "2007/06/11",
+                "1",
+                "Jill Smith",
+                "2025/01/11",
+                "Bone scan"
+              ],
+              [
+                "1",
+                "Samuel Moody",
+                "2007/06/11",
+                "2",
+                "Norayr Lomidze",
+                "2025/01/12",
+                "Physical therapy"
+              ],
+              [
+                "2",
+                "Lin Kobayashi",
+                "1984/02/24",
+                "1",
+                "Jill Smith",
+                "2025/01/12",
+                "Physical therapy"
+              ],
+              [
+                "3",
+                "Yeojoo Kim",
+                "1999/08/18",
+                "3",
+                "Phoebe Drakos",
+                "2025/01/13",
+                "Radiation therapy"
+              ],
+              [
+                "3",
+                "Yeojoo Kim",
+                "1999/08/18",
+                "3",
+                "Phoebe Drakos",
+                "2025/01/14",
+                "Therapy part 1"
+              ]
+            ]
+          },
+          "steps": [
+            {
+              "label": "Filter the treatments",
+              "explanation": "LIKE compares Treatment with a pattern. Each % matches zero or more characters, so the search term can appear anywhere in the field."
+            },
+            {
+              "label": "Return each matching name once",
+              "explanation": "Select PatientName with DISTINCT to remove duplicates among the matching visit rows. LOWER makes the match case-insensitive even when the database compares strings case-sensitively.",
+              "code": "SELECT DISTINCT PatientName\nFROM VISITS\nWHERE LOWER(Treatment) LIKE '%therapy%';"
+            },
+            {
+              "label": "Check the query against the extract",
+              "explanation": "The result includes Samuel Moody, Lin Kobayashi and Yeojoo Kim. Kim's two matching visits produce one output row."
+            }
+          ],
+          "markscheme": [
+            "1 mark for DISTINCT or equivalent grouping.",
+            "1 mark for a LIKE condition.",
+            "1 mark for using a wildcard with therapy."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Construct",
+          "prompt": "Use the VISITS extract to design three tables in third normal form (3NF). Identify primary and foreign keys.",
+          "marks": 5,
+          "code": "VISITS(PatID, PatientName, PatientDOB, DocID, Doctor, VisitDate, Treatment)",
+          "steps": [
+            {
+              "label": "Separate facts about patients and doctors",
+              "explanation": "PatID determines PatientName and PatientDOB. DocID determines Doctor. Store those attributes with the corresponding entity key."
+            },
+            {
+              "label": "Record each appointment",
+              "explanation": "Use a unique VisitID as the primary key. Store PatID and DocID as foreign keys alongside VisitDate and Treatment."
+            },
+            {
+              "label": "Write the resulting schema",
+              "explanation": "The appointment keeps its own attributes and references the patient and doctor by ID. PK denotes a primary key and FK denotes a foreign key.",
+              "code": "PATIENT(PatID PK, PatientName, PatientDOB)\nDOCTOR(DocID PK, Doctor)\nVISIT(VisitID PK, PatID FK, DocID FK, VisitDate, Treatment)\n\nVISIT.PatID references PATIENT.PatID\nVISIT.DocID references DOCTOR.DocID"
+            }
+          ],
+          "markscheme": [
+            "1 mark each for PATIENT and DOCTOR with the correct primary key.",
+            "1 mark for each foreign key (PatID and DocID) in VISIT.",
+            "1 mark for the visit primary key. The specimen also accepts a composite key of PatID, DocID and VisitDate."
+          ]
+        }
       ]
     },
     {
@@ -66,6 +451,48 @@
       "subtopics": [
         "SL",
         "2027 specimen"
+      ],
+      "context": "A hospital uses supervised machine learning to support diagnosis.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Identify",
+          "prompt": "Name two factors that could increase the processing power needed for this supervised learning system.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Size of the training dataset",
+              "explanation": "Training on more labelled examples or features requires processing more input values."
+            },
+            {
+              "label": "Model complexity",
+              "explanation": "A model with more parameters or layers can require more calculations for each example."
+            }
+          ],
+          "markscheme": [
+            "1 mark per distinct factor, up to 2. Other accepted factors include feature engineering, hyperparameter tuning, ensembles and real-time processing requirements."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Outline",
+          "prompt": "After a newspaper reports on algorithmic bias, patients raise ethical concerns about the system. Outline one strategy the hospital could use to address their concerns.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Commission an independent bias audit",
+              "explanation": "Ask reviewers outside the development team to evaluate the model using labelled cases from different patient groups."
+            },
+            {
+              "label": "Check diagnostic errors by group",
+              "explanation": "Compare the model with clinicians' assessments and compare false-negative rates across groups. Investigate groups with systematically worse performance before wider use."
+            }
+          ],
+          "markscheme": [
+            "1 mark for a relevant strategy such as independent auditing.",
+            "1 mark for a concrete way to validate or check diagnostic performance, such as comparison with human diagnoses."
+          ]
+        }
       ]
     },
     {
@@ -82,6 +509,87 @@
       "subtopics": [
         "SL",
         "2027 specimen"
+      ],
+      "context": "In the case study Preventing network security attacks, TaylorMade Healthcare lets staff use personal devices for work. Its network carries sensitive records and supports patient care. A ransomware incident made patient records unavailable for several days and damaged trust. The hospital considered safeguards including firewalls, backups, network segmentation, software updates and staff training. Jane Wang, its cybersecurity lead, emphasized proactive security awareness.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Outline",
+          "prompt": "Give one consequence of a rootkit incident for a hospital, apart from downtime or lost data.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Pick a distinct consequence",
+              "explanation": "A successful rootkit incident can damage the hospital's reputation."
+            },
+            {
+              "label": "Explain the effect",
+              "explanation": "If patients learn that unauthorized access went undetected, they may lose confidence in the hospital's ability to keep their records confidential and seek care elsewhere."
+            }
+          ],
+          "markscheme": [
+            "1 mark for the consequence.",
+            "1 mark for developing its effect on the hospital or its patients."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Outline",
+          "prompt": "Outline two ways a firewall can defend the hospital's network against cyberattacks.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply packet filtering",
+              "explanation": "Use rules that inspect packet information such as protocol and destination port. Blocking traffic to unapproved services limits which services outside devices can reach."
+            },
+            {
+              "label": "Enforce network segmentation",
+              "explanation": "Use a firewall to control traffic between the personal-device network and the medical-records network. Allow only approved connections so a problem on the personal-device network is less likely to affect clinical systems."
+            }
+          ],
+          "markscheme": [
+            "For each of two methods, award 1 mark for identification and 1 mark for explaining how it protects the network."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "To what extent",
+          "prompt": "Assess how far the benefits of TaylorMade Healthcare's bring-your-own-device (BYOD) policy outweigh the risks posed by ransomware and rootkits.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Explain the benefit",
+              "explanation": "Staff can use devices they already know for tasks such as checking schedules or exchanging routine messages. That flexibility may save time and reduce the need for the hospital to supply some staff devices."
+            },
+            {
+              "label": "Weigh both malware risks",
+              "explanation": "Personal devices run different software versions and can be harder for IT to monitor consistently. Ransomware can make files or shared records unavailable, as the hospital's earlier incident showed. A rootkit can hide unauthorized access, leaving patient information exposed for longer and making it harder to establish which devices are safe."
+            },
+            {
+              "label": "Assess the value and limits of controls",
+              "explanation": "NIST describes centralized management for staff-owned devices. TaylorMade could use it to enforce updates and restrict access to clinical systems to compliant devices. CISA recommends keeping offline backups and testing restoration, which would help TaylorMade recover records after ransomware. The hospital would still need to verify that compromised devices are safe before restoring their access.",
+              "sources": [
+                {
+                  "label": "NIST · Mobile device security guidance",
+                  "url": "https://csrc.nist.gov/pubs/sp/800/124/r2/final"
+                },
+                {
+                  "label": "CISA · StopRansomware guide",
+                  "url": "https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf#page=5"
+                }
+              ]
+            },
+            {
+              "label": "Reach a conditional judgement",
+              "explanation": "The benefits outweigh the risks for routine work when the hospital can enforce device enrolment and contain personal devices in a separate network. For systems needed to deliver patient care and manage medical records, the cost of prolonged downtime or persistent unauthorized access outweighs the convenience of using a personal device."
+            }
+          ],
+          "markscheme": [
+            "1–2 marks for a basic response with limited understanding and little case evidence.",
+            "3–4 marks for some analysis, supported by relevant technical knowledge and research.",
+            "5–6 marks for balanced, case-specific analysis that uses appropriate terminology, draws on research and reaches a reasoned conclusion."
+          ]
+        }
       ]
     }
   ]

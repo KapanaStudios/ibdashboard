@@ -17,7 +17,170 @@
       "caseStudyUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%204%20-%20Sciences/Computer%20Science/Specimen%20Papers%202027%20-%20English.pdf#page=151",
       "subtopics": [
         "HL",
-        "2027 specimen"
+        "2027 specimen",
+        "Computer fundamentals",
+        "Cloud computing"
+      ],
+      "context": "Section A. A development team writes an application from laptops using a cloud platform as a service (PaaS).",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Outline",
+          "prompt": "Outline the purpose of the accumulator in a processor.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the storage",
+              "explanation": "The accumulator is a CPU register that temporarily holds operands or intermediate results from arithmetic and logic operations."
+            },
+            {
+              "label": "Connect it to execution",
+              "explanation": "A following operation can reuse the value directly. For example, after computing 3 + 4, the CPU can hold 7 in the accumulator and use it in the next addition without writing it to main memory first."
+            }
+          ],
+          "markscheme": [
+            "Credit its temporary role in processing and a detail such as holding ALU results, holding operands, or avoiding a memory access."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State the binary equivalent of the hexadecimal number AC.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert each digit",
+              "explanation": "A is 10 in decimal, or 1010 in binary. C is 12 in decimal, or 1100 in binary."
+            },
+            {
+              "label": "Join the two groups",
+              "explanation": "Keep four bits for each hexadecimal digit and read them in their original order. The result is 10101100."
+            }
+          ],
+          "markscheme": [
+            "Award the mark for 10101100."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Construct",
+          "prompt": "Construct the full truth table for the circuit below.",
+          "marks": 2,
+          "code": "X ─────────┐\n           ├─ [XOR] ──→ Difference\nY ─────────┘\n\nX ── [NOT] ┐\n           ├─ [AND] ──→ Borrow\nY ─────────┘",
+          "table": {
+            "headers": [
+              "X",
+              "Y",
+              "Difference",
+              "Borrow"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "—",
+                "—"
+              ],
+              [
+                "0",
+                "1",
+                "—",
+                "—"
+              ],
+              [
+                "1",
+                "0",
+                "—",
+                "—"
+              ],
+              [
+                "1",
+                "1",
+                "—",
+                "—"
+              ]
+            ]
+          },
+          "steps": [
+            {
+              "label": "Follow the Difference branch",
+              "explanation": "The XOR output is 1 when X and Y differ, giving 0, 1, 1, 0 in the row order shown."
+            },
+            {
+              "label": "Follow the Borrow branch",
+              "explanation": "The AND gate receives the inverted X and the unchanged Y. It produces 1 only when X is 0 and Y is 1. The completed table follows.",
+              "code": "X  Y  Difference  Borrow\n0  0      0         0\n0  1      1         1\n1  0      1         0\n1  1      0         0"
+            }
+          ],
+          "markscheme": [
+            "Award one mark for each completely correct output column."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Outline",
+          "prompt": "Outline the role of operating-system accounting.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify what is recorded",
+              "explanation": "The operating system measures and logs resource consumption per process or user, such as CPU time, memory use, or disk space."
+            },
+            {
+              "label": "Give a use for the records",
+              "explanation": "Administrators can use the measurements to spot a resource bottleneck or calculate charges in a shared computing environment."
+            }
+          ],
+          "markscheme": [
+            "Credit a relevant accounting role and its development, such as tracking consumption and naming the resources measured, or using the records to allocate costs."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Outline",
+          "prompt": "Outline why PaaS is suitable for the application-development team.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the managed environment",
+              "explanation": "The provider looks after the underlying infrastructure and runtime, freeing developers to spend their time building the application."
+            },
+            {
+              "label": "Identify another benefit",
+              "explanation": "A shared cloud environment can give the programmers common testing and deployment tools so they can work together from their laptops."
+            }
+          ],
+          "markscheme": [
+            "Award one mark per distinct reason. Managed infrastructure, built-in development tools, collaboration, and scalability are possible points."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why ahead-of-time compiled code generally executes faster than code run by an interpreter.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Separate compilation from execution",
+              "explanation": "Ahead-of-time compilation produces machine instructions before the program runs. The processor can execute those instructions directly."
+            },
+            {
+              "label": "Identify the runtime work",
+              "explanation": "An interpreter must decode or dispatch operations as the program runs. A repeatedly executed loop can incur that interpretation overhead on every iteration."
+            },
+            {
+              "label": "Explain the role of optimization",
+              "explanation": "A compiler can analyse code in advance, remove redundant operations, and emit instructions suited to the target processor."
+            },
+            {
+              "label": "Explain the resulting savings",
+              "explanation": "Fewer translation or dispatch instructions can reduce CPU work. Layout and register-use optimizations can also reduce data accesses and improve cache use."
+            }
+          ],
+          "markscheme": [
+            "Credit up to four distinct explanatory points. Look for prior translation, runtime overhead, optimization, or effects on CPU, memory, or cache use."
+          ]
+        }
       ]
     },
     {
@@ -33,7 +196,118 @@
       "caseStudyUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%204%20-%20Sciences/Computer%20Science/Specimen%20Papers%202027%20-%20English.pdf#page=151",
       "subtopics": [
         "HL",
-        "2027 specimen"
+        "2027 specimen",
+        "Networks"
+      ],
+      "context": "Section A. A hospital connects its local area network (LAN) to the internet to use cloud services.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "State one device that can connect the hospital LAN to the internet.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Name the gateway device",
+              "explanation": "A router can forward traffic between the hospital LAN and the provider network."
+            }
+          ],
+          "markscheme": [
+            "Accept a router, modem, or gateway."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Describe",
+          "prompt": "Describe the function of the network interface layer in the TCP/IP model.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the responsibility",
+              "explanation": "The interface layer carries data over a local link, such as wired Ethernet or Wi-Fi."
+            },
+            {
+              "label": "Describe the link operation",
+              "explanation": "It places IP packets in link-layer frames, which carry local hardware addresses such as destination MAC addresses, and sends them over the medium."
+            }
+          ],
+          "markscheme": [
+            "Award one mark for a valid interface-layer function and one for elaboration, such as local transmission and Ethernet framing."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "List",
+          "prompt": "The router connects directly to the internet provider over fibre. List three advantages of fibre-optic cable over twisted-pair copper.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Consider capacity",
+              "explanation": "Fibre can carry higher bandwidth."
+            },
+            {
+              "label": "Consider reach",
+              "explanation": "Fibre can transmit over longer distances before needing signal regeneration."
+            },
+            {
+              "label": "Consider electrical noise",
+              "explanation": "The optical signal is immune to electromagnetic interference."
+            }
+          ],
+          "markscheme": [
+            "Award one mark per distinct valid advantage, up to three."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Explain",
+          "prompt": "Explain how an Ethernet switch forwards data to devices on the network.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Learn the sender location",
+              "explanation": "On arrival, the switch reads the source MAC address and records it against the physical port that received the frame."
+            },
+            {
+              "label": "Read the destination",
+              "explanation": "The switch reads the destination MAC address in the frame header."
+            },
+            {
+              "label": "Choose a port",
+              "explanation": "It looks up this address in its MAC address table. If the destination is known, it forwards the frame to the recorded port."
+            },
+            {
+              "label": "Handle an unknown destination",
+              "explanation": "If an unknown unicast destination has no entry, the switch floods the frame to other ports in the same local network segment. A later reply lets the switch learn the destination device’s port."
+            }
+          ],
+          "markscheme": [
+            "Credit distinct points for source learning and port association, destination lookup, and forwarding or flooding, up to four marks. The paper accepts either “frame” or “packet” terminology."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Explain",
+          "prompt": "The hospital’s hardware firewall supports network address translation (NAT). Explain one function of NAT in this setup.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify the translation",
+              "explanation": "For outgoing traffic, the firewall can translate a hospital device’s private source IP address to an internet-routable public IP address."
+            },
+            {
+              "label": "Apply the same public address",
+              "explanation": "With port address translation, many internal devices can share that public IP. Translation state and port numbers let the firewall return each reply to the right device."
+            },
+            {
+              "label": "Connect this to address conservation",
+              "explanation": "Public IPv4 addresses are limited. The hospital can therefore give many devices internet access while using fewer public addresses than it has devices."
+            }
+          ],
+          "markscheme": [
+            "Develop one coherent function for up to four marks. For address conservation, link private-to-public translation, sharing, limited public IPv4 supply, and support for more internal devices than public addresses."
+          ]
+        }
       ]
     },
     {
@@ -49,8 +323,158 @@
       "caseStudyUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%204%20-%20Sciences/Computer%20Science/Specimen%20Papers%202027%20-%20English.pdf#page=151",
       "subtopics": [
         "HL",
-        "2027 specimen"
-      ]
+        "2027 specimen",
+        "Databases",
+        "SQL"
+      ],
+      "context": "Section A. A hospital’s relational database exposes appointment records in the VISITS view. VisitDate records the date of the appointment.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Construct",
+          "prompt": "Construct an SQL SELECT query that returns each patient name once if any treatment for that name includes “therapy”.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Filter the treatment text",
+              "explanation": "LIKE with a percent sign on each side allows the text to occur before or after other characters. LOWER normalizes the source’s capitalization so “Therapy part 1” also matches."
+            },
+            {
+              "label": "Return unique names",
+              "explanation": "Use DISTINCT on PatientName. In the extract this gives Samuel Moody, Lin Kobayashi, and Yeojoo Kim.",
+              "code": "SELECT DISTINCT PatientName\nFROM VISITS\nWHERE LOWER(Treatment) LIKE '%therapy%';"
+            }
+          ],
+          "markscheme": [
+            "One mark for DISTINCT or equivalent grouping, one for LIKE, and one for combining the search text with a wildcard."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Construct",
+          "prompt": "Construct a third normal form (3NF) schema for the three entities represented in VISITS. Identify primary and foreign keys.",
+          "marks": 5,
+          "code": "VISITS(PatID, PatientName, PatientDOB, DocID, Doctor, VisitDate, Treatment)",
+          "steps": [
+            {
+              "label": "Separate the independent entities",
+              "explanation": "PatientName and PatientDOB describe the patient and depend on PatID. Doctor describes the doctor and depends on DocID. Put these details in separate relations with their respective identifiers as primary keys."
+            },
+            {
+              "label": "Identify an appointment",
+              "explanation": "Keep the appointment’s VisitDate and Treatment in VISIT. Use a unique VisitID as its primary key and store PatID and DocID as foreign keys linking back to the patient and doctor.",
+              "code": "PATIENT(PatID [PK], PatientName, PatientDOB)\nDOCTOR(DocID [PK], Doctor)\nVISIT(VisitID [PK], PatID [FK → PATIENT], DocID [FK → DOCTOR], VisitDate, Treatment)"
+            }
+          ],
+          "markscheme": [
+            "One mark each for PATIENT and DOCTOR with the correct primary key, PatID and DocID as separate foreign keys in VISIT, and a valid primary key for VISIT. A composite of PatID, DocID, and VisitDate also earns the final mark."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Describe",
+          "prompt": "The database is now distributed. Describe how atomicity applies to a transaction involving multiple nodes.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Define the transaction boundary",
+              "explanation": "All updates across participating nodes form one indivisible transaction."
+            },
+            {
+              "label": "Describe a successful transaction",
+              "explanation": "The participants commit the complete set of changes when they can all complete their assigned work."
+            },
+            {
+              "label": "Describe failure handling",
+              "explanation": "If a participating node cannot complete its part, the transaction aborts and participating nodes roll back any provisional changes, avoiding a partial result."
+            }
+          ],
+          "markscheme": [
+            "Credit indivisibility, successful completion on all participating nodes, and rollback of the full transaction on failure."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Outline",
+          "prompt": "The hospital laboratory tracks outbreaks. Outline why it would use a spatial database for the addresses of patients who contracted a virus.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Represent location",
+              "explanation": "Addresses can be geocoded into geographic coordinates and stored with the case records."
+            },
+            {
+              "label": "Query for patterns",
+              "explanation": "The laboratory can query which cases lie near one another or within a district, then map clusters."
+            },
+            {
+              "label": "Use the findings",
+              "explanation": "Staff can use those observed clusters to prioritize follow-up or direct medical resources to affected areas."
+            }
+          ],
+          "markscheme": [
+            "Award up to three marks for distinct geographic storage, query, visualization, or practical public-health uses."
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "PatID",
+          "PatientName",
+          "PatientDOB",
+          "DocID",
+          "Doctor",
+          "VisitDate",
+          "Treatment"
+        ],
+        "rows": [
+          [
+            "1",
+            "Samuel Moody",
+            "2007/06/11",
+            "1",
+            "Jill Smith",
+            "2025/01/11",
+            "Bone scan"
+          ],
+          [
+            "1",
+            "Samuel Moody",
+            "2007/06/11",
+            "2",
+            "Norayr Lomidze",
+            "2025/01/12",
+            "Physical therapy"
+          ],
+          [
+            "2",
+            "Lin Kobayashi",
+            "1984/02/24",
+            "1",
+            "Jill Smith",
+            "2025/01/12",
+            "Physical therapy"
+          ],
+          [
+            "3",
+            "Yeojoo Kim",
+            "1999/08/18",
+            "3",
+            "Phoebe Drakos",
+            "2025/01/13",
+            "Radiation therapy"
+          ],
+          [
+            "3",
+            "Yeojoo Kim",
+            "1999/08/18",
+            "3",
+            "Phoebe Drakos",
+            "2025/01/14",
+            "Therapy part 1"
+          ]
+        ]
+      }
     },
     {
       "id": "ibdocs-computer-science-specimen-papers-2027-english-a105ba4960ec0124-hl-1-q4",
@@ -65,7 +489,134 @@
       "caseStudyUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%204%20-%20Sciences/Computer%20Science/Specimen%20Papers%202027%20-%20English.pdf#page=151",
       "subtopics": [
         "HL",
-        "2027 specimen"
+        "2027 specimen",
+        "Machine learning",
+        "Ethical impacts"
+      ],
+      "context": "Section A. A hospital uses a deep-learning convolutional neural network (CNN) to analyse chest X-rays and predict pneumonia risk. It also uses machine learning for a robot cleaner and social media monitoring.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "State one layer found in a convolutional neural network.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Name the layer",
+              "explanation": "A convolutional layer applies learned filters to produce feature maps from its input."
+            }
+          ],
+          "markscheme": [
+            "Award one mark for a valid CNN layer, such as a convolutional, pooling, or fully connected layer."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Identify",
+          "prompt": "Identify one reason to clean the data before training the CNN.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify a quality problem",
+              "explanation": "Remove duplicate X-rays so repeated examples do not disproportionately influence training."
+            }
+          ],
+          "markscheme": [
+            "Award one mark for a valid reason, such as removing duplicate or unreliable records, handling missing values, standardizing formats, or addressing class imbalance."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Outline",
+          "prompt": "Outline one reason to use a graphics processing unit (GPU) when training the CNN on a large data set.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the workload",
+              "explanation": "Training repeatedly applies convolution and other numerical operations across many image values and examples."
+            },
+            {
+              "label": "Connect the hardware to the workload",
+              "explanation": "A GPU can carry out many of those operations in parallel, shortening the time needed to process each batch and train the network."
+            }
+          ],
+          "markscheme": [
+            "Award one mark for a valid parallelizable training workload and one for linking it to GPU parallelism or reduced training time."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Describe",
+          "prompt": "Describe how to evaluate the pneumonia model using an F1 score.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Count outcomes on held-out data",
+              "explanation": "Choose a threshold for classifying a prediction as positive. Compare these predictions with known outcomes and count true positives (TP), false positives (FP), and false negatives (FN)."
+            },
+            {
+              "label": "Calculate precision and recall",
+              "explanation": "Precision is TP ÷ (TP + FP), the share of positive predictions that are correct. Recall is TP ÷ (TP + FN), the share of actual positive cases identified."
+            },
+            {
+              "label": "Combine and interpret",
+              "explanation": "F1 = 2 × precision × recall ÷ (precision + recall). The harmonic mean is high when both measures are high. A low score can motivate adjusting the model or training data and evaluating again on held-out data."
+            }
+          ],
+          "markscheme": [
+            "Credit relevant stages from confusion-matrix counts, precision, recall, and the harmonic mean up to three marks. A response can also explain what a low F1 indicates and how model adjustment and retesting use that result."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Justify",
+          "prompt": "The hospital buys a self-learning robot cleaner. Justify using reinforcement learning (RL) for this task instead of supervised learning (SL).",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the decision problem",
+              "explanation": "The robot needs to choose a sequence of cleaning and movement actions while staff, beds, and equipment change where it can go."
+            },
+            {
+              "label": "Explain feedback",
+              "explanation": "In RL, the robot can use rewards for accomplishments such as cleaning an area and penalties for poor outcomes to update its movement policy. Actions can be evaluated by their longer-term effect on safe coverage."
+            },
+            {
+              "label": "Compare the alternatives",
+              "explanation": "A supervised model would need labelled examples of suitable actions covering the relevant layouts. Feedback from interacting with changing layouts offers a way to improve the policy without collecting a labelled example for every scene."
+            }
+          ],
+          "markscheme": [
+            "Credit a relevant issue, its application to the hospital cleaner, and a reason RL is better suited than SL in that scenario."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Discuss",
+          "prompt": "The hospital uses natural language processing to classify social media comments as feedback such as compliments or complaints. It asks people to retract comments it considers unsupported. Discuss whether it should make those requests, considering the CEO’s concern about online harassment.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Consider the justification",
+              "explanation": "A single courteous request to correct a demonstrably false claim can protect patient trust and limit harm. The wording, frequency, and channel matter because repeated or intimidating contact can become harassment."
+            },
+            {
+              "label": "Consider costs to patients and the public",
+              "explanation": "Patients may have genuine experiences they cannot prove publicly with records. Pressure from a healthcare provider can discourage legitimate criticism, and using private contact details to pursue reviewers raises privacy concerns."
+            },
+            {
+              "label": "Assess the classification system",
+              "explanation": "A complaints label measures the type of comment. Human reviewers must check the actual claim, because tone, dialect, and sarcasm can be misclassified and uneven training data can amplify bias."
+            },
+            {
+              "label": "Reach a contextual conclusion",
+              "explanation": "The hospital should avoid routine retraction requests. It can offer a complaints channel and reserve a single measured correction request for material factual errors verified by a human reviewer."
+            }
+          ],
+          "markscheme": [
+            "1–2 marks for limited or generic points about harassment. 3–4 for a fairly balanced analysis tied to this hospital and its process. 5 requires a conclusion that follows from the analysis."
+          ]
+        }
       ]
     },
     {
@@ -81,7 +632,140 @@
       "caseStudyUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%204%20-%20Sciences/Computer%20Science/Specimen%20Papers%202027%20-%20English.pdf#page=151",
       "subtopics": [
         "HL",
-        "2027 specimen"
+        "2027 specimen",
+        "Cybersecurity",
+        "Case study"
+      ],
+      "context": "Section B. TaylorMade Healthcare relies on its connected systems to deliver care and store medical and financial records. Staff may use personal devices to reach work services. A phishing incident led to ransomware that made patient records unavailable for days, interrupted clinical work, damaged confidence, and caused financial loss. The case study also identifies rootkits as a concern. The hospital has adopted or considered email filtering, staff training, updated software, segmented networks, access controls, backups, failover, and third-party support.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Identify",
+          "prompt": "Identify two types of malware other than ransomware and rootkits.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Name the first type",
+              "explanation": "A worm is malware that can spread between systems on its own."
+            },
+            {
+              "label": "Name a second type",
+              "explanation": "Spyware collects user or device information without the user’s consent."
+            }
+          ],
+          "markscheme": [
+            "Award one mark each for two distinct valid types, such as worm, spyware, virus, or Trojan horse."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Outline",
+          "prompt": "Outline one potential consequence of phishing for a hospital other than financial loss.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify clinical disruption",
+              "explanation": "Staff may temporarily lose access to electronic patient records."
+            },
+            {
+              "label": "Explain the consequence for care",
+              "explanation": "Without prompt access to records such as medication and allergy histories, clinicians may have to delay planned procedures until the information can be verified."
+            }
+          ],
+          "markscheme": [
+            "Award one mark for a relevant consequence other than financial loss and one for an explanation in the hospital setting."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Outline",
+          "prompt": "Outline two ways TaylorMade Healthcare could protect its systems when employees use personal devices to access its LAN over the internet.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Verify users and devices",
+              "explanation": "Require device registration and multi-factor authentication. A login then depends on more than a password, reducing the chance a stolen password alone grants access to the LAN."
+            },
+            {
+              "label": "Limit what approved users can access",
+              "explanation": "Use role-based access control. A staff member using a personal device should see only the records and services needed for that job, limiting exposure if the device or account is compromised."
+            }
+          ],
+          "markscheme": [
+            "Mark two strategies independently. Award one mark for each valid strategy and one for an explanation of how it protects the hospital. Other valid choices include managed-device security, required patches, and staff training."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Outline",
+          "prompt": "Outline two advantages of bring your own device (BYOD) compared with TaylorMade Healthcare issuing devices to its staff.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Consider equipment costs",
+              "explanation": "Employees already own suitable devices, so the hospital can reduce the number of phones or laptops it needs to purchase and replace."
+            },
+            {
+              "label": "Consider familiarity",
+              "explanation": "Employees know their own device controls and settings. This can reduce the time required to learn a hospital-issued device and help them start work sooner."
+            }
+          ],
+          "markscheme": [
+            "Award up to two marks for each of two advantages. Credit the benefit and its expansion."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "To what extent",
+          "prompt": "To what extent can institutions such as TaylorMade Healthcare prevent cybersecurity attacks and respond effectively when they occur?",
+          "marks": 12,
+          "steps": [
+            {
+              "label": "Set out the objective",
+              "explanation": "Patient-care continuity is as important here as keeping records confidential. TaylorMade’s phishing incident blocked access to patient records for days, so assess controls by whether they reduce the likelihood of an incident, limit how far it reaches, and restore essential services safely."
+            },
+            {
+              "label": "Reduce the chance of an incident",
+              "explanation": "Email filters and staff training can reduce phishing success. Give staff a quick way to report suspicious messages and use multi-factor authentication to limit damage from stolen passwords. These controls can miss convincing new messages, and busy clinicians can still make errors. Patch management reduces known weaknesses, although clinical systems may need planned downtime and vendor support."
+            },
+            {
+              "label": "Contain loss of access",
+              "explanation": "Place critical patient-record systems in controlled network segments and restrict access by role. A compromised staff device or account then has fewer paths to clinical systems. Maintaining segmentation in a hospital is demanding because care teams and medical devices need some legitimate flows across boundaries. The US Department of Health and Human Services includes segmentation and exercised incident planning in its voluntary healthcare cybersecurity goals."
+            },
+            {
+              "label": "Prepare recovery around patient care",
+              "explanation": "Rehearse who isolates affected equipment, who coordinates clinical work during downtime, and which systems return first. Maintain isolated backups and test recovery of complete, usable records. Use failover for critical services where independent infrastructure can be maintained. Backup restores take time and may lose recent updates. Failover adds cost and offers limited value where both environments share the same compromised dependencies."
+            },
+            {
+              "label": "Use independent evidence",
+              "explanation": "The UK National Audit Office reported that NHS Digital issued patching alerts before the 2017 WannaCry incident. The report estimated that about 19,000 appointments were cancelled. This illustrates both the need to verify that preventive work is done and the clinical cost of a loss of service."
+            },
+            {
+              "label": "Make a reasoned judgment",
+              "explanation": "TaylorMade can substantially reduce the likelihood and impact of attacks by combining filtering, staff training, patching, and restricted access with tested recovery. Patients depend on access to care during outages, so fund reliable restoration for the critical record systems even while improving prevention. Judge progress through verified patch coverage, recovery drills, and evidence that clinical workflows can continue during downtime."
+            },
+            {
+              "label": "Research references",
+              "explanation": "Use the National Audit Office investigation as evidence of disruption to healthcare, and the US Department of Health and Human Services goals as a framework for comparing safeguards.",
+              "sources": [
+                {
+                  "label": "UK National Audit Office · Investigation into WannaCry and the NHS",
+                  "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/"
+                },
+                {
+                  "label": "HHS · Healthcare and Public Health Cybersecurity Performance Goals",
+                  "url": "https://hhscyber.hhs.gov/cybersecurity-performance-goals.html"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "1–3 marks for basic understanding and a largely listed response with little or no case or research support.",
+            "4–6 marks for a mainly descriptive answer with limited analysis and research.",
+            "7–9 marks for applied technical understanding with some analysis and research.",
+            "10–12 marks for accurate terminology, balanced analysis of prevention and response, clear research evidence, and a conclusion tied to the analysis."
+          ]
+        }
       ]
     }
   ]

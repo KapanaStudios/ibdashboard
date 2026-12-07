@@ -230,6 +230,10 @@
     return `<table class="rules-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
+  function renderPracticeCode(code) {
+    return code ? `<pre class="practice-code"><code>${M.escapeHtml(code)}</code></pre>` : '';
+  }
+
   function renderMediaHtml(mediaList, assetBase) {
     if (!mediaList || !mediaList.length) return '';
     return `<div class="media-gallery">${mediaList
@@ -601,6 +605,9 @@
           ${part.marks ? `<span class="marks-badge">[${part.marks} ${part.marks === 1 ? 'mark' : 'marks'}]</span>` : ''}
         </div>
 
+        ${part.context ? `<div class="context-box">${M.formatRichText(part.context)}</div>` : ''}
+        ${part.table ? `<div class="practice-table">${renderTableHtml(part.table)}</div>` : ''}
+        ${renderPracticeCode(part.code)}
         ${renderMediaHtml(part.media, q.assetBase)}
 
         ${drawCfg ? renderDrawCanvasHtml(padKey, drawCfg, q.assetBase) : ''}
@@ -631,6 +638,10 @@
                 </div>
                 ${st.explanation ? `<div>${M.formatRichText(st.explanation)}</div>` : ''}
                 ${st.math ? M.renderBlock(st.math) : ''}
+                ${renderPracticeCode(st.code)}
+                ${(st.sources || []).filter((source) => source.url.startsWith('https://')).map((source) =>
+                  `<div><a href="${M.escapeHtml(source.url)}" target="_blank" rel="noopener">${M.escapeHtml(source.label)}</a></div>`
+                ).join('')}
                 ${renderMediaHtml(st.media, q.assetBase)}
               </div>
             `
@@ -690,7 +701,8 @@
     }
 
     const solved = isSolved(state.classSlug, q.id);
-    const sideBySide = q.pdfUrl?.startsWith('/past-papers/pdf-library/files/')
+    const hasInlineParts = Boolean(q.parts?.length);
+    const sideBySide = !hasInlineParts && q.pdfUrl?.startsWith('/past-papers/pdf-library/files/')
       && q.markschemeUrl?.startsWith('/past-papers/pdf-library/files/');
     const fmt = getQuestionFormatBadge(q);
     const subtopicPills = (q.subtopics || [])
@@ -724,19 +736,22 @@
       }
 
       ${
-        q.context || q.table || (q.media && q.media.length)
+        q.context || q.table || q.code || (q.media && q.media.length)
           ? `
         <div class="context-box">
           ${q.context ? `<div>${M.formatRichText(q.context)}</div>` : ''}
-          ${q.table ? renderTableHtml(q.table) : ''}
+          ${q.table ? `<div class="practice-table">${renderTableHtml(q.table)}</div>` : ''}
+          ${renderPracticeCode(q.code)}
           ${renderMediaHtml(q.media, q.assetBase)}
         </div>
       `
           : ''
       }
 
+      ${hasInlineParts ? q.parts.map((part, idx) => renderPartHtml(q, part, idx)).join('') : ''}
       ${q.pdfUrl ? `
-        <div class="context-box">
+        <div class="context-box practice-references">
+          ${hasInlineParts ? '<strong>Reference PDFs</strong>' : ''}
           <div class="q-top-pills">
             ${sideBySide ? (() => {
               const pMatch = q.pdfUrl.match(/#page=(\d+)/);
@@ -744,13 +759,13 @@
               const sideUrl = `/past-papers/pdf-library/viewer.html?paper=${encodeURIComponent(q.pdfUrl.split('#')[0])}&markscheme=${encodeURIComponent(q.markschemeUrl.split('#')[0])}${pMatch ? `&paperPage=${pMatch[1]}` : ''}${mMatch ? `&msPage=${mMatch[1]}` : ''}&title=${encodeURIComponent(q.label || 'PDF Practice')}`;
               return `<a class="icon-btn accent-btn" href="${M.escapeHtml(sideUrl)}">Side-by-Side Practice</a>`;
             })() : ''}
-            <a class="icon-btn ${sideBySide ? '' : 'accent-btn'}" href="${M.escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener">Open Question PDF</a>
+            <a class="icon-btn ${sideBySide || hasInlineParts ? '' : 'accent-btn'}" href="${M.escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener">Open Question PDF</a>
             ${q.markschemeUrl ? `<a class="icon-btn" href="${M.escapeHtml(q.markschemeUrl)}" target="_blank" rel="noopener">Open Markscheme</a>` : ''}
             ${q.caseStudyUrl ? `<a class="icon-btn" href="${M.escapeHtml(q.caseStudyUrl)}" target="_blank" rel="noopener">Open Case Study</a>` : ''}
           </div>
-          <p>Work the question in the PDF, then mark it as solved here.</p>
+          ${hasInlineParts ? '' : '<p>Work the question in the PDF, then mark it as solved here.</p>'}
         </div>
-      ` : (q.parts || []).map((part, idx) => renderPartHtml(q, part, idx)).join('')}
+      ` : ''}
     `;
 
     bindStageInteractions(stage);

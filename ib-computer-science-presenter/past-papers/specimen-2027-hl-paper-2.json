@@ -18,6 +18,171 @@
         "HL",
         "2027 specimen",
         "Java"
+      ],
+      "context": "Trace a flowchart, design a line-by-line file filter and reason about stack operations.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "State",
+          "prompt": "Give one reason to represent an algorithm with a flowchart.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Follow the branches",
+              "explanation": "Decision boxes and arrows show the different paths through the algorithm without requiring knowledge of a programming language."
+            }
+          ],
+          "markscheme": [
+            "Give one valid reason about visual clarity, language independence or the absence of language-specific syntax."
+          ]
+        },
+        {
+          "part": "b",
+          "commandTerm": "Complete",
+          "prompt": "Trace Figure 1 with N = 3. Record each comparison in the appropriate column and record a value whenever it is printed.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Trace i = 1",
+              "explanation": "Print 1. Set j to 2, print 2 and 3, then exit the inner loop when j reaches 4."
+            },
+            {
+              "label": "Trace i = 2 and i = 3",
+              "explanation": "With i = 2, print 2 and then 3. With i = 3, print 3 and skip the inner loop because j starts at 4."
+            },
+            {
+              "label": "Record the final false test",
+              "explanation": "At i = 4 the outer comparison fails and execution ends.",
+              "code": "i | i <= N | j | j <= N | output\n1 | true   |   |        | 1\n  |        | 2 | true   | 2\n  |        | 3 | true   | 3\n  |        | 4 | false  |\n2 | true   |   |        | 2\n  |        | 3 | true   | 3\n  |        | 4 | false  |\n3 | true   |   |        | 3\n  |        | 4 | false  |\n4 | false  |   |        |"
+            }
+          ],
+          "markscheme": [
+            "One mark each for the outer-loop trace, inner-loop trace and correct output sequence."
+          ],
+          "code": "START → i = 1\n           ↓\n      [i <= N?] ── false ──→ END\n           │ true\n           ↓\n        output i\n           ↓\n        j = i + 1\n           ↓\n      [j <= N?] ── false ──→ i = i + 1 → return to i test\n           │ true\n           ↓\n        output j → j = j + 1 → return to j test",
+          "table": {
+            "headers": [
+              "i",
+              "i ≤ N?",
+              "j",
+              "j ≤ N?",
+              "output"
+            ],
+            "rows": [
+              [
+                "1",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "part": "c",
+          "commandTerm": "State",
+          "prompt": "Give the time complexity of the algorithm in Figure 1 using Big O notation.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Count inner-loop work",
+              "explanation": "The inner output runs N − i times for each i. The sum (N − 1) + (N − 2) + … + 0 is N(N − 1)/2. Adding the N outer outputs gives O(N²)."
+            }
+          ],
+          "markscheme": [
+            "State O(N²)."
+          ]
+        },
+        {
+          "part": "d",
+          "commandTerm": "Describe",
+          "prompt": "The closed file employees repeats surname, first name and role, each on a separate line. Describe how to write only the surnames to a new text file called surnames.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Open both files",
+              "explanation": "Open employees for reading and surnames for writing. Start the line counter at zero."
+            },
+            {
+              "label": "Use the three-line pattern",
+              "explanation": "Read one line at a time until end of file. Write the line to surnames when the counter is divisible by 3. Increase the counter after every line."
+            },
+            {
+              "label": "Close the files",
+              "explanation": "Close the input and output when reading finishes. The example yields Roberts, Saied and Sanchez on separate lines."
+            }
+          ],
+          "markscheme": [
+            "Credit reading and writing modes, end-of-file iteration, record-position tracking, surname-only output and closing both files, up to 5 marks.",
+            "Opening both files without specifying modes earns only one opening mark."
+          ],
+          "code": "Roberts\nJohn\nSales\nSaied\nAbdullah\nManager\nSanchez\nPedro\nIT manager\n…"
+        },
+        {
+          "part": "e",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the stack after the operations below and label its top. Table 1 defines the operations.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Track peek and pop",
+              "explanation": "Peeking at 9 leaves it on the stack. The first pop removes 9 and the second pop removes 10."
+            },
+            {
+              "label": "Place the remaining values",
+              "explanation": "The remaining elements, from bottom to top, are 1, 2, 8 and 6.",
+              "code": "TOP → 6\n      8\n      2\n      1"
+            }
+          ],
+          "markscheme": [
+            "One mark for all values in the correct order and one for the top label."
+          ],
+          "code": "push(1)\npush(2)\npush(9)\npeek()\npop()\npush(8)\npush(10)\npop()\npush(6)",
+          "table": {
+            "headers": [
+              "Operation",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "push",
+                "Adds an item to the top"
+              ],
+              [
+                "pop",
+                "Removes and returns the top item"
+              ],
+              [
+                "peek",
+                "Reads the top item while leaving it in place"
+              ],
+              [
+                "isEmpty",
+                "Tests whether the stack has no items"
+              ]
+            ]
+          }
+        },
+        {
+          "part": "f",
+          "commandTerm": "Describe",
+          "prompt": "For a new nonempty stack, use only the stack operations from Table 1 to locate and print the item that was pushed first.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Remove from the top",
+              "explanation": "While isEmpty() is false, pop the top item and replace the saved value with that item."
+            },
+            {
+              "label": "Print once",
+              "explanation": "The last item removed was pushed first. After the stack becomes empty, print the saved value once."
+            }
+          ],
+          "markscheme": [
+            "Credit the emptiness test, saving each popped item and printing only the final saved value."
+          ]
+        }
       ]
     },
     {
@@ -34,6 +199,146 @@
         "HL",
         "2027 specimen",
         "Java"
+      ],
+      "context": "A theatre keeps client names and emails in two parallel 1D arrays. Both entries for a client share one index.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Explain",
+          "prompt": "Explain the advantages of using arrays for these records instead of individual variables.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Group related values",
+              "explanation": "A single named collection holds a whole group of client values, so the program can work on that group together."
+            },
+            {
+              "label": "Use matching indices",
+              "explanation": "After locating a name at index i, retrieve its email at i in the other collection."
+            },
+            {
+              "label": "Apply a loop to all clients",
+              "explanation": "One loop can search, display or transform all entries, including records beyond the examples."
+            }
+          ],
+          "markscheme": [
+            "Credit grouping, index-based access and iteration or collection-wide operations."
+          ],
+          "table": {
+            "headers": [
+              "Index",
+              "Name",
+              "Email"
+            ],
+            "rows": [
+              [
+                "0",
+                "Maria Gonzalez",
+                "magonzalez24@example.net"
+              ],
+              [
+                "1",
+                "Olga Sarkozky",
+                "osarkozky12@one2seven.org"
+              ],
+              [
+                "2",
+                "Julia Brown",
+                "jbrown23@example.com"
+              ],
+              [
+                "3",
+                "…",
+                "…"
+              ]
+            ]
+          }
+        },
+        {
+          "part": "b",
+          "commandTerm": "Describe",
+          "prompt": "Describe a method that changes every name from first name then surname to surname then first name. Assume one space separates the two names.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Visit every index",
+              "explanation": "Repeat for each name in the name collection."
+            },
+            {
+              "label": "Split on the space",
+              "explanation": "Use the position of the space to extract the first name on its left and the surname on its right."
+            },
+            {
+              "label": "Replace the original",
+              "explanation": "Write surname + space + first name back to the same index. For example, Maria Gonzalez becomes Gonzalez Maria."
+            }
+          ],
+          "markscheme": [
+            "Credit iteration, locating the separator, extracting both pieces and storing the reversed result."
+          ]
+        },
+        {
+          "part": "c",
+          "commandTerm": "State",
+          "prompt": "Give the expression that accesses the value 0 in MAT.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read row then column",
+              "explanation": "The value is on the second row in the third column. With zero-based indices those positions are 1 and 2.",
+              "code": "MAT[1][2]"
+            }
+          ],
+          "markscheme": [
+            "Use row index 1 and column index 2 in that order."
+          ],
+          "code": "int[][] MAT = {{2, 7, 1}, {8, 9, 0}};"
+        },
+        {
+          "part": "d",
+          "commandTerm": "State",
+          "prompt": "Give both output lines from the code.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Count each cell",
+              "explanation": "There are two rows with three cells each. The increment occurs before the test, so a is 6."
+            },
+            {
+              "label": "Add the odd cells",
+              "explanation": "Only 7, 1 and 9 pass the remainder test. Their sum is 17.",
+              "code": "The value of a is: 6\nThe value of b is: 17"
+            }
+          ],
+          "markscheme": [
+            "One mark for each correct output value."
+          ],
+          "code": "int[][] MAT = {{2, 7, 1}, {8, 9, 0}};\nint a = 0;\nint b = 0;\nfor (int row = 0; row < 2; row++) {\n    for (int col = 0; col < 3; col++) {\n        a++;\n        int item = MAT[row][col];\n        if (item % 2 != 0) {\n            b += item;\n        }\n    }\n}\nSystem.out.println(\"The value of a is: \" + a);\nSystem.out.println(\"The value of b is: \" + b);"
+        },
+        {
+          "part": "e",
+          "commandTerm": "Construct",
+          "prompt": "Write least(seats) to print the row index with the fewest seats sold. The seating plan has 40 rows and 30 columns. A true entry means sold and a false entry means unsold. Assume there is one matching row.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Choose what to compare",
+              "explanation": "Every row has the same number of seats, so the row with the most unsold seats has the fewest sold. Start the maximum unsold count below every possible row count."
+            },
+            {
+              "label": "Scan the rows",
+              "explanation": "Reset the row count at the start of each row. Count its false entries. If that total exceeds the best seen, store both the total and row index."
+            },
+            {
+              "label": "Print the winning row",
+              "explanation": "Print once after both loops finish.",
+              "code": "public void least(boolean[][] seats) {\n    int mostUnsold = -1;\n    int leastRow = 0;\n    for (int row = 0; row < 40; row++) {\n        int unsold = 0;\n        for (int col = 0; col < 30; col++) {\n            if (!seats[row][col]) {\n                unsold++;\n            }\n        }\n        if (unsold > mostUnsold) {\n            mostUnsold = unsold;\n            leastRow = row;\n        }\n    }\n    System.out.println(leastRow);\n}"
+            }
+          ],
+          "markscheme": [
+            "Credit correct initial values, nested traversal, the unsold test, resetting the count, tracking the winning row and printing it, up to 5 marks."
+          ]
+        }
       ]
     },
     {
@@ -50,6 +355,131 @@
         "HL",
         "2027 specimen",
         "Java"
+      ],
+      "context": "An airline models bookings using Passenger and Flight objects. Flight stores bookings and calculates a ticket price from the share of seats already sold.",
+      "parts": [
+        {
+          "part": "a(i)",
+          "commandTerm": "List",
+          "prompt": "List the operations performed by the final line, which creates p1.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Create and initialize",
+              "explanation": "Create a new Passenger instance and invoke its initializer with the name, email and price."
+            },
+            {
+              "label": "Store the fields and reference",
+              "explanation": "Initialize the instance fields to Conejo Jorge, st34@one2seven.org and 240. Assign the new instance reference to p1."
+            }
+          ],
+          "markscheme": [
+            "Credit object creation, constructor or initializer call, assignment to p1 and initialization of the fields, up to 3 marks."
+          ],
+          "code": "public class Passenger {\n    private String passengerName;\n    private String email;\n    private double ticketPrice;\n\n    public Passenger(String name, String email, double price) {\n        this.passengerName = name;\n        this.email = email;\n        this.ticketPrice = price;\n    }\n\n    public String getPassengerName() {\n        return passengerName;\n    }\n}\n\n// In the calling code:\nPassenger p1 = new Passenger(\"Conejo Jorge\", \"st34@one2seven.org\", 240);"
+        },
+        {
+          "part": "a(ii)",
+          "commandTerm": "Outline",
+          "prompt": "Outline two consequences of applying private to the fields in Passenger.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Access through the interface",
+              "explanation": "Other classes cannot directly read a private field such as passengerName. A public getter can make selected data available."
+            },
+            {
+              "label": "Protect internal state",
+              "explanation": "Outside code cannot overwrite a private field directly. Any public setter can decide whether a proposed update is valid."
+            }
+          ],
+          "markscheme": [
+            "Credit restricted access and prevention of accidental changes."
+          ]
+        },
+        {
+          "part": "b",
+          "commandTerm": "Outline",
+          "prompt": "The paper distinguishes aggregation and composition. Describe how Passenger and Flight are related in this model.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the whole and its parts",
+              "explanation": "A Flight contains a array of Passenger booking objects. The specimen models this as composition."
+            },
+            {
+              "label": "Link the price to the flight",
+              "explanation": "The Passenger instance stores the ticket price calculated by the Flight at the time of purchase."
+            }
+          ],
+          "markscheme": [
+            "Name composition and explain that the passenger ticket price depends on the flight."
+          ],
+          "code": "public class Flight {\n    public int seatsBooked;\n    public int maxPassengers;\n    public double initialPrice;\n    public Passenger[] passengers;\n\n    public Flight(int mp, double ip) {\n        this.seatsBooked = 0;\n        this.maxPassengers = mp;\n        this.initialPrice = ip;\n        this.passengers = new Passenger[maxPassengers];\n    }\n\n    // Methods to implement:\n    // updatedTicketPrice(), addPassenger(), selectSort()\n}"
+        },
+        {
+          "part": "c",
+          "commandTerm": "Construct",
+          "prompt": "Write updatedTicketPrice() to return the price for the next booking. Below 10% sold, use the initial price. From 10% through 50%, multiply it by 1.5. Above 50%, multiply it by 3.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Calculate occupancy",
+              "explanation": "Divide already-booked seats by capacity and express the fraction as a percentage. Use floating-point arithmetic so a fraction such as 50.5% stays above 50%."
+            },
+            {
+              "label": "Apply the price bands",
+              "explanation": "After testing for below 10%, test for at most 50%. The remaining case is above 50%.",
+              "code": "public double updatedTicketPrice() {\n    double percentSold = 100.0 * seatsBooked / maxPassengers;\n    if (percentSold < 10) {\n        return initialPrice;\n    }\n    if (percentSold <= 50) {\n        return 1.5 * initialPrice;\n    }\n    return 3 * initialPrice;\n}"
+            }
+          ],
+          "markscheme": [
+            "Credit the percentage calculation, correct thresholds, mutually exclusive branches and returning the resulting price."
+          ]
+        },
+        {
+          "part": "d",
+          "commandTerm": "Construct",
+          "prompt": "Write addPassenger(name, email) for a ticket purchase on a flight with a seat available. Store the new booking and update the flight state.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Get the price first",
+              "explanation": "Call updatedTicketPrice() before increasing the booked-seat count. This uses the occupancy before the sale."
+            },
+            {
+              "label": "Store the booking and increment",
+              "explanation": "Create the Passenger from the two input values and the calculated price. Use seatsBooked as the first unused position in passengers. Then increase the booked-seat count.",
+              "code": "public void addPassenger(String name, String email) {\n    double price = updatedTicketPrice();\n    Passenger booking = new Passenger(name, email, price);\n    passengers[seatsBooked] = booking;\n    seatsBooked++;\n}"
+            }
+          ],
+          "markscheme": [
+            "One mark each for pricing, creating the object, storing it and incrementing the booking count."
+          ]
+        },
+        {
+          "part": "e",
+          "commandTerm": "Describe",
+          "prompt": "Describe in words how selectSort() uses selection sort to order the Passenger bookings by name in ascending order.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Define the two regions",
+              "explanation": "Start with an empty sorted prefix. Treat all occupied entries as unsorted. Compare passenger names using getPassengerName()."
+            },
+            {
+              "label": "Select and swap",
+              "explanation": "Find the smallest name in the unsorted region. Swap that Passenger object with the object at the region’s first position if the smallest is elsewhere."
+            },
+            {
+              "label": "Grow the sorted prefix",
+              "explanation": "Move the boundary one position to the right. Repeat until each occupied entry is in order."
+            }
+          ],
+          "markscheme": [
+            "Credit the name key, sorted and unsorted regions, selecting the minimum, swapping whole objects into place and repetition."
+          ]
+        }
       ]
     },
     {
@@ -66,6 +496,99 @@
         "HL",
         "2027 specimen",
         "Java"
+      ],
+      "context": "The airline looks up airport names from codes and combines the promotional email addresses collected for separate flights.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Describe",
+          "prompt": "Using the examples from Table 3, describe how to set up a HashMap and use it to find a name from a code.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Create key–value pairs",
+              "explanation": "Use each airport code as a unique string key and its full airport name as the associated string value."
+            },
+            {
+              "label": "Look up a key",
+              "explanation": "Given \"LHR\", call airports.get(\"LHR\") to get \"London Heathrow\"."
+            }
+          ],
+          "markscheme": [
+            "Credit a collection of string pairs, correct mapping direction and lookup by code."
+          ],
+          "table": {
+            "headers": [
+              "Airport code",
+              "Airport name"
+            ],
+            "rows": [
+              [
+                "LHR",
+                "London Heathrow"
+              ],
+              [
+                "SIN",
+                "Singapore"
+              ],
+              [
+                "LAX",
+                "Los Angeles"
+              ]
+            ]
+          }
+        },
+        {
+          "part": "b",
+          "commandTerm": "Outline",
+          "prompt": "Each flight has its own collection of passenger email addresses. Outline how one HashSet can ensure that each address receives only one promotion.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine the addresses",
+              "explanation": "Insert every address from every flight into the same HashSet."
+            },
+            {
+              "label": "Send to unique entries",
+              "explanation": "Inserting an existing address leaves one copy in the collection. Iterate over the collection and send one message for each stored address."
+            }
+          ],
+          "markscheme": [
+            "Credit combining the flight data into one set and explaining how its uniqueness prevents repeated sends."
+          ]
+        },
+        {
+          "part": "c(i)",
+          "commandTerm": "State",
+          "prompt": "State the result of the membership test. The sets are set1 = {3, 6, 2, 9, 10} and set2 = {2, 6, 1, 11}.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check set1",
+              "explanation": "1 is absent from set1, so Java prints false. Its presence in set2 does not affect the test."
+            }
+          ],
+          "markscheme": [
+            "The output is false."
+          ],
+          "code": "System.out.println(set1.contains(1));"
+        },
+        {
+          "part": "c(ii)",
+          "commandTerm": "State",
+          "prompt": "State the printed result of the intersection operation for the same two sets.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Keep common elements",
+              "explanation": "Only 2 and 6 occur in both sets. retainAll mutates set1 so that it contains only those members."
+            }
+          ],
+          "markscheme": [
+            "Expect [2, 6], with either order."
+          ],
+          "code": "set1.retainAll(set2);\nSystem.out.println(set1);"
+        }
       ]
     },
     {
@@ -82,6 +605,108 @@
         "HL",
         "2027 specimen",
         "Java"
+      ],
+      "context": "Names are inserted alphabetically into a binary search tree by recursive descent.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Sketch",
+          "prompt": "Figure 2 shows the first five insertions. Sketch the resulting tree after inserting Louis and then Indie.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Place Louis",
+              "explanation": "Louis precedes Martin, follows Jeanne and precedes Manuel. It becomes Manuel’s left child."
+            },
+            {
+              "label": "Place Indie",
+              "explanation": "Indie precedes Martin and Jeanne but follows Hwang. It becomes Hwang’s right child.",
+              "code": "Martin\n├─ left: Jeanne\n│  ├─ left: Hwang\n│  │  └─ right: Indie\n│  └─ right: Manuel\n│     └─ left: Louis\n└─ right: Pedro"
+            }
+          ],
+          "markscheme": [
+            "One mark each for Louis as Manuel’s left child and Indie as Hwang’s right child."
+          ],
+          "code": "Martin\n├─ left: Jeanne\n│  ├─ left: Hwang\n│  └─ right: Manuel\n└─ right: Pedro"
+        },
+        {
+          "part": "b",
+          "commandTerm": "Explain",
+          "prompt": "Explain why insertion into this binary search tree is recursive.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Begin with the root",
+              "explanation": "Compare the new name with the name at the current node."
+            },
+            {
+              "label": "Repeat in a smaller tree",
+              "explanation": "Choose the left subtree for an earlier name or the right subtree for a later name. Call the same insertion routine using the root of that subtree."
+            },
+            {
+              "label": "Stop at an empty subtree",
+              "explanation": "The empty reference is the base case. Create the node there and return it so the caller can link it."
+            }
+          ],
+          "markscheme": [
+            "Credit name comparison, a self-call on the selected subtree and the null-subtree insertion case."
+          ]
+        },
+        {
+          "part": "c(i)",
+          "commandTerm": "State",
+          "prompt": "State the value that iter(6) returns.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum the positive values",
+              "explanation": "The loop adds 6, 5, 4, 3, 2 and 1 before x reaches zero. The return value is 21."
+            }
+          ],
+          "markscheme": [
+            "Return value is 21."
+          ],
+          "code": "public int iter(int x) {\n    int s = 0;\n    while (x > 0) {\n        s += x;\n        x--;\n    }\n    return s;\n}"
+        },
+        {
+          "part": "c(ii)",
+          "commandTerm": "Construct",
+          "prompt": "Write a recursive recur(x) that returns the same result as iter(x).",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the loop condition as the base case",
+              "explanation": "The iterative loop never runs when x is zero or negative, so return 0 for x ≤ 0."
+            },
+            {
+              "label": "Reduce x by one",
+              "explanation": "For a positive x, return x plus the result of the same method for x − 1. The input moves toward the base case on each call.",
+              "code": "public int recur(int x) {\n    if (x <= 0) {\n        return 0;\n    }\n    return x + recur(x - 1);\n}"
+            }
+          ],
+          "markscheme": [
+            "Credit the base case, a call progressing toward it, return values and an entirely correct recursive algorithm."
+          ]
+        },
+        {
+          "part": "c(iii)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why recur() may fail at runtime for a large positive x.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Keep each call active",
+              "explanation": "Each call needs its own stack frame and waits for the next call’s return value before it can finish."
+            },
+            {
+              "label": "Reach the runtime limit",
+              "explanation": "Large x creates many active calls. Java can throw StackOverflowError when the call stack runs out of space."
+            }
+          ],
+          "markscheme": [
+            "Credit stack storage per call, increasing depth for larger x and exceeding a runtime stack or recursion limit."
+          ]
+        }
       ]
     },
     {
@@ -98,6 +723,53 @@
         "HL",
         "2027 specimen",
         "Java"
+      ],
+      "context": "A game stores each player’s name and score in a linked-list node. The driver’s head points to the first node, and each next reference moves to the following node.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Construct",
+          "prompt": "Write findPlayer(String name) to print the matching player’s score. Print a suitable message if no node has the requested name.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Traverse from the head",
+              "explanation": "Start a temporary reference at the first node. Compare each node’s name to the requested name and follow next after each mismatch."
+            },
+            {
+              "label": "Handle both outcomes",
+              "explanation": "On a match, print that node’s score and stop traversing. If the end is reached without a match, print the failure message.",
+              "code": "public void findPlayer(String name) {\n    Node current = head;\n    boolean found = false;\n    while (current != null) {\n        if (current.name.equals(name)) {\n            System.out.println(current.score);\n            found = true;\n            break;\n        }\n        current = current.next;\n    }\n    if (!found) {\n        System.out.println(\"Player not found\");\n    }\n}"
+            }
+          ],
+          "markscheme": [
+            "Credit a temporary node, found-state handling, traversal, comparison, stopping on a match and both outputs, up to 5 marks."
+          ],
+          "code": "class Node {\n    public String name;\n    public int score;\n    public Node next;\n\n    public Node(String name, int score) {\n        this.name = name;\n        this.score = score;\n        this.next = null;\n    }\n}\n\n// The driver holds Node head."
+        },
+        {
+          "part": "b",
+          "commandTerm": "Describe",
+          "prompt": "The list is nonempty and sorted by descending score. Without writing code, describe how addInOrder(Node newNode) inserts a fresh node while preserving the order.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Track two positions",
+              "explanation": "Start the current reference at the head with no previous node. Move both references forward while the current score is at least the new score. This places a new equal score after existing equal scores."
+            },
+            {
+              "label": "Preserve the suffix",
+              "explanation": "Stop at the first lower score or at the end. Point the new node to the current node, which is empty if the insertion is at the tail."
+            },
+            {
+              "label": "Link the prefix",
+              "explanation": "If there is no previous node, make the new node the head. Otherwise point the previous node’s next reference at the new node."
+            }
+          ],
+          "markscheme": [
+            "Credit temporary and previous references, comparison and traversal, the insertion condition, and correct links at the head, middle and tail, up to 5 marks."
+          ]
+        }
       ]
     },
     {
@@ -114,6 +786,171 @@
         "HL",
         "2027 specimen",
         "Python"
+      ],
+      "context": "Trace a flowchart, design a line-by-line file filter and reason about stack operations.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "State",
+          "prompt": "Give one reason to represent an algorithm with a flowchart.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Follow the branches",
+              "explanation": "Decision boxes and arrows show the different paths through the algorithm without requiring knowledge of a programming language."
+            }
+          ],
+          "markscheme": [
+            "Give one valid reason about visual clarity, language independence or the absence of language-specific syntax."
+          ]
+        },
+        {
+          "part": "b",
+          "commandTerm": "Complete",
+          "prompt": "Trace Figure 3 with N = 3. Record each comparison in the appropriate column and record a value whenever it is printed.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Trace i = 1",
+              "explanation": "Print 1. Set j to 2, print 2 and 3, then exit the inner loop when j reaches 4."
+            },
+            {
+              "label": "Trace i = 2 and i = 3",
+              "explanation": "With i = 2, print 2 and then 3. With i = 3, print 3 and skip the inner loop because j starts at 4."
+            },
+            {
+              "label": "Record the final false test",
+              "explanation": "At i = 4 the outer comparison fails and execution ends.",
+              "code": "i | i <= N | j | j <= N | output\n1 | true   |   |        | 1\n  |        | 2 | true   | 2\n  |        | 3 | true   | 3\n  |        | 4 | false  |\n2 | true   |   |        | 2\n  |        | 3 | true   | 3\n  |        | 4 | false  |\n3 | true   |   |        | 3\n  |        | 4 | false  |\n4 | false  |   |        |"
+            }
+          ],
+          "markscheme": [
+            "One mark each for the outer-loop trace, inner-loop trace and correct output sequence."
+          ],
+          "code": "START → i = 1\n           ↓\n      [i <= N?] ── false ──→ END\n           │ true\n           ↓\n        output i\n           ↓\n        j = i + 1\n           ↓\n      [j <= N?] ── false ──→ i = i + 1 → return to i test\n           │ true\n           ↓\n        output j → j = j + 1 → return to j test",
+          "table": {
+            "headers": [
+              "i",
+              "i ≤ N?",
+              "j",
+              "j ≤ N?",
+              "output"
+            ],
+            "rows": [
+              [
+                "1",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "part": "c",
+          "commandTerm": "State",
+          "prompt": "Give the time complexity of the algorithm in Figure 3 using Big O notation.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Count inner-loop work",
+              "explanation": "The inner output runs N − i times for each i. The sum (N − 1) + (N − 2) + … + 0 is N(N − 1)/2. Adding the N outer outputs gives O(N²)."
+            }
+          ],
+          "markscheme": [
+            "State O(N²)."
+          ]
+        },
+        {
+          "part": "d",
+          "commandTerm": "Describe",
+          "prompt": "The closed file employees repeats surname, first name and role, each on a separate line. Describe how to write only the surnames to a new text file called surnames.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Open both files",
+              "explanation": "Open employees for reading and surnames for writing. Start the line counter at zero."
+            },
+            {
+              "label": "Use the three-line pattern",
+              "explanation": "Read one line at a time until end of file. Write the line to surnames when the counter is divisible by 3. Increase the counter after every line."
+            },
+            {
+              "label": "Close the files",
+              "explanation": "Close the input and output when reading finishes. The example yields Roberts, Saied and Sanchez on separate lines."
+            }
+          ],
+          "markscheme": [
+            "Credit reading and writing modes, end-of-file iteration, record-position tracking, surname-only output and closing both files, up to 5 marks.",
+            "Opening both files without specifying modes earns only one opening mark."
+          ],
+          "code": "Roberts\nJohn\nSales\nSaied\nAbdullah\nManager\nSanchez\nPedro\nIT manager\n…"
+        },
+        {
+          "part": "e",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the stack after the operations below and label its top. Table 4 defines the operations.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Track peek and pop",
+              "explanation": "Peeking at 9 leaves it on the stack. The first pop removes 9 and the second pop removes 10."
+            },
+            {
+              "label": "Place the remaining values",
+              "explanation": "The remaining elements, from bottom to top, are 1, 2, 8 and 6.",
+              "code": "TOP → 6\n      8\n      2\n      1"
+            }
+          ],
+          "markscheme": [
+            "One mark for all values in the correct order and one for the top label."
+          ],
+          "code": "push(1)\npush(2)\npush(9)\npeek()\npop()\npush(8)\npush(10)\npop()\npush(6)",
+          "table": {
+            "headers": [
+              "Operation",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "push",
+                "Adds an item to the top"
+              ],
+              [
+                "pop",
+                "Removes and returns the top item"
+              ],
+              [
+                "peek",
+                "Reads the top item while leaving it in place"
+              ],
+              [
+                "isEmpty",
+                "Tests whether the stack has no items"
+              ]
+            ]
+          }
+        },
+        {
+          "part": "f",
+          "commandTerm": "Describe",
+          "prompt": "For a new nonempty stack, use only the stack operations from Table 4 to locate and print the item that was pushed first.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Remove from the top",
+              "explanation": "While isEmpty() is false, pop the top item and replace the saved value with that item."
+            },
+            {
+              "label": "Print once",
+              "explanation": "The last item removed was pushed first. After the stack becomes empty, print the saved value once."
+            }
+          ],
+          "markscheme": [
+            "Credit the emptiness test, saving each popped item and printing only the final saved value."
+          ]
+        }
       ]
     },
     {
@@ -130,6 +967,146 @@
         "HL",
         "2027 specimen",
         "Python"
+      ],
+      "context": "A theatre keeps client names and emails in two parallel 1D lists. Both entries for a client share one index.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Explain",
+          "prompt": "Explain the advantages of using lists for these records instead of individual variables.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Group related values",
+              "explanation": "A single named collection holds a whole group of client values, so the program can work on that group together."
+            },
+            {
+              "label": "Use matching indices",
+              "explanation": "After locating a name at index i, retrieve its email at i in the other collection."
+            },
+            {
+              "label": "Apply a loop to all clients",
+              "explanation": "One loop can search, display or transform all entries, including records beyond the examples."
+            }
+          ],
+          "markscheme": [
+            "Credit grouping, index-based access and iteration or collection-wide operations."
+          ],
+          "table": {
+            "headers": [
+              "Index",
+              "Name",
+              "Email"
+            ],
+            "rows": [
+              [
+                "0",
+                "Maria Gonzalez",
+                "magonzalez24@example.net"
+              ],
+              [
+                "1",
+                "Olga Sarkozky",
+                "osarkozky12@one2seven.org"
+              ],
+              [
+                "2",
+                "Julia Brown",
+                "jbrown23@example.com"
+              ],
+              [
+                "3",
+                "…",
+                "…"
+              ]
+            ]
+          }
+        },
+        {
+          "part": "b",
+          "commandTerm": "Describe",
+          "prompt": "Describe a function that changes every name from first name then surname to surname then first name. Assume one space separates the two names.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Visit every index",
+              "explanation": "Repeat for each name in the name collection."
+            },
+            {
+              "label": "Split on the space",
+              "explanation": "Use the position of the space to extract the first name on its left and the surname on its right."
+            },
+            {
+              "label": "Replace the original",
+              "explanation": "Write surname + space + first name back to the same index. For example, Maria Gonzalez becomes Gonzalez Maria."
+            }
+          ],
+          "markscheme": [
+            "Credit iteration, locating the separator, extracting both pieces and storing the reversed result."
+          ]
+        },
+        {
+          "part": "c",
+          "commandTerm": "State",
+          "prompt": "Give the expression that accesses the value 0 in MAT.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read row then column",
+              "explanation": "The value is on the second row in the third column. With zero-based indices those positions are 1 and 2.",
+              "code": "MAT[1][2]"
+            }
+          ],
+          "markscheme": [
+            "Use row index 1 and column index 2 in that order."
+          ],
+          "code": "MAT = [[2, 7, 1], [8, 9, 0]]"
+        },
+        {
+          "part": "d",
+          "commandTerm": "State",
+          "prompt": "Give both output lines from the code.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Count each cell",
+              "explanation": "There are two rows with three cells each. The increment occurs before the test, so a is 6."
+            },
+            {
+              "label": "Add the odd cells",
+              "explanation": "Only 7, 1 and 9 pass the remainder test. Their sum is 17.",
+              "code": "The value of a is: 6\nThe value of b is: 17"
+            }
+          ],
+          "markscheme": [
+            "One mark for each correct output value."
+          ],
+          "code": "MAT = [[2, 7, 1], [8, 9, 0]]\na = 0\nb = 0\nfor row in range(2):\n    for col in range(3):\n        a += 1\n        item = MAT[row][col]\n        if item % 2 != 0:\n            b += item\nprint(\"The value of a is:\", a)\nprint(\"The value of b is:\", b)"
+        },
+        {
+          "part": "e",
+          "commandTerm": "Construct",
+          "prompt": "Write least(seats) to print the row index with the fewest seats sold. The seating plan has 40 rows and 30 columns. A true entry means sold and a false entry means unsold. Assume there is one matching row.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Choose what to compare",
+              "explanation": "Every row has the same number of seats, so the row with the most unsold seats has the fewest sold. Start the maximum unsold count below every possible row count."
+            },
+            {
+              "label": "Scan the rows",
+              "explanation": "Reset the row count at the start of each row. Count its false entries. If that total exceeds the best seen, store both the total and row index."
+            },
+            {
+              "label": "Print the winning row",
+              "explanation": "Print once after both loops finish.",
+              "code": "def least(seats):\n    most_unsold = -1\n    least_row = 0\n    for row in range(40):\n        unsold = 0\n        for col in range(30):\n            if not seats[row][col]:\n                unsold += 1\n        if unsold > most_unsold:\n            most_unsold = unsold\n            least_row = row\n    print(least_row)"
+            }
+          ],
+          "markscheme": [
+            "Credit correct initial values, nested traversal, the unsold test, resetting the count, tracking the winning row and printing it, up to 5 marks."
+          ]
+        }
       ]
     },
     {
@@ -146,6 +1123,131 @@
         "HL",
         "2027 specimen",
         "Python"
+      ],
+      "context": "An airline models bookings using Passenger and Flight objects. Flight stores bookings and calculates a ticket price from the share of seats already sold.",
+      "parts": [
+        {
+          "part": "a(i)",
+          "commandTerm": "List",
+          "prompt": "List the operations performed by the final line, which creates p1.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Create and initialize",
+              "explanation": "Create a new Passenger instance and invoke its initializer with the name, email and price."
+            },
+            {
+              "label": "Store the fields and reference",
+              "explanation": "Initialize the instance fields to Conejo Jorge, st34@one2seven.org and 240. Assign the new instance reference to p1."
+            }
+          ],
+          "markscheme": [
+            "Credit object creation, constructor or initializer call, assignment to p1 and initialization of the fields, up to 3 marks."
+          ],
+          "code": "class Passenger:\n    def __init__(self, name, email, price):\n        self._passenger_name = name\n        self._email = email\n        self._ticket_price = price\n\n    def get_passenger_name(self):\n        return self._passenger_name\n\np1 = Passenger(\"Conejo Jorge\", \"st34@one2seven.org\", 240)"
+        },
+        {
+          "part": "a(ii)",
+          "commandTerm": "Outline",
+          "prompt": "The paper treats a leading underscore as a private-attribute convention. Outline two consequences of treating these fields as private.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Access through the interface",
+              "explanation": "The underscore identifies an internal attribute by convention. Calling code should read the name through get_passenger_name(), although Python still permits direct attribute access."
+            },
+            {
+              "label": "Protect internal state",
+              "explanation": "Callers that follow the convention avoid overwriting the fields directly. Any public method that updates a field can validate the new value."
+            }
+          ],
+          "markscheme": [
+            "Credit controlled access and prevention of accidental changes. The single underscore communicates that convention."
+          ]
+        },
+        {
+          "part": "b",
+          "commandTerm": "Outline",
+          "prompt": "The paper distinguishes aggregation and composition. Describe how Passenger and Flight are related in this model.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the whole and its parts",
+              "explanation": "A Flight contains a list of Passenger booking objects. The specimen models this as composition."
+            },
+            {
+              "label": "Link the price to the flight",
+              "explanation": "The Passenger instance stores the ticket price calculated by the Flight at the time of purchase."
+            }
+          ],
+          "markscheme": [
+            "Name composition and explain that the passenger ticket price depends on the flight."
+          ],
+          "code": "class Flight:\n    def __init__(self, mp, ip):\n        self.seats_booked = 0\n        self.max_passengers = mp\n        self.initial_price = ip\n        self.passengers = []\n\n    # Methods to implement:\n    # updated_ticket_price(), add_passenger(), select_sort()"
+        },
+        {
+          "part": "c",
+          "commandTerm": "Construct",
+          "prompt": "Write updated_ticket_price() to return the price for the next booking. Below 10% sold, use the initial price. From 10% through 50%, multiply it by 1.5. Above 50%, multiply it by 3.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Calculate occupancy",
+              "explanation": "Divide already-booked seats by capacity and express the fraction as a percentage. Use floating-point arithmetic so a fraction such as 50.5% stays above 50%."
+            },
+            {
+              "label": "Apply the price bands",
+              "explanation": "After testing for below 10%, test for at most 50%. The remaining case is above 50%.",
+              "code": "def updated_ticket_price(self):\n    percent_sold = 100 * self.seats_booked / self.max_passengers\n    if percent_sold < 10:\n        return self.initial_price\n    if percent_sold <= 50:\n        return 1.5 * self.initial_price\n    return 3 * self.initial_price"
+            }
+          ],
+          "markscheme": [
+            "Credit the percentage calculation, correct thresholds, mutually exclusive branches and returning the resulting price."
+          ]
+        },
+        {
+          "part": "d",
+          "commandTerm": "Construct",
+          "prompt": "Write add_passenger(name, email) for a ticket purchase on a flight with a seat available. Store the new booking and update the flight state.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Get the price first",
+              "explanation": "Call updated_ticket_price() before increasing the booked-seat count. This uses the occupancy before the sale."
+            },
+            {
+              "label": "Store the booking and increment",
+              "explanation": "Create the Passenger from the two input values and the calculated price. Append it to passengers. Then increase the booked-seat count.",
+              "code": "def add_passenger(self, name, email):\n    price = self.updated_ticket_price()\n    booking = Passenger(name, email, price)\n    self.passengers.append(booking)\n    self.seats_booked += 1"
+            }
+          ],
+          "markscheme": [
+            "One mark each for pricing, creating the object, storing it and incrementing the booking count."
+          ]
+        },
+        {
+          "part": "e",
+          "commandTerm": "Describe",
+          "prompt": "Describe in words how select_sort() uses selection sort to order the Passenger bookings by name in ascending order.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Define the two regions",
+              "explanation": "Start with an empty sorted prefix. Treat all occupied entries as unsorted. Compare passenger names using get_passenger_name()."
+            },
+            {
+              "label": "Select and swap",
+              "explanation": "Find the smallest name in the unsorted region. Swap that Passenger object with the object at the region’s first position if the smallest is elsewhere."
+            },
+            {
+              "label": "Grow the sorted prefix",
+              "explanation": "Move the boundary one position to the right. Repeat until each occupied entry is in order."
+            }
+          ],
+          "markscheme": [
+            "Credit the name key, sorted and unsorted regions, selecting the minimum, swapping whole objects into place and repetition."
+          ]
+        }
       ]
     },
     {
@@ -162,6 +1264,99 @@
         "HL",
         "2027 specimen",
         "Python"
+      ],
+      "context": "The airline looks up airport names from codes and combines the promotional email addresses collected for separate flights.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Describe",
+          "prompt": "Using the examples from Table 6, describe how to set up a dictionary and use it to find a name from a code.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Create key–value pairs",
+              "explanation": "Use each airport code as a unique string key and its full airport name as the associated string value."
+            },
+            {
+              "label": "Look up a key",
+              "explanation": "Given \"LHR\", evaluate airports[\"LHR\"] to get \"London Heathrow\"."
+            }
+          ],
+          "markscheme": [
+            "Credit a collection of string pairs, correct mapping direction and lookup by code."
+          ],
+          "table": {
+            "headers": [
+              "Airport code",
+              "Airport name"
+            ],
+            "rows": [
+              [
+                "LHR",
+                "London Heathrow"
+              ],
+              [
+                "SIN",
+                "Singapore"
+              ],
+              [
+                "LAX",
+                "Los Angeles"
+              ]
+            ]
+          }
+        },
+        {
+          "part": "b",
+          "commandTerm": "Outline",
+          "prompt": "Each flight has its own collection of passenger email addresses. Outline how one set can ensure that each address receives only one promotion.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine the addresses",
+              "explanation": "Insert every address from every flight into the same set."
+            },
+            {
+              "label": "Send to unique entries",
+              "explanation": "Inserting an existing address leaves one copy in the collection. Iterate over the collection and send one message for each stored address."
+            }
+          ],
+          "markscheme": [
+            "Credit combining the flight data into one set and explaining how its uniqueness prevents repeated sends."
+          ]
+        },
+        {
+          "part": "c(i)",
+          "commandTerm": "State",
+          "prompt": "State the result of the membership test. The sets are set1 = {3, 6, 2, 9, 10} and set2 = {2, 6, 1, 11}.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check set1",
+              "explanation": "12 is absent, so Python prints False."
+            }
+          ],
+          "markscheme": [
+            "The output is False."
+          ],
+          "code": "print(12 in set1)"
+        },
+        {
+          "part": "c(ii)",
+          "commandTerm": "State",
+          "prompt": "State the printed result of the intersection operation for the same two sets.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Keep common elements",
+              "explanation": "Only 2 and 6 occur in both sets. The expression returns a new set."
+            }
+          ],
+          "markscheme": [
+            "Expect {2, 6}, with either order."
+          ],
+          "code": "print(set1 & set2)"
+        }
       ]
     },
     {
@@ -178,6 +1373,108 @@
         "HL",
         "2027 specimen",
         "Python"
+      ],
+      "context": "Names are inserted alphabetically into a binary search tree by recursive descent.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Sketch",
+          "prompt": "Figure 4 shows the first five insertions. Sketch the resulting tree after inserting Louis and then Indie.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Place Louis",
+              "explanation": "Louis precedes Martin, follows Jeanne and precedes Manuel. It becomes Manuel’s left child."
+            },
+            {
+              "label": "Place Indie",
+              "explanation": "Indie precedes Martin and Jeanne but follows Hwang. It becomes Hwang’s right child.",
+              "code": "Martin\n├─ left: Jeanne\n│  ├─ left: Hwang\n│  │  └─ right: Indie\n│  └─ right: Manuel\n│     └─ left: Louis\n└─ right: Pedro"
+            }
+          ],
+          "markscheme": [
+            "One mark each for Louis as Manuel’s left child and Indie as Hwang’s right child."
+          ],
+          "code": "Martin\n├─ left: Jeanne\n│  ├─ left: Hwang\n│  └─ right: Manuel\n└─ right: Pedro"
+        },
+        {
+          "part": "b",
+          "commandTerm": "Explain",
+          "prompt": "Explain why insertion into this binary search tree is recursive.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Begin with the root",
+              "explanation": "Compare the new name with the name at the current node."
+            },
+            {
+              "label": "Repeat in a smaller tree",
+              "explanation": "Choose the left subtree for an earlier name or the right subtree for a later name. Call the same insertion routine using the root of that subtree."
+            },
+            {
+              "label": "Stop at an empty subtree",
+              "explanation": "The empty reference is the base case. Create the node there and return it so the caller can link it."
+            }
+          ],
+          "markscheme": [
+            "Credit name comparison, a self-call on the selected subtree and the null-subtree insertion case."
+          ]
+        },
+        {
+          "part": "c(i)",
+          "commandTerm": "State",
+          "prompt": "State the value that iter(6) returns.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum the positive values",
+              "explanation": "The loop adds 6, 5, 4, 3, 2 and 1 before x reaches zero. The return value is 21."
+            }
+          ],
+          "markscheme": [
+            "Return value is 21."
+          ],
+          "code": "def iter(x):\n    s = 0\n    while x > 0:\n        s += x\n        x -= 1\n    return s"
+        },
+        {
+          "part": "c(ii)",
+          "commandTerm": "Construct",
+          "prompt": "Write a recursive recur(x) that returns the same result as iter(x).",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the loop condition as the base case",
+              "explanation": "The iterative loop never runs when x is zero or negative, so return 0 for x ≤ 0."
+            },
+            {
+              "label": "Reduce x by one",
+              "explanation": "For a positive x, return x plus the result of the same method for x − 1. The input moves toward the base case on each call.",
+              "code": "def recur(x):\n    if x <= 0:\n        return 0\n    return x + recur(x - 1)"
+            }
+          ],
+          "markscheme": [
+            "Credit the base case, a call progressing toward it, return values and an entirely correct recursive algorithm."
+          ]
+        },
+        {
+          "part": "c(iii)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why recur() may fail at runtime for a large positive x.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Keep each call active",
+              "explanation": "Each call needs its own stack frame and waits for the next call’s return value before it can finish."
+            },
+            {
+              "label": "Reach the runtime limit",
+              "explanation": "Large x creates many active calls. Python can raise RecursionError when the allowed recursion depth is exceeded."
+            }
+          ],
+          "markscheme": [
+            "Credit stack storage per call, increasing depth for larger x and exceeding a runtime stack or recursion limit."
+          ]
+        }
       ]
     },
     {
@@ -194,6 +1491,53 @@
         "HL",
         "2027 specimen",
         "Python"
+      ],
+      "context": "A game stores each player’s name and score in a linked-list node. The driver’s head points to the first node, and each next reference moves to the following node.",
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Construct",
+          "prompt": "Write find_player(self, name) to print the matching player’s score. Print a suitable message if no node has the requested name.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Traverse from the head",
+              "explanation": "Start a temporary reference at the first node. Compare each node’s name to the requested name and follow next after each mismatch."
+            },
+            {
+              "label": "Handle both outcomes",
+              "explanation": "On a match, print that node’s score and stop traversing. If the end is reached without a match, print the failure message.",
+              "code": "def find_player(self, name):\n    current = self.head\n    found = False\n    while current is not None:\n        if current.name == name:\n            print(current.score)\n            found = True\n            break\n        current = current.next\n    if not found:\n        print(\"Player not found\")"
+            }
+          ],
+          "markscheme": [
+            "Credit a temporary node, found-state handling, traversal, comparison, stopping on a match and both outputs, up to 5 marks."
+          ],
+          "code": "class Node:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n        self.next = None\n\n# The driver holds self.head."
+        },
+        {
+          "part": "b",
+          "commandTerm": "Describe",
+          "prompt": "The list is nonempty and sorted by descending score. Without writing code, describe how add_in_order(self, new_node) inserts a fresh node while preserving the order.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Track two positions",
+              "explanation": "Start the current reference at the head with no previous node. Move both references forward while the current score is at least the new score. This places a new equal score after existing equal scores."
+            },
+            {
+              "label": "Preserve the suffix",
+              "explanation": "Stop at the first lower score or at the end. Point the new node to the current node, which is empty if the insertion is at the tail."
+            },
+            {
+              "label": "Link the prefix",
+              "explanation": "If there is no previous node, make the new node the head. Otherwise point the previous node’s next reference at the new node."
+            }
+          ],
+          "markscheme": [
+            "Credit temporary and previous references, comparison and traversal, the insertion condition, and correct links at the head, middle and tail, up to 5 marks."
+          ]
+        }
       ]
     }
   ]
