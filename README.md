@@ -4,14 +4,13 @@ A unified hub and set of interactive presenters and past-paper libraries for IB 
 
 [Open the live IB Teaching Hub](https://ib-dashboard.onrender.com/)
 
-[IB Computer Science — HL and SL specimen practice](https://ib-dashboard.onrender.com/computer-science/)
-
 ## Workspace Structure
 
 - `ib-teaching-hub/` — Unified hub (`serve.py`, `index.html`, `classes.json`, `rebuild_all.py`)
 - `ib-physics-presenter/` — IB Physics HL interactive lessons and past papers
 - `ib-chemistry-presenter/` — IB Chemistry HL interactive lessons and past papers
 - `ib-math-aa-hl-presenter/` — IB Math AA HL past exam papers and topic practice
+- `ib-computer-science-presenter/` — IB Computer Science HL and SL specimen practice and previous-syllabus papers
 - `TODO.md` — Tracked backlog items
 
 ## Running Locally
