@@ -507,7 +507,7 @@
     `;
   }
 
-  function resolveDrawConfig(part) {
+  function resolveDrawConfig(part, allowInference = true) {
     if (part.drawCanvas && typeof part.drawCanvas === 'object') {
       return {
         mode: part.drawCanvas.mode || 'graph',
@@ -523,7 +523,7 @@
         backgroundImage: part.drawCanvas.backgroundImage || ''
       };
     }
-    if (part.options && part.options.length) return null;
+    if (!allowInference || (part.options && part.options.length)) return null;
     const ct = (part.commandTerm || '').toLowerCase();
     const pr = (part.prompt || '').toLowerCase();
     const isDraw =
@@ -592,7 +592,7 @@
     const msBullets = (part.markscheme || []).map((pt) => `<li>${M.formatRichText(pt)}</li>`).join('');
     const hasMs = Boolean(msBullets || part.examinerNotes);
     const hasMcq = Boolean(part.options && part.options.length);
-    const drawCfg = resolveDrawConfig(part);
+    const drawCfg = resolveDrawConfig(part, q.classSlug !== 'computer-science');
 
     return `
       <section class="part-card">
