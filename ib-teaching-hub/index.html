@@ -232,6 +232,59 @@
       border-color: var(--hl-border);
     }
 
+    .daily-picker-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .daily-picker-btn:hover,
+    .daily-picker-btn[aria-expanded="true"] {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .daily-class-picker {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .daily-picker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .daily-opt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .daily-opt-pill.active {
+      border-color: var(--cls-accent, var(--accent));
+      color: var(--text);
+      background: var(--bg);
+      box-shadow: inset 0 0 0 1px var(--cls-accent, var(--accent));
+    }
+    .daily-opt-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .daily-rule-note {
       font-size: 12.5px;
       color: var(--muted);
@@ -783,7 +836,13 @@
       <div class="daily-panel">
         <div class="panel-head">
           <h3 class="panel-title" id="daily-heading">Today's Daily Questions</h3>
-          <span class="day-status-pill" id="today-status-pill">Loading...</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="daily-picker-btn" id="daily-picker-toggle" aria-expanded="false">⚙ Classes</button>
+            <span class="day-status-pill" id="today-status-pill">Loading...</span>
+          </div>
+        </div>
+        <div class="daily-class-picker" id="daily-class-picker" hidden>
+          <div class="daily-picker-pills" id="daily-picker-pills"></div>
         </div>
         <div class="daily-rule-note">
           <strong>How it works:</strong> Finish today's pinned <strong>Daily Question</strong> for each active class to check off today on the calendar.
@@ -903,6 +962,65 @@
       }
     }
 
+    async function saveDailyClasses(selectedSlugs) {
+      try {
+        const res = await fetch('/api/progress/daily-classes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dailyClasses: selectedSlugs, date: TODAY_ISO }),
+        });
+        if (!res.ok) return;
+        progressData = await res.json();
+        renderDailyPicker(progressData);
+        renderDailyCards(progressData);
+        renderCalendar();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderDailyPicker(prog) {
+      const container = document.getElementById('daily-picker-pills');
+      const options = prog.dailyOptions || [];
+      container.innerHTML = options
+        .map((opt) => {
+          const mark = opt.selected ? '✓ ' : '';
+          return `
+            <button
+              type="button"
+              class="daily-opt-pill ${opt.selected ? 'active' : ''}"
+              style="--cls-accent:${esc(opt.accent)};"
+              data-daily-opt="${esc(opt.classSlug)}"
+              ${opt.hasQuestions ? '' : 'disabled title="No past papers yet"'}
+            >${mark}${esc(opt.icon)} ${esc(opt.className)}</button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('[data-daily-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slug = btn.dataset.dailyOpt;
+          const current = new Set(progressData.dailyClasses || []);
+          if (current.has(slug)) current.delete(slug);
+          else current.add(slug);
+          saveDailyClasses(Array.from(current));
+        });
+      });
+    }
+
+    document.getElementById('daily-picker-toggle').addEventListener('click', () => {
+      const picker = document.getElementById('daily-class-picker');
+      const btn = document.getElementById('daily-picker-toggle');
+      const isHidden = picker.hasAttribute('hidden');
+      if (isHidden) {
+        picker.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        picker.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     function renderDailyCards(prog) {
       document.getElementById('daily-heading').textContent = `Today's Daily Questions · ${formatNiceDate(prog.today)}`;
       const pill = document.getElementById('today-status-pill');
@@ -910,7 +1028,7 @@
       const doneCount = activeCards.filter((c) => c.completedToday).length;
 
       if (!activeCards.length) {
-        pill.textContent = 'Add a past paper PDF to start';
+        pill.textContent = (prog.dailyClasses || []).length === 0 ? 'No classes selected' : 'Add a past paper PDF to start';
         pill.className = 'day-status-pill';
       } else if (prog.todayChecked) {
         pill.textContent = `✓ Today Checked Off (${doneCount}/${activeCards.length})`;
@@ -921,6 +1039,10 @@
       }
 
       const listEl = document.getElementById('daily-cards-list');
+      if (!(prog.dailyCards || []).length) {
+        listEl.innerHTML = `<div class="daily-rule-note" style="margin-bottom:0;">No classes selected for daily practice. Click <strong>⚙ Classes</strong> above to choose.</div>`;
+        return;
+      }
       listEl.innerHTML = (prog.dailyCards || [])
         .map((card) => {
           const pct = card.totalQuestions ? Math.round((card.solvedCount / card.totalQuestions) * 100) : 0;
@@ -1112,6 +1234,7 @@
           <div class="stat-card"><div class="stat-val">🔥 ${st.streak}</div><div class="stat-lbl">Daily Streak (Days)</div></div>
         `;
 
+        renderDailyPicker(prog);
         renderDailyCards(prog);
         renderCalendar();
 

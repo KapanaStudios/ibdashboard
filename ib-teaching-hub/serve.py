@@ -399,9 +399,18 @@ def compute_streak(daily_log: Dict[str, Any], today_str: str) -> Tuple[int, int]
     return streak, total_checked
 
 
+def get_selected_daily_classes(progress: Dict[str, Any], active_slugs: List[str]) -> List[str]:
+    """Return the user's selected daily class slugs (defaulting to all active classes)."""
+    raw = progress.get("dailyClasses")
+    if isinstance(raw, list):
+        selected_set = set(raw)
+        return [s for s in active_slugs if s in selected_set]
+    return list(active_slugs)
+
+
 def ensure_today_daily(progress: Dict[str, Any], today_str: str, cfg: Dict[str, Any]) -> Tuple[bool, Dict[str, List[Dict[str, Any]]]]:
     """
-    Ensure today's daily assignments exist for every class that currently has questions.
+    Ensure today's daily assignments exist for every selected class that currently has questions.
     Never modifies past dates or retroactively un-checks a completed day.
     Returns (changed, questions_by_slug).
     """
@@ -416,11 +425,12 @@ def ensure_today_daily(progress: Dict[str, Any], today_str: str, cfg: Dict[str, 
         questions_by_slug[slug] = qs
 
     active_slugs = [cls["slug"] for cls in cfg.get("classes", []) if questions_by_slug.get(cls["slug"])]
+    selected_slugs = get_selected_daily_classes(progress, active_slugs)
     entry = daily_log.get(today_str)
 
     if not isinstance(entry, dict):
         entry = {
-            "requiredClasses": list(active_slugs),
+            "requiredClasses": list(selected_slugs),
             "assignments": {},
             "completedClasses": [],
             "dayChecked": False,
@@ -433,16 +443,19 @@ def ensure_today_daily(progress: Dict[str, Any], today_str: str, cfg: Dict[str, 
         entry.setdefault("completedClasses", [])
         entry.setdefault("dayChecked", False)
 
-        # If a new class gained questions today and today isn't checked off yet, include it.
-        if not entry["dayChecked"]:
-            for slug in active_slugs:
+        if isinstance(progress.get("dailyClasses"), list):
+            if entry["requiredClasses"] != selected_slugs:
+                entry["requiredClasses"] = list(selected_slugs)
+                changed = True
+        elif not entry["dayChecked"]:
+            # If a new class gained questions today and today isn't checked off yet, include it.
+            for slug in selected_slugs:
                 if slug not in entry["requiredClasses"]:
                     entry["requiredClasses"].append(slug)
                     changed = True
 
-    # Ensure every active class with questions has a valid pinned daily question id
-    # (even if a new class was added after today was already checked off).
-    for slug in active_slugs:
+    # Ensure every selected active class with questions has a valid pinned daily question id
+    for slug in selected_slugs:
         qs = questions_by_slug.get(slug, [])
         valid_ids = {q["id"] for q in qs}
         active_ids = {q["id"] for q in qs if not q.get("archived")}
@@ -501,7 +514,12 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
                 "partCount": len(q.get("parts", [])),
             }
 
+    active_slugs = [cls["slug"] for cls in cfg.get("classes", []) if questions_by_slug.get(cls["slug"])]
+    selected_slugs = get_selected_daily_classes(progress, active_slugs)
+    selected_set = set(selected_slugs)
+
     daily_cards: List[Dict[str, Any]] = []
+    daily_options: List[Dict[str, Any]] = []
     class_stats: Dict[str, Dict[str, Any]] = {}
 
     for cls in cfg.get("classes", []):
@@ -521,6 +539,21 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
             "totalMarks": sum(q.get("totalMarks", 0) for q in active_qs),
             "solvedQuestions": solved_valid,
         }
+
+        daily_options.append(
+            {
+                "classSlug": slug,
+                "className": cls["name"],
+                "shortCode": cls.get("shortCode", slug.upper()),
+                "icon": cls.get("icon", "📚"),
+                "accent": cls.get("accent", "#2563eb"),
+                "hasQuestions": bool(qs),
+                "selected": slug in selected_set,
+            }
+        )
+
+        if slug not in selected_set:
+            continue
 
         assigned_id = (today_entry.get("assignments") or {}).get(slug)
         assigned_meta = q_lookup.get(f"{slug}::{assigned_id}") if assigned_id else None
@@ -594,6 +627,8 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
         "todayChecked": bool(today_entry.get("dayChecked")),
         "streak": streak,
         "totalCheckedDays": total_checked,
+        "dailyClasses": selected_slugs,
+        "dailyOptions": daily_options,
         "dailyCards": daily_cards,
         "classStats": class_stats,
         "solvedQuestions": solved_root,
@@ -853,6 +888,35 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 "dailyCompletedNow": daily_completed_now,
                 "dayCheckedNow": day_checked_now,
             }
+            self._send_json(result, status=200)
+            return
+
+        if req_path == "/api/progress/daily-classes":
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            raw_body = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                body = json.loads(raw_body.decode("utf-8"))
+            except Exception:
+                self._send_json({"error": "Invalid JSON body"}, status=400)
+                return
+
+            raw_classes = body.get("dailyClasses")
+            if not isinstance(raw_classes, list):
+                self._send_json({"error": "dailyClasses must be a list"}, status=400)
+                return
+
+            today_str = normalize_date_str(body.get("date"))
+            cfg = load_config()
+            requested_set = {str(s).strip() for s in raw_classes if str(s).strip()}
+            selected = [c["slug"] for c in cfg.get("classes", []) if c["slug"] in requested_set]
+
+            with PROGRESS_LOCK:
+                progress = load_progress_raw()
+                progress["dailyClasses"] = selected
+                ensure_today_daily(progress, today_str, cfg)
+                save_progress_raw(progress)
+
+            result = build_progress_payload(today_str)
             self._send_json(result, status=200)
             return
 
