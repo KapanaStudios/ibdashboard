@@ -135,7 +135,7 @@
   }
 
   function usesPaperFilter() {
-    return state.classSlug === 'computer-science' || state.classInfo?.layout === 'math-dual';
+    return state.classSlug === 'computer-science' || ['math-dual', 'math-ai'].includes(state.classInfo?.layout);
   }
 
   function matchesCoreFilters(q) {
@@ -214,6 +214,10 @@
       if (p === 'paper2') return { cls: 'p2-tag', shortLabel: 'P2', longLabel: 'Paper 2 · GDC' };
       if (p === 'paper3') return { cls: 'daily-tag', shortLabel: 'P3', longLabel: 'Paper 3 · HL' };
       return { cls: 'p2-tag', shortLabel: 'Topic', longLabel: 'Topic Practice' };
+    }
+    if (state.classInfo?.layout === 'math-ai' && /^paper[123]$/.test(q.paper)) {
+      const number = q.paper.at(-1);
+      return { cls: 'p2-tag', shortLabel: `P${number}`, longLabel: `Paper ${number} · GDC` };
     }
     const isMcq = q.questionType === 'mcq';
     if (q.pdfPaper) {
@@ -596,7 +600,7 @@
     const msBullets = (part.markscheme || []).map((pt) => `<li>${M.formatRichText(pt)}</li>`).join('');
     const hasMs = Boolean(msBullets || part.examinerNotes);
     const hasMcq = Boolean(part.options && part.options.length);
-    const drawCfg = resolveDrawConfig(part, q.classSlug !== 'computer-science');
+    const drawCfg = resolveDrawConfig(part, !['computer-science', 'math-ai'].includes(q.classSlug));
 
     return `
       <section class="part-card">
@@ -1316,6 +1320,7 @@
     if (!wrap) return;
     const isMathDual = Boolean(state.classInfo && state.classInfo.layout === 'math-dual');
     wrap.classList.toggle('math-pills', isMathDual);
+    wrap.classList.toggle('math-ai-pills', state.classInfo?.layout === 'math-ai');
     if (usesPaperFilter()) {
       wrap.innerHTML = isMathDual
         ? `
@@ -1329,6 +1334,9 @@
           <button type="button" class="f-pill" data-paper="all">All Papers</button>
           <button type="button" class="f-pill" data-paper="paper1">Paper 1</button>
           <button type="button" class="f-pill" data-paper="paper2">Paper 2</button>
+          ${state.classInfo?.layout === 'math-ai'
+            ? '<button type="button" class="f-pill" data-paper="paper3">Paper 3</button>'
+            : ''}
         `;
       wrap.querySelectorAll('.f-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1627,12 +1635,12 @@
     backLink.href = state.classInfo.homeUrl || `/${slug}/`;
     backLink.textContent = `← ${state.classInfo.shortCode || state.classInfo.name}`;
 
-    const isComputerScience = slug === 'computer-science';
+    const subjectLibrary = slug === 'computer-science' || slug === 'math-ai';
     const paperLibraryLink = document.getElementById('paper-library-link');
-    paperLibraryLink.href = isComputerScience ? '/computer-science/' : '/past-papers/pdf-library/index.html';
-    paperLibraryLink.textContent = isComputerScience ? 'Computer Science Papers' : 'Past Paper PDFs';
+    paperLibraryLink.href = subjectLibrary ? backLink.href : '/past-papers/pdf-library/index.html';
+    paperLibraryLink.textContent = subjectLibrary ? `${slug === 'math-ai' ? 'Math AI' : 'Computer Science'} Papers` : 'Past Paper PDFs';
     const hasRatedQuestions = state.questions.some((q) => ['easy', 'medium', 'hard'].includes(q.difficulty));
-    document.getElementById('filter-diff').style.display = isComputerScience && !hasRatedQuestions ? 'none' : '';
+    document.getElementById('filter-diff').style.display = subjectLibrary && !hasRatedQuestions ? 'none' : '';
 
 
     // Populate class dropdown

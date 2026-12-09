@@ -1,0 +1,1184 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-ai",
+  "topicCode": "HL-P2",
+  "topicTitle": "HL Paper 2 · 2021 specimen",
+  "theme": "HL Specimens",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "2021 specimen · HL Paper 2",
+  "questions": [
+    {
+      "id": "math-ai-specimen-hl-p2-q1",
+      "label": "Q1 · Straw boxes and weekly profit",
+      "questionType": "structured",
+      "paper": "paper2",
+      "totalMarks": 15,
+      "source": "2021 specimen · HL Paper 2 · Question 1",
+      "subtopics": [
+        "cuboid geometry",
+        "optimization",
+        "integration"
+      ],
+      "context": "A straw supplier uses closed boxes of length $8$ cm, width $4$ cm and height $3$ cm. Vertices $A$ and $G$ are opposite corners. Weekly profit $P$ is measured in dollars and $x\\ge0$ counts thousands of boxes sold. Marginal profit is $\\frac{\\mathrm dP}{\\mathrm dx}=220-2x$. At $x=20$, profit is $1700$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the total surface area of one box in square centimetres.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Pair opposite faces",
+              "explanation": "Each type of rectangular face occurs twice.",
+              "math": "2(8\\cdot4+8\\cdot3+4\\cdot3)=136\\text{ cm}^2"
+            }
+          ],
+          "markscheme": [
+            "Use all pairs of faces",
+            "Obtain 136 square centimetres."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the length of the body diagonal $AG$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use Pythagoras twice",
+              "explanation": "The diagonal of the base and the vertical edge are perpendicular.",
+              "math": "AG=\\sqrt{8^2+4^2+3^2}=\\sqrt{89}\\text{ cm}\\approx9.43\\text{ cm}"
+            }
+          ],
+          "markscheme": [
+            "Combine the three perpendicular edge lengths",
+            "Obtain 9.43 cm or the equivalent exact value."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find how many boxes the supplier should sell each week to maximize profit.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the stationary point",
+              "explanation": "Marginal profit decreases through zero, giving a maximum.",
+              "math": "220-2x=0\\Rightarrow x=110"
+            },
+            {
+              "label": "Convert to individual boxes",
+              "explanation": "Each unit of $x$ is one thousand boxes.",
+              "math": "110\\cdot1000=110\\,000"
+            }
+          ],
+          "markscheme": [
+            "Set marginal profit to zero",
+            "Find $x=110$",
+            "Convert to 110,000 boxes."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for the weekly profit.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Integrate marginal profit",
+              "explanation": "Integrate term by term and retain an unknown constant.",
+              "math": "P(x)=220x-x^2+C"
+            },
+            {
+              "label": "Use the known profit",
+              "explanation": "Substitute $x=20$ and solve for the constant.",
+              "math": "1700=4400-400+C\\Rightarrow P(x)=-x^2+220x-2300"
+            }
+          ],
+          "markscheme": [
+            "Integrate the marginal profit",
+            "Give both integrated terms with a constant",
+            "Apply the given profit",
+            "Obtain the function with $C=-2300$."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the smallest whole number of boxes that yields a strictly positive weekly profit.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the lower break-even point",
+              "explanation": "Profit is positive between the roots of the downward-opening quadratic.",
+              "math": "P(x)=0\\Rightarrow x=110\\pm\\sqrt{9800},\\quad x_{\\mathrm{lower}}=11.00505…"
+            },
+            {
+              "label": "Use the first integer above break-even",
+              "explanation": "The lower break-even point falls between 11,005 and 11,006 boxes.",
+              "math": "N_{\\min}=11\\,006"
+            }
+          ],
+          "markscheme": [
+            "Solve the break-even equation",
+            "Identify the smaller root",
+            "State 11,006 boxes."
+          ]
+        }
+      ],
+      "difficulty": "medium",
+      "pdfUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=44",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=55"
+    },
+    {
+      "id": "math-ai-specimen-hl-p2-q2",
+      "label": "Q2 · Sweet colours and goodness of fit",
+      "questionType": "structured",
+      "paper": "paper2",
+      "totalMarks": 12,
+      "source": "2021 specimen · HL Paper 2 · Question 2",
+      "subtopics": [
+        "conditional probability",
+        "chi-square goodness of fit"
+      ],
+      "context": "A sweet is either a star (80%) or a crescent (20%). Of the stars, 10% are yellow, and of the crescents, 30% are yellow. An $80$-sweet pack is also checked against advertised colour proportions using a chi-square goodness-of-fit test at the 5% level.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a randomly selected sweet is yellow.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Add the disjoint yellow outcomes",
+              "explanation": "A sweet can be yellow in either shape category.",
+              "math": "P(Y)=0.8(0.10)+0.2(0.30)=0.14"
+            }
+          ],
+          "markscheme": [
+            "Weight yellow probabilities by the shape probabilities",
+            "Obtain $0.14$."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "If the selected sweet is yellow, find the probability that it is a star.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Condition on yellow",
+              "explanation": "Divide the probability of a yellow star by the total probability of yellow.",
+              "math": "P(S| Y)=\\frac{0.8(0.10)}{0.14}=\\frac47\\approx0.571"
+            }
+          ],
+          "markscheme": [
+            "Form the conditional probability",
+            "Obtain $4/7$ or $0.571$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State the null hypothesis for the colour test.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Specify the population distribution",
+              "explanation": "Under the null hypothesis, all six colour probabilities equal the advertised proportions.",
+              "math": ""
+            }
+          ],
+          "markscheme": [
+            "State that the population colour distribution follows the advertised proportions."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the expected count of each colour in a pack of this size.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply by the sample size",
+              "explanation": "Multiply every advertised proportion by 80.",
+              "math": "(12,\\ 20,\\ 16,\\ 16,\\ 8,\\ 8)"
+            }
+          ],
+          "markscheme": [
+            "Four or five correct counts earn one mark",
+            "All six correct counts earn two."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "State",
+          "prompt": "State the number of degrees of freedom.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Count independent categories",
+              "explanation": "The counts have a fixed sum and no parameters were fitted.",
+              "math": "\\nu=6-1=5"
+            }
+          ],
+          "markscheme": [
+            "Give five degrees of freedom."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the $p$-value for the colour test.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Form the statistic",
+              "explanation": "Sum the squared observed-minus-expected differences divided by their expected counts.",
+              "math": "\\chi^2=\\frac{4}{12}+\\frac{4}{16}+\\frac{16}{8}+\\frac{16}{8}=\\frac{55}{12}"
+            },
+            {
+              "label": "Use the right tail",
+              "explanation": "Evaluate the upper-tail probability with five degrees of freedom.",
+              "math": "P(\\chi^2_5\\ge55/12)\\approx0.469"
+            }
+          ],
+          "markscheme": [
+            "Use the observed and expected frequencies in the test",
+            "Obtain a p-value around 0.469."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Conclude",
+          "prompt": "Conclude whether the observed colours provide evidence against the advertised proportions. Give a reason.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare with 5%",
+              "explanation": "The $p$-value exceeds $0.05$, so fail to reject the null hypothesis. There is insufficient evidence that the actual colour proportions differ from the advertised ones.",
+              "math": ""
+            }
+          ],
+          "markscheme": [
+            "Compare the value with $0.05$",
+            "Give the corresponding conclusion in context."
+          ]
+        }
+      ],
+      "difficulty": "medium",
+      "table": {
+        "headers": [
+          "Colour",
+          "Brown",
+          "Red",
+          "Green",
+          "Orange",
+          "Yellow",
+          "Purple"
+        ],
+        "rows": [
+          [
+            "Advertised (%)",
+            "15",
+            "25",
+            "20",
+            "20",
+            "10",
+            "10"
+          ],
+          [
+            "Observed count",
+            "10",
+            "20",
+            "16",
+            "18",
+            "12",
+            "4"
+          ]
+        ]
+      },
+      "pdfUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=45",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=56"
+    },
+    {
+      "id": "math-ai-specimen-hl-p2-q3",
+      "label": "Q3 · Comparing two car loans",
+      "questionType": "structured",
+      "paper": "paper2",
+      "totalMarks": 18,
+      "source": "2021 specimen · HL Paper 2 · Question 3",
+      "subtopics": [
+        "financial mathematics",
+        "annuities",
+        "inflation"
+      ],
+      "context": "A €14,000 car can be financed over six years. Option A requires no deposit and charges a 14% nominal rate compounded quarterly, with an end-of-quarter payment. Option B requires a 10% deposit, followed by €250 at the end of each month, with a nominal annual rate $r\\%$ compounded monthly. Give monetary answers and rates to two decimal places.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the quarterly payment under Option A.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the annuity",
+              "explanation": "There are 24 quarterly payments. The rate per quarter is 3.5%. Equate the present value of the repayments to the amount borrowed.",
+              "math": "14000=Q\\frac{1-(1.035)^{-24}}{0.035}\\Rightarrow Q\\approx871.82"
+            }
+          ],
+          "markscheme": [
+            "Set up a loan or annuity calculation",
+            "Use 24 quarters, 3.5% quarterly and a zero final balance",
+            "Find €871.82."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Using the cent-rounded quarterly payment, find the total amount paid for the car under Option A.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Total all repayments",
+              "explanation": "Option A has no deposit.",
+              "math": "24(871.82)=20\\,923.68"
+            }
+          ],
+          "markscheme": [
+            "Multiply by 24",
+            "Obtain €20,923.68."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the interest cost for Option A using your total.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Remove the principal",
+              "explanation": "Subtract the purchase price from the total paid.",
+              "math": "20\\,923.68-14\\,000.00=6923.68"
+            }
+          ],
+          "markscheme": [
+            "Subtract the principal",
+            "Obtain €6,923.68."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the amount borrowed under Option B.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Subtract the deposit",
+              "explanation": "The buyer borrows 90% of the purchase price.",
+              "math": "0.90(14\\,000)=12\\,600.00"
+            }
+          ],
+          "markscheme": [
+            "Use the financed proportion",
+            "Obtain €12,600.00."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the nominal annual interest rate $r$ under Option B.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Solve for the monthly rate",
+              "explanation": "Use 72 equal payments of €250 and a present value of €12,600. Solve for $i$ with numerical technology.",
+              "math": "12600=250\\frac{1-(1+i)^{-72}}{i}"
+            },
+            {
+              "label": "Annualize the rate",
+              "explanation": "The nominal annual interest rate is 12 times the monthly rate.",
+              "math": "r=1200i\\approx12.56"
+            }
+          ],
+          "markscheme": [
+            "Set up the loan",
+            "Use 72 payments, €12,600 borrowed, €250 monthly, and zero remaining balance",
+            "Obtain 12.56%."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Justify",
+          "prompt": "Recommend one loan and give a reason for your choice.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare the costs",
+              "explanation": "Option B costs €1,400 upfront and €18,000 over 72 months. Its total is lower. Option A can also be justified if avoiding an upfront deposit is the buyer’s priority.",
+              "math": "19\\,400.00<20\\,923.68"
+            }
+          ],
+          "markscheme": [
+            "Give the correct cost comparison or identify the no-deposit advantage",
+            "Choose the corresponding option."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Calculate",
+          "prompt": "The dealer invests every payment from Option B as it arrives, earning 0.4% per month while inflation is 0.1% per month. Using the approximation real rate = investment rate − inflation rate, calculate the real value of the receipts after six years.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the growth factor",
+              "explanation": "The approximate monthly real rate is 0.3%, giving a factor of 1.003.",
+              "math": ""
+            },
+            {
+              "label": "Accumulate the cash flows",
+              "explanation": "The deposit compounds for 72 months. The first monthly payment compounds for 71 months and the last for zero months.",
+              "math": "1400(1.003)^{72}+250\\frac{(1.003)^{72}-1}{0.003}=21\\,795.41"
+            }
+          ],
+          "markscheme": [
+            "Use 0.3% monthly",
+            "Accumulate the monthly payments",
+            "Compound the deposit",
+            "Obtain €21,795.41."
+          ]
+        }
+      ],
+      "difficulty": "hard",
+      "pdfUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=46",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=57"
+    },
+    {
+      "id": "math-ai-specimen-hl-p2-q4",
+      "label": "Q4 · Aircraft approach and landing",
+      "questionType": "structured",
+      "paper": "paper2",
+      "totalMarks": 14,
+      "source": "2021 specimen · HL Paper 2 · Question 4",
+      "subtopics": [
+        "vectors",
+        "3D distance",
+        "constant velocity"
+      ],
+      "context": "An airport is at the origin. Position coordinates $(x,y,z)$ give kilometres east, north and above ground. At 13:00 a plane is at $(30,10,5)$ moving with velocity $(-150,-50,-20)$ km/h. Let $t$ be hours since 13:00.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "Give the position vector as a function of $t$ while this velocity stays constant.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine position and displacement",
+              "explanation": "At constant velocity add $t$ times the velocity to the initial position.",
+              "math": "\\mathbf{r}(t)=(30,10,5)+t(-150,-50,-20)"
+            }
+          ],
+          "markscheme": [
+            "Use the correct initial position",
+            "Include the correct velocity vector times $t$."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Verify",
+          "prompt": "Verify that the plane would pass directly above the airport at unchanged velocity.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set both horizontal coordinates to zero",
+              "explanation": "The east and north displacements must vanish simultaneously.",
+              "math": "30-150t=0\\Rightarrow t=0.2,\\qquad 10-50(0.2)=0"
+            }
+          ],
+          "markscheme": [
+            "Use one horizontal coordinate to find the crossing time",
+            "Verify the other coordinate vanishes then."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "State",
+          "prompt": "Give the altitude at that point.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the vertical coordinate",
+              "explanation": "Substitute $t=0.2$ hours.",
+              "math": "z=5-20(0.2)=1\\text{ km}"
+            }
+          ],
+          "markscheme": [
+            "Give 1 km."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the clock time of the crossing.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert hours to minutes",
+              "explanation": "The crossing is 12 minutes after 13:00.",
+              "math": "13{:}12"
+            }
+          ],
+          "markscheme": [
+            "Give 13:12."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "The pilot changes the descent at an altitude of $4$ km. Find the clock time when this adjustment begins.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve for the time at 4 km",
+              "explanation": "Before the adjustment, use the initial vertical velocity.",
+              "math": "5-20t=4\\Rightarrow t=0.05\\text{ h}=3\\text{ min}"
+            },
+            {
+              "label": "Add the elapsed time",
+              "explanation": "The clock time is 13:03.",
+              "math": ""
+            }
+          ],
+          "markscheme": [
+            "Use vertical position to find elapsed time",
+            "Give 13:03."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the straight-line distance from the plane to the airport when the descent adjustment begins.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the position",
+              "explanation": "Evaluate the original position at $t=0.05$ hours.",
+              "math": "\\mathbf r(0.05)=(22.5,7.5,4)"
+            },
+            {
+              "label": "Find its magnitude",
+              "explanation": "The distance from the airport is the length of the position vector.",
+              "math": "\\sqrt{22.5^2+7.5^2+4^2}\\approx24.1\\text{ km}"
+            }
+          ],
+          "markscheme": [
+            "Find the adjusted-descent starting coordinates",
+            "Use the vector magnitude",
+            "Obtain 24.1 km."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "After the adjustment, the aircraft lands at $(0,0,0)$ with a constant approach velocity of $(-150,-50,a)$ km/h. Find $a$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use horizontal motion to find the duration",
+              "explanation": "The horizontal components are unchanged.",
+              "math": "\\Delta t=\\frac{22.5}{150}=0.15\\text{ h}"
+            },
+            {
+              "label": "Match the vertical displacement",
+              "explanation": "Altitude must fall by 4 km over the same period.",
+              "math": "a=\\frac{-4}{0.15}\\approx-26.7\\text{ km/h}"
+            }
+          ],
+          "markscheme": [
+            "Find the remaining time",
+            "Divide the signed vertical displacement by that time",
+            "Obtain approximately −26.7 km/h."
+          ]
+        }
+      ],
+      "difficulty": "medium",
+      "pdfUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=47",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=59"
+    },
+    {
+      "id": "math-ai-specimen-hl-p2-q5",
+      "label": "Q5 · Flights and travelling-salesman bounds",
+      "questionType": "structured",
+      "paper": "paper2",
+      "totalMarks": 17,
+      "source": "2021 specimen · HL Paper 2 · Question 5",
+      "subtopics": [
+        "graph theory",
+        "adjacency matrices",
+        "travelling salesman problem"
+      ],
+      "context": "The table gives direct fares in US dollars. Direct flights run in both directions at the same fare. A dash means no direct flight.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Represent",
+          "prompt": "Represent the six cities and their direct flights as an undirected network.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Translate the fare table into edges",
+              "explanation": "Each nonblank fare gives an edge between its departure and destination cities. A single edge covers both directions.",
+              "math": "｛AB,AC,BC,BD,BE,DE,DF,EF｝",
+              "media": [
+                {
+                  "src": "past-papers/assets/hl23/flight-network.svg",
+                  "caption": "Direct flight network",
+                  "alt": "A, B and C form a triangle. B connects to D and E. D, E and F form a second triangle. Edges display fares."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Include all six city vertices",
+            "Include exactly the eight direct edges."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "prompt": "Write an adjacency matrix for the network, using the order A, B, C, D, E, F.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Encode connections",
+              "explanation": "Use 1 for a direct connection and 0 otherwise. The matrix is symmetric.",
+              "math": "",
+              "code": "M = ⎡ 0  1  1  0  0  0 ⎤\n    ⎢ 1  0  1  1  1  0 ⎥\n    ⎢ 1  1  0  0  0  0 ⎥\n    ⎢ 0  1  0  0  1  1 ⎥\n    ⎢ 0  1  0  1  0  1 ⎥\n    ⎣ 0  0  0  1  1  0 ⎦"
+            }
+          ],
+          "markscheme": [
+            "Use a zero-one adjacency matrix",
+            "Obtain the correct full matrix."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Using the matrix, count ways to start at A and return to A after exactly six flights. Cities may be revisited.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use a matrix power",
+              "explanation": "The $(i,j)$ entry of the sixth power counts length-six walks from $i$ to $j$.",
+              "math": "(M^6)_{AA}=50"
+            }
+          ],
+          "markscheme": [
+            "Raise the adjacency matrix to the sixth power",
+            "Read the A-to-A entry as 50."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Justify",
+          "prompt": "Can a traveller return to A after six direct flights and visit each other city exactly once? Give a reason.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the cut vertex",
+              "explanation": "Deleting B disconnects A and C from D, E and F. A traveller must pass through B to reach the latter group and return through B to get back to A.",
+              "math": ""
+            }
+          ],
+          "markscheme": [
+            "State that the route is impossible",
+            "Explain that it requires revisiting B."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "The table now lists least-cost fares, allowing connections. Find the missing costs $a$ and $b$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare routes from A",
+              "explanation": "For E use A–B–E. For F the cheapest connection from B uses D.",
+              "math": "a=90+140=230,\\qquad b=90+70+180=340"
+            }
+          ],
+          "markscheme": [
+            "Obtain $a=230$",
+            "Obtain $b=340$."
+          ],
+          "table": {
+            "headers": [
+              "From / to",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "rows": [
+              [
+                "A",
+                "0",
+                "90",
+                "150",
+                "160",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "B",
+                "90",
+                "0",
+                "80",
+                "70",
+                "140",
+                "250"
+              ],
+              [
+                "C",
+                "150",
+                "80",
+                "0",
+                "150",
+                "220",
+                "330"
+              ],
+              [
+                "D",
+                "160",
+                "70",
+                "150",
+                "0",
+                "100",
+                "180"
+              ],
+              [
+                "E",
+                "$a$",
+                "140",
+                "220",
+                "100",
+                "0",
+                "210"
+              ],
+              [
+                "F",
+                "$b$",
+                "250",
+                "330",
+                "180",
+                "210",
+                "0"
+              ]
+            ]
+          }
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Starting at A in the least-cost table from part (e), use nearest neighbour to obtain an upper bound for visiting every city and returning to A.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Choose the cheapest unvisited destination",
+              "explanation": "After each leg, select the unvisited city with the smallest least-cost fare. Return to A once all cities have been visited in this reduced network.",
+              "math": "A\\to B\\to D\\to E\\to F\\to C\\to A"
+            },
+            {
+              "label": "Add the fares",
+              "explanation": "This feasible tour provides an upper bound.",
+              "math": "90+70+100+210+330+150=950"
+            }
+          ],
+          "markscheme": [
+            "Follow the nearest-neighbour sequence from A",
+            "Sum the route costs",
+            "Give USD 950."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "prompt": "Using A as the deleted vertex, find a lower bound for the tour cost.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Connect the other cities cheaply",
+              "explanation": "Delete A and choose a minimum spanning tree. Its edges are BD, BC, DE and DF.",
+              "math": "70+80+100+180=430"
+            },
+            {
+              "label": "Restore two edges at A",
+              "explanation": "Every tour needs two incident edges at A. The cheapest pair costs 90 and 150.",
+              "math": "430+90+150=670"
+            }
+          ],
+          "markscheme": [
+            "Find a minimum spanning tree after removing A",
+            "Obtain USD 430",
+            "Add the two cheapest fares incident to A",
+            "Give USD 670."
+          ]
+        }
+      ],
+      "difficulty": "hard",
+      "table": {
+        "headers": [
+          "From / to",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "rows": [
+          [
+            "A",
+            "—",
+            "90",
+            "150",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "B",
+            "90",
+            "—",
+            "80",
+            "70",
+            "140",
+            "—"
+          ],
+          [
+            "C",
+            "150",
+            "80",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "D",
+            "—",
+            "70",
+            "—",
+            "—",
+            "100",
+            "180"
+          ],
+          [
+            "E",
+            "—",
+            "140",
+            "—",
+            "100",
+            "—",
+            "210"
+          ],
+          [
+            "F",
+            "—",
+            "—",
+            "—",
+            "180",
+            "210",
+            "—"
+          ]
+        ]
+      },
+      "pdfUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=48",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=61"
+    },
+    {
+      "id": "math-ai-specimen-hl-p2-q6",
+      "label": "Q6 · Cable company customer migration",
+      "questionType": "structured",
+      "paper": "paper2",
+      "totalMarks": 14,
+      "source": "2021 specimen · HL Paper 2 · Question 6",
+      "subtopics": [
+        "transition matrices",
+        "eigenvalues",
+        "matrix diagonalization"
+      ],
+      "context": "Each year 20% of company X’s customers switch to company Y, and 10% of company Y’s customers switch to company X. The rest stay with their current company. Initially each company has $1200$ customers. Use column vectors ordered $(X,Y)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "Give the one-year transition matrix $T$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Fill each column by origin",
+              "explanation": "Column one distributes the existing X customers and column two distributes the existing Y customers.",
+              "math": "",
+              "code": "T = ⎡ 0.8  0.1 ⎤\n    ⎣ 0.2  0.9 ⎦"
+            }
+          ],
+          "markscheme": [
+            "Use a consistent matrix convention",
+            "Include the correct switch and retention rates."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the eigenvalues and a corresponding eigenvector for each.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Solve the characteristic equation",
+              "explanation": "Set the determinant of $T-\\lambda I$ to zero.",
+              "math": "(0.8-\\lambda)(0.9-\\lambda)-0.02=(\\lambda-1)(\\lambda-0.7)=0"
+            },
+            {
+              "label": "Find the two eigendirections",
+              "explanation": "Substitute each eigenvalue into the eigenvector equation and choose a nonzero solution.",
+              "math": "\\lambda=1:\\ (1,2)^{\\mathrm T}\\qquad \\lambda=0.7:\\ (1,-1)^{\\mathrm T}"
+            }
+          ],
+          "markscheme": [
+            "Form the characteristic equation",
+            "Find both eigenvalues",
+            "Use the eigenvector equation",
+            "Give the corresponding eigendirections."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "State",
+          "prompt": "Give matrices $P$ and $D$ such that $T=PDP^{-1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Match columns with eigenvalues",
+              "explanation": "Use eigenvectors as columns of $P$ and list the eigenvalues in the same order down the diagonal of $D$.",
+              "math": "",
+              "code": "P = ⎡ 1   1 ⎤      D = ⎡ 1   0  ⎤\n    ⎣ 2  −1 ⎦          ⎣ 0  0.7 ⎦"
+            }
+          ],
+          "markscheme": [
+            "Give the eigenvector matrix $P$",
+            "Match the eigenvalue order in $D$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for the number of X customers after $n$ years.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Resolve the initial state into eigenvectors",
+              "explanation": "Apply the inverse of $P$ to put the initial state into eigenvector coordinates.",
+              "math": "P^{-1}(1200,1200)^{\\mathrm T}=(800,400)^{\\mathrm T}",
+              "code": "P⁻¹ = (1/3) ⎡ 1   1 ⎤\n            ⎣ 2  −1 ⎦"
+            },
+            {
+              "label": "Advance and convert back",
+              "explanation": "The first coefficient stays fixed and the second is multiplied by 0.7 annually. Read the X count from the first component.",
+              "math": "PD^n(800,400)^{\\mathrm T}=(800+400(0.7)^n,\\ 1600-400(0.7)^n)^{\\mathrm T}"
+            }
+          ],
+          "markscheme": [
+            "Find the inverse eigenvector matrix or equivalent decomposition",
+            "Use $T^n=PD^nP^{-1}$",
+            "Apply the initial customer vector",
+            "Perform the multiplication",
+            "Obtain the expression for X."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "State",
+          "prompt": "State the long-term number of customers expected at company X.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the limit",
+              "explanation": "The power of 0.7 tends to zero.",
+              "math": "X_n\\to800"
+            }
+          ],
+          "markscheme": [
+            "Give 800 customers."
+          ]
+        }
+      ],
+      "difficulty": "hard",
+      "pdfUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=49",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=62"
+    },
+    {
+      "id": "math-ai-specimen-hl-p2-q7",
+      "label": "Q7 · Motion through a viscous fluid",
+      "questionType": "structured",
+      "paper": "paper2",
+      "totalMarks": 20,
+      "source": "2021 specimen · HL Paper 2 · Question 7",
+      "subtopics": [
+        "differential equations",
+        "terminal velocity",
+        "Euler’s method"
+      ],
+      "context": "An object starts from rest at the top of a vertical tube of fluid. Its downward displacement $x$ is measured in metres and time $t$ in seconds. A model with resistance proportional to velocity uses $\\frac{\\mathrm d^2x}{\\mathrm dt^2}=9.81-0.9\\frac{\\mathrm dx}{\\mathrm dt}$. Experiments suggest a smaller terminal speed, so a second model uses $\\frac{\\mathrm d^2x}{\\mathrm dt^2}=9.81-0.9(\\frac{\\mathrm dx}{\\mathrm dt})^2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "For the first model, set $v=\\frac{\\mathrm dx}{\\mathrm dt}$ and solve for $v$ as a function of $t$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Separate the velocity equation",
+              "explanation": "The second derivative of displacement is the derivative of velocity.",
+              "math": "\\frac{\\mathrm dv}{\\mathrm dt}=9.81-0.9v,\\qquad \\frac{\\mathrm dv}{9.81-0.9v}=\\mathrm dt"
+            },
+            {
+              "label": "Integrate and isolate the velocity",
+              "explanation": "At the initial condition, the expression inside the absolute-value bars is positive.",
+              "math": "-\\frac1{0.9}\\ln|9.81-0.9v|=t+C,\\qquad 9.81-0.9v=Ae^{-0.9t}"
+            },
+            {
+              "label": "Apply the initial condition",
+              "explanation": "At time zero the object is at rest, giving $A=9.81$.",
+              "math": "v(t)=10.9(1-e^{-0.9t})"
+            }
+          ],
+          "markscheme": [
+            "Express the derivative in terms of velocity",
+            "Separate variables",
+            "Integrate correctly",
+            "Exponentiate",
+            "Rearrange to isolate $v$",
+            "Apply the initial condition",
+            "Give the function of time."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the terminal speed predicted by the first model.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the long-time velocity",
+              "explanation": "The exponential term tends to zero. Alternatively, set acceleration to zero in the first model.",
+              "math": "\\lim_{t\\to\\infty}v(t)=10.9\\text{ m/s}"
+            }
+          ],
+          "markscheme": [
+            "Take the limit or set acceleration to zero",
+            "Give 10.9 m/s."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Write down",
+          "prompt": "Rewrite the second model as first-order equations in $x$ and $v$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Track displacement and velocity",
+              "explanation": "Use the current velocity for the displacement derivative and the model acceleration for the velocity derivative.",
+              "math": "\\frac{\\mathrm dx}{\\mathrm dt}=v,\\qquad \\frac{\\mathrm dv}{\\mathrm dt}=9.81-0.9v^2"
+            }
+          ],
+          "markscheme": [
+            "State the displacement derivative",
+            "State the quadratic-drag velocity derivative."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "For the second model, use Euler’s method with a step of 0.2 seconds to estimate displacement and velocity at $t=0.6$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write simultaneous updates",
+              "explanation": "Evaluate both derivatives at the start of each time step.",
+              "math": "x_{n+1}=x_n+0.2v_n,\\qquad v_{n+1}=v_n+0.2(9.81-0.9v_n^2)"
+            },
+            {
+              "label": "Take three steps from rest",
+              "explanation": "At $t=0.2$, the pair is $(0,1.962)$. At $t=0.4$, it is approximately $(0.3924,3.23110)$. A third step gives the requested result.",
+              "math": "(x_3,v_3)\\approx(1.03862,\\ 3.31390)\\approx(1.04,\\ 3.31)"
+            }
+          ],
+          "markscheme": [
+            "Set up simultaneous Euler updates",
+            "Use $0.2$ and the correct derivatives",
+            "Iterate three times",
+            "Give around 1.04 m and 3.31 m/s."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Continue the Euler iteration and estimate the terminal speed to five significant figures.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check convergence",
+              "explanation": "Iterate the velocity update until consecutive terms agree at the requested precision.",
+              "math": "v_\\infty\\approx3.3015\\text{ m/s}"
+            }
+          ],
+          "markscheme": [
+            "Give 3.3015 m/s to five significant figures."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Use the quadratic-drag equation directly to find terminal speed.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve for zero acceleration",
+              "explanation": "Take the positive root for downward motion.",
+              "math": "9.81-0.9v^2=0\\Rightarrow v=\\sqrt{10.9}\\approx3.30151\\text{ m/s}"
+            }
+          ],
+          "markscheme": [
+            "Set acceleration to zero",
+            "Obtain the positive speed."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Comment",
+          "prompt": "Use the Euler values and exact terminal speed to assess the quality of the approximation.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare the limit and the transient",
+              "explanation": "The iterates approach the exact terminal speed closely. At $t=0.6$ the approximation overshoots that speed, whereas a continuous solution starting from rest approaches it from below.",
+              "math": ""
+            }
+          ],
+          "markscheme": [
+            "Identify the close agreement at terminal speed",
+            "Identify intermediate overshoot as a limitation."
+          ]
+        }
+      ],
+      "difficulty": "hard",
+      "pdfUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=50",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20SPECIMEN%20PAPERS/Group%205%20-%20Mathematics/Applications%20and%20Interpretations/Specimen%20Papers%202021%20-%20English.pdf#page=63"
+    }
+  ]
+}
