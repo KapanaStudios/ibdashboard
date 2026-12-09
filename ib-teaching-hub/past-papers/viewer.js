@@ -248,7 +248,7 @@
       .map((item) => {
         const url = item.src.startsWith('/') ? item.src : `${assetBase}${item.src}`;
         const isSvg = url.toLowerCase().endsWith('.svg');
-        const cap = item.caption ? `<figcaption class="media-caption">${M.escapeHtml(item.caption)}</figcaption>` : '';
+        const cap = item.caption ? `<figcaption class="media-caption">${M.formatRichText(item.caption)}</figcaption>` : '';
         if (isSvg) {
           return `
             <figure class="media-figure" data-zoom-src="${M.escapeHtml(url)}" data-zoom-svg="1" data-zoom-cap="${M.escapeHtml(item.caption || item.alt || '')}">
@@ -931,7 +931,7 @@
         const caption = document.getElementById('lightbox-caption');
         const src = fig.dataset.zoomSrc;
         const isSvg = fig.dataset.zoomSvg === '1';
-        caption.textContent = fig.dataset.zoomCap || '';
+        caption.innerHTML = M.formatRichText(fig.dataset.zoomCap || '');
         if (isSvg) {
           content.innerHTML = svgCache.get(src) || '';
         } else {

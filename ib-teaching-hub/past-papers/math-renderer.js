@@ -28,6 +28,11 @@
     '\\leftrightarrow': '↔',
     '\\rightleftharpoons': '⇌',
     '\\Rightarrow': '⇒',
+    '\\implies': '⇒',
+    '\\dots': '…',
+    '\\ldots': '…',
+    '\\lfloor': '⌊',
+    '\\rfloor': '⌋',
     '\\Leftarrow': '⇐',
     '\\Leftrightarrow': '⇔',
     '\\uparrow': '↑',
@@ -199,9 +204,11 @@
           while (i < len && expr[i] === ' ') i++;
           if (i < len) {
             let d = expr[i];
-            i++;
-            if (d === '\\' && i < len) {
-              d = expr[i];
+            if (d === '\\' && i + 1 < len) {
+              const delimiter = readGroup(expr, i);
+              d = SYMBOLS[delimiter.content] ?? delimiter.content.slice(1);
+              i = delimiter.next;
+            } else {
               i++;
             }
             if (d !== '.') {

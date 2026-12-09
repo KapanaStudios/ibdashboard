@@ -87,22 +87,27 @@
         {
           "part": "(d)",
           "commandTerm": "Show that",
-          "prompt": "A bag contains $2$ red and $3$ yellow balls; $2$ are drawn without replacement. $X$ is the number of red balls. Show that $G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2$.",
+          "prompt": "A bag contains $2$ red balls and $3$ yellow balls. Two balls are drawn at random without replacement. Let $X$ be the number of red balls drawn and define $G_X(t) = \\sum_{x=0}^2 P(X=x)t^x$. Show that $G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2$, explaining how you determined the coefficients.",
           "marks": 5,
           "steps": [
             {
               "label": "Compute P(X=0), P(X=1), P(X=2)",
-              "explanation": "$P(X=0) = \\frac{3}{5}\\cdot\\frac{2}{4} = \\frac{3}{10}$; $P(X=1) = 2\\cdot\\frac{2}{5}\\cdot\\frac{3}{4} = \\frac{3}{5}$; $P(X=2) = \\frac{2}{5}\\cdot\\frac{1}{4} = \\frac{1}{10}$.",
+              "explanation": "The constant term comes from drawing two yellow balls, $P(X=0) = \\frac{3}{5}\\cdot\\frac{2}{4} = \\frac{3}{10}$. The coefficient of $t$ comes from drawing one ball of each color in either order, $P(X=1) = \\frac{2}{5}\\cdot\\frac{3}{4} + \\frac{3}{5}\\cdot\\frac{2}{4} = \\frac{3}{5}$. The coefficient of $t^2$ comes from drawing two red balls, $P(X=2) = \\frac{2}{5}\\cdot\\frac{1}{4} = \\frac{1}{10}$.",
               "math": "G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2",
               "markTag": "[5 marks]"
             }
           ],
-          "markscheme": ["Shows $P(X=0)=\\frac{3}{10}, P(X=1)=\\frac{3}{5}, P(X=2)=\\frac{1}{10}$; [(M1)A1A1A1A1A1 AG]"]
+          "markscheme": [
+            "(M1) Attempts to calculate at least one of the required probabilities.",
+            "A1 Uses $\\frac{3}{5}\\cdot\\frac{2}{4}$ or equivalent working for $P(X=0)$.",
+            "A1 A1 Accounts for both orders in $P(X=1) = \\frac{2}{5}\\cdot\\frac{3}{4} + \\frac{3}{5}\\cdot\\frac{2}{4}$, one mark per order or both for an equivalent calculation.",
+            "A1 Uses $\\frac{2}{5}\\cdot\\frac{1}{4}$ or equivalent working for $P(X=2)$ and obtains the given polynomial (AG)."
+          ]
         },
         {
           "part": "(e)(i)",
           "commandTerm": "Find",
-          "prompt": "An unbiased coin and a biased coin (tail probability $p$) are tossed. $Y$ is the total number of tails. Given the coefficient of $t^2$ in $G_Y(t)$ is $\\frac{1}{3}$, find $p$.",
+          "prompt": "An unbiased coin and a biased coin with tail probability $p$ are tossed. Let $Y$ be the total number of tails and define $G_Y(t) = \\sum_{y=0}^2 P(Y=y)t^y$. Given that the coefficient of $t^2$ in $G_Y(t)$ is $\\frac{1}{3}$, find $p$.",
           "marks": 2,
           "steps": [
             {
@@ -739,12 +744,12 @@
         {
           "part": "(d)",
           "commandTerm": "Show that",
-          "prompt": "Let $x_m = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$. Use $\\frac{d^2V}{dx^2}$ to show that there is a local maximum of $V$ at $x = x_m$.",
+          "prompt": "For parts (d) and (e), you are given that $a^2 - ab + b^2 > 0$, that $\\frac{(a + b) + \\sqrt{a^2 - ab + b^2}}{6}$ lies outside $[0, \\frac{a}{2}]$, and that $x_m = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$ lies inside this interval. Use $\\frac{d^2V}{dx^2}$ to show that $V$ has a local maximum at $x = x_m$.",
           "marks": 5,
           "steps": [
             {
               "label": "Evaluate V''(x_m) < 0",
-              "explanation": "$\\frac{d^2V}{dx^2} = 24x - 4(a + b)$. Substituting $x_m$:",
+              "explanation": "Differentiating again gives $\\frac{d^2V}{dx^2} = 24x - 4(a + b)$. The given positive radicand makes the second derivative negative at the stationary point $x_m$, so $V$ has a local maximum there.",
               "math": "\\left.\\frac{d^2V}{dx^2}\\right|_{x=x_m} = -4\\sqrt{a^2 - ab + b^2} < 0",
               "markTag": "[5 marks]"
             }
@@ -759,7 +764,7 @@
           "steps": [
             {
               "label": "Global max on [0, a/2]",
-              "explanation": "Since $V = 0$ at both endpoints $x = 0$ and $x = a/2$, and $V(x_m) > 0$ at the only interior stationary point, $x_m$ gives the global maximum.",
+              "explanation": "The other root of $V'(x)=0$ lies outside the interval, so the continuous volume function can attain its maximum only at $x_m$ or an endpoint. The volume is zero at both endpoints and positive at $x_m$ because $0 < x_m < \\frac{a}{2} < \\frac{b}{2}$. Thus $V(x_m)=V_m$.",
               "markTag": "[1 mark]"
             }
           ],
