@@ -676,6 +676,14 @@ def build_classes_payload(today_str: str) -> Dict[str, Any]:
                 merged_topics[tc]["pastPaperCount"] = pt["questionCount"]
                 merged_topics[tc]["pastPaperMarks"] = pt["totalMarks"]
 
+        solved_by_topic: Dict[str, int] = {}
+        for question in active_pp:
+            if question["id"] in solved_ids:
+                code = question["topicCode"]
+                solved_by_topic[code] = solved_by_topic.get(code, 0) + 1
+        for code, topic in merged_topics.items():
+            topic["solvedPastPaperCount"] = solved_by_topic.get(code, 0)
+
         merged_topics_list = sorted(merged_topics.values(), key=lambda x: topic_sort_key(x["topicCode"]))
         cls_slides = sum((l.get("slideCounts") or {}).get("total", 0) for l in lessons_flat)
         cls_pp_count = len(active_pp)
@@ -859,6 +867,15 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
         # 1. Root homepage
         if req_path in ("/", "/index.html"):
             self._send_file(HUB_ROOT / "index.html")
+            return
+
+        if req_path in {
+            "/subject-library/library.css",
+            "/subject-library/library.js",
+            "/subject-library/science.js",
+            "/subject-library/math-aa.js",
+        }:
+            self._send_file(HUB_ROOT / req_path.lstrip("/"))
             return
 
         # 2. Shared Past Paper Viewer routes
