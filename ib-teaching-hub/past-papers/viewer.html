@@ -16,6 +16,7 @@
         <span id="mode-pill" class="mode-pill" style="display:none;"></span>
       </div>
       <div class="topbar-right">
+        <button type="button" class="icon-btn" id="btn-data-booklet" title="Open Official IB Data Booklet (B)">📖 Data Booklet</button>
         <button type="button" class="icon-btn accent-btn" id="btn-random-top" title="Open a random practice question">🎲 Random Question</button>
         <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">🌙 Dark</button>
       </div>
@@ -106,7 +107,25 @@
     </div>
   </div>
 
+  <!-- IB Data Booklet Slide-Over Drawer -->
+  <aside class="booklet-drawer" id="booklet-drawer" aria-hidden="true" aria-label="IB Data Booklet">
+    <div class="booklet-head">
+      <div>
+        <h2 class="booklet-title" id="booklet-title">IB Data Booklet</h2>
+        <div class="booklet-subtitle" id="booklet-subtitle">Official formulae &amp; constants</div>
+      </div>
+      <button type="button" class="icon-btn" id="booklet-close" aria-label="Close Data Booklet">✕</button>
+    </div>
+    <div class="booklet-controls">
+      <input type="search" id="booklet-search" class="filter-input" placeholder="Search formulae, constants, sections..." aria-label="Search Data Booklet" />
+      <button type="button" class="f-pill" id="booklet-pinned-only" aria-pressed="false" title="Show only formulae pinned to current question">📌 Pinned (<span id="booklet-pinned-count">0</span>)</button>
+    </div>
+    <div class="booklet-pin-hint" id="booklet-pin-hint">Check any formula to pin it to the current question.</div>
+    <div class="booklet-body" id="booklet-body"></div>
+  </aside>
+
   <script src="/past-papers/math-renderer.js"></script>
+  <script src="/past-papers/data-booklets.js"></script>
   <script src="/past-papers/viewer.js"></script>
 </body>
 </html>

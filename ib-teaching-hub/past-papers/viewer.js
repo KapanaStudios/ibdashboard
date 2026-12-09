@@ -70,7 +70,11 @@
     expandedThemes: new Set(),
     scratchpads: {},
     mcqAnswers: {},
-    drawings: {}
+    drawings: {},
+    pinnedFormulae: {},
+    bookletOpen: false,
+    bookletSearch: '',
+    bookletPinnedOnly: false
   };
 
   function loadLocalScratchpads() {
@@ -89,6 +93,16 @@
     } catch {
       state.drawings = {};
     }
+    try {
+      state.pinnedFormulae = JSON.parse(localStorage.getItem('ib-pp-pinned-formulae') || '{}');
+    } catch {
+      state.pinnedFormulae = {};
+    }
+  }
+  function savePinnedFormulae() {
+    try {
+      localStorage.setItem('ib-pp-pinned-formulae', JSON.stringify(state.pinnedFormulae));
+    } catch {}
   }
   function saveDrawing(key, items) {
     if (!items || !items.length) {
@@ -737,6 +751,8 @@
         <div class="q-top-pills">${subtopicPills}</div>
       </div>
 
+      ${renderPinnedFormulaeBox(q)}
+
       ${
         q.archived
           ? `<div class="archive-banner"><strong>📦 Archived Secondary Practice:</strong> ${M.escapeHtml(q.archiveNote || 'Non-past-paper practice question kept for optional extra revision. Official IB past papers are prioritized in the main bank and daily challenges.')}</div>`
@@ -780,10 +796,205 @@
     await hydrateInlineSvgs(stage);
     updateBottomBar(q, list);
     renderDailyBanner();
+    renderBookletDrawer();
     document.getElementById('stage-scroll').scrollTop = 0;
   }
 
+  function getCurrentBooklet() {
+    const map = window.IB_DATA_BOOKLETS || {};
+    return map[state.classSlug] || null;
+  }
+
+  function getBookletItemMap(booklet) {
+    const byId = new Map();
+    if (!booklet) return byId;
+    (booklet.sections || []).forEach((sec) => {
+      (sec.items || []).forEach((it) => byId.set(it.id, it));
+    });
+    return byId;
+  }
+
+  function getPinnedIdsForQuestion(qid) {
+    if (!qid) return [];
+    const arr = state.pinnedFormulae[qid];
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function togglePinFormula(qid, formulaId) {
+    if (!qid || !formulaId) return;
+    const current = getPinnedIdsForQuestion(qid);
+    const idx = current.indexOf(formulaId);
+    if (idx === -1) {
+      state.pinnedFormulae[qid] = [...current, formulaId];
+    } else {
+      const next = current.filter((id) => id !== formulaId);
+      if (next.length) state.pinnedFormulae[qid] = next;
+      else delete state.pinnedFormulae[qid];
+    }
+    savePinnedFormulae();
+    refreshPinnedBoxOnStage();
+    renderBookletDrawer();
+  }
+
+  function renderPinnedFormulaeBox(q) {
+    if (!q) return '';
+    const booklet = getCurrentBooklet();
+    const pinnedIds = getPinnedIdsForQuestion(q.id);
+    if (!booklet || !pinnedIds.length) return '';
+    const itemMap = getBookletItemMap(booklet);
+    const items = pinnedIds.map((id) => itemMap.get(id)).filter(Boolean);
+    if (!items.length) return '';
+
+    return `
+      <div class="pinned-formulae-box" id="pinned-formulae-box">
+        <div class="pinned-formulae-head">
+          <span class="pinned-formulae-title">📌 Pinned Formulae (${items.length})</span>
+          <button type="button" class="tp-bar-btn pinned-open-booklet-btn">Open Data Booklet</button>
+        </div>
+        <div class="pinned-formulae-list">
+          ${items
+            .map(
+              (it) => `
+            <div class="pinned-formula-chip">
+              <div class="pinned-formula-meta">
+                <span class="pinned-formula-lbl">${M.escapeHtml(it.label)}${it.note ? ` · ${M.escapeHtml(it.note)}` : ''}</span>
+                <span>${M.formatRichText(it.formula)}</span>
+              </div>
+              <button type="button" class="pinned-unpin-btn" data-unpin-id="${M.escapeHtml(it.id)}" title="Unpin formula">✕</button>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function refreshPinnedBoxOnStage() {
+    const stage = document.getElementById('question-stage');
+    if (!stage) return;
+    const q = state.questions.find((x) => x.id === state.activeQuestionId);
+    const existing = stage.querySelector('#pinned-formulae-box');
+    const html = renderPinnedFormulaeBox(q);
+    if (existing) {
+      if (html) {
+        existing.outerHTML = html;
+      } else {
+        existing.remove();
+      }
+    } else if (html) {
+      const topHead = stage.querySelector('.q-top-head');
+      if (topHead) topHead.insertAdjacentHTML('afterend', html);
+    }
+    bindPinnedBoxInteractions(stage);
+  }
+
+  function bindPinnedBoxInteractions(stage) {
+    stage.querySelectorAll('.pinned-unpin-btn').forEach((btn) => {
+      btn.addEventListener('click', () => togglePinFormula(state.activeQuestionId, btn.dataset.unpinId));
+    });
+    stage.querySelectorAll('.pinned-open-booklet-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setBookletOpen(true));
+    });
+  }
+
+  function setBookletOpen(open) {
+    state.bookletOpen = Boolean(open);
+    const drawer = document.getElementById('booklet-drawer');
+    const btn = document.getElementById('btn-data-booklet');
+    if (drawer) {
+      drawer.classList.toggle('open', state.bookletOpen);
+      drawer.setAttribute('aria-hidden', state.bookletOpen ? 'false' : 'true');
+    }
+    if (btn) btn.setAttribute('aria-expanded', state.bookletOpen ? 'true' : 'false');
+    if (state.bookletOpen) renderBookletDrawer();
+  }
+
+  function renderBookletDrawer() {
+    const drawer = document.getElementById('booklet-drawer');
+    if (!drawer) return;
+    const booklet = getCurrentBooklet();
+    const titleEl = document.getElementById('booklet-title');
+    const subEl = document.getElementById('booklet-subtitle');
+    const bodyEl = document.getElementById('booklet-body');
+    const countEl = document.getElementById('booklet-pinned-count');
+    const hintEl = document.getElementById('booklet-pin-hint');
+
+    const qid = state.activeQuestionId;
+    const pinnedSet = new Set(getPinnedIdsForQuestion(qid));
+    if (countEl) countEl.textContent = String(pinnedSet.size);
+    if (hintEl) {
+      hintEl.textContent = qid
+        ? 'Check any formula to pin it to the current question.'
+        : 'Select a question to pin formulae to it.';
+    }
+
+    if (!booklet) {
+      if (titleEl) titleEl.textContent = 'IB Data Booklet';
+      if (subEl) subEl.textContent = 'No data booklet configured for this class';
+      if (bodyEl) bodyEl.innerHTML = '<div class="rail-empty">No data booklet available for this subject.</div>';
+      return;
+    }
+
+    if (titleEl) titleEl.textContent = booklet.title;
+    if (subEl) subEl.textContent = booklet.subtitle;
+
+    const query = state.bookletSearch.trim().toLowerCase();
+    const pinnedOnly = state.bookletPinnedOnly;
+
+    const sectionsHtml = (booklet.sections || [])
+      .map((sec) => {
+        const items = (sec.items || []).filter((it) => {
+          if (pinnedOnly && !pinnedSet.has(it.id)) return false;
+          if (!query) return true;
+          return (
+            sec.title.toLowerCase().includes(query) ||
+            it.label.toLowerCase().includes(query) ||
+            it.formula.toLowerCase().includes(query)
+          );
+        });
+        if (!items.length) return '';
+        const itemsHtml = items
+          .map((it) => {
+            const isPinned = pinnedSet.has(it.id);
+            return `
+              <div class="booklet-item ${isPinned ? 'pinned' : ''}">
+                <label class="booklet-pin-label" title="${isPinned ? 'Unpin from current question' : 'Pin to current question'}">
+                  <input type="checkbox" class="booklet-pin-cb" data-pin-id="${M.escapeHtml(it.id)}" ${isPinned ? 'checked' : ''} ${qid ? '' : 'disabled'} />
+                </label>
+                <div class="booklet-item-body">
+                  <div class="booklet-item-head">
+                    <span class="booklet-item-name">${M.escapeHtml(it.label)}</span>
+                    ${it.note ? `<span class="booklet-hl-badge">${M.escapeHtml(it.note)}</span>` : ''}
+                  </div>
+                  <div class="booklet-item-formula">${M.formatRichText(it.formula)}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <details class="booklet-section" open>
+            <summary>
+              <span>${M.escapeHtml(sec.title)}</span>
+              <span class="booklet-section-count">${items.length}</span>
+            </summary>
+            <div class="booklet-items">${itemsHtml}</div>
+          </details>
+        `;
+      })
+      .filter(Boolean)
+      .join('');
+
+    bodyEl.innerHTML = sectionsHtml || '<div class="rail-empty">No matching formulae found.</div>';
+    bodyEl.querySelectorAll('.booklet-pin-cb').forEach((cb) => {
+      cb.addEventListener('change', () => togglePinFormula(state.activeQuestionId, cb.dataset.pinId));
+    });
+  }
+
   function bindStageInteractions(stage) {
+    bindPinnedBoxInteractions(stage);
     // Scratchpads
     stage.querySelectorAll('.student-scratchpad').forEach((ta) => {
       ta.addEventListener('input', () => saveScratchpad(ta.dataset.padKey, ta.value));
@@ -1829,6 +2040,28 @@
     document.getElementById('btn-toggle-solved').addEventListener('click', toggleSolved);
     document.getElementById('btn-random-top').addEventListener('click', openRandomQuestion);
 
+    // Data Booklet drawer
+    const bookletBtn = document.getElementById('btn-data-booklet');
+    if (bookletBtn) bookletBtn.addEventListener('click', () => setBookletOpen(!state.bookletOpen));
+    const bookletClose = document.getElementById('booklet-close');
+    if (bookletClose) bookletClose.addEventListener('click', () => setBookletOpen(false));
+    const bookletSearch = document.getElementById('booklet-search');
+    if (bookletSearch) {
+      bookletSearch.addEventListener('input', (e) => {
+        state.bookletSearch = e.target.value;
+        renderBookletDrawer();
+      });
+    }
+    const bookletPinnedBtn = document.getElementById('booklet-pinned-only');
+    if (bookletPinnedBtn) {
+      bookletPinnedBtn.addEventListener('click', () => {
+        state.bookletPinnedOnly = !state.bookletPinnedOnly;
+        bookletPinnedBtn.classList.toggle('active', state.bookletPinnedOnly);
+        bookletPinnedBtn.setAttribute('aria-pressed', state.bookletPinnedOnly ? 'true' : 'false');
+        renderBookletDrawer();
+      });
+    }
+
     // Lightbox close
     const lb = document.getElementById('lightbox');
     function closeLb() {
@@ -1843,6 +2076,15 @@
       if (e.key === 'Escape') {
         closeLb();
         setTopicPickerOpen(false);
+        setBookletOpen(false);
+      } else if (
+        (e.key === 'b' || e.key === 'B') &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')
+      ) {
+        setBookletOpen(!state.bookletOpen);
       }
     });
   }
