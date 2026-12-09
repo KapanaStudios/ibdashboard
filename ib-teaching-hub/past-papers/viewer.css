@@ -1090,6 +1090,115 @@ button { font-family: inherit; cursor: pointer; }
 }
 .math-sub { vertical-align: -0.22em; }
 .math-delim { font-size: 1.25em; vertical-align: middle; }
+.math-delim-tall {
+  font-size: 1.75em;
+  line-height: 1;
+  font-weight: 300;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  transform: scaleY(1.25);
+  margin: 0 1px;
+}
+.math-brace-tall { transform: scaleY(1.45); margin-right: 3px; }
+.math-bb { font-style: normal; font-weight: 700; }
+.math-bold { font-weight: 700; }
+.math-italic-text { font-style: italic; font-family: var(--font-sans); font-size: 0.92em; }
+.math-root-idx { font-size: 0.68em; vertical-align: 0.65em; margin-right: 1px; }
+
+/* Math accents & overlines */
+.math-accent {
+  position: relative;
+  display: inline-block;
+}
+.math-accent::before {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.58em;
+  text-align: center;
+  font-size: 0.72em;
+  line-height: 1;
+  font-style: normal;
+  pointer-events: none;
+}
+.math-vec::before { content: "→"; }
+.math-hat::before { content: "^"; top: -0.52em; }
+.math-widehat::before { content: "^"; top: -0.52em; transform: scaleX(1.8); }
+.math-dot::before { content: "˙"; top: -0.45em; font-size: 0.9em; }
+.math-ddot::before { content: "¨"; top: -0.45em; font-size: 0.85em; }
+.math-tilde::before { content: "~"; top: -0.48em; }
+.math-bar {
+  border-top: 1.3px solid currentColor;
+  padding-top: 1px;
+}
+.math-overrightarrow {
+  position: relative;
+  display: inline-block;
+  border-top: 1.3px solid currentColor;
+  padding-top: 1px;
+  padding-right: 5px;
+}
+.math-overrightarrow::after {
+  content: "▸";
+  position: absolute;
+  right: -2px;
+  top: -0.62em;
+  font-size: 0.62em;
+  line-height: 1;
+}
+
+/* Binomial coefficient */
+.math-binom {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+.math-binom-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  padding: 0 2px;
+}
+.math-binom-top, .math-binom-bot {
+  font-size: 0.85em;
+  padding: 1px 2px;
+}
+
+/* Matrices, cases & aligned environments */
+.math-matrix-wrap, .math-cases-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+}
+.math-matrix, .math-cases, .math-aligned {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+.math-matrix-row {
+  display: table-row;
+}
+.math-matrix-cell {
+  display: table-cell;
+  padding: 2px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+.math-cases .math-matrix-cell {
+  text-align: left;
+  padding: 2px 8px 2px 2px;
+}
+.math-aligned .math-matrix-cell {
+  text-align: left;
+  padding: 2px 4px;
+}
+.math-aligned .math-matrix-cell:first-child {
+  text-align: right;
+}
 .inline-code {
   font-family: var(--font-mono);
   font-size: 0.88em;

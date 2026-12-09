@@ -26,19 +26,50 @@
     '\\rightarrow': '→',
     '\\leftarrow': '←',
     '\\leftrightarrow': '↔',
+    '\\Rightleftharpoons': '⇌',
     '\\rightleftharpoons': '⇌',
     '\\Rightarrow': '⇒',
     '\\implies': '⇒',
     '\\dots': '…',
     '\\ldots': '…',
+    '\\cdots': '⋯',
+    '\\vdots': '⋮',
+    '\\ddots': '⋱',
     '\\lfloor': '⌊',
     '\\rfloor': '⌋',
+    '\\lceil': '⌈',
+    '\\rceil': '⌉',
+    '\\langle': '⟨',
+    '\\rangle': '⟩',
     '\\Leftarrow': '⇐',
     '\\Leftrightarrow': '⇔',
+    '\\iff': '⇔',
+    '\\mapsto': '↦',
     '\\uparrow': '↑',
     '\\downarrow': '↓',
     '\\perp': '⊥',
     '\\parallel': '∥',
+    '\\mid': '∣',
+    '\\in': '∈',
+    '\\notin': '∉',
+    '\\subset': '⊂',
+    '\\subseteq': '⊆',
+    '\\supset': '⊃',
+    '\\supseteq': '⊇',
+    '\\cup': '∪',
+    '\\cap': '∩',
+    '\\emptyset': '∅',
+    '\\varnothing': '∅',
+    '\\forall': '∀',
+    '\\exists': '∃',
+    '\\therefore': '∴',
+    '\\because': '∵',
+    '\\gtrsim': '≳',
+    '\\lesssim': '≲',
+    '\\oplus': '⊕',
+    '\\ominus': '⊖',
+    '\\prime': '′',
+    '\\ell': 'ℓ',
     '\\angle': '∠',
     '\\odot': '☉',
     '\\hbar': 'ℏ',
@@ -89,13 +120,29 @@
     '\\ ': '\u00A0',
     '\\quad': '\u2003',
     '\\qquad': '\u2003\u2003',
-    '\\%': '%'
+    '\\%': '%',
+    '\\$': '$',
+    '\\{': '{',
+    '\\}': '}',
+    '\\|': '‖'
+  };
+
+  const BLACKBOARD_BOLD = {
+    R: 'ℝ',
+    N: 'ℕ',
+    Z: 'ℤ',
+    Q: 'ℚ',
+    C: 'ℂ',
+    P: 'ℙ',
+    E: '𝔼',
+    H: 'ℍ'
   };
 
   const MATH_FUNCTIONS = new Set([
     '\\ln', '\\log', '\\exp', '\\sin', '\\cos', '\\tan', '\\csc', '\\sec', '\\cot',
     '\\arcsin', '\\arccos', '\\arctan', '\\sinh', '\\cosh', '\\tanh', '\\lim',
-    '\\max', '\\min', '\\det', '\\deg'
+    '\\max', '\\min', '\\det', '\\deg', '\\arg', '\\cis', '\\Re', '\\Im', '\\Pr',
+    '\\gcd', '\\lcm', '\\mod', '\\Var', '\\Cov'
   ]);
 
   // Known upright words if typed bare in math mode (everything else like RT, mx, mv italicizes per-variable)
@@ -141,7 +188,166 @@
     return { content: src[idx], next: idx + 1 };
   }
 
+  function cleanTextContent(str) {
+    return str.replace(/\\([%${}_&])/g, '$1');
+  }
+
+  function findMatchingEnd(src, startIdx, envName) {
+    const beginTag = `\\begin{${envName}}`;
+    const endTag = `\\end{${envName}}`;
+    let depth = 1;
+    let i = startIdx;
+    while (i < src.length) {
+      if (src.startsWith(beginTag, i)) {
+        depth++;
+        i += beginTag.length;
+      } else if (src.startsWith(endTag, i)) {
+        depth--;
+        if (depth === 0) {
+          return { body: src.slice(startIdx, i), next: i + endTag.length };
+        }
+        i += endTag.length;
+      } else {
+        i++;
+      }
+    }
+    return { body: src.slice(startIdx), next: src.length };
+  }
+
+  function splitEnvRows(body) {
+    const rows = [];
+    let currentRow = [];
+    let start = 0;
+    let braceDepth = 0;
+    let envDepth = 0;
+    let i = 0;
+    while (i < body.length) {
+      if (body.startsWith('\\begin{', i)) {
+        envDepth++;
+        i += 7;
+        continue;
+      }
+      if (body.startsWith('\\end{', i)) {
+        if (envDepth > 0) envDepth--;
+        i += 5;
+        continue;
+      }
+      if (body[i] === '\\' && i + 1 < body.length) {
+        if (body[i + 1] === '\\' && braceDepth === 0 && envDepth === 0) {
+          currentRow.push(body.slice(start, i).trim());
+          rows.push(currentRow);
+          currentRow = [];
+          i += 2;
+          // Skip optional spacing like \\[4pt]
+          if (body[i] === '[') {
+            const close = body.indexOf(']', i);
+            if (close !== -1) i = close + 1;
+          }
+          start = i;
+          continue;
+        }
+        i += 2;
+        continue;
+      }
+      if (body[i] === '{') braceDepth++;
+      else if (body[i] === '}' && braceDepth > 0) braceDepth--;
+      else if (body[i] === '&' && braceDepth === 0 && envDepth === 0) {
+        currentRow.push(body.slice(start, i).trim());
+        start = i + 1;
+      }
+      i++;
+    }
+    const tail = body.slice(start).trim();
+    if (tail !== '' || currentRow.length > 0) {
+      currentRow.push(tail);
+      rows.push(currentRow);
+    }
+    return rows;
+  }
+
+  function splitTopLevelChoose(expr) {
+    let braceDepth = 0;
+    let envDepth = 0;
+    for (let i = 0; i < expr.length; i++) {
+      if (expr.startsWith('\\begin{', i)) {
+        envDepth++;
+        i += 6;
+        continue;
+      }
+      if (expr.startsWith('\\end{', i)) {
+        if (envDepth > 0) envDepth--;
+        i += 4;
+        continue;
+      }
+      if (expr[i] === '{') {
+        braceDepth++;
+        continue;
+      }
+      if (expr[i] === '}' && braceDepth > 0) {
+        braceDepth--;
+        continue;
+      }
+      if (
+        braceDepth === 0 &&
+        envDepth === 0 &&
+        expr.startsWith('\\choose', i) &&
+        (i + 7 >= expr.length || !/[a-zA-Z]/.test(expr[i + 7]))
+      ) {
+        return { top: expr.slice(0, i).trim(), bot: expr.slice(i + 7).trim() };
+      }
+      if (expr[i] === '\\' && i + 1 < expr.length) {
+        i++;
+      }
+    }
+    return null;
+  }
+
+  function renderBinom(topExpr, botExpr) {
+    return `<span class="math-binom"><span class="math-delim-tall">(</span><span class="math-binom-stack"><span class="math-binom-top">${renderExpr(topExpr)}</span><span class="math-binom-bot">${renderExpr(botExpr)}</span></span><span class="math-delim-tall">)</span></span>`;
+  }
+
+  const MATRIX_DELIMS = {
+    pmatrix: ['(', ')'],
+    bmatrix: ['[', ']'],
+    vmatrix: ['|', '|'],
+    Bmatrix: ['{', '}'],
+    Vmatrix: ['‖', '‖'],
+    matrix: ['', ''],
+    array: ['', '']
+  };
+
+  function renderEnvironment(envName, body) {
+    let cleanBody = body;
+    if (envName === 'array') {
+      const spec = readGroup(cleanBody, 0);
+      cleanBody = cleanBody.slice(spec.next);
+    }
+    const rows = splitEnvRows(cleanBody);
+    const rowsHtml = rows
+      .map((cells) => `<span class="math-matrix-row">${cells.map((c) => `<span class="math-matrix-cell">${renderExpr(c)}</span>`).join('')}</span>`)
+      .join('');
+
+    if (envName === 'cases') {
+      return `<span class="math-cases-wrap"><span class="math-delim-tall math-brace-tall">{</span><span class="math-cases">${rowsHtml}</span></span>`;
+    }
+    if (envName === 'aligned' || envName === 'align' || envName === 'align*') {
+      return `<span class="math-aligned">${rowsHtml}</span>`;
+    }
+    const delims = MATRIX_DELIMS[envName];
+    if (delims) {
+      const left = delims[0] ? `<span class="math-delim-tall">${escapeHtml(delims[0])}</span>` : '';
+      const right = delims[1] ? `<span class="math-delim-tall">${escapeHtml(delims[1])}</span>` : '';
+      return `<span class="math-matrix-wrap">${left}<span class="math-matrix">${rowsHtml}</span>${right}</span>`;
+    }
+    return `<span class="math-matrix">${rowsHtml}</span>`;
+  }
+
   function renderExpr(expr) {
+    const chooseSplit = splitTopLevelChoose(expr);
+    if (chooseSplit) {
+      return renderBinom(chooseSplit.top, chooseSplit.bot);
+    }
+
     let out = '';
     let i = 0;
     const len = expr.length;
@@ -159,11 +365,22 @@
         const fullCmd = cmdMatch[0];
         i += fullCmd.length;
 
-        if (fullCmd === '\\frac' || fullCmd === '\\dfrac' || fullCmd === '\\tfrac') {
+        if (fullCmd === '\\begin') {
+          const envGrp = readGroup(expr, i);
+          const envName = envGrp.content.trim();
+          const match = findMatchingEnd(expr, envGrp.next, envName);
+          i = match.next;
+          out += renderEnvironment(envName, match.body);
+        } else if (fullCmd === '\\frac' || fullCmd === '\\dfrac' || fullCmd === '\\tfrac') {
           const num = readGroup(expr, i);
           const den = readGroup(expr, num.next);
           i = den.next;
           out += `<span class="math-frac"><span class="math-num">${renderExpr(num.content)}</span><span class="math-den">${renderExpr(den.content)}</span></span>`;
+        } else if (fullCmd === '\\binom' || fullCmd === '\\dbinom' || fullCmd === '\\tbinom') {
+          const top = readGroup(expr, i);
+          const bot = readGroup(expr, top.next);
+          i = bot.next;
+          out += renderBinom(top.content, bot.content);
         } else if (fullCmd === '\\sqrt') {
           let rootIdx = '';
           if (expr[i] === '[') {
@@ -177,11 +394,31 @@
           i = inner.next;
           const idxHtml = rootIdx ? `<sup class="math-root-idx">${escapeHtml(rootIdx)}</sup>` : '';
           out += `<span class="math-sqrt">${idxHtml}<span class="math-rad">√</span><span class="math-radicand">${renderExpr(inner.content)}</span></span>`;
-        } else if (fullCmd === '\\text' || fullCmd === '\\mathrm' || fullCmd === '\\unit' || fullCmd === '\\operatorname') {
+        } else if (fullCmd === '\\mathbb') {
           const grp = readGroup(expr, i);
           i = grp.next;
-          const cleaned = grp.content.replace(/\\%/g, '%');
-          out += `<span class="math-text">${escapeHtml(cleaned)}</span>`;
+          const chars = grp.content.trim();
+          let bb = '';
+          for (let k = 0; k < chars.length; k++) {
+            bb += BLACKBOARD_BOLD[chars[k]] ?? escapeHtml(chars[k]);
+          }
+          out += `<span class="math-bb">${bb}</span>`;
+        } else if (fullCmd === '\\text' || fullCmd === '\\mathrm' || fullCmd === '\\unit' || fullCmd === '\\operatorname' || fullCmd === '\\textsf') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<span class="math-text">${escapeHtml(cleanTextContent(grp.content))}</span>`;
+        } else if (fullCmd === '\\textbf') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<strong class="math-bold math-text">${escapeHtml(cleanTextContent(grp.content))}</strong>`;
+        } else if (fullCmd === '\\textit') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<em class="math-italic-text">${escapeHtml(cleanTextContent(grp.content))}</em>`;
+        } else if (fullCmd === '\\texttt') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<code class="inline-code">${escapeHtml(cleanTextContent(grp.content))}</code>`;
         } else if (fullCmd === '\\mathbf' || fullCmd === '\\boldsymbol') {
           const grp = readGroup(expr, i);
           i = grp.next;
@@ -190,6 +427,10 @@
           const grp = readGroup(expr, i);
           i = grp.next;
           out += `<span class="math-accent math-vec">${renderExpr(grp.content)}</span>`;
+        } else if (fullCmd === '\\overrightarrow') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<span class="math-overrightarrow">${renderExpr(grp.content)}</span>`;
         } else if (fullCmd === '\\bar' || fullCmd === '\\overline') {
           const grp = readGroup(expr, i);
           i = grp.next;
@@ -198,6 +439,22 @@
           const grp = readGroup(expr, i);
           i = grp.next;
           out += `<span class="math-accent math-hat">${renderExpr(grp.content)}</span>`;
+        } else if (fullCmd === '\\widehat') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<span class="math-accent math-widehat">${renderExpr(grp.content)}</span>`;
+        } else if (fullCmd === '\\dot') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<span class="math-accent math-dot">${renderExpr(grp.content)}</span>`;
+        } else if (fullCmd === '\\ddot') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<span class="math-accent math-ddot">${renderExpr(grp.content)}</span>`;
+        } else if (fullCmd === '\\tilde' || fullCmd === '\\widetilde') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<span class="math-accent math-tilde">${renderExpr(grp.content)}</span>`;
         } else if (fullCmd === '\\displaystyle' || fullCmd === '\\textstyle') {
           continue;
         } else if (fullCmd === '\\left' || fullCmd === '\\right') {
@@ -286,7 +543,11 @@
   }
 
   function renderBlock(latex) {
-    return `<div class="math-block">${renderExpr(latex)}</div>`;
+    let cleaned = String(latex ?? '').trim();
+    if (cleaned.startsWith('$$') && cleaned.endsWith('$$') && cleaned.length >= 4 && cleaned.indexOf('$$', 2) === cleaned.length - 2) {
+      cleaned = cleaned.slice(2, -2).trim();
+    }
+    return `<div class="math-block">${renderExpr(cleaned)}</div>`;
   }
 
   /**
@@ -296,23 +557,23 @@
   function formatRichText(text) {
     if (!text) return '';
     const tokens = [];
-    let s = String(text);
+    let s = String(text).replace(/\\\$/g, '@@ESC_DOLLAR@@');
 
     // Extract display math $$...$$
     s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
       const id = `@@MATH_${tokens.length}@@`;
-      tokens.push(renderBlock(expr.trim()));
+      tokens.push(renderBlock(expr.replace(/@@ESC_DOLLAR@@/g, '\\$').trim()));
       return id;
     });
 
     // Extract inline math $...$
     s = s.replace(/\$([^$\n]+?)\$/g, (_, expr) => {
       const id = `@@MATH_${tokens.length}@@`;
-      tokens.push(renderInline(expr.trim()));
+      tokens.push(renderInline(expr.replace(/@@ESC_DOLLAR@@/g, '\\$').trim()));
       return id;
     });
 
-    s = escapeHtml(s);
+    s = escapeHtml(s).replace(/@@ESC_DOLLAR@@/g, '$');
 
     // Bold **...** and inline code `...`
     s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
