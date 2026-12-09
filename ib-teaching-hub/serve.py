@@ -363,6 +363,8 @@ def pick_deterministic_daily(date_str: str, slug: str, questions: List[Dict[str,
     eligible = primary if primary else questions
     unsolved = [q for q in eligible if q["id"] not in solved_map]
     pool = unsolved if unsolved else eligible
+    if slug == "physics":
+        pool = [q for q in pool if q.get("parts")] or pool
 
     structured_pool = [q for q in pool if q.get("questionType", "structured") != "mcq"]
     mcq_pool = [q for q in pool if q.get("questionType") == "mcq"]
@@ -1151,6 +1153,9 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             unsolved = [q for q in pool if q["id"] not in (solved_root.get(q["classSlug"]) or {})]
             if unsolved:
                 pool = unsolved
+
+            if req_class == "physics":
+                pool = [q for q in pool if q.get("parts")] or pool
 
             picked = random.choice(pool)
             self._send_json(

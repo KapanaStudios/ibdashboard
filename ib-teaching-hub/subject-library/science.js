@@ -184,13 +184,14 @@
       });
 
       if (topic.pastPaperTopic) {
+        const structuredLabel = slug === 'physics' ? 'Structured (1B and 2)' : 'Paper 2';
         const pt = topic.pastPaperTopic;
         const dc = pt.difficultyCounts || {};
         const tc = pt.typeCounts || {};
         const solvedInTopic = (pt.questions || []).filter((q) => solvedMap[q.id]).length;
 
         const breakdownParts = [
-          tc.structured ? `${tc.structured} Paper 2` : '',
+          tc.structured ? `${tc.structured} ${structuredLabel}` : '',
           tc.mcq ? `${tc.mcq} Paper 1 (MCQ)` : '',
           `${pt.totalMarks} marks`
         ].filter(Boolean);
@@ -204,7 +205,7 @@
         const hasBoth = tc.structured > 0 && tc.mcq > 0;
         const actionLinks = hasBoth
           ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=structured">Paper 2 (${tc.structured})</a>
+              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=structured">${structuredLabel} (${tc.structured})</a>
               <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=mcq">Paper 1 MCQ (${tc.mcq})</a>
             </div>`
           : `<a class="launch-btn pp-btn" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}">Practice ${esc(pt.topicCode)} Past Papers ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</a>`;
@@ -216,7 +217,7 @@
               <span class="badge ok">${solvedInTopic} / ${pt.questionCount} solved</span>
             </div>
             <h3>${esc(pt.topicTitle)} — Exam Questions</h3>
-            <p>Step-by-step practice with revealable solutions and markscheme notes.</p>
+            <p>${slug === 'physics' ? 'Worked practice and links to source exam questions.' : 'Step-by-step practice with revealable solutions and markscheme notes.'}</p>
             <div class="meta-row">
               <span>${esc(breakdownParts.join(' · '))}</span>
             </div>

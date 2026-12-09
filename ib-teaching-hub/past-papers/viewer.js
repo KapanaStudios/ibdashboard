@@ -1585,7 +1585,7 @@
     } else {
       wrap.innerHTML = `
         <button type="button" class="f-pill" data-type="all">All Papers</button>
-        <button type="button" class="f-pill" data-type="structured">Paper 2</button>
+        <button type="button" class="f-pill" data-type="structured">${state.classSlug === 'physics' ? 'Structured (1B &amp; 2)' : 'Paper 2'}</button>
         <button type="button" class="f-pill" data-type="mcq">Paper 1 (MCQ)</button>
       `;
       wrap.querySelectorAll('.f-pill').forEach((btn) => {
@@ -1891,7 +1891,8 @@
 
     const subjectLibrary = slug === 'computer-science' || slug === 'math-ai';
     const paperLibraryLink = document.getElementById('paper-library-link');
-    paperLibraryLink.href = subjectLibrary ? backLink.href : '/past-papers/pdf-library/index.html';
+    paperLibraryLink.href = slug === 'physics' ? '/physics/#source-papers'
+      : subjectLibrary ? backLink.href : '/past-papers/pdf-library/index.html';
     paperLibraryLink.innerHTML = `${I ? I.svg('file-text', 'ib-icon-sm') : ''} ${subjectLibrary ? 'Papers' : 'PDFs'}`;
     const hasRatedQuestions = state.questions.some((q) => ['easy', 'medium', 'hard'].includes(q.difficulty));
     document.getElementById('filter-diff').style.display = subjectLibrary && !hasRatedQuestions ? 'none' : '';

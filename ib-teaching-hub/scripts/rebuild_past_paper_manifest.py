@@ -10,14 +10,16 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+from urllib.parse import urlsplit
 
 HUB_ROOT = Path(__file__).resolve().parent.parent
 CLASSES_CONFIG = HUB_ROOT / "classes.json"
 
-VALID_DIFFICULTIES = {"easy", "medium", "hard", "sl", "hl"}
+VALID_DIFFICULTIES = {"easy", "medium", "hard", "sl", "hl", "unrated"}
 VALID_QUESTION_TYPES = {"structured", "mcq"}
 VALID_PAPERS = {"paper1", "paper2", "paper3", "topic"}
 VALID_SECTIONS = {"past-paper", "topic-practice"}
@@ -34,6 +36,8 @@ def infer_question_type(q: Dict[str, Any]) -> str:
 
 def infer_paper(q: Dict[str, Any], pack: Dict[str, Any]) -> str:
     raw = str(q.get("paper") or pack.get("paper") or "").strip().lower()
+    if q.get("pdfUrl") and raw in {"1", "1a", "1b", "2", "3"}:
+        return f"paper{raw[0]}"
     if raw in VALID_PAPERS:
         return raw
     if infer_question_type(q) == "mcq":
@@ -113,6 +117,16 @@ def validate_pack(pack_path: Path, class_root: Path) -> Tuple[Dict[str, Any], Li
         validate_media_list(q.get("media"), class_root, f"{qloc} ({qid})", errors)
 
         parts = q.get("parts", [])
+        if parts == [] and isinstance(q.get("pdfUrl"), str):
+            url = urlsplit(q["pdfUrl"])
+            if (
+                url.scheme == "https"
+                and url.netloc == "ibdocs.re"
+                and url.path.startswith("/p/")
+                and url.path.lower().endswith(".pdf")
+                and re.fullmatch(r"page=[1-9]\d*", url.fragment)
+            ):
+                continue
         if not isinstance(parts, list) or not parts:
             errors.append(f"{qloc} ({qid}): must have at least one part")
             continue
