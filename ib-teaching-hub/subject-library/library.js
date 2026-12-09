@@ -1,15 +1,44 @@
 window.SubjectLibrary = (() => {
+  const I = window.IBIcons;
   const slug = document.body.dataset.subject;
   const themeButton = document.getElementById('btn-theme');
   const summary = document.getElementById('pp-banner-sub');
   const randomButton = document.getElementById('btn-rand-all');
+
+  // Hydrate clean subject icon next to page h1
+  const h1 = document.querySelector('.subject-header h1');
+  if (h1 && I && !h1.parentElement.classList.contains('subject-title-row')) {
+    const row = document.createElement('div');
+    row.className = 'subject-title-row';
+    h1.parentNode.insertBefore(row, h1);
+    row.innerHTML = I.subject(slug);
+    row.appendChild(h1);
+  }
+
+  // Hydrate breadcrumb back link icon
+  const backLink = document.querySelector('.hub-back');
+  if (backLink && I) {
+    backLink.className = 'hub-back';
+    backLink.innerHTML = `${I.svg('arrow-left', 'ib-icon-sm')} IB Teaching Hub`;
+  }
+
+  // Hydrate random button icon
+  if (randomButton && I) {
+    randomButton.innerHTML = `${I.svg('shuffle', 'ib-icon-sm')} Random Question`;
+  }
 
   let theme = localStorage.getItem('ib-hub-theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
   function applyTheme() {
     document.documentElement.dataset.theme = theme;
-    themeButton.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    if (I) {
+      themeButton.innerHTML = theme === 'dark'
+        ? `${I.svg('sun', 'ib-icon-sm')} Light`
+        : `${I.svg('moon', 'ib-icon-sm')} Dark`;
+    } else {
+      themeButton.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    }
   }
 
   applyTheme();
@@ -55,7 +84,7 @@ window.SubjectLibrary = (() => {
       const { pastPaperCount, pastPaperMarks, solvedPastPaperCount } = subject;
       summary.textContent = pastPaperCount
         ? `${pastPaperCount} questions · ${pastPaperMarks} marks · ${solvedPastPaperCount} / ${pastPaperCount} solved`
-        : 'No practice questions are available yet.';
+        : 'No practice questions available yet.';
       randomButton.disabled = !pastPaperCount;
       const topics = new Map(subject.topics.map((topic) => [topic.topicCode, topic]));
       document.querySelectorAll('[data-specimen-topic]').forEach((card) => {

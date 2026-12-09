@@ -3,166 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IB Teaching Hub — All Classes & Daily Past Papers</title>
+  <title>IB Teaching Hub — Classes &amp; Daily Past Papers</title>
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <script src="/shared/icons.js"></script>
   <style>
-    :root {
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --surface-alt: #f0f2f8;
-      --border: #dde2ee;
-      --border-strong: #c5cde0;
-      --text: #111827;
-      --muted: #4b5563;
-      --subtle: #6b7280;
-      --accent: #2563eb;
-      --accent-bg: #eff6ff;
-      --accent-border: #bfdbfe;
-      --hl: #059669;
-      --hl-bg: #ecfdf5;
-      --hl-border: #a7f3d0;
-      --warn: #d97706;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --solid: #7c3aed;
-      --solid-bg: #f5f3ff;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --shadow-hover: 0 10px 28px rgba(15, 23, 42, 0.10);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1a2234;
-      --border: #263147;
-      --border-strong: #374563;
-      --text: #f3f4f6;
-      --muted: #cbd5e1;
-      --subtle: #94a3b8;
-      --accent: #60a5fa;
-      --accent-bg: rgba(37, 99, 235, 0.16);
-      --accent-border: rgba(96, 165, 250, 0.35);
-      --hl: #34d399;
-      --hl-bg: rgba(5, 150, 105, 0.16);
-      --hl-border: rgba(52, 211, 153, 0.35);
-      --warn: #fbbf24;
-      --warn-bg: rgba(217, 119, 6, 0.16);
-      --warn-border: rgba(251, 191, 36, 0.35);
-      --danger: #f87171;
-      --danger-bg: rgba(220, 38, 38, 0.16);
-      --solid: #a78bfa;
-      --solid-bg: rgba(124, 58, 237, 0.16);
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-      --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.50);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
     .wrap {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 34px 24px 72px;
+      padding: 36px 24px 72px;
     }
 
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 18px;
+      align-items: flex-end;
+      gap: 20px;
       flex-wrap: wrap;
       padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-
     .brand-kicker {
-      font-size: 11.5px;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
+      color: var(--subtle);
+      margin-bottom: 6px;
     }
-
     h1 {
       margin: 0 0 6px;
+      font-family: var(--font-serif);
       font-size: 32px;
-      letter-spacing: -0.025em;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       line-height: 1.15;
     }
-
     .sub {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 580px;
     }
-
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
-    .theme-btn {
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 7px 13px;
-      border-radius: 9px;
+      border-radius: var(--radius-ctrl);
       cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
     }
-    .theme-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
-
-    .address-pill {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 9px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
     }
 
-    /* Aggregate Stats Bar */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .stat-card {
+    /* Compact Metric Strip */
+    .stats-strip {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: var(--radius-card);
       box-shadow: var(--shadow);
+      padding: 14px 22px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
     }
     .stat-val {
-      font-size: 24px;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-val .stat-denom {
+      font-weight: 400;
+      color: var(--subtle);
+      font-size: 15px;
+    }
+    .stat-val.streak-val {
+      color: var(--ok);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .stat-lbl {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
       color: var(--subtle);
-      margin-top: 4px;
+    }
+    .stat-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+    }
+    @media (max-width: 720px) {
+      .stat-sep { display: none; }
+      .stats-strip { justify-content: flex-start; gap: 14px 24px; }
     }
 
     /* Section Headings */
@@ -171,17 +132,23 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin: 28px 0 14px;
+      margin: 34px 0 14px;
       flex-wrap: wrap;
+    }
+    .section-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
     .section-title {
       margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
     .section-note {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--subtle);
     }
 
@@ -189,7 +156,7 @@
     .daily-hub-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
-      gap: 18px;
+      gap: 20px;
       align-items: start;
     }
     @media (max-width: 900px) {
@@ -199,14 +166,14 @@
     .daily-panel, .calendar-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-card);
       padding: 20px 22px;
       box-shadow: var(--shadow);
     }
 
     .panel-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
@@ -214,46 +181,50 @@
     }
     .panel-title {
       margin: 0;
-      font-size: 17px;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
     }
-    .day-status-pill {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--warn-bg);
-      color: var(--warn);
-      border: 1px solid var(--warn-border);
+    .panel-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--subtle);
+      margin-top: 3px;
     }
-    .day-status-pill.checked {
-      background: var(--hl-bg);
-      color: var(--hl);
-      border-color: var(--hl-border);
+    .panel-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .daily-picker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--bg);
       color: var(--muted);
       cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
+      transition: border-color 0.14s, color 0.14s;
     }
     .daily-picker-btn:hover,
     .daily-picker-btn[aria-expanded="true"] {
-      border-color: var(--accent);
+      border-color: var(--border-strong);
       color: var(--text);
     }
     .daily-class-picker {
-      background: var(--surface-alt);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-ctrl);
       padding: 10px 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .daily-picker-pills {
       display: flex;
@@ -263,58 +234,43 @@
     .daily-opt-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      font-family: inherit;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       padding: 5px 10px;
-      border-radius: 999px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
     .daily-opt-pill.active {
-      border-color: var(--cls-accent, var(--accent));
-      color: var(--text);
-      background: var(--bg);
-      box-shadow: inset 0 0 0 1px var(--cls-accent, var(--accent));
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-bg);
+      font-weight: 600;
     }
     .daily-opt-pill:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .daily-rule-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 12px;
-      margin-bottom: 14px;
-    }
-
+    /* Flattened Daily Items (Separated by Hairlines) */
     .daily-cards-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
     }
-
     .daily-class-card {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--cls-accent, var(--accent));
-      border-radius: 12px;
-      padding: 14px 16px;
-      background: var(--bg);
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
-    .daily-class-card.completed {
-      border-color: var(--hl-border);
-      border-left-color: var(--hl);
-      background: var(--hl-bg);
+    .daily-class-card:last-child {
+      padding-bottom: 2px;
     }
     .daily-card-top {
       display: flex;
@@ -324,46 +280,44 @@
       flex-wrap: wrap;
     }
     .daily-cls-name {
-      font-weight: 800;
-      font-size: 15px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
     .daily-q-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
       color: var(--text);
     }
     .daily-q-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--subtle);
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--subtle);
+      margin-top: 3px;
     }
-
-    .diff-badge {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
-      border-radius: 5px;
+    .daily-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
     }
-    .diff-badge.easy { background: var(--hl-bg); color: var(--hl); }
-    .diff-badge.medium { background: var(--warn-bg); color: var(--warn); }
-    .diff-badge.hard { background: var(--danger-bg); color: var(--danger); }
-
     .daily-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       align-items: center;
     }
-
     .btn-sm {
       display: inline-flex;
       align-items: center;
@@ -371,53 +325,69 @@
       gap: 6px;
       text-decoration: none;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--muted);
       cursor: pointer;
-      transition: filter 0.12s, border-color 0.12s;
+      transition: border-color 0.14s, color 0.14s, background 0.14s, filter 0.14s;
     }
-    .btn-sm:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+    .btn-sm:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-alt);
+    }
     .btn-sm.primary {
-      background: var(--cls-accent, var(--accent));
-      color: #fff;
+      background: var(--accent);
+      color: #fffdf9;
       border-color: transparent;
+      font-weight: 600;
     }
-    .btn-sm.primary:hover { filter: brightness(1.08); background: var(--cls-accent, var(--accent)); }
+    [data-theme="dark"] .btn-sm.primary { color: #151412; }
+    .btn-sm.primary:hover {
+      filter: brightness(1.08);
+      background: var(--accent);
+      color: #fffdf9;
+    }
+    [data-theme="dark"] .btn-sm.primary:hover { color: #151412; }
     .btn-sm.done-btn {
-      background: var(--hl);
-      color: #fff;
-      border-color: transparent;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: var(--ok-border);
+      font-weight: 600;
+    }
+    .btn-sm.done-btn:hover {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
     }
 
-    /* Per-class progress bar inside daily card */
-    .prog-bar-wrap {
+    .daily-prog-mini {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 11.5px;
-      font-weight: 600;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--subtle);
     }
     .prog-track {
-      flex: 1;
-      height: 6px;
+      width: 68px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--border);
+      background: var(--surface-alt);
       overflow: hidden;
     }
     .prog-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--cls-accent, var(--hl));
+      background: var(--accent);
       transition: width 0.25s ease;
     }
 
-    /* Calendar */
+    /* Study Calendar */
     .cal-nav {
       display: flex;
       align-items: center;
@@ -426,21 +396,30 @@
       margin-bottom: 12px;
     }
     .cal-month-label {
-      font-size: 15px;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
     .cal-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--muted);
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: var(--radius-ctrl);
       cursor: pointer;
     }
-    .cal-nav-btn:hover { border-color: var(--border-strong); }
+    .cal-nav-btn:hover { border-color: var(--border-strong); color: var(--text); }
 
     .cal-weekdays, .cal-days {
       display: grid;
@@ -449,270 +428,195 @@
     }
     .cal-weekdays span {
       text-align: center;
-      font-size: 11px;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
       color: var(--subtle);
       padding: 4px 0;
       text-transform: uppercase;
     }
     .cal-cell {
       aspect-ratio: 1;
-      border-radius: 9px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 1px;
       cursor: pointer;
-      position: relative;
       padding: 0;
-      transition: border-color 0.12s, transform 0.1s;
+      transition: border-color 0.12s, background 0.12s;
     }
-    .cal-cell:hover:not(.empty) { border-color: var(--accent); transform: translateY(-1px); }
+    .cal-cell:hover:not(.empty) { border-color: var(--border-strong); color: var(--text); }
     .cal-cell.empty {
       background: transparent;
       border-color: transparent;
       cursor: default;
     }
     .cal-cell.today {
-      border: 2px solid var(--accent);
-      background: var(--accent-bg);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
     }
     .cal-cell.checked {
-      background: var(--hl);
-      border-color: var(--hl);
-      color: #fff;
+      background: var(--ok-bg);
+      border-color: transparent;
+      color: var(--ok);
+      font-weight: 600;
     }
     .cal-cell.partial {
       background: var(--warn-bg);
-      border-color: var(--warn);
+      border-color: transparent;
       color: var(--warn);
+      font-weight: 600;
     }
     .cal-cell.selected {
-      box-shadow: 0 0 0 2px var(--text);
+      box-shadow: 0 0 0 1.5px var(--text);
     }
     .cal-mark {
-      font-size: 10px;
+      font-size: 9px;
       line-height: 1;
     }
 
     .cal-legend {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px solid var(--border);
       font-size: 11.5px;
       color: var(--subtle);
     }
     .legend-dot {
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 3px;
-      margin-right: 4px;
+      margin-right: 5px;
       vertical-align: -1px;
     }
 
     .cal-detail {
       margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: var(--radius-ctrl);
+      background: var(--bg);
       border: 1px solid var(--border);
       font-size: 12.5px;
     }
     .cal-detail-head {
-      font-weight: 800;
+      font-weight: 600;
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .cal-detail-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 5px 0;
+      padding: 6px 0;
       border-top: 1px solid var(--border);
     }
     .cal-detail-item a {
-      color: var(--accent);
+      color: var(--text);
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 500;
     }
     .cal-detail-item a:hover { text-decoration: underline; }
 
-    /* Class Cards */
+    /* Class Cards (Decluttered — no nested boxes or pill clouds) */
     .class-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 16px;
     }
     .class-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--cls-accent, var(--accent));
-      border-radius: 16px;
-      padding: 22px 24px;
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       box-shadow: var(--shadow);
       transition: transform 0.14s, box-shadow 0.15s, border-color 0.15s;
     }
     .class-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
-      border-color: var(--cls-accent, var(--accent));
+      border-color: var(--border-strong);
     }
-
     .cls-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .cls-icon-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-    .cls-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--cls-soft, var(--accent-bg));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
+      gap: 11px;
+      min-width: 0;
     }
     .cls-name {
       margin: 0;
-      font-size: 21px;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
       line-height: 1.2;
-    }
-    .cls-code {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--cls-soft, var(--accent-bg));
-      color: var(--cls-accent, var(--accent));
-      white-space: nowrap;
     }
     .cls-tagline {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
+      line-height: 1.48;
     }
 
-    .pills {
+    .cls-prog-block {
       display: flex;
+      flex-direction: column;
       gap: 6px;
-      flex-wrap: wrap;
+      margin-top: 2px;
     }
-    .pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      text-decoration: none;
-    }
-    a.pill:hover {
-      border-color: var(--cls-accent, var(--accent));
-      color: var(--cls-accent, var(--accent));
-    }
-
-    /* Clean organized class card sections */
-    .cls-prog-wrap {
+    .cls-prog-meta {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 700;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--subtle);
     }
     .cls-prog-track {
-      flex: 1;
-      height: 6px;
+      width: 100%;
+      height: 4px;
       border-radius: 999px;
-      background: var(--border);
+      background: var(--surface-alt);
       overflow: hidden;
     }
     .cls-prog-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--cls-accent, var(--accent));
-    }
-
-    .cls-sub-section {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .cls-sub-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--subtle);
-    }
-    .cls-expand-btn {
-      align-self: flex-start;
-      border: none;
-      background: transparent;
-      color: var(--cls-accent, var(--accent));
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 0;
-      cursor: pointer;
-    }
-    .cls-expand-btn:hover { text-decoration: underline; }
-    .cls-topics-drawer {
-      display: none;
-      margin-top: 4px;
-    }
-    .cls-topics-drawer.open {
-      display: flex;
-    }
-
-    .cls-metrics {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--subtle);
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
+      background: var(--accent);
     }
 
     .cls-actions {
       margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
     }
     .open-class-btn {
       flex: 1;
@@ -721,57 +625,84 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      background: var(--cls-accent, var(--accent));
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      background: var(--accent);
+      color: #fffdf9;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: var(--radius-ctrl);
       white-space: nowrap;
+      transition: filter 0.14s;
     }
+    [data-theme="dark"] .open-class-btn { color: #151412; }
     .open-class-btn:hover { filter: brightness(1.08); }
     .open-pp-btn {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       text-decoration: none;
-      background: var(--surface-alt);
-      color: var(--text);
+      background: transparent;
+      color: var(--muted);
       border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      font-weight: 500;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: var(--radius-ctrl);
       white-space: nowrap;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
-    .open-pp-btn:hover { border-color: var(--cls-accent, var(--accent)); color: var(--cls-accent, var(--accent)); }
+    .open-pp-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-alt);
+    }
 
     /* Quick-Jump Lessons */
+    .quick-section[hidden] { display: none; }
     .quick-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
     }
     .quick-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: var(--radius-card);
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.12s, border-color 0.15s;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s, border-color 0.14s;
     }
     .quick-card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent);
+      border-color: var(--border-strong);
+    }
+    .quick-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .quick-subject-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
     }
     .quick-card h3 {
       margin: 0;
-      font-size: 16px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
       line-height: 1.3;
     }
     .quick-card p {
@@ -781,32 +712,20 @@
     }
     .quick-meta {
       margin-top: auto;
-      padding-top: 6px;
-      font-size: 12px;
-      font-weight: 600;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--subtle);
       display: flex;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .grow-box {
-      margin-top: 34px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 18px 20px;
+    .empty-msg {
+      padding: 16px 0;
       font-size: 13.5px;
-      color: var(--muted);
-    }
-    .grow-box strong { color: var(--text); }
-    code {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 0.9em;
-      background: var(--surface-alt);
-      padding: 2px 6px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
+      color: var(--subtle);
     }
   </style>
 </head>
@@ -814,95 +733,114 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="brand-kicker">UNIFIED CLASSROOM PORTAL</div>
+        <div class="brand-kicker">IB Diploma Portal</div>
         <h1 id="hub-title">IB Teaching Hub</h1>
-        <p class="sub" id="hub-subtitle">One home for all your IB classes, interactive slide decks, and daily past paper practice.</p>
+        <p class="sub" id="hub-subtitle">Classes, syllabus topic libraries, and daily past paper practice.</p>
       </div>
       <div class="header-actions">
-        <a href="/past-papers/" class="theme-btn" style="text-decoration:none;">📝 Past Paper Bank</a>
-        <a id="local-pdf-link" href="/past-papers/pdf-library/index.html" class="theme-btn" style="text-decoration:none;">Past Paper PDFs</a>
-        <span class="address-pill" id="hub-addr">http://127.0.0.1:8765/</span>
-        <button type="button" class="theme-btn" id="btn-theme">🌙 Dark</button>
+        <a href="/past-papers/" class="nav-btn" id="nav-bank-link">Past Paper Bank</a>
+        <a id="local-pdf-link" href="/past-papers/pdf-library/index.html" class="nav-btn">Past Paper PDFs</a>
+        <button type="button" class="nav-btn" id="btn-theme">Dark</button>
       </div>
     </header>
 
-    <section class="stats-row" id="stats-row"></section>
+    <section class="stats-strip" id="stats-row" aria-label="Study Summary"></section>
 
     <div class="section-head">
-      <h2 class="section-title">Daily Past Papers &amp; Progress Calendar</h2>
-      <span class="section-note" id="progress-storage-note">100% offline · Saved locally to <code>data/progress.json</code></span>
+      <div class="section-title-wrap">
+        <span class="accent-tick"></span>
+        <h2 class="section-title">Daily Practice &amp; Study Calendar</h2>
+      </div>
+      <span class="section-note" id="progress-storage-note"></span>
     </div>
+
     <section class="daily-hub-grid">
       <div class="daily-panel">
         <div class="panel-head">
-          <h3 class="panel-title" id="daily-heading">Today's Daily Questions</h3>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="daily-picker-btn" id="daily-picker-toggle" aria-expanded="false">⚙ Classes</button>
-            <span class="day-status-pill" id="today-status-pill">Loading...</span>
+          <div>
+            <h3 class="panel-title">Today's Daily Questions</h3>
+            <div class="panel-sub" id="daily-date-sub">Loading...</div>
+          </div>
+          <div class="panel-head-right">
+            <button type="button" class="daily-picker-btn" id="daily-picker-toggle" aria-expanded="false">Classes</button>
+            <span class="badge warn" id="today-status-pill">Loading...</span>
           </div>
         </div>
         <div class="daily-class-picker" id="daily-class-picker" hidden>
           <div class="daily-picker-pills" id="daily-picker-pills"></div>
         </div>
-        <div class="daily-rule-note">
-          <strong>How it works:</strong> Finish today's pinned <strong>Daily Question</strong> for each active class to check off today on the calendar.
-          Want extra practice? Hit <strong>🎲 Random Practice</strong> anytime — random questions still count toward your class progress!
+        <div class="daily-cards-list" id="daily-cards-list">
+          <div class="empty-msg">Loading daily questions...</div>
         </div>
-        <div class="daily-cards-list" id="daily-cards-list">Loading daily questions...</div>
       </div>
 
       <div class="calendar-panel">
-        <div class="panel-head" style="margin-bottom:10px;">
-          <h3 class="panel-title">Study Calendar</h3>
-          <span class="pill" id="cal-streak-pill" style="background:var(--hl-bg);color:var(--hl);border-color:var(--hl-border);">🔥 0-day streak</span>
+        <div class="panel-head" style="margin-bottom:12px;">
+          <div>
+            <h3 class="panel-title">Study Calendar</h3>
+          </div>
+          <span class="badge ok" id="cal-streak-pill">0-day streak</span>
         </div>
         <div class="cal-nav">
-          <button type="button" class="cal-nav-btn" id="cal-prev">← Prev</button>
           <span class="cal-month-label" id="cal-month-label">Month</span>
-          <div style="display:flex;gap:5px;">
+          <div class="cal-nav-group">
+            <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month"></button>
             <button type="button" class="cal-nav-btn" id="cal-today">Today</button>
-            <button type="button" class="cal-nav-btn" id="cal-next">Next →</button>
+            <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month"></button>
           </div>
         </div>
         <div class="cal-weekdays">
-          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
         </div>
         <div class="cal-days" id="cal-days"></div>
         <div class="cal-legend">
-          <span><span class="legend-dot" style="background:var(--hl);"></span>All Dailies Solved</span>
+          <span><span class="legend-dot" style="background:var(--ok);"></span>All Solved</span>
           <span><span class="legend-dot" style="background:var(--warn);"></span>Partial</span>
-          <span><span class="legend-dot" style="border:2px solid var(--accent);background:var(--accent-bg);"></span>Today</span>
+          <span><span class="legend-dot" style="border:1.5px solid var(--accent);"></span>Today</span>
         </div>
         <div class="cal-detail" id="cal-detail">Select a date to view its daily questions.</div>
       </div>
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">Your Classes</h2>
-      <span class="section-note">Select a class to open its topic library &amp; past papers</span>
+      <div class="section-title-wrap">
+        <span class="accent-tick"></span>
+        <h2 class="section-title">Classes</h2>
+      </div>
+      <span class="section-note">Select a subject to open its topic library and past papers</span>
     </div>
-    <section class="class-grid" id="class-grid">Loading classes...</section>
+    <section class="class-grid" id="class-grid">
+      <div class="empty-msg">Loading classes...</div>
+    </section>
 
-    <div class="section-head">
-      <h2 class="section-title">Quick Launch — All Interactive Lessons</h2>
-      <span class="section-note">Jump straight into any slide deck in one click</span>
-    </div>
-    <section class="quick-grid" id="quick-grid"></section>
-
-    <div class="grow-box" id="local-setup-note">
-      <strong>Built to grow with you:</strong> Save just <code>http://127.0.0.1:8765/</code> as your single bookmark.
-      Attach any new Lesson PDF or Past Paper PDF (+ markscheme) in an Antigravity chat — it is parsed into step-by-step LaTeX solutions,
-      stored locally with all its graphs/diagrams, and wired into your Daily Questions and Class Topic Library automatically.
+    <div class="quick-section" id="quick-section" hidden>
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-tick"></span>
+          <h2 class="section-title">Interactive Lessons</h2>
+        </div>
+        <span class="section-note">Jump straight into a presentation deck</span>
+      </div>
+      <section class="quick-grid" id="quick-grid"></section>
     </div>
   </div>
 
   <script>
+    const I = window.IBIcons;
+
+    // Hydrate static UI icons
+    document.getElementById('nav-bank-link').innerHTML = `${I.svg('book')} Past Paper Bank`;
+    const localPdfEl = document.getElementById('local-pdf-link');
+    localPdfEl.innerHTML = `${I.svg('file-text')} PDFs`;
+    document.getElementById('daily-picker-toggle').innerHTML = `${I.svg('sliders', 'ib-icon-sm')} Classes`;
+    document.getElementById('cal-prev').innerHTML = I.svg('chevron-left', 'ib-icon-sm');
+    document.getElementById('cal-next').innerHTML = I.svg('chevron-right', 'ib-icon-sm');
+
     const localHub = ['', 'localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
     if (!localHub) {
-      document.getElementById('local-pdf-link').remove();
-      document.getElementById('local-setup-note').remove();
+      localPdfEl.remove();
       document.getElementById('progress-storage-note').textContent =
-        'Progress is specific to this browser and may reset when the service restarts.';
+        'Progress is stored per browser session.';
     }
 
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -912,16 +850,13 @@
       theme = t;
       document.documentElement.setAttribute('data-theme', t);
       localStorage.setItem('ib-hub-theme', t);
-      document.getElementById('btn-theme').textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+      document.getElementById('btn-theme').innerHTML =
+        t === 'dark' ? `${I.svg('sun')} Light` : `${I.svg('moon')} Dark`;
     }
     document.getElementById('btn-theme').addEventListener('click', () => {
       applyTheme(theme === 'dark' ? 'light' : 'dark');
     });
     applyTheme(theme);
-
-    if (window.location.origin && window.location.origin.startsWith('http')) {
-      document.getElementById('hub-addr').textContent = window.location.origin + '/';
-    }
 
     function esc(s) {
       return String(s || '')
@@ -941,7 +876,7 @@
     const TODAY_ISO = localDateISO();
     const todayDate = new Date();
     let calYear = todayDate.getFullYear();
-    let calMonth = todayDate.getMonth(); // 0-indexed
+    let calMonth = todayDate.getMonth();
     let selectedDate = TODAY_ISO;
     let progressData = null;
 
@@ -984,15 +919,15 @@
       const options = prog.dailyOptions || [];
       container.innerHTML = options
         .map((opt) => {
-          const mark = opt.selected ? '✓ ' : '';
+          const checkIcon = opt.selected ? I.svg('check', 'ib-icon-sm') : I.svg(opt.classSlug, 'ib-icon-sm');
           return `
             <button
               type="button"
               class="daily-opt-pill ${opt.selected ? 'active' : ''}"
-              style="--cls-accent:${esc(opt.accent)};"
+              data-subject="${esc(opt.classSlug)}"
               data-daily-opt="${esc(opt.classSlug)}"
               ${opt.hasQuestions ? '' : 'disabled title="No past papers yet"'}
-            >${mark}${esc(opt.icon)} ${esc(opt.className)}</button>
+            >${checkIcon} ${esc(opt.className)}</button>
           `;
         })
         .join('');
@@ -1022,77 +957,87 @@
     });
 
     function renderDailyCards(prog) {
-      document.getElementById('daily-heading').textContent = `Today's Daily Questions · ${formatNiceDate(prog.today)}`;
+      document.getElementById('daily-date-sub').textContent = formatNiceDate(prog.today);
       const pill = document.getElementById('today-status-pill');
       const activeCards = (prog.dailyCards || []).filter((c) => c.dailyQuestion);
       const doneCount = activeCards.filter((c) => c.completedToday).length;
 
       if (!activeCards.length) {
-        pill.textContent = (prog.dailyClasses || []).length === 0 ? 'No classes selected' : 'Add a past paper PDF to start';
-        pill.className = 'day-status-pill';
+        pill.textContent = (prog.dailyClasses || []).length === 0 ? 'No classes selected' : 'No papers yet';
+        pill.className = 'badge';
       } else if (prog.todayChecked) {
-        pill.textContent = `✓ Today Checked Off (${doneCount}/${activeCards.length})`;
-        pill.className = 'day-status-pill checked';
+        pill.innerHTML = `${I.svg('check', 'ib-icon-sm')} ${doneCount}/${activeCards.length} Solved`;
+        pill.className = 'badge ok';
       } else {
-        pill.textContent = `${doneCount} / ${activeCards.length} Daily Solved`;
-        pill.className = 'day-status-pill';
+        pill.textContent = `${doneCount} / ${activeCards.length} Solved`;
+        pill.className = 'badge warn';
       }
 
       const listEl = document.getElementById('daily-cards-list');
       if (!(prog.dailyCards || []).length) {
-        listEl.innerHTML = `<div class="daily-rule-note" style="margin-bottom:0;">No classes selected for daily practice. Click <strong>⚙ Classes</strong> above to choose.</div>`;
+        listEl.innerHTML = `<div class="empty-msg">No classes selected for daily practice. Use <strong>Classes</strong> above to choose.</div>`;
         return;
       }
+
       listEl.innerHTML = (prog.dailyCards || [])
         .map((card) => {
           const pct = card.totalQuestions ? Math.round((card.solvedCount / card.totalQuestions) * 100) : 0;
           if (!card.hasQuestions || !card.dailyQuestion) {
             return `
-              <article class="daily-class-card" style="--cls-accent:${esc(card.accent)};">
+              <article class="daily-class-card" data-subject="${esc(card.classSlug)}">
                 <div class="daily-card-top">
-                  <span class="daily-cls-name">${esc(card.icon)} ${esc(card.className)}</span>
-                  <span class="pill">No past papers yet</span>
+                  <span class="daily-cls-name">${I.subject(card.classSlug, 'sm')} ${esc(card.className)}</span>
+                  <span class="badge">No papers yet</span>
                 </div>
-                <p style="margin:0;font-size:13px;color:var(--muted);">
-                  Attach a ${esc(card.className)} past paper PDF in an Antigravity chat to unlock daily questions here.
-                </p>
               </article>
             `;
           }
 
           const dq = card.dailyQuestion;
           const isMcq = dq && dq.questionType === 'mcq';
+          const paperLabel = dq.pdfPaper
+            ? `Paper ${dq.pdfPaper}`
+            : dq.paper === 'topic'
+              ? 'Topic Practice'
+              : /^paper[123]$/.test(dq.paper)
+                ? `Paper ${dq.paper.at(-1)}`
+                : isMcq
+                  ? 'Paper 1 · MCQ'
+                  : 'Paper 2';
+
+          const metaParts = [
+            dq.topicCode,
+            paperLabel,
+            dq.difficulty && dq.difficulty !== 'unrated' ? dq.difficulty.charAt(0).toUpperCase() + dq.difficulty.slice(1) : '',
+            dq.totalMarks ? `${dq.totalMarks} ${dq.totalMarks === 1 ? 'mark' : 'marks'}` : ''
+          ].filter(Boolean);
+
           return `
-            <article class="daily-class-card ${card.completedToday ? 'completed' : ''}" style="--cls-accent:${esc(card.accent)};">
+            <article class="daily-class-card" data-subject="${esc(card.classSlug)}">
               <div class="daily-card-top">
-                <span class="daily-cls-name">${esc(card.icon)} ${esc(card.className)}</span>
+                <span class="daily-cls-name">${I.subject(card.classSlug, 'sm')} ${esc(card.className)}</span>
                 ${
                   card.completedToday
-                    ? `<span class="pill" style="background:var(--hl);color:#fff;border-color:transparent;">✓ Solved Today</span>`
-                    : `<span class="pill" style="background:var(--warn-bg);color:var(--warn);border-color:var(--warn-border);">Pending Daily</span>`
+                    ? `<span class="badge ok">${I.svg('check', 'ib-icon-sm')} Solved</span>`
+                    : `<span class="badge warn">Pending</span>`
                 }
               </div>
               <div>
-                <div class="daily-q-title">${dq ? esc(dq.label) : 'Daily practice starts tomorrow'}</div>
-                ${dq ? `
-                <div class="daily-q-meta" style="margin-top:4px;">
-                  <span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${esc(dq.topicCode)}</span>
-                  <span class="pill" style="font-size:10.5px;padding:1.5px 7px;${isMcq ? 'background:rgba(124,58,237,0.12);color:#7c3aed;border-color:rgba(124,58,237,0.28);' : ''}">${dq.pdfPaper ? `Paper ${esc(dq.pdfPaper)}` : dq.paper === 'topic' ? 'Topic Practice' : /^paper[123]$/.test(dq.paper) ? `Paper ${dq.paper.at(-1)}` : isMcq ? 'Paper 1 · MCQ' : 'Paper 2'}</span>
-                  ${dq.difficulty !== 'unrated' ? `<span class="diff-badge ${esc(dq.difficulty)}">${esc(dq.difficulty)}</span>` : ''}
-                  ${dq.totalMarks ? `<span>${dq.totalMarks} ${dq.totalMarks === 1 ? 'mark' : 'marks'}</span>` : ''}
-                </div>` : ''}
+                <div class="daily-q-title">${esc(dq.label)}</div>
+                <div class="daily-q-meta">${esc(metaParts.join(' · '))}</div>
               </div>
-              <div class="daily-actions">
-                ${dq ? `<a class="btn-sm ${card.completedToday ? 'done-btn' : 'primary'}" href="${esc(card.dailyUrl)}">
-                  ${card.completedToday ? '✓ Review Today\'s Daily' : 'Solve Today\'s Daily →'}
-                </a>` : ''}
-                <button type="button" class="btn-sm" data-random-slug="${esc(card.classSlug)}">🎲 New Random Question</button>
-                <a class="btn-sm" href="${esc(card.bankUrl)}">Browse All (${card.totalQuestions})</a>
-              </div>
-              <div class="prog-bar-wrap">
-                <span>Bank progress: ${card.solvedCount} / ${card.totalQuestions} solved</span>
-                <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
-                <span>${pct}%</span>
+              <div class="daily-actions-row">
+                <div class="daily-actions">
+                  <a class="btn-sm ${card.completedToday ? 'done-btn' : 'primary'}" href="${esc(card.dailyUrl)}">
+                    ${card.completedToday ? `${I.svg('check', 'ib-icon-sm')} Review Daily` : `Solve Daily ${I.svg('arrow-right', 'ib-icon-sm')}`}
+                  </a>
+                  <button type="button" class="btn-sm" data-random-slug="${esc(card.classSlug)}">${I.svg('shuffle', 'ib-icon-sm')} Random</button>
+                  <a class="btn-sm" href="${esc(card.bankUrl)}">Bank (${card.totalQuestions})</a>
+                </div>
+                <div class="daily-prog-mini" title="${card.solvedCount} of ${card.totalQuestions} questions solved">
+                  <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+                  <span>${card.solvedCount}/${card.totalQuestions}</span>
+                </div>
               </div>
             </article>
           `;
@@ -1108,10 +1053,10 @@
       if (!progressData) return;
       const monthLabel = new Date(calYear, calMonth, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
       document.getElementById('cal-month-label').textContent = monthLabel;
-      document.getElementById('cal-streak-pill').textContent = `🔥 ${progressData.streak}-day streak · ${progressData.totalCheckedDays} checked`;
+      document.getElementById('cal-streak-pill').innerHTML =
+        `${I.svg('flame', 'ib-icon-sm')} ${progressData.streak}-day streak`;
 
       const firstDay = new Date(calYear, calMonth, 1);
-      // Convert JS Sunday=0..Saturday=6 into Monday=0..Sunday=6
       const startOffset = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const log = progressData.calendarLog || {};
@@ -1165,9 +1110,9 @@
         box.innerHTML = `
           <div class="cal-detail-head">
             <span>${esc(title)}</span>
-            <span style="color:var(--subtle);font-weight:600;">No daily recorded</span>
+            <span class="meta-code">No record</span>
           </div>
-          <div style="color:var(--subtle);">No daily past paper challenges were logged for this date.</div>
+          <div style="color:var(--subtle);">No daily questions logged for this date.</div>
         `;
         return;
       }
@@ -1176,13 +1121,14 @@
         .map(
           (it) => `
           <div class="cal-detail-item">
-            <div>
-              <strong>${esc(it.icon)} ${esc(it.className)}:</strong>
-              <a href="${esc(it.url)}">${esc(it.label)}</a>
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+              <span data-subject="${esc(it.classSlug)}" style="color:var(--accent);display:inline-flex;">${I.svg(it.classSlug, 'ib-icon-sm')}</span>
+              <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                <strong>${esc(it.className)}:</strong>
+                <a href="${esc(it.url)}">${esc(it.label)}</a>
+              </span>
             </div>
-            <span style="font-weight:800;color:${it.completed ? 'var(--hl)' : 'var(--warn)'};white-space:nowrap;">
-              ${it.completed ? '✓ Solved' : 'Pending'}
-            </span>
+            <span class="badge ${it.completed ? 'ok' : 'warn'}">${it.completed ? 'Solved' : 'Pending'}</span>
           </div>
         `
         )
@@ -1191,8 +1137,8 @@
       box.innerHTML = `
         <div class="cal-detail-head">
           <span>${esc(title)}</span>
-          <span style="color:${rec.dayChecked ? 'var(--hl)' : 'var(--warn)'};">
-            ${rec.dayChecked ? '✓ Day Complete' : `${rec.completedClasses.length}/${rec.requiredClasses.length} Solved`}
+          <span class="badge ${rec.dayChecked ? 'ok' : 'warn'}">
+            ${rec.dayChecked ? 'Complete' : `${rec.completedClasses.length}/${rec.requiredClasses.length} Solved`}
           </span>
         </div>
         ${itemsHtml}
@@ -1227,11 +1173,13 @@
 
         const st = data.stats || { classes: 0, topics: 0, lessons: 0, slides: 0, pastPapers: 0, solvedPastPapers: 0, streak: 0 };
         document.getElementById('stats-row').innerHTML = `
-          <div class="stat-card"><div class="stat-val">${st.classes}</div><div class="stat-lbl">Active Classes</div></div>
-          <div class="stat-card"><div class="stat-val">${st.topics}</div><div class="stat-lbl">IB Topics Linked</div></div>
-          <div class="stat-card"><div class="stat-val">${st.lessons}</div><div class="stat-lbl">Interactive Lessons</div></div>
-          <div class="stat-card"><div class="stat-val">${st.solvedPastPapers} / ${st.pastPapers}</div><div class="stat-lbl">Past Papers Solved</div></div>
-          <div class="stat-card"><div class="stat-val">🔥 ${st.streak}</div><div class="stat-lbl">Daily Streak (Days)</div></div>
+          <div class="stat-item"><span class="stat-val">${st.classes}</span><span class="stat-lbl">Classes</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><span class="stat-val">${st.topics}</span><span class="stat-lbl">Topics</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><span class="stat-val">${st.solvedPastPapers} <span class="stat-denom">/ ${st.pastPapers}</span></span><span class="stat-lbl">Questions Solved</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><span class="stat-val streak-val">${I.svg('flame')} ${st.streak}d</span><span class="stat-lbl">Daily Streak</span></div>
         `;
 
         renderDailyPicker(prog);
@@ -1242,141 +1190,74 @@
         document.getElementById('class-grid').innerHTML = classes
           .map((cls) => {
             const pct = cls.pastPaperCount ? Math.round((cls.solvedPastPaperCount / cls.pastPaperCount) * 100) : 0;
-            let bodySectionsHtml = '';
-
-            if (cls.layout === 'math-dual') {
-              const pc = cls.paperCounts || { paper1: 0, paper2: 0, paper3: 0, topic: 0 };
-              const topicItems = (cls.topics || []).filter((t) => t.section === 'topic-practice' || !['P1', 'P2', 'P3'].includes(t.topicCode));
-              const topicCountTotal = topicItems.reduce((acc, t) => acc + (t.pastPaperCount || 0), 0);
-              bodySectionsHtml = `
-                <div class="cls-sub-section">
-                  <span class="cls-sub-label">Past Exam Papers (All Timezones)</span>
-                  <div class="pills">
-                    <a class="pill" href="/past-papers/?class=${encodeURIComponent(cls.slug)}&paper=paper1">Paper 1 (${pc.paper1})</a>
-                    <a class="pill" href="/past-papers/?class=${encodeURIComponent(cls.slug)}&paper=paper2">Paper 2 (${pc.paper2})</a>
-                    <a class="pill" href="/past-papers/?class=${encodeURIComponent(cls.slug)}&paper=paper3">Paper 3 (${pc.paper3})</a>
-                  </div>
-                </div>
-                <div class="cls-sub-section">
-                  <span class="cls-sub-label">Topic Focus</span>
-                  <div class="pills">
-                    <a class="pill" href="/past-papers/?class=${encodeURIComponent(cls.slug)}&section=topic-practice">Topic 4 · Statistics &amp; Probability (${topicCountTotal || pc.topic})</a>
-                  </div>
-                </div>
-              `;
-            } else {
-              const themeChips = (cls.themeGroups || []).length
-                ? cls.themeGroups
-                    .map((g) => `<a class="pill" href="${esc(cls.homeUrl)}">${esc(g.name)} (${g.pastPaperCount} PP)</a>`)
-                    .join('')
-                : '<span class="pill">No topics yet</span>';
-
-              const allTopicPills = (cls.topics || [])
-                .map((t) => {
-                  const badges = [];
-                  if (t.lessonCount) badges.push(`${t.lessonCount}L`);
-                  if (t.pastPaperCount) badges.push(`${t.pastPaperCount} PP`);
-                  return `<a class="pill" href="/past-papers/?class=${encodeURIComponent(cls.slug)}&topic=${encodeURIComponent(t.topicCode)}">${esc(t.topicCode)} · ${esc(t.topicTitle)} (${badges.join(' · ')})</a>`;
-                })
-                .join('');
-
-              bodySectionsHtml = `
-                <div class="cls-sub-section">
-                  <span class="cls-sub-label">Themes &amp; Strands</span>
-                  <div class="pills">${themeChips}</div>
-                  ${
-                    (cls.topics || []).length > 4
-                      ? `<button type="button" class="cls-expand-btn" data-expand-topics="${esc(cls.slug)}">View all ${cls.topics.length} topics ▾</button>
-                         <div class="pills cls-topics-drawer" id="drawer-${esc(cls.slug)}">${allTopicPills}</div>`
-                      : ''
-                  }
-                </div>
-              `;
+            const summaryParts = [
+              `${cls.topicCount} ${cls.topicCount === 1 ? 'topic' : 'topics'}`,
+              `${cls.pastPaperCount} ${cls.pastPaperCount === 1 ? 'question' : 'questions'}`
+            ];
+            if (cls.lessonCount) {
+              summaryParts.push(`${cls.lessonCount} ${cls.lessonCount === 1 ? 'lesson' : 'lessons'}`);
             }
 
             return `
-              <article class="class-card" style="--cls-accent:${esc(cls.accent)};--cls-soft:${esc(cls.accentSoft)};">
+              <article class="class-card" data-subject="${esc(cls.slug)}">
                 <div class="cls-top">
                   <div class="cls-icon-wrap">
-                    <span class="cls-icon">${esc(cls.icon)}</span>
-                    <div>
-                      <h3 class="cls-name">${esc(cls.name)}</h3>
-                    </div>
+                    ${I.subject(cls.slug)}
+                    <h3 class="cls-name">${esc(cls.name)}</h3>
                   </div>
-                  <span class="cls-code">${esc(cls.shortCode)}</span>
+                  <span class="meta-code">${esc(cls.shortCode)}</span>
                 </div>
                 <p class="cls-tagline">${esc(cls.tagline)}</p>
-                <div class="cls-prog-wrap">
-                  <span>${cls.solvedPastPaperCount} / ${cls.pastPaperCount} solved</span>
+                <div class="cls-prog-block">
+                  <div class="cls-prog-meta">
+                    <span>${esc(summaryParts.join(' · '))}</span>
+                    <span>${cls.solvedPastPaperCount}/${cls.pastPaperCount} (${pct}%)</span>
+                  </div>
                   <div class="cls-prog-track"><div class="cls-prog-fill" style="width:${pct}%;"></div></div>
-                  <span>${pct}%</span>
-                </div>
-                ${bodySectionsHtml}
-                <div class="cls-metrics">
-                  <span>📚 ${cls.topicCount} ${cls.topicCount === 1 ? 'topic' : 'topics'}</span>
-                  ${cls.lessonCount ? `<span>🎞 ${cls.lessonCount} ${cls.lessonCount === 1 ? 'lesson' : 'lessons'}</span>` : ''}
-                  <span>📝 ${cls.pastPaperMarks} total marks</span>
                 </div>
                 <div class="cls-actions">
-                  <a class="open-class-btn" href="${esc(cls.homeUrl)}">Open ${esc(cls.name)} →</a>
-                  <a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">📝 Past Papers</a>
+                  <a class="open-class-btn" href="${esc(cls.homeUrl)}">Open Class ${I.svg('arrow-right', 'ib-icon-sm')}</a>
+                  <a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">Bank</a>
                 </div>
               </article>
             `;
           })
           .join('');
 
-        document.querySelectorAll('[data-expand-topics]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const drawer = document.getElementById(`drawer-${btn.dataset.expandTopics}`);
-            if (!drawer) return;
-            const open = drawer.classList.toggle('open');
-            btn.textContent = open
-              ? `Hide topics ▴`
-              : btn.textContent.replace('Hide topics ▴', '') || 'View all topics ▾';
-            if (!open && btn.dataset.origLabel) btn.textContent = btn.dataset.origLabel;
-          });
-          btn.dataset.origLabel = btn.textContent;
-        });
-
         const allLessons = [];
         classes.forEach((cls) => {
-          (cls.lessons || []).forEach((l) => {
-            allLessons.push({ cls, l });
-          });
+          (cls.lessons || []).forEach((l) => allLessons.push({ cls, l }));
         });
 
-        document.getElementById('quick-grid').innerHTML = allLessons.length
-          ? allLessons
-              .map(({ cls, l }) => {
-                const sc = l.slideCounts || { total: 0, learn: 0, check: 0, solidify: 0 };
-                return `
-                  <a class="quick-card" href="${esc(l.url)}">
-                    <div class="pills">
-                      <span class="pill" style="background:${esc(cls.accentSoft)};color:${esc(cls.accent)};border-color:transparent;">${esc(cls.icon)} ${esc(cls.name)}</span>
-                      <span class="pill">${esc(l.topicCode)} · L${esc(l.lessonNumber)}</span>
-                    </div>
-                    <h3>${esc(l.title)}</h3>
-                    <p>${esc(l.goal)}</p>
-                    <div class="quick-meta">
-                      <span>${sc.total} slides (${sc.learn}L · ${sc.check}C · ${sc.solidify}F)</span>
-                      <span style="color:${esc(cls.accent)};">Launch →</span>
-                    </div>
-                  </a>
-                `;
-              })
-              .join('')
-          : '<p style="color:var(--subtle)">No lessons built yet.</p>';
+        const quickSection = document.getElementById('quick-section');
+        if (allLessons.length) {
+          quickSection.removeAttribute('hidden');
+          document.getElementById('quick-grid').innerHTML = allLessons
+            .map(({ cls, l }) => {
+              const sc = l.slideCounts || { total: 0, learn: 0, check: 0, solidify: 0 };
+              return `
+                <a class="quick-card" data-subject="${esc(cls.slug)}" href="${esc(l.url)}">
+                  <div class="quick-eyebrow">
+                    <span class="quick-subject-lbl">${I.svg(cls.slug, 'ib-icon-sm')} ${esc(cls.name)}</span>
+                    <span>${esc(l.topicCode)} · L${esc(l.lessonNumber)}</span>
+                  </div>
+                  <h3>${esc(l.title)}</h3>
+                  <p>${esc(l.goal)}</p>
+                  <div class="quick-meta">
+                    <span>${sc.total} slides (${sc.learn}L · ${sc.check}C · ${sc.solidify}F)</span>
+                    <span style="color:var(--accent);font-weight:600;">Launch →</span>
+                  </div>
+                </a>
+              `;
+            })
+            .join('');
+        }
       })
       .catch((err) => {
         document.getElementById('class-grid').innerHTML =
-          localHub
-            ? '<p>Could not load classes. Make sure <code>serve.py</code> is running from <code>ib-teaching-hub</code>.</p>'
-            : '<p>Could not load classes. Refresh the page to try again.</p>';
+          '<p class="empty-msg">Could not load classes. Refresh the page to try again.</p>';
         document.getElementById('daily-cards-list').innerHTML =
-          localHub
-            ? '<p style="color:var(--subtle)">Start <code>serve.py</code> to load your Daily Past Papers.</p>'
-            : '<p style="color:var(--subtle)">Could not load daily questions. Refresh the page to try again.</p>';
+          '<p class="empty-msg">Could not load daily questions. Refresh the page to try again.</p>';
         console.error(err);
       });
   </script>

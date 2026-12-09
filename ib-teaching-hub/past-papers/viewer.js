@@ -31,7 +31,8 @@
     return `${y}-${m}-${day}`;
   }
 
-  // Theme sync with Hub
+  // Theme sync with Hub + custom SVG icons
+  const I = window.IBIcons;
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
   function applyTheme(t) {
@@ -39,9 +40,27 @@
     document.documentElement.setAttribute('data-theme', t);
     localStorage.setItem('ib-hub-theme', t);
     const btn = document.getElementById('btn-theme');
-    if (btn) btn.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+    if (btn) {
+      btn.innerHTML = I
+        ? (t === 'dark' ? `${I.svg('sun', 'ib-icon-sm')} Light` : `${I.svg('moon', 'ib-icon-sm')} Dark`)
+        : (t === 'dark' ? 'Light' : 'Dark');
+    }
   }
   applyTheme(theme);
+
+  // Hydrate static viewer chrome icons
+  if (I) {
+    const hubBtn = document.getElementById('btn-hub-home');
+    if (hubBtn) hubBtn.innerHTML = `${I.svg('hub', 'ib-icon-sm')} Hub`;
+    const bookletBtn = document.getElementById('btn-data-booklet');
+    if (bookletBtn) bookletBtn.innerHTML = `${I.svg('book', 'ib-icon-sm')} Data Booklet`;
+    const randTopBtn = document.getElementById('btn-random-top');
+    if (randTopBtn) randTopBtn.innerHTML = `${I.svg('shuffle', 'ib-icon-sm')} Random`;
+    const filtersBtn = document.getElementById('btn-toggle-filters');
+    if (filtersBtn) {
+      filtersBtn.innerHTML = `${I.svg('sliders', 'ib-icon-sm')} <span id="filters-toggle-label">Filters</span>`;
+    }
+  }
 
   const svgCache = new Map();
 
@@ -312,28 +331,28 @@
       const dayChecked = Boolean(state.progress && state.progress.todayChecked);
       pill.style.display = 'inline-flex';
       pill.className = 'mode-pill daily';
-      pill.textContent = `📅 Daily Challenge · ${state.dailyDate || state.today}`;
+      pill.innerHTML = `${I ? I.svg('calendar', 'ib-icon-sm') : ''} Daily · ${M.escapeHtml(state.dailyDate || state.today)}`;
 
       banner.style.display = 'flex';
       banner.className = `daily-banner${done ? ' done' : ''}`;
       if (done) {
         banner.innerHTML = `
           <div>
-            <strong>✓ Today's ${M.escapeHtml(state.classInfo.name)} daily question is complete!</strong>
-            ${dayChecked ? ' All active daily challenges finished — today is checked off on your Hub Calendar.' : ' Finish your remaining class daily on the Hub to check off today.'}
+            <strong>Today's ${M.escapeHtml(state.classInfo.name)} daily question is complete.</strong>
+            ${dayChecked ? ' All active daily challenges finished.' : ' Finish your remaining class daily on the Hub to complete today.'}
           </div>
           <div style="display:flex;gap:8px;">
-            <a href="/" class="btn btn-primary" style="text-decoration:none;">View Calendar on Hub →</a>
-            <button type="button" class="btn" id="banner-random-btn">🎲 Try a Random Question</button>
+            <a href="/" class="btn btn-primary" style="text-decoration:none;">Hub Calendar →</a>
+            <button type="button" class="btn" id="banner-random-btn">${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random Question</button>
           </div>
         `;
       } else {
         banner.innerHTML = `
           <div>
-            <strong>📅 Today's Pinned Daily Question (${M.escapeHtml(state.classInfo.name)}):</strong>
-            Work through the sub-parts below, then click <strong>Mark Question as Solved</strong> at the bottom to check off your calendar.
+            <strong>Daily Question (${M.escapeHtml(state.classInfo.name)}):</strong>
+            Mark solved below to check off today on the calendar.
           </div>
-          <a href="/" class="btn" style="text-decoration:none;">Back to Hub</a>
+          <a href="/" class="btn" style="text-decoration:none;">Hub</a>
         `;
       }
       const randBtn = document.getElementById('banner-random-btn');
@@ -341,13 +360,12 @@
     } else if (state.mode === 'random') {
       pill.style.display = 'inline-flex';
       pill.className = 'mode-pill random';
-      pill.textContent = '🎲 Random Practice';
+      pill.innerHTML = `${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random Practice`;
       banner.style.display = 'flex';
       banner.className = 'daily-banner';
       banner.innerHTML = `
         <div>
-          <strong>🎲 Random Practice Mode:</strong> Marking this solved updates your overall ${M.escapeHtml(state.classInfo.name)} progress.
-          ${dailyId && !isTodayDailyCompleted(state.classSlug) ? ' To check off today on the calendar, finish today\'s pinned Daily Question.' : ''}
+          <strong>Random Practice:</strong> Marking this solved updates your overall ${M.escapeHtml(state.classInfo.name)} progress.
         </div>
         ${
           dailyId && !isTodayDailyCompleted(state.classSlug)
@@ -425,23 +443,25 @@
     list.forEach((q) => {
       if (q.archived && !dividerInserted) {
         dividerInserted = true;
-        html += `<div class="rail-divider"><span>📦 Archived · Secondary Practice</span><span>${archivedInList}</span></div>`;
+        html += `<div class="rail-divider"><span>Archived · Secondary</span><span>${archivedInList}</span></div>`;
       }
       const active = q.id === state.activeQuestionId;
       const solved = isSolved(state.classSlug, q.id);
       const isDaily = q.id === dailyId;
       const fmt = getQuestionFormatBadge(q);
+      const subParts = [
+        q.topicCode,
+        fmt.shortLabel,
+        q.totalMarks ? `${q.totalMarks}m` : ''
+      ].filter(Boolean);
       html += `
         <button type="button" class="rail-item ${active ? 'active' : ''} ${q.archived ? 'is-archived' : ''}" data-qid="${M.escapeHtml(q.id)}">
           <span class="rail-check ${solved ? 'solved' : ''}">${solved ? '✓' : ''}</span>
           <span class="rail-meta">
             <span class="rail-title">${M.escapeHtml(q.label)}</span>
             <span class="rail-sub">
-              <span class="diff-badge ${fmt.cls}">${fmt.shortLabel}</span>
-              ${q.pdfUrl ? '' : `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>`}
-              ${q.archived ? '<span class="diff-badge archived-tag">Archived</span>' : ''}
-              <span>${M.escapeHtml(q.topicCode)}</span>
-              ${q.totalMarks ? `<span>· ${q.totalMarks}m</span>` : ''}
+              <span>${M.escapeHtml(subParts.join(' · '))}</span>
+              ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>` : ''}
               ${isDaily ? '<span class="diff-badge daily-tag">Daily</span>' : ''}
             </span>
           </span>
@@ -450,7 +470,7 @@
     });
 
     if (hiddenArchived > 0) {
-      html += `<button type="button" class="rail-archive-hint" id="rail-show-archived-btn">📦 ${hiddenArchived} archived secondary ${hiddenArchived === 1 ? 'question' : 'questions'} hidden — Click to show</button>`;
+      html += `<button type="button" class="rail-archive-hint" id="rail-show-archived-btn">${hiddenArchived} archived ${hiddenArchived === 1 ? 'question' : 'questions'} hidden — Show</button>`;
     }
 
     rail.innerHTML = html;
@@ -697,8 +717,8 @@
       stage.innerHTML = `
         <div class="empty-state">
           <h2>No past papers in ${M.escapeHtml(state.classInfo ? state.classInfo.name : 'this class')} yet</h2>
-          <p>Attach a past paper PDF (and optional markscheme) in an Antigravity chat and say <em>"Add these past papers to ${M.escapeHtml(state.classInfo ? state.classInfo.name : 'this class')}"</em>.</p>
-          <p style="margin-top:16px;"><a href="/" class="btn btn-primary" style="text-decoration:none;">← Return to IB Teaching Hub</a></p>
+          <p>Questions added to this subject's past paper bank will appear here.</p>
+          <p style="margin-top:16px;"><a href="/" class="btn btn-primary" style="text-decoration:none;">← Return to Hub</a></p>
         </div>
       `;
       updateBottomBar(null, list);
@@ -736,26 +756,29 @@
 
     stage.innerHTML = `
       <div class="q-top-head">
-        <div>
-          <div class="q-top-pills">
-            <span class="pill topic">${M.escapeHtml(q.topicCode)} · ${M.escapeHtml(q.topicTitle)}</span>
-            <span class="diff-badge ${fmt.cls}">${fmt.longLabel}</span>
-            ${q.pdfUrl ? '' : `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>`}
-            ${q.archived ? '<span class="diff-badge archived-tag">Archived · Secondary</span>' : ''}
-            ${q.totalMarks ? `<span class="marks-badge">Total: ${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span>` : ''}
+        <div class="q-eyebrow-row">
+          <div class="q-eyebrow-meta">
+            <span class="q-eyebrow-topic">${M.escapeHtml(q.topicCode)} · ${M.escapeHtml(q.topicTitle)}</span>
+            <span>·</span>
+            <span>${M.escapeHtml(fmt.longLabel)}</span>
+            ${q.totalMarks ? `<span>·</span><span>${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span>` : ''}
+          </div>
+          <div class="q-eyebrow-badges">
+            ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1))}</span>` : ''}
+            ${q.archived ? '<span class="diff-badge archived-tag">Archived</span>' : ''}
             ${solved ? '<span class="pill solved-pill">✓ Solved</span>' : ''}
           </div>
-          <h1 class="q-title">${M.escapeHtml(q.label)}</h1>
-          ${q.source ? `<div class="q-source">${M.escapeHtml(q.source)}</div>` : ''}
         </div>
-        <div class="q-top-pills">${subtopicPills}</div>
+        <h1 class="q-title">${M.escapeHtml(q.label)}</h1>
+        ${q.source ? `<div class="q-source">${M.escapeHtml(q.source)}</div>` : ''}
+        ${subtopicPills ? `<div class="q-top-pills">${subtopicPills}</div>` : ''}
       </div>
 
       ${renderPinnedFormulaeBox(q)}
 
       ${
         q.archived
-          ? `<div class="archive-banner"><strong>📦 Archived Secondary Practice:</strong> ${M.escapeHtml(q.archiveNote || 'Non-past-paper practice question kept for optional extra revision. Official IB past papers are prioritized in the main bank and daily challenges.')}</div>`
+          ? `<div class="archive-banner"><strong>Archived Secondary Practice:</strong> ${M.escapeHtml(q.archiveNote || 'Non-past-paper practice question kept for optional extra revision.')}</div>`
           : ''
       }
 
@@ -1807,6 +1830,25 @@
     document.querySelectorAll('#filter-diff .f-pill').forEach((b) => {
       b.classList.toggle('active', b.dataset.diff === state.filters.difficulty);
     });
+    updateFiltersToggleBadge();
+  }
+
+  function updateFiltersToggleBadge() {
+    const btn = document.getElementById('btn-toggle-filters');
+    const lbl = document.getElementById('filters-toggle-label');
+    if (!btn || !lbl) return;
+    let count = 0;
+    if (usesPaperFilter()) {
+      if (state.filters.paper !== 'all' || state.filters.section) count++;
+    } else if (state.filters.type !== 'all') {
+      count++;
+    }
+    if (state.filters.difficulty !== 'all') count++;
+    if (state.filters.status !== 'all') count++;
+    if (state.filters.tag) count++;
+    if (state.filters.showArchived) count++;
+    lbl.textContent = count > 0 ? `Filters (${count})` : 'Filters';
+    btn.classList.toggle('has-active', count > 0);
   }
 
   async function loadClass(
@@ -1837,27 +1879,28 @@
     state.topics = bank.topics || [];
     state.questions = bank.questions || [];
 
-    // Apply class accent color
-    document.documentElement.style.setProperty('--cls-accent', state.classInfo.accent || '#2563eb');
-    document.documentElement.style.setProperty('--cls-soft', state.classInfo.accentSoft || 'rgba(37,99,235,0.14)');
+    // Apply class subject theme (automatically adapts Light & Dark mineral accents via tokens.css)
+    document.body.dataset.subject = slug;
+    document.documentElement.style.removeProperty('--cls-accent');
+    document.documentElement.style.removeProperty('--cls-soft');
     document.title = `${state.classInfo.name} — Past Paper Practice`;
 
     const backLink = document.getElementById('btn-class-home');
     backLink.href = state.classInfo.homeUrl || `/${slug}/`;
-    backLink.textContent = `← ${state.classInfo.shortCode || state.classInfo.name}`;
+    backLink.innerHTML = `${I ? I.svg('arrow-left', 'ib-icon-sm') : '←'} ${M.escapeHtml(state.classInfo.shortCode || state.classInfo.name)}`;
 
     const subjectLibrary = slug === 'computer-science' || slug === 'math-ai';
     const paperLibraryLink = document.getElementById('paper-library-link');
     paperLibraryLink.href = subjectLibrary ? backLink.href : '/past-papers/pdf-library/index.html';
-    paperLibraryLink.textContent = subjectLibrary ? `${slug === 'math-ai' ? 'Math AI' : 'Computer Science'} Papers` : 'Past Paper PDFs';
+    paperLibraryLink.innerHTML = `${I ? I.svg('file-text', 'ib-icon-sm') : ''} ${subjectLibrary ? 'Papers' : 'PDFs'}`;
     const hasRatedQuestions = state.questions.some((q) => ['easy', 'medium', 'hard'].includes(q.difficulty));
     document.getElementById('filter-diff').style.display = subjectLibrary && !hasRatedQuestions ? 'none' : '';
 
 
-    // Populate class dropdown
+    // Populate class dropdown (clean names, no emojis)
     const clsSelect = document.getElementById('class-select');
     clsSelect.innerHTML = state.allClasses
-      .map((c) => `<option value="${M.escapeHtml(c.slug)}" ${c.slug === slug ? 'selected' : ''}>${M.escapeHtml(c.icon)} ${M.escapeHtml(c.name)}</option>`)
+      .map((c) => `<option value="${M.escapeHtml(c.slug)}" ${c.slug === slug ? 'selected' : ''}>${M.escapeHtml(c.name)}</option>`)
       .join('');
 
     const targetInitialQ = initialQid ? state.questions.find((x) => x.id === initialQid) : null;
@@ -1921,6 +1964,21 @@
       applyTheme(theme === 'dark' ? 'light' : 'dark');
       renderStage();
     });
+
+    const toggleFiltersBtn = document.getElementById('btn-toggle-filters');
+    const moreFiltersPanel = document.getElementById('rail-more-filters');
+    if (toggleFiltersBtn && moreFiltersPanel) {
+      toggleFiltersBtn.addEventListener('click', () => {
+        const isHidden = moreFiltersPanel.hasAttribute('hidden');
+        if (isHidden) {
+          moreFiltersPanel.removeAttribute('hidden');
+          toggleFiltersBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          moreFiltersPanel.setAttribute('hidden', '');
+          toggleFiltersBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
 
     document.getElementById('class-select').addEventListener('change', (e) => {
       state.mode = 'bank';

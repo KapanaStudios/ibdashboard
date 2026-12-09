@@ -1,5 +1,6 @@
 (() => {
   const { esc, launchRandom } = window.SubjectLibrary;
+  const I = window.IBIcons;
   const slug = document.body.dataset.subject;
   const themes = {
     physics: {
@@ -81,7 +82,7 @@
     );
     const root = document.getElementById('library-root');
     if (!topics.length) {
-      root.innerHTML = '<p>No lessons or past papers added yet.</p>';
+      root.innerHTML = '<p style="color:var(--subtle);">No lessons or past papers added yet.</p>';
       return;
     }
 
@@ -109,30 +110,23 @@
               const pt = topic.pastPaperTopic;
               const qCount = pt ? pt.questionCount || 0 : 0;
               const solvedInTopic = pt ? (pt.questions || []).filter((q) => solvedMap[q.id]).length : 0;
+              const pct = qCount ? Math.round((solvedInTopic / qCount) * 100) : 0;
 
-              const counts = [];
-              if (lessonCount > 0) {
-                counts.push(`<span class="pill accent">${lessonCount} ${lessonCount === 1 ? 'Lesson' : 'Lessons'}</span>`);
-              }
-              if (qCount > 0) {
-                counts.push(`<span class="pill solid">${qCount} Past Paper ${qCount === 1 ? 'Q' : 'Qs'}</span>`);
-              }
-
-              const progressBadge = qCount > 0
-                ? `<span class="pill hl">${solvedInTopic} / ${qCount} solved</span>`
-                : '';
+              const countParts = [];
+              if (qCount > 0) countParts.push(`${qCount} ${qCount === 1 ? 'question' : 'questions'}`);
+              if (lessonCount > 0) countParts.push(`${lessonCount} ${lessonCount === 1 ? 'lesson' : 'lessons'}`);
 
               return `
                 <button type="button" class="topic-card" data-topic="${esc(topic.topicCode)}">
-                  <div class="pills">
-                    <span class="pill accent">${esc(topic.topicCode)}</span>
-                    ${progressBadge}
+                  <div class="topic-card-top">
+                    <span class="topic-code-lbl">${esc(topic.topicCode)}</span>
+                    ${qCount > 0 ? `<span class="topic-progress-lbl">${solvedInTopic}/${qCount}</span>` : ''}
                   </div>
                   <h3 class="topic-card-title">${esc(topic.topicTitle)}</h3>
-                  <div class="topic-card-counts">${counts.join('')}</div>
+                  ${qCount > 0 ? `<div class="topic-prog-track"><div class="topic-prog-fill" style="width:${pct}%;"></div></div>` : ''}
                   <div class="topic-card-footer">
-                    <span>Open Topic</span>
-                    <span>→</span>
+                    <span>${esc(countParts.join(' · ') || 'Empty')}</span>
+                    <span class="open-link">Open ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</span>
                   </div>
                 </button>
               `;
@@ -142,7 +136,10 @@
           return `
             <section class="theme-row">
               <div class="theme-head">
-                <h2 class="theme-title">${esc(g.title)}</h2>
+                <div class="theme-head-left">
+                  <span class="accent-tick"></span>
+                  <h2 class="theme-title">${esc(g.title)}</h2>
+                </div>
                 <span class="theme-count">${g.topics.length} ${g.topics.length === 1 ? 'topic' : 'topics'}</span>
               </div>
               <div class="topic-shelf">${cardsHtml}</div>
@@ -164,30 +161,24 @@
       const cards = [];
 
       topic.lessons.forEach((l) => {
-        const conceptPills = (l.concepts || [])
+        const conceptChips = (l.concepts || [])
           .slice(0, 4)
-          .map((c) => `<span class="pill">${esc(c)}</span>`)
+          .map((c) => `<span class="tag-chip" style="cursor:default;">${esc(c)}</span>`)
           .join('');
-        const links =
-          topic.lessons.length > 1
-            ? `<div class="linked-banner">Linked in ${esc(topic.topicCode)} unit sequence (${topic.lessons.length} PDFs)</div>`
-            : `<div class="linked-banner">Ready to link with future ${esc(topic.topicCode)} lessons</div>`;
         cards.push(`
           <article class="lesson-card">
-            <div class="pills">
-              <span class="pill accent">${esc(l.topicCode)} · Lesson ${esc(l.lessonNumber)}</span>
-              <span class="pill hl">${esc(l.level)}</span>
+            <div class="topic-card-top">
+              <span class="topic-code-lbl">${esc(l.topicCode)} · Lesson ${esc(l.lessonNumber)}</span>
+              <span class="badge ok">${esc(l.level)}</span>
             </div>
             <h3>${esc(l.title)}</h3>
             <p>${esc(l.goal || '')}</p>
             <div class="meta-row">
               <span>${l.slideCounts.total} slides</span>
-              <span>${l.slideCounts.learn} Learn · ${l.slideCounts.check} Check · ${l.slideCounts.solidify} Final</span>
-              <span>✨ ${l.generatedSlides} Generated HL</span>
+              <span>${l.slideCounts.learn}L · ${l.slideCounts.check}C · ${l.slideCounts.solidify}F</span>
             </div>
-            <div class="pills">${conceptPills}</div>
-            ${links}
-            <a class="launch-btn" href="dist/${esc(l.id)}.html">Open Presentation →</a>
+            ${conceptChips ? `<div class="pills">${conceptChips}</div>` : ''}
+            <a class="launch-btn" href="dist/${esc(l.id)}.html">Open Presentation ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</a>
           </article>
         `);
       });
@@ -197,35 +188,39 @@
         const dc = pt.difficultyCounts || {};
         const tc = pt.typeCounts || {};
         const solvedInTopic = (pt.questions || []).filter((q) => solvedMap[q.id]).length;
-        const diffPills = [
-          tc.structured ? `<span class="pill">${tc.structured} Paper 2</span>` : '',
-          tc.mcq ? `<span class="pill solid">${tc.mcq} Paper 1 (MCQ)</span>` : '',
-          dc.easy ? `<span class="pill easy">${dc.easy} Easy</span>` : '',
-          dc.medium ? `<span class="pill medium">${dc.medium} Medium</span>` : '',
-          dc.hard ? `<span class="pill hard">${dc.hard} Hard</span>` : ''
+
+        const breakdownParts = [
+          tc.structured ? `${tc.structured} Paper 2` : '',
+          tc.mcq ? `${tc.mcq} Paper 1 (MCQ)` : '',
+          `${pt.totalMarks} marks`
+        ].filter(Boolean);
+
+        const diffBadges = [
+          dc.easy ? `<span class="badge easy">${dc.easy} Easy</span>` : '',
+          dc.medium ? `<span class="badge medium">${dc.medium} Medium</span>` : '',
+          dc.hard ? `<span class="badge hard">${dc.hard} Hard</span>` : ''
         ].filter(Boolean).join('');
 
         const hasBoth = tc.structured > 0 && tc.mcq > 0;
         const actionLinks = hasBoth
           ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=structured">Paper 2 (${tc.structured}) →</a>
-              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=mcq">Paper 1 MCQ (${tc.mcq}) →</a>
+              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=structured">Paper 2 (${tc.structured})</a>
+              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=mcq">Paper 1 MCQ (${tc.mcq})</a>
             </div>`
-          : `<a class="launch-btn pp-btn" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}">Practice ${esc(pt.topicCode)} Past Papers →</a>`;
+          : `<a class="launch-btn pp-btn" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}">Practice ${esc(pt.topicCode)} Past Papers ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</a>`;
 
         cards.push(`
           <article class="lesson-card pp-card">
-            <div class="pills">
-              <span class="pill solid">📝 Past Paper Bank · ${esc(pt.topicCode)}</span>
-              <span class="pill hl">${solvedInTopic} / ${pt.questionCount} solved</span>
+            <div class="topic-card-top">
+              <span class="topic-code-lbl">Past Paper Bank · ${esc(pt.topicCode)}</span>
+              <span class="badge ok">${solvedInTopic} / ${pt.questionCount} solved</span>
             </div>
             <h3>${esc(pt.topicTitle)} — Exam Questions</h3>
-            <p>Work through questions with revealable steps and markscheme notes.</p>
+            <p>Step-by-step practice with revealable solutions and markscheme notes.</p>
             <div class="meta-row">
-              <span>${pt.questionCount} questions</span>
-              <span>${pt.totalMarks} total marks</span>
+              <span>${esc(breakdownParts.join(' · '))}</span>
             </div>
-            <div class="pills">${diffPills}</div>
+            ${diffBadges ? `<div class="pills">${diffBadges}</div>` : ''}
             ${actionLinks}
           </article>
         `);
@@ -234,23 +229,24 @@
       const pt = topic.pastPaperTopic;
       const solvedInTopic = pt ? (pt.questions || []).filter((q) => solvedMap[q.id]).length : 0;
       const randTopicBtn = pt && pt.questionCount > 0
-        ? `<button type="button" class="btn-action" id="btn-rand-topic">🎲 Random ${esc(topic.topicCode)} Q</button>`
+        ? `<button type="button" class="btn-action" id="btn-rand-topic">${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random ${esc(topic.topicCode)} Q</button>`
         : '';
+
+      const headerMeta = [
+        topic.lessons.length ? `${topic.lessons.length} ${topic.lessons.length === 1 ? 'lesson' : 'lessons'}` : '',
+        pt ? `${pt.questionCount} past paper Qs` : '',
+        pt ? `${solvedInTopic}/${pt.questionCount} solved` : ''
+      ].filter(Boolean);
 
       root.innerHTML = `
         <div class="detail-bar">
-          <button type="button" class="back-themes-btn" id="btn-back-themes">← All Themes</button>
+          <button type="button" class="back-themes-btn" id="btn-back-themes">${I ? I.svg('arrow-left', 'ib-icon-sm') : '←'} All Themes</button>
           ${randTopicBtn}
         </div>
         <div class="detail-header">
           <div>
-            <div class="pills" style="margin-bottom:6px;">
-              <span class="pill accent">${esc(topic.topicCode)}</span>
-              ${topic.lessons.length ? `<span class="pill">${topic.lessons.length} ${topic.lessons.length === 1 ? 'Lesson' : 'Lessons'}</span>` : ''}
-              ${pt ? `<span class="pill solid">${pt.questionCount} Past Paper Qs</span>` : ''}
-              ${pt ? `<span class="pill hl">${solvedInTopic} / ${pt.questionCount} solved</span>` : ''}
-            </div>
-            <h2>${esc(topic.topicCode)} — ${esc(topic.topicTitle)}</h2>
+            <div class="meta-code">${esc(topic.topicCode)}${headerMeta.length ? ' · ' + esc(headerMeta.join(' · ')) : ''}</div>
+            <h2>${esc(topic.topicTitle)}</h2>
             <div class="detail-theme-sub">${esc(info.title)}</div>
           </div>
         </div>

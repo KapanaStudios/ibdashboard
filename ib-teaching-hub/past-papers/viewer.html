@@ -10,15 +10,16 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <a href="/" class="icon-btn" title="All Classes & Daily Calendar">⌂ Hub</a>
-        <a href="#" id="btn-class-home" class="icon-btn" title="Back to Class Library">← Class</a>
+        <a href="/" class="icon-btn" id="btn-hub-home" title="All Classes &amp; Daily Calendar">Hub</a>
+        <a href="#" id="btn-class-home" class="icon-btn" title="Back to Class Library">Class</a>
         <select id="class-select" class="top-select" aria-label="Select Class"></select>
         <span id="mode-pill" class="mode-pill" style="display:none;"></span>
       </div>
       <div class="topbar-right">
-        <button type="button" class="icon-btn" id="btn-data-booklet" title="Open Official IB Data Booklet (B)">📖 Data Booklet</button>
-        <button type="button" class="icon-btn accent-btn" id="btn-random-top" title="Open a random practice question">🎲 Random Question</button>
-        <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">🌙 Dark</button>
+        <button type="button" class="icon-btn" id="btn-data-booklet" title="Open Official IB Data Booklet (B)">Data Booklet</button>
+        <a href="/past-papers/pdf-library/index.html" class="icon-btn" id="paper-library-link">PDFs</a>
+        <button type="button" class="icon-btn accent-btn" id="btn-random-top" title="Open a random practice question">Random</button>
+        <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">Dark</button>
       </div>
     </header>
 
@@ -29,7 +30,6 @@
             <span class="rail-heading">Question Bank</span>
             <span class="rail-progress" id="rail-progress">0 / 0 solved</span>
           </div>
-          <a href="/past-papers/pdf-library/index.html" class="icon-btn" id="paper-library-link">Past Paper PDFs</a>
           <div class="topic-picker" id="topic-picker">
             <button type="button" class="topic-picker-trigger" id="topic-picker-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Filter by Topics and Sections">
               <span class="topic-picker-label" id="topic-picker-label">All Topics</span>
@@ -46,32 +46,39 @@
               <div class="topic-picker-tree" id="topic-picker-tree"></div>
             </div>
           </div>
-          <div class="filter-pills type-pills" id="filter-type" role="group" aria-label="Filter by Paper Format">
-            <button type="button" class="f-pill active" data-type="all">All Papers</button>
-            <button type="button" class="f-pill" data-type="structured">Structured</button>
-            <button type="button" class="f-pill" data-type="mcq">Multiple Choice</button>
+
+          <div class="rail-search-row">
+            <input type="search" id="filter-search" class="filter-input" placeholder="Search questions..." aria-label="Search questions" />
+            <button type="button" class="filters-toggle-btn" id="btn-toggle-filters" aria-expanded="false" aria-controls="rail-more-filters">
+              <span id="filters-toggle-label">Filters</span>
+            </button>
           </div>
-          <div class="filter-pills" id="filter-diff" role="group" aria-label="Filter by Difficulty">
-            <button type="button" class="f-pill active" data-diff="all">All</button>
-            <button type="button" class="f-pill" data-diff="easy">Easy</button>
-            <button type="button" class="f-pill" data-diff="medium">Medium</button>
-            <button type="button" class="f-pill" data-diff="hard">Hard</button>
-          </div>
-          <div class="filter-row-2">
+
+          <div class="rail-more-filters" id="rail-more-filters" hidden>
+            <div class="filter-pills type-pills" id="filter-type" role="group" aria-label="Filter by Paper Format">
+              <button type="button" class="f-pill active" data-type="all">All Papers</button>
+              <button type="button" class="f-pill" data-type="structured">Structured</button>
+              <button type="button" class="f-pill" data-type="mcq">Multiple Choice</button>
+            </div>
+            <div class="filter-pills" id="filter-diff" role="group" aria-label="Filter by Difficulty">
+              <button type="button" class="f-pill active" data-diff="all">All</button>
+              <button type="button" class="f-pill" data-diff="easy">Easy</button>
+              <button type="button" class="f-pill" data-diff="medium">Medium</button>
+              <button type="button" class="f-pill" data-diff="hard">Hard</button>
+            </div>
             <select id="filter-status" class="filter-select compact" aria-label="Filter by Status">
               <option value="all">All Status</option>
               <option value="unsolved">Unsolved Only</option>
               <option value="solved">Solved Only</option>
             </select>
-            <input type="search" id="filter-search" class="filter-input" placeholder="Search..." aria-label="Search questions" />
+            <div class="tag-filter-row">
+              <input type="search" id="filter-tag" class="filter-input" list="tag-suggestions" placeholder="Filter by tag (e.g. circular motion)..." aria-label="Filter by tag" />
+              <datalist id="tag-suggestions"></datalist>
+            </div>
+            <button type="button" class="archive-toggle-btn" id="btn-toggle-archived" style="display:none;" aria-pressed="false">
+              <span id="archive-toggle-label">Show Archived Secondary (0)</span>
+            </button>
           </div>
-          <div class="tag-filter-row">
-            <input type="search" id="filter-tag" class="filter-input" list="tag-suggestions" placeholder="Filter by tag (e.g. circular motion)..." aria-label="Filter by tag" />
-            <datalist id="tag-suggestions"></datalist>
-          </div>
-          <button type="button" class="archive-toggle-btn" id="btn-toggle-archived" style="display:none;" aria-pressed="false">
-            <span id="archive-toggle-label">📦 Show Archived Secondary (0)</span>
-          </button>
         </div>
         <div class="rail-list" id="rail-list">
           <div class="rail-empty">Loading questions...</div>
@@ -89,7 +96,7 @@
         <footer class="bottombar">
           <button type="button" class="btn" id="btn-prev">← Previous</button>
           <div class="bottom-center">
-            <button type="button" class="btn btn-solve" id="btn-toggle-solved">✓ Mark Question as Solved</button>
+            <button type="button" class="btn btn-solve" id="btn-toggle-solved">Mark Question as Solved</button>
             <span class="q-counter" id="q-counter">0 / 0</span>
           </div>
           <button type="button" class="btn btn-primary" id="btn-next">Next →</button>
@@ -118,12 +125,13 @@
     </div>
     <div class="booklet-controls">
       <input type="search" id="booklet-search" class="filter-input" placeholder="Search formulae, constants, sections..." aria-label="Search Data Booklet" />
-      <button type="button" class="f-pill" id="booklet-pinned-only" aria-pressed="false" title="Show only formulae pinned to current question">📌 Pinned (<span id="booklet-pinned-count">0</span>)</button>
+      <button type="button" class="f-pill" id="booklet-pinned-only" aria-pressed="false" title="Show only formulae pinned to current question">Pinned (<span id="booklet-pinned-count">0</span>)</button>
     </div>
     <div class="booklet-pin-hint" id="booklet-pin-hint">Check any formula to pin it to the current question.</div>
     <div class="booklet-body" id="booklet-body"></div>
   </aside>
 
+  <script src="/shared/icons.js"></script>
   <script src="/past-papers/math-renderer.js"></script>
   <script src="/past-papers/data-booklets.js"></script>
   <script src="/past-papers/viewer.js"></script>

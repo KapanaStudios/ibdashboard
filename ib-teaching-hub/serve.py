@@ -934,6 +934,8 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             return
 
         if req_path in {
+            "/shared/tokens.css",
+            "/shared/icons.js",
             "/subject-library/library.css",
             "/subject-library/library.js",
             "/subject-library/science.js",

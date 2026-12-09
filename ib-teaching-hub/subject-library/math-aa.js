@@ -1,5 +1,6 @@
 (() => {
   const { bankUrl, esc, launchRandom } = window.SubjectLibrary;
+  const I = window.IBIcons;
   const papers = document.getElementById('papers-grid');
   const topics = document.getElementById('topic-sections');
   const paperLabels = [
@@ -28,17 +29,19 @@
 
     papers.innerHTML = paperLabels.map(([paper, label, badge]) => {
       const stats = byPaper.get(paper) || { count: 0, marks: 0, solved: 0 };
+      const pct = stats.count ? Math.round((stats.solved / stats.count) * 100) : 0;
       return `
-        <article class="topic-card">
-          <div class="pills">
-            <span class="pill accent">${badge}</span>
-            <span class="pill hl">${stats.solved} / ${stats.count} solved</span>
+        <article class="topic-card" style="cursor:default;">
+          <div class="topic-card-top">
+            <span class="topic-code-lbl">${esc(badge)}</span>
+            <span class="topic-progress-lbl">${stats.solved}/${stats.count}</span>
           </div>
-          <h3 class="topic-card-title">${label}</h3>
-          <div class="topic-card-counts"><span class="pill solid">${stats.count} questions · ${stats.marks} marks</span></div>
-          <div class="pp-banner-actions">
-            <a href="${esc(bankUrl({ paper }))}" class="btn-action primary">Practice ${label} →</a>
-            <button type="button" class="btn-action" data-rand-paper="${paper}" ${stats.count ? '' : 'disabled'}>🎲 Random</button>
+          <h3 class="topic-card-title">${esc(label)}</h3>
+          <div class="topic-card-counts">${stats.count} questions · ${stats.marks} marks</div>
+          <div class="topic-prog-track"><div class="topic-prog-fill" style="width:${pct}%;"></div></div>
+          <div class="pp-banner-actions" style="margin-top:4px;">
+            <a href="${esc(bankUrl({ paper }))}" class="btn-action primary" style="flex:1;">Practice ${esc(label)} ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</a>
+            <button type="button" class="btn-action" data-rand-paper="${paper}" ${stats.count ? '' : 'disabled'}>${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random</button>
           </div>
         </article>`;
     }).join('');
@@ -61,26 +64,33 @@
     }).map(([theme, items]) => {
       const cards = items.map(({ topicCode, topicTitle }) => {
         const stats = byTopic.get(topicCode) || { count: 0, marks: 0, solved: 0 };
+        const pct = stats.count ? Math.round((stats.solved / stats.count) * 100) : 0;
         return `
           <a href="${esc(bankUrl({ topic: topicCode }))}" class="topic-card">
-            <div class="pills">
-              <span class="pill accent">${esc(topicCode)}</span>
-              <span class="pill hl">${stats.solved} / ${stats.count} solved</span>
+            <div class="topic-card-top">
+              <span class="topic-code-lbl">${esc(topicCode)}</span>
+              <span class="topic-progress-lbl">${stats.solved}/${stats.count}</span>
             </div>
             <h3 class="topic-card-title">${esc(topicTitle)}</h3>
-            <div class="topic-card-counts"><span class="pill solid">${stats.count} questions · ${stats.marks} marks</span></div>
-            <div class="topic-card-footer"><span>Practice Topic</span><span>→</span></div>
+            <div class="topic-prog-track"><div class="topic-prog-fill" style="width:${pct}%;"></div></div>
+            <div class="topic-card-footer">
+              <span>${stats.count} Qs · ${stats.marks}m</span>
+              <span class="open-link">Practice ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</span>
+            </div>
           </a>`;
       }).join('');
       return `
         <section class="theme-row">
           <div class="theme-head">
-            <h2 class="theme-title">${esc(theme || 'Other Topics')}</h2>
-            ${theme ? `<a href="${esc(bankUrl({ theme }))}" class="btn-action">Practice All →</a>` : ''}
+            <div class="theme-head-left">
+              <span class="accent-tick"></span>
+              <h2 class="theme-title">${esc(theme || 'Other Topics')}</h2>
+            </div>
+            ${theme ? `<a href="${esc(bankUrl({ theme }))}" class="btn-action">Practice All ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</a>` : ''}
           </div>
           <div class="topic-shelf">${cards}</div>
         </section>`;
-    }).join('') || '<p>No syllabus topic practice is available yet.</p>';
+    }).join('') || '<p style="color:var(--subtle);">No syllabus topic practice is available yet.</p>';
   }).catch(() => {
     papers.textContent = 'Could not load past papers.';
     topics.textContent = 'Could not load syllabus topics.';
