@@ -1,6 +1,6 @@
 /* IB Teaching Hub — Custom Minimalist Stroke SVG Icon Library + Global Style Sync */
 (() => {
-  const savedStyle = localStorage.getItem('ib-hub-style') || 'warm';
+  const savedStyle = localStorage.getItem('ib-hub-style') || 'classic';
   document.documentElement.setAttribute('data-style', savedStyle);
 })();
 

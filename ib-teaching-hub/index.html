@@ -892,19 +892,19 @@
     <footer class="hub-footer" aria-label="Appearance">
       <span class="hub-footer-label">Theme</span>
       <div class="style-switcher" role="group" aria-label="Choose visual theme">
-        <button type="button" class="style-opt-btn" data-style-choice="warm" aria-pressed="false">
-          <span class="style-swatch" aria-hidden="true">
-            <i style="background:#f6f3ec;"></i>
-            <i style="background:#2c5282;"></i>
-          </span>
-          Warm Academic
-        </button>
         <button type="button" class="style-opt-btn" data-style-choice="classic" aria-pressed="false">
           <span class="style-swatch" aria-hidden="true">
             <i style="background:#f6f7fb;"></i>
             <i style="background:#2563eb;"></i>
           </span>
           Classic
+        </button>
+        <button type="button" class="style-opt-btn" data-style-choice="warm" aria-pressed="false">
+          <span class="style-swatch" aria-hidden="true">
+            <i style="background:#f6f3ec;"></i>
+            <i style="background:#2c5282;"></i>
+          </span>
+          Warm Academic
         </button>
       </div>
     </footer>
@@ -943,9 +943,9 @@
     });
     applyTheme(theme);
 
-    let activeStyle = localStorage.getItem('ib-hub-style') || 'warm';
+    let activeStyle = localStorage.getItem('ib-hub-style') || 'classic';
     function applyStyle(s) {
-      activeStyle = s === 'classic' ? 'classic' : 'warm';
+      activeStyle = s === 'warm' ? 'warm' : 'classic';
       document.documentElement.setAttribute('data-style', activeStyle);
       localStorage.setItem('ib-hub-style', activeStyle);
       document.querySelectorAll('[data-style-choice]').forEach((btn) => {
