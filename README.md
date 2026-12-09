@@ -10,6 +10,7 @@ A unified hub and set of interactive presenters and past-paper libraries for IB 
 - `ib-physics-presenter/` — IB Physics HL interactive lessons and past papers
 - `ib-chemistry-presenter/` — IB Chemistry HL interactive lessons and past papers
 - `ib-math-aa-hl-presenter/` — IB Math AA HL past exam papers and topic practice
+- `ib-math-ai-presenter/` — IB Mathematics: Applications and Interpretation HL and SL specimen practice and past papers
 - `ib-computer-science-presenter/` — IB Computer Science HL and SL specimen practice and previous-syllabus papers
 - `TODO.md` — Tracked backlog items
 
