@@ -12,6 +12,7 @@ A unified hub and set of interactive presenters and past-paper libraries for IB 
 - `ib-math-aa-hl-presenter/` — IB Math AA HL past exam papers and topic practice
 - `ib-math-ai-presenter/` — IB Mathematics: Applications and Interpretation HL and SL specimen practice and past papers
 - `ib-computer-science-presenter/` — IB Computer Science HL and SL specimen practice and previous-syllabus papers
+- `DESIGN_SYSTEM.md` — Dual-theme (**Classic** & **Warm Academic**) design system and contributor/agent UI guide (see also `AGENTS.md`)
 - `TODO.md` — Tracked backlog items
 
 ## Running Locally
