@@ -1,5 +1,9 @@
-/* IB Teaching Hub — Custom Minimalist Stroke SVG Icon Library
-   Matches the Warm Academic ("Studio Notebook") aesthetic: 1.65px stroke, currentColor. */
+/* IB Teaching Hub — Custom Minimalist Stroke SVG Icon Library + Global Style Sync */
+(() => {
+  const savedStyle = localStorage.getItem('ib-hub-style') || 'warm';
+  document.documentElement.setAttribute('data-style', savedStyle);
+})();
+
 window.IBIcons = (() => {
   const PATHS = {
     // Subject Icons
