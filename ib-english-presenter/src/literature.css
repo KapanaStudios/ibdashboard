@@ -66,19 +66,6 @@
   font-size: 14px;
 }
 
-.work .character-profile h3 {
-  margin: 0 0 8px;
-  font: 600 16px var(--font-serif);
-}
-
-.character-profile {
-  padding-top: 12px;
-}
-
-.character-profile + .character-profile {
-  border-top: 1px solid var(--border);
-}
-
 .comparison-index ul {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   margin-bottom: 0;
@@ -92,4 +79,57 @@
 .comparison-credit {
   color: var(--muted);
   font-size: 13px;
+}
+
+.study-table-scroll {
+  overflow-x: auto;
+  margin: 12px 0 4px;
+}
+
+.study-table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.study-table {
+  width: 100%;
+  min-width: 44rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.study-table th,
+.study-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.study-table thead th {
+  background: var(--surface-alt);
+  font-weight: 600;
+}
+
+.study-table tbody th {
+  font-weight: 600;
+}
+
+.study-table tr:target {
+  background: var(--accent-bg);
+}
+
+.character-table thead th:nth-child(1),
+.comparison-table thead th:nth-child(1) { width: 14%; }
+
+.character-table thead th:nth-child(2) { width: 21%; }
+.character-table thead th:nth-child(3) { width: 36%; }
+
+.comparison-table thead th:nth-child(2),
+.comparison-table thead th:nth-child(3) { width: 19%; }
+
+.summary-table {
+  min-width: 34rem;
 }
