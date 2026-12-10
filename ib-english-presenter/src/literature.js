@@ -1,7 +1,7 @@
-function revealLinkedScene() {
-  const scene = document.getElementById(location.hash.slice(1));
-  if (scene instanceof HTMLDetailsElement) scene.open = true;
+function revealLinkedDetails() {
+  const details = document.getElementById(location.hash.slice(1));
+  if (details instanceof HTMLDetailsElement) details.open = true;
 }
 
-revealLinkedScene();
-window.addEventListener('hashchange', revealLinkedScene);
+revealLinkedDetails();
+window.addEventListener('hashchange', revealLinkedDetails);
