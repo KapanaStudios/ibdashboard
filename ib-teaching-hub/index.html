@@ -1309,16 +1309,16 @@
                   <span class="meta-code">${esc(cls.shortCode)}</span>
                 </div>
                 <p class="cls-tagline">${esc(cls.tagline)}</p>
-                <div class="cls-prog-block">
+                ${cls.pastPapersUrl ? `<div class="cls-prog-block">
                   <div class="cls-prog-meta">
                     <span>${esc(summaryParts.join(' · '))}</span>
                     <span>${cls.solvedPastPaperCount}/${cls.pastPaperCount} (${pct}%)</span>
                   </div>
                   <div class="cls-prog-track"><div class="cls-prog-fill" style="width:${pct}%;"></div></div>
-                </div>
+                </div>` : ''}
                 <div class="cls-actions">
                   <a class="open-class-btn" href="${esc(cls.homeUrl)}">Open Class ${I.svg('arrow-right', 'ib-icon-sm')}</a>
-                  <a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">Bank</a>
+                  ${cls.pastPapersUrl ? `<a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">Bank</a>` : ''}
                 </div>
               </article>
             `;

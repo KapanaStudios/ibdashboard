@@ -542,6 +542,9 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
             "solvedQuestions": solved_valid,
         }
 
+        if not cls.get("hasQuestionBank", True):
+            continue
+
         daily_options.append(
             {
                 "classSlug": slug,
@@ -765,7 +768,10 @@ def build_classes_payload(today_str: str) -> Dict[str, Any]:
                 "tagline": cls.get("tagline", ""),
                 "layout": cls.get("layout", "standard"),
                 "homeUrl": f"/{slug}/",
-                "pastPapersUrl": f"/past-papers/?class={urllib.parse.quote(slug)}",
+                "pastPapersUrl": (
+                    f"/past-papers/?class={urllib.parse.quote(slug)}"
+                    if cls.get("hasQuestionBank", True) else None
+                ),
                 "topicCount": len(merged_topics_list),
                 "lessonCount": len(lessons_flat),
                 "slideCount": cls_slides,
@@ -1015,7 +1021,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             req_section = (qs_params.get("section") or [""])[0].strip().lower()
             req_tag = (qs_params.get("tag") or [""])[0].strip().lower()
 
-            classes_cfg = cfg.get("classes", [])
+            classes_cfg = [c for c in cfg.get("classes", []) if c.get("hasQuestionBank", True)]
             if req_class:
                 cls = next((c for c in classes_cfg if c["slug"] == req_class), None)
                 if cls is None:

@@ -73,6 +73,8 @@ window.SubjectLibrary = (() => {
     }
   }
 
+  if (!summary || !randomButton) return { bankUrl, esc, launchRandom };
+
   randomButton.addEventListener('click', () => launchRandom());
   fetch('/api/classes')
     .then((response) => {

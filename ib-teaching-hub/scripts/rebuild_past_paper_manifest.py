@@ -319,6 +319,8 @@ def main() -> int:
     if args.all:
         cfg = json.loads(CLASSES_CONFIG.read_text(encoding="utf-8"))
         for cls in cfg.get("classes", []):
+            if not cls.get("hasQuestionBank", True):
+                continue
             targets.append((cls["name"], (HUB_ROOT / cls["root"]).resolve()))
     elif args.class_root:
         p = Path(args.class_root).resolve()
