@@ -17,9 +17,9 @@ Interactive lessons, subject libraries, and past-paper practice for the IB Diplo
 
 ## English A
 
-The [Paper 2 writing guide](https://ib-dashboard.onrender.com/english/paper-two-guide.html) covers essay planning, comparative paragraphs, and the conclusion. The [example questions](https://ib-dashboard.onrender.com/english/paper-two-examples.html) include summaries of both works tailored to narrative perspective and minor characters.
+The Paper 2 writing guide covers essay planning, comparative paragraphs, and conclusions. The example questions include tailored summaries and worked essay plans for narrative perspective and minor characters. The Comparison Bank gives each topic a practice question, a sample thesis, and linked evidence from both books. [Writing guide](https://ib-dashboard.onrender.com/english/paper-two-guide.html) · [Worked examples](https://ib-dashboard.onrender.com/english/paper-two-examples.html) · [Comparison Bank](https://ib-dashboard.onrender.com/english/paper-two-comparison-bank.html)
 
-The study pages for [The Metamorphosis](https://ib-dashboard.onrender.com/english/the-metamorphosis.html) and [The Bluest Eye](https://ib-dashboard.onrender.com/english/the-bluest-eye.html) cover author and publication context, a plot overview, and scene analysis with links between the works.
+The study pages for *The Metamorphosis* and *The Bluest Eye* cover author and publication context, plot, and linked scene analysis. Both include character sheets, narrative perspective tables, and reusable evidence for Paper 2. [The Metamorphosis](https://ib-dashboard.onrender.com/english/the-metamorphosis.html) · [The Bluest Eye](https://ib-dashboard.onrender.com/english/the-bluest-eye.html)
 
 The [English A question bank](https://ib-dashboard.onrender.com/past-papers/?class=english) indexes 65 questions from the May and November 2024–2025 sessions. It includes 29 Paper 1 questions with marking notes and 36 Paper 2 questions shared by both courses. Entries link directly to the relevant exam pages. [IB Docs Literature archive](https://ibdocs.re/past-papers-by-subject/english-a-literature) · [IB Docs Language and Literature archive](https://ibdocs.re/past-papers-by-subject/english-a-language-and-literature)
 
