@@ -1,42 +1,54 @@
-# IB Dashboard
+# IB Teaching Hub
 
-A unified hub and set of interactive presenters and past-paper libraries for IB Diploma Programme classes.
+Interactive lessons, subject libraries, and past-paper practice for the IB Diploma Programme. The Hub includes daily questions, a study calendar, and question progress tracking.
 
 [Open the live IB Teaching Hub](https://ib-dashboard.onrender.com/)
 
-## Workspace Structure
+## Subjects
 
-- `ib-teaching-hub/` — Unified hub (`serve.py`, `index.html`, `classes.json`, `rebuild_all.py`)
-- `ib-physics-presenter/` — IB Physics HL interactive lessons and past papers
-- `ib-chemistry-presenter/` — IB Chemistry HL interactive lessons and past papers
-- `ib-math-aa-hl-presenter/` — IB Math AA HL past exam papers and topic practice
-- `ib-math-ai-presenter/` — IB Mathematics: Applications and Interpretation HL and SL specimen practice and past papers
-- `ib-computer-science-presenter/` — IB Computer Science HL and SL specimen practice and previous-syllabus papers
-- `DESIGN_SYSTEM.md` — Dual-theme (**Classic** & **Warm Academic**) design system and contributor/agent UI guide (see also `AGENTS.md`)
-- `TODO.md` — Tracked backlog items
+| Subject | Resources |
+| --- | --- |
+| [Physics HL](https://ib-dashboard.onrender.com/physics/) | Interactive lessons and 504 past-paper questions across Themes A–E, including all 52 questions from the 2025 HL specimen |
+| [Chemistry HL](https://ib-dashboard.onrender.com/chemistry/) | Interactive lessons and past-paper questions organized by syllabus topic |
+| [Mathematics AA HL](https://ib-dashboard.onrender.com/math-aa-hl/) | Past papers and topic practice |
+| [Mathematics AI](https://ib-dashboard.onrender.com/math-ai/) | HL and SL specimen practice and past papers |
+| [Computer Science](https://ib-dashboard.onrender.com/computer-science/) | HL and SL specimen practice for the 2027 syllabus and a previous-syllabus archive |
+| [English A](https://ib-dashboard.onrender.com/english/) | Paper 2 writing guide, example questions, literary analysis, and a past-paper bank |
 
-## Running Locally
+## English A
 
-Start the Teaching Hub server from `ib-teaching-hub/`:
+The [Paper 2 writing guide](https://ib-dashboard.onrender.com/english/paper-two-guide.html) covers essay planning, comparative paragraphs, and the conclusion. The [example questions](https://ib-dashboard.onrender.com/english/paper-two-examples.html) include summaries of both works tailored to narrative perspective and minor characters.
+
+The study pages for [The Metamorphosis](https://ib-dashboard.onrender.com/english/the-metamorphosis.html) and [The Bluest Eye](https://ib-dashboard.onrender.com/english/the-bluest-eye.html) cover author and publication context, a plot overview, and scene analysis with links between the works.
+
+The [English A question bank](https://ib-dashboard.onrender.com/past-papers/?class=english) indexes 65 questions from the May and November 2024–2025 sessions. It includes 29 Paper 1 questions with marking notes and 36 Paper 2 questions shared by both courses. Entries link directly to the relevant exam pages. [IB Docs Literature archive](https://ibdocs.re/past-papers-by-subject/english-a-literature) · [IB Docs Language and Literature archive](https://ibdocs.re/past-papers-by-subject/english-a-language-and-literature)
+
+## Running locally
+
+From the repository root, start the server with Python 3.
 
 ```bash
 python3 ib-teaching-hub/serve.py
 ```
 
-By default, `classes.json` configures the hub on port `8765` (`http://localhost:8765`).
+Open [localhost:8765](http://localhost:8765/). The default port is defined in [`classes.json`](ib-teaching-hub/classes.json). Use `--port` to override it.
 
-## Syncing with GitHub
+## Repository layout
+
+- [`ib-teaching-hub/`](ib-teaching-hub/) contains the Hub server, class configuration, shared question viewer, and theme assets.
+- Each `ib-*-presenter/` directory contains a subject library and its resource files. The [English A pages and question packs](ib-english-presenter/) are in `ib-english-presenter/`.
+- [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) documents Classic and Warm Academic in light and dark mode. [`AGENTS.md`](AGENTS.md) contains contributor instructions.
+
+## Updating past-paper packs
+
+Use IB Docs as the source for exam imports. Preserve existing question IDs so students keep their progress. After changing a subject’s packs, validate them and rebuild that subject’s manifest. For English A, run this from the repository root.
 
 ```bash
-# Download latest changes from GitHub
-git pull
-
-# Save and upload local changes
-git add .
-git commit -m "Describe your changes"
-git push
+python3 ib-teaching-hub/scripts/rebuild_past_paper_manifest.py ib-english-presenter
 ```
 
-## Local past-paper PDFs
+For entries that use the local PDF library, copy the existing library’s `files/` directory into `ib-teaching-hub/past-papers/pdf-library/`. The question index is included in the repository. Entries with IB Docs links open the PDFs online.
 
-Copy the existing PDF library’s `files/` directory into `ib-teaching-hub/past-papers/pdf-library/` to enable PDF-backed practice. The question index is included in the repository.
+## Deployment
+
+Fetch `main` and `codex/school-deployment` from GitHub before editing. The Render service deploys from `codex/school-deployment` using [`render.yaml`](render.yaml). After verifying and pushing app changes to that branch, choose **Manual Deploy → Deploy latest commit** in the [Render dashboard](https://dashboard.render.com/web/srv-dcb92javcj2c73cgcrgg) and check the live Hub.
