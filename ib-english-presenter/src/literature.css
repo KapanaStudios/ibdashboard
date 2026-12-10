@@ -1,31 +1,68 @@
-.works-heading,
-.work h3,
-.work h4 {
-  font-family: var(--font-serif);
+.literature-shelf {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+  align-items: start;
 }
 
-.works-heading {
-  margin: 0 0 12px;
+.literature-card > summary {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  list-style: none;
 }
 
-.works-nav {
-  margin-bottom: 12px;
-  font-size: 14px;
+.literature-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.literature-card-heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.literature-card-author {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.literature-card > summary > .ib-icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.literature-card[open] {
+  grid-column: 1 / -1;
+}
+
+.literature-card[open] > summary {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.literature-card[open] > summary > .ib-icon {
+  transform: rotate(180deg);
+}
+
+.literature-card > .literature-card-content {
+  margin-bottom: 0;
+  border-top: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .work h3 {
-  margin: 0 0 4px;
-  font-size: 22px;
-}
-
-.paper-two-guide h3 {
-  margin: 18px 0 6px;
-  font-size: 16px;
-}
-
-.work h4 {
   margin: 18px 0 8px;
+  font-family: var(--font-serif);
   font-size: 16px;
+}
+
+.paper-two-guide h3:first-child {
+  margin-top: 0;
 }
 
 .work .byline {
