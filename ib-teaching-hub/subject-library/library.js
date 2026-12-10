@@ -19,7 +19,8 @@ window.SubjectLibrary = (() => {
   const backLink = document.querySelector('.hub-back');
   if (backLink && I) {
     backLink.className = 'hub-back';
-    backLink.innerHTML = `${I.svg('arrow-left', 'ib-icon-sm')} IB Teaching Hub`;
+    backLink.innerHTML = I.svg('arrow-left', 'ib-icon-sm');
+    backLink.append(` ${backLink.dataset.backLabel || 'IB Teaching Hub'}`);
   }
 
   // Hydrate random button icon

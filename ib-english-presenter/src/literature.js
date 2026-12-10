@@ -1,29 +1,39 @@
-const chevron = window.IBIcons.svg('chevron-down', 'ib-icon-sm');
-document.querySelectorAll('.literature-card > summary').forEach((summary) => {
-  summary.insertAdjacentHTML('beforeend', chevron);
+const resourceCards = document.querySelectorAll('a.literature-card');
+resourceCards.forEach((card) => {
+  card.insertAdjacentHTML('beforeend', window.IBIcons.svg('arrow-right', 'ib-icon-sm'));
 });
 
-function revealLinkedDetails(hash) {
-  const target = document.getElementById(hash.slice(1));
-  let details = target?.closest('details');
-  while (details) {
-    details.open = true;
-    details = details.parentElement.closest('details');
-  }
-  return target;
-}
-
-// Open ancestors before the browser follows a link to a nested scene.
-document.addEventListener('click', (event) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest('a[href^="#"]');
-  if (link) revealLinkedDetails(link.hash);
-});
+// Keep links to the original English library fragments working.
+const legacyFragments = {
+  'paper-two-guide': ['paper-two-guide-title'],
+  'paper-two-examples': ['paper-two-examples-title', 'prompt-narrative-perspective', 'prompt-minor-characters'],
+  'the-metamorphosis': ['metamorphosis-title', 'gregor-wakes', 'apple-attack', 'grete-violin'],
+  'the-bluest-eye': ['bluest-eye-title', 'primer-marigolds', 'claudia-doll', 'fisher-kitchen', 'pecola-last-conversation'],
+};
 
 function followFragment() {
-  const target = revealLinkedDetails(location.hash);
-  target?.scrollIntoView();
+  const fragment = location.hash.slice(1);
+  if (!fragment) return;
+
+  if (resourceCards.length) {
+    for (const card of resourceCards) {
+      if (card.id === fragment) {
+        location.replace(card.href);
+        return;
+      }
+      if (legacyFragments[card.id]?.includes(fragment)) {
+        location.replace(`${card.href}${location.hash}`);
+        return;
+      }
+    }
+  }
+
+  const target = document.getElementById(fragment);
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+    target.scrollIntoView();
+  }
 }
 
-if (location.hash) followFragment();
+followFragment();
 window.addEventListener('hashchange', followFragment);

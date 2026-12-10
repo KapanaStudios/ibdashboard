@@ -1889,9 +1889,10 @@
     backLink.href = state.classInfo.homeUrl || `/${slug}/`;
     backLink.innerHTML = `${I ? I.svg('arrow-left', 'ib-icon-sm') : '←'} ${M.escapeHtml(state.classInfo.shortCode || state.classInfo.name)}`;
 
-    const subjectLibrary = slug === 'computer-science' || slug === 'math-ai';
+    const sourceSection = slug === 'physics' || slug === 'english';
+    const subjectLibrary = ['computer-science', 'math-ai', 'english'].includes(slug);
     const paperLibraryLink = document.getElementById('paper-library-link');
-    paperLibraryLink.href = slug === 'physics' ? '/physics/#source-papers'
+    paperLibraryLink.href = sourceSection ? `${backLink.href}#source-papers`
       : subjectLibrary ? backLink.href : '/past-papers/pdf-library/index.html';
     paperLibraryLink.innerHTML = `${I ? I.svg('file-text', 'ib-icon-sm') : ''} ${subjectLibrary ? 'Papers' : 'PDFs'}`;
     const hasRatedQuestions = state.questions.some((q) => ['easy', 'medium', 'hard'].includes(q.difficulty));
