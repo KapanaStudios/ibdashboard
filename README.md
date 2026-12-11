@@ -13,7 +13,7 @@ Interactive lessons, subject libraries, and past-paper practice for the IB Diplo
 | [Mathematics AA HL](https://ib-dashboard.onrender.com/math-aa-hl/) | Past papers and topic practice |
 | [Mathematics AI](https://ib-dashboard.onrender.com/math-ai/) | HL and SL specimen practice and past papers |
 | [Computer Science](https://ib-dashboard.onrender.com/computer-science/) | HL and SL specimen practice for the 2027 syllabus and a previous-syllabus archive |
-| [English A](https://ib-dashboard.onrender.com/english/) | 65 past-paper questions, Paper 2 guide and worked examples, character and scene analysis, and a comparison bank |
+| [English A: Language and Literature](https://ib-dashboard.onrender.com/english/) | 65 in-page practice questions based on past-paper topics, Paper 2 guide and worked examples, character and scene analysis, and a comparison bank |
 
 ## Running locally
 
