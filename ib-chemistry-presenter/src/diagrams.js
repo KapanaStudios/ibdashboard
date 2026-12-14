@@ -724,6 +724,984 @@
     `;
   }
 
+  // ---------------------------------------------------------------------------
+  // 5. R3.1 Interactive pH / pOH & Kw(T) Formula Explorer
+  // ---------------------------------------------------------------------------
+  function mountPhKwExplorer(container, spec) {
+    // Thermodynamic Kw(T) anchors (deg C -> Kw)
+    const KW_TABLE = [
+      { t: 0, kw: 1.14e-15 },
+      { t: 10, kw: 2.93e-15 },
+      { t: 25, kw: 1.00e-14 },
+      { t: 37, kw: 2.40e-14 },
+      { t: 50, kw: 5.48e-14 },
+      { t: 75, kw: 1.99e-13 },
+      { t: 100, kw: 5.13e-13 }
+    ];
+
+    function kwAtTemp(tempC) {
+      if (tempC <= KW_TABLE[0].t) return KW_TABLE[0].kw;
+      if (tempC >= KW_TABLE[KW_TABLE.length - 1].t) return KW_TABLE[KW_TABLE.length - 1].kw;
+      for (let i = 0; i < KW_TABLE.length - 1; i++) {
+        const a = KW_TABLE[i];
+        const b = KW_TABLE[i + 1];
+        if (tempC >= a.t && tempC <= b.t) {
+          const frac = (tempC - a.t) / (b.t - a.t);
+          // Log-linear interpolation matches van't Hoff behavior closely
+          const logKw = Math.log10(a.kw) + frac * (Math.log10(b.kw) - Math.log10(a.kw));
+          return Math.pow(10, logKw);
+        }
+      }
+      return 1e-14;
+    }
+
+    let tempC = spec.initialTempC !== undefined ? spec.initialTempC : 25;
+    let ph = spec.initialPh !== undefined ? spec.initialPh : 7.0;
+    let lockNeutral = !!spec.initialNeutral;
+
+    container.innerHTML = `
+      <div class="diagram-card">
+        <div class="diagram-header">
+          <div>
+            <span class="diagram-kicker">INTERACTIVE FORMULA LAB · pH, pOH &amp; K<sub>w</sub>(T)</span>
+            <h4 class="diagram-title">${esc(spec.title || 'Why [H⁺] and [OH⁻] Act Like a Seesaw — Even When Temperature Changes')}</h4>
+          </div>
+          <div class="sim-presets" data-presets>
+            <button type="button" class="preset-chip" data-preset="water25">Pure H₂O (25 °C)</button>
+            <button type="button" class="preset-chip" data-preset="water37">Body Temp (37 °C)</button>
+            <button type="button" class="preset-chip" data-preset="water50">Hot H₂O (50 °C)</button>
+            <button type="button" class="preset-chip" data-preset="ph3">Acid (pH 3.0)</button>
+            <button type="button" class="preset-chip" data-preset="ph5">Diluted (pH 5.0)</button>
+          </div>
+        </div>
+        <div class="sim-svg-wrap" data-svg-wrap></div>
+        <div class="sim-controls">
+          <div class="sim-slider-row">
+            <label><strong>pH:</strong> <span data-ph-lbl>${ph.toFixed(2)}</span></label>
+            <span class="diagram-hint">Each +1 pH unit lowers [H⁺] by 10× and raises [OH⁻] by 10×</span>
+          </div>
+          <input type="range" class="sim-range" min="1" max="13" step="0.1" value="${ph}" data-slider="ph" />
+
+          <div class="sim-slider-row" style="margin-top:10px;">
+            <label><strong>Temperature, <em>T</em>:</strong> <span data-t-lbl>${tempC} °C</span></label>
+            <span class="diagram-hint">Water autoionization is endothermic: higher <em>T</em> shifts equilibrium right → <em>K</em><sub>w</sub> ↑</span>
+          </div>
+          <input type="range" class="sim-range" min="0" max="100" step="1" value="${tempC}" data-slider="T" />
+
+          <div class="sim-readout-grid" data-readouts></div>
+        </div>
+      </div>
+    `;
+
+    const svgWrap = container.querySelector('[data-svg-wrap]');
+    const readouts = container.querySelector('[data-readouts]');
+    const phSlider = container.querySelector('[data-slider="ph"]');
+    const tSlider = container.querySelector('[data-slider="T"]');
+    const phLbl = container.querySelector('[data-ph-lbl]');
+    const tLbl = container.querySelector('[data-t-lbl]');
+
+    function render() {
+      const kw = kwAtTemp(tempC);
+      const pkw = -Math.log10(kw);
+      const neutralPh = pkw / 2;
+      if (lockNeutral) {
+        ph = neutralPh;
+        phSlider.value = ph.toFixed(2);
+      }
+      const poh = pkw - ph;
+      const hConc = Math.pow(10, -ph);
+      const ohConc = Math.pow(10, -poh);
+
+      let status = 'NEUTRAL ([H⁺] = [OH⁻])';
+      let statusColor = 'var(--ok)';
+      if (ph < neutralPh - 0.04) {
+        status = 'ACIDIC ([H⁺] > [OH⁻])';
+        statusColor = 'var(--danger)';
+      } else if (ph > neutralPh + 0.04) {
+        status = 'BASIC / ALKALINE ([OH⁻] > [H⁺])';
+        statusColor = 'var(--accent)';
+      }
+
+      phLbl.textContent = ph.toFixed(2);
+      tLbl.textContent = `${tempC} °C (${tempC + 273} K)`;
+
+      // Log-scale bar heights (map pH 0..14 -> bar height 120..12)
+      const hBar = Math.max(10, Math.min(126, ((14 - ph) / 14) * 126));
+      const ohBar = Math.max(10, Math.min(126, ((14 - poh) / 14) * 126));
+      const tiltDeg = Math.max(-16, Math.min(16, (ph - neutralPh) * 3.0));
+
+      // pH ruler marker position (0..14 across x=60..580)
+      const phX = 60 + (Math.max(0, Math.min(14, ph)) / 14) * 520;
+      const neutX = 60 + (Math.max(0, Math.min(14, neutralPh)) / 14) * 520;
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 640 230" class="physics-svg" role="img" aria-label="pH and Kw inverse concentration seesaw">
+          <rect x="0" y="0" width="640" height="230" fill="var(--svg-sky)" />
+
+          <!-- Status pill -->
+          <rect x="175" y="10" width="290" height="26" rx="13" fill="var(--surface)" stroke="${statusColor}" stroke-width="1.5" />
+          <text x="320" y="27" text-anchor="middle" fill="${statusColor}" font-size="11.5" font-weight="800">${status}</text>
+
+          <!-- Seesaw balance for [H+] vs [OH-] -->
+          <g transform="translate(320, 140)">
+            <polygon points="-14,22 14,22 0,0" fill="var(--svg-muted)" opacity="0.65" />
+            <g transform="rotate(${tiltDeg.toFixed(1)})">
+              <line x1="-175" y1="0" x2="175" y2="0" stroke="var(--svg-ink)" stroke-width="3.5" stroke-linecap="round" />
+              <!-- Left pan: [H+] -->
+              <rect x="-155" y="${(-hBar).toFixed(1)}" width="74" height="${hBar.toFixed(1)}" rx="5" fill="var(--danger)" opacity="0.82" />
+              <text x="-118" y="${(-hBar - 7).toFixed(1)}" text-anchor="middle" fill="var(--svg-ink)" font-size="11.5" font-weight="800">[H⁺]</text>
+              <!-- Right pan: [OH-] -->
+              <rect x="81" y="${(-ohBar).toFixed(1)}" width="74" height="${ohBar.toFixed(1)}" rx="5" fill="var(--accent)" opacity="0.82" />
+              <text x="118" y="${(-ohBar - 7).toFixed(1)}" text-anchor="middle" fill="var(--svg-ink)" font-size="11.5" font-weight="800">[OH⁻]</text>
+            </g>
+          </g>
+
+          <!-- pH Number Line with moving Neutral Point -->
+          <line x1="60" y1="196" x2="580" y2="196" stroke="var(--svg-ink)" stroke-width="2" />
+          ${[0, 2, 4, 6, 7, 8, 10, 12, 14]
+            .map((n) => {
+              const x = 60 + (n / 14) * 520;
+              return `<line x1="${x.toFixed(1)}" y1="191" x2="${x.toFixed(1)}" y2="201" stroke="var(--svg-muted)" stroke-width="1.2" />
+                      <text x="${x.toFixed(1)}" y="216" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5">${n}</text>`;
+            })
+            .join('')}
+
+          <!-- Neutral point marker at pKw / 2 -->
+          <line x1="${neutX.toFixed(1)}" y1="176" x2="${neutX.toFixed(1)}" y2="202" stroke="var(--ok)" stroke-width="2" stroke-dasharray="3 2" />
+          <text x="${neutX.toFixed(1)}" y="172" text-anchor="middle" fill="var(--ok)" font-size="10" font-weight="800">Neutral = ${neutralPh.toFixed(2)}</text>
+
+          <!-- Current pH marker -->
+          <circle cx="${phX.toFixed(1)}" cy="196" r="6.5" fill="${statusColor}" stroke="var(--surface)" stroke-width="2" />
+        </svg>
+      `;
+
+      readouts.innerHTML = `
+        <div class="sim-readout"><span class="ro-label">[H⁺] = 10⁻ᵖᴴ</span><span class="ro-val">${formatSciHtml(hConc, 3)} mol dm⁻³</span></div>
+        <div class="sim-readout"><span class="ro-label">[OH⁻] = K_w / [H⁺]</span><span class="ro-val">${formatSciHtml(ohConc, 3)} mol dm⁻³</span></div>
+        <div class="sim-readout"><span class="ro-label">pOH = pK_w − pH</span><span class="ro-val">${poh.toFixed(2)}</span></div>
+        <div class="sim-readout"><span class="ro-label">K_w (${tempC} °C) · pK_w</span><span class="ro-val">${formatSciHtml(kw, 3)} · ${pkw.toFixed(2)}</span></div>
+      `;
+    }
+
+    phSlider.addEventListener('input', () => {
+      lockNeutral = false;
+      ph = Number(phSlider.value);
+      render();
+    });
+    tSlider.addEventListener('input', () => {
+      tempC = Number(tSlider.value);
+      render();
+    });
+    container.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'water25') { tempC = 25; lockNeutral = true; }
+        else if (p === 'water37') { tempC = 37; lockNeutral = true; }
+        else if (p === 'water50') { tempC = 50; lockNeutral = true; }
+        else if (p === 'ph3') { tempC = 25; lockNeutral = false; ph = 3.0; phSlider.value = '3.0'; }
+        else if (p === 'ph5') { tempC = 25; lockNeutral = false; ph = 5.0; phSlider.value = '5.0'; }
+        tSlider.value = String(tempC);
+        render();
+      });
+    });
+
+    render();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 6. R3.1 Strong vs. Weak & Concentrated Particle Lab
+  // ---------------------------------------------------------------------------
+  function mountStrongWeakLab(container, spec) {
+    let isStrong = true;
+    let conc = 0.10; // mol dm^-3
+    const KA_WEAK = 1.74e-5; // CH3COOH
+
+    container.innerHTML = `
+      <div class="diagram-card">
+        <div class="diagram-header">
+          <div>
+            <span class="diagram-kicker">INTERACTIVE PARTICLE LAB · STRONG vs. WEAK &amp; CONCENTRATED</span>
+            <h4 class="diagram-title">${esc(spec.title || 'Dissociation Extent (Strength) vs. Moles per dm³ (Concentration)')}</h4>
+          </div>
+          <div class="sim-presets" data-presets>
+            <button type="button" class="preset-chip" data-preset="eq-strong">0.10 M HCl (Strong)</button>
+            <button type="button" class="preset-chip" data-preset="eq-weak">0.10 M CH₃COOH (Weak)</button>
+            <button type="button" class="preset-chip" data-preset="dil-strong">0.01 M HCl (Dilute Strong)</button>
+            <button type="button" class="preset-chip" data-preset="conc-weak">1.00 M CH₃COOH (Conc. Weak)</button>
+          </div>
+        </div>
+        <div class="sim-svg-wrap" data-svg-wrap></div>
+        <div class="sim-controls">
+          <div class="sim-slider-row">
+            <span><strong>Acid Type:</strong></span>
+            <div class="sim-mode-pills">
+              <button type="button" class="pill-btn active" data-type="strong">Strong Acid (HCl → H⁺ + Cl⁻)</button>
+              <button type="button" class="pill-btn" data-type="weak">Weak Acid (CH₃COOH ⇌ H⁺ + CH₃COO⁻)</button>
+            </div>
+          </div>
+          <div class="sim-slider-row" style="margin-top:10px;">
+            <label><strong>Concentration:</strong> <span data-c-lbl>0.10 mol dm⁻³</span></label>
+            <span class="diagram-hint">Notice: 0.01 M HCl has a LOWER pH than 1.00 M CH₃COOH!</span>
+          </div>
+          <input type="range" class="sim-range" min="-2" max="0" step="0.05" value="-1" data-slider="logc" />
+          <div class="sim-readout-grid" data-readouts></div>
+        </div>
+      </div>
+    `;
+
+    const svgWrap = container.querySelector('[data-svg-wrap]');
+    const readouts = container.querySelector('[data-readouts]');
+    const cSlider = container.querySelector('[data-slider="logc"]');
+    const cLbl = container.querySelector('[data-c-lbl]');
+    const typeBtns = container.querySelectorAll('[data-type]');
+
+    function render() {
+      const hConc = isStrong ? conc : (-KA_WEAK + Math.sqrt(KA_WEAK * KA_WEAK + 4 * KA_WEAK * conc)) / 2;
+      const pctIon = (hConc / conc) * 100;
+      const ph = -Math.log10(hConc);
+      const condPct = Math.min(100, Math.max(4, (Math.log10(hConc) + 4) / 4 * 100));
+      const ratePct = condPct;
+
+      cLbl.textContent = `${conc.toFixed(conc < 0.1 ? 3 : 2)} mol dm⁻³`;
+      typeBtns.forEach((b) => b.classList.toggle('active', (b.dataset.type === 'strong') === isStrong));
+
+      // Deterministic particle layout (6 to 24 molecules depending on concentration)
+      const totalMols = Math.max(6, Math.min(24, Math.round(6 + ((Math.log10(conc) + 2) / 2) * 18)));
+      const dissociated = isStrong ? totalMols : Math.max(1, Math.round(totalMols * Math.max(0.05, pctIon / 100)));
+
+      let particlesSvg = '';
+      for (let i = 0; i < totalMols; i++) {
+        const col = i % 6;
+        const row = Math.floor(i / 6);
+        const cx = 48 + col * 42 + ((row % 2) * 12);
+        const cy = 48 + row * 40;
+        if (i < dissociated) {
+          // Dissociated H+ and A-
+          particlesSvg += `
+            <circle cx="${cx - 10}" cy="${cy - 4}" r="6.5" fill="var(--danger)" />
+            <text x="${cx - 10}" y="${cy - 1}" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800">H⁺</text>
+            <circle cx="${cx + 10}" cy="${cy + 5}" r="8.5" fill="var(--accent)" />
+            <text x="${cx + 10}" y="${cy + 8}" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800">A⁻</text>
+          `;
+        } else {
+          // Intact HA molecule
+          particlesSvg += `
+            <rect x="${cx - 14}" y="${cy - 9}" width="28" height="18" rx="9" fill="var(--surface)" stroke="var(--svg-muted)" stroke-width="1.6" />
+            <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="var(--svg-ink)" font-size="8.5" font-weight="700">HA</text>
+          `;
+        }
+      }
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 640 220" class="physics-svg" role="img" aria-label="Particle model of strong vs weak acid">
+          <rect x="0" y="0" width="640" height="220" fill="var(--svg-sky)" />
+
+          <!-- Beaker / Particle Box -->
+          <rect x="20" y="18" width="290" height="184" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="165" y="13" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="700">PARTICLE VIEW (${isStrong ? '100% IONIZED' : `${pctIon.toFixed(1)}% IONIZED`})</text>
+          ${particlesSvg}
+
+          <!-- Right Panel: 3 Experimental Distinguishing Tests -->
+          <text x="335" y="34" fill="var(--svg-ink)" font-size="12" font-weight="800">3 Experimental Tests (Depend on [H⁺] &amp; [ions])</text>
+
+          <!-- 1. Electrical Conductivity -->
+          <text x="335" y="62" fill="var(--svg-muted)" font-size="11" font-weight="700">1. Electrical Conductivity</text>
+          <rect x="335" y="69" width="275" height="16" rx="8" fill="var(--surface)" stroke="var(--border)" />
+          <rect x="335" y="69" width="${(2.75 * condPct).toFixed(1)}" height="16" rx="8" fill="var(--accent)" />
+
+          <!-- 2. Rate of Reaction with Mg / CaCO3 -->
+          <text x="335" y="112" fill="var(--svg-muted)" font-size="11" font-weight="700">2. Rate with Mg(s) or CaCO₃(s) (Effervescence)</text>
+          <rect x="335" y="119" width="275" height="16" rx="8" fill="var(--surface)" stroke="var(--border)" />
+          <rect x="335" y="119" width="${(2.75 * ratePct).toFixed(1)}" height="16" rx="8" fill="var(--warn)" />
+
+          <!-- 3. pH Meter -->
+          <text x="335" y="162" fill="var(--svg-muted)" font-size="11" font-weight="700">3. pH Meter Reading (Lower = More [H⁺])</text>
+          <rect x="335" y="169" width="120" height="32" rx="6" fill="var(--surface)" stroke="var(--danger)" stroke-width="1.6" />
+          <text x="395" y="190" text-anchor="middle" fill="var(--danger)" font-size="15" font-weight="800">pH ${ph.toFixed(2)}</text>
+          <text x="468" y="189" fill="var(--svg-muted)" font-size="11">[H⁺] = ${formatSci(hConc, 2)} M</text>
+        </svg>
+      `;
+
+      readouts.innerHTML = `
+        <div class="sim-readout"><span class="ro-label">Dissociation</span><span class="ro-val">${isStrong ? '100% (→)' : `${pctIon.toFixed(2)}% (⇌)`}</span></div>
+        <div class="sim-readout"><span class="ro-label">[H⁺]</span><span class="ro-val">${formatSciHtml(hConc, 3)} mol dm⁻³</span></div>
+        <div class="sim-readout"><span class="ro-label">pH</span><span class="ro-val">${ph.toFixed(2)}</span></div>
+        <div class="sim-readout"><span class="ro-label">Conductivity</span><span class="ro-val">${condPct > 65 ? 'High' : condPct > 35 ? 'Moderate' : 'Low'}</span></div>
+      `;
+    }
+
+    typeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        isStrong = btn.dataset.type === 'strong';
+        render();
+      });
+    });
+    cSlider.addEventListener('input', () => {
+      conc = Math.pow(10, Number(cSlider.value));
+      render();
+    });
+    container.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'eq-strong') { isStrong = true; conc = 0.10; cSlider.value = '-1'; }
+        else if (p === 'eq-weak') { isStrong = false; conc = 0.10; cSlider.value = '-1'; }
+        else if (p === 'dil-strong') { isStrong = true; conc = 0.01; cSlider.value = '-2'; }
+        else if (p === 'conc-weak') { isStrong = false; conc = 1.00; cSlider.value = '0'; }
+        render();
+      });
+    });
+
+    render();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. R3.1 Ka / Kb & Conjugate Pair Seesaw (HL)
+  // ---------------------------------------------------------------------------
+  function mountKaKbSeesaw(container, spec) {
+    const ACIDS = [
+      { id: 'hf', label: 'HF / F⁻', pka: 3.17 },
+      { id: 'hcooh', label: 'HCOOH / HCOO⁻', pka: 3.75 },
+      { id: 'ch3cooh', label: 'CH₃COOH / CH₃COO⁻', pka: 4.76 },
+      { id: 'hcn', label: 'HCN / CN⁻', pka: 9.21 },
+      { id: 'nh4', label: 'NH₄⁺ / NH₃', pka: 9.25 }
+    ];
+
+    let pka = spec.initialPka !== undefined ? spec.initialPka : 4.76;
+    let pairLabel = 'CH₃COOH / CH₃COO⁻';
+
+    container.innerHTML = `
+      <div class="diagram-card">
+        <div class="diagram-header">
+          <div>
+            <span class="diagram-kicker">INTERACTIVE HL MODEL · K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub></span>
+            <h4 class="diagram-title">${esc(spec.title || 'Why a Weaker Acid Always Has a Stronger Conjugate Base')}</h4>
+          </div>
+          <div class="sim-presets">
+            ${ACIDS.map((a) => `<button type="button" class="preset-chip" data-pka="${a.pka}" data-lbl="${esc(a.label)}">${esc(a.label)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="sim-svg-wrap" data-svg-wrap></div>
+        <div class="sim-controls">
+          <div class="sim-slider-row">
+            <label><strong>Acid p<em>K</em><sub>a</sub>:</strong> <span data-pka-lbl>${pka.toFixed(2)}</span> (${esc(pairLabel)})</label>
+            <span class="diagram-hint">Watch p<em>K</em><sub>a</sub> + p<em>K</em><sub>b</sub> = 14.00 stay locked at 298 K</span>
+          </div>
+          <input type="range" class="sim-range" min="1.5" max="11.5" step="0.05" value="${pka}" data-slider="pka" />
+          <div class="sim-readout-grid" data-readouts></div>
+        </div>
+      </div>
+    `;
+
+    const svgWrap = container.querySelector('[data-svg-wrap]');
+    const readouts = container.querySelector('[data-readouts]');
+    const slider = container.querySelector('[data-slider="pka"]');
+    const pkaLbl = container.querySelector('[data-pka-lbl]');
+
+    function render() {
+      const pkb = 14.0 - pka;
+      const ka = Math.pow(10, -pka);
+      const kb = Math.pow(10, -pkb);
+      // For a 0.10 M acid solution: [H+] ≈ sqrt(Ka * 0.10)
+      const hConc = (-ka + Math.sqrt(ka * ka + 4 * ka * 0.10)) / 2;
+      const pct = (hConc / 0.10) * 100;
+
+      // Strength bars (lower pK = stronger = taller bar)
+      const acidStrength = Math.max(8, Math.min(100, ((12 - pka) / 11) * 100));
+      const baseStrength = Math.max(8, Math.min(100, ((12 - pkb) / 11) * 100));
+
+      pkaLbl.textContent = `${pka.toFixed(2)} — ${pairLabel}`;
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 640 215" class="physics-svg" role="img" aria-label="Conjugate acid-base strength seesaw">
+          <rect x="0" y="0" width="640" height="215" fill="var(--svg-sky)" />
+
+          <!-- Top equation banner -->
+          <text x="320" y="25" text-anchor="middle" fill="var(--svg-ink)" font-size="13" font-weight="800">pKₐ (${pka.toFixed(2)})  +  pK_b (${pkb.toFixed(2)})  =  14.00</text>
+
+          <!-- Left column: Acid HA -->
+          <rect x="44" y="42" width="246" height="154" rx="10" fill="var(--surface)" stroke="var(--danger)" stroke-width="1.4" />
+          <text x="167" y="64" text-anchor="middle" fill="var(--danger)" font-size="12.5" font-weight="800">Acid (HA) Strength</text>
+          <text x="167" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Kₐ = [H⁺][A⁻] / [HA]</text>
+          <rect x="68" y="96" width="198" height="20" rx="10" fill="var(--svg-sky)" stroke="var(--border)" />
+          <rect x="68" y="96" width="${(1.98 * acidStrength).toFixed(1)}" height="20" rx="10" fill="var(--danger)" />
+          <text x="167" y="140" text-anchor="middle" fill="var(--svg-ink)" font-size="12" font-weight="700">pKₐ = ${pka.toFixed(2)}  (${pka < 4.5 ? 'Stronger weak acid' : pka > 8 ? 'Very weak acid' : 'Moderate weak acid'})</text>
+          <text x="167" y="160" text-anchor="middle" fill="var(--svg-muted)" font-size="11">In 0.10 M HA: ${pct < 0.1 ? pct.toExponential(1) : pct.toFixed(2)}% dissociated</text>
+          <text x="167" y="179" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5">Smaller pKₐ → larger numerator [H⁺][A⁻]</text>
+
+          <!-- Center link arrow -->
+          <text x="320" y="114" text-anchor="middle" fill="var(--svg-ink)" font-size="18" font-weight="800">⇄</text>
+          <text x="320" y="134" text-anchor="middle" fill="var(--svg-muted)" font-size="10" font-weight="700">Conjugate</text>
+          <text x="320" y="147" text-anchor="middle" fill="var(--svg-muted)" font-size="10" font-weight="700">Pair</text>
+
+          <!-- Right column: Conjugate Base A- -->
+          <rect x="350" y="42" width="246" height="154" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4" />
+          <text x="473" y="64" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="800">Conjugate Base (A⁻) Strength</text>
+          <text x="473" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="11">K_b = K_w / Kₐ</text>
+          <rect x="374" y="96" width="198" height="20" rx="10" fill="var(--svg-sky)" stroke="var(--border)" />
+          <rect x="374" y="96" width="${(1.98 * baseStrength).toFixed(1)}" height="20" rx="10" fill="var(--accent)" />
+          <text x="473" y="140" text-anchor="middle" fill="var(--svg-ink)" font-size="12" font-weight="700">pK_b = ${pkb.toFixed(2)}  (${pkb < 5 ? 'Stronger conj. base' : pkb > 9.5 ? 'Very weak conj. base' : 'Moderate conj. base'})</text>
+          <text x="473" y="160" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Hydrolyses H₂O ${pkb < 7 ? 'readily (basic salt!)' : 'barely'}</text>
+          <text x="473" y="179" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5">Dividing K_w by small Kₐ gives larger K_b</text>
+        </svg>
+      `;
+
+      readouts.innerHTML = `
+        <div class="sim-readout"><span class="ro-label">Kₐ = 10⁻ᵖᴷᵃ</span><span class="ro-val">${formatSciHtml(ka, 3)}</span></div>
+        <div class="sim-readout"><span class="ro-label">pKₐ</span><span class="ro-val">${pka.toFixed(2)}</span></div>
+        <div class="sim-readout"><span class="ro-label">K_b = K_w / Kₐ</span><span class="ro-val">${formatSciHtml(kb, 3)}</span></div>
+        <div class="sim-readout"><span class="ro-label">pK_b = 14 − pKₐ</span><span class="ro-val">${pkb.toFixed(2)}</span></div>
+      `;
+    }
+
+    slider.addEventListener('input', () => {
+      pka = Number(slider.value);
+      pairLabel = 'Custom HA / A⁻';
+      render();
+    });
+    container.querySelectorAll('[data-pka]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pka = Number(btn.dataset.pka);
+        pairLabel = btn.dataset.lbl;
+        slider.value = String(pka);
+        render();
+      });
+    });
+
+    render();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. R3.1 Salt Hydrolysis Predictor (HL)
+  // ---------------------------------------------------------------------------
+  function mountSaltHydrolysisLab(container, spec) {
+    const SALTS = [
+      {
+        id: 'nacl',
+        formula: 'NaCl',
+        cation: 'Na⁺ (from strong base NaOH)',
+        anion: 'Cl⁻ (from strong acid HCl)',
+        hydrolyses: 'Neither ion hydrolyses water',
+        equation: 'Na⁺(aq) + Cl⁻(aq) + H₂O(l) → no proton transfer',
+        outcome: 'NEUTRAL (pH = 7)',
+        color: 'var(--ok)',
+        why: 'Both ions are conjugates of strong parents, so their Kₐ and K_b are negligibly small.'
+      },
+      {
+        id: 'ch3coona',
+        formula: 'CH₃COONa',
+        cation: 'Na⁺ (from strong base NaOH — spectator)',
+        anion: 'CH₃COO⁻ (conjugate base of weak acid CH₃COOH)',
+        hydrolyses: 'Anion hydrolyses water → releases OH⁻',
+        equation: 'CH₃COO⁻(aq) + H₂O(l) ⇌ CH₃COOH(aq) + OH⁻(aq)',
+        outcome: 'BASIC (pH > 7)',
+        color: 'var(--accent)',
+        why: 'Weak parent acid → appreciable conjugate base CH₃COO⁻ abstracts H⁺ from water.'
+      },
+      {
+        id: 'na2co3',
+        formula: 'Na₂CO₃',
+        cation: 'Na⁺ (from strong base NaOH — spectator)',
+        anion: 'CO₃²⁻ (conjugate base of weak acid HCO₃⁻)',
+        hydrolyses: 'Anion hydrolyses water → releases OH⁻',
+        equation: 'CO₃²⁻(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + OH⁻(aq)',
+        outcome: 'BASIC (pH > 7)',
+        color: 'var(--accent)',
+        why: 'CO₃²⁻ is a strong enough conjugate base to accept H⁺ from water, raising pH well above 7.'
+      },
+      {
+        id: 'nh4cl',
+        formula: 'NH₄Cl',
+        cation: 'NH₄⁺ (conjugate acid of weak base NH₃)',
+        anion: 'Cl⁻ (from strong acid HCl — spectator)',
+        hydrolyses: 'Cation hydrolyses water → releases H₃O⁺',
+        equation: 'NH₄⁺(aq) + H₂O(l) ⇌ NH₃(aq) + H₃O⁺(aq)',
+        outcome: 'ACIDIC (pH < 7)',
+        color: 'var(--danger)',
+        why: 'Weak parent base NH₃ → its conjugate acid NH₄⁺ donates H⁺ to water.'
+      },
+      {
+        id: 'fecl3',
+        formula: 'FeCl₃ / AlCl₃',
+        cation: '[Fe(H₂O)₆]³⁺ (small, high-charge 3+ metal ion)',
+        anion: 'Cl⁻ (from strong acid HCl — spectator)',
+        hydrolyses: 'Hydrated 3+ cation polarizes O–H bonds → releases H⁺',
+        equation: '[Fe(H₂O)₆]³⁺(aq) ⇌ [Fe(H₂O)₅(OH)]²⁺(aq) + H⁺(aq)',
+        outcome: 'ACIDIC (pH < 7)',
+        color: 'var(--danger)',
+        why: 'High charge density of Fe³⁺/Al³⁺ pulls electron density from coordinated H₂O, weakening O–H bonds so a proton dissociates.'
+      },
+      {
+        id: 'nh4ch3coo',
+        formula: 'NH₄CH₃COO',
+        cation: 'NH₄⁺ (from weak base NH₃, pKₐ = 9.25)',
+        anion: 'CH₃COO⁻ (from weak acid CH₃COOH, pK_b = 9.24)',
+        hydrolyses: 'BOTH ions hydrolyse water',
+        equation: 'Compare Kₐ(cation) vs. K_b(anion)',
+        outcome: 'DEPENDS ON Kₐ vs K_b (here ≈ 7)',
+        color: 'var(--solid)',
+        why: 'If Kₐ(cation) > K_b(anion) → acidic; if K_b(anion) > Kₐ(cation) → basic. Cannot generalize without data!'
+      }
+    ];
+
+    let activeId = 'ch3coona';
+
+    container.innerHTML = `
+      <div class="diagram-card">
+        <div class="diagram-header">
+          <div>
+            <span class="diagram-kicker">INTERACTIVE HL PREDICTOR · SALT HYDROLYSIS</span>
+            <h4 class="diagram-title">${esc(spec.title || 'Trace Each Ion Back to Its Parent Acid & Base')}</h4>
+          </div>
+          <div class="sim-presets">
+            ${SALTS.map((s) => `<button type="button" class="preset-chip" data-salt="${s.id}">${esc(s.formula)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="sim-svg-wrap" data-svg-wrap></div>
+        <div class="sim-controls">
+          <div class="sim-readout-grid" data-readouts></div>
+        </div>
+      </div>
+    `;
+
+    const svgWrap = container.querySelector('[data-svg-wrap]');
+    const readouts = container.querySelector('[data-readouts]');
+
+    function render() {
+      const s = SALTS.find((x) => x.id === activeId) || SALTS[0];
+      container.querySelectorAll('[data-salt]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.salt === s.id);
+      });
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 640 205" class="physics-svg" role="img" aria-label="Salt hydrolysis pathway for ${esc(s.formula)}">
+          <rect x="0" y="0" width="640" height="205" fill="var(--svg-sky)" />
+
+          <!-- Salt box -->
+          <rect x="235" y="12" width="170" height="36" rx="8" fill="var(--surface)" stroke="${s.color}" stroke-width="1.8" />
+          <text x="320" y="35" text-anchor="middle" fill="var(--svg-ink)" font-size="14" font-weight="800">${esc(s.formula)}(aq)</text>
+
+          <!-- Split arrows -->
+          <line x1="275" y1="48" x2="170" y2="70" stroke="var(--svg-muted)" stroke-width="1.5" />
+          <line x1="365" y1="48" x2="470" y2="70" stroke="var(--svg-muted)" stroke-width="1.5" />
+
+          <!-- Cation box -->
+          <rect x="24" y="70" width="286" height="44" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+          <text x="167" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="10" font-weight="700">CATION (FROM PARENT BASE)</text>
+          <text x="167" y="105" text-anchor="middle" fill="var(--svg-ink)" font-size="11.5" font-weight="700">${esc(s.cation)}</text>
+
+          <!-- Anion box -->
+          <rect x="330" y="70" width="286" height="44" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+          <text x="473" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="10" font-weight="700">ANION (FROM PARENT ACID)</text>
+          <text x="473" y="105" text-anchor="middle" fill="var(--svg-ink)" font-size="11.5" font-weight="700">${esc(s.anion)}</text>
+
+          <!-- Hydrolysis equilibrium box -->
+          <rect x="24" y="128" width="592" height="64" rx="8" fill="var(--surface)" stroke="${s.color}" stroke-width="1.6" />
+          <text x="320" y="147" text-anchor="middle" fill="${s.color}" font-size="11.5" font-weight="800">${esc(s.outcome)}  ·  ${esc(s.hydrolyses)}</text>
+          <text x="320" y="172" text-anchor="middle" fill="var(--svg-ink)" font-size="13" font-weight="700">${esc(s.equation)}</text>
+        </svg>
+      `;
+
+      readouts.innerHTML = `
+        <div class="sim-readout" style="grid-column:1 / -1;"><span class="ro-label">Why? (From Kₐ × K_b = K_w)</span><span class="ro-val" style="font-size:13px;font-weight:500;">${esc(s.why)}</span></div>
+      `;
+    }
+
+    container.querySelectorAll('[data-salt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.salt;
+        render();
+      });
+    });
+
+    render();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 9. R3.1 Interactive 4-Curve Titration & Indicator Matcher (SL + HL)
+  // ---------------------------------------------------------------------------
+  function mountTitrationCurveExplorer(container, spec) {
+    const INDICATORS = [
+      { id: 'none', name: 'No Indicator', low: 0, high: 0, pkin: 0, cLow: '', cHigh: '' },
+      { id: 'mo', name: 'Methyl orange (3.1–4.4)', low: 3.1, high: 4.4, pkin: 3.7, cLow: 'Red', cHigh: 'Yellow' },
+      { id: 'bcg', name: 'Bromocresol green (3.8–5.4)', low: 3.8, high: 5.4, pkin: 4.7, cLow: 'Yellow', cHigh: 'Blue' },
+      { id: 'btb', name: 'Bromothymol blue (6.0–7.6)', low: 6.0, high: 7.6, pkin: 7.0, cLow: 'Yellow', cHigh: 'Blue' },
+      { id: 'phph', name: 'Phenolphthalein (8.3–10.0)', low: 8.3, high: 10.0, pkin: 9.3, cLow: 'Colourless', cHigh: 'Pink' }
+    ];
+
+    const CURVES = {
+      sasb: {
+        label: 'Strong Acid + Strong Base (HCl + NaOH)',
+        xLabel: 'Volume of 0.10 M NaOH added (cm³)',
+        eqPh: 7.0,
+        vertLow: 3.0,
+        vertHigh: 11.0,
+        hasHalfEq: false,
+        pka: null,
+        calcPh(v) {
+          const va = 25, ca = 0.10, cb = 0.10;
+          if (Math.abs(v - 25) < 0.05) return 7.0;
+          if (v < 25) {
+            const h = (ca * va - cb * v) / (va + v);
+            return -Math.log10(Math.max(1e-7, h));
+          }
+          const oh = (cb * v - ca * va) / (va + v);
+          return 14 + Math.log10(Math.max(1e-7, oh));
+        }
+      },
+      wasb: {
+        label: 'Weak Acid + Strong Base (CH₃COOH + NaOH)',
+        xLabel: 'Volume of 0.10 M NaOH added (cm³)',
+        eqPh: 8.72,
+        vertLow: 7.0,
+        vertHigh: 10.5,
+        hasHalfEq: true,
+        pka: 4.76,
+        calcPh(v) {
+          const ka = 1.74e-5, va = 25, ca = 0.10, cb = 0.10;
+          if (v <= 0.01) return -Math.log10(Math.sqrt(ka * ca));
+          if (v < 24.85) {
+            const nA = cb * v;
+            const nHA = ca * va - nA;
+            return 4.76 + Math.log10(nA / nHA);
+          }
+          if (Math.abs(v - 25) <= 0.15) {
+            const cSalt = (ca * va) / (va + 25);
+            const kb = 1e-14 / ka;
+            const oh = Math.sqrt(kb * cSalt);
+            return 14 + Math.log10(oh);
+          }
+          const oh = (cb * v - ca * va) / (va + v);
+          return 14 + Math.log10(Math.max(1e-7, oh));
+        }
+      },
+      sawb: {
+        label: 'Weak Base + Strong Acid (NH₃ + HCl)',
+        xLabel: 'Volume of 0.10 M HCl added (cm³)',
+        eqPh: 5.28,
+        vertLow: 3.5,
+        vertHigh: 7.0,
+        hasHalfEq: true,
+        pka: 9.25,
+        calcPh(v) {
+          const kb = 1.78e-5, vb = 25, cb = 0.10, ca = 0.10;
+          if (v <= 0.01) return 14 + Math.log10(Math.sqrt(kb * cb));
+          if (v < 24.85) {
+            const nBH = ca * v;
+            const nB = cb * vb - nBH;
+            const poh = 4.75 + Math.log10(nBH / nB);
+            return 14 - poh;
+          }
+          if (Math.abs(v - 25) <= 0.15) {
+            const cSalt = (cb * vb) / (vb + 25);
+            const ka = 1e-14 / kb;
+            const h = Math.sqrt(ka * cSalt);
+            return -Math.log10(h);
+          }
+          const h = (ca * v - cb * vb) / (vb + v);
+          return -Math.log10(Math.max(1e-7, h));
+        }
+      },
+      wawb: {
+        label: 'Weak Acid + Weak Base (CH₃COOH + NH₃)',
+        xLabel: 'Volume of 0.10 M NH₃ added (cm³)',
+        eqPh: 7.0,
+        vertLow: 6.4,
+        vertHigh: 7.6,
+        hasHalfEq: true,
+        pka: 4.76,
+        calcPh(v) {
+          const ka = 1.74e-5, va = 25, ca = 0.10, cb = 0.10;
+          if (v <= 0.01) return -Math.log10(Math.sqrt(ka * ca));
+          if (v < 24.4) {
+            const nA = cb * v;
+            const nHA = ca * va - nA;
+            return 4.76 + Math.log10(nA / nHA);
+          }
+          if (v <= 25.6) {
+            return 7.0 + (v - 25) * 1.1;
+          }
+          const nExcess = cb * (v - 25);
+          const nNH4 = ca * va;
+          const poh = 4.75 + Math.log10(nNH4 / nExcess);
+          return Math.min(10.8, 14 - poh);
+        }
+      }
+    };
+
+    let curveKey = spec.initialCurve || 'wasb';
+    let indKey = spec.initialIndicator || 'phph';
+    let vol = spec.initialVol !== undefined ? spec.initialVol : 12.5;
+
+    container.innerHTML = `
+      <div class="diagram-card">
+        <div class="diagram-header">
+          <div>
+            <span class="diagram-kicker">INTERACTIVE TITRATION &amp; INDICATOR LAB</span>
+            <h4 class="diagram-title">${esc(spec.title || 'Explore All 4 Titration Curves, Half-Equivalence & Indicator Choice')}</h4>
+          </div>
+          <div class="sim-presets">
+            <button type="button" class="preset-chip" data-curve="sasb">SA + SB</button>
+            <button type="button" class="preset-chip" data-curve="wasb">WA + SB</button>
+            <button type="button" class="preset-chip" data-curve="sawb">WB + SA</button>
+            <button type="button" class="preset-chip" data-curve="wawb">WA + WB</button>
+          </div>
+        </div>
+        <div class="sim-svg-wrap" data-svg-wrap></div>
+        <div class="sim-controls">
+          <div class="sim-slider-row">
+            <label><strong>Titrant Volume Added, <em>V</em>:</strong> <span data-v-lbl>${vol.toFixed(1)} cm³</span></label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="preset-chip" data-jump-v="12.5">Half-Eq (12.5 cm³)</button>
+              <button type="button" class="preset-chip" data-jump-v="25.0">Equivalence (25.0 cm³)</button>
+            </div>
+          </div>
+          <input type="range" class="sim-range" min="0" max="50" step="0.5" value="${vol}" data-slider="vol" />
+
+          <div class="sim-slider-row" style="margin-top:10px;">
+            <span><strong>Overlay IB Data Booklet Indicator:</strong></span>
+            <div class="sim-mode-pills">
+              ${INDICATORS.map((ind) => `<button type="button" class="pill-btn" data-ind="${ind.id}">${esc(ind.name)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="sim-readout-grid" data-readouts></div>
+        </div>
+      </div>
+    `;
+
+    const svgWrap = container.querySelector('[data-svg-wrap]');
+    const readouts = container.querySelector('[data-readouts]');
+    const vSlider = container.querySelector('[data-slider="vol"]');
+    const vLbl = container.querySelector('[data-v-lbl]');
+
+    function render() {
+      const c = CURVES[curveKey];
+      const ind = INDICATORS.find((x) => x.id === indKey) || INDICATORS[0];
+      const curPh = c.calcPh(vol);
+
+      vLbl.textContent = `${vol.toFixed(1)} cm³`;
+      container.querySelectorAll('[data-curve]').forEach((b) => b.classList.toggle('active', b.dataset.curve === curveKey));
+      container.querySelectorAll('[data-ind]').forEach((b) => b.classList.toggle('active', b.dataset.ind === indKey));
+
+      const xMin = 58, xMax = 590, yTop = 24, yBot = 204;
+      const vx = (v) => xMin + (v / 50) * (xMax - xMin);
+      const py = (p) => yBot - (Math.max(0, Math.min(14, p)) / 14) * (yBot - yTop);
+
+      // Build smooth curve path
+      const pts = [];
+      for (let v = 0; v <= 50; v += 0.25) {
+        pts.push(`${v === 0 ? 'M' : 'L'}${vx(v).toFixed(1)},${py(c.calcPh(v)).toFixed(1)}`);
+      }
+      const pathD = pts.join(' ');
+
+      // Indicator band & validity check
+      let indBandSvg = '';
+      let indVerdict = 'Select an indicator above';
+      if (ind.id !== 'none') {
+        const yHi = py(ind.high);
+        const yLo = py(ind.low);
+        const isValid = curveKey !== 'wawb' && ind.low >= c.vertLow - 0.1 && ind.high <= c.vertHigh + 0.1;
+        const bandColor = isValid ? 'var(--ok)' : 'var(--danger)';
+        indBandSvg = `
+          <rect x="${xMin}" y="${yHi.toFixed(1)}" width="${xMax - xMin}" height="${(yLo - yHi).toFixed(1)}" fill="${bandColor}" opacity="0.16" />
+          <line x1="${xMin}" y1="${py(ind.pkin).toFixed(1)}" x2="${xMax}" y2="${py(ind.pkin).toFixed(1)}" stroke="${bandColor}" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="${xMax - 6}" y="${(yHi + 12).toFixed(1)}" text-anchor="end" fill="${bandColor}" font-size="10.5" font-weight="800">${esc(ind.name)} — ${isValid ? 'VALID' : 'NOT SUITABLE'}</text>
+        `;
+        indVerdict = isValid
+          ? `VALID: ${ind.low}–${ind.high} fits inside the steep jump (${c.vertLow}–${c.vertHigh})`
+          : curveKey === 'wawb'
+          ? 'NO indicator works: WA+WB has no sharp vertical jump!'
+          : `INVALID: ${ind.low}–${ind.high} misses the vertical jump (${c.vertLow}–${c.vertHigh})`;
+      }
+
+      // Buffer zone shading for weak curves
+      const bufferSvg = c.hasHalfEq
+        ? `<rect x="${vx(4).toFixed(1)}" y="${yTop}" width="${(vx(21) - vx(4)).toFixed(1)}" height="${yBot - yTop}" fill="var(--solid)" opacity="0.07" />
+           <text x="${vx(12.5).toFixed(1)}" y="${yTop + 13}" text-anchor="middle" fill="var(--solid)" font-size="10" font-weight="700">Buffer Region</text>
+           <circle cx="${vx(12.5).toFixed(1)}" cy="${py(c.pka).toFixed(1)}" r="4.5" fill="var(--solid)" />
+           <text x="${(vx(12.5) + 8).toFixed(1)}" y="${(py(c.pka) + 14).toFixed(1)}" fill="var(--solid)" font-size="10" font-weight="800">Half-Eq: pH = pKₐ (${c.pka.toFixed(2)})</text>`
+        : '';
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 640 245" class="physics-svg" role="img" aria-label="${esc(c.label)}">
+          <rect x="0" y="0" width="640" height="245" fill="var(--svg-sky)" />
+
+          ${bufferSvg}
+          ${indBandSvg}
+
+          <!-- Axes -->
+          <line x1="${xMin}" y1="${yBot}" x2="${xMax}" y2="${yBot}" stroke="var(--svg-ink)" stroke-width="1.6" />
+          <line x1="${xMin}" y1="${yTop}" x2="${xMin}" y2="${yBot}" stroke="var(--svg-ink)" stroke-width="1.6" />
+
+          <!-- Horizontal pH 7 guide -->
+          <line x1="${xMin}" y1="${py(7).toFixed(1)}" x2="${xMax}" y2="${py(7).toFixed(1)}" stroke="var(--svg-muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+
+          ${[0, 2, 4, 6, 7, 8, 10, 12, 14]
+            .map((n) => `<text x="${xMin - 8}" y="${(py(n) + 3.5).toFixed(1)}" text-anchor="end" fill="var(--svg-muted)" font-size="9.5">${n}</text>`)
+            .join('')}
+          ${[0, 12.5, 25, 37.5, 50]
+            .map((v) => `<text x="${vx(v).toFixed(1)}" y="${yBot + 15}" text-anchor="middle" fill="var(--svg-muted)" font-size="9.5">${v}</text>`)
+            .join('')}
+
+          <text x="324" y="236" text-anchor="middle" fill="var(--svg-ink)" font-size="11" font-weight="700">${esc(c.xLabel)}</text>
+          <text x="18" y="114" text-anchor="middle" transform="rotate(-90 18 114)" fill="var(--svg-ink)" font-size="11" font-weight="700">pH</text>
+
+          <!-- Curve -->
+          <path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="2.6" />
+
+          <!-- Equivalence point marker -->
+          <circle cx="${vx(25).toFixed(1)}" cy="${py(c.eqPh).toFixed(1)}" r="5" fill="var(--danger)" />
+          <text x="${(vx(25) + 8).toFixed(1)}" y="${(py(c.eqPh) + 4).toFixed(1)}" fill="var(--danger)" font-size="10.5" font-weight="800">Eq. pt (pH ${c.eqPh.toFixed(1)})</text>
+
+          <!-- Live cursor -->
+          <line x1="${vx(vol).toFixed(1)}" y1="${yTop}" x2="${vx(vol).toFixed(1)}" y2="${yBot}" stroke="var(--svg-ink)" stroke-width="1" stroke-dasharray="2 2" opacity="0.5" />
+          <circle cx="${vx(vol).toFixed(1)}" cy="${py(curPh).toFixed(1)}" r="6" fill="var(--warn)" stroke="var(--surface)" stroke-width="2" />
+        </svg>
+      `;
+
+      readouts.innerHTML = `
+        <div class="sim-readout"><span class="ro-label">Current pH at V = ${vol.toFixed(1)} cm³</span><span class="ro-val">${curPh.toFixed(2)}</span></div>
+        <div class="sim-readout"><span class="ro-label">Equivalence pH</span><span class="ro-val">${c.eqPh.toFixed(2)}</span></div>
+        <div class="sim-readout" style="grid-column:span 2;"><span class="ro-label">Indicator Verdict</span><span class="ro-val" style="font-size:12.5px;">${esc(indVerdict)}</span></div>
+      `;
+    }
+
+    container.querySelectorAll('[data-curve]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        curveKey = btn.dataset.curve;
+        render();
+      });
+    });
+    container.querySelectorAll('[data-ind]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        indKey = btn.dataset.ind;
+        render();
+      });
+    });
+    vSlider.addEventListener('input', () => {
+      vol = Number(vSlider.value);
+      render();
+    });
+    container.querySelectorAll('[data-jump-v]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        vol = Number(btn.dataset.jumpV);
+        vSlider.value = String(vol);
+        render();
+      });
+    });
+
+    render();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 10. R3.1 Buffer & Henderson-Hasselbalch Ratio Lab (HL)
+  // ---------------------------------------------------------------------------
+  function mountBufferHhLab(container, spec) {
+    const PKA = 4.76; // CH3COOH
+    let nHA = 0.50;
+    let nA = 0.50;
+    let volDm3 = 1.0;
+    let lastEvent = 'Initial equimolar buffer: [A⁻] = [HA] → log(1) = 0 → pH = pKₐ = 4.76';
+
+    container.innerHTML = `
+      <div class="diagram-card">
+        <div class="diagram-header">
+          <div>
+            <span class="diagram-kicker">INTERACTIVE HL BUFFER LAB · HENDERSON–HASSELBALCH</span>
+            <h4 class="diagram-title">${esc(spec.title || 'Why Buffers Resist pH Change — And Why Dilution Cancels V')}</h4>
+          </div>
+          <div class="sim-presets">
+            <button type="button" class="preset-chip" data-act="addH">+0.05 mol H⁺</button>
+            <button type="button" class="preset-chip" data-act="addOH">+0.05 mol OH⁻</button>
+            <button type="button" class="preset-chip" data-act="dil2">Dilute 2×</button>
+            <button type="button" class="preset-chip" data-act="dil10">Dilute 10×</button>
+            <button type="button" class="preset-chip" data-act="reset">Reset (1:1)</button>
+          </div>
+        </div>
+        <div class="sim-svg-wrap" data-svg-wrap></div>
+        <div class="sim-controls">
+          <div class="sim-readout-grid" data-readouts></div>
+        </div>
+      </div>
+    `;
+
+    const svgWrap = container.querySelector('[data-svg-wrap]');
+    const readouts = container.querySelector('[data-readouts]');
+
+    function render() {
+      const cHA = nHA / volDm3;
+      const cA = nA / volDm3;
+      const broken = nHA <= 0.005 || nA <= 0.005;
+      const ratio = nA / Math.max(0.001, nHA);
+      const ph = broken ? (nHA <= 0.005 ? 12.0 : 2.0) : PKA + Math.log10(ratio);
+
+      const haHeight = Math.max(8, Math.min(115, (nHA / 1.0) * 115));
+      const aHeight = Math.max(8, Math.min(115, (nA / 1.0) * 115));
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 640 215" class="physics-svg" role="img" aria-label="Buffer mole bars and Henderson-Hasselbalch equation">
+          <rect x="0" y="0" width="640" height="215" fill="var(--svg-sky)" />
+
+          <!-- Left: Mole reservoirs -->
+          <text x="155" y="24" text-anchor="middle" fill="var(--svg-ink)" font-size="12" font-weight="800">Buffer Reservoirs (V = ${volDm3.toFixed(1)} dm³)</text>
+          <line x1="45" y1="168" x2="265" y2="168" stroke="var(--svg-ink)" stroke-width="1.6" />
+
+          <rect x="72" y="${(168 - haHeight).toFixed(1)}" width="64" height="${haHeight.toFixed(1)}" rx="6" fill="var(--danger)" opacity="0.85" />
+          <text x="104" y="${(162 - haHeight).toFixed(1)}" text-anchor="middle" fill="var(--svg-ink)" font-size="11.5" font-weight="800">${nHA.toFixed(2)} mol</text>
+          <text x="104" y="186" text-anchor="middle" fill="var(--svg-muted)" font-size="11" font-weight="700">CH₃COOH (HA)</text>
+
+          <rect x="174" y="${(168 - aHeight).toFixed(1)}" width="64" height="${aHeight.toFixed(1)}" rx="6" fill="var(--accent)" opacity="0.85" />
+          <text x="206" y="${(162 - aHeight).toFixed(1)}" text-anchor="middle" fill="var(--svg-ink)" font-size="11.5" font-weight="800">${nA.toFixed(2)} mol</text>
+          <text x="206" y="186" text-anchor="middle" fill="var(--svg-muted)" font-size="11" font-weight="700">CH₃COO⁻ (A⁻)</text>
+
+          <!-- Right: Live Henderson-Hasselbalch derivation -->
+          <rect x="295" y="22" width="322" height="172" rx="10" fill="var(--surface)" stroke="var(--border-strong)" />
+          <text x="456" y="46" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">LIVE HENDERSON–HASSELBALCH</text>
+          <text x="456" y="76" text-anchor="middle" fill="var(--svg-ink)" font-size="13" font-weight="700">pH = 4.76 + log₁₀( [${cA.toFixed(3)}] / [${cHA.toFixed(3)}] )</text>
+          <text x="456" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">= 4.76 + log₁₀( ${nA.toFixed(2)}/${volDm3.toFixed(0)} ÷ ${nHA.toFixed(2)}/${volDm3.toFixed(0)} )  ← V cancels!</text>
+          <text x="456" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">= 4.76 + (${broken ? 'buffer exhausted' : Math.log10(ratio).toFixed(2)})</text>
+          <rect x="372" y="142" width="168" height="36" rx="8" fill="${broken ? 'var(--danger-bg)' : 'var(--ok-bg)'}" stroke="${broken ? 'var(--danger)' : 'var(--ok)'}" stroke-width="1.5" />
+          <text x="456" y="165" text-anchor="middle" fill="${broken ? 'var(--danger)' : 'var(--ok)'}" font-size="16" font-weight="800">pH = ${ph.toFixed(2)}</text>
+        </svg>
+      `;
+
+      readouts.innerHTML = `
+        <div class="sim-readout"><span class="ro-label">Ratio [A⁻] / [HA]</span><span class="ro-val">${ratio.toFixed(2)}</span></div>
+        <div class="sim-readout"><span class="ro-label">Volume, V</span><span class="ro-val">${volDm3.toFixed(1)} dm³</span></div>
+        <div class="sim-readout" style="grid-column:span 2;"><span class="ro-label">What Just Happened</span><span class="ro-val" style="font-size:12.5px;font-weight:500;">${esc(lastEvent)}</span></div>
+      `;
+    }
+
+    container.querySelectorAll('[data-act]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.act;
+        if (act === 'addH') {
+          const delta = Math.min(0.05, nA);
+          nA = Math.max(0, +(nA - delta).toFixed(2));
+          nHA = +(nHA + delta).toFixed(2);
+          lastEvent = 'Added 0.05 mol H⁺: A⁻ + H⁺ → HA absorbs it! (In pure water, 0.05 M H⁺ would crash pH to 1.30!)';
+        } else if (act === 'addOH') {
+          const delta = Math.min(0.05, nHA);
+          nHA = Math.max(0, +(nHA - delta).toFixed(2));
+          nA = +(nA + delta).toFixed(2);
+          lastEvent = 'Added 0.05 mol OH⁻: HA + OH⁻ → A⁻ + H₂O absorbs it! (In pure water, pH would spike to 12.70!)';
+        } else if (act === 'dil2') {
+          volDm3 = Math.min(20, +(volDm3 * 2).toFixed(1));
+          lastEvent = `Diluted to ${volDm3.toFixed(1)} dm³: BOTH [A⁻] and [HA] halved, so their ratio and pH are UNCHANGED (only capacity drops).`;
+        } else if (act === 'dil10') {
+          volDm3 = Math.min(20, +(volDm3 * 10).toFixed(1));
+          lastEvent = `Diluted to ${volDm3.toFixed(1)} dm³: V cancels in [A⁻]/[HA], so pH is IDENTICAL!`;
+        } else if (act === 'reset') {
+          nHA = 0.50; nA = 0.50; volDm3 = 1.0;
+          lastEvent = 'Reset to 1:1 equimolar buffer: [A⁻] = [HA] → pH = pKₐ = 4.76 (maximum buffer capacity).';
+        }
+        render();
+      });
+    });
+
+    render();
+  }
+
   function mount(container, spec) {
     if (!spec || !spec.type) return;
     switch (spec.type) {
@@ -738,6 +1716,24 @@
         break;
       case 'dual-arrhenius-compare':
         mountDualArrheniusCompare(container, spec);
+        break;
+      case 'ph-kw-explorer':
+        mountPhKwExplorer(container, spec);
+        break;
+      case 'strong-weak-lab':
+        mountStrongWeakLab(container, spec);
+        break;
+      case 'ka-kb-seesaw':
+        mountKaKbSeesaw(container, spec);
+        break;
+      case 'salt-hydrolysis-lab':
+        mountSaltHydrolysisLab(container, spec);
+        break;
+      case 'titration-curve-explorer':
+        mountTitrationCurveExplorer(container, spec);
+        break;
+      case 'buffer-hh-lab':
+        mountBufferHhLab(container, spec);
         break;
       case 'generic-svg':
         container.innerHTML = `
