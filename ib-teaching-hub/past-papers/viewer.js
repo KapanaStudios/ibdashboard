@@ -675,7 +675,7 @@
                 (st, sIdx) => `
               <div class="step-row hidden-step" data-step-idx="${sIdx}">
                 <div class="step-head">
-                  <span class="step-badge">Step ${sIdx + 1}: ${M.escapeHtml(st.label)}</span>
+                  <span class="step-badge">Step ${sIdx + 1}: ${M.formatRichText(st.label)}</span>
                   ${st.markTag ? `<span class="step-mark-tag">${M.escapeHtml(st.markTag)}</span>` : ''}
                 </div>
                 ${st.explanation ? `<div>${M.formatRichText(st.explanation)}</div>` : ''}
