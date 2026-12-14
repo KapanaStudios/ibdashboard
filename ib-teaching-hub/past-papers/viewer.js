@@ -271,6 +271,96 @@
     return `<table class="rules-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
+  function formatTableAsText(table) {
+    if (!table || !table.headers || !table.headers.length) return '';
+    const headerRow = `| ${table.headers.map((h) => String(h ?? '').trim()).join(' | ')} |`;
+    const sepRow = `| ${table.headers.map(() => '---').join(' | ')} |`;
+    const bodyRows = (table.rows || []).map(
+      (r) => `| ${r.map((c) => String(c ?? '').trim()).join(' | ')} |`
+    );
+    return [headerRow, sepRow, ...bodyRows].join('\n');
+  }
+
+  function formatMediaAsText(mediaList) {
+    if (!mediaList || !mediaList.length) return '';
+    return mediaList
+      .map((item) => `[Diagram: ${(item.caption || item.alt || 'Figure').trim()}]`)
+      .join('\n');
+  }
+
+  function formatQuestionAsText(q) {
+    if (!q) return '';
+    const fmt = getQuestionFormatBadge(q);
+    const sections = [];
+
+    const headLines = [];
+    if (q.label) headLines.push(String(q.label).trim());
+    const metaParts = [
+      [q.topicCode, q.topicTitle].filter(Boolean).join(' · '),
+      fmt.longLabel,
+      q.totalMarks ? `[${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}]` : ''
+    ].filter(Boolean);
+    if (metaParts.length) headLines.push(metaParts.join(' | '));
+    if (q.source) headLines.push(`Source: ${String(q.source).trim()}`);
+    if (headLines.length) sections.push(headLines.join('\n'));
+
+    const stemBlocks = [];
+    const stemText = q.context || q.stem || '';
+    if (stemText) stemBlocks.push(String(stemText).trim());
+    if (q.table) {
+      const tbl = formatTableAsText(q.table);
+      if (tbl) stemBlocks.push(tbl);
+    }
+    if (q.code) stemBlocks.push(`\`\`\`\n${String(q.code).trimEnd()}\n\`\`\``);
+    const stemMedia = formatMediaAsText(q.media);
+    if (stemMedia) stemBlocks.push(stemMedia);
+    if (stemBlocks.length) sections.push(stemBlocks.join('\n\n'));
+
+    if (q.parts && q.parts.length) {
+      const partBlocks = q.parts.map((part) => {
+        const lines = [];
+        const prefix = part.part ? `${String(part.part).trim()} ` : '';
+        const marks = part.marks ? ` [${part.marks} ${part.marks === 1 ? 'mark' : 'marks'}]` : '';
+        const promptLine = `${prefix}${String(part.prompt || '').trim()}${marks}`.trim();
+        if (promptLine) lines.push(promptLine);
+        if (part.context) lines.push(String(part.context).trim());
+        if (part.table) {
+          const tbl = formatTableAsText(part.table);
+          if (tbl) lines.push(tbl);
+        }
+        if (part.code) lines.push(`\`\`\`\n${String(part.code).trimEnd()}\n\`\`\``);
+        const pMedia = formatMediaAsText(part.media);
+        if (pMedia) lines.push(pMedia);
+        if (part.options && part.options.length) {
+          const opts = part.options
+            .map((opt) => `${String(opt.key || '').trim()}. ${String(opt.text || '').trim()}`)
+            .join('\n');
+          if (opts) lines.push(opts);
+        }
+        return lines.join('\n\n');
+      }).filter(Boolean);
+      if (partBlocks.length) sections.push(partBlocks.join('\n\n'));
+    }
+
+    return sections.join('\n\n');
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+
   function renderPracticeCode(code) {
     return code ? `<pre class="practice-code"><code>${M.escapeHtml(code)}</code></pre>` : '';
   }
@@ -767,6 +857,7 @@
             ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1))}</span>` : ''}
             ${q.archived ? '<span class="diff-badge archived-tag">Archived</span>' : ''}
             ${solved ? '<span class="pill solved-pill">✓ Solved</span>' : ''}
+            ${hasInlineParts || q.context || q.stem ? `<button type="button" class="q-copy-btn" id="btn-copy-question" title="Copy question as text" aria-label="Copy question as text">${I ? I.svg('copy', 'ib-icon-sm') : 'Copy'}</button>` : ''}
           </div>
         </div>
         <h1 class="q-title">${M.escapeHtml(q.label)}</h1>
@@ -1018,6 +1109,34 @@
 
   function bindStageInteractions(stage) {
     bindPinnedBoxInteractions(stage);
+
+    // Copy question as plain text
+    const copyBtn = stage.querySelector('#btn-copy-question');
+    if (copyBtn) {
+      let resetTimer = null;
+      copyBtn.addEventListener('click', async () => {
+        const q = state.questions.find((x) => x.id === state.activeQuestionId);
+        if (!q) return;
+        const text = formatQuestionAsText(q);
+        try {
+          await copyTextToClipboard(text);
+          copyBtn.classList.add('copied');
+          copyBtn.title = 'Copied!';
+          copyBtn.setAttribute('aria-label', 'Copied question as text');
+          if (I) copyBtn.innerHTML = I.svg('check', 'ib-icon-sm');
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.title = 'Copy question as text';
+            copyBtn.setAttribute('aria-label', 'Copy question as text');
+            if (I) copyBtn.innerHTML = I.svg('copy', 'ib-icon-sm');
+          }, 1800);
+        } catch (err) {
+          copyBtn.title = 'Could not copy';
+        }
+      });
+    }
+
     // Scratchpads
     stage.querySelectorAll('.student-scratchpad').forEach((ta) => {
       ta.addEventListener('input', () => saveScratchpad(ta.dataset.padKey, ta.value));
