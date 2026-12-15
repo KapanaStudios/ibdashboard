@@ -31,35 +31,71 @@
     return `${y}-${m}-${day}`;
   }
 
-  // Theme sync with Hub + custom SVG icons
+  // Theme & Settings sync with Hub + custom SVG icons
   const I = window.IBIcons;
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
-  function applyTheme(t) {
-    theme = t;
-    document.documentElement.setAttribute('data-theme', t);
-    localStorage.setItem('ib-hub-theme', t);
+  const S = window.IBSettings;
+  let theme = S ? S.getTheme() : (localStorage.getItem('ib-hub-theme') || 'light');
+  function syncThemeButton() {
+    theme = S ? S.getTheme() : theme;
     const btn = document.getElementById('btn-theme');
     if (btn) {
       btn.innerHTML = I
-        ? (t === 'dark' ? `${I.svg('sun', 'ib-icon-sm')} Light` : `${I.svg('moon', 'ib-icon-sm')} Dark`)
-        : (t === 'dark' ? 'Light' : 'Dark');
+        ? (theme === 'dark'
+          ? `${I.svg('sun', 'ib-icon-sm')} <span class="btn-label">Light</span>`
+          : `${I.svg('moon', 'ib-icon-sm')} <span class="btn-label">Dark</span>`)
+        : (theme === 'dark' ? 'Light' : 'Dark');
     }
   }
-  applyTheme(theme);
+  function applyTheme(t) {
+    if (S) {
+      S.setTheme(t);
+    } else {
+      theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('ib-hub-theme', t);
+    }
+    syncThemeButton();
+  }
+  syncThemeButton();
+
+  function isPhoneUi() {
+    return document.documentElement.getAttribute('data-ui') === 'phone';
+  }
+
+  function setMobileRailOpen(open) {
+    const rail = document.getElementById('question-rail');
+    const backdrop = document.getElementById('rail-backdrop');
+    const trigger = document.getElementById('btn-mobile-rail');
+    if (rail) rail.classList.toggle('mobile-open', Boolean(open));
+    if (backdrop) {
+      backdrop.classList.toggle('open', Boolean(open));
+      backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
 
   // Hydrate static viewer chrome icons
   if (I) {
+    const mobileRailBtn = document.getElementById('btn-mobile-rail');
+    if (mobileRailBtn) mobileRailBtn.innerHTML = `${I.svg('list', 'ib-icon-sm')} <span class="btn-label">Questions</span>`;
+    const railCloseBtn = document.getElementById('btn-rail-close');
+    if (railCloseBtn) railCloseBtn.innerHTML = I.svg('x', 'ib-icon-sm');
     const hubBtn = document.getElementById('btn-hub-home');
-    if (hubBtn) hubBtn.innerHTML = `${I.svg('hub', 'ib-icon-sm')} Hub`;
+    if (hubBtn) hubBtn.innerHTML = `${I.svg('hub', 'ib-icon-sm')} <span class="btn-label">Hub</span>`;
     const bookletBtn = document.getElementById('btn-data-booklet');
-    if (bookletBtn) bookletBtn.innerHTML = `${I.svg('book', 'ib-icon-sm')} Data Booklet`;
+    if (bookletBtn) bookletBtn.innerHTML = `${I.svg('book', 'ib-icon-sm')} <span class="btn-label">Data Booklet</span>`;
     const randTopBtn = document.getElementById('btn-random-top');
-    if (randTopBtn) randTopBtn.innerHTML = `${I.svg('shuffle', 'ib-icon-sm')} Random`;
+    if (randTopBtn) randTopBtn.innerHTML = `${I.svg('shuffle', 'ib-icon-sm')} <span class="btn-label">Random</span>`;
+    const settingsBtn = document.getElementById('btn-settings');
+    if (settingsBtn) settingsBtn.innerHTML = `${I.svg('settings', 'ib-icon-sm')} <span class="btn-label">Settings</span>`;
     const filtersBtn = document.getElementById('btn-toggle-filters');
     if (filtersBtn) {
       filtersBtn.innerHTML = `${I.svg('sliders', 'ib-icon-sm')} <span id="filters-toggle-label">Filters</span>`;
     }
+    const prevBtn = document.getElementById('btn-prev');
+    if (prevBtn) prevBtn.innerHTML = `${I.svg('arrow-left', 'ib-icon-sm')} <span class="btn-label">Previous</span>`;
+    const nextBtn = document.getElementById('btn-next');
+    if (nextBtn) nextBtn.innerHTML = `<span class="btn-label">Next</span> ${I.svg('arrow-right', 'ib-icon-sm')}`;
   }
 
   const svgCache = new Map();
@@ -1601,16 +1637,20 @@
     const idx = list.findIndex((x) => x.id === activeQ.id);
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx < 0 || idx >= list.length - 1;
-    counter.textContent = `Question ${idx + 1} / ${list.length}`;
+    const phone = isPhoneUi();
+    counter.textContent = phone ? `${idx + 1}/${list.length}` : `Question ${idx + 1} / ${list.length}`;
 
     const solved = isSolved(state.classSlug, activeQ.id);
     solveBtn.disabled = false;
     solveBtn.classList.toggle('is-solved', solved);
-    solveBtn.textContent = solved ? '✓ Solved (Click to Undo)' : '✓ Mark Question as Solved';
+    solveBtn.textContent = phone
+      ? (solved ? '✓ Solved' : 'Mark Solved')
+      : (solved ? '✓ Solved (Click to Undo)' : '✓ Mark Question as Solved');
   }
 
   function selectQuestion(qid) {
     state.activeQuestionId = qid;
+    if (isPhoneUi()) setMobileRailOpen(false);
     updateUrl();
     renderRail();
     renderStage();
@@ -2083,7 +2123,36 @@
   function bindGlobalEvents() {
     document.getElementById('btn-theme').addEventListener('click', () => {
       applyTheme(theme === 'dark' ? 'light' : 'dark');
-      renderStage();
+    });
+
+    const settingsBtn = document.getElementById('btn-settings');
+    if (settingsBtn && S) {
+      settingsBtn.addEventListener('click', () => S.open());
+    }
+
+    const mobileRailBtn = document.getElementById('btn-mobile-rail');
+    if (mobileRailBtn) {
+      mobileRailBtn.addEventListener('click', () => {
+        const rail = document.getElementById('question-rail');
+        setMobileRailOpen(!(rail && rail.classList.contains('mobile-open')));
+      });
+    }
+    const railCloseBtn = document.getElementById('btn-rail-close');
+    if (railCloseBtn) railCloseBtn.addEventListener('click', () => setMobileRailOpen(false));
+    const railBackdrop = document.getElementById('rail-backdrop');
+    if (railBackdrop) railBackdrop.addEventListener('click', () => setMobileRailOpen(false));
+
+    window.addEventListener('ib-settings-change', (e) => {
+      const changed = e.detail && e.detail.changed;
+      syncThemeButton();
+      if (changed === 'theme') {
+        renderStage();
+      } else if (changed === 'ui') {
+        if (!isPhoneUi()) setMobileRailOpen(false);
+        const list = getFilteredQuestions();
+        const activeQ = list.find((x) => x.id === state.activeQuestionId) || null;
+        updateBottomBar(activeQ, list);
+      }
     });
 
     const toggleFiltersBtn = document.getElementById('btn-toggle-filters');
@@ -2256,6 +2325,7 @@
         closeLb();
         setTopicPickerOpen(false);
         setBookletOpen(false);
+        setMobileRailOpen(false);
       } else if (
         (e.key === 'b' || e.key === 'B') &&
         !e.metaKey &&
