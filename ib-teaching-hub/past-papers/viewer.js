@@ -31,35 +31,71 @@
     return `${y}-${m}-${day}`;
   }
 
-  // Theme sync with Hub + custom SVG icons
+  // Theme & Settings sync with Hub + custom SVG icons
   const I = window.IBIcons;
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
-  function applyTheme(t) {
-    theme = t;
-    document.documentElement.setAttribute('data-theme', t);
-    localStorage.setItem('ib-hub-theme', t);
+  const S = window.IBSettings;
+  let theme = S ? S.getTheme() : (localStorage.getItem('ib-hub-theme') || 'light');
+  function syncThemeButton() {
+    theme = S ? S.getTheme() : theme;
     const btn = document.getElementById('btn-theme');
     if (btn) {
       btn.innerHTML = I
-        ? (t === 'dark' ? `${I.svg('sun', 'ib-icon-sm')} Light` : `${I.svg('moon', 'ib-icon-sm')} Dark`)
-        : (t === 'dark' ? 'Light' : 'Dark');
+        ? (theme === 'dark'
+          ? `${I.svg('sun', 'ib-icon-sm')} <span class="btn-label">Light</span>`
+          : `${I.svg('moon', 'ib-icon-sm')} <span class="btn-label">Dark</span>`)
+        : (theme === 'dark' ? 'Light' : 'Dark');
     }
   }
-  applyTheme(theme);
+  function applyTheme(t) {
+    if (S) {
+      S.setTheme(t);
+    } else {
+      theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('ib-hub-theme', t);
+    }
+    syncThemeButton();
+  }
+  syncThemeButton();
+
+  function isPhoneUi() {
+    return document.documentElement.getAttribute('data-ui') === 'phone';
+  }
+
+  function setMobileRailOpen(open) {
+    const rail = document.getElementById('question-rail');
+    const backdrop = document.getElementById('rail-backdrop');
+    const trigger = document.getElementById('btn-mobile-rail');
+    if (rail) rail.classList.toggle('mobile-open', Boolean(open));
+    if (backdrop) {
+      backdrop.classList.toggle('open', Boolean(open));
+      backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
 
   // Hydrate static viewer chrome icons
   if (I) {
+    const mobileRailBtn = document.getElementById('btn-mobile-rail');
+    if (mobileRailBtn) mobileRailBtn.innerHTML = `${I.svg('list', 'ib-icon-sm')} <span class="btn-label">Questions</span>`;
+    const railCloseBtn = document.getElementById('btn-rail-close');
+    if (railCloseBtn) railCloseBtn.innerHTML = I.svg('x', 'ib-icon-sm');
     const hubBtn = document.getElementById('btn-hub-home');
-    if (hubBtn) hubBtn.innerHTML = `${I.svg('hub', 'ib-icon-sm')} Hub`;
+    if (hubBtn) hubBtn.innerHTML = `${I.svg('hub', 'ib-icon-sm')} <span class="btn-label">Hub</span>`;
     const bookletBtn = document.getElementById('btn-data-booklet');
-    if (bookletBtn) bookletBtn.innerHTML = `${I.svg('book', 'ib-icon-sm')} Data Booklet`;
+    if (bookletBtn) bookletBtn.innerHTML = `${I.svg('book', 'ib-icon-sm')} <span class="btn-label">Data Booklet</span>`;
     const randTopBtn = document.getElementById('btn-random-top');
-    if (randTopBtn) randTopBtn.innerHTML = `${I.svg('shuffle', 'ib-icon-sm')} Random`;
+    if (randTopBtn) randTopBtn.innerHTML = `${I.svg('shuffle', 'ib-icon-sm')} <span class="btn-label">Random</span>`;
+    const settingsBtn = document.getElementById('btn-settings');
+    if (settingsBtn) settingsBtn.innerHTML = `${I.svg('settings', 'ib-icon-sm')} <span class="btn-label">Settings</span>`;
     const filtersBtn = document.getElementById('btn-toggle-filters');
     if (filtersBtn) {
       filtersBtn.innerHTML = `${I.svg('sliders', 'ib-icon-sm')} <span id="filters-toggle-label">Filters</span>`;
     }
+    const prevBtn = document.getElementById('btn-prev');
+    if (prevBtn) prevBtn.innerHTML = `${I.svg('arrow-left', 'ib-icon-sm')} <span class="btn-label">Previous</span>`;
+    const nextBtn = document.getElementById('btn-next');
+    if (nextBtn) nextBtn.innerHTML = `<span class="btn-label">Next</span> ${I.svg('arrow-right', 'ib-icon-sm')}`;
   }
 
   const svgCache = new Map();
@@ -269,6 +305,96 @@
       .map((r) => `<tr>${r.map((c) => `<td>${M.formatRichText(c)}</td>`).join('')}</tr>`)
       .join('');
     return `<table class="rules-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function formatTableAsText(table) {
+    if (!table || !table.headers || !table.headers.length) return '';
+    const headerRow = `| ${table.headers.map((h) => String(h ?? '').trim()).join(' | ')} |`;
+    const sepRow = `| ${table.headers.map(() => '---').join(' | ')} |`;
+    const bodyRows = (table.rows || []).map(
+      (r) => `| ${r.map((c) => String(c ?? '').trim()).join(' | ')} |`
+    );
+    return [headerRow, sepRow, ...bodyRows].join('\n');
+  }
+
+  function formatMediaAsText(mediaList) {
+    if (!mediaList || !mediaList.length) return '';
+    return mediaList
+      .map((item) => `[Diagram: ${(item.caption || item.alt || 'Figure').trim()}]`)
+      .join('\n');
+  }
+
+  function formatQuestionAsText(q) {
+    if (!q) return '';
+    const fmt = getQuestionFormatBadge(q);
+    const sections = [];
+
+    const headLines = [];
+    if (q.label) headLines.push(String(q.label).trim());
+    const metaParts = [
+      [q.topicCode, q.topicTitle].filter(Boolean).join(' · '),
+      fmt.longLabel,
+      q.totalMarks ? `[${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}]` : ''
+    ].filter(Boolean);
+    if (metaParts.length) headLines.push(metaParts.join(' | '));
+    if (q.source) headLines.push(`Source: ${String(q.source).trim()}`);
+    if (headLines.length) sections.push(headLines.join('\n'));
+
+    const stemBlocks = [];
+    const stemText = q.context || q.stem || '';
+    if (stemText) stemBlocks.push(String(stemText).trim());
+    if (q.table) {
+      const tbl = formatTableAsText(q.table);
+      if (tbl) stemBlocks.push(tbl);
+    }
+    if (q.code) stemBlocks.push(`\`\`\`\n${String(q.code).trimEnd()}\n\`\`\``);
+    const stemMedia = formatMediaAsText(q.media);
+    if (stemMedia) stemBlocks.push(stemMedia);
+    if (stemBlocks.length) sections.push(stemBlocks.join('\n\n'));
+
+    if (q.parts && q.parts.length) {
+      const partBlocks = q.parts.map((part) => {
+        const lines = [];
+        const prefix = part.part ? `${String(part.part).trim()} ` : '';
+        const marks = part.marks ? ` [${part.marks} ${part.marks === 1 ? 'mark' : 'marks'}]` : '';
+        const promptLine = `${prefix}${String(part.prompt || '').trim()}${marks}`.trim();
+        if (promptLine) lines.push(promptLine);
+        if (part.context) lines.push(String(part.context).trim());
+        if (part.table) {
+          const tbl = formatTableAsText(part.table);
+          if (tbl) lines.push(tbl);
+        }
+        if (part.code) lines.push(`\`\`\`\n${String(part.code).trimEnd()}\n\`\`\``);
+        const pMedia = formatMediaAsText(part.media);
+        if (pMedia) lines.push(pMedia);
+        if (part.options && part.options.length) {
+          const opts = part.options
+            .map((opt) => `${String(opt.key || '').trim()}. ${String(opt.text || '').trim()}`)
+            .join('\n');
+          if (opts) lines.push(opts);
+        }
+        return lines.join('\n\n');
+      }).filter(Boolean);
+      if (partBlocks.length) sections.push(partBlocks.join('\n\n'));
+    }
+
+    return sections.join('\n\n');
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
   }
 
   function renderPracticeCode(code) {
@@ -675,7 +801,7 @@
                 (st, sIdx) => `
               <div class="step-row hidden-step" data-step-idx="${sIdx}">
                 <div class="step-head">
-                  <span class="step-badge">Step ${sIdx + 1}: ${M.escapeHtml(st.label)}</span>
+                  <span class="step-badge">Step ${sIdx + 1}: ${M.formatRichText(st.label)}</span>
                   ${st.markTag ? `<span class="step-mark-tag">${M.escapeHtml(st.markTag)}</span>` : ''}
                 </div>
                 ${st.explanation ? `<div>${M.formatRichText(st.explanation)}</div>` : ''}
@@ -767,6 +893,7 @@
             ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1))}</span>` : ''}
             ${q.archived ? '<span class="diff-badge archived-tag">Archived</span>' : ''}
             ${solved ? '<span class="pill solved-pill">✓ Solved</span>' : ''}
+            ${hasInlineParts || q.context || q.stem ? `<button type="button" class="q-copy-btn" id="btn-copy-question" title="Copy question as text" aria-label="Copy question as text">${I ? I.svg('copy', 'ib-icon-sm') : 'Copy'}</button>` : ''}
           </div>
         </div>
         <h1 class="q-title">${M.escapeHtml(q.label)}</h1>
@@ -1018,6 +1145,34 @@
 
   function bindStageInteractions(stage) {
     bindPinnedBoxInteractions(stage);
+
+    // Copy question as plain text
+    const copyBtn = stage.querySelector('#btn-copy-question');
+    if (copyBtn) {
+      let resetTimer = null;
+      copyBtn.addEventListener('click', async () => {
+        const q = state.questions.find((x) => x.id === state.activeQuestionId);
+        if (!q) return;
+        const text = formatQuestionAsText(q);
+        try {
+          await copyTextToClipboard(text);
+          copyBtn.classList.add('copied');
+          copyBtn.title = 'Copied!';
+          copyBtn.setAttribute('aria-label', 'Copied question as text');
+          if (I) copyBtn.innerHTML = I.svg('check', 'ib-icon-sm');
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.title = 'Copy question as text';
+            copyBtn.setAttribute('aria-label', 'Copy question as text');
+            if (I) copyBtn.innerHTML = I.svg('copy', 'ib-icon-sm');
+          }, 1800);
+        } catch (err) {
+          copyBtn.title = 'Could not copy';
+        }
+      });
+    }
+
     // Scratchpads
     stage.querySelectorAll('.student-scratchpad').forEach((ta) => {
       ta.addEventListener('input', () => saveScratchpad(ta.dataset.padKey, ta.value));
@@ -1482,16 +1637,20 @@
     const idx = list.findIndex((x) => x.id === activeQ.id);
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx < 0 || idx >= list.length - 1;
-    counter.textContent = `Question ${idx + 1} / ${list.length}`;
+    const phone = isPhoneUi();
+    counter.textContent = phone ? `${idx + 1}/${list.length}` : `Question ${idx + 1} / ${list.length}`;
 
     const solved = isSolved(state.classSlug, activeQ.id);
     solveBtn.disabled = false;
     solveBtn.classList.toggle('is-solved', solved);
-    solveBtn.textContent = solved ? '✓ Solved (Click to Undo)' : '✓ Mark Question as Solved';
+    solveBtn.textContent = phone
+      ? (solved ? '✓ Solved' : 'Mark Solved')
+      : (solved ? '✓ Solved (Click to Undo)' : '✓ Mark Question as Solved');
   }
 
   function selectQuestion(qid) {
     state.activeQuestionId = qid;
+    if (isPhoneUi()) setMobileRailOpen(false);
     updateUrl();
     renderRail();
     renderStage();
@@ -1964,7 +2123,36 @@
   function bindGlobalEvents() {
     document.getElementById('btn-theme').addEventListener('click', () => {
       applyTheme(theme === 'dark' ? 'light' : 'dark');
-      renderStage();
+    });
+
+    const settingsBtn = document.getElementById('btn-settings');
+    if (settingsBtn && S) {
+      settingsBtn.addEventListener('click', () => S.open());
+    }
+
+    const mobileRailBtn = document.getElementById('btn-mobile-rail');
+    if (mobileRailBtn) {
+      mobileRailBtn.addEventListener('click', () => {
+        const rail = document.getElementById('question-rail');
+        setMobileRailOpen(!(rail && rail.classList.contains('mobile-open')));
+      });
+    }
+    const railCloseBtn = document.getElementById('btn-rail-close');
+    if (railCloseBtn) railCloseBtn.addEventListener('click', () => setMobileRailOpen(false));
+    const railBackdrop = document.getElementById('rail-backdrop');
+    if (railBackdrop) railBackdrop.addEventListener('click', () => setMobileRailOpen(false));
+
+    window.addEventListener('ib-settings-change', (e) => {
+      const changed = e.detail && e.detail.changed;
+      syncThemeButton();
+      if (changed === 'theme') {
+        renderStage();
+      } else if (changed === 'ui') {
+        if (!isPhoneUi()) setMobileRailOpen(false);
+        const list = getFilteredQuestions();
+        const activeQ = list.find((x) => x.id === state.activeQuestionId) || null;
+        updateBottomBar(activeQ, list);
+      }
     });
 
     const toggleFiltersBtn = document.getElementById('btn-toggle-filters');
@@ -2137,6 +2325,7 @@
         closeLb();
         setTopicPickerOpen(false);
         setBookletOpen(false);
+        setMobileRailOpen(false);
       } else if (
         (e.key === 'b' || e.key === 'B') &&
         !e.metaKey &&

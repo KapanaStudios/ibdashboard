@@ -4,6 +4,11 @@
 (function () {
   const M = window.PhysicsMath;
   const D = window.PhysicsDiagrams;
+  const I = window.IBIcons || null;
+
+  function icon(name, cls) {
+    return I && typeof I.svg === 'function' ? I.svg(name, cls || '') : '';
+  }
 
   const COMMAND_TERMS = {
     State: 'Give a specific name, value or other brief answer without explanation or calculation.',
@@ -53,11 +58,20 @@
   }
 
   const saved = loadProgress();
+  const hubTheme = (() => {
+    try {
+      return localStorage.getItem('ib-hub-theme');
+    } catch {
+      return null;
+    }
+  })();
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const hasSections = Array.isArray(lesson.sections) && lesson.sections.length > 0;
+  const sectionById = new Map((lesson.sections || []).map((sec) => [sec.id, sec]));
 
   const state = {
     mode: saved.mode || 'student', // 'student' | 'presenter'
-    theme: saved.theme || (prefersDark ? 'dark' : 'light'),
+    theme: hubTheme || saved.theme || (prefersDark ? 'dark' : 'light'),
     filter: 'all', // 'all' | 'learn' | 'check' | 'solidify'
     activeSlideId: lesson.slides[0].id,
     notesOpen: false,
@@ -68,7 +82,7 @@
       scratchpads: saved.scratchpads || {}, // { qKey: string }
       mcqChoice: saved.mcqChoice || {}, // { qKey: letter }
       mode: saved.mode || 'student',
-      theme: saved.theme || (prefersDark ? 'dark' : 'light')
+      theme: hubTheme || saved.theme || (prefersDark ? 'dark' : 'light')
     },
     timer: {
       totalSeconds: 600,
@@ -106,9 +120,40 @@
     state.theme = theme;
     state.progress.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('ib-hub-theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
     const btn = document.getElementById('btn-theme');
-    if (btn) btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    if (btn) {
+      btn.innerHTML = theme === 'dark' ? `${icon('sun')} Light` : `${icon('moon')} Dark`;
+    }
     saveProgress();
+  }
+
+  function jumpToSection(sectionId) {
+    const list = getFilteredSlides();
+    let target = list.find((s) => s.sectionId === sectionId);
+    if (!target && state.filter !== 'all') {
+      // Switch back to All so the chosen subsection is always reachable
+      state.filter = 'all';
+      document.querySelectorAll('.phase-tab').forEach((t) => {
+        t.classList.toggle('active', t.dataset.filter === 'all');
+      });
+      target = lesson.slides.find((s) => s.sectionId === sectionId);
+    }
+    if (target) goToSlide(target.id);
+  }
+
+  function stepSection(delta) {
+    if (!hasSections) return;
+    const active = getActiveSlide();
+    const curIdx = lesson.sections.findIndex((sec) => sec.id === active.sectionId);
+    const nextIdx = (curIdx < 0 ? 0 : curIdx) + delta;
+    if (nextIdx >= 0 && nextIdx < lesson.sections.length) {
+      jumpToSection(lesson.sections[nextIdx].id);
+    }
   }
 
   function setMode(mode) {
@@ -137,7 +182,29 @@
 
     const inHubClass = window.location.pathname.split('/').filter(Boolean).length >= 3;
     const backLinkHtml = window.location.protocol.startsWith('http')
-      ? `${inHubClass ? `<a href="/" class="icon-btn" style="text-decoration:none" title="All Classes Homepage">⌂ Hub</a>` : ''}<a href="../" class="icon-btn" style="text-decoration:none" title="Back to Class Lesson Library">← Library</a>`
+      ? `${inHubClass ? `<a href="/" class="icon-btn" style="text-decoration:none" title="All Classes Homepage">${icon('hub')} Hub</a>` : ''}<a href="../" class="icon-btn" style="text-decoration:none" title="Back to Class Lesson Library">${icon('arrow-left')} Library</a>`
+      : '';
+
+    const sectionBarHtml = hasSections
+      ? `
+        <div class="section-nav-bar" aria-label="Subsection Navigation">
+          <div class="section-nav-left">
+            <span class="section-jump-label">Subsection</span>
+            <select id="section-jump-select" class="section-jump-select" aria-label="Jump to subsection">
+              ${lesson.sections
+                .map(
+                  (sec) =>
+                    `<option value="${M.escapeHtml(sec.id)}">${sec.number ? `${sec.number}. ` : ''}${M.escapeHtml(sec.title)}${sec.level ? ` [${M.escapeHtml(sec.level)}]` : ''}</option>`
+                )
+                .join('')}
+            </select>
+          </div>
+          <div class="section-nav-arrows">
+            <button type="button" class="section-crumb-btn" id="btn-prev-section">${icon('chevron-left', 'ib-icon-sm')} Prev Section</button>
+            <button type="button" class="section-crumb-btn" id="btn-next-section">Next Section ${icon('chevron-right', 'ib-icon-sm')}</button>
+          </div>
+        </div>
+      `
       : '';
 
     document.getElementById('app').innerHTML = `
@@ -145,7 +212,7 @@
         <header class="topbar">
           <div class="topbar-left">
             ${backLinkHtml}
-            <span class="topic-pill">${M.escapeHtml(lesson.meta.topicCode)} · L${lesson.meta.lessonNumber}</span>
+            <span class="topic-pill">${M.escapeHtml(lesson.meta.topicCode)}${lesson.meta.lessonNumber ? ` · L${lesson.meta.lessonNumber}` : ''}</span>
             <span class="lesson-brand-title" title="${M.escapeHtml(lesson.meta.title)}">${M.escapeHtml(lesson.meta.title)}</span>
           </div>
 
@@ -161,13 +228,15 @@
               <button type="button" class="mode-btn" data-mode="student">Student</button>
               <button type="button" class="mode-btn" data-mode="presenter">Presenter</button>
             </div>
-            <button type="button" class="icon-btn" id="btn-booklet" title="IB Chemistry Data Booklet (D)">📘 Booklet</button>
-            <button type="button" class="icon-btn" id="btn-timer" title="Countdown Timer (T)">⏱ Timer</button>
-            <button type="button" class="icon-btn" id="btn-notes" title="Teacher Script & Pacing (N)">🗒 Notes</button>
-            <button type="button" class="icon-btn" id="btn-print" title="Print / Save as PDF">🖨 Print</button>
-            <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">🌙 Dark</button>
+            <button type="button" class="icon-btn" id="btn-booklet" title="IB Chemistry Data Booklet (D)">${icon('book')} Booklet</button>
+            <button type="button" class="icon-btn" id="btn-timer" title="Countdown Timer (T)">${icon('sliders')} Timer</button>
+            <button type="button" class="icon-btn" id="btn-notes" title="Teacher Script & Pacing (N)">${icon('file-text')} Notes</button>
+            <button type="button" class="icon-btn" id="btn-print" title="Print / Save as PDF">${icon('layers')} Print</button>
+            <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">${icon('moon')} Dark</button>
           </div>
         </header>
+
+        ${sectionBarHtml}
 
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
@@ -206,8 +275,8 @@
       <!-- Data Booklet Drawer -->
       <aside class="side-drawer" id="drawer-booklet" aria-label="IB Data Booklet Quick Reference">
         <div class="drawer-head">
-          <h3>📘 IB Chemistry Data Booklet (${M.escapeHtml(lesson.meta.topicCode)})</h3>
-          <button type="button" class="btn" data-close-drawer="booklet">✕</button>
+          <h3>${icon('book')} IB Chemistry Data Booklet (${M.escapeHtml(lesson.meta.topicCode)})</h3>
+          <button type="button" class="btn" data-close-drawer="booklet">${icon('x')}</button>
         </div>
         <div id="booklet-body"></div>
       </aside>
@@ -215,8 +284,8 @@
       <!-- Countdown Timer Drawer -->
       <aside class="side-drawer" id="drawer-timer" aria-label="Countdown Timer">
         <div class="drawer-head">
-          <h3>⏱ Exam / Class Timer</h3>
-          <button type="button" class="btn" data-close-drawer="timer">✕</button>
+          <h3>${icon('sliders')} Exam / Class Timer</h3>
+          <button type="button" class="btn" data-close-drawer="timer">${icon('x')}</button>
         </div>
         <div class="timer-display" id="timer-display">10:00</div>
         <div class="action-row" style="justify-content:center;margin-bottom:12px;">
@@ -258,21 +327,67 @@
     const rail = document.getElementById('rail-list');
     document.getElementById('rail-phase-tag').textContent = state.filter.toUpperCase();
 
-    rail.innerHTML = list
-      .map((s, idx) => {
-        const isActive = s.id === active.id;
-        const srcTag = s.source === 'generated-hl' ? '✨ HL' : 'PDF';
-        return `
-          <button type="button" class="rail-item ${isActive ? 'active' : ''}" data-slide-id="${s.id}">
-            <span class="rail-num ${s.phase}">${idx + 1}</span>
-            <span class="rail-meta">
-              <span class="rail-title">${M.escapeHtml(s.title)}</span>
-              <span class="rail-sub">${s.phase.toUpperCase()} · ${srcTag}</span>
-            </span>
-          </button>
-        `;
-      })
-      .join('');
+    if (hasSections) {
+      let runningIdx = 0;
+      rail.innerHTML = lesson.sections
+        .map((sec) => {
+          const secSlides = list.filter((s) => s.sectionId === sec.id);
+          if (!secSlides.length) return '';
+          const isActiveSec = active.sectionId === sec.id;
+          const levelCls = sec.level === 'HL' ? 'hl' : '';
+          const slidesHtml = secSlides
+            .map((s) => {
+              runningIdx++;
+              const isActive = s.id === active.id;
+              const srcTag = s.source === 'generated-hl' ? 'HL' : 'Deck';
+              return `
+                <button type="button" class="rail-item ${isActive ? 'active' : ''}" data-slide-id="${s.id}">
+                  <span class="rail-num ${s.phase}">${runningIdx}</span>
+                  <span class="rail-meta">
+                    <span class="rail-title">${M.escapeHtml(s.title)}</span>
+                    <span class="rail-sub">${s.phase.toUpperCase()} · ${srcTag}</span>
+                  </span>
+                </button>
+              `;
+            })
+            .join('');
+          return `
+            <div class="rail-section-group ${isActiveSec ? 'active-section' : 'collapsed'}" data-section-group="${M.escapeHtml(sec.id)}">
+              <button type="button" class="rail-section-head" data-jump-section="${M.escapeHtml(sec.id)}" title="${M.escapeHtml(sec.title)}">
+                <span class="rail-section-head-left">
+                  <span class="rail-section-num">${sec.number ? `${sec.number}.` : '•'}</span>
+                  <span class="rail-section-name">${M.escapeHtml(sec.title)}</span>
+                </span>
+                ${sec.level ? `<span class="rail-section-level ${levelCls}">${M.escapeHtml(sec.level)}</span>` : ''}
+              </button>
+              <div class="rail-section-slides">${slidesHtml}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      rail.querySelectorAll('[data-jump-section]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToSection(btn.dataset.jumpSection);
+        });
+      });
+    } else {
+      rail.innerHTML = list
+        .map((s, idx) => {
+          const isActive = s.id === active.id;
+          const srcTag = s.source === 'generated-hl' ? 'HL' : 'PDF';
+          return `
+            <button type="button" class="rail-item ${isActive ? 'active' : ''}" data-slide-id="${s.id}">
+              <span class="rail-num ${s.phase}">${idx + 1}</span>
+              <span class="rail-meta">
+                <span class="rail-title">${M.escapeHtml(s.title)}</span>
+                <span class="rail-sub">${s.phase.toUpperCase()} · ${srcTag}</span>
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+    }
 
     rail.querySelectorAll('.rail-item').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -322,8 +437,36 @@
       .map((tag) => `<span class="badge badge-learn">${M.escapeHtml(tag)}</span>`)
       .join('');
 
+    const unitMapHtml = hasSections
+      ? `
+        <div class="block-section">
+          <div class="block-heading">Jump Directly to Any Subsection</div>
+          <div class="unit-map-grid">
+            ${lesson.sections
+              .filter((sec) => sec.number > 0)
+              .map((sec) => {
+                const count = lesson.slides.filter((s) => s.sectionId === sec.id).length;
+                const levelCls = sec.level === 'HL' ? 'hl' : '';
+                return `
+                  <button type="button" class="unit-map-card" data-jump-section="${M.escapeHtml(sec.id)}">
+                    <div class="unit-map-top">
+                      <span class="unit-map-num">Section ${sec.number}</span>
+                      ${sec.level ? `<span class="rail-section-level ${levelCls}">${M.escapeHtml(sec.level)}</span>` : ''}
+                    </div>
+                    <div class="unit-map-title">${M.escapeHtml(sec.title)}</div>
+                    <div class="unit-map-meta">${count} ${count === 1 ? 'slide' : 'slides'}</div>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `
+      : '';
+
     return `
-      ${c.teacherIntro ? `<div class="teacher-voice"><div class="teacher-voice-label">Teacher Welcome</div>${M.formatRichText(c.teacherIntro)}</div>` : ''}
+      ${c.teacherIntro ? `<div class="teacher-voice"><div class="teacher-voice-label">Overview</div>${M.formatRichText(c.teacherIntro)}</div>` : ''}
+      ${unitMapHtml}
       <div class="goals-grid">
         <div class="goal-card">
           <h4>Lesson Goal</h4>
@@ -332,23 +475,6 @@
         <div class="goal-card">
           <h4>You Will Know You Have It When</h4>
           <ul class="key-points" style="font-size:14px">${criteria}</ul>
-        </div>
-      </div>
-      <div class="block-section">
-        <div class="block-heading">How This Lesson Is Structured</div>
-        <div class="trap-grid">
-          <div class="callout-box" style="border-left:4px solid var(--learn)">
-            <div class="callout-title" style="color:var(--learn)">1. LEARN — Core Content</div>
-            Teacher explanations, derivations, interactive chemistry models & worked examples.
-          </div>
-          <div class="callout-box" style="border-left:4px solid var(--check)">
-            <div class="callout-title" style="color:var(--check)">2. CHECK — In-Lesson Questions</div>
-            Active-learning checks right after each concept, plus generated HL bridge questions.
-          </div>
-          <div class="callout-box" style="border-left:4px solid var(--solidify)">
-            <div class="callout-title" style="color:var(--solidify)">3. SOLIDIFY — Final Questions</div>
-            Timed data-analysis drill, IB HL Paper 2 synthesis, misconception checks & model limits.
-          </div>
         </div>
       </div>
       <div class="block-section" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;">
@@ -423,14 +549,18 @@
 
     if (c.callouts && c.callouts.length) {
       html += c.callouts
-        .map(
-          (box) => `
-          <div class="callout-box ${M.escapeHtml(box.kind || 'tip')}">
-            <div class="callout-title">${M.escapeHtml(box.title)}</div>
-            <div>${M.formatRichText(box.body)}</div>
-          </div>
-        `
-        )
+        .map((box) => {
+          const isMem = box.kind === 'memorize';
+          return `
+            <div class="callout-box ${M.escapeHtml(box.kind || 'tip')}">
+              <div class="callout-title">
+                ${isMem ? `<span class="memorize-pill">Must Memorize</span> ${icon('pin', 'ib-icon-sm')}` : ''}
+                <span>${M.escapeHtml(box.title)}</span>
+              </div>
+              <div>${M.formatRichText(box.body)}</div>
+            </div>
+          `;
+        })
         .join('');
     }
 
@@ -515,7 +645,7 @@
             .join('')}
         </div>
         <div class="mcq-feedback" data-mcq-feedback="${qKey}" style="font-size:13.5px;margin:6px 0;font-weight:600;">
-          ${savedMcq ? (savedMcq === q.correctOption ? '✅ Correct!' : `❌ You chose ${savedMcq} — correct answer is ${q.correctOption}.`) : ''}
+          ${savedMcq ? (savedMcq === q.correctOption ? 'Correct!' : `You chose ${savedMcq} — correct answer is ${q.correctOption}.`) : ''}
         </div>
       `;
     } else {
@@ -532,9 +662,9 @@
 
     bodyHtml += `
       <div class="action-row">
-        ${q.howToAnswer ? `<button type="button" class="btn" data-toggle-panel="hint-${qKey}">💡 Hint</button>` : ''}
-        <button type="button" class="btn btn-primary" data-toggle-panel="sol-${qKey}">✓ Reveal Worked Answer</button>
-        ${hasMarkscheme ? `<button type="button" class="btn btn-accent" data-toggle-panel="ms-${qKey}">📋 IB Markscheme & Traps</button>` : ''}
+        ${q.howToAnswer ? `<button type="button" class="btn" data-toggle-panel="hint-${qKey}">${icon('book', 'ib-icon-sm')} Hint</button>` : ''}
+        <button type="button" class="btn btn-primary" data-toggle-panel="sol-${qKey}">${icon('check', 'ib-icon-sm')} Reveal Worked Answer</button>
+        ${hasMarkscheme ? `<button type="button" class="btn btn-accent" data-toggle-panel="ms-${qKey}">${icon('file-text', 'ib-icon-sm')} IB Markscheme & Traps</button>` : ''}
       </div>
 
       ${
@@ -718,11 +848,16 @@
 
     const sourceBadge =
       slide.source === 'generated-hl'
-        ? `<span class="badge badge-hl">✨ ${M.escapeHtml(slide.sourceLabel || 'Generated IB HL')}</span>`
-        : `<span class="badge badge-pdf">📄 ${M.escapeHtml(slide.sourceLabel || 'From PDF')}</span>`;
+        ? `<span class="badge badge-hl">${M.escapeHtml(slide.sourceLabel || 'IB HL')}</span>`
+        : `<span class="badge badge-pdf">${M.escapeHtml(slide.sourceLabel || 'From Deck')}</span>`;
+
+    const secObj = slide.sectionId ? sectionById.get(slide.sectionId) : null;
+    const sectionBadge = secObj
+      ? `<span class="badge badge-learn">${secObj.number ? `Section ${secObj.number} · ` : ''}${M.escapeHtml(secObj.title)}${secObj.level ? ` (${M.escapeHtml(secObj.level)})` : ''}</span>`
+      : '';
 
     const timerBadge = slide.timerMinutes
-      ? `<button type="button" class="badge badge-timer" id="slide-timer-trigger" data-minutes="${slide.timerMinutes}">⏱ Timed: ${slide.timerMinutes} min — Start</button>`
+      ? `<button type="button" class="badge badge-timer" id="slide-timer-trigger" data-minutes="${slide.timerMinutes}">Timed: ${slide.timerMinutes} min — Start</button>`
       : '';
 
     let inner = '';
@@ -736,6 +871,7 @@
       <div class="slide-badges">
         <div class="badge-group">
           <span class="badge badge-${slide.phase}">${PHASE_LABELS[slide.phase]}</span>
+          ${sectionBadge}
           ${sourceBadge}
         </div>
         <div class="badge-group">${timerBadge}</div>
@@ -765,6 +901,17 @@
     if (stepBtn) {
       const hasStepper = !!card.querySelector('[data-stepper]');
       stepBtn.style.display = hasStepper ? 'inline-flex' : 'none';
+    }
+
+    // Update subsection selector & prev/next section buttons
+    if (hasSections) {
+      const sel = document.getElementById('section-jump-select');
+      if (sel && slide.sectionId) sel.value = slide.sectionId;
+      const secIdx = lesson.sections.findIndex((sec) => sec.id === slide.sectionId);
+      const prevSecBtn = document.getElementById('btn-prev-section');
+      const nextSecBtn = document.getElementById('btn-next-section');
+      if (prevSecBtn) prevSecBtn.disabled = secIdx <= 0;
+      if (nextSecBtn) nextSecBtn.disabled = secIdx < 0 || secIdx >= lesson.sections.length - 1;
     }
 
     // Update Teacher Notes Drawer
@@ -813,6 +960,13 @@
   }
 
   function bindSlideInteractions(card) {
+    // Hero unit map subsection jump cards
+    card.querySelectorAll('[data-jump-section]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        jumpToSection(btn.dataset.jumpSection);
+      });
+    });
+
     // Toggle reveal panels
     card.querySelectorAll('[data-toggle-panel]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -869,8 +1023,8 @@
           if (feedback) {
             feedback.textContent =
               chosen === correct
-                ? '✅ Correct! Click "Reveal Worked Answer" to review the derivation.'
-                : `❌ Not quite (you picked ${chosen}; correct is ${correct}). Open the worked answer to see why.`;
+                ? 'Correct! Click "Reveal Worked Answer" to review the derivation.'
+                : `Not quite (you picked ${chosen}; correct is ${correct}). Open the worked answer to see why.`;
           }
         });
       });
@@ -1013,6 +1167,14 @@
 
     document.getElementById('btn-prev').addEventListener('click', () => stepSlide(-1));
     document.getElementById('btn-next').addEventListener('click', () => stepSlide(1));
+    if (hasSections) {
+      const sel = document.getElementById('section-jump-select');
+      if (sel) sel.addEventListener('change', () => jumpToSection(sel.value));
+      const prevSec = document.getElementById('btn-prev-section');
+      const nextSec = document.getElementById('btn-next-section');
+      if (prevSec) prevSec.addEventListener('click', () => stepSection(-1));
+      if (nextSec) nextSec.addEventListener('click', () => stepSection(1));
+    }
     document.getElementById('btn-step-next').addEventListener('click', advanceSpacebar);
     document.getElementById('btn-booklet').addEventListener('click', () => openDrawer('booklet'));
     document.getElementById('btn-timer').addEventListener('click', () => openDrawer('timer'));
@@ -1043,7 +1205,7 @@
     // Keyboard shortcuts (ignored when typing inside textarea/input)
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
-      if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+      if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         stepSlide(1);

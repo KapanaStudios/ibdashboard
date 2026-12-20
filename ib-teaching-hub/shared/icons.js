@@ -1,7 +1,32 @@
-/* IB Teaching Hub — Custom Minimalist Stroke SVG Icon Library + Global Style Sync */
+/* IB Teaching Hub — Custom Minimalist Stroke SVG Icon Library + Global Preferences & Settings */
 (() => {
   const savedStyle = localStorage.getItem('ib-hub-style') || 'classic';
-  document.documentElement.setAttribute('data-style', savedStyle);
+  document.documentElement.setAttribute('data-style', savedStyle === 'warm' ? 'warm' : 'classic');
+
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const savedTheme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+
+  function detectPhoneDevice() {
+    const narrow = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    const coarseSmall =
+      window.matchMedia && window.matchMedia('(pointer: coarse) and (max-width: 920px)').matches;
+    const mobileUA =
+      (navigator.userAgentData && navigator.userAgentData.mobile) ||
+      /Mobi|Android|iPhone|iPod/i.test(navigator.userAgent || '');
+    return Boolean(narrow || coarseSmall || (mobileUA && window.innerWidth <= 920));
+  }
+
+  function resolveUiMode(pref) {
+    if (pref === 'phone') return 'phone';
+    if (pref === 'desktop') return 'desktop';
+    return detectPhoneDevice() ? 'phone' : 'desktop';
+  }
+
+  const savedUiPref = localStorage.getItem('ib-hub-ui') || 'auto';
+  const validUiPref = ['auto', 'desktop', 'phone'].includes(savedUiPref) ? savedUiPref : 'auto';
+  document.documentElement.setAttribute('data-ui-pref', validUiPref);
+  document.documentElement.setAttribute('data-ui', resolveUiMode(validUiPref));
 })();
 
 window.IBIcons = (() => {
@@ -101,9 +126,31 @@ window.IBIcons = (() => {
       <polyline points="3 13 12 18 21 13"/>
     `,
     x: `<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`,
+    copy: `
+      <rect x="9" y="9" width="13" height="13" rx="2"/>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    `,
     'chevron-down': `<polyline points="6 9 12 15 18 9"/>`,
     'chevron-left': `<polyline points="15 18 9 12 15 6"/>`,
-    'chevron-right': `<polyline points="9 18 15 12 9 6"/>`
+    'chevron-right': `<polyline points="9 18 15 12 9 6"/>`,
+    settings: `
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    `,
+    monitor: `
+      <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
+      <line x1="8" y1="20.5" x2="16" y2="20.5"/>
+      <line x1="12" y1="16.5" x2="12" y2="20.5"/>
+    `,
+    smartphone: `
+      <rect x="6" y="2.5" width="12" height="19" rx="2.2"/>
+      <line x1="10.5" y1="18" x2="13.5" y2="18"/>
+    `,
+    list: `
+      <line x1="4" y1="7" x2="20" y2="7"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="17" x2="14" y2="17"/>
+    `
   };
 
   function svg(name, extraClass = '') {
@@ -118,4 +165,262 @@ window.IBIcons = (() => {
   }
 
   return { svg, subject };
+})();
+
+/* Shared Settings Controller (Visual Theme, Color Mode, Desktop/Phone UI Mode) */
+window.IBSettings = (() => {
+  const I = window.IBIcons;
+
+  function detectPhone() {
+    const narrow = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    const coarseSmall =
+      window.matchMedia && window.matchMedia('(pointer: coarse) and (max-width: 920px)').matches;
+    const mobileUA =
+      (navigator.userAgentData && navigator.userAgentData.mobile) ||
+      /Mobi|Android|iPhone|iPod/i.test(navigator.userAgent || '');
+    return Boolean(narrow || coarseSmall || (mobileUA && window.innerWidth <= 920));
+  }
+
+  function getStyle() {
+    const s = localStorage.getItem('ib-hub-style') || 'classic';
+    return s === 'warm' ? 'warm' : 'classic';
+  }
+
+  function getTheme() {
+    const saved = localStorage.getItem('ib-hub-theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return prefersDark ? 'dark' : 'light';
+  }
+
+  function getUiPref() {
+    const raw = localStorage.getItem('ib-hub-ui') || 'auto';
+    return ['auto', 'desktop', 'phone'].includes(raw) ? raw : 'auto';
+  }
+
+  function getResolvedUi(pref = getUiPref()) {
+    if (pref === 'phone') return 'phone';
+    if (pref === 'desktop') return 'desktop';
+    return detectPhone() ? 'phone' : 'desktop';
+  }
+
+  function emitChange(changedKey) {
+    const detail = {
+      changed: changedKey,
+      style: getStyle(),
+      theme: getTheme(),
+      uiPref: getUiPref(),
+      ui: getResolvedUi()
+    };
+    window.dispatchEvent(new CustomEvent('ib-settings-change', { detail }));
+  }
+
+  function syncModalUI() {
+    const modal = document.getElementById('ib-settings-modal');
+    if (!modal) return;
+    const curStyle = getStyle();
+    const curTheme = getTheme();
+    const curUiPref = getUiPref();
+    const detected = detectPhone() ? 'Phone' : 'Desktop';
+
+    modal.querySelectorAll('[data-set-style]').forEach((btn) => {
+      const on = btn.dataset.setStyle === curStyle;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    modal.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      const on = btn.dataset.setTheme === curTheme;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    modal.querySelectorAll('[data-set-ui]').forEach((btn) => {
+      const on = btn.dataset.setUi === curUiPref;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const autoBadge = modal.querySelector('#ib-settings-auto-detected');
+    if (autoBadge) autoBadge.textContent = detected;
+  }
+
+  function setStyle(next) {
+    const val = next === 'warm' ? 'warm' : 'classic';
+    localStorage.setItem('ib-hub-style', val);
+    document.documentElement.setAttribute('data-style', val);
+    syncModalUI();
+    emitChange('style');
+  }
+
+  function setTheme(next) {
+    const val = next === 'dark' ? 'dark' : 'light';
+    localStorage.setItem('ib-hub-theme', val);
+    document.documentElement.setAttribute('data-theme', val);
+    syncModalUI();
+    emitChange('theme');
+  }
+
+  function setUiPref(next) {
+    const val = ['auto', 'desktop', 'phone'].includes(next) ? next : 'auto';
+    localStorage.setItem('ib-hub-ui', val);
+    document.documentElement.setAttribute('data-ui-pref', val);
+    document.documentElement.setAttribute('data-ui', getResolvedUi(val));
+    syncModalUI();
+    emitChange('ui');
+  }
+
+  function refreshAutoUi() {
+    if (getUiPref() !== 'auto') return;
+    const prev = document.documentElement.getAttribute('data-ui');
+    const next = getResolvedUi('auto');
+    if (prev !== next) {
+      document.documentElement.setAttribute('data-ui', next);
+      emitChange('ui');
+    }
+    syncModalUI();
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(refreshAutoUi, 80);
+  });
+
+  function ensureModal() {
+    let backdrop = document.getElementById('ib-settings-backdrop');
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement('div');
+    backdrop.id = 'ib-settings-backdrop';
+    backdrop.className = 'ib-settings-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.innerHTML = `
+      <div class="ib-settings-modal" id="ib-settings-modal" role="dialog" aria-modal="true" aria-labelledby="ib-settings-title">
+        <div class="ib-settings-head">
+          <div class="ib-settings-title-wrap">
+            ${I.svg('settings')}
+            <h2 class="ib-settings-title" id="ib-settings-title">Settings</h2>
+          </div>
+          <button type="button" class="ib-settings-close" id="ib-settings-close" aria-label="Close Settings">
+            ${I.svg('x')}
+          </button>
+        </div>
+
+        <div class="ib-settings-body">
+          <div class="ib-settings-group">
+            <div class="ib-settings-label-row">
+              <span class="ib-settings-label">Interface Layout</span>
+              <span class="ib-settings-meta">Detected: <strong id="ib-settings-auto-detected">Desktop</strong></span>
+            </div>
+            <div class="ib-seg-control cols-3" role="group" aria-label="Interface layout mode">
+              <button type="button" class="ib-seg-btn" data-set-ui="auto" aria-pressed="false">
+                ${I.svg('sliders', 'ib-icon-sm')} Auto
+              </button>
+              <button type="button" class="ib-seg-btn" data-set-ui="desktop" aria-pressed="false">
+                ${I.svg('monitor', 'ib-icon-sm')} Desktop
+              </button>
+              <button type="button" class="ib-seg-btn" data-set-ui="phone" aria-pressed="false">
+                ${I.svg('smartphone', 'ib-icon-sm')} Phone
+              </button>
+            </div>
+          </div>
+
+          <div class="ib-settings-group">
+            <div class="ib-settings-label-row">
+              <span class="ib-settings-label">Visual Theme</span>
+            </div>
+            <div class="ib-seg-control cols-2" role="group" aria-label="Visual theme">
+              <button type="button" class="ib-seg-btn" data-set-style="classic" aria-pressed="false">
+                <span class="ib-style-swatch" aria-hidden="true">
+                  <i style="background:#f6f7fb;"></i>
+                  <i style="background:#2563eb;"></i>
+                </span>
+                Classic
+              </button>
+              <button type="button" class="ib-seg-btn" data-set-style="warm" aria-pressed="false">
+                <span class="ib-style-swatch" aria-hidden="true">
+                  <i style="background:#f6f3ec;"></i>
+                  <i style="background:#2c5282;"></i>
+                </span>
+                Warm Academic
+              </button>
+            </div>
+          </div>
+
+          <div class="ib-settings-group">
+            <div class="ib-settings-label-row">
+              <span class="ib-settings-label">Color Mode</span>
+            </div>
+            <div class="ib-seg-control cols-2" role="group" aria-label="Color mode">
+              <button type="button" class="ib-seg-btn" data-set-theme="light" aria-pressed="false">
+                ${I.svg('sun', 'ib-icon-sm')} Light
+              </button>
+              <button type="button" class="ib-seg-btn" data-set-theme="dark" aria-pressed="false">
+                ${I.svg('moon', 'ib-icon-sm')} Dark
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(backdrop);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) close();
+    });
+    backdrop.querySelector('#ib-settings-close').addEventListener('click', close);
+    backdrop.querySelectorAll('[data-set-style]').forEach((btn) => {
+      btn.addEventListener('click', () => setStyle(btn.dataset.setStyle));
+    });
+    backdrop.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+    });
+    backdrop.querySelectorAll('[data-set-ui]').forEach((btn) => {
+      btn.addEventListener('click', () => setUiPref(btn.dataset.setUi));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+        close();
+      }
+    });
+
+    syncModalUI();
+    return backdrop;
+  }
+
+  function open() {
+    const backdrop = ensureModal();
+    syncModalUI();
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    const closeBtn = backdrop.querySelector('#ib-settings-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function close() {
+    const backdrop = document.getElementById('ib-settings-backdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  function toggle() {
+    const backdrop = document.getElementById('ib-settings-backdrop');
+    if (backdrop && backdrop.classList.contains('open')) close();
+    else open();
+  }
+
+  return {
+    detectPhone,
+    getStyle,
+    setStyle,
+    getTheme,
+    setTheme,
+    getUiPref,
+    getResolvedUi,
+    setUiPref,
+    open,
+    close,
+    toggle
+  };
 })();

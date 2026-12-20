@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IB Past Papers — Step-by-Step Practice</title>
   <link rel="stylesheet" href="/past-papers/viewer.css" />
+  <script src="/shared/icons.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-rail-btn" id="btn-mobile-rail" title="Open Question Bank" aria-label="Open Question Bank" aria-expanded="false">Questions</button>
         <a href="/" class="icon-btn" id="btn-hub-home" title="All Classes &amp; Daily Calendar">Hub</a>
         <a href="#" id="btn-class-home" class="icon-btn" title="Back to Class Library">Class</a>
         <select id="class-select" class="top-select" aria-label="Select Class"></select>
@@ -20,15 +22,20 @@
         <a href="/past-papers/pdf-library/index.html" class="icon-btn" id="paper-library-link">PDFs</a>
         <button type="button" class="icon-btn accent-btn" id="btn-random-top" title="Open a random practice question">Random</button>
         <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark/Light Theme">Dark</button>
+        <button type="button" class="icon-btn" id="btn-settings" title="Settings" aria-label="Open Settings">Settings</button>
       </div>
     </header>
 
     <div class="workspace">
-      <aside class="question-rail" aria-label="Past Paper Questions">
+      <div class="rail-backdrop" id="rail-backdrop" aria-hidden="true"></div>
+      <aside class="question-rail" id="question-rail" aria-label="Past Paper Questions">
         <div class="rail-filters">
           <div class="rail-header-row">
             <span class="rail-heading">Question Bank</span>
-            <span class="rail-progress" id="rail-progress">0 / 0 solved</span>
+            <div class="rail-header-right">
+              <span class="rail-progress" id="rail-progress">0 / 0 solved</span>
+              <button type="button" class="rail-close-btn" id="btn-rail-close" aria-label="Close Question Bank">✕</button>
+            </div>
           </div>
           <div class="topic-picker" id="topic-picker">
             <button type="button" class="topic-picker-trigger" id="topic-picker-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Filter by Topics and Sections">
@@ -131,7 +138,6 @@
     <div class="booklet-body" id="booklet-body"></div>
   </aside>
 
-  <script src="/shared/icons.js"></script>
   <script src="/past-papers/math-renderer.js"></script>
   <script src="/past-papers/data-booklets.js"></script>
   <script src="/past-papers/viewer.js"></script>

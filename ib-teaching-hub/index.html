@@ -122,8 +122,8 @@
       background: var(--border);
     }
     @media (max-width: 720px) {
-      .stat-sep { display: none; }
-      .stats-strip { justify-content: flex-start; gap: 14px 24px; }
+      html:not([data-ui-pref="desktop"]) .stat-sep { display: none; }
+      html:not([data-ui-pref="desktop"]) .stats-strip { justify-content: flex-start; gap: 14px 24px; }
     }
 
     /* Section Headings */
@@ -160,7 +160,7 @@
       align-items: start;
     }
     @media (max-width: 900px) {
-      .daily-hub-grid { grid-template-columns: 1fr; }
+      html:not([data-ui-pref="desktop"]) .daily-hub-grid { grid-template-columns: 1fr; }
     }
 
     .daily-panel, .calendar-panel {
@@ -728,69 +728,141 @@
       color: var(--subtle);
     }
 
-    /* Footer Theme Switcher */
-    .hub-footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* ======================================================================
+       Phone UI Mode (html[data-ui="phone"])
+       ====================================================================== */
+    html[data-ui="phone"] .wrap {
+      max-width: 540px;
+      padding: 16px 14px 52px;
+    }
+    html[data-ui="phone"] header {
+      align-items: flex-start;
       gap: 14px;
-      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
     }
-    .hub-footer-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--subtle);
+    html[data-ui="phone"] h1 {
+      font-size: 24px;
+      margin-bottom: 4px;
     }
-    .style-switcher {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-ctrl);
+    html[data-ui="phone"] .sub {
+      font-size: 13.5px;
     }
-    .style-opt-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: calc(var(--radius-ctrl) - 2px);
-      cursor: pointer;
-      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    html[data-ui="phone"] .header-actions {
+      width: 100%;
+      gap: 8px;
     }
-    .style-opt-btn:hover {
-      color: var(--text);
+    html[data-ui="phone"] .nav-btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 13px;
+      justify-content: center;
     }
-    .style-opt-btn.active {
-      background: var(--surface-alt);
-      color: var(--text);
-      border-color: var(--border);
-      font-weight: 600;
+    html[data-ui="phone"] #nav-bank-link {
+      flex: 1;
     }
-    .style-swatch {
-      display: inline-flex;
+    html[data-ui="phone"] #btn-theme {
+      display: none;
+    }
+
+    html[data-ui="phone"] .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+    html[data-ui="phone"] .stat-sep {
+      display: none;
+    }
+    html[data-ui="phone"] .stat-item {
+      flex-direction: column;
+      align-items: flex-start;
       gap: 2px;
-      align-items: center;
     }
-    .style-swatch i {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.12);
+    html[data-ui="phone"] .stat-val {
+      font-size: 18px;
+    }
+    html[data-ui="phone"] .stat-lbl {
+      font-size: 12px;
+    }
+
+    html[data-ui="phone"] .section-head {
+      margin: 24px 0 12px;
+      gap: 4px;
+    }
+    html[data-ui="phone"] .section-title {
+      font-size: 18px;
+    }
+    html[data-ui="phone"] .daily-hub-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    html[data-ui="phone"] .daily-panel,
+    html[data-ui="phone"] .calendar-panel {
+      padding: 16px;
+    }
+    html[data-ui="phone"] .panel-title {
+      font-size: 17px;
+    }
+    html[data-ui="phone"] .daily-q-title {
+      font-size: 15.5px;
+    }
+    html[data-ui="phone"] .daily-actions-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    html[data-ui="phone"] .daily-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 7px;
+    }
+    html[data-ui="phone"] .btn-sm {
+      min-height: 38px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    html[data-ui="phone"] .daily-prog-mini {
+      width: 100%;
+    }
+    html[data-ui="phone"] .prog-track {
+      flex: 1;
+      width: auto;
+    }
+
+    html[data-ui="phone"] .cal-cell {
+      min-height: 40px;
+      font-size: 12.5px;
+    }
+    html[data-ui="phone"] .cal-nav-btn {
+      min-height: 34px;
+      padding: 5px 10px;
+    }
+    html[data-ui="phone"] .cal-detail-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    html[data-ui="phone"] .cal-detail-item > div {
+      width: 100%;
+    }
+
+    html[data-ui="phone"] .class-grid,
+    html[data-ui="phone"] .quick-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    html[data-ui="phone"] .class-card {
+      padding: 16px;
+    }
+    html[data-ui="phone"] .class-card:hover,
+    html[data-ui="phone"] .quick-card:hover {
+      transform: none;
+    }
+    html[data-ui="phone"] .open-class-btn,
+    html[data-ui="phone"] .open-pp-btn {
+      min-height: 42px;
     }
   </style>
 </head>
@@ -806,6 +878,7 @@
         <a href="/past-papers/" class="nav-btn" id="nav-bank-link">Past Paper Bank</a>
         <a id="local-pdf-link" href="/past-papers/pdf-library/index.html" class="nav-btn">Past Paper PDFs</a>
         <button type="button" class="nav-btn" id="btn-theme">Dark</button>
+        <button type="button" class="nav-btn" id="btn-settings" aria-label="Open Settings">Settings</button>
       </div>
     </header>
 
@@ -888,26 +961,6 @@
       </div>
       <section class="quick-grid" id="quick-grid"></section>
     </div>
-
-    <footer class="hub-footer" aria-label="Appearance">
-      <span class="hub-footer-label">Theme</span>
-      <div class="style-switcher" role="group" aria-label="Choose visual theme">
-        <button type="button" class="style-opt-btn" data-style-choice="classic" aria-pressed="false">
-          <span class="style-swatch" aria-hidden="true">
-            <i style="background:#f6f7fb;"></i>
-            <i style="background:#2563eb;"></i>
-          </span>
-          Classic
-        </button>
-        <button type="button" class="style-opt-btn" data-style-choice="warm" aria-pressed="false">
-          <span class="style-swatch" aria-hidden="true">
-            <i style="background:#f6f3ec;"></i>
-            <i style="background:#2c5282;"></i>
-          </span>
-          Warm Academic
-        </button>
-      </div>
-    </footer>
   </div>
 
   <script>
@@ -917,6 +970,7 @@
     document.getElementById('nav-bank-link').innerHTML = `${I.svg('book')} Past Paper Bank`;
     const localPdfEl = document.getElementById('local-pdf-link');
     localPdfEl.innerHTML = `${I.svg('file-text')} PDFs`;
+    document.getElementById('btn-settings').innerHTML = `${I.svg('settings')} Settings`;
     document.getElementById('daily-picker-toggle').innerHTML = `${I.svg('sliders', 'ib-icon-sm')} Classes`;
     document.getElementById('cal-prev').innerHTML = I.svg('chevron-left', 'ib-icon-sm');
     document.getElementById('cal-next').innerHTML = I.svg('chevron-right', 'ib-icon-sm');
@@ -928,36 +982,18 @@
         'Progress is stored per browser session.';
     }
 
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    let theme = localStorage.getItem('ib-hub-theme') || (prefersDark ? 'dark' : 'light');
-
-    function applyTheme(t) {
-      theme = t;
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('ib-hub-theme', t);
+    const S = window.IBSettings;
+    function syncThemeBtn() {
+      const t = S.getTheme();
       document.getElementById('btn-theme').innerHTML =
         t === 'dark' ? `${I.svg('sun')} Light` : `${I.svg('moon')} Dark`;
     }
     document.getElementById('btn-theme').addEventListener('click', () => {
-      applyTheme(theme === 'dark' ? 'light' : 'dark');
+      S.setTheme(S.getTheme() === 'dark' ? 'light' : 'dark');
     });
-    applyTheme(theme);
-
-    let activeStyle = localStorage.getItem('ib-hub-style') || 'classic';
-    function applyStyle(s) {
-      activeStyle = s === 'warm' ? 'warm' : 'classic';
-      document.documentElement.setAttribute('data-style', activeStyle);
-      localStorage.setItem('ib-hub-style', activeStyle);
-      document.querySelectorAll('[data-style-choice]').forEach((btn) => {
-        const isActive = btn.dataset.styleChoice === activeStyle;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      });
-    }
-    document.querySelectorAll('[data-style-choice]').forEach((btn) => {
-      btn.addEventListener('click', () => applyStyle(btn.dataset.styleChoice));
-    });
-    applyStyle(activeStyle);
+    document.getElementById('btn-settings').addEventListener('click', () => S.open());
+    window.addEventListener('ib-settings-change', syncThemeBtn);
+    syncThemeBtn();
 
     function esc(s) {
       return String(s || '')

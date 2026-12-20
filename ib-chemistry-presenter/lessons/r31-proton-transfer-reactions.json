@@ -1,0 +1,1412 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "r31-proton-transfer-reactions",
+    "title": "Proton Transfer Reactions (SL + HL)",
+    "subtitle": "From Brønsted–Lowry conjugates and pH intuition to Ka/Kb, salt hydrolysis, titration curves, indicators, and buffers",
+    "theme": "Reactivity 3: What are the mechanisms of chemical change?",
+    "topicCode": "R3.1",
+    "topicTitle": "Proton transfer reactions",
+    "lessonNumber": 1,
+    "level": "HL",
+    "estimatedMinutes": 180,
+    "sourcePdf": "Copy of R3.1 Proton transfer reactions (Ms. Villa)"
+  },
+  "topicGraph": {
+    "concepts": [
+      "bronsted-lowry-conjugates",
+      "amphiprotic-species",
+      "ph-poh-and-kw",
+      "strong-vs-weak-acids-bases",
+      "neutralization-and-salts",
+      "ka-kb-pka-pkb",
+      "salt-hydrolysis",
+      "titration-curves-and-indicators",
+      "buffer-solutions-henderson-hasselbalch"
+    ],
+    "prerequisites": [
+      "dynamic-equilibrium-Kc",
+      "le-chatelier-principle",
+      "molar-concentration-and-stoichiometry",
+      "logarithms-base-10"
+    ],
+    "nextTopics": [
+      "R3.2-electron-transfer-reactions",
+      "R3.4-electron-pair-sharing-reactions"
+    ]
+  },
+  "learningGoals": {
+    "goal": "Master IB Chemistry HL Reactivity 3.1 (SL Foundations + HL Extensions) by reading chemical behavior directly from governing equations rather than rote memorization.",
+    "successCriteria": [
+      "Identify Brønsted–Lowry conjugate acid–base pairs and write dual proton-transfer equations for amphiprotic species.",
+      "Interconvert $[\\text{H}^+]$, $[\\text{OH}^-]$, $\\text{pH}$, and $\\text{pOH}$ at any temperature using $K_w$, and explain why heated pure water stays neutral even when $\\text{pH} < 7$.",
+      "Distinguish strong from weak acids/bases experimentally and separate strength from concentration.",
+      "Use $K_a$, $K_b$, $\\text{p}K_a$, $\\text{p}K_b$, and $K_a K_b = K_w$ to calculate weak acid/base pH and predict salt hydrolysis.",
+      "Interpret all four titration pH curves, extract $\\text{p}K_a$ at the half-equivalence point, choose indicators from $\\text{p}K_{\\text{In}} \\pm 1$, and design/calculate buffers using Henderson–Hasselbalch."
+    ]
+  },
+  "sections": [
+    {
+      "id": "sec-00",
+      "number": 0,
+      "title": "Unit Overview & Roadmap",
+      "level": "SL+HL"
+    },
+    {
+      "id": "sec-01",
+      "number": 1,
+      "title": "Brønsted–Lowry, Conjugates & Amphiprotic",
+      "level": "SL"
+    },
+    {
+      "id": "sec-02",
+      "number": 2,
+      "title": "The pH Scale & Calculations",
+      "level": "SL"
+    },
+    {
+      "id": "sec-03",
+      "number": 3,
+      "title": "Ionic Product of Water (Kw) & Temperature",
+      "level": "SL"
+    },
+    {
+      "id": "sec-04",
+      "number": 4,
+      "title": "Strengths of Acids & Bases",
+      "level": "SL"
+    },
+    {
+      "id": "sec-05",
+      "number": 5,
+      "title": "Neutralization Reactions & Salt Formation",
+      "level": "SL"
+    },
+    {
+      "id": "sec-06",
+      "number": 6,
+      "title": "Titration Basics & Equivalence vs. End Point",
+      "level": "SL"
+    },
+    {
+      "id": "sec-07",
+      "number": 7,
+      "title": "The pOH Scale & Strong Base pH",
+      "level": "HL"
+    },
+    {
+      "id": "sec-08",
+      "number": 8,
+      "title": "Weak Acids & Bases: Ka, Kb, pKa & pKb",
+      "level": "HL"
+    },
+    {
+      "id": "sec-09",
+      "number": 9,
+      "title": "Salt Hydrolysis & pH of Salt Solutions",
+      "level": "HL"
+    },
+    {
+      "id": "sec-10",
+      "number": 10,
+      "title": "pH Curves & Half-Equivalence Point",
+      "level": "HL"
+    },
+    {
+      "id": "sec-11",
+      "number": 11,
+      "title": "Acid–Base Indicators",
+      "level": "HL"
+    },
+    {
+      "id": "sec-12",
+      "number": 12,
+      "title": "Buffer Solutions & Henderson–Hasselbalch",
+      "level": "HL"
+    }
+  ],
+  "dataBooklet": [
+    {
+      "category": "R3.1 (SL)",
+      "label": "pH & Hydrogen Ion Concentration",
+      "formula": "$$\\text{pH} = -\\log_{10}[\\text{H}^+] \\qquad [\\text{H}^+] = 10^{-\\text{pH}}$$",
+      "notes": "Inverse logarithmic scale: changing $\\text{pH}$ by $1$ changes $[\\text{H}^+]$ by a factor of $10$."
+    },
+    {
+      "category": "R3.1 (SL)",
+      "label": "Ionic Product Constant of Water",
+      "formula": "$$K_w = [\\text{H}^+][\\text{OH}^-] = 1.00 \\times 10^{-14} \\text{ at } 298\\text{ K}$$",
+      "notes": "Endothermic autoionization: $K_w$ increases as temperature increases."
+    },
+    {
+      "category": "R3.1 (HL)",
+      "label": "pOH & pKw Relations",
+      "formula": "$$\\text{pOH} = -\\log_{10}[\\text{OH}^-] \\qquad \\text{pH} + \\text{pOH} = \\text{p}K_w = 14.00 \\text{ (at } 298\\text{ K)}$$",
+      "notes": "Derived directly by taking $-\\log_{10}$ of $K_w = [\\text{H}^+][\\text{OH}^-]$."
+    },
+    {
+      "category": "R3.1 (HL)",
+      "label": "Weak Acid & Base Constants",
+      "formula": "$$K_a \\times K_b = K_w \\qquad \\text{p}K_a + \\text{p}K_b = \\text{p}K_w = 14.00 \\text{ (at } 298\\text{ K)}$$",
+      "notes": "Applies strictly to a **conjugate** acid–base pair."
+    },
+    {
+      "category": "R3.1 (HL)",
+      "label": "Henderson–Hasselbalch (Buffers)",
+      "formula": "$$\\text{pH} = \\text{p}K_a + \\log_{10}\\left(\\frac{[\\text{salt}]}{[\\text{acid}]}\\right) \\qquad \\text{pOH} = \\text{p}K_b + \\log_{10}\\left(\\frac{[\\text{salt}]}{[\\text{base}]}\\right)$$",
+      "notes": "Volume $V$ cancels inside the ratio, so dilution does not change buffer $\\text{pH}$."
+    },
+    {
+      "category": "Data Booklet (Indicators)",
+      "label": "Common IB Indicators (pH range · pK_In)",
+      "formula": "$$\\text{Methyl orange: } 3.1\\text{--}4.4 \\quad|\\quad \\text{Bromocresol green: } 3.8\\text{--}5.4 \\quad|\\quad \\text{Bromothymol blue: } 6.0\\text{--}7.6 \\quad|\\quad \\text{Phenolphthalein: } 8.3\\text{--}10.0$$",
+      "notes": "Choose an indicator whose colour-change range lies completely inside the curve's steep vertical jump."
+    }
+  ],
+  "slides": [
+    {
+      "id": "s00-hero",
+      "sectionId": "sec-00",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 1 · Overview",
+      "slideType": "hero",
+      "title": "Reactivity 3.1: Proton Transfer Reactions",
+      "subtitle": "Unified IB Chemistry SL + HL interactive guide — jump to any subsection below or flow step-by-step from Section 1 to Section 12",
+      "teacherScript": {
+        "talkingPoints": [
+          "Use the clickable roadmap or the top Subsection selector to jump directly to any of the 12 subsections, or use Next/Previous arrows to flow straight through the unit.",
+          "Every major rule in R3.1 is derived from its formula first; the few facts that truly must be memorized are explicitly flagged in Must Memorize callouts."
+        ],
+        "misconceptionAlert": "Remind students that the Data Booklet drawer (press D) holds the equations and indicator ranges — focus mental energy on understanding what the equations mean."
+      },
+      "content": {
+        "teacherIntro": "Proton transfer reactions are governed by a handful of clean equilibrium formulas. Instead of memorizing disconnected rules, we will read the chemistry **directly off each equation** — from $\\text{pH} = -\\log_{10}[\\text{H}^+]$ and $K_w = [\\text{H}^+][\\text{OH}^-]$ to $K_a K_b = K_w$ and Henderson–Hasselbalch — while flagging the small set of facts you genuinely **must memorize**."
+      }
+    },
+    {
+      "id": "s01-bronsted-lowry",
+      "sectionId": "sec-01",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 4–13 · Core Theory",
+      "slideType": "concept",
+      "title": "Brønsted–Lowry Acids, Bases & Conjugate Pairs",
+      "subtitle": "Acid–base reactions are simply proton ($\\text{H}^+$) handoffs — track the single proton!",
+      "teacherScript": {
+        "talkingPoints": [
+          "Contrast Arrhenius (restricted to aqueous $\\text{H}^+$ / $\\text{OH}^-$) with Brønsted–Lowry (works in any solvent or gas phase, e.g. $\\text{NH}_3 + \\text{HCl}$).",
+          "Emphasize that a conjugate acid–base pair ALWAYS differs by exactly ONE proton ($\\text{H}^+$), never two (so $\\text{H}_2\\text{SO}_4$ and $\\text{SO}_4^{2-}$ are NOT a conjugate pair)."
+        ],
+        "misconceptionAlert": "Students often pair $\\text{H}_2\\text{CO}_3$ with $\\text{CO}_3^{2-}$. They differ by $2\\text{ H}^+$, so they are NOT a conjugate pair — the conjugate base of $\\text{H}_2\\text{CO}_3$ is $\\text{HCO}_3^-$."
+      },
+      "content": {
+        "teacherExplanation": "The older **Arrhenius model** only defined acids as producing $\\text{H}^+(aq)$ and bases as producing $\\text{OH}^-(aq)$ in water. The **Brønsted–Lowry model** is simpler and more universal: every acid–base reaction is just a **proton ($\\text{H}^+$) transfer**. Once an acid gives away its $\\text{H}^+$, what remains can accept a proton back — that is its **conjugate base**.",
+        "equations": [
+          {
+            "label": "General Brønsted–Lowry Proton Transfer",
+            "latex": "\\underbrace{\\text{HA}}_{\\text{acid}_1} + \\underbrace{\\text{B}}_{\\text{base}_2} \\rightleftharpoons \\underbrace{\\text{A}^-}_{\\text{conj. base}_1} + \\underbrace{\\text{BH}^+}_{\\text{conj. acid}_2}",
+            "caption": "Every conjugate pair differs by **exactly one $\\text{H}^+$** (charge changes by $\\pm 1$)."
+          }
+        ],
+        "keyPoints": [
+          "To find the **conjugate base** of any species, remove one $\\text{H}^+$ (decrease charge by $1$).",
+          "To find the **conjugate acid** of any species, add one $\\text{H}^+$ (increase charge by $1$).",
+          "In aqueous solution, a bare proton $\\text{H}^+$ immediately coordinates to water to form the **hydronium ion**, $\\text{H}_3\\text{O}^+(aq)$ (IB accepts both $\\text{H}^+(aq)$ and $\\text{H}_3\\text{O}^+(aq)$)."
+        ],
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Core Definitions & Alkali Distinction",
+            "body": "• **Brønsted–Lowry acid**: proton ($\\text{H}^+$) donor.\n• **Brønsted–Lowry base**: proton ($\\text{H}^+$) acceptor.\n• **Alkali**: a base that is **soluble in water** (releases $\\text{OH}^-(aq)$, e.g. $\\text{NaOH}, \\text{KOH}, \\text{NH}_3$). All alkalis are bases, but not all bases are alkalis (e.g. insoluble $\\text{CuO}$)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-amphiprotic",
+      "sectionId": "sec-01",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 18–19 · Amphiprotic Species",
+      "slideType": "concept",
+      "title": "Amphiprotic Species: Proton Chameleons",
+      "subtitle": "Species that can act as either a Brønsted–Lowry acid OR base depending on their partner",
+      "teacherScript": {
+        "talkingPoints": [
+          "Walk through water's two reactions from Ms. Villa's Slide 18: with $\\text{CH}_3\\text{COOH}$ water accepts $\\text{H}^+$ (base); with $\\text{NH}_3$ water donates $\\text{H}^+$ (acid).",
+          "Give the structural intuition: to be amphiprotic, a species needs BOTH a donatable $\\text{H}$ atom AND a lone pair (usually a negative charge) to accept an $\\text{H}^+$."
+        ],
+        "misconceptionAlert": "Do not confuse amphiprotic (transfers $\\text{H}^+$ both ways) with amphoteric (reacts with both acids and bases, e.g. $\\text{Al}_2\\text{O}_3$, which has no $\\text{H}$ to donate)."
+      },
+      "content": {
+        "teacherExplanation": "Instead of memorizing a random list of amphiprotic ions, check two structural features: does the species have **(1) an acidic $\\text{H}$ it can donate** AND **(2) a lone pair to accept an $\\text{H}^+$**? If yes, it can play either role depending on whether its partner is a stronger acid or stronger base.",
+        "equations": [
+          {
+            "label": "Water Acting as a Base (with Ethanoic Acid) and as an Acid (with Ammonia)",
+            "latex": "\\text{CH}_3\\text{COOH}(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{CH}_3\\text{COO}^-(aq) + \\text{H}_3\\text{O}^+(aq) \\quad (\\text{H}_2\\text{O} = \\text{base})",
+            "caption": "Water accepts $\\text{H}^+$ from the acid $\\text{CH}_3\\text{COOH}$."
+          },
+          {
+            "latex": "\\text{NH}_3(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{NH}_4^+(aq) + \\text{OH}^-(aq) \\quad (\\text{H}_2\\text{O} = \\text{acid})",
+            "caption": "Water donates $\\text{H}^+$ to the base $\\text{NH}_3$."
+          }
+        ],
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "High-Yield Amphiprotic Examples & Amphoteric Trap",
+            "body": "• **Common IB amphiprotic species**: $\\text{H}_2\\text{O}$, $\\text{HCO}_3^-$, $\\text{HSO}_4^-$, $\\text{H}_2\\text{PO}_4^-$, $\\text{HPO}_4^{2-}$.\n• **Amphiprotic vs. Amphoteric**: All amphiprotic species are amphoteric, but **not** all amphoteric species are amphiprotic (e.g. $\\text{Al}_2\\text{O}_3$ reacts with acids and bases, so it is amphoteric, but it has no $\\text{H}^+$ to donate, so it is **not** amphiprotic)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03-sec1-check",
+      "sectionId": "sec-01",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 14 & p. 20 (Q4)",
+      "slideType": "question-group",
+      "title": "Check: Conjugate Pairs & Amphiprotic Equations",
+      "subtitle": "Two core questions directly from Ms. Villa's Section 1 practice",
+      "content": {
+        "teacherPrompt": "Apply the single-$\\text{H}^+$ rule to identify conjugates and prove amphiprotic behavior with balanced equations.",
+        "questions": [
+          {
+            "id": "s1-q1",
+            "part": "Q1",
+            "commandTerm": "Deduce",
+            "marks": 3,
+            "prompt": "(a) Write the **conjugate base** of: (i) $\\text{NH}_3$ and (ii) $\\text{H}_2\\text{CO}_3$.\n(b) Write the **conjugate acid** of $\\text{CO}_3^{2-}$.",
+            "howToAnswer": "Conjugate base = remove one $\\text{H}^+$ (charge drops by $1$). Conjugate acid = add one $\\text{H}^+$ (charge rises by $1$).",
+            "workedAnswer": "(a)(i) $\\text{NH}_3 - \\text{H}^+ \\rightarrow \\text{NH}_2^-$ (amide ion).\n(a)(ii) $\\text{H}_2\\text{CO}_3 - \\text{H}^+ \\rightarrow \\text{HCO}_3^-$ (hydrogencarbonate ion).\n(b) $\\text{CO}_3^{2-} + \\text{H}^+ \\rightarrow \\text{HCO}_3^-$.",
+            "markscheme": [
+              "$\\text{NH}_2^-$ ✓",
+              "$\\text{HCO}_3^-$ ✓",
+              "$\\text{HCO}_3^-$ ✓"
+            ],
+            "commonTrap": "Writing $\\text{CO}_3^{2-}$ as the conjugate base of $\\text{H}_2\\text{CO}_3$ (that removes TWO protons instead of one!)."
+          },
+          {
+            "id": "s1-q2",
+            "part": "Q2 (Deck p. 20 Q4)",
+            "commandTerm": "Show that",
+            "marks": 2,
+            "prompt": "Show by means of equations how the anion in $\\text{K}_2\\text{HPO}_4$ is amphiprotic.",
+            "howToAnswer": "First identify the anion ($\\text{HPO}_4^{2-}$). Then write one equation where it donates $\\text{H}^+$ (e.g. to $\\text{OH}^-$ or $\\text{H}_2\\text{O}$) and one where it accepts $\\text{H}^+$ (e.g. from $\\text{H}_3\\text{O}^+$ or $\\text{H}_2\\text{O}$).",
+            "workedAnswer": "The anion is $\\text{HPO}_4^{2-}$.\n1. **Acting as an acid** ($\\text{H}^+$ donor):\n$$\\text{HPO}_4^{2-}(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{PO}_4^{3-}(aq) + \\text{H}_3\\text{O}^+(aq)$$\n(or with $\\text{OH}^-$: $\\text{HPO}_4^{2-} + \\text{OH}^- \\rightarrow \\text{PO}_4^{3-} + \\text{H}_2\\text{O}$)\n2. **Acting as a base** ($\\text{H}^+$ acceptor):\n$$\\text{HPO}_4^{2-}(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{H}_2\\text{PO}_4^-(aq) + \\text{OH}^-(aq)$$\n(or with $\\text{H}^+$: $\\text{HPO}_4^{2-} + \\text{H}^+ \\rightarrow \\text{H}_2\\text{PO}_4^-$)",
+            "markscheme": [
+              "Correct equation showing $\\text{HPO}_4^{2-}$ donating $\\text{H}^+$ to form $\\text{PO}_4^{3-}$ ✓",
+              "Correct equation showing $\\text{HPO}_4^{2-}$ accepting $\\text{H}^+$ to form $\\text{H}_2\\text{PO}_4^-$ ✓"
+            ],
+            "losesMark": "Forgetting to balance ionic charges (e.g. writing $\\text{PO}_4^{2-}$ instead of $\\text{PO}_4^{3-}$)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04-ph-scale",
+      "sectionId": "sec-02",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 22–25 · The pH Scale",
+      "slideType": "concept",
+      "title": "The pH Scale: Reading Intuition From the Logarithm",
+      "subtitle": "Why pH is inverse, dimensionless, and compressed into powers of 10",
+      "teacherScript": {
+        "talkingPoints": [
+          "Show why chemists invented pH: $[\\text{H}^+]$ spans 14 orders of magnitude ($10^0$ to $10^{-14}$). Taking $-\\log_{10}$ turns awkward scientific notation into a clean 0–14 scale.",
+          "Point to the minus sign in $\\text{pH} = -\\log_{10}[\\text{H}^+]$: that minus sign is the ENTIRE reason higher $[\\text{H}^+]$ gives a LOWER pH."
+        ]
+      },
+      "content": {
+        "teacherExplanation": "Hydrogen ion concentrations vary from $1\\text{ mol dm}^{-3}$ down to $10^{-14}\\text{ mol dm}^{-3}$. The operator $\\text{p}$ simply means **take $-\\log_{10}$**. Everything about how pH behaves falls straight out of that one formula:",
+        "equations": [
+          {
+            "label": "Definition & Inverse Formula",
+            "latex": "\\text{pH} = -\\log_{10}[\\text{H}^+] \\qquad \\Longleftrightarrow \\qquad [\\text{H}^+] = 10^{-\\text{pH}}",
+            "caption": "Because of the **minus sign**, larger $[\\text{H}^+]$ gives a **smaller** pH. Because it is **base-10 log**, every $1$-unit change in pH is a **$10\\times$** change in $[\\text{H}^+]$."
+          }
+        ],
+        "keyPoints": [
+          "**Inverse**: increasing $[\\text{H}^+]$ lowers $\\text{pH}$; diluting an acid lowers $[\\text{H}^+]$ and raises $\\text{pH}$ toward $7$.",
+          "**Powers of 10**: changing $\\text{pH}$ by $\\Delta\\text{pH} = n$ changes $[\\text{H}^+]$ by a factor of $10^n$.",
+          "**Measuring pH**: Universal indicator paper/solution gives a quick approximate colour reading (nearest integer), whereas a **pH meter** measures voltage digitally to $\\pm 0.01$ pH units (more accurate & works in coloured solutions)."
+        ],
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Significant Figures Rule for pH (IB Exam Standard)",
+            "body": "The number of **decimal places** in a pH value equals the number of **significant figures** in $[\\text{H}^+]$ (because the digit before the decimal point only encodes the power of $10$). Example: $[\\text{H}^+] = 3.2 \\times 10^{-5}$ ($2\\text{ s.f.}$) $\\implies \\text{pH} = 4.49$ ($2\\text{ d.p.}$)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-sec2-check",
+      "sectionId": "sec-02",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 23 & p. 26",
+      "slideType": "question-group",
+      "title": "Check: pH Deductions & Calculations",
+      "subtitle": "Mental-math log intuition + blood pH calculation from Ms. Villa's deck",
+      "content": {
+        "questions": [
+          {
+            "id": "s2-q1",
+            "part": "Q1 (Deck p. 23)",
+            "commandTerm": "Deduce",
+            "marks": 2,
+            "prompt": "If the $\\text{pH}$ of a solution is changed from $3$ to $5$, deduce how the hydrogen ion concentration $[\\text{H}^+]$ changes.",
+            "howToAnswer": "Compare $[\\text{H}^+] = 10^{-3}$ vs. $10^{-5}$. Does $[\\text{H}^+]$ increase or decrease, and by what factor?",
+            "workedAnswer": "At $\\text{pH} = 3$, $[\\text{H}^+] = 10^{-3}\\text{ mol dm}^{-3}$.\nAt $\\text{pH} = 5$, $[\\text{H}^+] = 10^{-5}\\text{ mol dm}^{-3}$.\n$$\\frac{10^{-5}}{10^{-3}} = 10^{-2} = \\frac{1}{100}$$\nTherefore $[\\text{H}^+]$ **decreases by a factor of $100$** (it becomes $100$ times smaller).",
+            "markscheme": [
+              "States that $[\\text{H}^+]$ decreases ✓",
+              "By a factor of $100$ (or $10^2$) ✓"
+            ],
+            "commonTrap": "Saying '$[\\text{H}^+]$ decreases by $2$' or 'increases by $100$ times' — always check the direction (higher pH = LESS acidic = LOWER $[\\text{H}^+]$)."
+          },
+          {
+            "id": "s2-q2",
+            "part": "Q2 (Deck p. 26)",
+            "commandTerm": "Calculate",
+            "marks": 1,
+            "prompt": "Human blood has a $\\text{pH}$ of $7.40$. Calculate the concentration of hydrogen ions present.",
+            "howToAnswer": "Use the inverse formula $[\\text{H}^+] = 10^{-\\text{pH}}$ and include units.",
+            "workedAnswer": "$$[\\text{H}^+] = 10^{-7.40} = 3.98 \\times 10^{-8} \\approx 4.0 \\times 10^{-8}\\text{ mol dm}^{-3}$$",
+            "markscheme": [
+              "$4.0 \\times 10^{-8}\\text{ mol dm}^{-3}$ (accept $3.98 \\times 10^{-8}\\text{ mol dm}^{-3}$) ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-kw-theory",
+      "sectionId": "sec-03",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 30–33 · Kw & Temperature",
+      "slideType": "concept",
+      "title": "The Ionic Product of Water ($K_w$) & Temperature",
+      "subtitle": "Why $[\\text{H}^+]$ and $[\\text{OH}^-]$ act like a seesaw — and why pure water at $50^\\circ\\text{C}$ has $\\text{pH} < 7$ yet is STILL neutral",
+      "teacherScript": {
+        "talkingPoints": [
+          "Have students click the 'Body Temp (37 °C)' and 'Hot H₂O (50 °C)' presets in the simulator and watch the green Neutral marker shift left of 7 while the seesaw stays perfectly level!",
+          "This destroys the #1 IB Chemistry misconception: neutral does NOT mean pH = 7; neutral means [H+] = [OH-]."
+        ],
+        "misconceptionAlert": "Students constantly say 'heating pure water makes it acidic because its pH drops below 7'. Hammer home: every H2O that dissociates makes ONE H+ and ONE OH-, so [H+] always equals [OH-]!"
+      },
+      "content": {
+        "teacherExplanation": "Water slightly self-ionizes: $\\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{H}^+(aq) + \\text{OH}^-(aq)$. Because water is a pure liquid and barely ionizes, $[\\text{H}_2\\text{O}]$ is essentially constant and folds into the equilibrium constant to give $K_w$.\n\nLook at $K_w = [\\text{H}^+][\\text{OH}^-]$: because their **product** is constant at a fixed temperature, $[\\text{H}^+]$ and $[\\text{OH}^-]$ are locked in an **inverse seesaw** — push one up and the other must drop.",
+        "equations": [
+          {
+            "label": "Water Autoionization & Kw",
+            "latex": "\\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{H}^+(aq) + \\text{OH}^-(aq) \\quad (\\Delta H > 0) \\qquad K_w = [\\text{H}^+][\\text{OH}^-] = 1.00 \\times 10^{-14} \\text{ at } 298\\text{ K}",
+            "caption": "Bond breaking makes autoionization **endothermic**. By Le Chatelier's principle, raising $T$ shifts equilibrium right $\\implies K_w \\uparrow$ and $[\\text{H}^+] = [\\text{OH}^-] \\uparrow \\implies \\text{pH} \\downarrow$, while remaining **neutral**!"
+          }
+        ],
+        "diagram": {
+          "type": "ph-kw-explorer",
+          "title": "Interactive pH / pOH & Kw(T) Seesaw — Try the 37 °C & 50 °C Pure Water Presets!",
+          "initialTempC": 25,
+          "initialPh": 7.0,
+          "initialNeutral": true
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Temperature Effect on Pure Water (Favourite IB Exam Question)",
+            "body": "• Autoionization of water is **endothermic** ($\\Delta H > 0$).\n• **Neutral** ALWAYS means $[\\text{H}^+] = [\\text{OH}^-]$ — it only equals $\\text{pH} = 7.00$ at $298\\text{ K}$ ($25^\\circ\\text{C}$).\n• At $T > 298\\text{ K}$: $K_w > 10^{-14}$, $[\\text{H}^+] = [\\text{OH}^-] > 10^{-7}$, so $\\text{pH} < 7$ — **still neutral!**"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-sec3-check",
+      "sectionId": "sec-03",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 32 & p. 59 (Q31)",
+      "slideType": "question-group",
+      "title": "Check: Kw Seesaw & Body-Temperature Water",
+      "subtitle": "Apply Kw at 298 K and at human body temperature (37 °C)",
+      "content": {
+        "questions": [
+          {
+            "id": "s3-q1",
+            "part": "Q1 (Deck p. 32)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "A sample of blood at $298\\text{ K}$ has $[\\text{H}^+] = 4.60 \\times 10^{-8}\\text{ mol dm}^{-3}$. Calculate $[\\text{OH}^-]$ and state whether the blood is acidic, neutral, or basic.",
+            "howToAnswer": "Rearrange $K_w = [\\text{H}^+][\\text{OH}^-]$ at $298\\text{ K}$ ($1.00 \\times 10^{-14}$), then compare $[\\text{OH}^-]$ with $[\\text{H}^+]$.",
+            "workedAnswer": "$$[\\text{OH}^-] = \\frac{K_w}{[\\text{H}^+]} = \\frac{1.00 \\times 10^{-14}}{4.60 \\times 10^{-8}} = 2.17 \\times 10^{-7}\\text{ mol dm}^{-3}$$\nSince $[\\text{OH}^-] > [\\text{H}^+]$, the blood is **basic (slightly alkaline)**.",
+            "markscheme": [
+              "$[\\text{OH}^-] = 2.17 \\times 10^{-7}\\text{ mol dm}^{-3}$ ✓",
+              "Basic / alkaline (since $[\\text{OH}^-] > [\\text{H}^+]$) ✓"
+            ]
+          },
+          {
+            "id": "s3-q2",
+            "part": "Q2 (Deck p. 59 Q31)",
+            "commandTerm": "Calculate",
+            "marks": 3,
+            "prompt": "At human body temperature ($37^\\circ\\text{C}$), $K_w = 2.4 \\times 10^{-14}$. Calculate $[\\text{H}^+]$, $[\\text{OH}^-]$, $\\text{pH}$, and $\\text{p}K_w$ of pure water at $37^\\circ\\text{C}$, and state whether it is acidic, basic, or neutral.",
+            "howToAnswer": "In pure water, $[\\text{H}^+] = [\\text{OH}^-] = \\sqrt{K_w}$. Never use $7.00$ as the neutral point when $T \\neq 25^\\circ\\text{C}$!",
+            "workedAnswer": "In pure water, $[\\text{H}^+] = [\\text{OH}^-]$, so:\n$$[\\text{H}^+] = [\\text{OH}^-] = \\sqrt{2.4 \\times 10^{-14}} = 1.55 \\times 10^{-7}\\text{ mol dm}^{-3}$$\n$$\\text{pH} = -\\log_{10}(1.55 \\times 10^{-7}) = 6.81$$\n$$\\text{p}K_w = -\\log_{10}(2.4 \\times 10^{-14}) = 13.62$$\nBecause $[\\text{H}^+] = [\\text{OH}^-]$, the water is **neutral** (even though $\\text{pH} < 7$!).",
+            "markscheme": [
+              "$[\\text{H}^+] = [\\text{OH}^-] = 1.5 \\times 10^{-7}\\text{ mol dm}^{-3}$ (or $1.55 \\times 10^{-7}$) ✓",
+              "$\\text{pH} = 6.81$ and $\\text{p}K_w = 13.62$ ✓",
+              "States **neutral** because $[\\text{H}^+] = [\\text{OH}^-]$ ✓"
+            ],
+            "commonTrap": "Writing 'acidic because $\\text{pH} = 6.81 < 7$' — this is the classic IB trap!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-strong-weak",
+      "sectionId": "sec-04",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 36–42 · Strong vs. Weak",
+      "slideType": "concept",
+      "title": "Strengths of Acids & Bases (Strong vs. Concentrated)",
+      "subtitle": "Strength = % ionization (chemical identity). Concentration = $\\text{mol dm}^{-3}$ (how much water you added).",
+      "teacherScript": {
+        "talkingPoints": [
+          "Click the '0.01 M HCl (Dilute Strong)' vs '1.00 M CH3COOH (Conc. Weak)' presets in the particle lab — students immediately see that 0.01 M HCl still has MORE H+ ions and a lower pH than 1.00 M ethanoic acid!",
+          "Emphasize the experimental fair-test condition: to distinguish strong from weak experimentally, both solutions MUST have the same concentration and same temperature."
+        ]
+      },
+      "content": {
+        "teacherExplanation": "A **strong** acid/base dissociates **completely** in water ($\\rightarrow$, equilibrium lies completely right). A **weak** acid/base dissociates only **partially** ($\\rightleftharpoons$, equilibrium lies far left). Because strong solutions produce a much higher concentration of mobile ions (and $\\text{H}^+$) at **equal concentration and temperature**, three simple lab measurements distinguish them.",
+        "diagram": {
+          "type": "strong-weak-lab",
+          "title": "Particle Lab: Compare Equimolar Strong vs. Weak — and Dilute Strong vs. Concentrated Weak"
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "IB Strong vs. Weak List & The 3 Experimental Distinguishing Tests",
+            "body": "• **Strong Acids (complete $\\rightarrow$)**: $\\text{HCl}, \\text{HNO}_3, \\text{H}_2\\text{SO}_4$ (1st proton), plus $\\text{HBr}, \\text{HI}, \\text{HClO}_4$.\n• **Strong Bases (complete $\\rightarrow$)**: Group 1 hydroxides ($\\text{LiOH}, \\text{NaOH}, \\text{KOH}$) and $\\text{Ba(OH)}_2$.\n• **Common Weak Acids ($\\rightleftharpoons$)**: carboxylic acids ($\\text{CH}_3\\text{COOH}, \\text{HCOOH}$), $\\text{H}_2\\text{CO}_3$, $\\text{H}_3\\text{PO}_4$, $\\text{HF}, \\text{HCN}$.\n• **Common Weak Bases ($\\rightleftharpoons$)**: $\\text{NH}_3$ and organic amines ($\\text{CH}_3\\text{NH}_2, \\text{C}_2\\text{H}_5\\text{NH}_2$).\n• **3 Experimental Tests (at equal concentration & $T$)**: (1) **Electrical conductivity** (higher for strong), (2) **Rate of reaction** with $\\text{Mg}$ or $\\text{CaCO}_3$ (faster bubbles for strong), (3) **pH** (lower for strong acid; higher for strong base)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09-sec4-check",
+      "sectionId": "sec-04",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 43 (Q21 & Q23)",
+      "slideType": "question-group",
+      "title": "Check: Conductivity & Conjugate Base Strength",
+      "subtitle": "Testing ion concentration and the inverse strength link",
+      "content": {
+        "questions": [
+          {
+            "id": "s4-q1",
+            "part": "Q1 (Deck p. 43 Q21)",
+            "commandTerm": "Deduce",
+            "marks": 1,
+            "prompt": "Which of the following $1.0\\text{ mol dm}^{-3}$ aqueous solutions will be the **poorest** conductor of electricity?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "$\\text{HCl}(aq)$"
+              },
+              {
+                "letter": "B",
+                "text": "$\\text{CH}_3\\text{COOH}(aq)$"
+              },
+              {
+                "letter": "C",
+                "text": "$\\text{NaOH}(aq)$"
+              },
+              {
+                "letter": "D",
+                "text": "$\\text{NaCl}(aq)$"
+              }
+            ],
+            "correctOption": "B",
+            "howToAnswer": "Conductivity depends on total mobile ion concentration. Three of these are 100% ionized strong electrolytes; only one is a weak acid.",
+            "workedAnswer": "$\\text{HCl}$ (strong acid), $\\text{NaOH}$ (strong base), and $\\text{NaCl}$ (soluble ionic salt) all dissociate completely into ions. Ethanoic acid ($\\text{CH}_3\\text{COOH}$) is a **weak acid** that only partially ionizes, giving the lowest concentration of mobile ions. Correct answer: **B**.",
+            "markscheme": [
+              "B ($\\text{CH}_3\\text{COOH}$) ✓"
+            ]
+          },
+          {
+            "id": "s4-q2",
+            "part": "Q2 (Deck p. 43 Q23)",
+            "commandTerm": "Deduce",
+            "marks": 2,
+            "prompt": "Which acid in each pair has the **stronger conjugate base**?\n(a) $\\text{H}_2\\text{CO}_3$ or $\\text{H}_2\\text{SO}_4$    (b) $\\text{HCl}$ or $\\text{HCOOH}$",
+            "howToAnswer": "Stronger acid gives up $\\text{H}^+$ readily $\\implies$ its conjugate base does NOT want $\\text{H}^+$ back (very weak). Weaker acid holds onto $\\text{H}^+$ $\\implies$ its conjugate base strongly attracts $\\text{H}^+$ (stronger).",
+            "workedAnswer": "(a) $\\text{H}_2\\text{CO}_3$ is a weak acid while $\\text{H}_2\\text{SO}_4$ is strong, so **$\\text{H}_2\\text{CO}_3$** has the stronger conjugate base ($\\text{HCO}_3^-$).\n(b) $\\text{HCOOH}$ is a weak acid while $\\text{HCl}$ is strong, so **$\\text{HCOOH}$** has the stronger conjugate base ($\\text{HCOO}^-$).",
+            "markscheme": [
+              "(a) $\\text{H}_2\\text{CO}_3$ ✓",
+              "(b) $\\text{HCOOH}$ ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10-neutralization",
+      "sectionId": "sec-05",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 45–48 · Neutralization & Salts",
+      "slideType": "concept",
+      "title": "Neutralization Reactions & Salt Formation",
+      "subtitle": "Parent acid + parent base → salt + water (and why Acid + Metal is REDOX, not neutralization!)",
+      "teacherScript": {
+        "talkingPoints": [
+          "Highlight Ms. Villa's Slide 48 explicitly: acid + reactive metal produces a salt and H2(g), which involves electron transfer (metal oxidized, H+ reduced), so it is a REDOX reaction, NOT a neutralization reaction.",
+          "Show the parent-acid / parent-base reverse-engineering trick: split any salt into its cation (from parent base) and anion (from parent acid) — this directly sets up HL Salt Hydrolysis in Section 9!"
+        ]
+      },
+      "content": {
+        "teacherExplanation": "In any neutralization between an acid and an alkali, the essential net ionic reaction is simply $\\text{H}^+(aq) + \\text{OH}^-(aq) \\rightarrow \\text{H}_2\\text{O}(l)$ (exothermic, $\\Delta H \\approx -57\\text{ kJ mol}^{-1}$ for strong acid + strong base). The leftover spectator ions form an ionic **salt**, whose **cation** comes from the **parent base** and whose **anion** comes from the **parent acid**.",
+        "table": {
+          "headers": [
+            "Reaction Type",
+            "General Word Equation",
+            "Key Observation / Note"
+          ],
+          "rows": [
+            [
+              "Acid + Alkali / Hydroxide",
+              "$\\text{acid} + \\text{metal hydroxide} \\rightarrow \\text{salt} + \\text{H}_2\\text{O}$",
+              "Exothermic; net ionic $\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$"
+            ],
+            [
+              "Acid + Metal Oxide",
+              "$\\text{acid} + \\text{metal oxide} \\rightarrow \\text{salt} + \\text{H}_2\\text{O}$",
+              "Insoluble base dissolves as salt forms"
+            ],
+            [
+              "Acid + Carbonate / $\\text{HCO}_3^-$",
+              "$\\text{acid} + \\text{carbonate} \\rightarrow \\text{salt} + \\text{H}_2\\text{O} + \\text{CO}_2(g)$",
+              "Visible bubbles (**effervescence**) of $\\text{CO}_2$"
+            ],
+            [
+              "Acid + Ammonia / Amine",
+              "$\\text{acid} + \\text{NH}_3 \\rightarrow \\text{ammonium salt}$",
+              "No water formed! E.g. $\\text{HCl} + \\text{NH}_3 \\rightarrow \\text{NH}_4\\text{Cl}$"
+            ]
+          ]
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Acid + Reactive Metal Is REDOX, NOT Neutralization",
+            "body": "$\\text{Metal} + \\text{Acid} \\rightarrow \\text{Salt} + \\text{H}_2(g)$ (e.g. $\\text{Mg} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2$).\nThe metal **loses electrons** (oxidized) and $\\text{H}^+$ **gains electrons** (reduced) — so IB classifies this as a **redox reaction**, not a neutralization reaction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-sec5-check",
+      "sectionId": "sec-05",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 49 (Q24 & Q26)",
+      "slideType": "question-group",
+      "title": "Check: Neutralization Equations & Parent Acids/Bases",
+      "subtitle": "Writing balanced equations and tracing salts back to their parents",
+      "content": {
+        "questions": [
+          {
+            "id": "s5-q1",
+            "part": "Q1 (Deck p. 49 Q24)",
+            "commandTerm": "Deduce",
+            "marks": 2,
+            "prompt": "Write balanced chemical equations for:\n(a) nitric acid and sodium hydrogencarbonate\n(b) hydrochloric acid and methylamine ($\\text{CH}_3\\text{NH}_2$)",
+            "howToAnswer": "Hydrogencarbonate gives salt + $\\text{H}_2\\text{O} + \\text{CO}_2$. Methylamine is an organic base like $\\text{NH}_3$ — it accepts $\\text{H}^+$ directly with no water formed.",
+            "workedAnswer": "(a) $\\text{HNO}_3(aq) + \\text{NaHCO}_3(s/aq) \\rightarrow \\text{NaNO}_3(aq) + \\text{H}_2\\text{O}(l) + \\text{CO}_2(g)$\n(b) $\\text{HCl}(aq) + \\text{CH}_3\\text{NH}_2(aq) \\rightarrow \\text{CH}_3\\text{NH}_3^+\\text{Cl}^-(aq)$ (methylammonium chloride)",
+            "markscheme": [
+              "Balanced equation for $\\text{HNO}_3 + \\text{NaHCO}_3$ with $\\text{H}_2\\text{O}$ and $\\text{CO}_2$ ✓",
+              "Balanced equation for $\\text{HCl} + \\text{CH}_3\\text{NH}_2 \\rightarrow \\text{CH}_3\\text{NH}_3\\text{Cl}$ (no $\\text{H}_2\\text{O}$) ✓"
+            ]
+          },
+          {
+            "id": "s5-q2",
+            "part": "Q2 (Deck p. 49 Q26)",
+            "commandTerm": "Suggest",
+            "marks": 2,
+            "prompt": "Suggest by name a **parent acid** and **parent base** that could be used to make:\n(a) ammonium chloride ($\\text{NH}_4\\text{Cl}$)    (b) potassium methanoate ($\\text{HCOOK}$)",
+            "howToAnswer": "Split the salt into cation (from base) and anion (from acid).",
+            "workedAnswer": "(a) **Ammonium chloride**: hydrochloric acid ($\\text{HCl}$) + ammonia ($\\text{NH}_3$).\n(b) **Potassium methanoate**: methanoic acid ($\\text{HCOOH}$) + potassium hydroxide ($\\text{KOH}$).",
+            "markscheme": [
+              "(a) Hydrochloric acid + ammonia ✓",
+              "(b) Methanoic acid + potassium hydroxide ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-titration-basics",
+      "sectionId": "sec-06",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 51–53 · Titration Basics",
+      "slideType": "concept",
+      "title": "Titration Basics: Equivalence Point vs. End Point",
+      "subtitle": "Controlled neutralization from a burette to determine an unknown concentration",
+      "teacherScript": {
+        "talkingPoints": [
+          "Clarify the lab setup: titrant in burette (added gradually), analyte in conical flask (fixed known volume via pipette).",
+          "In a strong acid + strong base titration, the equivalence point is always at pH = 7.00 because the resulting salt (e.g. NaCl) does not hydrolyse water."
+        ]
+      },
+      "content": {
+        "teacherExplanation": "In a titration, a solution of known concentration (**titrant**) is added gradually from a **burette** to a fixed volume of unknown solution (**analyte**) in a **conical flask**. Right at neutralization, a single drop flips the solution from excess acid to excess base, causing a massive vertical jump in pH (**point of inflection**).",
+        "keyPoints": [
+          "**Strong Acid + Strong Base (e.g. $\\text{HCl} + \\text{NaOH}$)**: starts very low ($\\text{pH} \\approx 1$), jumps vertically from $\\text{pH } 3 \\text{ to } 11$, with **equivalence point at $\\text{pH} = 7.00$**.",
+          "At the equivalence point, the mole ratio matches the balanced equation: $\\frac{n(\\text{acid})}{a} = \\frac{n(\\text{base})}{b}$ using $n = c \\times V$."
+        ],
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Equivalence Point vs. End Point (Never Confuse These!)",
+            "body": "• **Equivalence point**: the exact theoretical point where stoichiometric amounts of acid and base have reacted completely (midpoint of the vertical jump).\n• **End point**: the experimental point you actually observe when the **indicator changes colour** (or pH meter signals). A good indicator makes the end point match the equivalence point."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-sec6-check",
+      "sectionId": "sec-06",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 54 (Q28 & Q29)",
+      "slideType": "question-group",
+      "title": "Check: Titration Starting pH & Stoichiometry",
+      "subtitle": "Quick SL titration calculations before we enter the HL extensions",
+      "content": {
+        "questions": [
+          {
+            "id": "s6-q1",
+            "part": "Q1 (Deck p. 54 Q28)",
+            "commandTerm": "Determine",
+            "marks": 2,
+            "prompt": "Dilute nitric acid ($0.01\\text{ mol dm}^{-3}$ $\\text{HNO}_3$) is placed in a conical flask and titrated with $\\text{KOH}(aq)$. What will be the intercept on the $\\text{pH}$ axis at the start of the titration ($V_{\\text{KOH}} = 0$)?",
+            "howToAnswer": "$\\text{HNO}_3$ is a strong monoprotic acid, so $[\\text{H}^+] = [\\text{HNO}_3]$.",
+            "workedAnswer": "Since $\\text{HNO}_3$ is strong and monoprotic, $[\\text{H}^+] = 0.01\\text{ mol dm}^{-3} = 10^{-2}\\text{ mol dm}^{-3}$.\n$$\\text{pH} = -\\log_{10}(10^{-2}) = 2.0$$",
+            "markscheme": [
+              "$\\text{pH} = 2$ (or $2.0$) ✓"
+            ]
+          },
+          {
+            "id": "s6-q2",
+            "part": "Q2 (Deck p. 54 Q29)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "In a titration, the equivalence point is reached when $10.00\\text{ cm}^3$ of $0.010\\text{ mol dm}^{-3}$ $\\text{NaOH}$ has been added to $12.00\\text{ cm}^3$ of $\\text{HCl}$. Calculate the concentration of the $\\text{HCl}$.",
+            "howToAnswer": "Use $1:1$ stoichiometry: $n(\\text{HCl}) = n(\\text{NaOH}) = c \\times V$.",
+            "workedAnswer": "$$n(\\text{NaOH}) = 0.010 \\times 0.01000 = 1.00 \\times 10^{-4}\\text{ mol}$$\nSince $\\text{HCl} : \\text{NaOH} = 1:1$, $n(\\text{HCl}) = 1.00 \\times 10^{-4}\\text{ mol}$.\n$$[\\text{HCl}] = \\frac{1.00 \\times 10^{-4}}{0.01200} = 8.3 \\times 10^{-3}\\text{ mol dm}^{-3}$$",
+            "markscheme": [
+              "$n(\\text{NaOH}) = 1.0 \\times 10^{-4}\\text{ mol}$ ✓",
+              "$[\\text{HCl}] = 8.3 \\times 10^{-3}\\text{ mol dm}^{-3}$ ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s14-poh-scale",
+      "sectionId": "sec-07",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 55–57 · HL Part Begins",
+      "slideType": "concept",
+      "title": "HL: The pOH Scale & The 4-Corner Interconversion Compass",
+      "subtitle": "Deriving $\\text{pH} + \\text{pOH} = \\text{p}K_w$ straight from $K_w = [\\text{H}^+][\\text{OH}^-]$",
+      "teacherScript": {
+        "talkingPoints": [
+          "Show the 2-line derivation from $K_w = [\\text{H}^+][\\text{OH}^-]$: take $-\\log_{10}$ of both sides and use $\\log(ab) = \\log a + \\log b$ to get $\\text{pH} + \\text{pOH} = \\text{p}K_w$!",
+          "Emphasize the diprotic strong base trap: Ba(OH)2 releases TWO OH- ions per formula unit!"
+        ]
+      },
+      "content": {
+        "teacherExplanation": "Welcome to the **Chemistry HL** half of R3.1! Just as $\\text{pH}$ compresses $[\\text{H}^+]$, $\\text{pOH}$ compresses $[\\text{OH}^-]$. You don't need to memorize $\\text{pH} + \\text{pOH} = 14$ as a separate fact — just take $-\\log_{10}$ of $K_w = [\\text{H}^+][\\text{OH}^-]$:",
+        "equations": [
+          {
+            "label": "Two-Line Derivation from Kw",
+            "latex": "-\\log_{10}(K_w) = -\\log_{10}([\\text{H}^+][\\text{OH}^-]) \\implies \\text{p}K_w = \\text{pH} + \\text{pOH} = 14.00 \\text{ (at } 298\\text{ K)}",
+            "caption": "Now you can walk between any of the four quantities ($[\\text{H}^+], [\\text{OH}^-], \\text{pH}, \\text{pOH}$) in at most two steps."
+          }
+        ],
+        "keyPoints": [
+          "For a **strong base**, find $[\\text{OH}^-]$ first (watch stoichiometry: $1\\text{ mol }\\text{Ba(OH)}_2 \\rightarrow 2\\text{ mol OH}^-$!), take $\\text{pOH} = -\\log_{10}[\\text{OH}^-]$, then subtract from $14.00$ to get $\\text{pH}$.",
+          "Every $1$-unit change in $\\text{pOH}$ corresponds to a $10\\times$ change in $[\\text{OH}^-]$."
+        ]
+      }
+    },
+    {
+      "id": "s15-sec7-check",
+      "sectionId": "sec-07",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 58 & p. 59 (Q33c)",
+      "slideType": "question-group",
+      "title": "Check (HL): pOH & The Diprotic Strong Base Trap",
+      "subtitle": "Fast interconversions using pH + pOH = 14.00 at 298 K",
+      "content": {
+        "questions": [
+          {
+            "id": "s7-q1",
+            "part": "Q1 (Deck p. 58)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Lemon juice has a $\\text{pH}$ of $2.90$ at $25^\\circ\\text{C}$. Calculate its $[\\text{H}^+]$, $\\text{pOH}$, and $[\\text{OH}^-]$.",
+            "howToAnswer": "Find $[\\text{H}^+] = 10^{-2.90}$, $\\text{pOH} = 14.00 - 2.90$, and $[\\text{OH}^-] = 10^{-\\text{pOH}}$.",
+            "workedAnswer": "$$[\\text{H}^+] = 10^{-2.90} = 1.3 \\times 10^{-3}\\text{ mol dm}^{-3}$$\n$$\\text{pOH} = 14.00 - 2.90 = 11.10$$\n$$[\\text{OH}^-] = 10^{-11.10} = 7.9 \\times 10^{-12}\\text{ mol dm}^{-3}$$",
+            "markscheme": [
+              "$[\\text{H}^+] = 1.3 \\times 10^{-3}\\text{ mol dm}^{-3}$ ✓",
+              "$\\text{pOH} = 11.10$ and $[\\text{OH}^-] = 7.9 \\times 10^{-12}\\text{ mol dm}^{-3}$ ✓"
+            ]
+          },
+          {
+            "id": "s7-q2",
+            "part": "Q2 (Deck p. 59 Q33c)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "Calculate the $\\text{pH}$ of a $5.0 \\times 10^{-5}\\text{ mol dm}^{-3}$ aqueous solution of the strong base $\\text{Ba(OH)}_2$ at $298\\text{ K}$.",
+            "howToAnswer": "Write the dissociation equation first! Each $\\text{Ba(OH)}_2$ releases **two** $\\text{OH}^-$ ions.",
+            "workedAnswer": "$\\text{Ba(OH)}_2(aq) \\rightarrow \\text{Ba}^{2+}(aq) + 2\\text{OH}^-(aq)$\n$$[\\text{OH}^-] = 2 \\times 5.0 \\times 10^{-5} = 1.0 \\times 10^{-4}\\text{ mol dm}^{-3}$$\n$$\\text{pOH} = -\\log_{10}(1.0 \\times 10^{-4}) = 4.00$$\n$$\\text{pH} = 14.00 - 4.00 = 10.00$$",
+            "markscheme": [
+              "$[\\text{OH}^-] = 1.0 \\times 10^{-4}\\text{ mol dm}^{-3}$ (multiplies by $2$) ✓",
+              "$\\text{pH} = 10.00$ ✓"
+            ],
+            "commonTrap": "Forgetting to multiply by $2$ (which gives $\\text{pOH} = 4.30$ and $\\text{pH} = 9.70$)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s16-ka-kb-intuition",
+      "sectionId": "sec-08",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 61–63 & p. 78–79",
+      "slideType": "concept",
+      "title": "HL: Reading Strength Directly Off Ka, Kb, pKa & pKb",
+      "subtitle": "Just like Kc, the fraction tells you everything — and Ka × Kb = Kw proves the conjugate seesaw!",
+      "teacherScript": {
+        "talkingPoints": [
+          "Connect directly to R2.3 equilibrium: Ka is just Kc for acid dissociation! Larger numerator ([H+][A-]) = more ionized = stronger acid.",
+          "Use the simulator to slide pKa from HF (3.17) to HCN (9.21) and watch pKb drop from 10.83 to 4.79 — proving mathematically why a weaker acid MUST have a stronger conjugate base."
+        ]
+      },
+      "content": {
+        "teacherExplanation": "Just like $K_c$ in equilibrium, $K_a$ and $K_b$ are simply **products over reactants**. You never need to memorize whether 'large $K_a$' means strong or weak — look at the fraction:\n• **Larger $K_a$** means a bigger numerator ($[\\text{H}^+][\\text{A}^-]$) $\\implies$ more dissociation $\\implies$ **stronger acid**.\n• Because $\\text{p}K_a = -\\log_{10} K_a$ has a minus sign, **smaller $\\text{p}K_a$** $\\implies$ **stronger acid**.\n\nAnd multiplying $K_a$ of an acid $\\text{HA}$ by $K_b$ of its **conjugate base** $\\text{A}^-$ cancels $[\\text{HA}]$ and $[\\text{A}^-]$, leaving $K_w$:",
+        "equations": [
+          {
+            "label": "Why Ka × Kb = Kw for Any Conjugate Pair",
+            "latex": "K_a \\times K_b = \\frac{[\\text{H}^+][\\text{A}^-]}{[\\text{HA}]} \\times \\frac{[\\text{HA}][\\text{OH}^-]}{[\\text{A}^-]} = [\\text{H}^+][\\text{OH}^-] = K_w",
+            "caption": "Take $-\\log_{10}$ of both sides: $\\text{p}K_a + \\text{p}K_b = \\text{p}K_w = 14.00$ at $298\\text{ K}$. Smaller $K_a$ (weaker acid) forces larger $K_b$ (stronger conjugate base)!"
+          }
+        ],
+        "diagram": {
+          "type": "ka-kb-seesaw",
+          "title": "Interactive Conjugate Seesaw: Click IB Acids or Drag pKa",
+          "initialPka": 4.76
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Two IB Assumptions When Solving Weak Acid/Base Calculations",
+            "body": "When solving $K_a = \\frac{x^2}{[\\text{HA}]_0 - x} \\approx \\frac{x^2}{[\\text{HA}]_0}$, IB Paper 2 often asks you to **state the assumptions**:\n1. Dissociation is very small ($x \\ll [\\text{HA}]_0$), so $[\\text{HA}]_{\\text{eq}} \\approx [\\text{HA}]_{\\text{initial}}$.\n2. $[\\text{H}^+]$ from the autoionization of water is negligible compared to $[\\text{H}^+]$ from the weak acid (so $[\\text{H}^+] = [\\text{A}^-]$)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17-kb-worked-example",
+      "sectionId": "sec-08",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 70 · Worked Example Canvas",
+      "slideType": "worked-example",
+      "title": "Worked Example (HL): Finding Kb from pH (1-Phenylmethanamine)",
+      "subtitle": "Filling in Ms. Villa's Slide 70 worked-example canvas step by step",
+      "content": {
+        "teacherExplanation": "Notice the classic IB weak-base sequence: you are given **pH**, NOT **pOH**. Always convert $\\text{pH} \\rightarrow \\text{pOH} \\rightarrow [\\text{OH}^-]$ first, then plug into $K_b$!",
+        "problem": "Calculate the base dissociation constant $K_b$ at $298\\text{ K}$ for a $0.00100\\text{ mol dm}^{-3}$ solution of the weak base 1-phenylmethanamine, $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$. The $\\text{pH}$ of this solution is $10.17$.",
+        "steps": [
+          {
+            "label": "Write the base equilibrium & Kb expression",
+            "explanation": "Let $\\text{B} = \\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$. As a base, it accepts $\\text{H}^+$ from water:",
+            "math": "\\text{B}(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{BH}^+(aq) + \\text{OH}^-(aq) \\qquad K_b = \\frac{[\\text{BH}^+][\\text{OH}^-]}{[\\text{B}]}"
+          },
+          {
+            "label": "Convert pH to pOH and hydroxide concentration",
+            "explanation": "At $298\\text{ K}$, $\\text{pH} + \\text{pOH} = 14.00$:",
+            "math": "\\text{pOH} = 14.00 - 10.17 = 3.83 \\implies [\\text{OH}^-] = 10^{-3.83} = 1.48 \\times 10^{-4}\\text{ mol dm}^{-3}"
+          },
+          {
+            "label": "Find equilibrium concentrations (ICE table)",
+            "explanation": "From $1:1$ stoichiometry, $[\\text{BH}^+] = [\\text{OH}^-] = 1.48 \\times 10^{-4}\\text{ mol dm}^{-3}$. Notice here $1.48 \\times 10^{-4}$ is **14.8%** of $0.00100$ (more than $5\\%$), so subtracting $x$ is much more accurate than ignoring it!",
+            "math": "[\\text{B}]_{\\text{eq}} = 0.00100 - 1.48 \\times 10^{-4} = 8.52 \\times 10^{-4}\\text{ mol dm}^{-3}"
+          },
+          {
+            "label": "Substitute into Kb",
+            "explanation": "Plug equilibrium values into $K_b$:",
+            "math": "K_b = \\frac{(1.48 \\times 10^{-4})^2}{8.52 \\times 10^{-4}} = 2.57 \\times 10^{-5} \\quad (\\text{or } 2.2 \\times 10^{-5} \\text{ if approximating } [\\text{B}]_{\\text{eq}} \\approx 0.00100)"
+          }
+        ],
+        "takeaway": "Always check the $5\\%$ rule when you already know $x$ from pH: subtracting $x$ takes 2 seconds on a calculator and avoids approximation error!"
+      }
+    },
+    {
+      "id": "s18-ka-to-ph-worked",
+      "sectionId": "sec-08",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 72 · Worked Example Canvas",
+      "slideType": "worked-example",
+      "title": "Worked Example (HL): Finding pH from Ka (Ethanoic Acid)",
+      "subtitle": "Filling in Ms. Villa's Slide 72 worked-example canvas using the small-x shortcut",
+      "content": {
+        "teacherExplanation": "Going the **reverse direction** (given $K_a$ and initial concentration, find $\\text{pH}$) is even faster: with the small-$x$ approximation, $[\\text{H}^+] = \\sqrt{K_a \\times [\\text{HA}]_0}$.",
+        "problem": "A $0.75\\text{ mol dm}^{-3}$ solution of ethanoic acid ($\\text{CH}_3\\text{COOH}$) has $K_a = 1.8 \\times 10^{-5}$. What is its $\\text{pH}$ at this temperature?",
+        "steps": [
+          {
+            "label": "Set up Ka with ICE variable x",
+            "explanation": "For $\\text{CH}_3\\text{COOH} \\rightleftharpoons \\text{H}^+ + \\text{CH}_3\\text{COO}^-$, $[\\text{H}^+] = [\\text{CH}_3\\text{COO}^-] = x$:",
+            "math": "K_a = \\frac{x^2}{0.75 - x} \\approx \\frac{x^2}{0.75}"
+          },
+          {
+            "label": "Solve for hydrogen ion concentration x",
+            "explanation": "Multiply by $0.75$ and take the square root:",
+            "math": "x = [\\text{H}^+] = \\sqrt{1.8 \\times 10^{-5} \\times 0.75} = \\sqrt{1.35 \\times 10^{-5}} = 3.67 \\times 10^{-3}\\text{ mol dm}^{-3}"
+          },
+          {
+            "label": "Verify small-x assumption & compute pH",
+            "explanation": "Check: $\\frac{3.67 \\times 10^{-3}}{0.75} = 0.49\\% \\ll 5\\%$, so the approximation is rock solid!",
+            "math": "\\text{pH} = -\\log_{10}(3.67 \\times 10^{-3}) = 2.44"
+          }
+        ],
+        "takeaway": "For any weak acid with $K_a \\ll c_0$, $[\\text{H}^+] = \\sqrt{K_a c_0}$. For any weak base with $K_b \\ll c_0$, $[\\text{OH}^-] = \\sqrt{K_b c_0}$."
+      }
+    },
+    {
+      "id": "s19-sec8-check",
+      "sectionId": "sec-08",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 74 (Q37) & p. 80 (Q40, Q42–43)",
+      "slideType": "question-group",
+      "title": "Check (HL): Ka, pKa & Conjugate pKb Drills",
+      "subtitle": "Three high-yield HL questions from Ms. Villa's practice slides",
+      "content": {
+        "questions": [
+          {
+            "id": "s8-q1",
+            "part": "Q1 (Deck p. 74 Q37)",
+            "commandTerm": "Calculate",
+            "marks": 1,
+            "prompt": "A weak acid $\\text{HA}$ has $K_a = 1.0 \\times 10^{-5}$. What is the $\\text{pH}$ of a $0.1\\text{ mol dm}^{-3}$ aqueous solution of $\\text{HA}$? *(Try this without a calculator!)*",
+            "options": [
+              {
+                "letter": "A",
+                "text": "$2$"
+              },
+              {
+                "letter": "B",
+                "text": "$3$"
+              },
+              {
+                "letter": "C",
+                "text": "$5$"
+              },
+              {
+                "letter": "D",
+                "text": "$6$"
+              }
+            ],
+            "correctOption": "B",
+            "howToAnswer": "Use $[\\text{H}^+] = \\sqrt{K_a c_0} = \\sqrt{10^{-5} \\times 10^{-1}}$.",
+            "workedAnswer": "$$[\\text{H}^+] = \\sqrt{1.0 \\times 10^{-5} \\times 10^{-1}} = \\sqrt{10^{-6}} = 10^{-3}\\text{ mol dm}^{-3}$$\n$$\\text{pH} = -\\log_{10}(10^{-3}) = 3$$\nCorrect answer: **B**.",
+            "markscheme": [
+              "B ($\\text{pH} = 3$) ✓"
+            ]
+          },
+          {
+            "id": "s8-q2",
+            "part": "Q2 (Deck p. 80 Q40)",
+            "commandTerm": "Calculate",
+            "marks": 2,
+            "prompt": "A weak acid $\\text{HA}$ has $\\text{p}K_a = 4.92$. Calculate $[\\text{H}^+]$ and the $\\text{pH}$ of a $0.030\\text{ mol dm}^{-3}$ solution of this acid.",
+            "howToAnswer": "First convert $\\text{p}K_a \\rightarrow K_a = 10^{-4.92}$, then use $[\\text{H}^+] = \\sqrt{K_a c_0}$.",
+            "workedAnswer": "$$K_a = 10^{-4.92} = 1.20 \\times 10^{-5}$$\n$$[\\text{H}^+] = \\sqrt{1.20 \\times 10^{-5} \\times 0.030} = 6.0 \\times 10^{-4}\\text{ mol dm}^{-3}$$\n$$\\text{pH} = -\\log_{10}(6.0 \\times 10^{-4}) = 3.22$$",
+            "markscheme": [
+              "$K_a = 1.20 \\times 10^{-5}$ and $[\\text{H}^+] = 6.0 \\times 10^{-4}\\text{ mol dm}^{-3}$ ✓",
+              "$\\text{pH} = 3.22$ ✓"
+            ]
+          },
+          {
+            "id": "s8-q3",
+            "part": "Q3 (Deck p. 80 Q42–43)",
+            "commandTerm": "Deduce",
+            "marks": 2,
+            "prompt": "At $298\\text{ K}$, $\\text{p}K_a(\\text{HCN}) = 9.21$ and $\\text{p}K_a(\\text{HF}) = 3.17$.\n(a) Which is the stronger acid?\n(b) Calculate $\\text{p}K_b$ for $\\text{CN}^-$ and $\\text{F}^-$ and deduce which is the stronger base.",
+            "howToAnswer": "Lower $\\text{p}K_a$ = stronger acid; $\\text{p}K_b = 14.00 - \\text{p}K_a$; lower $\\text{p}K_b$ = stronger base.",
+            "workedAnswer": "(a) **$\\text{HF}$** has the lower $\\text{p}K_a$ ($3.17 < 9.21$), so $\\text{HF}$ is the stronger acid.\n(b) $\\text{p}K_b(\\text{CN}^-) = 14.00 - 9.21 = 4.79$; $\\text{p}K_b(\\text{F}^-) = 14.00 - 3.17 = 10.83$.\nSince $\\text{CN}^-$ has the lower $\\text{p}K_b$, **$\\text{CN}^-$** is the stronger conjugate base.",
+            "markscheme": [
+              "$\\text{HF}$ is the stronger acid ✓",
+              "$\\text{p}K_b(\\text{CN}^-) = 4.79$, $\\text{p}K_b(\\text{F}^-) = 10.83$, so $\\text{CN}^-$ is the stronger base ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20-salt-hydrolysis",
+      "sectionId": "sec-09",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 82–84 · Salt Hydrolysis",
+      "slideType": "concept",
+      "title": "HL: Salt Hydrolysis & pH of Salt Solutions",
+      "subtitle": "Don't memorize a giant table — just ask which parent was WEAK!",
+      "teacherScript": {
+        "talkingPoints": [
+          "Link directly to Section 8's Ka × Kb = Kw: an ion from a STRONG parent has a negligibly weak conjugate (cannot react with water). An ion from a WEAK parent has an appreciable conjugate that hydrolyses water!",
+          "Make sure students click FeCl3 / AlCl3 in the interactive predictor — high charge-density 3+ cations polarize coordinated water molecules and are a favourite IB HL exam twist."
+        ]
+      },
+      "content": {
+        "teacherExplanation": "Even though salts come from neutralization, many salt solutions are **not** neutral! Why? Because of $K_a K_b = K_w$:\n• An ion from a **strong** parent (like $\\text{Na}^+$ or $\\text{Cl}^-$) has an unimaginably weak conjugate strength — it is a pure spectator.\n• An ion from a **weak** parent (like $\\text{CH}_3\\text{COO}^-$ or $\\text{NH}_4^+$) is strong enough to react with (**hydrolyse**) water and release $\\text{OH}^-$ or $\\text{H}_3\\text{O}^+$.\n\n**Intuitive shortcut**: *the strong parent wins the pH!* (Strong base + weak acid $\\rightarrow$ basic; strong acid + weak base $\\rightarrow$ acidic.)",
+        "diagram": {
+          "type": "salt-hydrolysis-lab",
+          "title": "Interactive Salt Hydrolysis Predictor — Click Each Salt to See Its Hydrolysis Equation"
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Small, High-Charge 3+ Metal Ions ($\\text{Fe}^{3+}, \\text{Al}^{3+}, \\text{Cr}^{3+}$)",
+            "body": "Salts like $\\text{FeCl}_3$ and $\\text{AlCl}_3$ form **acidic solutions** ($\\text{pH} < 7$). Their small size and $3+$ charge create a high charge density that pulls electron density from coordinated $\\text{H}_2\\text{O}$ ligands, weakening the $\\text{O–H}$ bond so a proton dissociates:\n$$[\\text{Fe(H}_2\\text{O)}_6]^{3+}(aq) \\rightleftharpoons [\\text{Fe(H}_2\\text{O)}_5(\\text{OH})]^{2+}(aq) + \\text{H}^+(aq)$$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s21-sec9-check",
+      "sectionId": "sec-09",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 85 (Q45 & Q48)",
+      "slideType": "question-group",
+      "title": "Check (HL): Predicting Salt pH & Hydrolysis Equations",
+      "subtitle": "Ms. Villa's Slide 85 self-study check",
+      "content": {
+        "questions": [
+          {
+            "id": "s9-q1",
+            "part": "Q1 (Deck p. 85 Q45)",
+            "commandTerm": "Predict",
+            "marks": 4,
+            "prompt": "Predict for each salt in aqueous solution whether the $\\text{pH}$ will be **greater than**, **less than**, or **equal to $7$**:\n(a) $\\text{NaCl}$    (b) $\\text{FeCl}_3$    (c) $(\\text{NH}_4)_2\\text{SO}_4$    (d) $\\text{Na}_2\\text{CO}_3$",
+            "howToAnswer": "Trace each cation and anion to its parent base and acid — and watch for the $3+$ metal ion in (b)!",
+            "workedAnswer": "(a) $\\text{NaCl}$ (strong $\\text{NaOH}$ + strong $\\text{HCl}$): **$\\text{pH} = 7$** (neither ion hydrolyses).\n(b) $\\text{FeCl}_3$ (high-charge $\\text{Fe}^{3+}$ aqua complex): **$\\text{pH} < 7$** (acidic).\n(c) $(\\text{NH}_4)_2\\text{SO}_4$ (weak $\\text{NH}_3$ + strong $\\text{H}_2\\text{SO}_4$): **$\\text{pH} < 7$** ($\\text{NH}_4^+$ hydrolyses to give $\\text{H}_3\\text{O}^+$).\n(d) $\\text{Na}_2\\text{CO}_3$ (strong $\\text{NaOH}$ + weak $\\text{H}_2\\text{CO}_3$): **$\\text{pH} > 7$** ($\\text{CO}_3^{2-}$ hydrolyses to give $\\text{OH}^-$).",
+            "markscheme": [
+              "(a) $= 7$ ✓",
+              "(b) $< 7$ ✓",
+              "(c) $< 7$ ✓",
+              "(d) $> 7$ ✓"
+            ]
+          },
+          {
+            "id": "s9-q2",
+            "part": "Q2 (Deck p. 85 Q48)",
+            "commandTerm": "Explain",
+            "marks": 2,
+            "prompt": "Show by means of an equation how sodium hydrogencarbonate ($\\text{NaHCO}_3$) increases the $\\text{pH}$ of water.",
+            "howToAnswer": "$\\text{Na}^+$ is a spectator. Write the hydrolysis of $\\text{HCO}_3^-$ acting as a base with $\\text{H}_2\\text{O}$ (its $K_b > K_a$, so base hydrolysis dominates).",
+            "workedAnswer": "$\\text{NaHCO}_3$ dissociates into $\\text{Na}^+$ (spectator) and $\\text{HCO}_3^-$. Because $\\text{HCO}_3^-$ acts predominantly as a Brønsted–Lowry base ($K_b > K_a$), it hydrolyses water to produce $\\text{OH}^-$ ions:\n$$\\text{HCO}_3^-(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{H}_2\\text{CO}_3(aq) + \\text{OH}^-(aq)$$\nThe increase in $[\\text{OH}^-]$ raises the $\\text{pH}$ above $7$.",
+            "markscheme": [
+              "Correct hydrolysis equation $\\text{HCO}_3^- + \\text{H}_2\\text{O} \\rightleftharpoons \\text{H}_2\\text{CO}_3 + \\text{OH}^-$ ✓",
+              "Links production of $\\text{OH}^-$ ions to increased $\\text{pH}$ ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-ph-curves",
+      "sectionId": "sec-10",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 87–90 · All 4 pH Curves",
+      "slideType": "concept",
+      "title": "HL: All Four Titration Curves & The Half-Equivalence Proof",
+      "subtitle": "Why pH = pKa halfway to equivalence — derived in 2 lines from Ka!",
+      "teacherScript": {
+        "talkingPoints": [
+          "Have students click 'WA + SB' and press the 'Half-Eq ($12.5\\text{ cm}^3$)' button in the interactive curve explorer. Show how the curve flattens in the Buffer Region right around $\\text{pH} = \\text{p}K_a = 4.76$.",
+          "Link Equivalence Point pH directly back to Section 9 (Salt Hydrolysis): WA + SB forms a basic salt (CH3COONa) so eq. pH > 7 (~8.7); WB + SA forms an acidic salt (NH4Cl) so eq. pH < 7 (~5.3)!"
+        ]
+      },
+      "content": {
+        "teacherExplanation": "Every feature of a weak-acid/strong-base titration curve follows straight from our formulas:\n1. **Buffer region**: as you add $\\text{NaOH}$ to $\\text{HA}$, you convert part of $\\text{HA}$ into $\\text{A}^-$ — creating a **buffer** that flattens the slope.\n2. **Half-equivalence point** ($V = \\tfrac{1}{2}V_{\\text{eq}}$): exactly **half** of $\\text{HA}$ has been converted to $\\text{A}^-$, so **$[\\text{HA}] = [\\text{A}^-]$**. Plug that into $K_a$ and watch them cancel:\n3. **Equivalence point pH**: all $\\text{HA}$ is now salt $\\text{A}^-$, so Section 9 (salt hydrolysis) immediately tells you whether $\\text{pH}_{\\text{eq}}$ is $=7$, $>7$, or $<7$!",
+        "equations": [
+          {
+            "label": "Two-Line Proof of Half-Equivalence (pH = pKa)",
+            "latex": "K_a = \\frac{[\\text{H}^+]\\cancel{[\\text{A}^-]}}{\\cancel{[\\text{HA}]}} = [\\text{H}^+] \\implies \\text{pH} = \\text{p}K_a \\quad (\\text{at } V = \\tfrac{1}{2}V_{\\text{eq}})",
+            "caption": "Similarly, for a weak base titrated with strong acid, at half-equivalence $[\\text{B}] = [\\text{BH}^+] \\implies \\text{pOH} = \\text{p}K_b$ (and $\\text{pH} = \\text{p}K_a$ of $\\text{BH}^+$)."
+          }
+        ],
+        "diagram": {
+          "type": "titration-curve-explorer",
+          "title": "Interactive 4-Curve Titration Lab — Switch Curves & Drag Volume to Half-Eq / Equivalence",
+          "initialCurve": "wasb",
+          "initialIndicator": "none",
+          "initialVol": 12.5
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Key Landmarks of All 4 Titration Curves",
+            "body": "• **SA + SB**: start $\\approx 1$, steep jump $3\\text{–}11$, $\\text{pH}_{\\text{eq}} = 7$.\n• **WA + SB**: higher start ($\\approx 3$), buffer zone, $\\text{pH}_{1/2} = \\text{p}K_a$, shorter jump $7\\text{–}10.5$, $\\text{pH}_{\\text{eq}} > 7$.\n• **WB + SA**: starts $\\approx 11$, buffer zone, $\\text{pOH}_{1/2} = \\text{p}K_b$, shorter jump $3.5\\text{–}7$, $\\text{pH}_{\\text{eq}} < 7$.\n• **WA + WB**: **NO sharp vertical inflection** — cannot use an indicator!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s23-sec10-check",
+      "sectionId": "sec-10",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 91 (Q49 & Q51)",
+      "slideType": "question-group",
+      "title": "Check (HL): Titration Curve Comparison & Two Ways to Find pKa",
+      "subtitle": "Classic IB Paper 1 trap + Paper 2 curve-analysis question from Ms. Villa's Slide 91",
+      "content": {
+        "questions": [
+          {
+            "id": "s10-q1",
+            "part": "Q1 (Deck p. 91 Q49)",
+            "commandTerm": "Deduce",
+            "marks": 1,
+            "prompt": "Separate $20.0\\text{ cm}^3$ solutions of a **weak acid** and a **strong acid** of the **same concentration** are titrated with $\\text{NaOH}(aq)$. Which will be the **same** for both titrations?\nI. Initial $\\text{pH}$\nII. $\\text{pH}$ at equivalence point\nIII. Volume of $\\text{NaOH}$ required to reach the equivalence point",
+            "options": [
+              {
+                "letter": "A",
+                "text": "I only"
+              },
+              {
+                "letter": "B",
+                "text": "II only"
+              },
+              {
+                "letter": "C",
+                "text": "I and II only"
+              },
+              {
+                "letter": "D",
+                "text": "III only"
+              }
+            ],
+            "correctOption": "D",
+            "howToAnswer": "Both solutions contain the exact same number of moles of monoprotic acid! Neutralization with a strong base pulls the weak acid equilibrium all the way to completion.",
+            "workedAnswer": "• **I differs**: weak acid has higher initial $\\text{pH}$ (less ionized).\n• **II differs**: strong acid gives neutral salt ($\\text{pH}_{\\text{eq}} = 7$); weak acid gives basic salt ($\\text{pH}_{\\text{eq}} > 7$).\n• **III is IDENTICAL**: same volume & concentration $\\implies$ same moles of acid $\\implies$ exact same moles (and volume) of $\\text{NaOH}$ needed! Correct answer: **D**.",
+            "markscheme": [
+              "D (III only) ✓"
+            ],
+            "commonTrap": "Thinking a weak acid needs less $\\text{NaOH}$ to neutralize — stoichiometry depends on total moles of $\\text{HA}$, NOT on $K_a$!"
+          },
+          {
+            "id": "s10-q2",
+            "part": "Q2 (Deck p. 91 Q51)",
+            "commandTerm": "Explain",
+            "marks": 3,
+            "prompt": "Taking the titration of $\\text{CH}_3\\text{COOH}$ with $\\text{NaOH}$ as an example, explain how the $\\text{p}K_a$ of the weak acid can be deduced from **two different points** on the titration curve.",
+            "howToAnswer": "Think of (1) the easiest point at $V = \\frac{1}{2}V_{\\text{eq}}$, and (2) the starting point at $V = 0$ (if you know the initial acid concentration).",
+            "workedAnswer": "1. **Half-equivalence point ($V = \\tfrac{1}{2}V_{\\text{eq}}$)**: Half the $\\text{CH}_3\\text{COOH}$ is neutralized to $\\text{CH}_3\\text{COO}^-$, so $[\\text{CH}_3\\text{COOH}] = [\\text{CH}_3\\text{COO}^-]$ and $\\text{pH} = \\text{p}K_a$ directly from the graph.\n2. **Initial point ($V = 0$, before adding base)**: Read the initial $\\text{pH}$ to get $[\\text{H}^+] = 10^{-\\text{pH}}$. With the known initial concentration $c_0$, compute $K_a = \\frac{[\\text{H}^+]^2}{c_0}$ and $\\text{p}K_a = -\\log_{10} K_a$.",
+            "markscheme": [
+              "Half-equivalence point: read $\\text{pH}$ at $\\tfrac{1}{2}V_{\\text{eq}}$, where $\\text{pH} = \\text{p}K_a$ ✓",
+              "Initial point ($V = 0$): find $[\\text{H}^+] = 10^{-\\text{pH}}$ and calculate $K_a = [\\text{H}^+]^2 / c_0$, then $\\text{p}K_a = -\\log_{10} K_a$ ✓",
+              "(Also acceptable: equivalence point $\\text{pH}$ gives $[\\text{OH}^-]$, hence $K_b$ of $\\text{CH}_3\\text{COO}^-$ and $K_a = K_w / K_b$) ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s24-indicators",
+      "sectionId": "sec-11",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 93–96 · Acid–Base Indicators",
+      "slideType": "concept",
+      "title": "HL: Acid–Base Indicators — Same Math, Now in Colour!",
+      "subtitle": "Why the end point occurs at pH = pK_In and why the colour-change range is pK_In ± 1",
+      "teacherScript": {
+        "talkingPoints": [
+          "Point out that indicator math is IDENTICAL to half-equivalence math: HIn ⇌ H+ + In-. When [HIn] = [In-], you see the intermediate colour and K_In = [H+], so pH = pK_In!",
+          "Let students test Methyl orange vs. Phenolphthalein on WA+SB and WB+SA in the interactive matcher so the 'must fit inside the vertical jump' rule becomes visual."
+        ]
+      },
+      "content": {
+        "teacherExplanation": "An acid–base indicator is simply a **weak acid** ($\\text{HIn}$) whose protonated form and conjugate base ($\\text{In}^-$) have **different colours**:\n$$\\underbrace{\\text{HIn}(aq)}_{\\text{colour A}} \\rightleftharpoons \\text{H}^+(aq) + \\underbrace{\\text{In}^-(aq)}_{\\text{colour B}}$$\nLook at its equilibrium constant $K_{\\text{In}} = \\frac{[\\text{H}^+][\\text{In}^-]}{[\\text{HIn}]}$:\n• At the **end point** (colour-change midpoint), $[\\text{HIn}] = [\\text{In}^-]$ cancels out $\\implies K_{\\text{In}} = [\\text{H}^+] \\implies \\mathbf{\\text{pH} = \\text{p}K_{\\text{In}}}$.\n• The human eye sees pure colour A when $[\\text{HIn}]/[\\text{In}^-] \\ge 10$ ($\\text{pH} \\le \\text{p}K_{\\text{In}} - 1$) and pure colour B when $[\\text{In}^-]/[\\text{HIn}] \\ge 10$ ($\\text{pH} \\ge \\text{p}K_{\\text{In}} + 1$). That is why every indicator's transition range is **$\\text{p}K_{\\text{In}} \\pm 1$**!",
+        "diagram": {
+          "type": "titration-curve-explorer",
+          "title": "Indicator Matcher: Overlay IB Data Booklet Indicators onto Each Titration Curve",
+          "initialCurve": "wasb",
+          "initialIndicator": "phph",
+          "initialVol": 25.0
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Rule for Choosing an Indicator (IB Data Booklet)",
+            "body": "An indicator is suitable if and only if its **colour-change range ($\\text{p}K_{\\text{In}} \\pm 1$)** lies **completely within the steep vertical (inflection) region** of the titration curve.\n• **SA + SB** ($3\\text{–}11$): almost any indicator works (methyl orange, bromothymol blue, phenolphthalein).\n• **WA + SB** ($7\\text{–}10.5$): **phenolphthalein** ($8.3\\text{–}10.0$).\n• **WB + SA** ($3.5\\text{–}7$): **methyl orange** ($3.1\\text{–}4.4$) or **bromocresol green** ($3.8\\text{–}5.4$)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s25-sec11-check",
+      "sectionId": "sec-11",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 97 (HCOONa & Q53)",
+      "slideType": "question-group",
+      "title": "Check (HL): Selecting Indicators from Salt & Range Data",
+      "subtitle": "Connecting salt hydrolysis + titration curves + indicator pK_In",
+      "content": {
+        "questions": [
+          {
+            "id": "s11-q1",
+            "part": "Q1 (Deck p. 97)",
+            "commandTerm": "Deduce",
+            "marks": 2,
+            "prompt": "An acid–base titration produces **sodium methanoate** ($\\text{HCOONa}$) at the equivalence point. Identify an appropriate indicator for this titration and explain your choice.",
+            "howToAnswer": "Identify the parent acid and base of $\\text{HCOONa}$ first! That tells you the titration type and equivalence pH.",
+            "workedAnswer": "$\\text{HCOONa}$ comes from a **weak acid** ($\\text{HCOOH}$) and a **strong base** ($\\text{NaOH}$), so $\\text{HCOO}^-$ hydrolyses water and the equivalence point is **basic ($\\text{pH} > 7$)** with a vertical jump around $\\text{pH } 7\\text{–}10.5$.\nAn appropriate indicator is **phenolphthalein** (range $8.3\\text{–}10.0$, $\\text{p}K_{\\text{In}} = 9.3$), because its colour-change range falls completely within the steep vertical region.",
+            "markscheme": [
+              "Identifies $\\text{HCOONa}$ as a weak acid + strong base salt with equivalence $\\text{pH} > 7$ ✓",
+              "Selects **phenolphthalein** (or phenol red) because its pH range lies within the steep vertical region ✓"
+            ]
+          },
+          {
+            "id": "s11-q2",
+            "part": "Q2 (Deck p. 97 Q53)",
+            "commandTerm": "Deduce",
+            "marks": 3,
+            "prompt": "Bromocresol green has a $\\text{pH}$ range of $3.8\\text{–}5.4$ and changes colour from **yellow to blue** as $\\text{pH}$ increases.\n(a) State which **two** of the four titration types this indicator could be used for.\n(b) Suggest a value for the $\\text{p}K_{\\text{In}}$ of bromocresol green.\n(c) State what colour it will be at $\\text{pH } 3.6$.",
+            "howToAnswer": "(a) Check which curves have a steep vertical jump covering $3.8\\text{–}5.4$. (b) $\\text{p}K_{\\text{In}}$ is the midpoint of the range. (c) $3.6 < 3.8$ (acidic side).",
+            "workedAnswer": "(a) **Strong acid + strong base** (vertical jump $3\\text{–}11$) and **strong acid + weak base** (vertical jump $3.5\\text{–}7$).\n(b) Midpoint of $3.8\\text{–}5.4$: $\\text{p}K_{\\text{In}} \\approx \\frac{3.8 + 5.4}{2} = 4.6$ (Data Booklet lists $4.7$).\n(c) Since $\\text{pH } 3.6 < 3.8$, equilibrium shifts left to $\\text{HIn}$ $\\implies$ **yellow**.",
+            "markscheme": [
+              "(a) SA + SB and SA + WB ✓",
+              "(b) $\\approx 4.6\\text{–}4.7$ ✓",
+              "(c) Yellow ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s26-buffers-theory",
+      "sectionId": "sec-12",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 99–107 · Buffers & H–H",
+      "slideType": "concept",
+      "title": "HL: Buffer Solutions & Henderson–Hasselbalch Intuition",
+      "subtitle": "Two large conjugate reservoirs absorb small $\\text{H}^+$ / $\\text{OH}^-$ — and dilution cancels $V$!",
+      "teacherScript": {
+        "talkingPoints": [
+          "Have students click '+0.05 mol H+' and '+0.05 mol OH-' in the Buffer Lab and compare the tiny ±0.09 pH change with the catastrophic 5+ unit swing in pure water!",
+          "Then click 'Dilute 10×' and point right at the formula: V cancels out of [A-]/[HA], so pH stays 4.76 (though buffer capacity decreases because fewer moles per dm3 remain)."
+        ]
+      },
+      "content": {
+        "teacherExplanation": "A **buffer** contains large reservoirs of BOTH members of a weak conjugate pair: e.g. $\\text{CH}_3\\text{COOH}$ (absorbs added $\\text{OH}^-$) and $\\text{CH}_3\\text{COO}^-$ (absorbs added $\\text{H}^+$):\n• **Add small $\\text{H}^+$**: $\\text{CH}_3\\text{COO}^-(aq) + \\text{H}^+(aq) \\rightarrow \\text{CH}_3\\text{COOH}(aq)$\n• **Add small $\\text{OH}^-$**: $\\text{CH}_3\\text{COOH}(aq) + \\text{OH}^-(aq) \\rightarrow \\text{CH}_3\\text{COO}^-(aq) + \\text{H}_2\\text{O}(l)$\n\nTake $-\\log_{10}$ of $K_a = [\\text{H}^+]\\frac{[\\text{A}^-]}{[\\text{HA}]}$ and you immediately get **Henderson–Hasselbalch** — read every property straight off the ratio:",
+        "equations": [
+          {
+            "label": "Henderson–Hasselbalch (Acidic & Basic Buffers)",
+            "latex": "\\text{pH} = \\text{p}K_a + \\log_{10}\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right) \\qquad \\text{pOH} = \\text{p}K_b + \\log_{10}\\left(\\frac{[\\text{BH}^+]}{[\\text{B}]}\\right)",
+            "caption": "When $[\\text{A}^-] = [\\text{HA}]$, $\\log_{10}(1) = 0 \\implies \\text{pH} = \\text{p}K_a$ (maximum capacity). Because $\\frac{n(\\text{A}^-)/V}{n(\\text{HA})/V} = \\frac{n(\\text{A}^-)}{n(\\text{HA})}$, **dilution does NOT change buffer pH**!"
+          }
+        ],
+        "diagram": {
+          "type": "buffer-hh-lab",
+          "title": "Interactive Buffer Lab: Add Acid, Add Base, or Dilute 10x and Watch the Equation"
+        },
+        "callouts": [
+          {
+            "kind": "memorize",
+            "title": "Buffer Definition & The Two Ways to Prepare a Buffer",
+            "body": "• **Definition**: A solution that **resists changes in pH** when **small amounts** of acid or base are added.\n• **Route 1 (Direct mix)**: Mix a weak acid + salt of its conjugate base (e.g. $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$), OR a weak base + salt of its conjugate acid (e.g. $\\text{NH}_3 + \\text{NH}_4\\text{Cl}$).\n• **Route 2 (Partial neutralization)**: Mix an **EXCESS** of weak acid with a limiting amount of strong base (e.g. $0.50\\text{ mol }\\text{CH}_3\\text{COOH} + 0.25\\text{ mol NaOH}$ leaves $0.25\\text{ mol HA} + 0.25\\text{ mol A}^-$!)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s27-buffer-worked",
+      "sectionId": "sec-12",
+      "phase": "learn",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 108–110 · Worked Examples 1–3",
+      "slideType": "worked-example",
+      "title": "Worked Examples (HL): Basic Buffer & Designing a Target pH Buffer",
+      "subtitle": "Filling in Ms. Villa's Slide 109 (Basic Buffer) and Slide 110 (Ratio Design) canvases",
+      "content": {
+        "teacherExplanation": "On Slide 108, equal concentrations ($0.75\\text{ M}$ each) give $\\log_{10}(1)=0 \\implies \\text{pH} = \\text{p}K_a = 4.76$ in one glance. Below we walk through the two trickier canvases: a **basic buffer** (Slide 109) and **working backwards to find the mixing ratio** (Slide 110).",
+        "problem": "**Part A (Slide 109)**: Calculate the $\\text{pH}$ of a basic buffer containing $0.40\\text{ mol dm}^{-3}$ $\\text{NH}_3$ and $0.60\\text{ mol dm}^{-3}$ $\\text{NH}_4\\text{Cl}$ ($K_b = 1.8 \\times 10^{-5}$ at $298\\text{ K}$).\n**Part B (Slide 110)**: Determine the ratio in which $0.50\\text{ mol dm}^{-3}$ $\\text{CH}_3\\text{COOH}$ and $0.50\\text{ mol dm}^{-3}$ $\\text{CH}_3\\text{COONa}$ should be mixed to make a buffer of $\\text{pH} = 5.10$ ($\\text{p}K_a = 4.75$).",
+        "steps": [
+          {
+            "label": "Part A — Compute pKb and pOH via Henderson–Hasselbalch",
+            "explanation": "For a basic buffer, use the $\\text{pOH}$ form with $[\\text{salt}] = [\\text{NH}_4^+] = 0.60$ and $[\\text{base}] = [\\text{NH}_3] = 0.40$:",
+            "math": "\\text{p}K_b = -\\log_{10}(1.8 \\times 10^{-5}) = 4.74 \\qquad \\text{pOH} = 4.74 + \\log_{10}\\left(\\frac{0.60}{0.40}\\right) = 4.74 + 0.18 = 4.92"
+          },
+          {
+            "label": "Part A — Convert pOH to pH",
+            "explanation": "Notice $[\\text{NH}_4^+] > [\\text{NH}_3]$ makes the buffer slightly less basic than $\\text{p}K_a(\\text{NH}_4^+) = 9.26$:",
+            "math": "\\text{pH} = 14.00 - 4.92 = 9.08"
+          },
+          {
+            "label": "Part B — Solve Henderson–Hasselbalch for the conjugate base to acid ratio",
+            "explanation": "Target $\\text{pH} = 5.10$ is **higher** than $\\text{p}K_a = 4.75$, so intuition immediately predicts we need MORE conjugate base ($\\text{CH}_3\\text{COONa}$) than acid!",
+            "math": "5.10 = 4.75 + \\log_{10}\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right) \\implies \\log_{10}\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right) = 0.35"
+          },
+          {
+            "label": "Part B — Exponentiate base 10",
+            "explanation": "Because both stock solutions have the same concentration ($0.50\\text{ mol dm}^{-3}$), the concentration ratio equals the **volume mixing ratio**:",
+            "math": "\\frac{[\\text{CH}_3\\text{COONa}]}{[\\text{CH}_3\\text{COOH}]} = 10^{0.35} = 2.24 \\quad \\implies \\quad \\text{mix } 2.24 : 1 \\text{ (salt : acid)}"
+          }
+        ],
+        "takeaway": "Always sanity-check buffer calculations against $\\text{p}K_a$: if $\\text{pH} > \\text{p}K_a$, you MUST have more conjugate base than acid; if $\\text{pH} < \\text{p}K_a$, you MUST have more weak acid!"
+      }
+    },
+    {
+      "id": "s28-sec12-check",
+      "sectionId": "sec-12",
+      "phase": "check",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 104 (Q54 & Q55)",
+      "slideType": "question-group",
+      "title": "Check (HL): Partial-Neutralization Buffer Traps",
+      "subtitle": "The two famous MCQs from Ms. Villa's Slide 104 (and why Option D in Q54 is a trap!)",
+      "content": {
+        "questions": [
+          {
+            "id": "s12-q1",
+            "part": "Q1 (Deck p. 104 Q54)",
+            "commandTerm": "Deduce",
+            "marks": 1,
+            "prompt": "Which mixture would produce a **buffer solution** when dissolved in $1.0\\text{ dm}^3$ of water?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "$0.50\\text{ mol}$ $\\text{CH}_3\\text{COOH}$ and $0.50\\text{ mol}$ $\\text{NaOH}$"
+              },
+              {
+                "letter": "B",
+                "text": "$0.50\\text{ mol}$ $\\text{CH}_3\\text{COOH}$ and $0.25\\text{ mol}$ $\\text{NaOH}$"
+              },
+              {
+                "letter": "C",
+                "text": "$0.50\\text{ mol}$ $\\text{CH}_3\\text{COOH}$ and $1.00\\text{ mol}$ $\\text{NaOH}$"
+              },
+              {
+                "letter": "D",
+                "text": "$0.50\\text{ mol}$ $\\text{CH}_3\\text{COOH}$ and $0.25\\text{ mol}$ $\\text{Ba(OH)}_2$"
+              }
+            ],
+            "correctOption": "B",
+            "howToAnswer": "Count **moles of $\\text{OH}^-$**! For a buffer, you need excess weak acid left over after neutralization. Watch out for $\\text{Ba(OH)}_2$ in Option D!",
+            "workedAnswer": "• **A**: $0.50\\text{ mol OH}^-$ completely neutralizes $0.50\\text{ mol HA}$ (no $\\text{HA}$ left).\n• **B**: $0.25\\text{ mol OH}^-$ neutralizes half the acid $\\implies 0.25\\text{ mol HA} + 0.25\\text{ mol A}^-$ (**optimal buffer!**).\n• **C**: Excess strong base $\\text{OH}^-$.\n• **D (TRAP!)**: $0.25\\text{ mol Ba(OH)}_2$ supplies $2 \\times 0.25 = 0.50\\text{ mol OH}^-$, completely neutralizing all the acid!\nCorrect answer: **B**.",
+            "markscheme": [
+              "B ✓"
+            ],
+            "commonTrap": "Picking D by forgetting that $\\text{Ba(OH)}_2$ is diprotic ($2\\text{ OH}^-$ per mole)!"
+          },
+          {
+            "id": "s12-q2",
+            "part": "Q2 (Deck p. 104 Q55)",
+            "commandTerm": "Deduce",
+            "marks": 1,
+            "prompt": "A buffer solution can be prepared by adding which of the following to $50\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$ $\\text{CH}_3\\text{COOH}(aq)$?\nI. $50\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$ $\\text{CH}_3\\text{COONa}(aq)$\nII. $25\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$ $\\text{NaOH}(aq)$\nIII. $50\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$ $\\text{NaOH}(aq)$",
+            "options": [
+              {
+                "letter": "A",
+                "text": "I only"
+              },
+              {
+                "letter": "B",
+                "text": "I and II only"
+              },
+              {
+                "letter": "C",
+                "text": "II and III only"
+              },
+              {
+                "letter": "D",
+                "text": "I, II and III"
+              }
+            ],
+            "correctOption": "B",
+            "howToAnswer": "Check both buffer preparation routes: Route 1 (direct mix with conjugate salt) and Route 2 (partial neutralization with limiting strong base).",
+            "workedAnswer": "• **I**: Direct mix of $\\text{CH}_3\\text{COOH}$ + $\\text{CH}_3\\text{COONa}$ $\\implies$ **Buffer!**\n• **II**: Half-neutralizes $\\text{CH}_3\\text{COOH}$, leaving equal moles of $\\text{CH}_3\\text{COOH}$ and $\\text{CH}_3\\text{COO}^-$ $\\implies$ **Buffer!**\n• **III**: Complete neutralization (equivalence point, zero $\\text{CH}_3\\text{COOH}$ left) $\\implies$ NOT a buffer.\nCorrect answer: **B**.",
+            "markscheme": [
+              "B (I and II only) ✓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s29-solidify-synthesis",
+      "sectionId": "sec-12",
+      "phase": "solidify",
+      "source": "pdf",
+      "sourceLabel": "Deck p. 117 (Adapted Q20) · Final Synthesis",
+      "slideType": "question-group",
+      "timerMinutes": 10,
+      "title": "Solidify (HL): Full-Unit Synthesis — Phosphate Buffer & Ammonia Titration",
+      "subtitle": "Connecting conjugate pairs, buffer equations, half-equivalence, and indicators in one IB Paper 2 style problem",
+      "content": {
+        "context": "A phosphate buffer is made by dissolving $\\text{NaH}_2\\text{PO}_4$ and $\\text{Na}_2\\text{HPO}_4$ in water. Separately, $25.0\\text{ cm}^3$ of $0.10\\text{ mol dm}^{-3}$ $\\text{NH}_3(aq)$ is titrated with $0.10\\text{ mol dm}^{-3}$ $\\text{HCl}(aq)$; when $12.5\\text{ cm}^3$ of $\\text{HCl}$ has been added (half-equivalence), the $\\text{pH}$ is $9.25$.",
+        "questions": [
+          {
+            "id": "sol-a",
+            "part": "(a)",
+            "commandTerm": "Deduce",
+            "marks": 3,
+            "prompt": "Identify the acid and conjugate base ions in the phosphate buffer, and write **two** ionic equations showing how the buffer minimizes $\\text{pH}$ change when small amounts of $\\text{OH}^-$ and $\\text{H}^+$ are added.",
+            "howToAnswer": "The ion with more protons ($\\text{H}_2\\text{PO}_4^-$) is the acid (reacts with $\\text{OH}^-$); the ion with one fewer proton ($\\text{HPO}_4^{2-}$) is the conjugate base (reacts with $\\text{H}^+$).",
+            "workedAnswer": "• **Acid**: $\\text{H}_2\\text{PO}_4^-$ · **Conjugate base**: $\\text{HPO}_4^{2-}$\n• **Added $\\text{OH}^-$**: $\\text{H}_2\\text{PO}_4^-(aq) + \\text{OH}^-(aq) \\rightarrow \\text{HPO}_4^{2-}(aq) + \\text{H}_2\\text{O}(l)$\n• **Added $\\text{H}^+$**: $\\text{HPO}_4^{2-}(aq) + \\text{H}^+(aq) \\rightarrow \\text{H}_2\\text{PO}_4^-(aq)$",
+            "markscheme": [
+              "Identifies $\\text{H}_2\\text{PO}_4^-$ (acid) and $\\text{HPO}_4^{2-}$ (conjugate base) ✓",
+              "Balanced equation for $\\text{H}_2\\text{PO}_4^- + \\text{OH}^-$ ✓",
+              "Balanced equation for $\\text{HPO}_4^{2-} + \\text{H}^+$ ✓"
+            ]
+          },
+          {
+            "id": "sol-b",
+            "part": "(b)",
+            "commandTerm": "Determine",
+            "marks": 3,
+            "prompt": "From the ammonia titration half-equivalence $\\text{pH} = 9.25$ at $298\\text{ K}$, determine $\\text{p}K_b$ and $K_b$ for $\\text{NH}_3$, and suggest a suitable indicator for the equivalence point.",
+            "howToAnswer": "At half-equivalence, $[\\text{NH}_3] = [\\text{NH}_4^+] \\implies \\text{pOH} = \\text{p}K_b$. Convert $\\text{pH} = 9.25$ to $\\text{pOH}$, then find $K_b = 10^{-\\text{p}K_b}$. Remember $\\text{NH}_4\\text{Cl}$ at equivalence is acidic!",
+            "workedAnswer": "At half-equivalence, $[\\text{NH}_3] = [\\text{NH}_4^+]$, so $\\text{pOH} = \\text{p}K_b$:\n$$\\text{p}K_b = \\text{pOH} = 14.00 - 9.25 = 4.75$$\n$$K_b = 10^{-4.75} = 1.8 \\times 10^{-5}$$\nAt equivalence, $\\text{NH}_4\\text{Cl}(aq)$ is formed (acidic salt, $\\text{pH}_{\\text{eq}} < 7$, steep jump $3.5\\text{–}7$), so **methyl orange** ($3.1\\text{–}4.4$) or **bromocresol green** ($3.8\\text{–}5.4$) is suitable.",
+            "markscheme": [
+              "$\\text{p}K_b = 4.75$ ✓",
+              "$K_b = 1.8 \\times 10^{-5}$ ✓",
+              "Methyl orange or bromocresol green (with range inside the acidic vertical jump) ✓"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

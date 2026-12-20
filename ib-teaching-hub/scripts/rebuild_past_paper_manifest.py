@@ -24,6 +24,26 @@ VALID_QUESTION_TYPES = {"structured", "mcq"}
 VALID_PAPERS = {"paper1", "paper2", "paper3", "topic"}
 VALID_SECTIONS = {"past-paper", "topic-practice"}
 
+MD_PIPE_TABLE_RE = re.compile(r"\|[^\n]+\|\s*\n\s*\|[\s:\-|]+\|")
+RAW_TABLE_TAG_RE = re.compile(r"(<table\b|\\begin\{tabular\})", re.IGNORECASE)
+PART_LOCAL_CTX_RE = re.compile(
+    r"(?:^|\W)(?:in|for)\s+part\s+\([a-z]\)|\*\*\([a-z]\)\*\*",
+    re.IGNORECASE,
+)
+
+
+def validate_rich_text(text: Any, loc: str, errors: List[str]) -> None:
+    if not text or not isinstance(text, str):
+        return
+    if MD_PIPE_TABLE_RE.search(text):
+        errors.append(
+            f"{loc}: raw Markdown pipe table found in text; use structured 'table: {{headers, rows}}' instead"
+        )
+    if RAW_TABLE_TAG_RE.search(text):
+        errors.append(
+            f"{loc}: raw HTML/LaTeX table found in text; use structured 'table: {{headers, rows}}' instead"
+        )
+
 
 def infer_question_type(q: Dict[str, Any]) -> str:
     raw = str(q.get("questionType", "")).strip().lower()
@@ -115,8 +135,19 @@ def validate_pack(pack_path: Path, class_root: Path) -> Tuple[Dict[str, Any], Li
             errors.append(f"{qloc} ({qid}): invalid questionType '{raw_qtype}'")
 
         validate_media_list(q.get("media"), class_root, f"{qloc} ({qid})", errors)
+        validate_rich_text(q.get("context"), f"{qloc} ({qid}).context", errors)
+        validate_rich_text(q.get("stem"), f"{qloc} ({qid}).stem", errors)
 
         parts = q.get("parts", [])
+        if (
+            isinstance(parts, list)
+            and len(parts) > 1
+            and isinstance(q.get("context"), str)
+            and PART_LOCAL_CTX_RE.search(q["context"])
+        ):
+            errors.append(
+                f"{qloc} ({qid}).context: part-specific data/marker found in top-level context; move to part.context/part.table/part.media"
+            )
         if parts == [] and isinstance(q.get("pdfUrl"), str):
             url = urlsplit(q["pdfUrl"])
             if (
@@ -136,6 +167,9 @@ def validate_pack(pack_path: Path, class_root: Path) -> Tuple[Dict[str, Any], Li
             ploc = f"{qloc} ({qid}).parts[{pi}]"
             if not part.get("prompt"):
                 errors.append(f"{ploc}: missing 'prompt'")
+            else:
+                validate_rich_text(part.get("prompt"), f"{ploc}.prompt", errors)
+            validate_rich_text(part.get("context"), f"{ploc}.context", errors)
             marks = part.get("marks", 0)
             if isinstance(marks, (int, float)):
                 part_marks_sum += int(marks)
@@ -152,6 +186,7 @@ def validate_pack(pack_path: Path, class_root: Path) -> Tuple[Dict[str, Any], Li
                             errors.append(f"{ploc}.options[{oi}]: each option requires 'key' and 'text'")
                         else:
                             opt_keys.add(str(opt["key"]).strip().upper())
+                            validate_rich_text(opt.get("text"), f"{ploc}.options[{oi}].text", errors)
                     corr = str(part.get("correctOption", "")).strip().upper()
                     if not corr or corr not in opt_keys:
                         errors.append(f"{ploc}: 'correctOption' ({corr!r}) must match an option key {sorted(opt_keys)}")
@@ -166,6 +201,7 @@ def validate_pack(pack_path: Path, class_root: Path) -> Tuple[Dict[str, Any], Li
                         errors.append(f"{sloc}: missing 'label'")
                     if not step.get("explanation") and not step.get("math") and not step.get("media"):
                         errors.append(f"{sloc}: step must contain explanation, math, or media")
+                    validate_rich_text(step.get("explanation"), f"{sloc}.explanation", errors)
                     validate_media_list(step.get("media"), class_root, sloc, errors)
 
         declared_total = q.get("totalMarks")

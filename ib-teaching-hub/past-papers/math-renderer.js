@@ -550,9 +550,72 @@
     return `<div class="math-block">${renderExpr(cleaned)}</div>`;
   }
 
+  function formatInlineFormatting(str) {
+    let s = str;
+    s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^\s*\n](?:[^*\n]*?[^\s*\n])?)\*(?!\*)/g, '$1<em>$2</em>');
+    s = s.replace(/`([^`]+?)`/g, '<code class="inline-code">$1</code>');
+    return s;
+  }
+
+  function parsePipeRow(line) {
+    let trimmed = line.trim();
+    if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+    if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
+    return trimmed.split('|').map((c) => c.trim());
+  }
+
+  function isPipeSeparator(line) {
+    const trimmed = line.trim();
+    if (!trimmed.includes('|') || !trimmed.includes('-')) return false;
+    const cells = parsePipeRow(trimmed);
+    return cells.length > 0 && cells.every((c) => /^:?-{2,}:?$/.test(c));
+  }
+
+  function renderMarkdownTables(escapedStr) {
+    const lines = escapedStr.split('\n');
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      if (
+        i + 1 < lines.length &&
+        lines[i].includes('|') &&
+        isPipeSeparator(lines[i + 1])
+      ) {
+        const headers = parsePipeRow(lines[i]);
+        const sepCells = parsePipeRow(lines[i + 1]);
+        const colCount = Math.max(headers.length, sepCells.length);
+        const bodyRows = [];
+        let j = i + 2;
+        while (j < lines.length && lines[j].trim().includes('|') && !isPipeSeparator(lines[j])) {
+          const row = parsePipeRow(lines[j]);
+          while (row.length < colCount) row.push('');
+          bodyRows.push(row.slice(0, colCount));
+          j++;
+        }
+        while (headers.length < colCount) headers.push('');
+        const headHtml = headers
+          .slice(0, colCount)
+          .map((h) => `<th>${formatInlineFormatting(h)}</th>`)
+          .join('');
+        const rowsHtml = bodyRows
+          .map((r) => `<tr>${r.map((c) => `<td>${formatInlineFormatting(c)}</td>`).join('')}</tr>`)
+          .join('');
+        out.push(
+          `<div class="practice-table"><table class="rules-table"><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`
+        );
+        i = j;
+        continue;
+      }
+      out.push(lines[i]);
+      i++;
+    }
+    return out.join('\n');
+  }
+
   /**
    * Processes rich text containing $$...$$ display math, $...$ inline math,
-   * **bold**, and `code` into safe HTML.
+   * Markdown pipe tables, **bold**, *italic*, and `code` into safe HTML.
    */
   function formatRichText(text) {
     if (!text) return '';
@@ -575,12 +638,27 @@
 
     s = escapeHtml(s).replace(/@@ESC_DOLLAR@@/g, '$');
 
-    // Bold **...** and inline code `...`
-    s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
-    s = s.replace(/`([^`]+?)`/g, '<code class="inline-code">$1</code>');
+    // Extract Markdown pipe tables before converting newlines to <br/>
+    const tableTokens = [];
+    s = renderMarkdownTables(s).replace(
+      /<div class="practice-table">[\s\S]*?<\/div>/g,
+      (tblHtml) => {
+        const id = `@@TABLE_${tableTokens.length}@@`;
+        tableTokens.push(tblHtml);
+        return id;
+      }
+    );
+
+    // Bold **...**, italic *...*, and inline code `...`
+    s = formatInlineFormatting(s);
     s = s.replace(/\n/g, '<br/>');
 
-    // Restore math tokens
+    // Remove redundant <br/> immediately adjacent to block tables
+    s = s.replace(/(?:<br\/>)+(@@TABLE_\d+@@)/g, '$1');
+    s = s.replace(/(@@TABLE_\d+@@)(?:<br\/>)+/g, '$1');
+
+    // Restore table and math tokens
+    s = s.replace(/@@TABLE_(\d+)@@/g, (_, idx) => tableTokens[Number(idx)]);
     s = s.replace(/@@MATH_(\d+)@@/g, (_, idx) => tokens[Number(idx)]);
     return s;
   }
