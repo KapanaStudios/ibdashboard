@@ -445,6 +445,23 @@
     );
   }
 
+  const DAILY_NUDGE_DISMISS_KEY = 'ib-daily-nudge-dismissed';
+
+  function isDailyNudgeDismissedToday() {
+    try {
+      return localStorage.getItem(DAILY_NUDGE_DISMISS_KEY) === state.today;
+    } catch {
+      return false;
+    }
+  }
+
+  function dismissDailyNudgeToday() {
+    try {
+      localStorage.setItem(DAILY_NUDGE_DISMISS_KEY, state.today);
+    } catch {}
+    renderDailyBanner();
+  }
+
   function renderDailyBanner() {
     const banner = document.getElementById('daily-banner');
     const pill = document.getElementById('mode-pill');
@@ -487,17 +504,24 @@
       pill.style.display = 'inline-flex';
       pill.className = 'mode-pill random';
       pill.innerHTML = `${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random Practice`;
+      const showNudge = Boolean(dailyId && !isTodayDailyCompleted(state.classSlug) && !isDailyNudgeDismissedToday());
+      if (!showNudge) {
+        banner.style.display = 'none';
+        banner.innerHTML = '';
+        return;
+      }
       banner.style.display = 'flex';
-      banner.className = 'daily-banner';
+      banner.className = 'daily-banner daily-nudge';
       banner.innerHTML = `
-        <div>
-          <strong>Random Practice:</strong> Marking this solved updates your overall ${M.escapeHtml(state.classInfo.name)} progress.
+        <div class="daily-nudge-body">
+          <span class="daily-nudge-text">Today's daily isn't finished yet</span>
+          <button type="button" class="daily-nudge-link" id="banner-goto-daily">
+            Go to Daily ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}
+          </button>
         </div>
-        ${
-          dailyId && !isTodayDailyCompleted(state.classSlug)
-            ? `<button type="button" class="btn btn-primary" id="banner-goto-daily">Go to Today's Daily →</button>`
-            : ''
-        }
+        <button type="button" class="daily-nudge-close" id="banner-dismiss-daily" title="Dismiss for today" aria-label="Dismiss daily reminder for today">
+          ${I ? I.svg('x', 'ib-icon-sm') : '✕'}
+        </button>
       `;
       const gotoBtn = document.getElementById('banner-goto-daily');
       if (gotoBtn) {
@@ -512,6 +536,10 @@
           syncFilterControls();
           selectQuestion(dailyId);
         });
+      }
+      const dismissBtn = document.getElementById('banner-dismiss-daily');
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', dismissDailyNudgeToday);
       }
     } else {
       pill.style.display = 'none';
@@ -725,28 +753,24 @@
       <div class="draw-pad" data-draw-pad data-draw-key="${M.escapeHtml(padKey)}" data-draw-cfg="${cfgJson}">
         <div class="draw-toolbar">
           <div class="draw-tools-group">
-            <button type="button" class="draw-tool-btn active" data-tool="pen">✏️ Pen</button>
-            <button type="button" class="draw-tool-btn" data-tool="line">📏 Line</button>
-            <button type="button" class="draw-tool-btn" data-tool="arrow">↗ Arrow</button>
-            <button type="button" class="draw-tool-btn" data-tool="point">✕ Point</button>
-            <button type="button" class="draw-tool-btn" data-tool="label">🅰 Label</button>
+            <button type="button" class="draw-tool-btn active" data-tool="pen" title="Pen" aria-label="Pen">✏️<span class="draw-btn-label"> Pen</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="line" title="Line" aria-label="Line">📏<span class="draw-btn-label"> Line</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="arrow" title="Arrow" aria-label="Arrow">↗<span class="draw-btn-label"> Arrow</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="point" title="Point" aria-label="Point">✕<span class="draw-btn-label"> Point</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="label" title="Label" aria-label="Label">🅰<span class="draw-btn-label"> Label</span></button>
           </div>
           <div class="draw-tools-group">
-            <button type="button" class="draw-color-dot active" data-color="#2563eb" style="background:#2563eb;" title="Blue"></button>
-            <button type="button" class="draw-color-dot" data-color="#dc2626" style="background:#dc2626;" title="Red"></button>
-            <button type="button" class="draw-color-dot" data-color="#059669" style="background:#059669;" title="Green"></button>
-            <button type="button" class="draw-color-dot" data-color="ink" style="background:#475569;" title="Ink"></button>
-            <button type="button" class="draw-tool-btn" data-draw-act="undo" title="Undo">↩ Undo</button>
-            <button type="button" class="draw-tool-btn" data-draw-act="redo" title="Redo">↪ Redo</button>
-            <button type="button" class="draw-tool-btn" data-draw-act="clear" title="Clear canvas">🗑 Clear</button>
+            <button type="button" class="draw-color-dot active" data-color="#2563eb" style="background:#2563eb;" title="Blue" aria-label="Blue"></button>
+            <button type="button" class="draw-color-dot" data-color="#dc2626" style="background:#dc2626;" title="Red" aria-label="Red"></button>
+            <button type="button" class="draw-color-dot" data-color="#059669" style="background:#059669;" title="Green" aria-label="Green"></button>
+            <button type="button" class="draw-color-dot" data-color="ink" style="background:#475569;" title="Ink" aria-label="Ink"></button>
+            <button type="button" class="draw-tool-btn" data-draw-act="undo" title="Undo" aria-label="Undo">↩<span class="draw-btn-label"> Undo</span></button>
+            <button type="button" class="draw-tool-btn" data-draw-act="redo" title="Redo" aria-label="Redo">↪<span class="draw-btn-label"> Redo</span></button>
+            <button type="button" class="draw-tool-btn" data-draw-act="clear" title="Clear canvas" aria-label="Clear canvas">🗑<span class="draw-btn-label"> Clear</span></button>
           </div>
         </div>
         <div class="draw-canvas-wrap">
           <canvas class="draw-canvas" width="640" height="${isGraph ? 380 : 300}"></canvas>
-        </div>
-        <div class="draw-footer">
-          <span>${isGraph ? 'Interactive Graph Canvas — plot points, sketch curves, or draw lines of best fit.' : 'Interactive Sketch Canvas — draw vectors, free-body diagrams, or labels.'}</span>
-          <span class="draw-coords" data-draw-coords>${isGraph ? 'Hover for (x, y)' : 'Sketch mode'}</span>
         </div>
       </div>
     `;
@@ -884,10 +908,9 @@
       <div class="q-top-head">
         <div class="q-eyebrow-row">
           <div class="q-eyebrow-meta">
-            <span class="q-eyebrow-topic">${M.escapeHtml(q.topicCode)} · ${M.escapeHtml(q.topicTitle)}</span>
-            <span>·</span>
-            <span>${M.escapeHtml(fmt.longLabel)}</span>
-            ${q.totalMarks ? `<span>·</span><span>${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span>` : ''}
+            <span class="q-eyebrow-topic"><span class="q-topic-code">${M.escapeHtml(q.topicCode)}</span><span class="q-topic-title"> · ${M.escapeHtml(q.topicTitle)}</span></span>
+            <span class="q-meta-fmt"><span aria-hidden="true">·</span> <span>${M.escapeHtml(fmt.longLabel)}</span></span>
+            ${q.totalMarks ? `<span class="q-meta-marks"><span aria-hidden="true">·</span> <span>${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span></span>` : ''}
           </div>
           <div class="q-eyebrow-badges">
             ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1))}</span>` : ''}
@@ -1341,7 +1364,9 @@
     const W = canvas.width;
     const H = canvas.height;
     const isGraph = cfg.mode === 'graph';
-    const margin = isGraph ? { l: 48, r: 24, t: 24, b: 40 } : { l: 16, r: 16, t: 16, b: 16 };
+    const margin = isGraph
+      ? (isPhoneUi() ? { l: 34, r: 12, t: 16, b: 26 } : { l: 48, r: 24, t: 24, b: 40 })
+      : { l: 16, r: 16, t: 16, b: 16 };
     const plotW = W - margin.l - margin.r;
     const plotH = H - margin.t - margin.b;
 
