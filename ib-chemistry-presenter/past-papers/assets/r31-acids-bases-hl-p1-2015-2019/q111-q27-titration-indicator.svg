@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="500" height="320" role="img" aria-label="Acid-base titration curve starting at pH 12.0 dropping steeply around pH 8.5 to pH 5.5">
+  <style>
+    .axis { stroke: currentColor; stroke-width: 1.5; fill: none; }
+    .curve { stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tick-label { fill: currentColor; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; }
+    .axis-label { fill: currentColor; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 500; }
+  </style>
+
+  <!-- Plot: x from 78 to 470, y from 270 (pH 0) to 18 (pH 14) -> 18px per pH unit -->
+  <line x1="78" y1="270" x2="470" y2="270" class="axis"/>
+  <line x1="78" y1="270" x2="78" y2="18" class="axis"/>
+
+  <!-- Y ticks 0.0 to 14.0 -->
+  <g class="tick-label" text-anchor="end">
+    <line x1="71" y1="270" x2="78" y2="270" class="axis"/><text x="66" y="274">0.0</text>
+    <line x1="71" y1="252" x2="78" y2="252" class="axis"/><text x="66" y="256">1.0</text>
+    <line x1="71" y1="234" x2="78" y2="234" class="axis"/><text x="66" y="238">2.0</text>
+    <line x1="71" y1="216" x2="78" y2="216" class="axis"/><text x="66" y="220">3.0</text>
+    <line x1="71" y1="198" x2="78" y2="198" class="axis"/><text x="66" y="202">4.0</text>
+    <line x1="71" y1="180" x2="78" y2="180" class="axis"/><text x="66" y="184">5.0</text>
+    <line x1="71" y1="162" x2="78" y2="162" class="axis"/><text x="66" y="166">6.0</text>
+    <line x1="71" y1="144" x2="78" y2="144" class="axis"/><text x="66" y="148">7.0</text>
+    <line x1="71" y1="126" x2="78" y2="126" class="axis"/><text x="66" y="130">8.0</text>
+    <line x1="71" y1="108" x2="78" y2="108" class="axis"/><text x="66" y="112">9.0</text>
+    <line x1="71" y1="90" x2="78" y2="90" class="axis"/><text x="66" y="94">10.0</text>
+    <line x1="71" y1="72" x2="78" y2="72" class="axis"/><text x="66" y="76">11.0</text>
+    <line x1="71" y1="54" x2="78" y2="54" class="axis"/><text x="66" y="58">12.0</text>
+    <line x1="71" y1="36" x2="78" y2="36" class="axis"/><text x="66" y="40">13.0</text>
+    <line x1="71" y1="18" x2="78" y2="18" class="axis"/><text x="66" y="22">14.0</text>
+  </g>
+
+  <!-- Axis Labels -->
+  <text x="274" y="298" class="axis-label" text-anchor="middle">Volume / cm&#179;</text>
+  <text x="24" y="144" class="axis-label" text-anchor="middle" transform="rotate(-90 24 144)">pH</text>
+
+  <!-- Titration curve: strong base + weak acid -->
+  <!-- Starts at pH 12.0 (y=54), slopes down gently to ~11.6 (y=61) at x=196, drops sharply to ~5.6 (y=169) around x=208, gently plateaus to ~5.3 (y=175) at x=435 -->
+  <path class="curve" d="
+    M 78,54
+    C 120,55 165,57 195,62
+    C 202,63 204,67 205,76
+    L 209,154
+    C 210,164 214,168 224,169
+    C 265,171 360,173 435,175
+  "/>
+</svg>

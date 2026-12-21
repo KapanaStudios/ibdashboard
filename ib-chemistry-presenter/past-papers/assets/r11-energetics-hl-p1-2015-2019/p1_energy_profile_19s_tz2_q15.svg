@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" role="img" aria-label="Energy profile diagram for an exothermic reaction with labeled vertical arrows A, B, C, and D">
+  <style>
+    .ep-axis { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .ep-grid { stroke: currentColor; stroke-opacity: 0.25; stroke-width: 1; }
+    .ep-curve { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ep-arrow { fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .ep-lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 500; }
+    .ep-lbl-bold { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="ep58-head-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0,1 L 10,5 L 0,9 Z" fill="currentColor" />
+    </marker>
+    <marker id="ep58-head-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10,1 L 0,5 L 10,9 Z" fill="currentColor" />
+    </marker>
+    <marker id="ep58-axis-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1,1 L 9,5 L 1,9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Horizontal reference gridlines: y=44 (peak), y=104 (mid), y=156 (reactants), y=206 (products), y=242 (x-axis) -->
+  <line class="ep-grid" x1="88" y1="44" x2="500" y2="44" />
+  <line class="ep-grid" x1="88" y1="104" x2="500" y2="104" />
+  <line class="ep-grid" x1="88" y1="156" x2="500" y2="156" />
+  <line class="ep-grid" x1="88" y1="206" x2="500" y2="206" />
+
+  <!-- Axes -->
+  <line class="ep-axis" x1="88" y1="242" x2="88" y2="18" marker-end="url(#ep58-axis-arr)" />
+  <line class="ep-axis" x1="88" y1="242" x2="528" y2="242" marker-end="url(#ep58-axis-arr)" />
+
+  <!-- Axis Labels -->
+  <text class="ep-lbl" x="62" y="128" transform="rotate(-90, 62, 128)" text-anchor="middle">Energy</text>
+  <text class="ep-lbl" x="308" y="268" text-anchor="middle">Reaction progress</text>
+
+  <!-- Reaction energy curve -->
+  <path class="ep-curve" d="M 122,156 L 166,156 C 218,156 232,126 248,88 C 258,64 268,44 282,44 C 296,44 304,70 314,116 C 324,162 332,206 364,206 L 444,206" />
+
+  <!-- Arrow A: reactants to products (double-headed) -->
+  <line class="ep-arrow" x1="176" y1="158" x2="176" y2="204" marker-start="url(#ep58-head-start)" marker-end="url(#ep58-head-end)" />
+  <text class="ep-lbl-bold" x="166" y="186" text-anchor="end">A</text>
+
+  <!-- Arrow B: reactants to peak (double-headed) -->
+  <line class="ep-arrow" x1="282" y1="46" x2="282" y2="154" marker-start="url(#ep58-head-start)" marker-end="url(#ep58-head-end)" />
+  <text class="ep-lbl-bold" x="272" y="106" text-anchor="end">B</text>
+
+  <!-- Arrow C: products to peak (double-headed) -->
+  <line class="ep-arrow" x1="392" y1="46" x2="392" y2="204" marker-start="url(#ep58-head-start)" marker-end="url(#ep58-head-end)" />
+  <text class="ep-lbl-bold" x="382" y="132" text-anchor="end">C</text>
+
+  <!-- Arrow D: x-axis to products (single-headed up) -->
+  <line class="ep-arrow" x1="436" y1="242" x2="436" y2="208" marker-end="url(#ep58-head-end)" />
+  <text class="ep-lbl-bold" x="426" y="230" text-anchor="end">D</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 286" role="img" aria-label="Energy profile showing uncatalysed and catalysed endothermic pathways with vertical intervals x, y, and z">
+  <style>
+    .cat-axis { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cat-curve { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .cat-dash { stroke: currentColor; stroke-opacity: 0.7; stroke-width: 1.1; stroke-dasharray: 6 4; }
+    .cat-thin { stroke: currentColor; stroke-width: 1.1; }
+    .cat-arr { fill: none; stroke: currentColor; stroke-width: 1.2; }
+    .cat-lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 500; }
+    .cat-var { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-style: italic; font-weight: 500; }
+  </style>
+  <defs>
+    <marker id="cat-arr-up" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10,1 L 0,5 L 10,9 Z" fill="currentColor" />
+    </marker>
+    <marker id="cat-arr-dn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0,1 L 10,5 L 0,9 Z" fill="currentColor" />
+    </marker>
+  </defs>
+
+  <!-- Axes -->
+  <line class="cat-axis" x1="88" y1="248" x2="88" y2="20" />
+  <line class="cat-axis" x1="88" y1="248" x2="508" y2="248" />
+
+  <!-- Axis Labels -->
+  <text class="cat-lbl" x="72" y="138" transform="rotate(-90, 72, 138)" text-anchor="middle">Potential energy</text>
+  <text class="cat-lbl" x="298" y="272" text-anchor="middle">Reaction coordinate</text>
+
+  <!-- Reference horizontal lines -->
+  <!-- y=42: uncatalysed peak -->
+  <line class="cat-dash" x1="88" y1="42" x2="462" y2="42" />
+  <!-- y=94: catalysed peak -->
+  <line class="cat-dash" x1="250" y1="94" x2="310" y2="94" />
+  <!-- y=144: products level -->
+  <line class="cat-dash" x1="262" y1="144" x2="358" y2="144" />
+  <line class="cat-thin" x1="358" y1="144" x2="478" y2="144" />
+  <!-- y=206: reactants level -->
+  <line class="cat-thin" x1="88" y1="206" x2="178" y2="206" />
+  <line class="cat-dash" x1="178" y1="206" x2="442" y2="206" />
+
+  <!-- Uncatalysed curve (higher peak at x=280, y=42) -->
+  <path class="cat-curve" d="M 178,206 C 216,134 242,42 280,42 C 318,42 338,94 358,144" />
+
+  <!-- Catalysed curve (lower peak at x=280, y=94) -->
+  <path class="cat-curve" d="M 178,206 C 216,154 242,94 280,94 C 318,94 338,118 358,144" />
+
+  <!-- Arrow x: products level (y=144) to catalysed peak (y=94) -->
+  <line class="cat-arr" x1="280" y1="96" x2="280" y2="142" marker-start="url(#cat-arr-up)" marker-end="url(#cat-arr-dn)" />
+  <text class="cat-var" x="288" y="124">x</text>
+
+  <!-- Arrow y: products level (y=144) to uncatalysed peak (y=42) -->
+  <line class="cat-arr" x1="402" y1="44" x2="402" y2="142" marker-start="url(#cat-arr-up)" marker-end="url(#cat-arr-dn)" />
+  <text class="cat-var" x="412" y="96">y</text>
+
+  <!-- Arrow z: reactants level (y=206) to products level (y=144) -->
+  <line class="cat-arr" x1="376" y1="146" x2="376" y2="204" marker-start="url(#cat-arr-up)" marker-end="url(#cat-arr-dn)" />
+  <text class="cat-var" x="386" y="180">z</text>
+</svg>
