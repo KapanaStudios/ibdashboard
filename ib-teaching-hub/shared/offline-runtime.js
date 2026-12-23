@@ -275,6 +275,7 @@
     const out = data && typeof data === 'object' ? JSON.parse(JSON.stringify(data)) : {};
     if (!out.schemaVersion) out.schemaVersion = 1;
     if (!out.solvedQuestions || typeof out.solvedQuestions !== 'object') out.solvedQuestions = {};
+    if (!out.starredQuestions || typeof out.starredQuestions !== 'object') out.starredQuestions = {};
     if (!out.dailyLog || typeof out.dailyLog !== 'object') out.dailyLog = {};
 
     if (out.solvedQuestions['math-aa']) {
@@ -283,6 +284,13 @@
         ...(out.solvedQuestions['math-aa-hl'] || {})
       };
       delete out.solvedQuestions['math-aa'];
+    }
+    if (out.starredQuestions['math-aa']) {
+      out.starredQuestions['math-aa-hl'] = {
+        ...out.starredQuestions['math-aa'],
+        ...(out.starredQuestions['math-aa-hl'] || {})
+      };
+      delete out.starredQuestions['math-aa'];
     }
     for (const entry of Object.values(out.dailyLog)) {
       if (!entry || typeof entry !== 'object') continue;
@@ -319,7 +327,7 @@
         return normalizeProgressSchema(memoryFallbackProgress);
       }
     }
-    return { schemaVersion: 1, solvedQuestions: {}, dailyLog: {} };
+    return { schemaVersion: 1, solvedQuestions: {}, starredQuestions: {}, dailyLog: {} };
   }
 
   function saveProgressRaw(data) {
@@ -467,6 +475,7 @@
     }
 
     const solvedRoot = progress.solvedQuestions || {};
+    const starredRoot = progress.starredQuestions || {};
     const dailyLog = progress.dailyLog || {};
     const todayEntry = dailyLog[todayStr] || {};
 
@@ -504,9 +513,14 @@
       const activeQs = qs.filter((q) => !q.archived);
       const archivedQs = qs.filter((q) => q.archived);
       const solvedIds = new Set(Object.keys(solvedRoot[slug] || {}));
+      const starredIds = new Set(Object.keys(starredRoot[slug] || {}));
       let solvedValid = 0;
       for (const q of activeQs) {
         if (solvedIds.has(q.id)) solvedValid += 1;
+      }
+      let starredValid = 0;
+      for (const q of qs) {
+        if (starredIds.has(q.id)) starredValid += 1;
       }
 
       classStats[slug] = {
@@ -515,7 +529,8 @@
         structuredQuestions: activeQs.filter((q) => (q.questionType || 'structured') !== 'mcq').length,
         mcqQuestions: activeQs.filter((q) => q.questionType === 'mcq').length,
         totalMarks: activeQs.reduce((sum, q) => sum + (q.totalMarks || 0), 0),
-        solvedQuestions: solvedValid
+        solvedQuestions: solvedValid,
+        starredQuestions: starredValid
       };
 
       if (cls.hasQuestionBank === false) continue;
@@ -606,6 +621,7 @@
       dailyCards,
       classStats,
       solvedQuestions: solvedRoot,
+      starredQuestions: starredRoot,
       calendarLog
     };
   }
@@ -616,6 +632,7 @@
     const lessonManifests = CORE.lessonManifests || {};
     const prog = buildProgressPayload(todayStr);
     const solvedRoot = prog.solvedQuestions || {};
+    const starredRoot = prog.starredQuestions || {};
 
     const enriched = [];
     let totalTopics = 0;
@@ -630,8 +647,10 @@
       const ppTopics = (summaries[slug] && summaries[slug].topics) || [];
       const ppQuestions = (summaries[slug] && summaries[slug].questions) || [];
       const solvedIds = new Set(Object.keys(solvedRoot[slug] || {}));
+      const starredIds = new Set(Object.keys(starredRoot[slug] || {}));
       const activePP = ppQuestions.filter((q) => !q.archived);
       const ppSolvedCount = activePP.filter((q) => solvedIds.has(q.id)).length;
+      const ppStarredCount = ppQuestions.filter((q) => starredIds.has(q.id)).length;
 
       const lessonsFlat = [];
       const mergedTopics = {};
@@ -739,12 +758,14 @@
         layout: cls.layout || 'standard',
         homeUrl: toRelative(`/${slug}/`),
         pastPapersUrl: cls.hasQuestionBank === false ? null : toRelative(`/past-papers/?class=${encodeURIComponent(slug)}`),
+        starredPapersUrl: cls.hasQuestionBank === false ? null : toRelative(`/past-papers/?class=${encodeURIComponent(slug)}&starred=1`),
         topicCount: mergedTopicsList.length,
         lessonCount: lessonsFlat.length,
         slideCount: clsSlides,
         pastPaperCount: clsPPCount,
         pastPaperMarks: clsPPMarks,
         solvedPastPaperCount: ppSolvedCount,
+        starredPastPaperCount: ppStarredCount,
         paperCounts,
         themeGroups: Object.values(themeGroupsMap),
         topics: mergedTopicsList,
@@ -767,6 +788,34 @@
       },
       classes: enriched
     };
+  }
+
+  function handleStar(body) {
+    const slug = String(body.classSlug || '').trim();
+    const qid = String(body.questionId || '').trim();
+    const starred = body.starred === undefined ? true : Boolean(body.starred);
+    const todayStr = normalizeDateStr(body.date);
+    if (!slug || !qid) {
+      return { status: 400, data: { error: 'Missing classSlug or questionId' } };
+    }
+
+    const progress = loadProgressRaw();
+    const starredRoot = (progress.starredQuestions = progress.starredQuestions || {});
+    const clsStarred = (starredRoot[slug] = starredRoot[slug] || {});
+    if (starred) {
+      clsStarred[qid] = { starredAt: todayStr };
+    } else {
+      delete clsStarred[qid];
+    }
+
+    saveProgressRaw(progress);
+    const result = buildProgressPayload(todayStr);
+    result.event = {
+      classSlug: slug,
+      questionId: qid,
+      starred
+    };
+    return { status: 200, data: result };
   }
 
   function handleSolve(body) {
@@ -1089,6 +1138,14 @@
         body = JSON.parse(init.body || '{}');
       } catch (_) {}
       const res = handleSolve(body);
+      return jsonResponse(res.data, res.status);
+    }
+    if (pathOnly === '/api/progress/star' && method === 'POST') {
+      let body = {};
+      try {
+        body = JSON.parse(init.body || '{}');
+      } catch (_) {}
+      const res = handleStar(body);
       return jsonResponse(res.data, res.status);
     }
     if (pathOnly === '/api/progress/daily-classes' && method === 'POST') {

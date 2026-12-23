@@ -23,9 +23,18 @@ window.SubjectLibrary = (() => {
     backLink.append(` ${backLink.dataset.backLabel || 'IB Teaching Hub'}`);
   }
 
-  // Hydrate random button icon
+  // Hydrate random button icon & inject Starred Questions button in the banner
   if (randomButton && I) {
     randomButton.innerHTML = `${I.svg('shuffle', 'ib-icon-sm')} Random Question`;
+  }
+  let starredButton = document.getElementById('btn-starred-all');
+  if (!starredButton && randomButton && randomButton.parentElement) {
+    starredButton = document.createElement('a');
+    starredButton.id = 'btn-starred-all';
+    starredButton.className = 'btn';
+    starredButton.href = `/past-papers/?class=${encodeURIComponent(slug)}&starred=1`;
+    starredButton.innerHTML = `${I ? I.svg('star', 'ib-icon-sm') : '★'} Starred Questions`;
+    randomButton.parentElement.insertBefore(starredButton, randomButton.nextSibling);
   }
 
   let theme = localStorage.getItem('ib-hub-theme') ||
@@ -84,11 +93,14 @@ window.SubjectLibrary = (() => {
     })
     .then(({ classes }) => {
       const subject = classes.find((entry) => entry.slug === slug);
-      const { pastPaperCount, pastPaperMarks, solvedPastPaperCount } = subject;
+      const { pastPaperCount, pastPaperMarks, solvedPastPaperCount, starredPastPaperCount = 0 } = subject;
       summary.textContent = pastPaperCount
         ? `${pastPaperCount} questions · ${pastPaperMarks} marks · ${solvedPastPaperCount} / ${pastPaperCount} solved`
         : 'No practice questions available yet.';
       randomButton.disabled = !pastPaperCount;
+      if (starredButton) {
+        starredButton.innerHTML = `${I ? I.svg('star', 'ib-icon-sm') : '★'} Starred Questions (${starredPastPaperCount})`;
+      }
       const topics = new Map(subject.topics.map((topic) => [topic.topicCode, topic]));
       document.querySelectorAll('[data-specimen-topic]').forEach((card) => {
         const topic = topics.get(card.dataset.specimenTopic);

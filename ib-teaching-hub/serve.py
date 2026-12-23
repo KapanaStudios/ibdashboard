@@ -318,11 +318,17 @@ def load_progress_raw() -> Dict[str, Any]:
             if isinstance(data, dict):
                 data.setdefault("schemaVersion", 1)
                 solved = data.setdefault("solvedQuestions", {})
+                starred = data.setdefault("starredQuestions", {})
                 daily_log = data.setdefault("dailyLog", {})
                 if "math-aa" in solved:
                     solved["math-aa-hl"] = {
                         **solved.pop("math-aa"),
                         **solved.get("math-aa-hl", {}),
+                    }
+                if "math-aa" in starred:
+                    starred["math-aa-hl"] = {
+                        **starred.pop("math-aa"),
+                        **starred.get("math-aa-hl", {}),
                     }
                 for entry in daily_log.values():
                     if not isinstance(entry, dict):
@@ -341,6 +347,7 @@ def load_progress_raw() -> Dict[str, Any]:
     return {
         "schemaVersion": 1,
         "solvedQuestions": {},
+        "starredQuestions": {},
         "dailyLog": {},
     }
 
@@ -496,6 +503,7 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
             save_progress_raw(progress)
 
     solved_root = progress.get("solvedQuestions", {})
+    starred_root = progress.get("starredQuestions", {})
     daily_log = progress.get("dailyLog", {})
     today_entry = daily_log.get(today_str, {})
 
@@ -530,8 +538,11 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
         active_qs = [q for q in qs if not q.get("archived")]
         archived_qs = [q for q in qs if q.get("archived")]
         solved_ids = set(solved_root.get(slug, {}).keys())
+        starred_ids = set(starred_root.get(slug, {}).keys())
         active_ids = {q["id"] for q in active_qs}
+        all_ids = {q["id"] for q in qs}
         solved_valid = len(solved_ids & active_ids)
+        starred_valid = len(starred_ids & all_ids)
 
         class_stats[slug] = {
             "totalQuestions": len(active_qs),
@@ -540,6 +551,7 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
             "mcqQuestions": sum(1 for q in active_qs if q.get("questionType") == "mcq"),
             "totalMarks": sum(q.get("totalMarks", 0) for q in active_qs),
             "solvedQuestions": solved_valid,
+            "starredQuestions": starred_valid,
         }
 
         if not cls.get("hasQuestionBank", True):
@@ -637,6 +649,7 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
         "dailyCards": daily_cards,
         "classStats": class_stats,
         "solvedQuestions": solved_root,
+        "starredQuestions": starred_root,
         "calendarLog": calendar_log,
     }
 
@@ -645,6 +658,7 @@ def build_classes_payload(today_str: str) -> Dict[str, Any]:
     cfg = load_config()
     prog = build_progress_payload(today_str)
     solved_root = prog.get("solvedQuestions", {})
+    starred_root = prog.get("starredQuestions", {})
 
     enriched: List[Dict[str, Any]] = []
     total_topics = 0
@@ -667,8 +681,10 @@ def build_classes_payload(today_str: str) -> Dict[str, Any]:
 
         pp_topics, pp_questions = load_class_past_papers(cls)
         solved_ids = set(solved_root.get(slug, {}).keys())
+        starred_ids = set(starred_root.get(slug, {}).keys())
         active_pp = [q for q in pp_questions if not q.get("archived")]
         pp_solved_count = sum(1 for q in active_pp if q["id"] in solved_ids)
+        pp_starred_count = sum(1 for q in pp_questions if q["id"] in starred_ids)
 
         lessons_flat: List[Dict[str, Any]] = []
         merged_topics: Dict[str, Dict[str, Any]] = {}
@@ -772,12 +788,17 @@ def build_classes_payload(today_str: str) -> Dict[str, Any]:
                     f"/past-papers/?class={urllib.parse.quote(slug)}"
                     if cls.get("hasQuestionBank", True) else None
                 ),
+                "starredPapersUrl": (
+                    f"/past-papers/?class={urllib.parse.quote(slug)}&starred=1"
+                    if cls.get("hasQuestionBank", True) else None
+                ),
                 "topicCount": len(merged_topics_list),
                 "lessonCount": len(lessons_flat),
                 "slideCount": cls_slides,
                 "pastPaperCount": cls_pp_count,
                 "pastPaperMarks": cls_pp_marks,
                 "solvedPastPaperCount": pp_solved_count,
+                "starredPastPaperCount": pp_starred_count,
                 "paperCounts": paper_counts,
                 "themeGroups": list(theme_groups_map.values()),
                 "topics": merged_topics_list,
@@ -895,6 +916,44 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 "solved": solved,
                 "dailyCompletedNow": daily_completed_now,
                 "dayCheckedNow": day_checked_now,
+            }
+            self._send_json(result, status=200)
+            return
+
+        if req_path == "/api/progress/star":
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            raw_body = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                body = json.loads(raw_body.decode("utf-8"))
+            except Exception:
+                self._send_json({"error": "Invalid JSON body"}, status=400)
+                return
+
+            slug = str(body.get("classSlug", "")).strip()
+            qid = str(body.get("questionId", "")).strip()
+            starred = bool(body.get("starred", True))
+            today_str = normalize_date_str(body.get("date"))
+
+            if not slug or not qid:
+                self._send_json({"error": "Missing classSlug or questionId"}, status=400)
+                return
+
+            with PROGRESS_LOCK:
+                progress = load_progress_raw()
+                cls_starred = progress.setdefault("starredQuestions", {}).setdefault(slug, {})
+                if starred:
+                    cls_starred[qid] = {
+                        "starredAt": today_str,
+                    }
+                else:
+                    cls_starred.pop(qid, None)
+                save_progress_raw(progress)
+
+            result = build_progress_payload(today_str)
+            result["event"] = {
+                "classSlug": slug,
+                "questionId": qid,
+                "starred": starred,
             }
             self._send_json(result, status=200)
             return

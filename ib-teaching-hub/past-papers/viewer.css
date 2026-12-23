@@ -2079,3 +2079,78 @@ html[data-ui="phone"] .booklet-drawer {
 html[data-ui="phone"] .booklet-controls .filter-input {
   font-size: 16px;
 }
+
+/* Starred Questions — Dual-Theme (Classic + Warm Academic, Light + Dark) */
+.starred-filter-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.starred-filter-btn:hover {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+.starred-filter-btn.active {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.starred-filter-btn.active svg polygon {
+  fill: currentColor;
+}
+#starred-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rail-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rail-star {
+  display: inline-flex;
+  align-items: center;
+  color: var(--warn);
+  flex-shrink: 0;
+}
+.rail-star svg {
+  width: 13px;
+  height: 13px;
+}
+.rail-star svg polygon {
+  fill: currentColor;
+}
+
+.btn-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-star:hover:not(:disabled) {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+.btn-star.is-starred {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.btn-star.is-starred svg polygon {
+  fill: currentColor;
+}

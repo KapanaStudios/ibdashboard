@@ -118,6 +118,7 @@
       section: '',
       difficulty: 'all',
       status: 'all',
+      starredOnly: false,
       search: '',
       tag: '',
       showArchived: false
@@ -191,6 +192,11 @@
     return Boolean(map[qid]);
   }
 
+  function isStarred(slug, qid) {
+    const map = (state.progress && state.progress.starredQuestions && state.progress.starredQuestions[slug]) || {};
+    return Boolean(map[qid]);
+  }
+
   function getTodayDailyId(slug) {
     const cards = (state.progress && state.progress.dailyCards) || [];
     const card = cards.find((c) => c.classSlug === slug);
@@ -221,6 +227,7 @@
     const solved = isSolved(state.classSlug, q.id);
     if (state.filters.status === 'solved' && !solved) return false;
     if (state.filters.status === 'unsolved' && solved) return false;
+    if (state.filters.starredOnly && !isStarred(state.classSlug, q.id)) return false;
     if (state.filters.tag) {
       const tNeedle = state.filters.tag.toLowerCase();
       const tags = (q.subtopics || []).map((s) => String(s).toLowerCase());
@@ -236,7 +243,7 @@
 
   function getFilteredQuestions() {
     const matched = state.questions.filter((q) => {
-      if (q.archived && !state.filters.showArchived) return false;
+      if (q.archived && !state.filters.showArchived && !state.filters.starredOnly) return false;
       return matchesCoreFilters(q);
     });
     // Ensure active (official past papers) always come before archived secondary ones
@@ -244,7 +251,7 @@
   }
 
   function getHiddenArchivedCount() {
-    if (state.filters.showArchived) return 0;
+    if (state.filters.showArchived || state.filters.starredOnly) return 0;
     return state.questions.filter((q) => q.archived && matchesCoreFilters(q)).length;
   }
 
@@ -269,6 +276,7 @@
     if (state.filters.paper && state.filters.paper !== 'all') params.set('paper', state.filters.paper);
     if (state.filters.section) params.set('section', state.filters.section);
     if (state.filters.tag) params.set('tag', state.filters.tag);
+    if (state.filters.starredOnly) params.set('starred', '1');
     if (state.activeQuestionId) params.set('q', state.activeQuestionId);
     if (state.mode && state.mode !== 'bank') params.set('mode', state.mode);
     if (state.mode === 'daily' && state.dailyDate) params.set('date', state.dailyDate);
@@ -554,7 +562,16 @@
     const activeAll = state.questions.filter((q) => !q.archived);
     const total = activeAll.length || state.questions.length;
     const solvedCount = (activeAll.length ? activeAll : state.questions).filter((q) => isSolved(state.classSlug, q.id)).length;
+    const starredCount = state.questions.filter((q) => isStarred(state.classSlug, q.id)).length;
     document.getElementById('rail-progress').textContent = `${solvedCount} / ${total} solved`;
+
+    const starFilterBtn = document.getElementById('btn-filter-starred');
+    const starFilterLbl = document.getElementById('starred-filter-label');
+    if (starFilterBtn && starFilterLbl) {
+      starFilterBtn.classList.toggle('active', state.filters.starredOnly);
+      starFilterBtn.setAttribute('aria-pressed', state.filters.starredOnly ? 'true' : 'false');
+      starFilterLbl.innerHTML = `${I ? I.svg('star', 'ib-icon-sm') : '★'} Starred Questions (${starredCount})`;
+    }
 
     const totalArchivedInClass = state.questions.filter((q) => q.archived).length;
     const archBtn = document.getElementById('btn-toggle-archived');
@@ -573,7 +590,10 @@
     }
 
     if (!list.length) {
-      rail.innerHTML = `<div class="rail-empty">No questions match these filters.</div>` +
+      const emptyMsg = state.filters.starredOnly
+        ? 'No starred questions in this class yet.'
+        : 'No questions match these filters.';
+      rail.innerHTML = `<div class="rail-empty">${emptyMsg}</div>` +
         (hiddenArchived > 0
           ? `<button type="button" class="rail-archive-hint" id="rail-show-archived-btn">📦 ${hiddenArchived} archived secondary ${hiddenArchived === 1 ? 'question matches' : 'questions match'} — Click to show</button>`
           : '');
@@ -601,6 +621,7 @@
       }
       const active = q.id === state.activeQuestionId;
       const solved = isSolved(state.classSlug, q.id);
+      const starred = isStarred(state.classSlug, q.id);
       const isDaily = q.id === dailyId;
       const fmt = getQuestionFormatBadge(q);
       const subParts = [
@@ -612,7 +633,10 @@
         <button type="button" class="rail-item ${active ? 'active' : ''} ${q.archived ? 'is-archived' : ''}" data-qid="${M.escapeHtml(q.id)}">
           <span class="rail-check ${solved ? 'solved' : ''}">${solved ? '✓' : ''}</span>
           <span class="rail-meta">
-            <span class="rail-title">${M.escapeHtml(q.label)}</span>
+            <span class="rail-title-row">
+              <span class="rail-title">${M.escapeHtml(q.label)}</span>
+              ${starred ? `<span class="rail-star" title="Starred question">${I ? I.svg('star', 'ib-icon-xs') : '★'}</span>` : ''}
+            </span>
             <span class="rail-sub">
               <span>${M.escapeHtml(subParts.join(' · '))}</span>
               ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty)}</span>` : ''}
@@ -1648,12 +1672,19 @@
   function updateBottomBar(activeQ, list) {
     const prevBtn = document.getElementById('btn-prev');
     const nextBtn = document.getElementById('btn-next');
+    const starBtn = document.getElementById('btn-toggle-star');
     const solveBtn = document.getElementById('btn-toggle-solved');
     const counter = document.getElementById('q-counter');
 
     if (!activeQ || !list.length) {
       prevBtn.disabled = true;
       nextBtn.disabled = true;
+      if (starBtn) {
+        starBtn.disabled = true;
+        starBtn.classList.remove('is-starred');
+        starBtn.setAttribute('aria-pressed', 'false');
+        starBtn.innerHTML = `${I ? I.svg('star', 'ib-icon-sm') : '★'} <span class="btn-label">Star</span>`;
+      }
       solveBtn.disabled = true;
       counter.textContent = '0 / 0';
       return;
@@ -1664,6 +1695,15 @@
     nextBtn.disabled = idx < 0 || idx >= list.length - 1;
     const phone = isPhoneUi();
     counter.textContent = phone ? `${idx + 1}/${list.length}` : `Question ${idx + 1} / ${list.length}`;
+
+    if (starBtn) {
+      const starred = isStarred(state.classSlug, activeQ.id);
+      starBtn.disabled = false;
+      starBtn.classList.toggle('is-starred', starred);
+      starBtn.setAttribute('aria-pressed', starred ? 'true' : 'false');
+      starBtn.title = starred ? 'Remove from Starred Questions' : 'Add to Starred Questions';
+      starBtn.innerHTML = `${I ? I.svg('star', 'ib-icon-sm') : '★'} <span class="btn-label">${starred ? 'Starred' : 'Star'}</span>`;
+    }
 
     const solved = isSolved(state.classSlug, activeQ.id);
     solveBtn.disabled = false;
@@ -1679,6 +1719,34 @@
     updateUrl();
     renderRail();
     renderStage();
+  }
+
+  async function toggleStarred() {
+    const q = state.questions.find((x) => x.id === state.activeQuestionId);
+    if (!q) return;
+    const currentlyStarred = isStarred(state.classSlug, q.id);
+    const nextStarred = !currentlyStarred;
+
+    const res = await fetch('/api/progress/star', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        classSlug: state.classSlug,
+        questionId: q.id,
+        starred: nextStarred,
+        date: state.today
+      })
+    });
+    if (res.ok) {
+      state.progress = await res.json();
+      const filtered = getFilteredQuestions();
+      if (state.filters.starredOnly && !nextStarred && !filtered.some((x) => x.id === state.activeQuestionId)) {
+        state.activeQuestionId = filtered.length ? filtered[0].id : '';
+        updateUrl();
+      }
+      renderRail();
+      renderStage();
+    }
   }
 
   async function toggleSolved() {
@@ -2043,7 +2111,8 @@
     initialPaper = 'all',
     initialSection = '',
     initialTag = '',
-    initialThemes = []
+    initialThemes = [],
+    initialStarred = false
   ) {
     if (slug === 'math-aa') slug = 'math-aa-hl';
     state.classSlug = slug;
@@ -2125,6 +2194,7 @@
     state.filters.tag = initialTag || '';
     state.filters.difficulty = 'all';
     state.filters.status = 'all';
+    state.filters.starredOnly = Boolean(initialStarred);
     state.filters.search = '';
     state.filters.showArchived = Boolean(targetInitialQ && targetInitialQ.archived);
     renderTypeFilterPills();
@@ -2310,6 +2380,23 @@
       }
     });
 
+    const starBtn = document.getElementById('btn-toggle-star');
+    if (starBtn) starBtn.addEventListener('click', toggleStarred);
+    const starFilterBtn = document.getElementById('btn-filter-starred');
+    if (starFilterBtn) {
+      starFilterBtn.addEventListener('click', () => {
+        state.filters.starredOnly = !state.filters.starredOnly;
+        const filtered = getFilteredQuestions();
+        if (filtered.length && !filtered.some((q) => q.id === state.activeQuestionId)) {
+          state.activeQuestionId = filtered[0].id;
+        } else if (!filtered.length) {
+          state.activeQuestionId = '';
+        }
+        updateUrl();
+        renderRail();
+        renderStage();
+      });
+    }
     document.getElementById('btn-toggle-solved').addEventListener('click', toggleSolved);
     document.getElementById('btn-random-top').addEventListener('click', openRandomQuestion);
 
@@ -2388,6 +2475,7 @@
     const paper = (params.get('paper') || 'all').toLowerCase();
     const section = (params.get('section') || '').toLowerCase();
     const tag = params.get('tag') || '';
+    const initialStarred = params.get('starred') === '1' || params.get('starred') === 'true';
     state.mode = params.get('mode') || 'bank';
     state.dailyDate = params.get('date') || (state.mode === 'daily' ? state.today : '');
 
@@ -2403,7 +2491,7 @@
       }
     }
 
-    await loadClass(slug, qid, initialTopics, qtype, paper, section, tag, initialThemes);
+    await loadClass(slug, qid, initialTopics, qtype, paper, section, tag, initialThemes, initialStarred);
   }
 
   init();

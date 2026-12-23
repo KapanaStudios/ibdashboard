@@ -677,6 +677,32 @@
       color: var(--text);
       background: var(--surface-alt);
     }
+    .open-starred-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      padding: 8px 11px;
+      border-radius: var(--radius-ctrl);
+      transition: all 0.14s ease;
+    }
+    .open-starred-btn:hover,
+    .open-starred-btn.has-starred {
+      border-color: var(--warn);
+      color: var(--warn);
+      background: var(--warn-bg);
+    }
+    .open-starred-btn.has-starred svg polygon {
+      fill: currentColor;
+    }
 
     /* Quick-Jump Lessons */
     .quick-section[hidden] { display: none; }
@@ -905,7 +931,8 @@
       transform: none;
     }
     html[data-ui="phone"] .open-class-btn,
-    html[data-ui="phone"] .open-pp-btn {
+    html[data-ui="phone"] .open-pp-btn,
+    html[data-ui="phone"] .open-starred-btn {
       min-height: 42px;
     }
   </style>
@@ -1399,6 +1426,7 @@
                 <div class="cls-actions">
                   <a class="open-class-btn" href="${esc(cls.homeUrl)}">Open Class ${I.svg('arrow-right', 'ib-icon-sm')}</a>
                   ${cls.pastPapersUrl ? `<a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">Bank</a>` : ''}
+                  ${cls.starredPapersUrl ? `<a class="open-starred-btn ${cls.starredPastPaperCount ? 'has-starred' : ''}" href="${esc(cls.starredPapersUrl)}" title="Starred Questions">${I.svg('star', 'ib-icon-sm')} ${cls.starredPastPaperCount || 0}</a>` : ''}
                 </div>
               </article>
             `;
