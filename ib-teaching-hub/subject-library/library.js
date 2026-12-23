@@ -31,7 +31,7 @@ window.SubjectLibrary = (() => {
   if (!starredButton && randomButton && randomButton.parentElement) {
     starredButton = document.createElement('a');
     starredButton.id = 'btn-starred-all';
-    starredButton.className = 'btn';
+    starredButton.className = 'btn-action btn-starred';
     starredButton.href = `/past-papers/?class=${encodeURIComponent(slug)}&starred=1`;
     starredButton.innerHTML = `${I ? I.svg('star', 'ib-icon-sm') : '★'} Starred Questions`;
     randomButton.parentElement.insertBefore(starredButton, randomButton.nextSibling);
@@ -99,6 +99,7 @@ window.SubjectLibrary = (() => {
         : 'No practice questions available yet.';
       randomButton.disabled = !pastPaperCount;
       if (starredButton) {
+        starredButton.classList.toggle('has-starred', starredPastPaperCount > 0);
         starredButton.innerHTML = `${I ? I.svg('star', 'ib-icon-sm') : '★'} Starred Questions (${starredPastPaperCount})`;
       }
       const topics = new Map(subject.topics.map((topic) => [topic.topicCode, topic]));
