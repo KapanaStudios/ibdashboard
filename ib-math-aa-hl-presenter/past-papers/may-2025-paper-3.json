@@ -229,11 +229,11 @@
           "steps": [
             {
               "label": "Equal: 2|-2| = 2|2| = 4",
-              "explanation": "Statement **C** ($k_{\\max}$ of $p$ = $k_{\\max}$ of $q$) is true because $2|-2| = 4 = 2|2|$.",
+              "explanation": "$k_{\\max}(p) = k_{\\max}(q)$ because $2|-2| = 4 = 2|2|$.",
               "markTag": "[2 marks]"
             }
           ],
-          "markscheme": ["C ($k_{\\max}$ of $p = k_{\\max}$ of $q$) since $2|-2| = 2|2| = 4$; [A1R1]"]
+          "markscheme": ["$k_{\\max}(p) = k_{\\max}(q)$ since $2|-2| = 2|2| = 4$; [A1R1]"]
         },
         {
           "part": "(c)",
@@ -417,7 +417,8 @@
         {
           "part": "(e)",
           "commandTerm": "Show that",
-          "prompt": "For $x\\frac{dv}{dx} = \\frac{1 - v^2}{v}$, show that $\\int \\frac{1}{1 - v^2}\\, dv = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ ($A > 0$) using partial fractions.",
+          "context": "Consider the homogeneous differential equation $x^2 - y^2 = x^2\\frac{dy}{dx} - xy$ ($x \\neq 0$). Using the substitution $y = vx$, it reduces to $x\\frac{dv}{dx} = 1 - v^2$.",
+          "prompt": "For $x\\frac{dv}{dx} = 1 - v^2$, show that $\\int \\frac{1}{1 - v^2}\\, dv = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ ($A > 0$, arising from the constant of integration) using partial fractions.",
           "marks": 5,
           "steps": [
             {
@@ -432,7 +433,7 @@
         {
           "part": "(f)",
           "commandTerm": "Show that",
-          "prompt": "Hence, show that a solution to the original ODE $x^2 - y^2 = \\dots$ may be expressed as $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$?",
+          "prompt": "Hence, show that a solution to the original differential equation $x^2 - y^2 = x^2\\frac{dy}{dx} - xy$ may be expressed as $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$.",
           "marks": 5,
           "steps": [
             {
@@ -471,19 +472,19 @@
       "totalMarks": 27,
       "source": "IB Math AA HL Paper 3 — May 2025 TZ2 (Q2)",
       "subtopics": ["vectors", "cross product", "spherical geometry", "bearings"],
-      "context": "Compare distances and bearings between Bogotá, Moscow, and Nairobi on a flat surface versus a spherical Earth of radius $6000\\text{ km}$ (coordinates in thousands of km).",
+      "context": "Compare distances and bearings between Bogotá, Moscow, and Nairobi on a flat surface versus a spherical Earth model.\n\n- **Flat-surface model**: Moscow is $6000\\text{ km}$ due north of Nairobi, and Bogotá is $12\\,500\\text{ km}$ due west of Nairobi (with a right angle at Nairobi).\n- **Spherical Earth model**: Earth is modelled as a sphere of radius $6000\\text{ km}$ centred at origin $O(0,0,0)$, with coordinates measured in thousands of km (so the radius is $r = 6$). The North Pole is $P(0,0,6)$ on the positive $z$-axis, and Nairobi is $N(0,6,0)$ on the equator along the positive $y$-axis.",
       "media": [
         {
           "type": "image",
           "src": "past-papers/assets/may-2025-paper-3/tz2-q2-flat.png",
-          "alt": "Flat surface model of Nairobi, Moscow, and Bogota",
-          "caption": "Flat-surface triangle of Nairobi, Moscow (6000 km N), and Bogotá (12,500 km W)."
+          "alt": "Flat surface right-angled triangle with Nairobi at the right angle, Moscow 6000 km due north, and Bogotá 12,500 km due west",
+          "caption": "Flat-surface model of Nairobi, Moscow ($6000\\text{ km}$ N), and Bogotá ($12\\,500\\text{ km}$ W)."
         },
         {
           "type": "image",
-          "src": "past-papers/assets/may-2025-paper-3/tz2-q2-sphere3.png",
-          "alt": "Spherical coordinate system with North Pole P, Nairobi N, and Moscow M",
-          "caption": "Spherical Earth model with origin O at Earth's centre."
+          "src": "past-papers/assets/may-2025-paper-3/tz2-q2-sphere-overview.svg",
+          "alt": "Spherical Earth model centred at O with axes x, y, z, North Pole P(0,0,6), Nairobi N(0,6,0), point A(6,0,0), Moscow M on the yz-meridian with arc MN = 6, and Bogotá B on the equator 120 degrees west of N",
+          "caption": "Spherical Earth model ($r = 6$, coordinates in thousands of km) showing $O$, $P$, $N$, $A$, $M$, and $B$."
         }
       ],
       "parts": [
@@ -534,6 +535,15 @@
         {
           "part": "(c)",
           "commandTerm": "Show that",
+          "context": "Point $A(6,0,0)$ lies on the equator along the positive $x$-axis, forming spherical triangle $PNA$ on the sphere. The angle at a vertex $V$ of a spherical triangle between great-circle arcs $VU$ and $VW$ equals the angle between the planes $OVU$ and $OVW$ (i.e. the angle between their normal vectors $\\mathbf{v} \\times \\mathbf{u}$ and $\\mathbf{v} \\times \\mathbf{w}$).",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2025-paper-3/tz2-q2-sphere-pna.svg",
+              "alt": "Spherical triangle PNA with vertices P(0,0,6), N(0,6,0), and A(6,0,0) and shaded planes OAP and OAN meeting along OA",
+              "caption": "Spherical triangle $PNA$ showing planes $OAP$ and $OAN$ meeting along $OA$."
+            }
+          ],
           "prompt": "For $\\mathbf{a} = (6,0,0)^T$: (i) find $\\mathbf{a} \\times \\mathbf{p}$; (ii) show that the angle at vertex $A$ in spherical triangle $PNA$ is $90^\\circ$.",
           "marks": 5,
           "steps": [
@@ -548,6 +558,7 @@
         {
           "part": "(d)",
           "commandTerm": "Show that",
+          "context": "Moscow $M$ lies due north of Nairobi $N$ on the meridian in the $yz$-plane at angle $\\theta = \\widehat{NOM}$ above the equator, with great-circle arc $MN = 6000\\text{ km}$ ($6$ thousand km).",
           "prompt": "Moscow $M$ has $\\mathbf{m} = (0, 6\\cos\\theta, 6\\sin\\theta)^T$ and arc $MN = 6000\\text{ km}$. Show that $\\theta = 57.3^\\circ$ (3 s.f.).",
           "marks": 2,
           "steps": [
@@ -562,6 +573,15 @@
         {
           "part": "(e)",
           "commandTerm": "Find",
+          "context": "Bogotá $B$ lies on the equator $120^\\circ$ west of Nairobi $N$. The shortest distance between two points on a sphere is along the minor great-circle arc connecting them.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2025-paper-3/tz2-q2-sphere-moscow-bogota.svg",
+              "alt": "Spherical triangle PBM showing great-circle arc BM from Bogotá to Moscow, due-north meridian BP, arc MN = 6, central angle theta, and equatorial angle 120 degrees between ON and OB",
+              "caption": "Spherical triangle $PBM$ showing the shortest great-circle arc $BM$ and meridian $BP$."
+            }
+          ],
           "prompt": "Bogotá $B$ has $\\mathbf{b} = (-6\\sin 120^\\circ, 6\\cos 120^\\circ, 0)^T$. Find the shortest distance from Bogotá to Moscow on the sphere.",
           "marks": 5,
           "steps": [
@@ -577,12 +597,13 @@
         {
           "part": "(f)",
           "commandTerm": "Find",
+          "context": "The spherical bearing of Moscow $M$ from Bogotá $B$ is the angle at vertex $B$ of spherical triangle $PBM$ (measured clockwise from due north along meridian $BP$ to great-circle arc $BM$, i.e. the angle between planes $OBP$ and $OBM$).",
           "prompt": "Given $\\mathbf{b} \\times \\mathbf{p} = (36\\cos 120^\\circ, 36\\sin 120^\\circ, 0)^T$, find the spherical bearing from Bogotá to Moscow.",
           "marks": 6,
           "steps": [
             {
               "label": "Compute angle between b × m and b × p",
-              "explanation": "Find $\\mathbf{b} \\times \\mathbf{m} \\approx (-15.146, -26.234, 16.845)^T$ and take dot product with $\\mathbf{b} \\times \\mathbf{p}$:",
+              "explanation": "Find $\\mathbf{b} \\times \\mathbf{m} \\approx (-15.146, 26.234, -16.845)^T$ and take dot product with $\\mathbf{b} \\times \\mathbf{p} = (-18, 31.177, 0)^T$:",
               "math": "\\cos\\theta = \\frac{1090.54\\dots}{34.6614 \\times 36} \\implies \\text{Bearing} \\approx 029.1^\\circ",
               "markTag": "[6 marks]"
             }
