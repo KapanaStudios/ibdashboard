@@ -1270,7 +1270,9 @@
 
         const isOpen = forceOpen || state.bookletOpenSections.has(sec.id) || Boolean(sec.defaultOpen);
         const noteHtml = sec.note ? `<div class="booklet-sec-note">${M.formatRichText(sec.note)}</div>` : '';
-        const svgHtml = sec.svg ? `<div class="booklet-svg-wrap">${sec.svg}</div>` : '';
+        const svgHtml = sec.svg
+          ? `<div class="booklet-svg-wrap" role="button" tabindex="0" data-booklet-zoom="${M.escapeHtml(sec.title)}" title="Click to enlarge diagram" aria-label="Enlarge ${M.escapeHtml(sec.title)}">${sec.svg}</div>`
+          : '';
 
         let contentHtml = '';
         if (sec.display === 'table' && sec.columns) {
@@ -1344,6 +1346,25 @@
     });
     bodyEl.querySelectorAll('[data-pt-pin]').forEach((btn) => {
       btn.addEventListener('click', () => togglePinFormula(state.activeQuestionId, btn.dataset.ptPin));
+    });
+    bodyEl.querySelectorAll('[data-booklet-zoom]').forEach((wrap) => {
+      const openZoom = () => {
+        const lb = document.getElementById('lightbox');
+        const content = document.getElementById('lightbox-content');
+        const caption = document.getElementById('lightbox-caption');
+        if (!lb || !content || !caption) return;
+        content.innerHTML = wrap.innerHTML;
+        caption.textContent = wrap.dataset.bookletZoom || '';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      };
+      wrap.addEventListener('click', openZoom);
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openZoom();
+        }
+      });
     });
     bodyEl.querySelectorAll('.booklet-section[data-sec-id]').forEach((det) => {
       det.addEventListener('toggle', () => {
@@ -2612,7 +2633,10 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeLb();
+        if (lb.classList.contains('open')) {
+          closeLb();
+          return;
+        }
         setTopicPickerOpen(false);
         setBookletOpen(false);
         setMobileRailOpen(false);
