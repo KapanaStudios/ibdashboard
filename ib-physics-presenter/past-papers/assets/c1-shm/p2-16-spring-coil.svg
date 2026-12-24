@@ -1,33 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 190" width="395" height="190">
   <style>
-    .ink { stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; }
+    .ink { stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .dim { stroke: currentColor; fill: none; stroke-width: 1.0; stroke-opacity: 0.7; }
     .box { stroke: currentColor; fill: currentColor; fill-opacity: 0.15; stroke-width: 1.5; }
-    .dash { stroke: currentColor; stroke-dasharray: 3,3; stroke-width: 1.1; }
+    .dash { stroke: currentColor; stroke-dasharray: 3,3; stroke-width: 1.1; stroke-opacity: 0.85; }
     .txt { fill: currentColor; font-family: system-ui, -apple-system, sans-serif; font-size: 11px; }
   </style>
   <!-- A -->
-  <text x="50" y="18" class="txt" font-weight="bold">A.</text>
-  <line x1="70" y1="20" x2="120" y2="20" class="ink"/>
-  <path d="M95,20 L95,30 L88,34 L102,38 L88,42 L102,46 L88,50 L102,54 L95,58 L95,68" class="ink"/>
-  <rect x="87" y="68" width="16" height="26" class="box"/>
-  <line x1="65" y1="94" x2="105" y2="94" class="dash"/>
-  <text x="45" y="97" class="txt" font-style="italic">y = 0</text>
-  <text x="60" y="84" class="txt">5 cm</text>
-  <text x="60" y="125" class="txt">10 cm</text>
-  <text x="60" y="160" class="txt">5 cm</text>
-  <ellipse cx="95" cy="148" rx="16" ry="4" class="ink"/>
-  <ellipse cx="95" cy="154" rx="16" ry="4" class="ink"/>
-  <ellipse cx="95" cy="160" rx="16" ry="4" class="ink"/>
-  <text x="118" y="84" class="txt">magnet</text>
-  <text x="118" y="156" class="txt">coil</text>
+  <text x="46" y="18" class="txt" font-weight="bold">A.</text>
+  <line x1="80" y1="22" x2="130" y2="22" class="ink"/>
+  <path d="M 105.0,22.0 L 105.0,28.0 L 98.0,30.0 L 112.0,34.0 L 98.0,38.0 L 112.0,42.0 L 98.0,46.0 L 112.0,50.0 L 98.0,54.0 L 112.0,58.0 L 105.0,60.0 L 105.0,66.0" class="ink"/>
+  <!-- Magnet: 5 cm = 24 px (y=66..90) -->
+  <rect x="97" y="66" width="16" height="24" class="box"/>
+  <!-- y = 0 reference line at bottom of magnet (y=90) -->
+  <line x1="80" y1="90" x2="128" y2="90" class="dash"/>
+  <!-- Dimension bars on left (x=68), ticks at 66, 90, 138, 162 -->
+  <line x1="64" y1="66" x2="76" y2="66" class="dim"/>
+  <line x1="64" y1="90" x2="76" y2="90" class="dim"/>
+  <line x1="64" y1="138" x2="76" y2="138" class="dim"/>
+  <line x1="64" y1="162" x2="76" y2="162" class="dim"/>
+  <line x1="68" y1="66" x2="68" y2="162" class="dim"/>
+  <text x="59" y="82" class="txt" text-anchor="end">5 cm</text>
+  <text x="59" y="118" class="txt" text-anchor="end">10 cm</text>
+  <text x="59" y="154" class="txt" text-anchor="end">5 cm</text>
+  <!-- Coil: 5 cm = 24 px (y=138..162; ellipses ry=4 at cy=142,150,158) -->
+  <ellipse cx="105" cy="142" rx="16" ry="4" class="ink"/>
+  <ellipse cx="105" cy="150" rx="16" ry="4" class="ink"/>
+  <ellipse cx="105" cy="158" rx="16" ry="4" class="ink"/>
+  <text x="133" y="81" class="txt">magnet</text>
+  <text x="133" y="94" class="txt" font-style="italic">y = 0</text>
+  <text x="133" y="154" class="txt">coil</text>
 
   <!-- B -->
-  <text x="220" y="18" class="txt" font-weight="bold">B.</text>
-  <line x1="240" y1="20" x2="290" y2="20" class="ink"/>
-  <path d="M265,20 L265,142" class="dash"/>
-  <rect x="257" y="142" width="16" height="26" class="box"/>
-  <ellipse cx="265" cy="148" rx="16" ry="4" class="ink"/>
-  <ellipse cx="265" cy="154" rx="16" ry="4" class="ink"/>
-  <ellipse cx="265" cy="160" rx="16" ry="4" class="ink"/>
-  <text x="288" y="156" class="txt">coil + magnet</text>
+  <text x="216" y="18" class="txt" font-weight="bold">B.</text>
+  <line x1="250" y1="22" x2="300" y2="22" class="ink"/>
+  <path d="M 275.0,22.0 L 275.0,32.0 L 268.0,38.0 L 282.0,50.0 L 268.0,62.0 L 282.0,74.0 L 268.0,86.0 L 282.0,98.0 L 268.0,110.0 L 282.0,122.0 L 275.0,128.0 L 275.0,138.0" class="ink"/>
+  <!-- Magnet just fits inside coil: y=138..162 -->
+  <rect x="267" y="138" width="16" height="24" class="box"/>
+  <ellipse cx="275" cy="142" rx="16" ry="4" class="ink"/>
+  <ellipse cx="275" cy="150" rx="16" ry="4" class="ink"/>
+  <ellipse cx="275" cy="158" rx="16" ry="4" class="ink"/>
+  <text x="300" y="154" class="txt">coil + magnet</text>
 </svg>

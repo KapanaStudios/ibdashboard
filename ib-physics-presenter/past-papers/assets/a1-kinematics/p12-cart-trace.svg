@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Dynamics cart on 8.0 degree ramp with oscillating pen and 3-cycle trace from M to N covering 14.0 cm">
   <style>
     .line { stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .grid { stroke: currentColor; stroke-opacity: 0.16; stroke-width: 1; }
     .grid-m { stroke: currentColor; stroke-opacity: 0.34; stroke-width: 1.2; }
-    .trace { stroke: #2563eb; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .trace { stroke: #2563eb; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
     .sub { fill: currentColor; opacity: 0.78; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; }
   </style>
@@ -12,18 +11,18 @@
   <line class="line" x1="34" y1="220" x2="278" y2="220" />
   <line class="line" x1="42" y1="184" x2="272" y2="220" />
   <text class="lbl" x="96" y="213">8.0°</text>
-  <!-- Cart on ramp -->
-  <g transform="translate(106,158) rotate(8.9)">
+  <!-- Cart seated tangentially on ramp (wheel r=10, bottom flush at ramp surface) -->
+  <g transform="translate(110.80,150.23) rotate(8.90)">
     <rect class="line" x="0" y="0" width="112" height="30" />
     <circle class="line" cx="22" cy="34" r="10" />
     <circle class="line" cx="90" cy="34" r="10" />
   </g>
-  <!-- Support + metal strip + pen -->
-  <line class="line" x1="56" y1="186" x2="66" y2="96" />
-  <line class="line" x1="64" y1="118" x2="188" y2="138" style="stroke:#059669;stroke-width:2.6;" />
-  <line class="line" x1="184" y1="138" x2="181" y2="168" />
-  <text class="sub" x="112" y="108" style="fill:#059669;">oscillating metal strip</text>
-  <text class="sub" x="196" y="144">pen (f = 6.3 Hz)</text>
+  <!-- Support + oscillating metal strip + pen nib touching top of cart -->
+  <line class="line" x1="54.0" y1="185.9" x2="64.0" y2="103.9" />
+  <line class="line" x1="61.2" y1="126.8" x2="185.9" y2="135.4" style="stroke:#059669;stroke-width:2.6;" />
+  <line class="line" x1="181.9" y1="135.4" x2="181.9" y2="161.4" />
+  <text class="sub" x="122" y="102" style="fill:#059669;">oscillating metal strip</text>
+  <text class="sub" x="195.9" y="139.4">pen (f = 6.3 Hz)</text>
   <text class="sub" x="160" y="252" text-anchor="middle">dynamics cart accelerating</text>
 
   <!-- Right: Paper trace M to N (14.0 cm = 7 blocks of 2.0 cm, each block 36px -> 252px tall) -->
@@ -37,9 +36,8 @@
   <!-- 2.0 cm scale bar (1 block = 36px) -->
   <polyline class="line" points="368,186 360,186 360,222 368,222" />
   <text class="lbl" x="352" y="209" text-anchor="end">2.0 cm</text>
-  <!-- 3 full oscillations from M (bottom right, y=294, s=0) to N (top right, y=42, s=14.0 cm): s(t) proportional to t^2 -->
-  <!-- Cycle 1 (0..1T): s = 14/9 = 1.56 cm (28px -> y=266); Cycle 2 (1T..2T): s = 4*14/9 = 6.22 cm (112px -> y=182); Cycle 3 (2T..3T): s = 14 cm (y=42) -->
-  <path class="trace" d="M 518 294 C 440 294, 392 290, 392 287 C 392 281, 518 274, 518 266 C 518 254, 392 240, 392 224 C 392 206, 518 198, 518 182 C 518 158, 392 142, 392 114 C 392 84, 518 68, 518 42" />
+  <!-- Exact s(t) proportional to t^2 sinusoidal trace: x(u) = 455 + 63 cos(2πu), y(u) = 294 - 252(u/3)^2 -->
+  <path class="trace" d="M 518.0,294.0 L 517.7,294.0 L 516.6,294.0 L 514.9,293.9 L 512.6,293.9 L 509.6,293.8 L 506.0,293.7 L 501.8,293.6 L 497.2,293.5 L 492.0,293.4 L 486.5,293.2 L 480.6,293.1 L 474.5,292.9 L 468.1,292.7 L 461.6,292.5 L 455.0,292.2 L 448.4,292.0 L 441.9,291.8 L 435.5,291.5 L 429.4,291.2 L 423.5,290.9 L 418.0,290.6 L 412.8,290.2 L 408.2,289.9 L 404.0,289.5 L 400.4,289.1 L 397.4,288.7 L 395.1,288.3 L 393.4,287.9 L 392.3,287.5 L 392.0,287.0 L 392.3,286.5 L 393.4,286.0 L 395.1,285.5 L 397.4,285.0 L 400.4,284.5 L 404.0,283.9 L 408.2,283.4 L 412.8,282.8 L 418.0,282.2 L 423.5,281.6 L 429.4,280.9 L 435.5,280.3 L 441.9,279.6 L 448.4,278.9 L 455.0,278.2 L 461.6,277.5 L 468.1,276.8 L 474.5,276.1 L 480.6,275.3 L 486.5,274.6 L 492.0,273.8 L 497.2,273.0 L 501.8,272.2 L 506.0,271.3 L 509.6,270.5 L 512.6,269.6 L 514.9,268.7 L 516.6,267.8 L 517.7,266.9 L 518.0,266.0 L 517.7,265.1 L 516.6,264.1 L 514.9,263.1 L 512.6,262.1 L 509.6,261.1 L 506.0,260.1 L 501.8,259.1 L 497.2,258.0 L 492.0,257.0 L 486.5,255.9 L 480.6,254.8 L 474.5,253.7 L 468.1,252.6 L 461.6,251.4 L 455.0,250.2 L 448.4,249.1 L 441.9,247.9 L 435.5,246.7 L 429.4,245.5 L 423.5,244.2 L 418.0,243.0 L 412.8,241.7 L 408.2,240.4 L 404.0,239.1 L 400.4,237.8 L 397.4,236.5 L 395.1,235.1 L 393.4,233.8 L 392.3,232.4 L 392.0,231.0 L 392.3,229.6 L 393.4,228.2 L 395.1,226.7 L 397.4,225.3 L 400.4,223.8 L 404.0,222.3 L 408.2,220.8 L 412.8,219.3 L 418.0,217.8 L 423.5,216.2 L 429.4,214.7 L 435.5,213.1 L 441.9,211.5 L 448.4,209.9 L 455.0,208.2 L 461.6,206.6 L 468.1,205.0 L 474.5,203.3 L 480.6,201.6 L 486.5,199.9 L 492.0,198.2 L 497.2,196.4 L 501.8,194.7 L 506.0,192.9 L 509.6,191.1 L 512.6,189.3 L 514.9,187.5 L 516.6,185.7 L 517.7,183.9 L 518.0,182.0 L 517.7,180.1 L 516.6,178.2 L 514.9,176.3 L 512.6,174.4 L 509.6,172.5 L 506.0,170.5 L 501.8,168.6 L 497.2,166.6 L 492.0,164.6 L 486.5,162.6 L 480.6,160.5 L 474.5,158.5 L 468.1,156.4 L 461.6,154.3 L 455.0,152.2 L 448.4,150.1 L 441.9,148.0 L 435.5,145.9 L 429.4,143.7 L 423.5,141.6 L 418.0,139.4 L 412.8,137.2 L 408.2,135.0 L 404.0,132.7 L 400.4,130.5 L 397.4,128.2 L 395.1,125.9 L 393.4,123.6 L 392.3,121.3 L 392.0,119.0 L 392.3,116.7 L 393.4,114.3 L 395.1,111.9 L 397.4,109.5 L 400.4,107.1 L 404.0,104.7 L 408.2,102.3 L 412.8,99.8 L 418.0,97.4 L 423.5,94.9 L 429.4,92.4 L 435.5,89.9 L 441.9,87.4 L 448.4,84.8 L 455.0,82.3 L 461.6,79.7 L 468.1,77.1 L 474.5,74.5 L 480.6,71.9 L 486.5,69.2 L 492.0,66.6 L 497.2,63.9 L 501.8,61.2 L 506.0,58.5 L 509.6,55.8 L 512.6,53.1 L 514.9,50.3 L 516.6,47.6 L 517.7,44.8 L 518.0,42.0" />
   <circle cx="518" cy="294" r="4" fill="#dc2626" /><text class="lbl" x="536" y="298" style="fill:#dc2626;">M</text>
   <circle cx="518" cy="42" r="4" fill="#dc2626" /><text class="lbl" x="536" y="46" style="fill:#dc2626;">N</text>
   <text class="sub" x="455" y="312" text-anchor="middle">3 full oscillations · total length = 14.0 cm</text>

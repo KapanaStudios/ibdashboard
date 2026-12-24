@@ -1,61 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" role="img" aria-label="Four P-V diagrams A, B, C, and D showing three-stage thermodynamic cycles">
   <style>
     .axis { stroke: currentColor; stroke-width: 1.8; fill: none; }
-    .curve { stroke: #2563eb; stroke-width: 2.4; fill: none; }
+    .curve { stroke: #2563eb; stroke-width: 2.4; fill: none; stroke-linejoin: round; stroke-linecap: round; }
     .arrow { fill: #2563eb; }
     .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
     .panel-lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 700; }
   </style>
-  <!-- Panel A (top-left): clockwise -->
+  <!-- Panel A (top-left): clockwise hyperbolic cycle (distractor) -->
   <g transform="translate(20, 15)">
     <text class="panel-lbl" x="10" y="20">A.</text>
     <polyline class="axis" points="55,20 55,180 265,180" />
     <text class="lbl" x="38" y="30">P</text>
     <text class="lbl" x="255" y="198">V</text>
-    <path class="curve" d="M 95,45 Q 150,110 235,145" />
-    <line class="curve" x1="235" y1="145" x2="235" y2="165" />
-    <path class="curve" d="M 235,165 Q 150,138 95,45" />
-    <polygon class="arrow" points="168,108 158,101 161,112" />
-    <polygon class="arrow" points="155,126 165,131 162,121" />
+    <!-- Upper curve (isotherm, shallower): left to right (down-right) -->
+    <path class="curve" d="M 95,45 Q 155,92 235,108" />
+    <!-- Right vertical: top to bottom (isovolumetric cooling) -->
+    <line class="curve" x1="235" y1="108" x2="235" y2="152" />
+    <!-- Lower curve (adiabat, steeper): right to left (up-left) -->
+    <path class="curve" d="M 235,152 Q 140,122 95,45" />
+    <polygon class="arrow" points="165.5,86.7 153.5,86.6 157.5,77.8" />
+    <polygon class="arrow" points="235.0,135.8 230.4,125.3 239.6,125.3" />
+    <polygon class="arrow" points="147.7,106.6 159.3,109.4 153.5,117.1" />
   </g>
-  <!-- Panel B (top-right): anti-clockwise (isothermal compression up-left, adiabatic expansion down-right, isovolumetric heating up on right) -->
+  <!-- Panel B (top-right): anti-clockwise hyperbolic cycle (CORRECT: isothermal compression, adiabatic expansion, isovolumetric heating) -->
   <g transform="translate(330, 15)">
     <text class="panel-lbl" x="10" y="20">B.</text>
     <polyline class="axis" points="55,20 55,180 265,180" />
     <text class="lbl" x="38" y="30">P</text>
     <text class="lbl" x="255" y="198">V</text>
-    <!-- Top curve: adiabatic expansion (steeper, left to right) -->
-    <path class="curve" d="M 95,45 Q 145,115 235,148" />
-    <!-- Bottom curve: isothermal compression (shallower, right to left) -->
-    <path class="curve" d="M 235,110 Q 155,95 95,45" />
-    <!-- Right vertical: isovolumetric heating (bottom to top) -->
-    <line class="curve" x1="235" y1="148" x2="235" y2="110" />
-    <polygon class="arrow" points="165,114 155,107 158,118" />
-    <polygon class="arrow" points="235,123 230,133 240,133" />
-    <polygon class="arrow" points="156,86 167,85 163,95" />
+    <!-- Upper curve (isotherm, shallower): right to left (isothermal compression, up-left) -->
+    <path class="curve" d="M 235,108 Q 155,92 95,45" />
+    <!-- Lower curve (adiabat, steeper): left to right (adiabatic expansion, down-right) -->
+    <path class="curve" d="M 95,45 Q 140,122 235,152" />
+    <!-- Right vertical: bottom to top (isovolumetric heating) -->
+    <line class="curve" x1="235" y1="152" x2="235" y2="108" />
+    <polygon class="arrow" points="154.5,81.8 166.5,81.9 162.5,90.7" />
+    <polygon class="arrow" points="157.3,113.9 145.7,111.1 151.5,103.4" />
+    <polygon class="arrow" points="235.0,124.2 239.6,134.7 230.4,134.7" />
   </g>
-  <!-- Panel C (bottom-left): upward curves clockwise -->
+  <!-- Panel C (bottom-left): upward-sloping curves, clockwise (distractor) -->
   <g transform="translate(20, 235)">
     <text class="panel-lbl" x="10" y="20">C.</text>
     <polyline class="axis" points="55,20 55,180 265,180" />
     <text class="lbl" x="38" y="30">P</text>
     <text class="lbl" x="255" y="198">V</text>
+    <!-- Upper curve: left to right (up-right) -->
     <path class="curve" d="M 95,145 Q 170,115 235,55" />
+    <!-- Right vertical: top to bottom (down) -->
     <line class="curve" x1="235" y1="55" x2="235" y2="120" />
+    <!-- Lower curve: right to left (down-left) -->
     <path class="curve" d="M 235,120 Q 170,140 95,145" />
-    <polygon class="arrow" points="170,104 160,106 165,115" />
-    <polygon class="arrow" points="160,138 170,133 170,143" />
+    <polygon class="arrow" points="172.6,104.2 165.9,114.2 160.7,106.1" />
+    <polygon class="arrow" points="235.0,93.3 230.4,82.8 239.6,82.8" />
+    <polygon class="arrow" points="161.5,137.3 171.5,130.7 173.2,140.1" />
   </g>
-  <!-- Panel D (bottom-right): upward curves anti-clockwise -->
+  <!-- Panel D (bottom-right): upward-sloping curves, anti-clockwise (distractor) -->
   <g transform="translate(330, 235)">
     <text class="panel-lbl" x="10" y="20">D.</text>
     <polyline class="axis" points="55,20 55,180 265,180" />
     <text class="lbl" x="38" y="30">P</text>
     <text class="lbl" x="255" y="198">V</text>
-    <path class="curve" d="M 95,145 Q 170,115 235,55" />
-    <line class="curve" x1="235" y1="55" x2="235" y2="120" />
-    <path class="curve" d="M 235,120 Q 170,140 95,145" />
-    <polygon class="arrow" points="160,110 170,108 165,99" />
-    <polygon class="arrow" points="172,137 162,132 162,142" />
+    <!-- Upper curve: right to left (down-left) -->
+    <path class="curve" d="M 235,55 Q 170,115 95,145" />
+    <!-- Right vertical: bottom to top (up) -->
+    <line class="curve" x1="235" y1="120" x2="235" y2="55" />
+    <!-- Lower curve: left to right (up-right) -->
+    <path class="curve" d="M 95,145 Q 170,140 235,120" />
+    <polygon class="arrow" points="162.4,110.8 169.1,100.8 174.3,108.9" />
+    <polygon class="arrow" points="235.0,81.7 239.6,92.2 230.4,92.2" />
+    <polygon class="arrow" points="173.5,135.2 163.5,141.8 161.8,132.4" />
   </g>
 </svg>

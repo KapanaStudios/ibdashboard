@@ -2,8 +2,8 @@
   <style>
     .wire { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .plate { stroke: currentColor; stroke-width: 3; fill: none; stroke-linecap: round; }
-    .box { stroke: currentColor; stroke-width: 1.8; fill: none; rx: 4; }
-    .circle { stroke: currentColor; stroke-width: 2; fill: var(--surface, #fff); }
+    .box { stroke: currentColor; stroke-width: 1.8; fill: none; }
+    .circle { stroke: currentColor; stroke-width: 2; fill: none; }
     .lbl { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; }
     .lbl-lg { fill: currentColor; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; font-weight: 500; }
   </style>
@@ -12,12 +12,12 @@
 
   <!-- Cathode & electron emission -->
   <line x1="106" y1="106" x2="106" y2="144" class="plate" />
-  <circle cx="106" cy="125" r="7" class="circle" />
-  <line x1="106" y1="125" x2="148" y2="125" class="wire" />
+  <circle cx="120" cy="125" r="4.5" fill="currentColor" />
+  <line x1="120" y1="125" x2="147.0" y2="125.0" class="wire" />
   <polyline points="140,120 148,125 140,130" class="wire" />
   <text x="155" y="130" class="lbl">photoelectron</text>
 
-  <!-- Curved collector anode -->
+  <!-- Curved collector anode (apex at x=268.5, y=125) -->
   <path d="M 255,95 Q 282,125 255,155" class="wire" />
 
   <!-- Incident photon -->
@@ -25,15 +25,16 @@
   <polyline points="122,118 114,118 116,110" class="wire" />
   <text x="166" y="42" class="lbl">photon, 6 eV</text>
 
-  <!-- Circuit loop -->
+  <!-- Circuit loop (wires split cleanly around ammeter circle r=20) -->
   <polyline points="106,125 46,125 46,242 204,242" class="wire" />
-  <polyline points="270,125 362,125 362,242 220,242" class="wire" />
+  <polyline points="268.5,125 362,125 362,164" class="wire" />
+  <polyline points="362,204 362,242 220,242" class="wire" />
 
   <!-- Ammeter -->
   <circle cx="362" cy="184" r="20" class="circle" />
   <text x="362" y="190" text-anchor="middle" class="lbl-lg">A</text>
 
-  <!-- 2 V Battery (long positive on left, short thick negative on right) -->
+  <!-- 2 V Battery (long positive on left -> cathode, short thick negative on right -> anode) -->
   <line x1="204" y1="220" x2="204" y2="264" class="wire" />
   <line x1="220" y1="230" x2="220" y2="254" stroke="currentColor" stroke-width="3.5" />
   <text x="212" y="286" text-anchor="middle" class="lbl">2 V</text>
