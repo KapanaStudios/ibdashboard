@@ -414,7 +414,7 @@
         "kinematics",
         "3D geometry"
       ],
-      "context": "At 09:00, a helicopter's position relative to $O$ is $\\mathbf{r} = \\begin{pmatrix}10 \\\\ 3 \\\\ 0.5\\end{pmatrix} + t\\begin{pmatrix}104 \\\\ -28 \\\\ 0\\end{pmatrix}$, where $t$ is time in hours since 09:00 and distances are in km.",
+      "context": "At 09:00, a helicopter's position relative to $O$ is $\\mathbf{r} = \\begin{pmatrix}10 \\\\ 3 \\\\ 0.5\\end{pmatrix} + 4t\\begin{pmatrix}10 \\\\ -25 \\\\ 0\\end{pmatrix}$, where $t$ represents the time in hours since 09:00 and all distances are measured in kilometres.",
       "parts": [
         {
           "part": "(a)",
@@ -424,13 +424,13 @@
           "steps": [
             {
               "label": "Compute magnitude of velocity vector",
-              "explanation": "$\\text{Speed} = \\sqrt{104^2 + (-28)^2 + 0^2}$:",
-              "math": "\\sqrt{10816 + 784} = \\sqrt{11600} = 20\\sqrt{29} \\approx 108\\text{ km h}^{-1}",
+              "explanation": "The velocity vector is $\\mathbf{v} = 4\\begin{pmatrix}10 \\\\ -25 \\\\ 0\\end{pmatrix} = \\begin{pmatrix}40 \\\\ -100 \\\\ 0\\end{pmatrix}$, so speed $= 4\\sqrt{10^2 + (-25)^2}$:",
+              "math": "4\\sqrt{725} = 20\\sqrt{29} \\approx 108\\text{ km h}^{-1}",
               "markTag": "[2 marks]"
             }
           ],
           "markscheme": [
-            "$\\sqrt{104^2 + (-28)^2 + 0^2} = 20\\sqrt{29} \\approx 108\\text{ km h}^{-1}$; [(M1)A1]"
+            "$4\\sqrt{10^2 + (-25)^2} = 20\\sqrt{29} \\approx 108\\text{ km h}^{-1}$; [(M1)A1]"
           ]
         },
         {
@@ -535,7 +535,7 @@
         "Euler's method",
         "concavity"
       ],
-      "context": "Consider the differential equation $\\frac{dy}{dx} = \\frac{2}{x + 2y}$, passing through $(1, 0)$.",
+      "context": "Consider the differential equation $\\frac{dy}{dx} = \\frac{2x}{x^2 + y}$. The solution curve passes through the point $(1, 0)$.",
       "media": [
         {
           "type": "image",
@@ -552,14 +552,14 @@
           "marks": 3,
           "steps": [
             {
-              "label": "Iterate y_{n+1} = y_n + 0.25 * 2/(x_n + 2y_n)",
-              "explanation": "Starting at $(1, 0)$: $y_1 = 0.5$, $y_2 = 0.5 + 0.25\\left(\\frac{2}{2.25}\\right) \\approx 0.7222$, $y_3 \\approx 0.8920$:",
-              "math": "y_4 = y(2) \\approx 1.0335 \\approx 1.03",
+              "label": "Iterate y_{n+1} = y_n + 0.25 * (2x_n)/(x_n² + y_n)",
+              "explanation": "Starting at $(x_0, y_0) = (1, 0)$: $y_1 = 0 + 0.25\\left(\\frac{2}{1}\\right) = 0.5$, $y_2 = 0.5 + 0.25\\left(\\frac{2.5}{1.5625 + 0.5}\\right) \\approx 0.803030$, $y_3 \\approx 1.048688$:",
+              "math": "y_4 = y(2) \\approx 1.261522 \\approx 1.26",
               "markTag": "[3 marks]"
             }
           ],
           "markscheme": [
-            "$y(2) \\approx 1.03$; [(M1)(A1)A1]"
+            "$y_1 = 0.5$, $y_2 \\approx 0.803$, $y_3 \\approx 1.049$, $y(2) \\approx 1.26$; [(M1)(A1)A1]"
           ]
         },
         {
@@ -745,7 +745,7 @@
         "quartiles",
         "expected value and variance"
       ],
-      "context": "In a marathon race, the completion time $T$ (in hours) has probability density function $f(t) = \\begin{cases} \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right), & 2.25 \\le t \\le 4.5 \\\\ \\frac{4}{21}\\left(1 + \\cos\\left(\\frac{\\pi}{3}(t - 4.5)\\right)\\right), & 4.5 < t \\le 7.5 \\\\ 0, & \\text{otherwise} \\end{cases}$.",
+      "context": "In a marathon race, the completion time $T$ (in hours) has probability density function $f(t) = \\begin{cases} \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right), & 2.25 \\le t < 4.5 \\\\ \\frac{4}{21}\\left(1 + \\cos\\left(\\frac{\\pi}{3}(t - 4.5)\\right)\\right), & 4.5 \\le t \\le 7.5 \\\\ 0, & \\text{otherwise} \\end{cases}$.",
       "media": [
         {
           "type": "image",
