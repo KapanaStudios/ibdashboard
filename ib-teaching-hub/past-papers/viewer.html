@@ -98,6 +98,7 @@
 
       <main class="stage-wrap">
         <div id="daily-banner" class="daily-banner" style="display:none;"></div>
+        <div id="pinned-formulae-bar" class="pinned-formulae-bar" hidden></div>
         <div class="stage-scroll" id="stage-scroll">
           <article class="question-card" id="question-stage">
             <div class="empty-state">Loading past paper bank...</div>
@@ -126,14 +127,18 @@
     </div>
   </div>
 
-  <!-- IB Data Booklet Slide-Over Drawer -->
+  <!-- IB Data Booklet Slide-Over Drawer (Desktop Right Split / Phone Bottom Sheet) -->
   <aside class="booklet-drawer" id="booklet-drawer" aria-hidden="true" aria-label="IB Data Booklet">
+    <div class="booklet-sheet-handle" id="booklet-sheet-handle" aria-hidden="true"><span></span></div>
     <div class="booklet-head">
       <div>
         <h2 class="booklet-title" id="booklet-title">IB Data Booklet</h2>
         <div class="booklet-subtitle" id="booklet-subtitle">Official formulae &amp; constants</div>
       </div>
-      <button type="button" class="icon-btn" id="booklet-close" aria-label="Close Data Booklet">✕</button>
+      <div class="booklet-head-actions">
+        <button type="button" class="icon-btn booklet-expand-btn" id="booklet-expand" aria-label="Expand Data Booklet" aria-pressed="false" title="Toggle half/full height">Expand</button>
+        <button type="button" class="icon-btn" id="booklet-close" aria-label="Close Data Booklet">✕</button>
+      </div>
     </div>
     <div class="booklet-controls">
       <input type="search" id="booklet-search" class="filter-input" placeholder="Search formulae, constants, sections..." aria-label="Search Data Booklet" />

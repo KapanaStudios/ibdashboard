@@ -128,7 +128,10 @@
     mcqAnswers: {},
     drawings: {},
     pinnedFormulae: {},
+    pinnedBarCollapsed: false,
     bookletOpen: false,
+    bookletExpandedPhone: false,
+    bookletOpenSections: new Set(),
     bookletSearch: '',
     bookletPinnedOnly: false
   };
@@ -897,6 +900,7 @@
       `;
       updateBottomBar(null, list);
       renderDailyBanner();
+      refreshPinnedBoxOnStage();
       return;
     }
 
@@ -913,6 +917,7 @@
       `;
       updateBottomBar(null, list);
       renderDailyBanner();
+      refreshPinnedBoxOnStage();
       return;
     }
 
@@ -947,8 +952,6 @@
         ${q.source ? `<div class="q-source">${M.escapeHtml(q.source)}</div>` : ''}
         ${subtopicPills ? `<div class="q-top-pills">${subtopicPills}</div>` : ''}
       </div>
-
-      ${renderPinnedFormulaeBox(q)}
 
       ${
         q.archived
@@ -993,6 +996,7 @@
     await hydrateInlineSvgs(stage);
     updateBottomBar(q, list);
     renderDailyBanner();
+    refreshPinnedBoxOnStage();
     renderBookletDrawer();
     document.getElementById('stage-scroll').scrollTop = 0;
   }
@@ -1042,22 +1046,32 @@
     const items = pinnedIds.map((id) => itemMap.get(id)).filter(Boolean);
     if (!items.length) return '';
 
+    const collapsed = state.pinnedBarCollapsed;
+    const pinIcon = I ? I.svg('pin', 'ib-icon-sm') : '';
+    const xIcon = I ? I.svg('x', 'ib-icon-xs') : '✕';
+    const chevIcon = I ? I.svg('chevron-down', 'ib-icon-xs') : '▾';
+
     return `
-      <div class="pinned-formulae-box" id="pinned-formulae-box">
+      <div class="pinned-formulae-box ${collapsed ? 'is-collapsed' : ''}" id="pinned-formulae-box">
         <div class="pinned-formulae-head">
-          <span class="pinned-formulae-title">📌 Pinned Formulae (${items.length})</span>
-          <button type="button" class="tp-bar-btn pinned-open-booklet-btn">Open Data Booklet</button>
+          <span class="pinned-formulae-title">${pinIcon}<span>Pinned Formulae (${items.length})</span></span>
+          <div class="pinned-formulae-actions">
+            <button type="button" class="tp-bar-btn pinned-open-booklet-btn">Data Booklet</button>
+            <button type="button" class="pinned-collapse-btn" id="btn-pinned-collapse" aria-expanded="${collapsed ? 'false' : 'true'}" title="${collapsed ? 'Expand pinned formulae' : 'Collapse pinned formulae'}">
+              ${chevIcon}
+            </button>
+          </div>
         </div>
-        <div class="pinned-formulae-list">
+        <div class="pinned-formulae-list" ${collapsed ? 'hidden' : ''}>
           ${items
             .map(
               (it) => `
             <div class="pinned-formula-chip">
               <div class="pinned-formula-meta">
                 <span class="pinned-formula-lbl">${M.escapeHtml(it.label)}${it.note ? ` · ${M.escapeHtml(it.note)}` : ''}</span>
-                <span>${M.formatRichText(it.formula)}</span>
+                <span class="pinned-formula-expr">${M.formatRichText(it.formula)}</span>
               </div>
-              <button type="button" class="pinned-unpin-btn" data-unpin-id="${M.escapeHtml(it.id)}" title="Unpin formula">✕</button>
+              <button type="button" class="pinned-unpin-btn" data-unpin-id="${M.escapeHtml(it.id)}" title="Unpin formula" aria-label="Unpin ${M.escapeHtml(it.label)}">${xIcon}</button>
             </div>
           `
             )
@@ -1068,43 +1082,112 @@
   }
 
   function refreshPinnedBoxOnStage() {
-    const stage = document.getElementById('question-stage');
-    if (!stage) return;
+    const bar = document.getElementById('pinned-formulae-bar');
+    if (!bar) return;
     const q = state.questions.find((x) => x.id === state.activeQuestionId);
-    const existing = stage.querySelector('#pinned-formulae-box');
     const html = renderPinnedFormulaeBox(q);
-    if (existing) {
-      if (html) {
-        existing.outerHTML = html;
-      } else {
-        existing.remove();
-      }
-    } else if (html) {
-      const topHead = stage.querySelector('.q-top-head');
-      if (topHead) topHead.insertAdjacentHTML('afterend', html);
+    if (html) {
+      bar.innerHTML = html;
+      bar.hidden = false;
+      bindPinnedBoxInteractions(bar);
+    } else {
+      bar.innerHTML = '';
+      bar.hidden = true;
     }
-    bindPinnedBoxInteractions(stage);
   }
 
-  function bindPinnedBoxInteractions(stage) {
-    stage.querySelectorAll('.pinned-unpin-btn').forEach((btn) => {
+  function bindPinnedBoxInteractions(container) {
+    container.querySelectorAll('.pinned-unpin-btn').forEach((btn) => {
       btn.addEventListener('click', () => togglePinFormula(state.activeQuestionId, btn.dataset.unpinId));
     });
-    stage.querySelectorAll('.pinned-open-booklet-btn').forEach((btn) => {
+    container.querySelectorAll('.pinned-open-booklet-btn').forEach((btn) => {
       btn.addEventListener('click', () => setBookletOpen(true));
     });
+    const colBtn = container.querySelector('#btn-pinned-collapse');
+    if (colBtn) {
+      colBtn.addEventListener('click', () => {
+        state.pinnedBarCollapsed = !state.pinnedBarCollapsed;
+        refreshPinnedBoxOnStage();
+      });
+    }
+  }
+
+  function setBookletExpandedPhone(expanded) {
+    state.bookletExpandedPhone = Boolean(expanded);
+    const drawer = document.getElementById('booklet-drawer');
+    const expBtn = document.getElementById('booklet-expand');
+    if (drawer) drawer.classList.toggle('phone-expanded', state.bookletExpandedPhone);
+    if (expBtn) {
+      expBtn.setAttribute('aria-pressed', state.bookletExpandedPhone ? 'true' : 'false');
+      expBtn.setAttribute('aria-label', state.bookletExpandedPhone ? 'Return Data Booklet to split height' : 'Expand Data Booklet');
+      expBtn.textContent = state.bookletExpandedPhone ? 'Split' : 'Expand';
+    }
   }
 
   function setBookletOpen(open) {
     state.bookletOpen = Boolean(open);
     const drawer = document.getElementById('booklet-drawer');
     const btn = document.getElementById('btn-data-booklet');
+    const shell = document.getElementById('app');
     if (drawer) {
       drawer.classList.toggle('open', state.bookletOpen);
       drawer.setAttribute('aria-hidden', state.bookletOpen ? 'false' : 'true');
     }
-    if (btn) btn.setAttribute('aria-expanded', state.bookletOpen ? 'true' : 'false');
-    if (state.bookletOpen) renderBookletDrawer();
+    if (shell) shell.classList.toggle('booklet-open', state.bookletOpen);
+    document.body.classList.toggle('booklet-open', state.bookletOpen);
+    if (btn) {
+      btn.setAttribute('aria-expanded', state.bookletOpen ? 'true' : 'false');
+      btn.classList.toggle('active', state.bookletOpen);
+    }
+    if (!state.bookletOpen) {
+      setBookletExpandedPhone(false);
+    } else {
+      renderBookletDrawer();
+    }
+  }
+
+  function renderPeriodicTableHtml(sec, pinnedSet, query, qid) {
+    const els = sec.elements || [];
+    const byPos = new Map();
+    els.forEach((e) => byPos.set(`${e.p}-${e.g}`, e));
+
+    function cellHtml(el) {
+      if (!el) return '<div class="pt-empty"></div>';
+      const isPinned = pinnedSet.has(el.id);
+      const matches = !query || el.sym.toLowerCase().includes(query) || el.name.toLowerCase().includes(query) || String(el.z) === query;
+      return `
+        <button type="button" class="pt-cell ${isPinned ? 'pinned' : ''} ${query && matches ? 'match' : ''} ${query && !matches ? 'dim' : ''}"
+          data-pt-pin="${M.escapeHtml(el.id)}"
+          title="${M.escapeHtml(el.name)} (${M.escapeHtml(el.sym)}, Z=${el.z}, Ar=${M.escapeHtml(el.ar)})${qid ? ' — Click to pin' : ''}"
+          ${qid ? '' : 'disabled'}>
+          <span class="pt-z">${el.z}</span>
+          <span class="pt-sym">${M.escapeHtml(el.sym)}</span>
+          <span class="pt-ar">${M.escapeHtml(el.ar)}</span>
+        </button>
+      `;
+    }
+
+    let mainRows = '';
+    for (let p = 1; p <= 7; p++) {
+      for (let g = 1; g <= 18; g++) {
+        mainRows += cellHtml(byPos.get(`${p}-${g}`));
+      }
+    }
+    let fRows = '';
+    for (let p of [8, 9]) {
+      fRows += `<div class="pt-f-lbl">${p === 8 ? '†' : '‡'}</div>`;
+      for (let g = 4; g <= 17; g++) {
+        fRows += cellHtml(byPos.get(`${p}-${g}`));
+      }
+    }
+
+    return `
+      <div class="pt-scroll">
+        <div class="pt-grid">${mainRows}</div>
+        <div class="pt-f-grid">${fRows}</div>
+        <div class="pt-legend">Click any element to pin its relative atomic mass (Ar) to this question.</div>
+      </div>
+    `;
   }
 
   function renderBookletDrawer() {
@@ -1122,7 +1205,7 @@
     if (countEl) countEl.textContent = String(pinnedSet.size);
     if (hintEl) {
       hintEl.textContent = qid
-        ? 'Check any formula to pin it to the current question.'
+        ? 'Check any formula or data row to pin it to this question.'
         : 'Select a question to pin formulae to it.';
     }
 
@@ -1138,55 +1221,137 @@
 
     const query = state.bookletSearch.trim().toLowerCase();
     const pinnedOnly = state.bookletPinnedOnly;
+    const forceOpen = Boolean(query || pinnedOnly);
 
     const sectionsHtml = (booklet.sections || [])
       .map((sec) => {
-        const items = (sec.items || []).filter((it) => {
+        const secMatchesTitle = query && sec.title.toLowerCase().includes(query);
+        const allItems = sec.items || [];
+
+        if (sec.display === 'periodic-table') {
+          const matchingEls = (sec.elements || []).filter((e) => {
+            if (pinnedOnly && !pinnedSet.has(e.id)) return false;
+            if (!query || secMatchesTitle) return true;
+            return e.sym.toLowerCase().includes(query) || e.name.toLowerCase().includes(query) || String(e.z) === query;
+          });
+          if (pinnedOnly && !matchingEls.length) return '';
+          if (query && !secMatchesTitle && !matchingEls.length) return '';
+          const isOpen = forceOpen || state.bookletOpenSections.has(sec.id) || Boolean(sec.defaultOpen);
+          return `
+            <details class="booklet-section" data-sec-id="${M.escapeHtml(sec.id)}" ${isOpen ? 'open' : ''}>
+              <summary>
+                <span>${M.escapeHtml(sec.title)}</span>
+                <span class="booklet-section-count">118</span>
+              </summary>
+              ${renderPeriodicTableHtml(sec, pinnedSet, secMatchesTitle ? '' : query, qid)}
+            </details>
+          `;
+        }
+
+        const visibleItems = allItems.filter((it) => {
+          if (it.hiddenFromList) return false;
           if (pinnedOnly && !pinnedSet.has(it.id)) return false;
-          if (!query) return true;
+          if (!query || secMatchesTitle) return true;
+          const cellsText = Array.isArray(it.cells) ? it.cells.join(' ') : '';
           return (
-            sec.title.toLowerCase().includes(query) ||
             it.label.toLowerCase().includes(query) ||
-            it.formula.toLowerCase().includes(query)
+            it.formula.toLowerCase().includes(query) ||
+            cellsText.toLowerCase().includes(query)
           );
         });
-        if (!items.length) return '';
-        const itemsHtml = items
-          .map((it) => {
-            const isPinned = pinnedSet.has(it.id);
-            return `
-              <div class="booklet-item ${isPinned ? 'pinned' : ''}">
-                <label class="booklet-pin-label" title="${isPinned ? 'Unpin from current question' : 'Pin to current question'}">
-                  <input type="checkbox" class="booklet-pin-cb" data-pin-id="${M.escapeHtml(it.id)}" ${isPinned ? 'checked' : ''} ${qid ? '' : 'disabled'} />
-                </label>
-                <div class="booklet-item-body">
-                  <div class="booklet-item-head">
-                    <span class="booklet-item-name">${M.escapeHtml(it.label)}</span>
-                    ${it.note ? `<span class="booklet-hl-badge">${M.escapeHtml(it.note)}</span>` : ''}
-                  </div>
-                  <div class="booklet-item-formula">${M.formatRichText(it.formula)}</div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
 
+        const hasSvgOnly = Boolean(sec.svg) && !allItems.length;
+        if (hasSvgOnly) {
+          if (pinnedOnly) return '';
+          if (query && !secMatchesTitle) return '';
+        } else if (!visibleItems.length) {
+          return '';
+        }
+
+        const isOpen = forceOpen || state.bookletOpenSections.has(sec.id) || Boolean(sec.defaultOpen);
+        const noteHtml = sec.note ? `<div class="booklet-sec-note">${M.formatRichText(sec.note)}</div>` : '';
+        const svgHtml = sec.svg ? `<div class="booklet-svg-wrap">${sec.svg}</div>` : '';
+
+        let contentHtml = '';
+        if (sec.display === 'table' && sec.columns) {
+          const ths = sec.columns.map((c) => `<th>${M.escapeHtml(c)}</th>`).join('');
+          const rows = visibleItems
+            .map((it) => {
+              const isPinned = pinnedSet.has(it.id);
+              const tds = (it.cells || [])
+                .map((c) => `<td>${M.formatRichText(c)}</td>`)
+                .join('');
+              return `
+                <tr class="${isPinned ? 'pinned' : ''}">
+                  <td class="bt-pin-col">
+                    <input type="checkbox" class="booklet-pin-cb" data-pin-id="${M.escapeHtml(it.id)}" ${isPinned ? 'checked' : ''} ${qid ? '' : 'disabled'} aria-label="Pin ${M.escapeHtml(it.label)}" />
+                  </td>
+                  ${tds}
+                </tr>
+              `;
+            })
+            .join('');
+          contentHtml = `
+            <div class="booklet-table-wrap">
+              <table class="booklet-table">
+                <thead><tr><th class="bt-pin-col"></th>${ths}</tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+        } else if (visibleItems.length) {
+          const itemsHtml = visibleItems
+            .map((it) => {
+              const isPinned = pinnedSet.has(it.id);
+              return `
+                <div class="booklet-item ${isPinned ? 'pinned' : ''}">
+                  <label class="booklet-pin-label" title="${isPinned ? 'Unpin from current question' : 'Pin to current question'}">
+                    <input type="checkbox" class="booklet-pin-cb" data-pin-id="${M.escapeHtml(it.id)}" ${isPinned ? 'checked' : ''} ${qid ? '' : 'disabled'} />
+                  </label>
+                  <div class="booklet-item-body">
+                    <div class="booklet-item-head">
+                      <span class="booklet-item-name">${M.escapeHtml(it.label)}</span>
+                      ${it.note ? `<span class="booklet-hl-badge">${M.escapeHtml(it.note)}</span>` : ''}
+                    </div>
+                    <div class="booklet-item-formula">${M.formatRichText(it.formula)}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+          contentHtml = `<div class="booklet-items">${itemsHtml}</div>`;
+        }
+
+        const countLabel = hasSvgOnly ? 'Chart' : String(visibleItems.length);
         return `
-          <details class="booklet-section" open>
+          <details class="booklet-section" data-sec-id="${M.escapeHtml(sec.id)}" ${isOpen ? 'open' : ''}>
             <summary>
               <span>${M.escapeHtml(sec.title)}</span>
-              <span class="booklet-section-count">${items.length}</span>
+              <span class="booklet-section-count">${countLabel}</span>
             </summary>
-            <div class="booklet-items">${itemsHtml}</div>
+            ${noteHtml}
+            ${svgHtml}
+            ${contentHtml}
           </details>
         `;
       })
       .filter(Boolean)
       .join('');
 
-    bodyEl.innerHTML = sectionsHtml || '<div class="rail-empty">No matching formulae found.</div>';
+    bodyEl.innerHTML = sectionsHtml || '<div class="rail-empty">No matching formulae or data found.</div>';
     bodyEl.querySelectorAll('.booklet-pin-cb').forEach((cb) => {
       cb.addEventListener('change', () => togglePinFormula(state.activeQuestionId, cb.dataset.pinId));
+    });
+    bodyEl.querySelectorAll('[data-pt-pin]').forEach((btn) => {
+      btn.addEventListener('click', () => togglePinFormula(state.activeQuestionId, btn.dataset.ptPin));
+    });
+    bodyEl.querySelectorAll('.booklet-section[data-sec-id]').forEach((det) => {
+      det.addEventListener('toggle', () => {
+        if (forceOpen) return;
+        const sid = det.dataset.secId;
+        if (det.open) state.bookletOpenSections.add(sid);
+        else state.bookletOpenSections.delete(sid);
+      });
     });
   }
 
@@ -2116,6 +2281,8 @@
   ) {
     if (slug === 'math-aa') slug = 'math-aa-hl';
     state.classSlug = slug;
+    state.bookletOpenSections.clear();
+    state.pinnedBarCollapsed = false;
     const [bankRes, progRes] = await Promise.all([
       fetch(`/api/past-papers?class=${encodeURIComponent(slug)}`),
       fetch(`/api/progress?date=${encodeURIComponent(state.today)}`)
@@ -2404,7 +2571,18 @@
     const bookletBtn = document.getElementById('btn-data-booklet');
     if (bookletBtn) bookletBtn.addEventListener('click', () => setBookletOpen(!state.bookletOpen));
     const bookletClose = document.getElementById('booklet-close');
-    if (bookletClose) bookletClose.addEventListener('click', () => setBookletOpen(false));
+    if (bookletClose) {
+      if (I) bookletClose.innerHTML = I.svg('x', 'ib-icon-sm');
+      bookletClose.addEventListener('click', () => setBookletOpen(false));
+    }
+    const bookletExpand = document.getElementById('booklet-expand');
+    if (bookletExpand) {
+      bookletExpand.addEventListener('click', () => setBookletExpandedPhone(!state.bookletExpandedPhone));
+    }
+    const bookletHandle = document.getElementById('booklet-sheet-handle');
+    if (bookletHandle) {
+      bookletHandle.addEventListener('click', () => setBookletExpandedPhone(!state.bookletExpandedPhone));
+    }
     const bookletSearch = document.getElementById('booklet-search');
     if (bookletSearch) {
       bookletSearch.addEventListener('input', (e) => {
