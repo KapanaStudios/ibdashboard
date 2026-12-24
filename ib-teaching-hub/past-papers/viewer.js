@@ -1281,7 +1281,12 @@
             .map((it) => {
               const isPinned = pinnedSet.has(it.id);
               const tds = (it.cells || [])
-                .map((c) => `<td>${M.formatRichText(c)}</td>`)
+                .map((c, cIdx) => {
+                  if (cIdx === 0 && it.svg) {
+                    return `<td class="bt-svg-col"><div class="booklet-nmr-wrap" role="button" tabindex="0" data-booklet-zoom="${M.escapeHtml(it.label)}" title="Click to enlarge structure" aria-label="Enlarge ${M.escapeHtml(it.label)}">${it.svg}</div></td>`;
+                  }
+                  return `<td>${M.formatRichText(c)}</td>`;
+                })
                 .join('');
               return `
                 <tr class="${isPinned ? 'pinned' : ''}">

@@ -10000,7 +10000,8 @@
             "cells": [
               "–CH₃",
               "0.9–1.0"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Methyl proton -CH3\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"21\" x2=\"52\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"55\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₃</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-2",
@@ -10009,7 +10010,8 @@
             "cells": [
               "–CH₂–R",
               "1.3–1.4"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Methylene proton -CH2-R\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22\" y1=\"21\" x2=\"38\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"41\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₂</tspan></text><line x1=\"65\" y1=\"21\" x2=\"81\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"84\" y=\"25\">R</text></g></svg>"
           },
           {
             "id": "chem-21-3",
@@ -10018,7 +10020,8 @@
             "cells": [
               "–CHR₂",
               "1.5"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Methine proton -CHR2\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"28\" y1=\"21\" x2=\"44\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"47\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan>R₂</text></g></svg>"
           },
           {
             "id": "chem-21-4",
@@ -10027,7 +10030,8 @@
             "cells": [
               "RO–C(=O)–CH₂–",
               "2.0–2.5"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 144 52\" width=\"144\" height=\"52\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ester alpha-methylene RO-C(=O)-CH2-\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46\" y1=\"25\" x2=\"46\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"42\" y1=\"36\" x2=\"29\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"54\" y1=\"36\" x2=\"67\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"48\" y=\"13\" text-anchor=\"middle\">O</text><text x=\"48\" y=\"36\" text-anchor=\"middle\">C</text><text x=\"27\" y=\"47\" text-anchor=\"end\">RO</text><text x=\"69\" y=\"47\" text-anchor=\"start\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₂</tspan>—</text></g></svg>"
           },
           {
             "id": "chem-21-5",
@@ -10036,7 +10040,8 @@
             "cells": [
               "R–C(=O)–CH₂–",
               "2.2–2.7"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 144 52\" width=\"144\" height=\"52\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ketone alpha-methylene R-C(=O)-CH2-\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46\" y1=\"25\" x2=\"46\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"42\" y1=\"36\" x2=\"29\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"54\" y1=\"36\" x2=\"67\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"48\" y=\"13\" text-anchor=\"middle\">O</text><text x=\"48\" y=\"36\" text-anchor=\"middle\">C</text><text x=\"27\" y=\"47\" text-anchor=\"end\">R</text><text x=\"69\" y=\"47\" text-anchor=\"start\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₂</tspan>—</text></g></svg>"
           },
           {
             "id": "chem-21-6",
@@ -10045,7 +10050,8 @@
             "cells": [
               "C₆H₅–CH₃ (benzene–CH₃)",
               "2.5–3.5"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 42\" width=\"132\" height=\"42\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Benzylic methyl C6H5-CH3\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"16\" y1=\"21\" x2=\"32\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><polygon points=\"56.0,21.0 50.0,31.4 38.0,31.4 32.0,21.0 38.0,10.6 50.0,10.6\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"1.35\" stroke-linejoin=\"round\"/><circle cx=\"44.0\" cy=\"21.0\" r=\"6.7\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"21\" x2=\"72\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"75\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₃</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-7",
@@ -10054,7 +10060,8 @@
             "cells": [
               "–C≡C–H",
               "1.8–3.1"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Alkyne proton -C≡C-H\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"21\" x2=\"32\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"35\" y=\"25\">C</text><line x1=\"46\" y1=\"17.5\" x2=\"62\" y2=\"17.5\" stroke=\"var(--text)\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"21\" x2=\"62\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"24.5\" x2=\"62\" y2=\"24.5\" stroke=\"var(--text)\" stroke-width=\"1.2\"/><text x=\"65\" y=\"25\">C</text><line x1=\"76\" y1=\"21\" x2=\"90\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"93\" y=\"25\"><tspan class=\"nmr-h\">H</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-8",
@@ -10063,7 +10070,8 @@
             "cells": [
               "–CH₂–Hal",
               "3.5–4.4"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Halogenoalkane proton -CH2-Hal\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"16\" y1=\"21\" x2=\"31\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"34\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₂</tspan></text><line x1=\"58\" y1=\"21\" x2=\"73\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"76\" y=\"25\">Hal</text></g></svg>"
           },
           {
             "id": "chem-21-9",
@@ -10072,7 +10080,8 @@
             "cells": [
               "R–O–CH₂–",
               "3.3–3.7"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ether/alcohol alpha-methylene R-O-CH2-\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"14\" y=\"25\">R</text><line x1=\"25\" y1=\"21\" x2=\"37\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"40\" y=\"25\">O</text><line x1=\"52\" y1=\"21\" x2=\"64\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"67\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₂</tspan></text><line x1=\"91\" y1=\"21\" x2=\"105\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/></g></svg>"
           },
           {
             "id": "chem-21-10",
@@ -10081,7 +10090,8 @@
             "cells": [
               "R–C(=O)–O–CH₂–",
               "3.7–4.8"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 146 50\" width=\"146\" height=\"50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ester alkoxy alpha-methylene R-C(=O)-O-CH2-\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46\" y1=\"25\" x2=\"46\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"42\" y1=\"36\" x2=\"29\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"54\" y1=\"36\" x2=\"67\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"48\" y=\"13\" text-anchor=\"middle\">O</text><text x=\"48\" y=\"36\" text-anchor=\"middle\">C</text><text x=\"27\" y=\"47\" text-anchor=\"end\">R</text><text x=\"69\" y=\"47\" text-anchor=\"start\">O—C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₂</tspan>—</text></g></svg>"
           },
           {
             "id": "chem-21-11",
@@ -10090,7 +10100,8 @@
             "cells": [
               "R–C(=O)–O–H (carboxylic acid)",
               "9.0–13.0"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 144 52\" width=\"144\" height=\"52\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Carboxylic acid proton R-C(=O)-O-H\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46\" y1=\"25\" x2=\"46\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"42\" y1=\"36\" x2=\"29\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"54\" y1=\"36\" x2=\"67\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"48\" y=\"13\" text-anchor=\"middle\">O</text><text x=\"48\" y=\"36\" text-anchor=\"middle\">C</text><text x=\"27\" y=\"47\" text-anchor=\"end\">R</text><text x=\"69\" y=\"47\" text-anchor=\"start\">O—<tspan class=\"nmr-h\">H</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-12",
@@ -10099,7 +10110,8 @@
             "cells": [
               "R–O–H (alcohol)",
               "1.0–6.0"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Alcohol hydroxyl proton R-O-H\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"26\" y=\"25\">R</text><line x1=\"37\" y1=\"21\" x2=\"51\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"54\" y=\"25\">O</text><line x1=\"66\" y1=\"21\" x2=\"80\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"83\" y=\"25\"><tspan class=\"nmr-h\">H</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-13",
@@ -10108,7 +10120,8 @@
             "cells": [
               "–CH=CH₂",
               "4.5–6.0"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 38\" width=\"132\" height=\"38\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Alkene vinyl protons -CH=CH2\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"16\" y1=\"21\" x2=\"30\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"33\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan></text><line x1=\"53\" y1=\"19\" x2=\"67\" y2=\"19\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"53\" y1=\"23\" x2=\"67\" y2=\"23\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"70\" y=\"25\">C<tspan class=\"nmr-h\">H</tspan><tspan class=\"nmr-h\">₂</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-14",
@@ -10117,7 +10130,8 @@
             "cells": [
               "C₆H₅–OH (phenol)",
               "4.0–12.0"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 42\" width=\"132\" height=\"42\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Phenol hydroxyl proton C6H5-OH\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"16\" y1=\"21\" x2=\"32\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><polygon points=\"56.0,21.0 50.0,31.4 38.0,31.4 32.0,21.0 38.0,10.6 50.0,10.6\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"1.35\" stroke-linejoin=\"round\"/><circle cx=\"44.0\" cy=\"21.0\" r=\"6.7\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"21\" x2=\"72\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"75\" y=\"25\">O<tspan class=\"nmr-h\">H</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-15",
@@ -10126,7 +10140,8 @@
             "cells": [
               "C₆H₅–H (aromatic H)",
               "6.9–9.0"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 132 42\" width=\"132\" height=\"42\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Aromatic ring proton C6H5-H\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"16\" y1=\"21\" x2=\"32\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><polygon points=\"56.0,21.0 50.0,31.4 38.0,31.4 32.0,21.0 38.0,10.6 50.0,10.6\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"1.35\" stroke-linejoin=\"round\"/><circle cx=\"44.0\" cy=\"21.0\" r=\"6.7\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"21\" x2=\"72\" y2=\"21\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"75\" y=\"25\"><tspan class=\"nmr-h\">H</tspan></text></g></svg>"
           },
           {
             "id": "chem-21-16",
@@ -10135,7 +10150,8 @@
             "cells": [
               "R–C(=O)–H (aldehyde)",
               "9.4–10.0"
-            ]
+            ],
+            "svg": "<svg class=\"booklet-nmr-svg\" viewBox=\"0 0 144 52\" width=\"144\" height=\"52\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Aldehyde proton R-C(=O)-H\"><g font-family=\"var(--font-sans, -apple-system, sans-serif)\" font-size=\"11.5\" fill=\"var(--text)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46\" y1=\"25\" x2=\"46\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"42\" y1=\"36\" x2=\"29\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><line x1=\"54\" y1=\"36\" x2=\"67\" y2=\"43\" stroke=\"var(--text)\" stroke-width=\"1.35\"/><text x=\"48\" y=\"13\" text-anchor=\"middle\">O</text><text x=\"48\" y=\"36\" text-anchor=\"middle\">C</text><text x=\"27\" y=\"47\" text-anchor=\"end\">R</text><text x=\"69\" y=\"47\" text-anchor=\"start\"><tspan class=\"nmr-h\">H</tspan></text></g></svg>"
           }
         ]
       },
