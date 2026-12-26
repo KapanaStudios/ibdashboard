@@ -1,0 +1,943 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 5.19",
+  "topicTitle": "Maclaurin series",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — AHL 5.19",
+  "questions": [
+    {
+      "id": "math-t5-5.19-q1",
+      "label": "May 2025 P1 TZ1 Q12 (Reduction Formula & Maclaurin of cosⁿx)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 1, TZ1, Q12",
+      "subtopics": [
+        "Maclaurin series",
+        "integration by parts",
+        "reduction formula",
+        "volume of revolution",
+        "limits"
+      ],
+      "context": "Consider the family of functions $f_n(x) = \\cos^n x$, where $x \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "By writing $\\cos^n x$ as $\\cos^{n-1} x \\cos x$, show that $\\int \\cos^n x\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n-1)\\int \\cos^n x\\,\\mathrm{d}x$ for $n > 1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "From the IB Data Booklet (AHL 5.16), integration by parts states $\\int u\\,\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Choose $u = \\cos^{n-1} x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x$, then differentiate $u$ using the chain rule and integrate $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+              "math": "u = \\cos^{n-1} x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = -(n-1)\\cos^{n-2} x \\sin x, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x \\implies v = \\sin x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the integration by parts formula",
+              "explanation": "Substitute $u$, $v$, and $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ carefully, noting that the two minus signs cancel to give a plus sign in front of the integral.",
+              "math": "\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Use the Pythagorean identity",
+              "explanation": "From the IB Data Booklet (SL 3.6), $\\cos^2 x + \\sin^2 x = 1$, so $\\sin^2 x = 1 - \\cos^2 x$. Substitute and expand.",
+              "math": "= \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x (1 - \\cos^2 x)\\,\\mathrm{d}x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Split the integral",
+              "explanation": "Distribute $\\cos^{n-2} x$ and separate into two integrals to obtain the required identity.",
+              "math": "\\int \\cos^n x\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n-1)\\int \\cos^n x\\,\\mathrm{d}x",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to use integration by parts on $f_n(x) = \\cos^{n-1} x \\cos x$ with $u = \\cos^{n-1} x$, $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x$, $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = -(n-1)\\cos^{n-2} x \\sin x$, $v = \\sin x$.",
+            "A1A1 $\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + \\int (n-1)\\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x$ (A1 for each term with correct signs).",
+            "A1 $= \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x (1 - \\cos^2 x)\\,\\mathrm{d}x$.",
+            "AG $= \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n-1)\\int \\cos^n x\\,\\mathrm{d}x$."
+          ],
+          "examinerNotes": "Watch the negative sign when differentiating $\\cos x$ — multiplying by the minus sign in integration by parts yields $+(n-1)\\int \\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x$. Since this is a 'show that' question, state the substitution $\\sin^2 x = 1 - \\cos^2 x$ explicitly."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $\\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n-1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x$ for $n > 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Collect like integral terms",
+              "explanation": "Add $(n-1)\\int f_n(x)\\,\\mathrm{d}x$ to both sides of the equation from part (a) and rewrite $\\cos^n x = f_n(x)$ and $\\cos^{n-2} x = f_{n-2}(x)$.",
+              "math": "\\int f_n(x)\\,\\mathrm{d}x + (n-1)\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and divide by $n$",
+              "explanation": "Combine the left-hand side into $n\\int f_n(x)\\,\\mathrm{d}x$, then divide both sides by $n$ (valid since $n > 1$).",
+              "math": "n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int f_{n-2}(x)\\,\\mathrm{d}x \\implies \\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n-1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to rearrange the equation from part (a) to collect terms in $\\int f_n(x)\\,\\mathrm{d}x$ or $\\int \\cos^n x\\,\\mathrm{d}x$.",
+            "A1 $n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int f_{n-2}(x)\\,\\mathrm{d}x$ (leading to the given result, AG)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an expression for $\\int \\cos^4 x\\,\\mathrm{d}x$, giving your answer in the form $p\\cos^3 x \\sin x + q\\cos x \\sin x + rx + c$ where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the reduction formula with $n = 4$",
+              "explanation": "Substitute $n = 4$ into the formula from part (b) to reduce the power from $4$ to $2$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the reduction formula again with $n = 2$",
+              "explanation": "Use part (b) with $n = 2$ (where $f_0(x) = \\cos^0 x = 1$). Alternatively, use the Data Booklet double-angle identity $\\cos^2 x = \\frac{\\cos 2x + 1}{2}$, which gives $\\frac{1}{4}\\sin 2x + \\frac{1}{2}x = \\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}x$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate and expand",
+              "explanation": "Evaluate $\\int 1\\,\\mathrm{d}x = x$ (absorbing the constant into $+c$) and distribute $\\frac{3}{4}$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use the reduction formula to get $\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x$.",
+            "(M1) attempt to apply the reduction formula again with $n = 2$ OR use double-angle identity $\\cos^2 x = \\frac{\\cos 2x + 1}{2}$.",
+            "(A1) $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x\\right)$ OR $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\left(\\frac{\\cos 2x + 1}{2}\\right)\\mathrm{d}x$.",
+            "A1 $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c$."
+          ],
+          "examinerNotes": "If you use the double-angle identity $\\cos^2 x = \\frac{1 + \\cos 2x}{2}$, remember to convert $\\sin 2x$ back to $2\\sin x\\cos x$ so the final answer matches the requested form $p\\cos^3 x \\sin x + q\\cos x \\sin x + rx + c$. Do not forget $+c$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The region $R$ is enclosed by the graph of $y = \\cos^2 x$ and the $x$-axis where $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$, as shown in the following diagram. The region $R$ is rotated by $2\\pi$ radians around the $x$-axis to form a solid of revolution.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-19-maclaurin-series/t5-19-q1-cos2x-region.svg",
+              "alt": "Graph of y = cos²x showing shaded region R bounded by the curve and the x-axis for -π/2 ≤ x ≤ π/2.",
+              "caption": "Region $R$ enclosed by $y = \\cos^2 x$ and the $x$-axis for $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$ (May 2025 P1 TZ1 Q12)."
+            }
+          ],
+          "prompt": "Find the volume of the solid.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the volume of revolution integral",
+              "explanation": "From the IB Data Booklet (AHL 5.17), the volume of revolution about the $x$-axis is $V = \\int_a^b \\pi y^2\\,\\mathrm{d}x$. Here $y = \\cos^2 x$, so $y^2 = (\\cos^2 x)^2 = \\cos^4 x$ over $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$ (or by even symmetry, $2\\pi \\int_0^{\\frac{\\pi}{2}} \\cos^4 x\\,\\mathrm{d}x$).",
+              "math": "V = \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\pi \\left(\\cos^2 x\\right)^2 \\mathrm{d}x = \\pi \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos^4 x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute the antiderivative from part (c) and evaluate limits",
+              "explanation": "Since $\\cos\\left(\\pm\\frac{\\pi}{2}\\right) = 0$, both trigonometric terms vanish at both limits.",
+              "math": "V = \\pi \\left[\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x\\right]_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} = \\pi\\left[\\left(0 + 0 + \\frac{3}{8}\\cdot\\frac{\\pi}{2}\\right) - \\left(0 + 0 - \\frac{3}{8}\\cdot\\frac{\\pi}{2}\\right)\\right]",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify to exact form",
+              "explanation": "Combine the remaining linear terms and multiply by $\\pi$.",
+              "math": "V = \\pi \\left(\\frac{3\\pi}{16} + \\frac{3\\pi}{16}\\right) = \\pi \\left(\\frac{3\\pi}{8}\\right) = \\frac{3\\pi^2}{8}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use the volume of revolution formula with $\\pi$ and $(\\cos^2 x)^2$.",
+            "(A1) $V = \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\pi (\\cos^2 x)^2\\,\\mathrm{d}x$ OR $2\\int_0^{\\frac{\\pi}{2}} \\pi (\\cos^2 x)^2\\,\\mathrm{d}x$ (condone omitted $\\mathrm{d}x$).",
+            "(M1) attempt to substitute the correct limits into their expression from part (c) and subtract.",
+            "A1 $\\frac{3\\pi^2}{8}$ (FT awarded for $r\\pi^2$ based on non-zero values of $p, q, r$)."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the Maclaurin series of $f_n(x)$ up to the term in $x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recall the standard Maclaurin series for $\\cos x$",
+              "explanation": "From the IB Data Booklet (AHL 5.19), $\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$. Substitute this into $f_n(x) = (\\cos x)^n$.",
+              "math": "f_n(x) = (\\cos x)^n = \\left(1 - \\frac{x^2}{2} + \\dots\\right)^n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand up to the $x^2$ term",
+              "explanation": "Using the binomial expansion $(1 + u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\dots$ with $u = -\\frac{x^2}{2} + \\dots$, all terms with $u^2$ or higher start at $x^4$. (Equivalently, differentiate twice directly: $f_n(0) = 1$, $f_n'(0) = 0$, $f_n''(0) = -n$.)",
+              "math": "f_n(x) = 1 + n\\left(-\\frac{x^2}{2}\\right) + \\dots = 1 - \\frac{nx^2}{2} + \\dots",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) attempt to raise the Maclaurin expansion of $\\cos x$ to the power $n$: $\\left(1 - \\frac{x^2}{2} + \\dots\\right)^n$. A2 $1 - \\frac{nx^2}{2} + \\dots$.",
+            "METHOD 2: (M1) attempt to differentiate $f_n(x)$ twice. A1 $f_n'(x) = -n\\cos^{n-1} x \\sin x$, $f_n''(x) = -n\\cos^n x + n(n-1)\\cos^{n-2} x \\sin^2 x$, giving $f_n(0) = 1$, $f_n'(0) = 0$, $f_n''(0) = -n$. A1 $f_n(x) = 1 - \\frac{nx^2}{2} + \\dots$."
+          ],
+          "examinerNotes": "Using the standard Maclaurin expansion of $\\cos x$ raised to the power $n$ is much faster and less error-prone than computing $f_n''(x)$ via the product rule. Remember to include $+ \\dots$ or state the expansion up to $x^2$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find $\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2}$ in terms of $n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the Maclaurin series into the limit",
+              "explanation": "Replace $f_n(x)$ with $1 - \\frac{nx^2}{2} + \\text{(higher even powers of } x\\text{)}$ from part (e)(i). Notice the $1$ cancels.",
+              "math": "\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2} = \\lim_{x \\to 0} \\frac{\\left(1 - \\frac{nx^2}{2} + \\dots\\right) - 1}{x^2} = \\lim_{x \\to 0} \\frac{-\\frac{nx^2}{2} + \\dots}{x^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Divide by $x^2$ and take the limit",
+              "explanation": "All higher-order terms still contain positive powers of $x$ and vanish as $x \\to 0$. (Alternatively, apply l'Hôpital's rule twice to the $\\frac{0}{0}$ form.)",
+              "math": "= \\lim_{x \\to 0} \\left(-\\frac{n}{2} + \\text{powers of } x\\right) = -\\frac{n}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) attempt to substitute Maclaurin expansion for $f_n(x)$ into the limit. A1 $-\\frac{n}{2}$.",
+            "METHOD 2: (M1) attempt to apply l'Hôpital's rule twice on $\\frac{\\cos^n x - 1}{x^2}$ to reach $\\lim_{x \\to 0} \\frac{n(n-1)\\cos^{n-2} x \\sin^2 x - n\\cos^n x}{2}$. A1 $-\\frac{n}{2}$.",
+            "Note: Do not award FT marks for an expression that does not involve $n$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.19-q2",
+      "label": "Nov 2025 P1 TZ1 Q5 (Maclaurin of (1−x)⁻⁴ & Depreciation)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 1, TZ1, Q5",
+      "subtopics": [
+        "Maclaurin series",
+        "binomial expansion",
+        "linear and quadratic approximation",
+        "depreciation"
+      ],
+      "context": "The first four terms of the Maclaurin series expansion of $(1 - x)^{-4}$ are $1 + ax + bx^2 + 20x^3$, where $a, b \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = 4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $f(x) = (1 - x)^{-4}$",
+              "explanation": "Using the IB Data Booklet Maclaurin formula $f(x) = f(0) + xf'(0) + \\frac{x^2}{2!}f''(0) + \\dots$, the coefficient $a$ of $x$ is $f'(0)$. Differentiate using the chain rule (watch the inner derivative $-1$).",
+              "math": "f'(x) = -4(1 - x)^{-5} \\cdot (-1) = 4(1 - x)^{-5}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = 0$",
+              "explanation": "Evaluate $f'(0)$ explicitly to confirm $a = 4$. (Alternatively, use the extended binomial theorem $(1 + u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\dots$ with $n = -4$ and $u = -x$, giving $1 + (-4)(-x) + \\dots = 1 + 4x + \\dots$.)",
+              "math": "a = f'(0) = 4(1 - 0)^{-5} = 4",
+              "markTag": "M1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: A1 $f'(x) = 4(1 - x)^{-5}$. M1 explicit substitution of $x = 0$ into derivative: $4(1 - 0)^{-5}$ or $f'(0) = 4$. AG $a = 4$.",
+            "METHOD 2: M1 attempt to create binomial expansion to at least two terms: $1 + \\binom{-4}{1}(-x) + \\binom{-4}{2}(-x)^2 + \\dots$. A1 $1 + (-4)(-x) + \\frac{(-4)(-5)}{2}(-x)^2 + \\dots$. AG $a = 4$.",
+            "Note: Do not award full marks for $1 + 4x$ seen without clear evidence of substitution or correct working."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the second derivative $f''(x)$",
+              "explanation": "Differentiate $f'(x) = 4(1 - x)^{-5}$ again using the chain rule.",
+              "math": "f''(x) = (-5)(4)(1 - x)^{-6}(-1) = 20(1 - x)^{-6}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate $f''(0)$",
+              "explanation": "Substitute $x = 0$ into the second derivative.",
+              "math": "f''(0) = 20(1 - 0)^{-6} = 20",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide by $2!$",
+              "explanation": "The coefficient of $x^2$ in the Maclaurin series is $\\frac{f''(0)}{2!}$. (By the binomial expansion, $\\frac{(-4)(-5)}{2!}(-x)^2 = \\frac{20}{2}x^2 = 10x^2$.)",
+              "math": "b = \\frac{f''(0)}{2!} = \\frac{20}{2!} = 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (A1) $f''(x) = (-5)(4)(1 - x)^{-6}(-1) = 20(1 - x)^{-6}$. (A1) $f''(0) = 20$. A1 $b = \\frac{20}{2!} = 10$.",
+            "METHOD 2: (A1) $\\frac{(-4)(-5)}{2!}(-x)^2$. (A1) $\\frac{20}{2}$. A1 $b = 10$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Estimate",
+          "context": "A car was purchased four years ago. The car depreciated in value by $10\\%$ each year. The value of the car today is $\\$1000$.",
+          "prompt": "Using the results of part (a), estimate the value of the car four years ago.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Model the original value using $(1 - x)^{-4}$",
+              "explanation": "If the original value four years ago was $V_0$, then depreciating by $10\\%$ per year multiplies its value by $0.9 = 1 - 0.1$ each year. Thus $V_0(0.9)^4 = 1000$, so $V_0 = 1000(1 - 0.1)^{-4}$. Substitute $x = 0.1$ into the expansion $1 + 4x + 10x^2 + 20x^3$.",
+              "math": "(1 - 0.1)^{-4} \\approx 1 + 4(0.1) + 10(0.1)^2 + 20(0.1)^3 = 1 + 0.4 + 0.1 + 0.02 = 1.52",
+              "markTag": "M1"
+            },
+            {
+              "label": "Multiply by $\\$1000$",
+              "explanation": "Scale the approximation to obtain the estimated original price of the car.",
+              "math": "V_0 \\approx 1000 \\times 1.52 = \\$1520",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $x = 0.1$ into the expansion (obtaining $1.52$).",
+            "A1 $1520$ (dollars)."
+          ],
+          "examinerNotes": "Note that the exact value is $1000 \\times 0.9^{-4} \\approx \\$1524.16$, so the four-term Maclaurin estimate $\\$1520$ is accurate to within $0.3\\%$ — and computed easily without a calculator! A common error is forgetting to include the $20x^3$ term given in the question stem."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.19-q3",
+      "label": "Nov 2025 P1 TZ1 Q10 (Binomial Series for arctan x & arcsin x)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "November 2025, Paper 1, TZ1, Q10",
+      "subtopics": [
+        "Maclaurin series",
+        "binomial expansion",
+        "integrating power series",
+        "inverse trigonometric functions",
+        "approximations of pi"
+      ],
+      "context": "This question uses binomial series expansions (valid for $|x| < 1$) to approximate integrals of inverse trigonometric functions and $\\pi$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the expression $\\frac{1}{1 + x^2}$, where $|x| < 1$.",
+          "prompt": "Show that the first four terms in the binomial expansion of $\\frac{1}{1 + x^2}$ are $1 - x^2 + x^4 - x^6$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite using a negative exponent and apply the extended binomial theorem",
+              "explanation": "Write $\\frac{1}{1 + x^2} = (1 + x^2)^{-1}$. From the IB Data Booklet (AHL 1.9 / AHL 5.19), $(1 + u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\frac{n(n-1)(n-2)}{3!}u^3 + \\dots$ for $|u| < 1$. Here $n = -1$ and $u = x^2$.",
+              "math": "(1 + x^2)^{-1} = 1 + \\binom{-1}{1}x^2 + \\binom{-1}{2}(x^2)^2 + \\binom{-1}{3}(x^2)^3 + \\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compute the generalized binomial coefficients",
+              "explanation": "Evaluate each coefficient carefully, keeping track of the alternating signs.",
+              "math": "= 1 - x^2 + \\frac{(-1)(-2)}{2!}(x^2)^2 + \\frac{(-1)(-2)(-3)}{3!}(x^2)^3 + \\dots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Since $\\frac{(-1)(-2)}{2} = 1$ and $\\frac{(-1)(-2)(-3)}{6} = -1$, the first four terms simplify directly to the given expression.",
+              "math": "= 1 - x^2 + x^4 - x^6",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to create binomial expansion to four terms with $n = -1$ and $u = x^2$.",
+            "A1A1 $1 - x^2 + \\frac{(-1)(-2)}{2}(x^2)^2 + \\frac{(-1)(-2)(-3)}{6}(x^2)^3$ (A1 for the third term, A1 for the fourth term).",
+            "AG $1 - x^2 + x^4 - x^6$."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an approximation for $\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x$ up to and including the term in $x^7$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate term by term",
+              "explanation": "Replace $\\frac{1}{1 + x^2}$ with its four-term expansion from part (a)(i) and apply the power rule $\\int x^m\\,\\mathrm{d}x = \\frac{x^{m+1}}{m+1}$ to each term.",
+              "math": "\\int \\left(1 - x^2 + x^4 - x^6\\right)\\mathrm{d}x = x - \\frac{1}{3}x^3 + \\frac{1}{5}x^5 - \\frac{1}{7}x^7 + C",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $x - \\frac{1}{3}x^3 + \\frac{1}{5}x^5 - \\frac{1}{7}x^7\\;(+C)$.",
+            "Note: Award A1A0 for any three correct terms."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Expand",
+          "context": "Now consider the expression $\\frac{1}{\\sqrt{1 - x^2}}$, where $|x| < 1$.",
+          "prompt": "Expand $\\frac{1}{\\sqrt{1 - x^2}}$ up to and including the term in $x^4$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite as a power and apply the extended binomial theorem",
+              "explanation": "Write $\\frac{1}{\\sqrt{1 - x^2}} = (1 - x^2)^{-\\frac{1}{2}}$, so $n = -\\frac{1}{2}$ and $u = -x^2$.",
+              "math": "(1 - x^2)^{-\\frac{1}{2}} = 1 + \\binom{-\\frac{1}{2}}{1}(-x^2) + \\binom{-\\frac{1}{2}}{2}(-x^2)^2 + \\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute the fractional coefficients",
+              "explanation": "Write out each coefficient carefully — note that $(-x^2)^2 = +x^4$ and the product of two negative fractions in the numerator is positive.",
+              "math": "= 1 - \\frac{1}{2}(-x^2) + \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}(-x^2)^2 + \\dots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Compute $\\frac{3/4}{2} = \\frac{3}{8}$ to get the expansion up to $x^4$.",
+              "math": "= 1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to create binomial expansion up to the $x^4$ term with $n = -\\frac{1}{2}$.",
+            "(A1)(A1) $1 - \\frac{1}{2}(-x^2) + \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}(-x^2)^2$ (A1 for first two terms, A1 for third term).",
+            "A1 $1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4$."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find a polynomial expression for $\\int \\frac{1}{\\sqrt{1 - x^2}}\\,\\mathrm{d}x$ up to and including the term in $x^5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Integrate term by term",
+              "explanation": "Integrate the expansion from part (b)(i) term by term: $\\frac{1}{2}\\cdot\\frac{x^3}{3} = \\frac{1}{6}x^3$ and $\\frac{3}{8}\\cdot\\frac{x^5}{5} = \\frac{3}{40}x^5$.",
+              "math": "\\int \\left(1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4\\right)\\mathrm{d}x = x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5 + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5\\;(+C)$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The expression $\\frac{25}{48} + \\frac{k}{1280}$, where $k \\in \\mathbb{Z}^+$, can be used to approximate $\\arcsin \\frac{1}{2}$.",
+          "prompt": "Use the result from part (b)(ii) to find the value of $k$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify the antiderivative as $\\arcsin x$",
+              "explanation": "From the IB Data Booklet (AHL 5.15), $\\int \\frac{\\mathrm{d}x}{\\sqrt{1 - x^2}} = \\arcsin x + C$. Since $\\arcsin 0 = 0$, the constant of integration is $C = 0$.",
+              "math": "\\arcsin x = \\int \\frac{\\mathrm{d}x}{\\sqrt{1 - x^2}} \\approx x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = \\frac{1}{2}$",
+              "explanation": "Evaluate each term at $x = \\frac{1}{2}$ (valid since $\\left|\\frac{1}{2}\\right| < 1$).",
+              "math": "\\arcsin\\frac{1}{2} \\approx \\frac{1}{2} + \\frac{1}{6}\\left(\\frac{1}{2}\\right)^3 + \\frac{3}{40}\\left(\\frac{1}{2}\\right)^5 = \\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Match to the given form",
+              "explanation": "Combine the first two fractions: $\\frac{1}{2} + \\frac{1}{48} = \\frac{24 + 1}{48} = \\frac{25}{48}$. Comparing with $\\frac{25}{48} + \\frac{k}{1280}$ yields $k$.",
+              "math": "\\frac{25}{48} + \\frac{3}{1280} = \\frac{25}{48} + \\frac{k}{1280} \\implies k = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\arcsin x = \\int \\frac{\\mathrm{d}x}{\\sqrt{1 - x^2}}$ (seen anywhere).",
+            "(M1) attempt to substitute $x = \\frac{1}{2}$ into their antiderivative from part (b)(ii).",
+            "A1 $\\frac{1}{2} + \\frac{1}{6}\\left(\\frac{1}{2}\\right)^3 + \\frac{3}{40}\\left(\\frac{1}{2}\\right)^5 = \\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280}$.",
+            "A1 $k = 3$ (accept $\\frac{25}{48} + \\frac{3}{1280}$)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an approximation for $\\pi$ in the form $\\frac{p}{640}$ where $p \\in \\mathbb{Z}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "State the exact value of $\\arcsin\\left(\\frac{1}{2}\\right)$",
+              "explanation": "Recall the standard exact trigonometric value $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$, so $\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$.",
+              "math": "\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate to the approximation from part (c) and multiply by $6$",
+              "explanation": "Set $\\frac{\\pi}{6}$ equal to $\\frac{25}{48} + \\frac{3}{1280}$ and isolate $\\pi$.",
+              "math": "\\frac{\\pi}{6} \\approx \\frac{25}{48} + \\frac{3}{1280} \\implies \\pi \\approx 6\\left(\\frac{25}{48} + \\frac{3}{1280}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Convert to a common denominator",
+              "explanation": "Multiply through: $\\frac{6 \\times 25}{48} = \\frac{25}{8}$ and $\\frac{6 \\times 3}{1280} = \\frac{18}{1280} = \\frac{9}{640}$. Note $8 \\times 80 = 640$ (or $8 \\times 160 = 1280$).",
+              "math": "\\pi \\approx \\frac{25}{8} + \\frac{18}{1280} = \\frac{25}{8} + \\frac{9}{640} = \\frac{2000}{640} + \\frac{9}{640}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Combine into final fraction",
+              "explanation": "Add the numerators to obtain the exact rational approximation (notice $\\frac{2009}{640} = 3.1390625 \\approx \\pi$).",
+              "math": "\\pi \\approx \\frac{2009}{640}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$ (seen anywhere).",
+            "(M1) equating their value of $\\arcsin\\left(\\frac{1}{2}\\right)$ to their expression from part (c).",
+            "(A1) $\\pi \\approx \\frac{25}{8} + \\frac{18}{1280}$ OR $\\frac{4000}{1280} + \\frac{18}{1280}$.",
+            "A1 $\\pi \\approx \\frac{2009}{640}$ (accept $p = 2009$; condone '$=$' instead of '$\\approx$')."
+          ],
+          "examinerNotes": "Watch the arithmetic when combining denominators: $1280 = 2 \\times 640$, so $\\frac{4000 + 18}{1280} = \\frac{4018}{1280}$ simplifies by dividing top and bottom by $2$ to $\\frac{2009}{640}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.19-q4",
+      "label": "Nov 2025 P3 TZ3 Q2 (arctan Maclaurin Series & Error Bounds)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "November 2025, Paper 3, TZ3, Q2",
+      "subtopics": [
+        "Maclaurin series",
+        "geometric series",
+        "integration by parts",
+        "alternating series error bound",
+        "approximations of pi"
+      ],
+      "context": "The following question uses Maclaurin series to investigate approximations of mathematical constants and the accuracies of such approximations.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given $|x| < 1$, find the sum to infinity of the geometric series $1 - x^2 + x^4 - x^6 + \\dots$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify first term and common ratio",
+              "explanation": "From the IB Data Booklet (SL 1.8), the sum to infinity of a convergent geometric series is $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$. Here $u_1 = 1$ and $r = -x^2$ (converges since $|x| < 1 \\implies |-x^2| < 1$).",
+              "math": "u_1 = 1, \\quad r = -x^2 \\implies S_\\infty = \\frac{1}{1 - (-x^2)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Simplify the denominator.",
+              "math": "S_\\infty = \\frac{1}{1 + x^2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use $S_\\infty = \\frac{u_1}{1 - r}$.",
+            "A1 $\\frac{1}{1 + x^2}$ (allow grouping as $u_1 = 1 - x^2$ and $r = x^4$)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, use integration to show that the Maclaurin series of $\\arctan x$ may be expressed as $\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate the left-hand side (the sum)",
+              "explanation": "From the IB Data Booklet (AHL 5.15), $\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\arctan x + c$.",
+              "math": "\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\arctan x + c",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate the geometric series term by term",
+              "explanation": "Integrate each term of $1 - x^2 + x^4 - x^6 + \\dots$ using the power rule.",
+              "math": "\\int \\left(1 - x^2 + x^4 - x^6 + \\dots\\right)\\mathrm{d}x = c + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Determine the constant of integration",
+              "explanation": "Substitute $x = 0$ into both sides. Since $\\arctan 0 = 0$, the constant of integration must be $0$.",
+              "math": "x = 0: \\; \\arctan 0 = c + 0 \\implies c = 0 \\implies \\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\arctan x\\;(+c)$.",
+            "A1 $\\int (1 - x^2 + x^4 - x^6 + \\dots)\\,\\mathrm{d}x = (c +)\\, x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots$.",
+            "R1 when $x = 0$, $\\arctan 0 = c + 0 \\implies c = 0$ (leading to given result, AG). Note: The two A1 marks are independent."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Using $x = \\frac{1}{\\sqrt{3}}$ and the first three (non-zero) terms of the Maclaurin series of $\\arctan x$, find an approximation for $\\pi$ to three decimal places.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right)$ to $\\pi$",
+              "explanation": "Recall the exact value $\\tan\\frac{\\pi}{6} = \\frac{1}{\\sqrt{3}}$, so $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}$. Substitute $x = \\frac{1}{\\sqrt{3}}$ into the first three non-zero terms of the series.",
+              "math": "\\frac{\\pi}{6} = \\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "Compute the three-term sum accurately before multiplying by $6$.",
+              "math": "\\frac{\\pi}{6} \\approx 0.526030245\\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Multiply by $6$ and round",
+              "explanation": "Multiply both sides by $6$ and round to three decimal places.",
+              "math": "\\pi \\approx 6 \\times 0.526030245\\dots = 3.15618\\dots \\approx 3.156",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6} \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5$.",
+            "M1 attempt to evaluate the three-term sum.",
+            "A1 $\\pi \\approx 3.156$ (3 d.p.)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "The Maclaurin series of $\\arctan x$ is an example of an alternating series, i.e. a series where consecutive terms are positive and negative. Consider the following theorem:\n\n**Theorem:** For alternating series with terms of decreasing magnitude, the error obtained in using a finite number of terms is less than or equal to the absolute value of the next term in the sequence.\n\nUsing the theorem, the maximum error in using the first three (non-zero) terms as an approximation to $\\arctan x$ is given by $\\left|-\\frac{x^7}{7}\\right|$. In other words, $\\left|\\arctan x - \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5}\\right)\\right| \\le \\left|-\\frac{x^7}{7}\\right|$.",
+          "prompt": "Determine how many (non-zero) terms of the series would need to be used, such that the error in approximating $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right)$ is less than $0.0001$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write down the general magnitude of the next (error) term",
+              "explanation": "The $m$th non-zero term of the $\\arctan x$ series has magnitude $\\frac{x^{2m-1}}{2m-1}$. Using $(m-1)$ terms leaves an error bounded by the $m$th term.",
+              "math": "\\left|\\text{error}\\right| \\le \\frac{1}{2m-1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m-1}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Test consecutive values (or solve numerically on GDC)",
+              "explanation": "Evaluate $\\frac{1}{n}\\left(\\frac{1}{\\sqrt{3}}\\right)^n$ for odd $n = 2m - 1$: $n = 7 \\implies 3.055 \\times 10^{-3}$; $n = 9 \\implies 7.920 \\times 10^{-4}$; $n = 11 \\implies 2.160 \\times 10^{-4}$; $n = 13 \\implies 6.092 \\times 10^{-5}$. (Equivalently, solving $\\frac{1}{2m-1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m-1} < 0.0001$ gives $m > 6.6058\\dots$, so the error term is the $m = 7$th term.)",
+              "math": "\\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{11}}{11} \\approx 2.16 \\times 10^{-4} > 0.0001, \\qquad \\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{13}}{13} \\approx 6.09 \\times 10^{-5} < 0.0001",
+              "markTag": "M1"
+            },
+            {
+              "label": "Conclude the number of terms to keep",
+              "explanation": "Since the $7$th term ($+\\frac{x^{13}}{13}$) is the first term with magnitude less than $0.0001$, we need to use the first $6$ non-zero terms (up to $-\\frac{x^{11}}{11}$).",
+              "math": "6 \\text{ (non-zero) terms are needed}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) recognition that the error term is $\\frac{x^{2m-1}}{2m-1}$. M1 attempt to solve $\\frac{1}{2m-1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m-1} < 0.0001$ (or $m = 6.60583\\dots \\implies 7$). A1 $6$ (non-zero) terms are needed.",
+            "METHOD 2: (M1) recognition of error term. M1 evaluate at least two consecutive terms: $n=7: 0.003054\\dots$, $n=9: 0.0007919\\dots$, $n=11: 0.0002159\\dots$, $n=13: 0.00006092\\dots$. A1 $6$ (non-zero) terms are needed.",
+            "METHOD 3: (M1) attempt actual error $|\\arctan(1/\\sqrt{3}) - S_m|$. M1 at least two consecutive values ($m=4: 0.000623$, $m=5: 0.000169$, $m=6: 0.0000473$). A1 $6$ (non-zero) terms are needed."
+          ],
+          "examinerNotes": "Classic off-by-one trap! The $7$th term ($x^{13}/13$) is the *error term* (the first omitted term), which means you keep $6$ non-zero terms."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "By using integration by parts, show that $\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose $u$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+              "explanation": "Using the IB Data Booklet integration by parts formula (AHL 5.16), $\\int u\\,\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$, set $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$.",
+              "math": "u = \\arctan x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1}{1 + x^2}, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 \\implies v = x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply integration by parts",
+              "explanation": "Substitute into the definite integration by parts formula from $0$ to $\\frac{1}{\\sqrt{3}}$.",
+              "math": "\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\Big[x\\arctan x\\Big]_0^{\\frac{1}{\\sqrt{3}}} - \\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x}{1 + x^2}\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Evaluate the remaining integral by substitution",
+              "explanation": "Notice the derivative of $1 + x^2$ is $2x$, so $\\int \\frac{x}{1 + x^2}\\,\\mathrm{d}x = \\frac{1}{2}\\ln(1 + x^2)$. Substitute both limits.",
+              "math": "= \\Big[x\\arctan x\\Big]_0^{\\frac{1}{\\sqrt{3}}} - \\frac{1}{2}\\Big[\\ln(1 + x^2)\\Big]_0^{\\frac{1}{\\sqrt{3}}} = \\left(\\frac{1}{\\sqrt{3}}\\arctan\\frac{1}{\\sqrt{3}} - 0\\right) - \\frac{1}{2}\\left(\\ln\\left(1 + \\frac{1}{3}\\right) - \\ln 1\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to exact form",
+              "explanation": "Since $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6}$, $1 + \\frac{1}{3} = \\frac{4}{3}$, and $\\ln 1 = 0$, the required result follows directly.",
+              "math": "= \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$ (or equivalent).",
+            "A1A1 $\\Big[x\\arctan x\\Big]_0^{\\frac{1}{\\sqrt{3}}} - \\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x}{1 + x^2}\\,\\mathrm{d}x$ (A1 for each term).",
+            "A1 $\\Big[x\\arctan x\\Big]_0^{\\frac{1}{\\sqrt{3}}} - \\frac{1}{2}\\Big[\\ln(1 + x^2)\\Big]_0^{\\frac{1}{\\sqrt{3}}} = \\frac{1}{\\sqrt{3}}\\arctan\\frac{1}{\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$.",
+            "AG $\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $\\int_0^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7}\\right)\\mathrm{d}x$, giving your answer to six decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule to each term before evaluating on the GDC (or integrate directly on the GDC).",
+              "math": "\\left[\\frac{x^2}{2} - \\frac{x^4}{12} + \\frac{x^6}{30} - \\frac{x^8}{56}\\right]_0^{\\frac{1}{\\sqrt{3}}} = \\frac{1}{6} - \\frac{1}{108} + \\frac{1}{810} - \\frac{1}{4536}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Round to six decimal places",
+              "explanation": "Evaluating gives $0.1584215168\\dots$.",
+              "math": "\\approx 0.158422",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A2 $0.158422$ (6 d.p.)."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "prompt": "Use the results in parts (e) and (f) to find an approximation for $\\pi$. Give your answer to four decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate the exact and approximate integrals",
+              "explanation": "Set the exact expression from part (e) approximately equal to the numerical value from part (f).",
+              "math": "\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\pi$ and round to 4 d.p.",
+              "explanation": "Add $\\frac{1}{2}\\ln\\frac{4}{3}$ to both sides and multiply by $6\\sqrt{3}$. (Both the rounded $0.158422$ and unrounded $0.1584215\\dots$ give $3.1412$ to $4$ d.p.!)",
+              "math": "\\pi \\approx 6\\sqrt{3}\\left(0.158422 + \\frac{1}{2}\\ln\\frac{4}{3}\\right) = 3.1412096\\dots \\approx 3.1412",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to solve $\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422$ for $\\pi$.",
+            "A1 $\\pi \\approx 3.1412$ (4 d.p.)."
+          ]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Verify",
+          "context": "Notice that $\\int_0^{\\frac{1}{\\sqrt{3}}}\\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots\\right)\\mathrm{d}x$ may be considered as the sum of alternating terms:\n\n$$\\int_0^{\\frac{1}{\\sqrt{3}}}\\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots\\right)\\mathrm{d}x = \\int_0^{\\frac{1}{\\sqrt{3}}} x\\,\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}}\\left(-\\frac{x^3}{3}\\right)\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}}\\left(\\frac{x^5}{5}\\right)\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}}\\left(-\\frac{x^7}{7}\\right)\\mathrm{d}x + \\dots$$\n\nHere $\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is approximated using the sum of the first four definite integrals. Recall the alternating series error theorem: for alternating series with terms of decreasing magnitude, the error obtained in using a finite number of terms is less than or equal to the absolute value of the next term in the sequence.",
+          "prompt": "Verify that the theorem used in part (d) holds in this case.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute the theorem's error bound (5th definite integral)",
+              "explanation": "The next term after $-\\frac{x^7}{7}$ in the $\\arctan x$ series is $+\\frac{x^9}{9}$. Evaluate the absolute value of its integral from $0$ to $\\frac{1}{\\sqrt{3}}$.",
+              "math": "\\left|\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{\\frac{1}{\\sqrt{3}}} = \\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{10}}{90} = \\frac{1}{90 \\times 243} \\approx 4.57 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the actual error",
+              "explanation": "Subtract the four-term approximation from part (f) from the exact value in part (e), which is $0.158458858\\dots$.",
+              "math": "\\left|\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422\\right| = 0.158458858\\dots - 0.158422 \\approx 3.69 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare actual error with the bound",
+              "explanation": "Using the unrounded part (f) value gives $3.73 \\times 10^{-5}$, which is also strictly less than the bound.",
+              "math": "3.69 \\times 10^{-5} < 4.57 \\times 10^{-5} \\implies \\text{hence the theorem holds}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "(M1) theorem error given by $\\left|\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{\\frac{1}{\\sqrt{3}}}$.",
+            "A1 $4.57 \\times 10^{-5}$.",
+            "(M1) attempt to evaluate the actual error: $\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422$.",
+            "A1 $3.69 \\times 10^{-5}$ (accept $3.73 \\times 10^{-5}$ from using unrounded answer in part (f); independent of previous M1A1).",
+            "R1 $3.69 \\times 10^{-5} < 4.57 \\times 10^{-5}$, hence theorem holds (AG)."
+          ]
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Determine",
+          "context": "Suppose that the maximum error in approximating $\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is required to be at most $1 \\times 10^{-6}$.",
+          "prompt": "Determine the smallest number of (non-zero) terms of the Maclaurin series for $\\arctan x$ that should be used.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express the general error bound as a definite integral",
+              "explanation": "The error bound from omitting the term of odd degree $n$ (where $n = 2m - 1$ for the $m$th non-zero term) is $\\left|\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^n}{n}\\,\\mathrm{d}x\\right|$.",
+              "math": "\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^n}{n}\\,\\mathrm{d}x = \\left[\\frac{x^{n+1}}{n(n+1)}\\right]_0^{\\frac{1}{\\sqrt{3}}} = \\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{n+1}}{n(n+1)}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set up and solve the inequality using GDC",
+              "explanation": "Require the error bound to be at most $1 \\times 10^{-6}$. Solving graphically/numerically on GDC gives $n > 14.3336\\dots$ (or equivalently, with $n = 2m - 1$, $m > 7.6668\\dots$). Alternatively, evaluate consecutive odd $n$: $n = 13 \\implies 2.512 \\times 10^{-6}$, $n = 15 \\implies 6.351 \\times 10^{-7}$.",
+              "math": "\\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{n+1}}{n(n+1)} \\le 1 \\times 10^{-6} \\implies n = 14.3336\\dots \\implies n = 15",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Convert degree $n = 15$ to number of kept terms",
+              "explanation": "Since $n = 15 = 2(8) - 1$, the $8$th non-zero term ($+\\frac{x^{15}}{15}$) is the first omitted term (the error term). Therefore we must keep the first $7$ non-zero terms (up to $-\\frac{x^{13}}{13}$).",
+              "math": "7 \\text{ (non-zero) terms are required}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition error is of the form $\\int_0^{\\frac{1}{\\sqrt{3}}} \\left(\\frac{x^n}{n}\\right)\\mathrm{d}x$ (condone absence of limits for M1).",
+            "A1 $\\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{n+1}}{n(n+1)} < 1 \\times 10^{-6}$ (or equivalent with $n = 2m - 1$ or $2m + 1$).",
+            "(M1) attempt to solve using GDC (or evaluate at least two consecutive odd values of $n > 9$: $n = 13 \\implies 2.512 \\times 10^{-6}$, $n = 15 \\implies 6.351 \\times 10^{-7}$).",
+            "A1 $n = 14.3336\\dots \\implies n = 15$ (or $m = 7.66681\\dots$ for $2m-1$; or $m = 6.66681\\dots$ for $2m+1$).",
+            "A1 hence the $8$th term is the error term, so we require $7$ (non-zero) terms. (Method 4 using actual error: $6$ terms gives $2.008 \\times 10^{-6}$, $7$ terms gives $5.040 \\times 10^{-7} \\implies 7$ terms.)"
+          ],
+          "examinerNotes": "Double-check your term count! The sequence of odd degrees is $1, 3, 5, 7, 9, 11, 13, 15$ — that makes $x^{15}/15$ the $8$th non-zero term. Because the error bound uses the *next* omitted term, we only need to include $7$ non-zero terms (up to $-x^{13}/13$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.19-ex1",
+      "label": "Extra Practice 1 (Maclaurin Series of eˣ sin x)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "AHL 5.19 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "Maclaurin series",
+        "product of series",
+        "exponential and trigonometric series"
+      ],
+      "context": "Use the standard Maclaurin series from the IB Data Booklet (AHL 5.19) to find the expansion of a product of functions.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the Maclaurin series of $e^x \\sin x$ up to the term in $x^3$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write down the standard series for $e^x$ and $\\sin x$",
+              "explanation": "From the IB Data Booklet (AHL 5.19), $e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\dots$ and $\\sin x = x - \\frac{x^3}{3!} + \\dots$. Keep terms up to $x^2$ in $e^x$ (since $\\sin x$ starts at $x$) and up to $x^3$ in $\\sin x$.",
+              "math": "e^x \\sin x = \\left(1 + x + \\frac{x^2}{2} + \\dots\\right)\\left(x - \\frac{x^3}{6} + \\dots\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply out keeping terms up to $x^3$",
+              "explanation": "Expand every pair whose powers sum to $3$ or less: $1 \\cdot x = x$, $x \\cdot x = x^2$, $\\frac{x^2}{2} \\cdot x = \\frac{x^3}{2}$, and $1 \\cdot \\left(-\\frac{x^3}{6}\\right) = -\\frac{x^3}{6}$.",
+              "math": "= x + x^2 + \\left(\\frac{1}{2} - \\frac{1}{6}\\right)x^3 + \\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Collect like terms",
+              "explanation": "Simplify $\\frac{1}{2} - \\frac{1}{6} = \\frac{3 - 1}{6} = \\frac{1}{3}$.",
+              "math": "e^x \\sin x = x + x^2 + \\frac{x^3}{3} + \\dots",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1A1 correct product $\\left(1 + x + \\frac{x^2}{2} + \\dots\\right)\\left(x - \\frac{x^3}{6} + \\dots\\right)$.",
+            "M1 expanding and collecting all terms up to $x^3$: $x + x^2 + \\frac{x^3}{2} - \\frac{x^3}{6} + \\dots$.",
+            "A1 $x + x^2 + \\frac{x^3}{3} + \\dots$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.19-ex2",
+      "label": "Extra Practice 2 (Maclaurin Series of ln(1 + x²))",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 2,
+      "source": "AHL 5.19 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "Maclaurin series",
+        "substitution",
+        "logarithmic series"
+      ],
+      "context": "Use the standard Maclaurin series for $\\ln(1 + x)$ from the IB Data Booklet (AHL 5.19).",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the series for $\\ln(1 + x^2)$ up to the term in $x^6$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Recall the standard series for $\\ln(1 + u)$",
+              "explanation": "From the IB Data Booklet (AHL 5.19), $\\ln(1 + u) = u - \\frac{u^2}{2} + \\frac{u^3}{3} - \\dots$ (valid for $-1 < u \\le 1$). Substitute $u = x^2$.",
+              "math": "\\ln(1 + x^2) = x^2 - \\frac{(x^2)^2}{2} + \\frac{(x^2)^3}{3} - \\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify powers",
+              "explanation": "Expand the powers to obtain the series up to $x^6$ (valid for $|x| \\le 1$).",
+              "math": "\\ln(1 + x^2) = x^2 - \\frac{x^4}{2} + \\frac{x^6}{3} - \\dots",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 substitute $u = x^2$ into $\\ln(1 + u) = u - \\frac{u^2}{2} + \\frac{u^3}{3} - \\dots$.",
+            "A1 $x^2 - \\frac{x^4}{2} + \\frac{x^6}{3}$ (condone omission of $-\\dots$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.19-ex3",
+      "label": "Extra Practice 3 (Approximating √1.1)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "AHL 5.19 Knowledge & Practice — Extra Practice Q3",
+      "subtopics": [
+        "Maclaurin series",
+        "binomial expansion",
+        "numerical approximation"
+      ],
+      "context": "Use the Maclaurin / extended binomial series $(1 + x)^p$ for $p \\in \\mathbb{Q}$ and $|x| < 1$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Estimate",
+          "prompt": "Use the series for $\\sqrt{1 + x}$ up to $x^2$ to estimate $\\sqrt{1.1}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Expand $\\sqrt{1 + x} = (1 + x)^{\\frac{1}{2}}$ up to $x^2$",
+              "explanation": "From the IB Data Booklet (AHL 5.19 / AHL 1.9), $(1 + x)^p = 1 + px + \\frac{p(p-1)}{2!}x^2 + \\dots$. Substitute $p = \\frac{1}{2}$.",
+              "math": "(1 + x)^{\\frac{1}{2}} = 1 + \\frac{1}{2}x + \\frac{\\left(\\frac{1}{2}\\right)\\left(-\\frac{1}{2}\\right)}{2!}x^2 + \\dots = 1 + \\frac{x}{2} - \\frac{x^2}{8} + \\dots",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $x = 0.1$",
+              "explanation": "Write $\\sqrt{1.1} = \\sqrt{1 + 0.1}$, valid since $|0.1| < 1$.",
+              "math": "\\sqrt{1.1} \\approx 1 + \\frac{0.1}{2} - \\frac{(0.1)^2}{8} = 1 + 0.05 - \\frac{0.01}{8}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the estimate",
+              "explanation": "Since $\\frac{0.01}{8} = 0.00125$, subtract to obtain the exact decimal estimate (the true value is $1.04881\\dots$).",
+              "math": "\\sqrt{1.1} \\approx 1.05 - 0.00125 = 1.04875",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1A1 $\\sqrt{1 + x} = 1 + \\frac{x}{2} - \\frac{x^2}{8} + \\dots$.",
+            "M1 substitute $x = 0.1$: $1 + \\frac{0.1}{2} - \\frac{0.01}{8}$.",
+            "A1 $1.04875$ (true value $1.04881\\dots$)."
+          ]
+        }
+      ]
+    }
+  ]
+}

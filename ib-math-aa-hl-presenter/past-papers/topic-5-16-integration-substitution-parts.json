@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 5.16",
+  "topicTitle": "Integration by substitution and by parts",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — AHL 5.16",
+  "questions": [
+    {
+      "id": "math-t5-5.16-q1",
+      "label": "May 2025 P1 TZ1 Q12 (Reduction Formula for cosⁿ x)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 1, TZ1, Q12",
+      "subtopics": [
+        "integration by parts",
+        "reduction formula",
+        "volume of revolution",
+        "Maclaurin series",
+        "limits"
+      ],
+      "context": "Consider the family of functions $f_n(x) = \\cos^n x$, where $x \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "By writing $\\cos^n x$ as $\\cos^{n-1} x \\cos x$, show that $$\\int \\cos^n x \\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x \\,\\mathrm{d}x - (n - 1)\\int \\cos^n x \\,\\mathrm{d}x \\quad \\text{for } n > 1.$$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "From the IB Data Booklet, integration by parts states $\\int u \\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v \\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Rewrite $\\cos^n x = \\cos^{n-1} x \\cos x$ and choose $u = \\cos^{n-1} x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x$. Differentiate $u$ using the chain rule and integrate $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+              "math": "u = \\cos^{n-1} x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = -(n - 1)\\cos^{n-2} x \\sin x, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x \\implies v = \\sin x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the integration by parts formula",
+              "explanation": "Substitute $u$, $v$, and $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ into the formula, watching the double negative sign on the remaining integral.",
+              "math": "\\int \\cos^n x \\,\\mathrm{d}x = \\cos^{n-1} x \\sin x - \\int \\sin x \\bigl(-(n - 1)\\cos^{n-2} x \\sin x\\bigr)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x \\sin^2 x \\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Use the Pythagorean identity",
+              "explanation": "From the IB Data Booklet, $\\cos^2 x + \\sin^2 x = 1$, so replace $\\sin^2 x$ with $1 - \\cos^2 x$ and expand.",
+              "math": "\\int \\cos^n x \\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x (1 - \\cos^2 x)\\,\\mathrm{d}x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Split the integral into the required form",
+              "explanation": "Expand $\\cos^{n-2} x (1 - \\cos^2 x) = \\cos^{n-2} x - \\cos^n x$ and split into two integrals.",
+              "math": "\\int \\cos^n x \\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x \\,\\mathrm{d}x - (n - 1)\\int \\cos^n x \\,\\mathrm{d}x",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to use integration by parts on $f_n(x) = \\cos^{n-1} x \\cos x$ with $u = \\cos^{n-1} x$, $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x$",
+            "A1A1 $\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + \\int (n-1)\\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x$ (A1 for each term with correct signs)",
+            "A1 $= \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x (1 - \\cos^2 x)\\,\\mathrm{d}x$",
+            "AG $= \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n-1)\\int \\cos^n x\\,\\mathrm{d}x$"
+          ],
+          "examinerNotes": "Always check the sign from differentiating $\\cos x$: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x) = -\\sin x$, which cancels the minus sign in the integration by parts formula."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $$\\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n - 1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x \\quad \\text{for } n > 1.$$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Collect like integral terms",
+              "explanation": "Add $(n - 1)\\int \\cos^n x\\,\\mathrm{d}x$ to both sides of the identity from part (a) and write $\\cos^n x = f_n(x)$ and $\\cos^{n-2} x = f_{n-2}(x)$.",
+              "math": "\\int f_n(x)\\,\\mathrm{d}x + (n - 1)\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and divide by $n$",
+              "explanation": "Combine the left-hand side coefficients ($1 + n - 1 = n$) and divide every term by $n$ (valid since $n > 1$).",
+              "math": "n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int f_{n-2}(x)\\,\\mathrm{d}x \\implies \\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n - 1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to rearrange the equation from part (a) to collect terms in $\\int f_n(x)\\,\\mathrm{d}x$ (or $\\int \\cos^n x\\,\\mathrm{d}x$)",
+            "A1 $n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int f_{n-2}(x)\\,\\mathrm{d}x$",
+            "AG $\\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n-1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an expression for $\\int \\cos^4 x \\,\\mathrm{d}x$, giving your answer in the form $p\\cos^3 x \\sin x + q\\cos x \\sin x + rx + c$ where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the reduction formula with $n = 4$",
+              "explanation": "Substitute $n = 4$ into the formula from part (b) to reduce $\\int \\cos^4 x\\,\\mathrm{d}x$ to an integral involving $\\cos^2 x$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the reduction formula again with $n = 2$",
+              "explanation": "Substitute $n = 2$ into the same reduction formula (since $2 > 1$). Alternatively, use the IB Data Booklet double-angle identity $\\cos 2x = 2\\cos^2 x - 1 \\implies \\cos^2 x = \\frac{\\cos 2x + 1}{2}$, which also yields $\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}x$ after using $\\sin 2x = 2\\sin x \\cos x$.",
+              "math": "\\int \\cos^2 x\\,\\mathrm{d}x = \\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x = \\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}x + c_1",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Expand and include the constant of integration",
+              "explanation": "Substitute $\\int \\cos^2 x\\,\\mathrm{d}x$ back into the expression for $\\int \\cos^4 x\\,\\mathrm{d}x$ and simplify fractions.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}x\\right) + c = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use reduction formula for $n=4$: $\\frac{1}{4}\\cos^3 x\\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x$",
+            "(M1) attempt to apply reduction formula again for $n=2$ (or double-angle identity $\\cos^2 x = \\frac{\\cos 2x + 1}{2}$)",
+            "(A1) $\\frac{1}{4}\\cos^3 x\\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x\\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x\\right)$ (or equivalent with $\\cos 2x$)",
+            "A1 $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c$"
+          ],
+          "examinerNotes": "Do not omit the constant of integration $+c$. Notice that all three coefficients $p = \\frac{1}{4}$, $q = \\frac{3}{8}$, and $r = \\frac{3}{8}$ belong to $\\mathbb{Q}^+$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The region $R$ is enclosed by the graph of $y = \\cos^2 x$ and the $x$-axis where $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$, as shown in the following diagram. The region $R$ is rotated by $2\\pi$ radians around the $x$-axis to form a solid of revolution.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-16-integration-substitution-parts/t5-16-q1-region.svg",
+              "alt": "Shaded region R enclosed by y = cos squared x and the x-axis from -pi/2 to pi/2",
+              "caption": "Region $R$ enclosed by $y = \\cos^2 x$ and the $x$-axis for $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$."
+            }
+          ],
+          "prompt": "Find the volume of the solid.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the volume of revolution integral",
+              "explanation": "From the IB Data Booklet, the volume of a solid formed by rotating $y = f(x)$ around the $x$-axis between $x = a$ and $x = b$ is $V = \\int_a^b \\pi y^2\\,\\mathrm{d}x$. Here $y = \\cos^2 x$, so $y^2 = \\cos^4 x$.",
+              "math": "V = \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\pi \\left(\\cos^2 x\\right)^2 \\mathrm{d}x = \\pi \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos^4 x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the antiderivative from part (c)",
+              "explanation": "Evaluate the antiderivative between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$. Since $\\cos\\left(\\pm\\frac{\\pi}{2}\\right) = 0$, the first two terms vanish at both limits.",
+              "math": "V = \\pi \\left[\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x\\right]_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limits",
+              "explanation": "Subtract the lower limit value from the upper limit value.",
+              "math": "V = \\pi \\left[\\left(0 + 0 + \\frac{3\\pi}{16}\\right) - \\left(0 + 0 - \\frac{3\\pi}{16}\\right)\\right] = \\pi \\cdot \\frac{3\\pi}{8} = \\frac{3\\pi^2}{8}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use volume of revolution formula with $\\pi$ and $(\\cos^2 x)^2$",
+            "(A1) $V = \\int_{-\\pi/2}^{\\pi/2} \\pi (\\cos^2 x)^2\\,\\mathrm{d}x$ or $2\\int_0^{\\pi/2} \\pi (\\cos^2 x)^2\\,\\mathrm{d}x$ (condone omitted $\\mathrm{d}x$)",
+            "(M1) attempt to substitute correct limits into their part (c) expression and subtract",
+            "A1 $\\frac{3\\pi^2}{8}$"
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the Maclaurin series of $f_n(x)$ up to the term in $x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the Maclaurin series for $\\cos x$",
+              "explanation": "From the IB Data Booklet, $\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots$. Raise this expansion to the power of $n$. (Alternatively, differentiate $f_n(x)$ twice to get $f_n(0)=1$, $f_n'(0)=0$, $f_n''(0)=-n$.)",
+              "math": "f_n(x) = (\\cos x)^n = \\left(1 - \\frac{x^2}{2} + \\cdots\\right)^n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand using the binomial theorem",
+              "explanation": "From the IB Data Booklet, $(1 + u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\cdots$. With $u = -\\frac{x^2}{2} + \\cdots$, higher powers of $u$ contribute only $x^4$ and above.",
+              "math": "f_n(x) = 1 + n\\left(-\\frac{x^2}{2}\\right) + \\cdots = 1 - \\frac{nx^2}{2} + \\cdots",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to raise the Maclaurin series for $\\cos x$ to the power $n$ (OR differentiate $f_n(x)$ twice)",
+            "A2 $1 - \\frac{nx^2}{2} + \\cdots$ (Method 2: A1 for $f_n'(x) = -n\\cos^{n-1}x\\sin x$ and $f_n''(x) = -n\\cos^n x + n(n-1)\\cos^{n-2}x\\sin^2 x$, A1 for $1 - \\frac{nx^2}{2} + \\cdots$)"
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find $\\displaystyle \\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2}$ in terms of $n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the Maclaurin expansion",
+              "explanation": "Replace $f_n(x)$ with $1 - \\frac{nx^2}{2} + \\text{(higher powers of } x\\text{)}$ from part (e)(i). (Alternatively, apply l'Hôpital's rule twice to the $\\frac{0}{0}$ form.)",
+              "math": "\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2} = \\lim_{x \\to 0} \\frac{\\left(1 - \\frac{nx^2}{2} + \\cdots\\right) - 1}{x^2} = \\lim_{x \\to 0} \\left(-\\frac{n}{2} + \\text{powers of } x\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "All remaining terms contain positive powers of $x$ and vanish as $x \\to 0$.",
+              "math": "\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2} = -\\frac{n}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute their Maclaurin expansion for $f_n(x)$ (OR apply l'Hôpital's rule twice on $\\frac{\\cos^n x - 1}{x^2}$)",
+            "A1 $-\\frac{n}{2}$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.16-q2",
+      "label": "May 2025 P2 TZ2 Q11 (Spinning Top Exponential PDF)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "May 2025, Paper 2, TZ2, Q11",
+      "subtopics": [
+        "integration by parts",
+        "probability density function",
+        "l'Hôpital's rule",
+        "median",
+        "combinations"
+      ],
+      "context": "A mathematics class of $15$ students plays a game which requires three equal size teams. The game involves the spinning of a top. The time, $T$, in minutes that the spinning top is in motion can be modelled by the probability density function $f$ where $$f(t) = \\begin{cases} kt\\mathrm{e}^{-3t}, & t \\ge 0 \\\\ 0, & \\text{otherwise} \\end{cases}$$ and $k \\in \\mathbb{Z}^+$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-16-integration-substitution-parts/t5-16-q2-top.svg",
+          "alt": "Diagram of a spinning top with a slightly tilted cylindrical handle and conical base",
+          "caption": "Spinning top used in the class game."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the total number of ways that the three teams can be chosen.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Choose three groups of $5$ sequentially",
+              "explanation": "Choose $5$ students from $15$ for the first team, then $5$ from the remaining $10$ for the second team, and the remaining $5$ form the third team.",
+              "math": "\\binom{15}{5} \\times \\binom{10}{5} \\times \\binom{5}{5} = 3003 \\times 252 \\times 1 = 756\\,756",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide out identical team orderings",
+              "explanation": "Because the three teams are unlabelled (indistinguishable), divide by the $3! = 6$ ways to order the three teams. (Equivalently, pick one student and select their 4 teammates, then do the same for the remaining students: $\\binom{14}{4}\\binom{9}{4}\\binom{4}{4}$.)",
+              "math": "\\frac{756\\,756}{3!} = \\frac{756\\,756}{6} = 126\\,126",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\binom{15}{5} \\times \\binom{10}{5} \\times \\binom{5}{5}$ ($= 756\\,756$) or $\\frac{15!}{5!\\,5!\\,5!}$",
+            "(A1) dividing by $3!$ ($= 6$)",
+            "A1 $126\\,126$"
+          ],
+          "examinerNotes": "A very common error is forgetting to divide by $3!$ when splitting into equal-size unlabelled teams."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\displaystyle \\int_0^a f(t)\\,\\mathrm{d}t = \\frac{k}{9}\\left[1 - (3a + 1)\\mathrm{e}^{-3a}\\right]$, where $a \\in \\mathbb{R}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "From the IB Data Booklet, $\\int u \\frac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\mathrm{d}t = uv - \\int v \\frac{\\mathrm{d}u}{\\mathrm{d}t}\\,\\mathrm{d}t$. Factor out the constant $k$, then choose $u = t$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t}$.",
+              "math": "u = t \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}t} = 1, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t} \\implies v = -\\frac{1}{3}\\mathrm{e}^{-3t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the formula and evaluate the second integral",
+              "explanation": "Substitute into the integration by parts formula and integrate $\\mathrm{e}^{-3t}$ a second time.",
+              "math": "\\int_0^a f(t)\\,\\mathrm{d}t = k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\int_0^a \\mathrm{e}^{-3t}\\,\\mathrm{d}t\\right\\} = k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\left[-\\frac{1}{3}\\mathrm{e}^{-3t}\\right]_0^a\\right\\}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute limits and factor $\\frac{k}{9}$",
+              "explanation": "Evaluate at $t = a$ and $t = 0$ (noting $\\mathrm{e}^0 = 1$), then factor out $\\frac{1}{9}$.",
+              "math": "\\int_0^a f(t)\\,\\mathrm{d}t = k\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - \\frac{1}{9}\\mathrm{e}^{-3a} + \\frac{1}{9}\\right) = \\frac{k}{9}\\left[1 - (3a + 1)\\mathrm{e}^{-3a}\\right]",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use integration by parts with $u = t$, $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t}$",
+            "A1 $\\int \\mathrm{e}^{-3t}\\,\\mathrm{d}t = -\\frac{1}{3}\\mathrm{e}^{-3t}$ seen anywhere",
+            "A1 $k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\left[-\\frac{1}{3}\\mathrm{e}^{-3t}\\right]_0^a\\right\\}$ (condone missing $k$ and limits up to this stage)",
+            "A1 $k\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - \\frac{1}{9}\\mathrm{e}^{-3a} + \\frac{1}{9}\\right)$ leading to AG $\\frac{k}{9}\\left[1 - (3a+1)\\mathrm{e}^{-3a}\\right]$"
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Use l'Hôpital's rule to find $\\displaystyle \\lim_{x \\to \\infty} (3x + 1)\\mathrm{e}^{-3x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite as a quotient and apply l'Hôpital's rule",
+              "explanation": "Express the product as $\\frac{3x + 1}{\\mathrm{e}^{3x}}$, which is the indeterminate form $\\frac{\\infty}{\\infty}$ as $x \\to \\infty$. Differentiate numerator and denominator separately.",
+              "math": "\\lim_{x \\to \\infty} \\frac{3x + 1}{\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{3}{3\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{1}{\\mathrm{e}^{3x}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "As $x \\to \\infty$, $\\mathrm{e}^{3x} \\to \\infty$, so the reciprocal tends to $0$.",
+              "math": "\\lim_{x \\to \\infty} \\frac{1}{\\mathrm{e}^{3x}} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{x \\to \\infty} \\frac{3x+1}{\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{3}{3\\mathrm{e}^{3x}}$ (must be seen)",
+            "A1 $= 0$"
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, by considering $\\displaystyle \\lim_{a \\to \\infty} \\int_0^a f(t)\\,\\mathrm{d}t$, find the value of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate the improper integral",
+              "explanation": "Substitute the result of part (b) and apply the limit from part (c)(i).",
+              "math": "\\lim_{a \\to \\infty} \\int_0^a f(t)\\,\\mathrm{d}t = \\frac{k}{9}\\left(1 - \\lim_{a \\to \\infty} \\frac{3a + 1}{\\mathrm{e}^{3a}}\\right) = \\frac{k}{9}(1 - 0) = \\frac{k}{9}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use the total probability condition",
+              "explanation": "For a valid probability density function, the total area under the curve equals $1$: $\\int_{-\\infty}^{\\infty} f(t)\\,\\mathrm{d}t = 1$.",
+              "math": "\\frac{k}{9} = 1 \\implies k = 9",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{k}{9}(1 - 0)$",
+            "(M1) recognising that total area of probability density function $= 1$",
+            "A1 $k = 9$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the median length of time that a spinning top is in motion.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the cumulative probability equal to $0.5$",
+              "explanation": "The median $m$ satisfies $\\int_0^m f(t)\\,\\mathrm{d}t = 0.5$. Substitute $k = 9$ into the expression from part (b).",
+              "math": "1 - (3m + 1)\\mathrm{e}^{-3m} = 0.5 \\implies (3m + 1)\\mathrm{e}^{-3m} = 0.5",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve numerically using a GDC",
+              "explanation": "Solve $(3m + 1)\\mathrm{e}^{-3m} = 0.5$ graphically or with a numerical solver to obtain $m$ in minutes (3 s.f.).",
+              "math": "m = 0.559449\\ldots \\approx 0.559\\text{ min} \\quad (\\text{or } 33.6\\text{ s})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that $\\int_0^m f(t)\\,\\mathrm{d}t = 0.5$ or $1 - (3m+1)\\mathrm{e}^{-3m} = 0.5$",
+            "A1 $0.559\\text{ min}$ (or $33.6\\text{ s}$)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.16-q3",
+      "label": "May 2025 P2 TZ3 Q12 (Integrating Factor & Tangent Pencil)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2025, Paper 2, TZ3, Q12",
+      "subtopics": [
+        "repeated integration by parts",
+        "integrating factor",
+        "differential equation",
+        "curve sketching",
+        "tangent lines"
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\displaystyle \\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "First integration by parts",
+              "explanation": "From the IB Data Booklet, $\\int u \\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v \\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Choose the polynomial factor $u = x^2 - 5$ (so differentiating lowers its degree) and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^x$.",
+              "math": "u = x^2 - 5,\\; \\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x, \\quad v = \\mathrm{e}^x \\implies \\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x = (x^2 - 5)\\mathrm{e}^x - 2\\int x\\mathrm{e}^x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Second integration by parts",
+              "explanation": "Apply integration by parts a second time to $\\int x\\mathrm{e}^x\\,\\mathrm{d}x$ with $u = x$, $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^x$ ($\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 1$, $v = \\mathrm{e}^x$).",
+              "math": "\\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x = (x^2 - 5)\\mathrm{e}^x - 2\\left(x\\mathrm{e}^x - \\int \\mathrm{e}^x\\,\\mathrm{d}x\\right) = (x^2 - 5)\\mathrm{e}^x - 2\\left(x\\mathrm{e}^x - \\mathrm{e}^x\\right) + c",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Simplify and collect terms",
+              "explanation": "Expand the brackets, combine like terms multiplying $\\mathrm{e}^x$, and include the constant of integration $+c$.",
+              "math": "\\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x = (x^2 - 2x - 3)\\mathrm{e}^x + c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use integration by parts",
+            "A1 $(x^2 - 5)\\mathrm{e}^x - 2\\int x\\mathrm{e}^x\\,\\mathrm{d}x$",
+            "(M1) attempt to use integration by parts a second time",
+            "A1 $(x^2 - 5)\\mathrm{e}^x - 2\\left(x\\mathrm{e}^x - \\int \\mathrm{e}^x\\,\\mathrm{d}x\\right)$",
+            "(A1) $(x^2 - 5)\\mathrm{e}^x - 2(x\\mathrm{e}^x - \\mathrm{e}^x)$",
+            "A1 $(x^2 - 2x - 3)\\mathrm{e}^x + c$ (or equivalent)"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "Consider the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 - y - 5$.",
+          "prompt": "By solving the differential equation, show that its solution can be expressed in the form $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$, where $C$ is a constant.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rearrange into standard linear form and find the integrating factor",
+              "explanation": "From the IB Data Booklet, a first-order linear DE $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + P(x)y = Q(x)$ has integrating factor $I(x) = \\mathrm{e}^{\\int P(x)\\,\\mathrm{d}x}$. Rearrange the DE so $P(x) = 1$ and $Q(x) = x^2 - 5$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y = x^2 - 5 \\implies I(x) = \\mathrm{e}^{\\int 1\\,\\mathrm{d}x} = \\mathrm{e}^x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through and rewrite using the product rule",
+              "explanation": "Multiply every term by $\\mathrm{e}^x$ so the left-hand side collapses to an exact derivative $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^x y)$.",
+              "math": "\\mathrm{e}^x \\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\mathrm{e}^x y = (x^2 - 5)\\mathrm{e}^x \\implies \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^x y\\right) = (x^2 - 5)\\mathrm{e}^x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate using part (a) and solve for $y$",
+              "explanation": "Integrate both sides with respect to $x$, reusing the antiderivative from part (a), then multiply through by $\\mathrm{e}^{-x}$.",
+              "math": "\\mathrm{e}^x y = (x^2 - 2x - 3)\\mathrm{e}^x + C \\implies y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) rearranging to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y = x^2 - 5$ AND attempting to find the integrating factor",
+            "A1 $\\mathrm{e}^{\\int \\mathrm{d}x} = \\mathrm{e}^x$ seen anywhere",
+            "M1 $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^x y) = (x^2 - 5)\\mathrm{e}^x$ or $\\mathrm{e}^x y = \\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x$",
+            "A1 $\\mathrm{e}^x y = (x^2 - 2x - 3)\\mathrm{e}^x + C$, leading to AG $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Sketch",
+          "context": "The general solution of the differential equation is $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$.",
+          "prompt": "Sketch the curve of the particular solution which passes through the point $(-3, 2)$, for $-4 \\le x \\le 4$, clearly labelling the coordinates of any local maximum and minimum points.",
+          "marks": 5,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -6,
+            "yMax": 6,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Determine the constant $C$",
+              "explanation": "Substitute $x = -3$ and $y = 2$ into the general solution $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$.",
+              "math": "2 = (-3)^2 - 2(-3) - 3 + C\\mathrm{e}^3 = 12 + C\\mathrm{e}^3 \\implies C = -10\\mathrm{e}^{-3} \\approx -0.498",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find key features on $-4 \\le x \\le 4$",
+              "explanation": "Use a GDC to graph $y = x^2 - 2x - 3 - 10\\mathrm{e}^{-(x+3)}$ strictly for $-4 \\le x \\le 4$. Note the $x$-intercepts ($x \\approx -3.47, -1.49, 3.01$), endpoints $(-4, -6.18)$ and $(4, 4.99)$, and stationary points (where $x^2 - y - 5 = 0$).",
+              "math": "\\text{Local max: } (-2.70,\\; 2.28), \\qquad \\text{Local min: } (0.899,\\; -4.19)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Complete the sketch",
+              "explanation": "Draw a smooth curve strictly between $x = -4$ and $x = 4$, passing through the three $x$-intercepts and clearly labelling both turning points.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-16-integration-substitution-parts/t5-16-q3c-particular-answer.svg",
+                  "alt": "Answer sketch of y = x^2 - 2x - 3 - 10 e^(-(x+3)) for -4 <= x <= 4 with local maximum (-2.70, 2.28) and local minimum (0.899, -4.19)",
+                  "caption": "Answer sketch for $-4 \\le x \\le 4$ showing local max $(-2.70, 2.28)$, local min $(0.899, -4.19)$, and endpoints."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "(M1) substituting $x = -3$, $y = 2$ into $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$",
+            "A1 $C = -0.497870\\ldots$ ($= -10\\mathrm{e}^{-3}$), giving $y = x^2 - 2x - 3 - 0.498\\mathrm{e}^{-x}$",
+            "A1 approximately correct shape AND $x$-intercepts in approximately correct positions (two negative, one positive)",
+            "A1 local maximum labelled $(-2.70, 2.28)$ AND local minimum labelled $(0.899, -4.19)$",
+            "A1 domain restricted to $-4 \\le x \\le 4$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of curves that are solutions of the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 - y - 5$. The tangent at $x = -3$ is drawn for each of these curves.",
+          "prompt": "By considering the curve which passes through the point $(-3, p)$ and the curve which passes through the point $(-3, q)$, where $p, q \\in \\mathbb{R}$, $p \\ne q$, show that all these tangents intersect at a common point, and state its coordinates.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find the gradients of the two tangents directly from the DE",
+              "explanation": "Substitute $(-3, p)$ and $(-3, q)$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 - y - 5$. Note that $(-3)^2 - 5 = 4$.",
+              "math": "m_1 = 9 - p - 5 = 4 - p, \\qquad m_2 = 9 - q - 5 = 4 - q",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the equations of both tangent lines",
+              "explanation": "Use point-slope form $y - y_1 = m(x - x_1)$ at $(-3, p)$ and $(-3, q)$.",
+              "math": "y - p = (4 - p)(x + 3) \\qquad \\text{and} \\qquad y - q = (4 - q)(x + 3)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the two tangent equations simultaneously",
+              "explanation": "Subtract the first equation from the second to eliminate $y$ and simplify.",
+              "math": "q - p = (x + 3)\\bigl[(4 - p) - (4 - q)\\bigr] = (x + 3)(q - p)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the common intersection point",
+              "explanation": "Since $p \\ne q$, we can divide both sides by $(q - p) \\ne 0$ to obtain $x$, then substitute back into either tangent equation to find $y$ (independent of $p$ and $q$).",
+              "math": "x + 3 = 1 \\implies x = -2, \\qquad y = p + (4 - p)(1) = 4 \\implies (-2,\\; 4)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substituting $(-3, p)$ and $(-3, q)$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to find gradients $4 - p$ and $4 - q$",
+            "(M1) attempt to form tangent equations using point-slope form",
+            "A1 $y - p = (4 - p)(x + 3)$ AND $y - q = (4 - q)(x + 3)$",
+            "(M1) attempt to solve the two tangent equations simultaneously",
+            "A1 $x = -2$ (using $p \\ne q$)",
+            "A1 $y = 4$; hence all tangents intersect at $(-2, 4)$"
+          ],
+          "examinerNotes": "Watch the algebra when subtracting the equations: $y = p + (4 - p)(x + 3)$ and $y = q + (4 - q)(x + 3)$, so setting them equal gives $p - q = (p - q)(x + 3)$ or $q - p = (q - p)(x + 3)$ — either way $(x + 3) = 1$, giving $x = -2$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.16-q4",
+      "label": "Nov 2025 P2 TZ1 Q11 (arccos Integration & Continuous PDF)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "November 2025, Paper 2, TZ1, Q11",
+      "subtopics": [
+        "integration by parts",
+        "inverse trigonometric functions",
+        "integration by substitution",
+        "probability density function",
+        "expectation and variance"
+      ],
+      "context": "The probability density function of a random variable $X$ is given by $$f(x) = \\begin{cases} 3x\\arccos(x^2), & 0 \\le x \\le k; \\\\ 0, & \\text{otherwise}. \\end{cases}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use integration by parts to find $\\displaystyle \\int \\arccos x\\,\\mathrm{d}x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "From the IB Data Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\arccos x) = -\\frac{1}{\\sqrt{1 - x^2}}$. Choose $u = \\arccos x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$.",
+              "math": "u = \\arccos x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = -\\frac{1}{\\sqrt{1 - x^2}}, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 \\implies v = x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the integration by parts formula",
+              "explanation": "Substitute into the formula, cancelling the two negative signs.",
+              "math": "\\int \\arccos x\\,\\mathrm{d}x = x\\arccos x + \\int \\frac{x}{\\sqrt{1 - x^2}}\\,\\mathrm{d}x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate the remaining fraction by substitution",
+              "explanation": "Let $w = 1 - x^2$, so $\\frac{\\mathrm{d}w}{\\mathrm{d}x} = -2x \\implies x\\,\\mathrm{d}x = -\\frac{1}{2}\\,\\mathrm{d}w$.",
+              "math": "\\int \\frac{x}{\\sqrt{1 - x^2}}\\,\\mathrm{d}x = -\\frac{1}{2}\\int w^{-1/2}\\,\\mathrm{d}w = -\\frac{1}{2}\\left(2w^{1/2}\\right) = -\\sqrt{1 - x^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Combine terms and include $+C$",
+              "explanation": "Write the complete indefinite integral including the constant of integration.",
+              "math": "\\int \\arccos x\\,\\mathrm{d}x = x\\arccos x - \\sqrt{1 - x^2} + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to use integration by parts with $u = \\arccos x$, $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$, $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = -\\frac{1}{\\sqrt{1-x^2}}$, $v = x$",
+            "(A1) $x\\arccos x + \\int \\frac{x}{\\sqrt{1-x^2}}\\,\\mathrm{d}x$",
+            "(M1) attempt to integrate $\\frac{x}{\\sqrt{1-x^2}}$ by substitution or inspection",
+            "A1 $x\\arccos x - \\sqrt{1 - x^2} + C$ (do not award final A1 if $+C$ is missing)"
+          ],
+          "examinerNotes": "You can also substitute $x = \\cos\\theta$ first to obtain $-\\int \\theta\\sin\\theta\\,\\mathrm{d}\\theta$, then integrate by parts. Never forget $+C$ for indefinite integrals."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $k^2\\arccos(k^2) - \\sqrt{1 - k^4} + \\dfrac{1}{3} = 0$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set the total probability integral equal to $1$",
+              "explanation": "For a continuous probability density function, $\\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm{d}x = 1$.",
+              "math": "\\int_0^k 3x\\arccos(x^2)\\,\\mathrm{d}x = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply substitution $u = x^2$",
+              "explanation": "Let $u = x^2$, so $\\mathrm{d}u = 2x\\,\\mathrm{d}x \\implies 3x\\,\\mathrm{d}x = \\frac{3}{2}\\,\\mathrm{d}u$. Change limits: when $x = 0$, $u = 0$; when $x = k$, $u = k^2$.",
+              "math": "\\frac{3}{2}\\int_0^{k^2} \\arccos u\\,\\mathrm{d}u = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Use part (a) and evaluate the limits",
+              "explanation": "Substitute the antiderivative $u\\arccos u - \\sqrt{1 - u^2}$ and evaluate between $0$ and $k^2$.",
+              "math": "\\frac{3}{2}\\left[u\\arccos u - \\sqrt{1 - u^2}\\right]_0^{k^2} = 1 \\implies \\frac{3}{2}\\left[\\left(k^2\\arccos(k^2) - \\sqrt{1 - k^4}\\right) - (0 - 1)\\right] = 1",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Rearrange to the required equation",
+              "explanation": "Multiply both sides by $\\frac{2}{3}$ and subtract $\\frac{2}{3}$ from $1$.",
+              "math": "k^2\\arccos(k^2) - \\sqrt{1 - k^4} + 1 = \\frac{2}{3} \\implies k^2\\arccos(k^2) - \\sqrt{1 - k^4} + \\frac{1}{3} = 0",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 $\\int_0^k 3x\\arccos(x^2)\\,\\mathrm{d}x = 1$ seen anywhere",
+            "(M1) attempt to integrate via substitution $\\frac{3}{2}\\int \\arccos u\\,\\mathrm{d}u$",
+            "A1 $\\frac{3}{2}\\left[u\\arccos u - \\sqrt{1-u^2}\\right]_0^{k^2} = 1$ or $\\frac{3}{2}\\left[x^2\\arccos x^2 - \\sqrt{1-x^4}\\right]_0^k = 1$",
+            "A1 $\\frac{3}{2}\\bigl(k^2\\arccos(k^2) - \\sqrt{1-k^4} - (0-1)\\bigr) = 1$, leading to AG $k^2\\arccos(k^2) - \\sqrt{1-k^4} + \\frac{1}{3} = 0$"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the value of $k$. Give your answer correct to six significant figures.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve the equation numerically on a GDC",
+              "explanation": "Ensure the calculator is in **radian** mode. Solve $k^2\\arccos(k^2) - \\sqrt{1 - k^4} + \\frac{1}{3} = 0$ for $0 < k \\le 1$.",
+              "math": "k = 0.713249966\\ldots \\approx 0.713250 \\quad (6\\text{ s.f.})",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $k = 0.713250$ (6 s.f.)"
+          ],
+          "examinerNotes": "Always check radian mode when solving equations containing inverse trigonometric functions, and keep the trailing zero so the answer displays 6 significant figures."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{E}(X)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the expectation integral",
+              "explanation": "From the IB Data Booklet, for a continuous random variable, $\\mathrm{E}(X) = \\int_{-\\infty}^{\\infty} x f(x)\\,\\mathrm{d}x$.",
+              "math": "\\mathrm{E}(X) = \\int_0^{0.713250\\ldots} 3x^2\\arccos(x^2)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate numerically using a GDC",
+              "explanation": "Store the full-precision value of $k$ in your calculator and compute the definite integral to 3 s.f.",
+              "math": "\\mathrm{E}(X) = 0.456309\\ldots \\approx 0.456",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute their value of $k$ into $\\mathrm{E}(X) = \\int_0^k 3x^2\\arccos(x^2)\\,\\mathrm{d}x$",
+            "A1 $\\mathrm{E}(X) = 0.456$ ($0.456309\\ldots$)"
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\operatorname{Var}(X)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute $\\mathrm{E}(X^2)$",
+              "explanation": "From the IB Data Booklet, $\\operatorname{Var}(X) = \\mathrm{E}(X^2) - [\\mathrm{E}(X)]^2$. First evaluate $\\mathrm{E}(X^2) = \\int_0^k x^2 f(x)\\,\\mathrm{d}x$ on a GDC using unrounded $k$.",
+              "math": "\\mathrm{E}(X^2) = \\int_0^{0.713250\\ldots} 3x^3\\arccos(x^2)\\,\\mathrm{d}x = 0.237199\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the variance formula",
+              "explanation": "Subtract the square of the unrounded mean $\\mathrm{E}(X) = 0.456309\\ldots$. (Alternatively, compute $\\int_0^k (x - \\mu)^2 f(x)\\,\\mathrm{d}x$ directly on a GDC.)",
+              "math": "\\operatorname{Var}(X) = 0.237199\\ldots - (0.456309\\ldots)^2 = 0.028980\\ldots \\approx 0.0290",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\mathrm{E}(X^2) = 0.237$ ($0.237198\\ldots$)",
+            "(M1) attempt to use $\\operatorname{Var}(X) = \\mathrm{E}(X^2) - [\\mathrm{E}(X)]^2$ (OR $\\int_0^k (x - 0.456309\\ldots)^2 f(x)\\,\\mathrm{d}x$)",
+            "A1 $\\operatorname{Var}(X) = 0.0290$ ($0.0289805\\ldots$)"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\mu = \\mathrm{E}(X)$ and $\\sigma^2 = \\operatorname{Var}(X)$, find $\\mathrm{P}(\\mu - \\sigma < X < \\mu + \\sigma)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Calculate the standard deviation and interval bounds",
+              "explanation": "Take the square root of the unrounded variance $\\sigma^2 = 0.0289805\\ldots$, then compute $\\mu - \\sigma$ and $\\mu + \\sigma$.",
+              "math": "\\sigma = \\sqrt{0.0289805\\ldots} = 0.170236\\ldots \\implies \\mu - \\sigma = 0.286073\\ldots, \\quad \\mu + \\sigma = 0.626546\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set up and evaluate the probability integral",
+              "explanation": "Both limits lie within $[0, k]$ since $0 < 0.2861 < 0.6265 < 0.7133$. Integrate $f(x)$ between these limits using a GDC.",
+              "math": "\\mathrm{P}(\\mu - \\sigma < X < \\mu + \\sigma) = \\int_{0.286073\\ldots}^{0.626546\\ldots} 3x\\arccos(x^2)\\,\\mathrm{d}x = 0.620012\\ldots \\approx 0.620",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\sigma = 0.170236\\ldots$ seen anywhere",
+            "(A1) $\\int_{0.28607\\ldots}^{0.62655\\ldots} f(x)\\,\\mathrm{d}x$",
+            "A1 $0.620$ ($0.620012\\ldots$)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.16-q5",
+      "label": "Nov 2025 P3 TZ3 Q2 (arctan Maclaurin Series & Error Bounds)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "November 2025, Paper 3, TZ3, Q2",
+      "subtopics": [
+        "integration by parts",
+        "Maclaurin series",
+        "geometric series",
+        "inverse trigonometric functions",
+        "alternating series error bound"
+      ],
+      "context": "The following question uses Maclaurin series to investigate approximations of mathematical constants and the accuracies of such approximations.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given $|x| < 1$, find the sum to infinity of the geometric series $1 - x^2 + x^4 - x^6 + \\dots$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify $u_1$ and $r$ and apply $S_\\infty$",
+              "explanation": "From the IB Data Booklet, the sum to infinity of a geometric series is $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$. Here $u_1 = 1$ and $r = -x^2$; since $|x| < 1$, we have $|-x^2| = x^2 < 1$.",
+              "math": "S_\\infty = \\frac{1}{1 - (-x^2)} = \\frac{1}{1 + x^2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use $S_\\infty = \\frac{u_1}{1-r}$",
+            "A1 $\\frac{1}{1 + x^2}$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, use integration to show that the Maclaurin series of $\\arctan x$ may be expressed as $$\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots.$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate both sides of the identity from part (a)",
+              "explanation": "From the IB Data Booklet, $\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\arctan x + c$. Integrate the geometric series term by term.",
+              "math": "\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\arctan x = \\int (1 - x^2 + x^4 - x^6 + \\dots)\\,\\mathrm{d}x = c + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Determine the constant of integration $c$",
+              "explanation": "Substitute $x = 0$ and use $\\arctan 0 = 0$.",
+              "math": "\\text{When } x = 0:\\quad \\arctan 0 = c + 0 \\implies c = 0 \\implies \\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x = \\arctan x\\ (+c)$",
+            "A1 $\\int (1 - x^2 + x^4 - x^6 + \\dots)\\,\\mathrm{d}x = (c +)\\ x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots$ (independent of first A1)",
+            "R1 when $x = 0$, $\\arctan 0 = c + 0 \\implies c = 0$, leading to AG"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Using $x = \\dfrac{1}{\\sqrt{3}}$ and the first three (non-zero) terms of the Maclaurin series of $\\arctan x$, find an approximation for $\\pi$ to three decimal places.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{1}{\\sqrt{3}}$ into the first three terms",
+              "explanation": "Use the exact value $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}$.",
+              "math": "\\frac{\\pi}{6} = \\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate and multiply by $6$",
+              "explanation": "Compute the sum of the three terms, then multiply by $6$ and round to three decimal places.",
+              "math": "\\frac{\\pi}{6} \\approx 0.526030\\ldots \\implies \\pi \\approx 3.156181\\ldots \\approx 3.156",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6} \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5$",
+            "M1 attempt to evaluate the three-term sum",
+            "A1 $\\pi \\approx 3.156$ (3 d.p.)"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "The Maclaurin series of $\\arctan x$ is an example of an alternating series, i.e. a series where consecutive terms are positive and negative. Consider the following theorem: **For alternating series with terms of decreasing magnitude, the error obtained in using a finite number of terms is less than or equal to the absolute value of the next term in the sequence.** Using the theorem, the maximum error in using the first three (non-zero) terms as an approximation to $\\arctan x$ is given by $\\left|-\\dfrac{x^7}{7}\\right|$. In other words, $$\\left|\\arctan x - \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5}\\right)\\right| \\le \\left|-\\frac{x^7}{7}\\right|.$$",
+          "prompt": "Determine how many (non-zero) terms of the series would need to be used, such that the error in approximating $\\arctan\\left(\\dfrac{1}{\\sqrt{3}}\\right)$ is less than $0.0001$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express the general error term",
+              "explanation": "The $m$th non-zero term of the $\\arctan x$ series has magnitude $\\frac{x^{2m-1}}{2m-1}$. Using the first $m - 1$ non-zero terms leaves a maximum error bounded by the absolute value of the $m$th term.",
+              "math": "\\frac{1}{2m - 1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m - 1} < 0.0001",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve using a GDC or test consecutive terms",
+              "explanation": "Solving continuously gives $m = 6.605837\\ldots$, so the first odd power with term below $0.0001$ is $m = 7$ ($2m - 1 = 13$). Checking explicitly: $m=5$ ($p=9$): $7.92 \\times 10^{-4}$; $m=6$ ($p=11$): $2.16 \\times 10^{-4}$; $m=7$ ($p=13$): $6.09 \\times 10^{-5} < 0.0001$.",
+              "math": "\\frac{(1/\\sqrt{3})^{11}}{11} = 0.000216 > 0.0001, \\qquad \\frac{(1/\\sqrt{3})^{13}}{13} = 0.0000609 < 0.0001",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the number of non-zero terms used",
+              "explanation": "Since the $7$th term $\\left(\\frac{x^{13}}{13}\\right)$ is the error term (the *next* term in the sequence), we need to use the first $6$ non-zero terms.",
+              "math": "6 \\text{ (non-zero) terms}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that the error term is $\\frac{x^{2m-1}}{2m-1}$ (or using actual error)",
+            "M1 solving $\\frac{1}{2m-1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m-1} < 0.0001$ ($m = 6.60583\\ldots \\implies m = 7$) OR evaluating at least two consecutive error terms (e.g. $p=11$: $2.16 \\times 10^{-4}$, $p=13$: $6.09 \\times 10^{-5}$)",
+            "A1 $6$ (non-zero) terms are needed"
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "By using integration by parts, show that $$\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}.$$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "From the IB Data Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\arctan x) = \\frac{1}{1+x^2}$. Choose $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$.",
+              "math": "u = \\arctan x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1}{1 + x^2}, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 \\implies v = x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply integration by parts with definite limits",
+              "explanation": "Substitute into the integration by parts formula from $0$ to $\\frac{1}{\\sqrt{3}}$.",
+              "math": "\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\bigl[x\\arctan x\\bigr]_0^{\\frac{1}{\\sqrt{3}}} - \\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x}{1 + x^2}\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Integrate the second term and evaluate limits",
+              "explanation": "Notice $\\frac{\\mathrm{d}}{\\mathrm{d}x}(1 + x^2) = 2x$, so $\\int \\frac{x}{1+x^2}\\,\\mathrm{d}x = \\frac{1}{2}\\ln(1 + x^2)$. Substitute $x = \\frac{1}{\\sqrt{3}}$ (giving $1 + x^2 = \\frac{4}{3}$ and $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6}$) and $x = 0$ (giving $0$ and $\\ln 1 = 0$).",
+              "math": "\\bigl[x\\arctan x\\bigr]_0^{\\frac{1}{\\sqrt{3}}} - \\frac{1}{2}\\bigl[\\ln(1 + x^2)\\bigr]_0^{\\frac{1}{\\sqrt{3}}} = \\frac{1}{\\sqrt{3}}\\left(\\frac{\\pi}{6}\\right) - \\frac{1}{2}\\ln\\frac{4}{3} = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$ (or equivalent)",
+            "A1A1 $[x\\arctan x]_0^{1/\\sqrt{3}} - \\int_0^{1/\\sqrt{3}} \\frac{x}{1+x^2}\\,\\mathrm{d}x$ (A1 for each term)",
+            "A1 $[x\\arctan x]_0^{1/\\sqrt{3}} - \\frac{1}{2}[\\ln(1+x^2)]_0^{1/\\sqrt{3}} = \\frac{1}{\\sqrt{3}}\\arctan\\frac{1}{\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$, leading to AG $\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$"
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $\\displaystyle \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7}\\right)\\mathrm{d}x$, giving your answer to six decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate term by term $\\left[\\frac{x^2}{2} - \\frac{x^4}{12} + \\frac{x^6}{30} - \\frac{x^8}{56}\\right]_0^{\\frac{1}{\\sqrt{3}}}$ or compute directly on a GDC, rounding to six decimal places.",
+              "math": "\\int_0^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7}\\right)\\mathrm{d}x = 0.158421517\\ldots \\approx 0.158422",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $0.158422$ (6 d.p.)"
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "prompt": "Use the results in parts (e) and (f) to find an approximation for $\\pi$. Give your answer to four decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate parts (e) and (f) and solve for $\\pi$",
+              "explanation": "Set the exact value equal to the approximation from part (f) and rearrange for $\\pi$.",
+              "math": "\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422 \\implies \\pi \\approx 6\\sqrt{3}\\left(0.158422 + \\frac{1}{2}\\ln\\frac{4}{3}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Round to four decimal places",
+              "explanation": "Evaluate numerically on a GDC (note that using either the 6 d.p. value or the unrounded value from (f) gives the same 4 d.p. result).",
+              "math": "\\pi \\approx 3.141209\\ldots \\approx 3.1412",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to solve $\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422$ for $\\pi$",
+            "A1 $\\pi \\approx 3.1412$ (4 d.p.)"
+          ]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Verify",
+          "context": "The integral $\\displaystyle \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots\\right)\\mathrm{d}x$ may be considered as the sum of alternating terms: $$\\int_0^{\\frac{1}{\\sqrt{3}}} x\\,\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(-\\frac{x^3}{3}\\right)\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(\\frac{x^5}{5}\\right)\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(-\\frac{x^7}{7}\\right)\\mathrm{d}x + \\dots.$$ Suppose $\\displaystyle \\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is approximated using the sum of the first four definite integrals.",
+          "prompt": "Verify that the theorem used in part (d) holds in this case.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute the theorem's upper bound on the error",
+              "explanation": "The next (fifth) term in the series of definite integrals is $\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^9}{9}\\,\\mathrm{d}x$.",
+              "math": "\\left|\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{\\frac{1}{\\sqrt{3}}} = \\frac{(1/\\sqrt{3})^{10}}{90} = \\frac{1}{90 \\times 243} \\approx 4.57 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Calculate the actual error",
+              "explanation": "Subtract the four-term approximation from part (f) from the exact value in part (e). (Using the unrounded part (f) value $0.158421517\\ldots$ gives $3.73 \\times 10^{-5}$.)",
+              "math": "\\left|\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422\\right| = |0.158458858\\ldots - 0.158422| \\approx 3.69 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare actual error and bound",
+              "explanation": "Since the actual error is strictly less than the absolute value of the next term, the alternating series theorem holds.",
+              "math": "3.69 \\times 10^{-5} < 4.57 \\times 10^{-5} \\implies \\text{the theorem holds}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "(M1) theorem error given by $\\left|\\int_0^{1/\\sqrt{3}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{1/\\sqrt{3}}$",
+            "A1 $4.57 \\times 10^{-5}$",
+            "(M1) attempt to evaluate actual error $\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422$",
+            "A1 $3.69 \\times 10^{-5}$ (accept $3.73 \\times 10^{-5}$ from unrounded part (f))",
+            "R1 $3.69 \\times 10^{-5} < 4.57 \\times 10^{-5}$, hence theorem holds"
+          ]
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Determine",
+          "context": "Suppose that the maximum error in approximating $\\displaystyle \\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is required to be at most $1 \\times 10^{-6}$.",
+          "prompt": "Determine the smallest number of (non-zero) terms of the Maclaurin series for $\\arctan x$ that should be used.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the general integrated error bound",
+              "explanation": "For odd $n$, the magnitude of the next integrated term is $\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^n}{n}\\,\\mathrm{d}x$.",
+              "math": "\\int_0^{\\frac{1}{\\sqrt{3}}} \\frac{x^n}{n}\\,\\mathrm{d}x = \\left[\\frac{x^{n+1}}{n(n+1)}\\right]_0^{\\frac{1}{\\sqrt{3}}} = \\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{n+1}}{n(n + 1)} < 1 \\times 10^{-6}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for odd $n$ using a GDC",
+              "explanation": "Solving continuously on a GDC gives $n > 14.3336\\ldots$, so the smallest odd integer satisfying the bound is $n = 15$. Verifying consecutive odd values: $n = 13$ gives $2.51 \\times 10^{-6} > 10^{-6}$; $n = 15$ gives $6.35 \\times 10^{-7} < 10^{-6}$.",
+              "math": "n = 14.3336\\ldots \\implies n = 15",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Convert $n = 15$ into number of terms used",
+              "explanation": "The term $\\frac{x^{15}}{15}$ is the $8$th non-zero term (since $2(8) - 1 = 15$), which serves as the error term. Therefore we must use the first $7$ non-zero terms.",
+              "math": "7 \\text{ (non-zero) terms}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that error is of the form $\\int_0^{1/\\sqrt{3}} \\frac{x^n}{n}\\,\\mathrm{d}x$ (condone missing limits)",
+            "A1 $\\frac{(1/\\sqrt{3})^{n+1}}{n(n+1)} < 1 \\times 10^{-6}$ (or equivalent with $2m-1$ or $2m+1$)",
+            "(M1) attempt to solve using GDC (OR evaluating consecutive odd $n > 9$)",
+            "A1 $n = 14.3336\\ldots \\implies n = 15$ (OR $n=13$: $2.51 \\times 10^{-6}$, $n=15$: $6.35 \\times 10^{-7}$)",
+            "A1 $7$ (non-zero) terms are required (since the $8$th term is the error term)"
+          ],
+          "examinerNotes": "Read carefully whether the problem asks for the index of the *error term* ($8$th term, $n=15$) or the number of terms *used in the approximation* ($7$ terms). Here it asks for the number of terms used."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.16-ex1",
+      "label": "Extra Practice 1 (Standard Integration by Parts)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 11,
+      "source": "AHL 5.16 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "integration by parts",
+        "repeated integration by parts",
+        "natural logarithm"
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\displaystyle \\int x\\sin x\\,\\mathrm{d}x$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Choose $u$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+              "explanation": "From the IB Data Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Choose $u = x$ so differentiating simplifies it to $1$.",
+              "math": "u = x,\\; \\frac{\\mathrm{d}u}{\\mathrm{d}x} = 1, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\sin x,\\; v = -\\cos x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the formula and integrate",
+              "explanation": "Substitute into integration by parts and integrate $\\cos x$, remembering $+C$.",
+              "math": "\\int x\\sin x\\,\\mathrm{d}x = -x\\cos x + \\int \\cos x\\,\\mathrm{d}x = -x\\cos x + \\sin x + C",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$-x\\cos x + \\sin x + C$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\displaystyle \\int \\ln x\\,\\mathrm{d}x$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite as $1 \\cdot \\ln x$ and set up parts",
+              "explanation": "From the IB Data Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Choose $u = \\ln x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$.",
+              "math": "u = \\ln x,\\; \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1}{x}, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1,\\; v = x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the formula and simplify",
+              "explanation": "Cancel $x \\cdot \\frac{1}{x} = 1$ inside the remaining integral and include $+C$.",
+              "math": "\\int \\ln x\\,\\mathrm{d}x = x\\ln x - \\int x \\cdot \\frac{1}{x}\\,\\mathrm{d}x = x\\ln x - x + C",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$x\\ln x - x + C$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\displaystyle \\int \\mathrm{e}^x \\sin x\\,\\mathrm{d}x$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "First integration by parts",
+              "explanation": "Let $I = \\int \\mathrm{e}^x \\sin x\\,\\mathrm{d}x$. Using the IB Data Booklet formula with $u = \\sin x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^x$:",
+              "math": "I = \\mathrm{e}^x \\sin x - \\int \\mathrm{e}^x \\cos x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Second integration by parts",
+              "explanation": "Integrate $\\int \\mathrm{e}^x \\cos x\\,\\mathrm{d}x$ with $u = \\cos x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^x$ (keeping $\\mathrm{e}^x$ as $v'$ so it does not undo the first step).",
+              "math": "I = \\mathrm{e}^x \\sin x - \\left(\\mathrm{e}^x \\cos x + \\int \\mathrm{e}^x \\sin x\\,\\mathrm{d}x\\right) = \\mathrm{e}^x(\\sin x - \\cos x) - I",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $I$ and include $+C$",
+              "explanation": "Add $I$ to both sides, divide by $2$, and add the constant of integration.",
+              "math": "2I = \\mathrm{e}^x(\\sin x - \\cos x) \\implies I = \\frac{1}{2}\\mathrm{e}^x(\\sin x - \\cos x) + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{2}\\mathrm{e}^x(\\sin x - \\cos x) + C$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.16-ex2",
+      "label": "Extra Practice 2 (Algebraic Substitution)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "AHL 5.16 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "integration by substitution",
+        "power rule"
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use $u = x + 1$ to find $\\displaystyle \\int x\\sqrt{x + 1}\\,\\mathrm{d}x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $x$, $\\sqrt{x+1}$, and $\\mathrm{d}x$ in terms of $u$",
+              "explanation": "From $u = x + 1$, rearrange for $x$ and differentiate with respect to $x$.",
+              "math": "x = u - 1, \\qquad \\sqrt{x + 1} = u^{1/2}, \\qquad \\mathrm{d}u = \\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute and expand",
+              "explanation": "Rewrite the integral entirely in terms of $u$ and distribute $u^{1/2}$.",
+              "math": "\\int (u - 1)u^{1/2}\\,\\mathrm{d}u = \\int \\left(u^{3/2} - u^{1/2}\\right)\\mathrm{d}u",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate and substitute back",
+              "explanation": "Apply the power rule $\\int u^n\\,\\mathrm{d}u = \\frac{u^{n+1}}{n+1} + C$, then replace $u$ with $x + 1$.",
+              "math": "\\frac{2}{5}u^{5/2} - \\frac{2}{3}u^{3/2} + C = \\frac{2}{5}(x + 1)^{5/2} - \\frac{2}{3}(x + 1)^{3/2} + C",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\int (u - 1)u^{1/2}\\,\\mathrm{d}u = \\frac{2}{5}(x + 1)^{5/2} - \\frac{2}{3}(x + 1)^{3/2} + C$"
+          ]
+        }
+      ]
+    }
+  ]
+}

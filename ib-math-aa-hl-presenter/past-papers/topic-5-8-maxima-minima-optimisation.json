@@ -1,0 +1,1727 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.8",
+  "topicTitle": "Maxima, minima, inflexion and optimisation",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.8",
+  "questions": [
+    {
+      "id": "math-t5-5.8-q1",
+      "label": "May 2025 P1 TZ1 Q1 (Local Minimum of Cubic)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 1, TZ1, Q1",
+      "subtopics": [
+        "local minimum",
+        "stationary points",
+        "derivative of polynomial",
+        "first derivative test"
+      ],
+      "context": "Consider the function $f(x) = \\frac{4x^3}{3} - 16x$, where $x \\in \\mathbb{R}$.\n\nThe graph of $y = f(x)$ has a local minimum point at $(p, q)$ where $p > 0$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $p$ and the value of $q$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate $f(x)$",
+              "explanation": "Use the power rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ from the IB Data Booklet on each term.",
+              "math": "f'(x) = 3 \\cdot \\frac{4x^2}{3} - 16 = 4x^2 - 16",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set the derivative equal to zero",
+              "explanation": "At a local minimum (stationary point), $f'(x) = 0$. Solve for $x$.",
+              "math": "4x^2 - 16 = 0 \\implies x^2 = 4 \\implies x = \\pm 2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Select the positive root $p$",
+              "explanation": "The question specifies $p > 0$ (and $f''(x) = 8x$, so $f''(2) = 16 > 0$ confirms a local minimum).",
+              "math": "p = 2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate $q = f(p)$",
+              "explanation": "Substitute $x = 2$ into the original function $f(x)$.",
+              "math": "q = f(2) = \\frac{4(2^3)}{3} - 16(2) = \\frac{32}{3} - 32 = \\frac{32 - 96}{3} = -\\frac{64}{3}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $f'(x) = 4x^2 - 16$",
+            "(M1) sets their derivative equal to zero: $4x^2 - 16 = 0$, ($x = \\pm 2$)",
+            "A1 $p = 2$ (accept $x = 2$)",
+            "(M1) substitutes their positive $p$ into $f(x)$",
+            "A1 $q = -\\frac{64}{3}$ (accept $y = \\frac{-64}{3}$)"
+          ],
+          "examinerNotes": "Read the domain condition $p > 0$ carefully. Remember to substitute $p$ back into $f(x)$, not $f'(x)$, to find $q$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q2",
+      "label": "May 2025 P1 TZ2 Q6 (Closest Point on Logarithmic Curve)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ2, Q6",
+      "subtopics": [
+        "optimisation",
+        "distance formula",
+        "product rule",
+        "chain rule",
+        "natural logarithm"
+      ],
+      "context": "Consider the function $f(x) = \\sqrt{x^2 \\ln x + 4 - x^2}$, where $x \\in \\mathbb{R}$, $x > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the distance, $l$, between the origin and any point on the graph of $f$ is given by $l = \\sqrt{x^2 \\ln x + 4}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet distance formula",
+              "explanation": "From the Data Booklet, the distance between $(x_1, y_1)$ and $(x_2, y_2)$ is $d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$. Substitute $(0, 0)$ and $(x, f(x))$.",
+              "math": "l = \\sqrt{(x - 0)^2 + \\left(\\sqrt{x^2 \\ln x + 4 - x^2} - 0\\right)^2} = \\sqrt{x^2 + x^2 \\ln x + 4 - x^2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "The $+x^2$ and $-x^2$ terms cancel directly.",
+              "math": "l = \\sqrt{x^2 \\ln x + 4}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 correct substitution into distance formula: $l^2 = x^2 \\ln x + 4 - x^2 + x^2$ OR $\\sqrt{(x-0)^2 + (\\sqrt{x^2 \\ln x + 4 - x^2} - 0)^2}$ OR $\\sqrt{x^2 + x^2 \\ln x + 4 - x^2}$",
+            "AG $l = \\sqrt{x^2 \\ln x + 4}$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the $x$-coordinate of the point on the graph of $f$ which is closest to the origin.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Minimise $l^2$ (or differentiate $l$ directly)",
+              "explanation": "Since $l > 0$, minimising $l = \\sqrt{x^2 \\ln x + 4}$ is equivalent to minimising the radicand $g(x) = x^2 \\ln x + 4$ (where $\\frac{\\mathrm{d}l}{\\mathrm{d}x} = 0 \\iff g'(x) = 0$).",
+              "math": "g(x) = x^2 \\ln x + 4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the product rule",
+              "explanation": "From the Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(uv) = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x}$. Take $u = x^2$ and $v = \\ln x$.",
+              "math": "g'(x) = x^2 \\cdot \\frac{1}{x} + (\\ln x)(2x) = x + 2x \\ln x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set the derivative equal to zero and solve",
+              "explanation": "Factor out $x$. Because the domain is $x > 0$, we divide by $x$ and discard $x = 0$.",
+              "math": "x(1 + 2\\ln x) = 0 \\implies 1 + 2\\ln x = 0 \\implies \\ln x = -\\frac{1}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $x$ in exact form",
+              "explanation": "Convert from logarithmic to exponential form. (Note: $g''(x) = 3 + 2\\ln x$, so $g''(e^{-1/2}) = 2 > 0$, confirming a minimum; also $f(e^{-1/2}) = \\sqrt{4 - \\frac{3}{2e}} > 0$ is real.)",
+              "math": "x = \\mathrm{e}^{-\\frac{1}{2}} = \\frac{1}{\\sqrt{\\mathrm{e}}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognising $\\frac{\\mathrm{d}l}{\\mathrm{d}x} = 0$ (seen anywhere)",
+            "Either: (M1) chain rule on $l$: $\\frac{1}{2}(x^2\\ln x+4)^{-1/2}\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2\\ln x+4)$, (M1) product rule, A1 $\\frac{1}{2}(x^2\\ln x+4)^{-1/2}[x^2 \\cdot \\frac{1}{x} + 2x\\ln x]$",
+            "Or: (M1) recognising to minimise $x^2\\ln x + 4$, (M1) product rule, A1 $x^2 \\cdot \\frac{1}{x} + 2x\\ln x$",
+            "A1 $x + 2x\\ln x = 0$ (or equivalent) $\\implies \\ln x = -\\frac{1}{2}$",
+            "A1 $x = \\mathrm{e}^{-1/2}$ ($= \\frac{1}{\\sqrt{\\mathrm{e}}}$)"
+          ],
+          "examinerNotes": "Award A0 if $x = 0$ is included in the final answer, because $x > 0$ is stated in the domain (and $\\ln 0$ is undefined). Minimising $l^2$ avoids messy fractional exponents."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q3",
+      "label": "May 2025 P2 TZ3 Q12 (Integrating Factor ODE & Particular Solution)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2025, Paper 2, TZ3, Q12",
+      "subtopics": [
+        "integration by parts",
+        "integrating factor",
+        "curve sketching",
+        "local extrema",
+        "tangent lines"
+      ],
+      "context": "This question explores an integral, a first-order linear differential equation, and its family of solution curves.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Apply integration by parts (first time)",
+              "explanation": "From the Data Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Let $u = x^2 - 5$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^x$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x$ and $v = \\mathrm{e}^x$.",
+              "math": "\\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x = (x^2 - 5)\\mathrm{e}^x - 2\\int x\\mathrm{e}^x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply integration by parts (second time)",
+              "explanation": "For $\\int x\\mathrm{e}^x\\,\\mathrm{d}x$, let $u = x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^x$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 1$ and $v = \\mathrm{e}^x$.",
+              "math": "(x^2 - 5)\\mathrm{e}^x - 2\\left(x\\mathrm{e}^x - \\int \\mathrm{e}^x\\,\\mathrm{d}x\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the remaining integral and simplify",
+              "explanation": "Substitute $\\int \\mathrm{e}^x\\,\\mathrm{d}x = \\mathrm{e}^x$, factor out $\\mathrm{e}^x$, and include the constant of integration $+c$.",
+              "math": "(x^2 - 5)\\mathrm{e}^x - 2(x\\mathrm{e}^x - \\mathrm{e}^x) + c = (x^2 - 2x - 3)\\mathrm{e}^x + c",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use integration by parts",
+            "A1 $(x^2 - 5)\\mathrm{e}^x - 2\\int x\\mathrm{e}^x\\,\\mathrm{d}x$",
+            "(M1) attempt to use integration by parts a second time",
+            "A1 $(x^2 - 5)\\mathrm{e}^x - 2(x\\mathrm{e}^x - \\int \\mathrm{e}^x\\,\\mathrm{d}x)$",
+            "(A1) $(x^2 - 5)\\mathrm{e}^x - 2(x\\mathrm{e}^x - \\mathrm{e}^x)$",
+            "A1 $(x^2 - 2x - 3)\\mathrm{e}^x + c$ (or equivalent)"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "Consider the differential equation $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 - y - 5$.",
+          "prompt": "By solving the differential equation, show that its solution can be expressed in the form $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$, where $C$ is a constant.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rearrange to standard linear form and find the integrating factor",
+              "explanation": "Write in the Data Booklet form $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + P(x)y = Q(x)$ with $P(x) = 1$, $Q(x) = x^2 - 5$. The integrating factor is $I(x) = \\mathrm{e}^{\\int P(x)\\,\\mathrm{d}x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y = x^2 - 5 \\implies I(x) = \\mathrm{e}^{\\int 1\\,\\mathrm{d}x} = \\mathrm{e}^x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through and integrate",
+              "explanation": "The left-hand side collapses to $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^x y)$. Integrate both sides using the result from part (a).",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^x y) = (x^2 - 5)\\mathrm{e}^x \\implies \\mathrm{e}^x y = \\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x = (x^2 - 2x - 3)\\mathrm{e}^x + C",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Isolate $y$",
+              "explanation": "Multiply both sides by $\\mathrm{e}^{-x}$ (divide by $\\mathrm{e}^x$).",
+              "math": "y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) rearranging to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y = x^2 - 5$ AND attempt to find integrating factor",
+            "A1 $\\mathrm{e}^{\\int \\mathrm{d}x} = \\mathrm{e}^x$ (seen anywhere)",
+            "M1 $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^x y) = (x^2 - 5)\\mathrm{e}^x$ OR $\\mathrm{e}^x y = \\int (x^2 - 5)\\mathrm{e}^x\\,\\mathrm{d}x$",
+            "A1 $\\mathrm{e}^x y = (x^2 - 2x - 3)\\mathrm{e}^x + C$",
+            "AG $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Sketch",
+          "context": "Use the general solution $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$ from part (b).",
+          "prompt": "Sketch the curve of the particular solution which passes through the point $(-3, 2)$, for $-4 \\le x \\le 4$, clearly labelling the coordinates of any local maximum and minimum points.",
+          "marks": 5,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 6,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Determine the constant $C$",
+              "explanation": "Substitute $x = -3$, $y = 2$ into the general solution.",
+              "math": "2 = (-3)^2 - 2(-3) - 3 + C\\mathrm{e}^3 = 12 + C\\mathrm{e}^3 \\implies C = -10\\mathrm{e}^{-3} \\approx -0.498",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the local maximum and minimum using GDC",
+              "explanation": "Graph $y = x^2 - 2x - 3 - 10\\mathrm{e}^{-x-3}$ for $-4 \\le x \\le 4$ on your GDC. Key intercepts are $x \\approx -3.47$, $-1.49$, $3.01$ and $y \\approx -3.50$; endpoints are $(-4, -6.18)$ and $(4, 4.99)$.",
+              "math": "\\text{Local max: } (-2.70,\\; 2.28), \\qquad \\text{Local min: } (0.899,\\; -4.19)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Complete the sketch for $-4 \\le x \\le 4$",
+              "explanation": "Draw a smooth curve spanning the exact domain $-4 \\le x \\le 4$ with two negative and one positive $x$-intercepts, and clearly labelled local extrema.",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-8-maxima-minima-optimisation/q3c-particular-solution-answer.svg",
+                  "alt": "Sketch of y = x^2 - 2x - 3 - 10e^(-x-3) for -4 <= x <= 4 with local max (-2.70, 2.28) and local min (0.899, -4.19).",
+                  "caption": "Answer sketch for part (c): $y = x^2 - 2x - 3 - 10\\mathrm{e}^{-x-3}$, $-4 \\le x \\le 4$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "(M1) substituting $x = -3$, $y = 2$ into $y = x^2 - 2x - 3 + C\\mathrm{e}^{-x}$",
+            "A1 $C = -0.497870\\dots$ ($= -10\\mathrm{e}^{-3}$), so $y = x^2 - 2x - 3 - 0.498\\mathrm{e}^{-x}$ (accept $-10\\mathrm{e}^{-x-3}$)",
+            "A1 approximately correct shape AND $x$-intercepts in approximately correct place (two negative, one positive)",
+            "A1 maximum in approximately correct position and labelled $(-2.70, 2.28)$ AND minimum labelled $(0.899, -4.19)$",
+            "A1 correct domain ($-4 \\le x \\le 4$)"
+          ],
+          "examinerNotes": "Always respect the stated domain $-4 \\le x \\le 4$ on sketches — do not extend the curve beyond $x = -4$ or $x = 4$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of curves that are solutions of the differential equation $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 - y - 5$. The tangent at $x = -3$ is drawn for each of these curves.",
+          "prompt": "By considering the curve which passes through the point $(-3, p)$ and the curve which passes through the point $(-3, q)$, where $p, q \\in \\mathbb{R}$, $p \\neq q$, show that all these tangents intersect at a common point, and state its coordinates.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find the gradient at each point using the DE",
+              "explanation": "Substitute $x = -3$ and $y = p$ (or $y = q$) directly into $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 - y - 5$.",
+              "math": "m_p = (-3)^2 - p - 5 = 4 - p, \\qquad m_q = 4 - q",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write both tangent equations",
+              "explanation": "Using the point-gradient line equation $y - y_1 = m(x - x_1)$ from the Data Booklet:",
+              "math": "y - p = (4 - p)(x + 3) \\quad \\text{and} \\quad y - q = (4 - q)(x + 3)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Eliminate $y$ to solve simultaneously",
+              "explanation": "Subtract the first equation from the second, then divide by $q - p$ (valid because $p \\neq q$).",
+              "math": "p - q = (p - q)(x + 3) \\implies x + 3 = 1 \\implies x = -2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the common $y$-coordinate",
+              "explanation": "Substitute $x = -2$ into either tangent equation. The parameter $p$ (or $q$) cancels completely, proving the point is independent of the chosen curve.",
+              "math": "y - p = (4 - p)(-2 + 3) = 4 - p \\implies y = 4 \\implies \\text{common point } (-2, 4)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substituting $-3$ and $p$ OR $-3$ and $q$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to obtain gradients $4 - p$ and $4 - q$",
+            "(M1) finding equation of tangents",
+            "A1 $y - p = (4 - p)(x + 3)$ AND $y - q = (4 - q)(x + 3)$",
+            "(M1) solving simultaneously: $q - p = (x + 3)(q - p) \\implies x + 3 = 1$ (since $p \\neq q$)",
+            "A1 $x = -2$",
+            "A1 $y = 4$; hence all tangents intersect at $(-2, 4)$ (AG)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q4",
+      "label": "May 2025 P3 TZ1 Q2 (Curvature of Functions)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 32,
+      "source": "May 2025, Paper 3, TZ1, Q2",
+      "subtopics": [
+        "curvature",
+        "maximum value",
+        "implicit differentiation",
+        "chain rule",
+        "inverse functions"
+      ],
+      "context": "Informally, the curvature of a curve can be thought of as the amount by which the curve deviates from being a straight line. In this question, you will investigate the curvature of a variety of functions.\n\nConsider any function $f$ that can be differentiated twice. The curvature, $k$, of any function $f$ is defined by:\n$$k(x) = \\frac{|f''(x)|}{\\left(1 + (f'(x))^2\\right)^{\\frac{3}{2}}}$$\nThe maximum value of $k(x)$ is denoted by $k_{\\max}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of linear functions $g(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+          "prompt": "Show that $k(x) = 0$ for this family of linear functions.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the first and second derivatives of $g(x)$",
+              "explanation": "Differentiate $g(x) = mx + c$ twice with respect to $x$.",
+              "math": "g'(x) = m, \\qquad g''(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the curvature formula",
+              "explanation": "Notice the denominator $(1 + m^2)^{3/2} \\ge 1 > 0$ is strictly non-zero for all real $m$.",
+              "math": "k(x) = \\frac{|0|}{\\left(1 + m^2\\right)^{\\frac{3}{2}}} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = m$ OR $g''(x) = 0$ (seen anywhere)",
+            "A1 $k(x) = \\frac{|0|}{(1 + m^2)^{3/2}}$ OR noting numerator is zero and denominator is non-zero",
+            "AG $\\implies k(x) = 0$"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the family of quadratic functions $h(x) = ax^2 + bx + c$ for $x \\in \\mathbb{R}$, where $a \\in \\mathbb{R}$, $a \\neq 0$ and $b, c \\in \\mathbb{R}$. It is given that:\n$$k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = -\\frac{12a|a|(2ax + b)}{\\left(1 + (2ax + b)^2\\right)^{\\frac{5}{2}}}$$",
+          "prompt": "By solving $k'(x) = 0$, find the value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator of $k'(x)$ equal to zero",
+              "explanation": "Since $a \\neq 0$ and the denominator is always positive, $k'(x) = 0$ only when $2ax + b = 0$. (This is the vertex of the parabola.)",
+              "math": "2ax + b = 0 \\implies x = -\\frac{b}{2a}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -\\frac{b}{2a}$ (do not award A1 if $a = 0$ is included as a solution)"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "context": "For $h(x) = ax^2 + bx + c$ ($a \\neq 0$), $k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}}$.",
+          "prompt": "Determine an expression for $k_{\\max}$, in terms of $a$ only.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = -\\frac{b}{2a}$ into $k(x)$",
+              "explanation": "At $x = -\\frac{b}{2a}$, the expression $2ax + b$ evaluates to $-b + b = 0$.",
+              "math": "k_{\\max} = k\\left(-\\frac{b}{2a}\\right) = \\frac{2|a|}{\\left(1 + \\left(2a\\left(-\\frac{b}{2a}\\right) + b\\right)^2\\right)^{\\frac{3}{2}}} = \\frac{2|a|}{1^{\\frac{3}{2}}} = 2|a|",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their value of $x$ into $k(x)$",
+            "A1 $k_{\\max} = 2|a|$ (award (M1)A0 if modulus sign is omitted)"
+          ],
+          "examinerNotes": "Keep the absolute value $|a|$ — curvature is always non-negative even when the parabola opens downward ($a < 0$)."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "context": "For $h(x) = ax^2 + bx + c$ ($a \\neq 0$), $k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}}$.",
+          "prompt": "State the value of $\\lim_{x \\to \\infty} k(x)$ and explain briefly the significance of this result.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the limit",
+              "explanation": "As $x \\to \\infty$, $(2ax + b)^2 \\to \\infty$ (since $a \\neq 0$), so the denominator grows without bound while the numerator $2|a|$ is constant.",
+              "math": "\\lim_{x \\to \\infty} k(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Interpret geometrically",
+              "explanation": "Zero curvature corresponds to a straight line (from part (a)).",
+              "math": "\\text{For large positive } x,\\text{ quadratic functions behave nearly like straight lines.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{x \\to \\infty} k(x) = 0$ (or curvature approaches zero as $x \\to \\infty$)",
+            "R1 for large positive values of $x$, quadratic functions are close to being straight (or behave like a linear function)"
+          ]
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "State",
+          "context": "Consider the quadratic functions $p(x) = -2x^2 + 2x - 10$ where $x \\in \\mathbb{R}$, and $q(x) = 2x^2 + 5x + 25$ where $x \\in \\mathbb{R}$.",
+          "prompt": "State which one of the following statements is true and justify your answer.\n\n- **A.** $k_{\\max}$ of $p > k_{\\max}$ of $q$\n- **B.** $k_{\\max}$ of $p < k_{\\max}$ of $q$\n- **C.** $k_{\\max}$ of $p = k_{\\max}$ of $q$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare $k_{\\max} = 2|a|$ for both quadratics",
+              "explanation": "For $p$, $a = -2$; for $q$, $a = 2$. Compute both maximum curvatures.",
+              "math": "k_{\\max}(p) = 2|-2| = 4, \\qquad k_{\\max}(q) = 2|2| = 4",
+              "markTag": "R1"
+            },
+            {
+              "label": "Select the correct statement",
+              "explanation": "Both have the same maximum curvature of $4$.",
+              "math": "\\text{C: } k_{\\max} \\text{ of } p = k_{\\max} \\text{ of } q",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 **C** ($k_{\\max}$ of $p = k_{\\max}$ of $q$)",
+            "R1 $k_{\\max}$ of $p$ is $2|-2| = 4$ and $k_{\\max}$ of $q$ is $2|2| = 4$ (do not award A1R0)"
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "context": "Consider the function $v(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$. For $v$, it is given that:\n$$k(x) = \\frac{x}{\\left(1 + x^2\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{1 - 2x^2}{\\left(1 + x^2\\right)^{\\frac{5}{2}}}$$",
+          "prompt": "Determine the exact value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve $k'(x) = 0$",
+              "explanation": "The denominator $(1 + x^2)^{5/2} > 0$, so set the numerator equal to zero.",
+              "math": "1 - 2x^2 = 0 \\implies x^2 = \\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the domain restriction $x > 0$",
+              "explanation": "Discard the negative root because $v(x) = \\ln x$ is only defined for $x > 0$.",
+              "math": "x = \\frac{1}{\\sqrt{2}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $x$: $x^2 = \\frac{1}{2}$",
+            "A1 $x = \\frac{1}{\\sqrt{2}}$ (award A0 for $\\pm \\frac{1}{\\sqrt{2}}$ or decimal $0.707$)"
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "context": "For $v(x) = \\ln x$ ($x > 0$), $k(x) = \\frac{x}{\\left(1 + x^2\\right)^{\\frac{3}{2}}}$ has its maximum at $x = \\frac{1}{\\sqrt{2}}$.",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{1}{\\sqrt{2}}$ into $k(x)$",
+              "explanation": "Use the exact value from part (c)(i) (decimal approximations receive at most 1 mark).",
+              "math": "k\\left(\\frac{1}{\\sqrt{2}}\\right) = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the denominator exactly",
+              "explanation": "Simplify $1 + \\frac{1}{2} = \\frac{3}{2}$ and raise to the power $\\frac{3}{2}$.",
+              "math": "\\left(\\frac{3}{2}\\right)^{\\frac{3}{2}} = \\frac{3\\sqrt{3}}{2\\sqrt{2}}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Divide and rationalise the denominator",
+              "explanation": "Multiply numerator by the reciprocal of the denominator; $\\sqrt{2}$ cancels, then multiply top and bottom by $\\sqrt{3}$.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their exact $x$ into $k(x)$ (max M1A0A0A0 if decimal)",
+            "(A1) denominator becomes $\\left(\\frac{3}{2}\\right)^{3/2}$",
+            "A1 evaluates denominator as $\\frac{3\\sqrt{3}}{2\\sqrt{2}}$ (or $\\sqrt{\\frac{27}{8}}$)",
+            "A1 $\\frac{2}{3\\sqrt{3}}$ (or $\\frac{\\sqrt{12}}{9}$) $\\implies$ AG $k_{\\max} = \\frac{2\\sqrt{3}}{9}$"
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the function $w(x) = \\mathrm{e}^x$, where $x \\in \\mathbb{R}$. For $w$, it is given that:\n$$k(x) = \\frac{\\mathrm{e}^x}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{\\mathrm{e}^x(1 - 2\\mathrm{e}^{2x})}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{5}{2}}}$$",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Solve $k'(x) = 0$ for $\\mathrm{e}^x$",
+              "explanation": "Since $\\mathrm{e}^x > 0$ and the denominator is strictly positive, $1 - 2\\mathrm{e}^{2x} = 0$.",
+              "math": "\\mathrm{e}^{2x} = \\frac{1}{2} \\implies \\mathrm{e}^x = \\frac{1}{\\sqrt{2}} \\quad \\left(x = -\\frac{1}{2}\\ln 2\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\mathrm{e}^x$ and $\\mathrm{e}^{2x}$ into $k(x)$",
+              "explanation": "Substitute exact exponential values directly into the given formula for $k(x)$.",
+              "math": "k_{\\max} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\frac{1}{2}\\right)^{\\frac{3}{2}}} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(\\frac{3}{2}\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify to exact form",
+              "explanation": "Evaluate $\\left(\\frac{3}{2}\\right)^{3/2} = \\frac{3\\sqrt{3}}{2\\sqrt{2}}$ and rationalise.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $\\mathrm{e}^{2x}$ (or $x$)",
+            "A1 $\\mathrm{e}^{2x} = \\frac{1}{2}$ (and $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$) OR $x = \\frac{1}{2}\\ln\\frac{1}{2}$ (decimal gives max M1A0M0A0A0)",
+            "(M1) substitutes their exact values into $k(x)$",
+            "A1 $k_{\\max} = \\frac{1/\\sqrt{2}}{(3/2)^{3/2}}$",
+            "A1 $\\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} \\implies$ AG $\\frac{2\\sqrt{3}}{9}$"
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Suggest",
+          "context": "We found that $v(x) = \\ln x$ and $w(x) = \\mathrm{e}^x$ both have $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "prompt": "Suggest a reason why $v$ and $w$ have the same $k_{\\max}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Connect via inverse reflection symmetry",
+              "explanation": "Curvature measures geometric bend, which is invariant under reflection.",
+              "math": "v(x) = \\ln x \\text{ and } w(x) = \\mathrm{e}^x \\text{ are inverse functions (reflections in } y = x\\text{), so they have the same shape.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 $w$ and $v$ are inverse functions of each other OR reflections of each other in the line $y = x$ OR have the same shape"
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider a family of curves $y = \\sqrt{r^2 - x^2}$, where $-r < x < r$, $y > 0$ and $r$ is a positive constant.",
+          "prompt": "Show that $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ using the chain rule",
+              "explanation": "Write $y = (r^2 - x^2)^{1/2}$ and apply the Data Booklet chain rule $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u}\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ with $u = r^2 - x^2$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(r^2 - x^2)^{-\\frac{1}{2}}(-2x) = -\\frac{x}{\\sqrt{r^2 - x^2}} = -\\frac{x}{y}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate again using the quotient rule",
+              "explanation": "From the Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{u}{v}\\right) = \\frac{v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}$. Apply to $-\\frac{x}{y}$ with $u = -x$, $v = y$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{y(-1) - (-x)\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2} = \\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and simplify",
+              "explanation": "Use $x^2 + y^2 = r^2$ from squaring $y = \\sqrt{r^2 - x^2}$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{-y + x\\left(-\\frac{x}{y}\\right)}{y^2} = \\frac{-y^2 - x^2}{y^3} = -\\frac{x^2 + y^2}{y^3} = -\\frac{r^2}{y^3}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use chain rule (or implicit differentiation on $y^2 = r^2 - x^2$)",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{\\sqrt{r^2-x^2}} = -\\frac{x}{y}$",
+            "(M1) attempt to use quotient or product rule for $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$",
+            "A1 $\\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}$ (or equivalent)",
+            "A1 correct substitution of $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$",
+            "A1 $\\frac{-y^2 - x^2}{y^3} \\implies$ AG $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$"
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "context": "For the semicircle $y = \\sqrt{r^2 - x^2}$ ($-r < x < r$, $y > 0$, $r > 0$), $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$.",
+          "prompt": "Hence, show that the curvature, $k$, is constant for this family of curves.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute into the curvature definition",
+              "explanation": "Since $r > 0$ and $y > 0$, handle the absolute value carefully: $\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}$.",
+              "math": "k = \\frac{\\left|-\\frac{r^2}{y^3}\\right|}{\\left(1 + \\left(-\\frac{x}{y}\\right)^2\\right)^{\\frac{3}{2}}} = \\frac{\\frac{r^2}{y^3}}{\\left(1 + \\frac{x^2}{y^2}\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify the denominator using $x^2 + y^2 = r^2$",
+              "explanation": "Put $1 + \\frac{x^2}{y^2}$ over a common denominator $y^2$, then take the $\\frac{3}{2}$ power (using $r > 0, y > 0$).",
+              "math": "\\left(1 + \\frac{x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{y^2 + x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{r^2}{y^2}\\right)^{\\frac{3}{2}} = \\frac{r^3}{y^3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide to obtain a constant",
+              "explanation": "Cancel $y^3$ and simplify $\\frac{r^2}{r^3}$. Because $r$ is a constant independent of $x$, the curvature is constant.",
+              "math": "k = \\frac{\\frac{r^2}{y^3}}{\\frac{r^3}{y^3}} = \\frac{1}{r}, \\text{ which is constant.}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$ into $k(x)$",
+            "A1 numerator: recognizes $\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}$ (max M1A0M1A1A1 if omitted)",
+            "M1 denominator: attempts to express $1 + (-x/y)^2$ as $\\frac{y^2+x^2}{y^2}$",
+            "A1 denominator equals $\\left(\\frac{r^2}{y^2}\\right)^{3/2} = \\frac{r^3}{y^3}$",
+            "A1 $k = \\frac{1}{r}$, AG which is a constant"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q5",
+      "label": "May 2025 P3 TZ3 Q2 (Open-Topped Box Integer Optimisation)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ3, Q2",
+      "subtopics": [
+        "optimisation",
+        "volume of open box",
+        "second derivative test",
+        "global maximum",
+        "number theory"
+      ],
+      "context": "This question asks you to consider open-topped boxes formed by cutting square corners from an $a \\times b$ sheet of cardboard and folding the sides. In particular, you are asked to investigate conditions for which the maximum volume of a box is an integer.\n\nA rectangular sheet of cardboard measures $a\\text{ cm}$ by $b\\text{ cm}$ where $a < b$. A square of side length $x\\text{ cm}$ is cut from each corner and the resulting sheet of cardboard is then folded to form an open-topped box with a rectangular base. This is shown in the following diagrams.\n\nThe volume, $V\\text{ cm}^3$, of a box is given by $V = x(a - 2x)(b - 2x)$ where $0 \\le x \\le \\frac{a}{2}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-8-maxima-minima-optimisation/q5-open-box.svg",
+          "alt": "Rectangular cardboard sheet measuring a cm by b cm with x cm corner squares removed, folded into an open-topped box with dimensions a - 2x, b - 2x, and height x cm.",
+          "caption": "Cardboard sheet and folded open-topped box (May 2025 P3 TZ3 Q2)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $V$ when $x = 0$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = 0$",
+              "explanation": "A box with zero height has zero volume.",
+              "math": "V = 0(a)(b) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0$"
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $V$ when $x = \\frac{a}{2}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{a}{2}$",
+              "explanation": "The factor $(a - 2x)$ becomes $a - a = 0$, giving zero volume.",
+              "math": "V = \\frac{a}{2}(0)(b - a) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $V = 4x^3 - 2(a + b)x^2 + abx$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand $(a - 2x)(b - 2x)$",
+              "explanation": "Multiply the two binomials first.",
+              "math": "V = x(ab - 2ax - 2bx + 4x^2) = x\\left(4x^2 - 2(a + b)x + ab\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through by $x$",
+              "explanation": "Distribute $x$ to obtain the cubic form.",
+              "math": "V = 4x^3 - 2(a + b)x^2 + abx",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempts to expand a product of two of the side lengths",
+            "A1 $V = x(4x^2 - 2(a+b)x + ab)$ (or equivalent expanded form)",
+            "AG $V = 4x^3 - 2(a+b)x^2 + abx$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the only solutions of $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$ are $x = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate $V$ with respect to $x$",
+              "explanation": "Differentiate the cubic from part (b) term by term.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the IB Data Booklet quadratic formula",
+              "explanation": "Using $x = \\frac{-B \\pm \\sqrt{B^2 - 4AC}}{2A}$ with $A = 12$, $B = -4(a+b)$, $C = ab$:",
+              "math": "x = \\frac{4(a + b) \\pm \\sqrt{\\left(-4(a + b)\\right)^2 - 4(12)(ab)}}{2(12)}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify under the square root and cancel $4$",
+              "explanation": "Expand $16(a^2 + 2ab + b^2) - 48ab = 16(a^2 - ab + b^2)$ and factor $\\sqrt{16} = 4$ out.",
+              "math": "x = \\frac{4(a + b) \\pm \\sqrt{16a^2 + 32ab + 16b^2 - 48ab}}{24} = \\frac{4(a + b) \\pm 4\\sqrt{a^2 - ab + b^2}}{24} = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to find $\\frac{\\mathrm{d}V}{\\mathrm{d}x}$ (at least two correct terms)",
+            "A1 $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a+b)x + ab$",
+            "(M1) attempts quadratic formula on $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$",
+            "(A1) $x = \\frac{-(-4(a+b)) \\pm \\sqrt{(-4(a+b))^2 - 4(12)(ab)}}{24}$",
+            "(M1) expands inside square root and/or factors out $4$",
+            "A1 $x = \\frac{4(a+b) \\pm 4\\sqrt{a^2 - ab + b^2}}{24} \\implies$ AG $x = \\frac{(a+b) \\pm \\sqrt{a^2 - ab + b^2}}{6}$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "In parts (d) and (e), the following three results are given:\n- $x = \\frac{(a + b) + \\sqrt{a^2 - ab + b^2}}{6}$ lies outside the interval $0 \\le x \\le \\frac{a}{2}$.\n- $x = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$ lies inside the interval $0 \\le x \\le \\frac{a}{2}$.\n- $\\sqrt{a^2 - ab + b^2} > 0$.\n\nLet $x_m = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$.",
+          "prompt": "Use $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$ to show that there is a local maximum of $V$ at $x = x_m$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute the second derivative",
+              "explanation": "Differentiate $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab$ with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} = 24x - 4(a + b)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "State the condition for a local maximum",
+              "explanation": "By the second derivative test, a stationary point is a local maximum when $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0$.",
+              "math": "\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Substitute $x = x_m$ and determine the sign",
+              "explanation": "Since $\\frac{24}{6} = 4$, the $4(a+b)$ terms cancel cleanly. Use the given fact that $\\sqrt{a^2 - ab + b^2} > 0$.",
+              "math": "\\left.\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}\\right|_{x = x_m} = 24\\left(\\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}\\right) - 4(a + b) = -4\\sqrt{a^2 - ab + b^2} < 0",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to find $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$",
+            "A1 $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} = 24x - 4(a+b)$",
+            "R1 $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0$ for a local maximum",
+            "(M1) substitutes $x = x_m$ into $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$",
+            "A1 $-4\\sqrt{a^2 - ab + b^2} < 0$, AG so $x_m$ gives a local maximum of $V$"
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Explain",
+          "context": "Recall that $V = 0$ at both endpoints $x = 0$ and $x = \\frac{a}{2}$, and $x_m$ is the unique stationary point inside $0 \\le x \\le \\frac{a}{2}$ (a local maximum).",
+          "prompt": "Use your answers to parts (a) and (d) to explain why $x_m$ will give the maximum volume, $V_m$, of the box.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare the local maximum with endpoints",
+              "explanation": "On a closed interval, the global maximum occurs either at an endpoint or at a local maximum inside the interval. Since $V(0) = V\\left(\\frac{a}{2}\\right) = 0$ and $V(x_m) > 0$, the local maximum at $x_m$ is the global maximum.",
+              "math": "V(0) = V\\left(\\frac{a}{2}\\right) = 0 < V(x_m) \\implies x_m \\text{ gives the global maximum } V_m",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 the maximum volume occurs at either the endpoints or the local maximum; since $V = 0$ at both endpoints ($x=0, \\frac{a}{2}$) and $V(x_m) > 0$, the local maximum is a global maximum (AG)"
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "context": "In parts (f) to (h), consider a method for generating sets of positive integer values for $x_m$ and hence $V_m$.\n\nConsider the case where $a = 2st - s^2$, $b = t^2 - s^2$, and $s, t \\in \\mathbb{Z}^+$.",
+          "prompt": "Given that $a < b$, show that $t > 2s$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $a$ and $b$ into $a < b$",
+              "explanation": "Add $s^2$ to both sides to simplify.",
+              "math": "2st - s^2 < t^2 - s^2 \\implies t^2 > 2st",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide both sides by $t$",
+              "explanation": "Because $t \\in \\mathbb{Z}^+$, we know $t > 0$, so dividing by $t$ preserves the inequality direction.",
+              "math": "t > 2s \\quad (\\text{since } t > 0)",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $2st - s^2 < t^2 - s^2$",
+            "R1 $t^2 > 2st$ and since $t \\in \\mathbb{Z}^+$ ($t > 0$), dividing by $t$ gives AG $t > 2s$"
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "With $a = 2st - s^2$ and $b = t^2 - s^2$, it is given that $\\sqrt{a^2 - ab + b^2} = s^2 - st + t^2$. You are **not** required to show this result.",
+          "prompt": "By substituting for each of $a$, $b$ and $\\sqrt{a^2 - ab + b^2}$ in terms of $s$ and $t$, show that $x_m = \\frac{s(t - s)}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute into $x_m = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$",
+              "explanation": "Keep careful brackets around the subtracted quadratic expression.",
+              "math": "x_m = \\frac{(2st - s^2) + (t^2 - s^2) - (s^2 - st + t^2)}{6}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Combine like terms and factor",
+              "explanation": "The $t^2$ terms cancel; combine $st$ and $s^2$ terms, then divide numerator and denominator by $3$.",
+              "math": "x_m = \\frac{3st - 3s^2}{6} = \\frac{3s(t - s)}{6} = \\frac{s(t - s)}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempts to substitute for $a, b$, and $\\sqrt{a^2 - ab + b^2}$ in terms of $s$ and $t$",
+            "A1 $\\frac{(2st - s^2) + (t^2 - s^2) - (s^2 - st + t^2)}{6}$",
+            "A1 $\\frac{-3s^2 + 3st}{6} \\implies$ AG $x_m = \\frac{s(t - s)}{2}$"
+          ]
+        },
+        {
+          "part": "(h)(i)",
+          "commandTerm": "Explain",
+          "context": "Recall $x_m = \\frac{s(t - s)}{2}$, $a = 2st - s^2$, $b = t^2 - s^2$ with $s, t \\in \\mathbb{Z}^+$ and $t > 2s$.",
+          "prompt": "Given that $a, b \\in \\mathbb{Z}^+$, use $V_m = x_m(a - 2x_m)(b - 2x_m)$ to explain why $s$ being even implies that $V_m$ is an integer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Show $x_m$ is an integer when $s$ is even",
+              "explanation": "If $s$ is even, then $\\frac{s}{2}$ is an integer. Since $t - s$ is also an integer, $x_m = \\frac{s}{2}(t - s) \\in \\mathbb{Z}$.",
+              "math": "s \\text{ even} \\implies \\frac{s}{2} \\in \\mathbb{Z} \\implies x_m = \\frac{s(t - s)}{2} \\in \\mathbb{Z}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude $V_m$ is an integer",
+              "explanation": "Since $a, b, x_m$ are all integers, the factors $a - 2x_m$ and $b - 2x_m$ are integers, so their product $V_m$ is an integer.",
+              "math": "V_m = x_m(a - 2x_m)(b - 2x_m) \\in \\mathbb{Z}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 when $s$ is even, $x_m$ is an integer",
+            "R1 hence $V_m$ is a product of integers ($a, b \\in \\mathbb{Z}^+$), so $V_m$ is an integer (AG)"
+          ]
+        },
+        {
+          "part": "(h)(ii)",
+          "commandTerm": "State",
+          "context": "We have $x_m = \\frac{s(t - s)}{2}$ and $V_m = x_m(a - 2x_m)(b - 2x_m)$ with $a, b, s, t \\in \\mathbb{Z}^+$.",
+          "prompt": "State another condition on $s$ and a corresponding condition on $t$, that implies that both $x_m$ and $V_m$ are integers.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Require the factor $(t - s)$ to be even",
+              "explanation": "If $s$ is odd, then $s(t - s)$ is even precisely when $t - s$ is even, which requires $t$ to be odd as well.",
+              "math": "s \\text{ is odd AND } t \\text{ is odd} \\implies t - s \\text{ is even} \\implies x_m, V_m \\in \\mathbb{Z}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 when $s$ is odd AND $t$ is odd (so $s(t - s)$ is even), both $x_m$ and $V_m$ are integers (AG)"
+          ]
+        },
+        {
+          "part": "(h)(iii)",
+          "commandTerm": "Find",
+          "context": "Recall $s, t \\in \\mathbb{Z}^+$, $t > 2s$, $a = 2st - s^2$, $b = t^2 - s^2$, $x_m = \\frac{s(t - s)}{2}$, and $V_m = x_m(a - 2x_m)(b - 2x_m)$.",
+          "prompt": "Hence, or otherwise, find an integer value of $x_m$ and the corresponding integer value of $V_m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose valid $s$ and $t$",
+              "explanation": "Take the smallest odd pair with $t > 2s$: let $s = 1$ and $t = 3$.",
+              "math": "a = 2(1)(3) - 1^2 = 5, \\qquad b = 3^2 - 1^2 = 8",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute $x_m$",
+              "explanation": "Substitute $s = 1, t = 3$ into $x_m = \\frac{s(t - s)}{2}$.",
+              "math": "x_m = \\frac{1(3 - 1)}{2} = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute $V_m$",
+              "explanation": "Substitute $a = 5, b = 8, x_m = 1$ into $V_m = x_m(a - 2x_m)(b - 2x_m)$. (Other valid examples include $s=1,t=5 \\implies x_m=2, V_m=200$ and $s=2,t=5 \\implies x_m=3, V_m=450$.)",
+              "math": "V_m = 1(5 - 2)(8 - 2) = 1 \\times 3 \\times 6 = 18",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempts to use valid $s, t \\in \\mathbb{Z}^+$ ($t > 2s$, with $s$ even OR $s, t$ both odd)",
+            "A1 corresponding correct $x_m$ value (e.g. $x_m = 1$)",
+            "(A1) corresponding correct $a$ and $b$ values (e.g. $a = 5, b = 8$)",
+            "A1 corresponding correct $V_m$ value (e.g. $V_m = 18$)"
+          ],
+          "examinerNotes": "Other valid tuples $(s, t, a, b, x_m, V_m)$ include $(1, 5, 9, 24, 2, 200)$, $(2, 5, 16, 21, 3, 450)$, $(2, 6, 20, 32, 4, 1152)$, $(2, 7, 24, 45, 5, 2450)$, $(2, 8, 28, 60, 6, 4608)$, $(3, 7, 33, 40, 6, 3528)$, and $(4, 10, 64, 84, 12, 28800)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q6",
+      "label": "Nov 2025 P1 TZ1 Q9 (Sign Diagrams, Extrema & Inflexion)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "November 2025, Paper 1, TZ1, Q9",
+      "subtopics": [
+        "first derivative sign diagram",
+        "second derivative sign diagram",
+        "local maximum",
+        "point of inflexion",
+        "antidifferentiation"
+      ],
+      "context": "The function $f$ has a derivative given by $f'(x) = 3x^2 + 12x - 15$.\n\nThe graph of $y = f(x)$ has horizontal tangents at the points where $x = a$ and $x = b$, $a < b$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set $f'(x) = 0$",
+              "explanation": "Horizontal tangents occur where the first derivative is zero.",
+              "math": "3x^2 + 12x - 15 = 0 \\implies x^2 + 4x - 5 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Factor and solve",
+              "explanation": "Factor the quadratic and order the roots so that $a < b$.",
+              "math": "(x + 5)(x - 1) = 0 \\implies x = -5 \\text{ or } x = 1 \\implies a = -5,\\; b = 1",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that $f'(x) = 0$ (seen anywhere)",
+            "(M1) attempt to solve quadratic equation",
+            "A1 $a = -5$, $b = 1$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "context": "The following diagram shows three intervals along the $x$-axis defined by $a$ and $b$. The sign of the **first derivative** of $f$ is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-8-maxima-minima-optimisation/q6b-first-derivative-sign.svg",
+              "alt": "Sign diagram of f'(x) showing positive for x < a, negative for a < x < b, and positive for x > b.",
+              "caption": "Sign diagram for $f'(x)$ (Nov 2025 P1 TZ1 Q9)."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a local maximum point or a local minimum point on the graph of $y = f(x)$ at $x = a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read the sign change across $x = a$",
+              "explanation": "From the sign diagram, $f'(x) > 0$ (increasing) to the left of $a$ and $f'(x) < 0$ (decreasing) to the right of $a$.",
+              "math": "f'(x): + \\to - \\text{ at } x = a",
+              "markTag": "R1"
+            },
+            {
+              "label": "Classify the stationary point",
+              "explanation": "A change from increasing to decreasing indicates a local maximum. (Equivalently, $f''(-5) = -18 < 0$.)",
+              "math": "\\text{Local maximum at } x = a",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 (local) maximum",
+            "R1 $f'(x)$ (gradient) changes from positive to negative at $x = a$ (OR $f(x)$ changes from increasing to decreasing at $x = a$, OR $f''(a) = -18 < 0$). Do not award A0R1."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The second derivative $f''(x)$ is zero at $x = c$.",
+          "prompt": "Find the value of $c$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $f'(x)$ to find $f''(x)$",
+              "explanation": "Differentiate $f'(x) = 3x^2 + 12x - 15$ with respect to $x$.",
+              "math": "f''(x) = 6x + 12",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve $f''(c) = 0$",
+              "explanation": "Substitute $x = c$ and solve the linear equation.",
+              "math": "6c + 12 = 0 \\implies c = -2",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $f''(x) = 6x + 12$",
+            "(A1) $6c + 12 = 0$",
+            "A1 $c = -2$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "State",
+          "context": "The following diagram shows two intervals along the $x$-axis defined by $c$. The sign of the **second derivative** is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-8-maxima-minima-optimisation/q6d-second-derivative-sign.svg",
+              "alt": "Sign diagram of f''(x) showing negative for x < c and positive for x > c.",
+              "caption": "Sign diagram for $f''(x)$ (Nov 2025 P1 TZ1 Q9)."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a point of inflexion on the graph of $y = f(x)$ at $x = c$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Check whether $f''(x)$ changes sign at $x = c$",
+              "explanation": "Note that $f''(c) = 0$ alone is not sufficient — the sign diagram confirms $f''(x)$ changes from negative (concave down) to positive (concave up) across $x = c$.",
+              "math": "f''(x): - \\to + \\text{ at } x = c",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Because the concavity changes at $x = c$, there is a point of inflexion there.",
+              "math": "\\text{Yes, there is a point of inflexion at } x = c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 yes (there is a point of inflexion at $x = c$)",
+            "R1 $f''(x)$ changes sign at $x = c$ (OR concavity of $f$ changes at $x = c$, OR $f'(x)$ decreases left of $c$ and increases right of $c$). Award R0 if only stating $f''(c) = 0$. Do not award A0R1."
+          ],
+          "examinerNotes": "Classic IB trap: writing only \"$f''(c) = 0$\" scores R0! You must explicitly state that $f''(x)$ **changes sign** (or concavity changes)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Given that $f(-2) = 36$, find $f(x)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Integrate $f'(x)$",
+              "explanation": "Recover $f(x)$ by antidifferentiating $f'(x) = 3x^2 + 12x - 15$, remembering $+C$.",
+              "math": "f(x) = \\int (3x^2 + 12x - 15)\\,\\mathrm{d}x = x^3 + 6x^2 - 15x + C",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find $C$ using $f(-2) = 36$",
+              "explanation": "Substitute $x = -2$ and $y = 36$.",
+              "math": "36 = (-2)^3 + 6(-2)^2 - 15(-2) + C = -8 + 24 + 30 + C = 46 + C \\implies C = -10",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write the complete expression for $f(x)$",
+              "explanation": "State $f(x)$ explicitly with the found constant.",
+              "math": "f(x) = x^3 + 6x^2 - 15x - 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognise to find $\\int f'(x)\\,\\mathrm{d}x$",
+            "(A1) $x^3 + 6x^2 - 15x (+ C)$",
+            "(M1) substitution of $(-2, 36)$ into their integrated expression (must contain $+C$)",
+            "A1 $C = -10$, so $f(x) = x^3 + 6x^2 - 15x - 10$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q7",
+      "label": "Nov 2025 P1 TZ3 Q8 (Blackpool Beach Time Optimisation)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "November 2025, Paper 1, TZ3, Q8",
+      "subtopics": [
+        "optimisation",
+        "trigonometric derivatives",
+        "secant and tangent",
+        "minimum time"
+      ],
+      "context": "Astrid and Bronwyn are on vacation at Blackpool beach.\n\nAstrid is standing on the beach at point $\\text{R}$ and sees Bronwyn standing on the promenade at point $\\text{Q}$. $\\text{PR} = 400\\text{ m}$, $\\text{PQ} = 1000\\text{ m}$, $\\text{P}\\hat{\\text{R}}\\text{X} = \\theta$ where $0 < \\tan\\theta \\le \\frac{5}{2}$.\n\nAstrid walks in a straight line from $\\text{R}$ with speed $0.8\\text{ m s}^{-1}$ until reaching point $\\text{X}$ on the promenade. She then jogs along the promenade with speed $1.2\\text{ m s}^{-1}$. This is shown in the following diagram.\n\nIt is given that $\\text{RX} = 400\\sec\\theta$ and $\\text{XQ} = 1000 - 400\\tan\\theta$. The time, in seconds, for Astrid to reach Bronwyn is given by $T$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-8-maxima-minima-optimisation/q7-blackpool-beach.svg",
+          "alt": "Blackpool beach diagram showing promenade PQ of length 1000 m, PR = 400 m perpendicular to PQ, point X on PQ with angle PRX = theta, speed 0.8 m s^-1 on RX across sandy beach, speed 1.2 m s^-1 on XQ along promenade, and sea below.",
+          "caption": "Astrid's route across the beach and along the promenade (Nov 2025 P1 TZ3 Q8)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Sum the times for both segments",
+              "explanation": "Use $\\text{time} = \\frac{\\text{distance}}{\\text{speed}}$ for the beach walk $\\text{RX}$ and the promenade jog $\\text{XQ}$.",
+              "math": "T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify the fractions",
+              "explanation": "Note $\\frac{400}{0.8} = 500$ and $1.2 = \\frac{6}{5}$, so dividing by $\\frac{6}{5}$ multiplies by $\\frac{5}{6}$: $\\frac{5}{6}(1000 - 400\\tan\\theta) = \\frac{2500 - 1000\\tan\\theta}{3}$.",
+              "math": "T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to sum times for both sections using $T = \\frac{D}{S}$",
+            "A1 $T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}$",
+            "AG $T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply standard trigonometric derivatives",
+              "explanation": "From the IB Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\sec\\theta) = \\sec\\theta\\tan\\theta$ and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$.",
+              "math": "\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta",
+              "markTag": "M1A1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to differentiate $T$ ($\\sec\\theta\\tan\\theta$ or $\\sec^2\\theta$ seen)",
+            "A1A1 $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Astrid chooses the angle $\\theta$ of her walk across the beach to point $\\text{X}$, in order to reach Bronwyn in the shortest time possible. You may assume that $T$ has exactly one minimum value.",
+          "prompt": "Show that in this case $\\text{PX} = 160\\sqrt{5}\\text{ m}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 0$ and solve for $\\sin\\theta$",
+              "explanation": "Factor out $\\sec\\theta$ (which is non-zero since $0 < \\theta < \\frac{\\pi}{2}$), then simplify $\\frac{\\tan\\theta}{\\sec\\theta} = \\sin\\theta$.",
+              "math": "\\sec\\theta\\left(500\\tan\\theta - \\frac{1000}{3}\\sec\\theta\\right) = 0 \\implies 500\\sin\\theta = \\frac{1000}{3} \\implies \\sin\\theta = \\frac{2}{3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the exact value of $\\tan\\theta$",
+              "explanation": "Since $\\theta$ is acute, $\\cos\\theta = \\sqrt{1 - \\sin^2\\theta} = \\sqrt{1 - \\frac{4}{9}} = \\frac{\\sqrt{5}}{3}$.",
+              "math": "\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{2/3}{\\sqrt{5}/3} = \\frac{2}{\\sqrt{5}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Calculate $\\text{PX}$ and rationalise",
+              "explanation": "In right triangle $\\text{PRX}$, $\\tan\\theta = \\frac{\\text{PX}}{400}$, so $\\text{PX} = 400\\tan\\theta$. (Check domain: $\\frac{2}{\\sqrt{5}} \\approx 0.894 \\le 2.5$.)",
+              "math": "\\text{PX} = 400\\left(\\frac{2}{\\sqrt{5}}\\right) = \\frac{800}{\\sqrt{5}} = \\frac{800\\sqrt{5}}{5} = 160\\sqrt{5}\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) set their $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 0$ and attempt to solve",
+            "A1 $\\sin\\theta = \\frac{2}{3}$",
+            "A1 $\\tan\\theta = \\frac{2}{\\sqrt{5}}$ OR $\\sec\\theta = \\frac{3}{\\sqrt{5}}$ (or equivalent)",
+            "A1 $\\text{PX} = 400\\tan\\theta$ (seen anywhere) OR $\\text{PX} = \\frac{800}{\\sqrt{5}}$",
+            "AG $= 160\\sqrt{5}$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q8",
+      "label": "Nov 2025 P2 TZ3 Q11 (Long Jump PDF: Mode vs Median)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "November 2025, Paper 2, TZ3, Q11",
+      "subtopics": [
+        "continuous random variable",
+        "mode as maximum",
+        "median",
+        "conditional probability"
+      ],
+      "context": "The lengths, in metres, of jumps in a long jump competition can be modelled by a continuous random variable $X$ with probability density function $f$ defined by:\n$$f(x) = \\begin{cases} 0, & x < 3 \\\\ a(x - 3)^3 + b(x - 3)^2, & 3 \\le x \\le 9 \\\\ 0, & x > 9 \\end{cases}$$\nwhere $a, b \\in \\mathbb{R}$, $a, b \\neq 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $324a + 72b = 1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the PDF total-area condition",
+              "explanation": "For any continuous probability density function, $\\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm{d}x = 1$. Restrict to $[3, 9]$.",
+              "math": "\\int_3^9 \\left[a(x - 3)^3 + b(x - 3)^2\\right]\\mathrm{d}x = 1",
+              "markTag": "M1M1"
+            },
+            {
+              "label": "Integrate and evaluate between $3$ and $9$",
+              "explanation": "Use the reverse chain rule on $(x - 3)^n$. At $x = 3$, both terms vanish.",
+              "math": "\\left[\\frac{a}{4}(x - 3)^4 + \\frac{b}{3}(x - 3)^3\\right]_3^9 = \\frac{a}{4}(6^4) + \\frac{b}{3}(6^3) = 1",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Simplify coefficients",
+              "explanation": "Evaluate $\\frac{1296}{4} = 324$ and $\\frac{216}{3} = 72$.",
+              "math": "324a + 72b = 1",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to use $\\int f(x)\\,\\mathrm{d}x = 1$ (must show $= 1$ before AG line)",
+            "M1 integrate $a(x-3)^3 + b(x-3)^2$ with limits $3$ and $9$",
+            "(A1) $\\left[\\frac{a}{4}(x-3)^4 + \\frac{b}{3}(x-3)^3\\right]_3^9 = 1$",
+            "A1 $\\frac{a}{4} \\times 6^4 + \\frac{b}{3} \\times 6^3 = 1 \\implies$ AG $324a + 72b = 1$"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "It is given that $f(9) = 0$.",
+          "prompt": "Show that $6a + b = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = 9$ into $f(x)$",
+              "explanation": "Set $f(9) = 0$ and simplify $9 - 3 = 6$.",
+              "math": "a(9 - 3)^3 + b(9 - 3)^2 = 0 \\implies 216a + 36b = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide by $36$",
+              "explanation": "Since $216 = 36 \\times 6$, dividing both sides by $36$ yields the required equation.",
+              "math": "6a + b = 0",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $x = 9$ into $a(x-3)^3 + b(x-3)^2$",
+            "A1 $a(9-3)^3 + b(9-3)^2 = 0$ (or $216a + 36b = 0$) $\\implies$ AG $6a + b = 0$"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "context": "The equations from parts (a) and (b)(i) are $324a + 72b = 1$ and $6a + b = 0$.",
+          "prompt": "Determine the value of $a$ and the value of $b$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve the linear system",
+              "explanation": "From $6a + b = 0$, $b = -6a$. Substitute into $324a + 72b = 1$.",
+              "math": "324a + 72(-6a) = 1 \\implies -108a = 1 \\implies a = -\\frac{1}{108}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find $b$",
+              "explanation": "Substitute $a = -\\frac{1}{108}$ into $b = -6a$.",
+              "math": "b = -6\\left(-\\frac{1}{108}\\right) = \\frac{1}{18}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to solve two linear equations in $a$ and $b$",
+            "A1 $a = -\\frac{1}{108}$, $b = \\frac{1}{18}$ (or $a = -0.00926$, $b = 0.0556$)"
+          ],
+          "examinerNotes": "On the exam paper, parts (b)(i) and (b)(ii) share a combined [4]-mark bracket."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "With $a = -\\frac{1}{108}$ and $b = \\frac{1}{18}$, $f(x) = -\\frac{1}{108}(x - 3)^3 + \\frac{1}{18}(x - 3)^2$ for $3 \\le x \\le 9$.",
+          "prompt": "Show that the median of $X$ is less than the mode of $X$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the mode (maximum of $f(x)$ on $[3, 9]$)",
+              "explanation": "Differentiate $f(x)$ (or use GDC maximum) to locate the peak of the PDF.",
+              "math": "f'(x) = -\\frac{1}{36}(x - 3)^2 + \\frac{1}{9}(x - 3) = \\frac{x - 3}{36}(4 - (x - 3)) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify the mode",
+              "explanation": "The roots are $x = 3$ (endpoint minimum, $f(3) = 0$) and $x = 7$ (maximum, $f(7) = \\frac{8}{27} \\approx 0.296$).",
+              "math": "\\text{mode} = 7",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare the cumulative probability at the mode to $0.5$",
+              "explanation": "Compute $\\int_3^7 f(x)\\,\\mathrm{d}x$. Since the cumulative area up to $x = 7$ already exceeds $0.5$, the median $m$ (where $\\int_3^m f(x)\\,\\mathrm{d}x = 0.5$) must lie to the left of $7$.",
+              "math": "\\int_3^7 f(x)\\,\\mathrm{d}x = \\left[-\\frac{1}{432}(x - 3)^4 + \\frac{1}{54}(x - 3)^3\\right]_3^7 = -\\frac{256}{432} + \\frac{64}{54} = \\frac{16}{27} \\approx 0.593 > 0.5",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Conclude median $<$ mode",
+              "explanation": "Alternatively, solving $\\int_3^m f(x)\\,\\mathrm{d}x = 0.5$ on GDC yields $m \\approx 6.69 < 7$.",
+              "math": "\\int_3^7 f(x)\\,\\mathrm{d}x > 0.5 \\implies \\text{median} < 7 = \\text{mode}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to find the maximum point on the graph of $f$ $(7, 0.296296\\dots)$",
+            "A1 mode $= 7$",
+            "Either: (M1) attempt to find area below $f$ between $3$ and $7$, A1 area $= 0.592592\\dots$, R1 area $> 0.5$ (or $> 0.407407\\dots$)",
+            "Or: (M1) attempt to solve $\\int_3^m f(x)\\,\\mathrm{d}x = 0.5$, (A1) $-\\frac{1}{432}(m-3)^4 + \\frac{1}{54}(m-3)^3 = 0.5$, A1 median $= 6.68563\\dots$",
+            "AG median $<$ mode"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "Matt has the final jump in the competition. He needs to jump at least $8.52\\text{ m}$ to win the competition.",
+          "prompt": "Given that he jumps over $8\\text{ m}$, use the model to find the probability that he wins the competition.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet conditional probability formula",
+              "explanation": "Using $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$, note that $\\{X > 8.52\\} \\cap \\{X > 8\\} = \\{X > 8.52\\}$.",
+              "math": "\\mathrm{P}(X > 8.52 \\mid X > 8) = \\frac{\\mathrm{P}(X > 8.52)}{\\mathrm{P}(X > 8)} = \\frac{\\int_{8.52}^9 f(x)\\,\\mathrm{d}x}{\\int_8^9 f(x)\\,\\mathrm{d}x}",
+              "markTag": "M1M1"
+            },
+            {
+              "label": "Evaluate both definite integrals on GDC",
+              "explanation": "Keep full precision using exact $a = -\\frac{1}{108}$, $b = \\frac{1}{18}$.",
+              "math": "\\frac{0.03442688\\dots}{0.13194444\\dots} = 0.260919\\dots \\approx 0.261",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognising conditional probability $\\mathrm{P}(X > 8.52 \\mid X > 8)$",
+            "(M1) recognition that $\\mathrm{P}(X > 8.52 \\cap X > 8) = \\mathrm{P}(X > 8.52)$",
+            "(A1) $\\frac{\\int_{8.52}^9 f(x)\\,\\mathrm{d}x}{\\int_8^9 f(x)\\,\\mathrm{d}x} = \\frac{0.03442688\\dots}{0.13194444\\dots}$",
+            "A1 $0.261$ (accept $0.263$ from 3 s.f. values of $a$ and $b$)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q9",
+      "label": "May 2026 P1 TZA Q10 (Cubic Inflexion & Horizontal Tangents)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 15,
+      "source": "May 2026, Paper 1, TZA, Q10",
+      "subtopics": [
+        "point of inflexion",
+        "second derivative test",
+        "horizontal tangents",
+        "cubic function"
+      ],
+      "context": "Consider the function $f(x) = ax^3 + bx^2 + cx + d$, where $x \\in \\mathbb{R}$ and where $a, b, c$ and $d$ are real constants.\n\nThe graph of $f$ has a point of inflexion at $(-2, -2c + d + 24)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = \\frac{3}{2}$ and $b = 9$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find the first and second derivatives",
+              "explanation": "Differentiate $f(x) = ax^3 + bx^2 + cx + d$ twice with respect to $x$.",
+              "math": "f'(x) = 3ax^2 + 2bx + c, \\qquad f''(x) = 6ax + 2b",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use the inflexion condition $f''(-2) = 0$",
+              "explanation": "At a point of inflexion on a twice-differentiable curve, the second derivative is zero.",
+              "math": "f''(-2) = -12a + 2b = 0 \\implies b = 6a",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use the point condition $f(-2) = -2c + d + 24$",
+              "explanation": "Substitute $x = -2$ into $f(x)$ and cancel $-2c + d$ from both sides.",
+              "math": "-8a + 4b - 2c + d = -2c + d + 24 \\implies -8a + 4b = 24 \\implies -2a + b = 6",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve the simultaneous equations",
+              "explanation": "Substitute $b = 6a$ into $-2a + b = 6$.",
+              "math": "-2a + 6a = 6 \\implies 4a = 6 \\implies a = \\frac{3}{2}, \\qquad b = 6\\left(\\frac{3}{2}\\right) = 9",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solve $f''(-2) = 0 \\implies b = 6a$ and $f(-2) = -2c + d + 24 \\implies -2a + b = 6$ simultaneously to obtain $a = \\frac{3}{2}$, $b = 9$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "It is given that the tangents to the graph of $f$ at $x = -3$ and $x = k$ are horizontal. From part (a), $a = \\frac{3}{2}$ and $b = 9$.",
+          "prompt": "Show that $c = \\frac{27}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $a = \\frac{3}{2}$ and $b = 9$ into $f'(x)$",
+              "explanation": "Write the explicit derivative formula in terms of $x$ and $c$.",
+              "math": "f'(x) = \\frac{9}{2}x^2 + 18x + c",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply $f'(-3) = 0$",
+              "explanation": "A horizontal tangent at $x = -3$ means $f'(-3) = 0$.",
+              "math": "\\frac{9}{2}(-3)^2 + 18(-3) + c = 0 \\implies \\frac{81}{2} - 54 + c = 0 \\implies -\\frac{27}{2} + c = 0 \\implies c = \\frac{27}{2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Substitute $a = \\frac{3}{2}$, $b = 9$ into $f'(-3) = 0$: $\\frac{81}{2} - 54 + c = 0 \\implies c = \\frac{27}{2}$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "context": "With $a = \\frac{3}{2}$, $b = 9$, and $c = \\frac{27}{2}$, the tangents to the graph of $f$ at $x = -3$ and $x = k$ are horizontal.",
+          "prompt": "Find the value of $k$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Factor $f'(x) = 0$",
+              "explanation": "Factor out $\\frac{9}{2}$ from $f'(x) = \\frac{9}{2}x^2 + 18x + \\frac{27}{2}$.",
+              "math": "\\frac{9}{2}(x^2 + 4x + 3) = \\frac{9}{2}(x + 3)(x + 1) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "State $k$",
+              "explanation": "The two roots are $x = -3$ and $x = -1$. (Notice $x = -2$ is the midpoint, matching the point of inflexion!)",
+              "math": "k = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solve $\\frac{9}{2}(x + 3)(x + 1) = 0$ to find the other root $k = -1$."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "context": "We have $f''(x) = 9x + 18$ and $k = -1$.",
+          "prompt": "State whether $f$ has a local maximum or a local minimum at $x = k$, justifying your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the second derivative test at $x = -1$",
+              "explanation": "From part (a), $f''(x) = 6\\left(\\frac{3}{2}\\right)x + 2(9) = 9x + 18$. Substitute $x = -1$.",
+              "math": "f''(-1) = 9(-1) + 18 = 9 > 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Classify the stationary point",
+              "explanation": "Because $f''(-1) > 0$ (equivalently, $f'(x) = \\frac{9}{2}(x+3)(x+1)$ changes from negative to positive across $x = -1$), $f$ has a local minimum at $x = k = -1$.",
+              "math": "\\text{Local minimum at } x = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Local minimum at $x = -1$ justified by $f''(-1) = 9 > 0$ (or $f'(x)$ changes sign from $-$ to $+$ across $x = -1$). Note: on the scan, parts (b)(i)–(iii) share a combined [7]-mark bracket."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "The graph of $f(x) = \\frac{3}{2}x^3 + 9x^2 + \\frac{27}{2}x + d$ intersects the $y$-axis at the point $\\text{P}$.",
+          "prompt": "Show that the tangent to the graph of $f$ at $x = -3$ passes through $\\text{P}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the coordinates of $\\text{P}$",
+              "explanation": "At the $y$-intercept, $x = 0$.",
+              "math": "f(0) = d \\implies \\text{P}(0, d)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the equation of the horizontal tangent at $x = -3$",
+              "explanation": "Since $f'(-3) = 0$, the tangent is the horizontal line $y = f(-3)$. Evaluate $f(-3)$ carefully.",
+              "math": "f(-3) = \\frac{3}{2}(-27) + 9(9) + \\frac{27}{2}(-3) + d = -\\frac{81}{2} + 81 - \\frac{81}{2} + d = d \\implies y = d",
+              "markTag": "A1"
+            },
+            {
+              "label": "Verify $\\text{P}$ lies on the tangent",
+              "explanation": "Since $\\text{P}(0, d)$ satisfies $y = d$, the tangent passes through $\\text{P}$.",
+              "math": "y = d \\text{ contains } (0, d) = \\text{P}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Show $\\text{P} = (0, d)$, evaluate $f(-3) = d$, so the horizontal tangent at $x = -3$ is $y = d$, which passes through $(0, d)$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-q10",
+      "label": "May 2026 P2 TZA Q4 (Extrema & Enclosed Area)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2026, Paper 2, TZA, Q4",
+      "subtopics": [
+        "local maximum",
+        "local minimum",
+        "area between curves",
+        "GDC",
+        "odd function"
+      ],
+      "context": "Consider the function $g$ defined as $g(x) = x^3 - 3x + 2\\sin x$, where $x \\in \\mathbb{R}$.\n\nThe graph of $g$ has a local maximum at point $\\text{A}$ and a local minimum at point $\\text{B}$. The line $(\\text{AB})$ passes through the origin $\\text{O}$ at $(0, 0)$.\n\nThe region $\\text{R}$ is enclosed by the graph of $g$ and the line segment $[\\text{OB}]$, as shown on the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-8-maxima-minima-optimisation/q10-curve-region-r.svg",
+          "alt": "Graph of y = g(x) passing through the origin O with local maximum A, local minimum B, line segment AB through O, and shaded region R enclosed between segment OB and y = g(x).",
+          "caption": "Graph of $y = g(x)$, line $(\\text{AB})$, and region $\\text{R}$ (May 2026 P2 TZA Q4)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of point $\\text{A}$ and the coordinates of point $\\text{B}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate stationary points using GDC (or $g'(x) = 0$)",
+              "explanation": "Ensure your GDC is in **radians**. Solving $g'(x) = 3x^2 - 3 + 2\\cos x = 0$ (or using GDC max/min trace on $y = x^3 - 3x + 2\\sin x$) gives symmetric extrema because $g$ is odd.",
+              "math": "x = \\pm 0.700108\\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write both coordinates to 3 significant figures",
+              "explanation": "Evaluate $g(\\pm 0.700108\\dots)$ and round to 3 significant figures.",
+              "math": "\\text{A}(-0.700,\\; 0.469), \\qquad \\text{B}(0.700,\\; -0.469)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Using GDC (radian mode): $\\text{A}(-0.700, 0.469)$ and $\\text{B}(0.700, -0.469)$ (from exact $\\pm 0.700108\\dots, \\mp 0.468565\\dots$)."
+          ],
+          "examinerNotes": "Always check your GDC is in **radians** whenever calculus involves trigonometric functions like $\\sin x$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of $\\text{R}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the equation of line segment $[\\text{OB}]$",
+              "explanation": "Since $(\\text{OB})$ passes through $(0, 0)$ and $\\text{B}(x_B, y_B)$, its gradient is $m = \\frac{y_B}{x_B}$. Keep full calculator precision.",
+              "math": "m = \\frac{-0.4685646\\dots}{0.7001084\\dots} \\approx -0.669274 \\implies y = mx",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set up the definite integral for the enclosed area",
+              "explanation": "From the diagram, the line segment $[\\text{OB}]$ lies **above** the curve $y = g(x)$ for $0 < x < x_B$. Using the Data Booklet area between two curves, integrate $(y_{\\text{top}} - y_{\\text{bottom}})$ from $0$ to $x_B$.",
+              "math": "\\text{Area}(\\text{R}) = \\int_0^{0.700108\\dots} \\left(mx - (x^3 - 3x + 2\\sin x)\\right)\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate using GDC (or exact antiderivative)",
+              "explanation": "Equivalently, take the area between the curve and the $x$-axis minus the right triangle under $[\\text{OB}]$: $\\left|\\int_0^{x_B} g(x)\\,\\mathrm{d}x\\right| - \\frac{1}{2}x_B|y_B| = 0.204710 - 0.164023$.",
+              "math": "\\text{Area}(\\text{R}) = 0.040687\\dots \\approx 0.0407",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Find equation of line $(\\text{OB})$: $y = \\frac{y_B}{x_B}x \\approx -0.669x$; integrate $\\int_0^{x_B} (y_{\\text{OB}} - g(x))\\,\\mathrm{d}x = 0.040687\\dots \\approx 0.0407$ (3 s.f.)."
+          ],
+          "examinerNotes": "Store full-precision values of $x_B$ and $y_B$ in your GDC — rounding to 3 s.f. too early changes the answer from $0.0407$ to $0.0405$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-ex1",
+      "label": "Extra Practice 1 (Open Box Maximum Volume)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.8 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "optimisation",
+        "volume of open box",
+        "second derivative test"
+      ],
+      "context": "An open box is made from a $12\\text{ cm}$ square sheet by cutting squares of side $x\\text{ cm}$ from each corner and folding up the sides.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $x$ for maximum volume and the maximum volume.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the volume function and domain",
+              "explanation": "After cutting squares of side $x$ from both ends of each $12\\text{ cm}$ side, the base is $(12 - 2x) \\times (12 - 2x)$ and the height is $x$.",
+              "math": "V(x) = x(12 - 2x)^2, \\qquad 0 < x < 6",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate and solve $V'(x) = 0$",
+              "explanation": "Apply the product rule (or expand first to $V(x) = 4x^3 - 48x^2 + 144x$).",
+              "math": "V'(x) = (12 - 2x)(12 - 6x) = 0 \\implies x = 2 \\text{ or } x = 6",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Justify maximum and compute $V(2)$",
+              "explanation": "Reject $x = 6$ (since $V(6) = 0$). From $V''(x) = 24x - 96$, $V''(2) = -48 < 0$ confirms a maximum.",
+              "math": "V(2) = 2(12 - 4)^2 = 2 \\times 64 = 128\\text{ cm}^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$V = x(12 - 2x)^2$, $V' = (12 - 2x)(12 - 6x) = 0 \\implies x = 2$ (since $x = 6$ gives $V = 0$). $V''(2) < 0$, maximum $V = 2 \\cdot 64 = 128\\text{ cm}^3$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.8-ex2",
+      "label": "Extra Practice 2 (Classify Stationary Points of Cubic)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.8 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "stationary points",
+        "second derivative test",
+        "local maximum",
+        "local minimum"
+      ],
+      "context": "Consider the curve $y = x^3 - 3x + 2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find and classify the stationary points of $y = x^3 - 3x + 2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the stationary $x$-values",
+              "explanation": "Differentiate and set $y' = 0$.",
+              "math": "y' = 3x^2 - 3 = 0 \\implies x^2 = 1 \\implies x = \\pm 1",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the corresponding $y$-coordinates",
+              "explanation": "Substitute $x = 1$ and $x = -1$ into $y = x^3 - 3x + 2$.",
+              "math": "x = 1 \\implies y = 0, \\qquad x = -1 \\implies y = 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Classify using the second derivative test",
+              "explanation": "Compute $y'' = 6x$ and evaluate at each stationary point.",
+              "math": "y''(1) = 6 > 0 \\implies (1, 0) \\text{ local min}; \\qquad y''(-1) = -6 < 0 \\implies (-1, 4) \\text{ local max}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y' = 3x^2 - 3 = 0 \\implies x = \\pm 1$; $y'' = 6x$: $(1, 0)$ minimum, $(-1, 4)$ maximum."
+          ]
+        }
+      ]
+    }
+  ]
+}

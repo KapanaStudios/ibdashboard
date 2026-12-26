@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.10",
+  "topicTitle": "Standard integrals and substitution",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.10",
+  "questions": [
+    {
+      "id": "math-t5-5.10-q1",
+      "label": "May 2025 P1 TZ1 Q3 (Area Between Exponential Curves)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "May 2025, Paper 1, TZ1, Q3",
+      "subtopics": [
+        "definite integral",
+        "area between curves",
+        "exponential functions",
+        "symmetry"
+      ],
+      "context": "Paper 1 (no calculator).",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the area completely enclosed by the curves $y = \\mathrm{e}^x$, $y = -\\mathrm{e}^x$, and the lines $x = -1$ and $x = 1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the definite integral using upper minus lower (or symmetry)",
+              "explanation": "Since $\\mathrm{e}^x > 0$ for all $x \\in \\mathbb{R}$, the curve $y = \\mathrm{e}^x$ lies strictly above $y = -\\mathrm{e}^x$ across $[-1, 1]$. Using the IB Data Booklet area between two curves formula $A = \\int_a^b (y_{\\text{upper}} - y_{\\text{lower}})\\,\\mathrm{d}x$ (or noting reflection symmetry across the $x$-axis so that $A_2 = A_1$ and doubling $\\int_{-1}^1 \\mathrm{e}^x\\,\\mathrm{d}x$):",
+              "math": "A = \\int_{-1}^{1} \\left(\\mathrm{e}^x - (-\\mathrm{e}^x)\\right)\\,\\mathrm{d}x = \\int_{-1}^{1} 2\\mathrm{e}^x\\,\\mathrm{d}x = 2\\int_{-1}^{1} \\mathrm{e}^x\\,\\mathrm{d}x",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-10-standard-integrals-substitution/t5-10-q1-enclosed-area.svg",
+                  "alt": "Graph showing the enclosed symmetric region between y = e^x and y = -e^x from x = -1 to x = 1",
+                  "caption": "Solution diagram: the region enclosed by y = eˣ, y = -eˣ, x = -1, and x = 1 is symmetric across the x-axis (A₂ = A₁)."
+                }
+              ]
+            },
+            {
+              "label": "Find the antiderivative",
+              "explanation": "Apply the standard exponential integral $\\int \\mathrm{e}^x\\,\\mathrm{d}x = \\mathrm{e}^x + C$ from the IB Data Booklet.",
+              "math": "A = 2\\left[\\mathrm{e}^x\\right]_{-1}^{1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the limits and subtract",
+              "explanation": "Evaluate the antiderivative at the upper limit $x = 1$ and subtract its value at the lower limit $x = -1$.",
+              "math": "A = 2\\left(\\mathrm{e}^{1} - \\mathrm{e}^{-1}\\right) = 2\\left(\\mathrm{e} - \\frac{1}{\\mathrm{e}}\\right) = 2\\mathrm{e} - \\frac{2}{\\mathrm{e}}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1 — (M1) attempt to set up integral $\\mathrm{e}^x - (-\\mathrm{e}^x) = 2\\mathrm{e}^x$ or $\\mathrm{e}^x$ and then double: $\\int_{-1}^{1} (\\mathrm{e}^x - (-\\mathrm{e}^x))\\,\\mathrm{d}x$ OR $2\\int_{-1}^{1} \\mathrm{e}^x\\,\\mathrm{d}x$.",
+            "(A1) $2\\left[\\mathrm{e}^x\\right]_{-1}^{1}$.",
+            "(M1) attempt to substitute correct limits into their integrated function and subtract.",
+            "A1 $2\\left(\\mathrm{e} - \\frac{1}{\\mathrm{e}}\\right)$, $2\\mathrm{e} - \\frac{2}{\\mathrm{e}}$, or $2\\mathrm{e} - 2\\mathrm{e}^{-1}$.",
+            "METHOD 2 — (A1) $\\int_{-1}^{1} \\mathrm{e}^x\\,\\mathrm{d}x = \\left[\\mathrm{e}^x\\right]_{-1}^{1}$ and $\\int_{-1}^{1} -\\mathrm{e}^x\\,\\mathrm{d}x = \\left[-\\mathrm{e}^x\\right]_{-1}^{1}$; (M1) substitute limits into both ($\\mathrm{e} - \\mathrm{e}^{-1}$ and $-\\mathrm{e} - (-\\mathrm{e}^{-1})$); (M1) subtract in the correct order $\\mathrm{e} - \\mathrm{e}^{-1} - (-\\mathrm{e} + \\mathrm{e}^{-1})$; A1 $2\\left(\\mathrm{e} - \\frac{1}{\\mathrm{e}}\\right)$ (or equivalent exact form)."
+          ],
+          "examinerNotes": "Because this is a Paper 1 (no-calculator) question, leave your answer in exact form using $\\mathrm{e}$. Do not forget that subtracting a negative gives addition: $\\mathrm{e}^x - (-\\mathrm{e}^x) = 2\\mathrm{e}^x$. If you integrate from $-1$ to $1$ without subtracting the lower curve, you miss half the enclosed area."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.10-q2",
+      "label": "May 2026 P1 TZA Q2 (Particle Velocity & Displacement)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2026, Paper 1, TZA, Q2",
+      "subtopics": [
+        "standard integrals",
+        "linear composite",
+        "kinematics",
+        "displacement from velocity",
+        "constant of integration"
+      ],
+      "context": "Paper 1 (no calculator). A particle $P$ is travelling along a straight line, with displacement measured relative to a point $\\mathrm{O}$ on the line. The velocity, $v\\,\\text{m s}^{-1}$, of the particle at time $t$ seconds is given by $$v = \\frac{1}{t+1} + \\mathrm{e}^{-t}, \\text{ where } t \\ge 0.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int \\left(\\frac{1}{t+1} + \\mathrm{e}^{-t}\\right)\\,\\mathrm{d}t$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the IB Data Booklet standard integrals for linear composites",
+              "explanation": "From the IB Data Booklet, $\\int \\frac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$ and $\\int \\mathrm{e}^x\\,\\mathrm{d}x = \\mathrm{e}^x + C$. For a linear inner function $u = at + b$ with $\\mathrm{d}u = a\\,\\mathrm{d}t$, dividing by $a$ gives $\\int \\frac{1}{at+b}\\,\\mathrm{d}t = \\frac{1}{a}\\ln|at+b| + C$ and $\\int \\mathrm{e}^{at+b}\\,\\mathrm{d}t = \\frac{1}{a}\\mathrm{e}^{at+b} + C$.",
+              "math": "\\int \\left(\\frac{1}{t+1} + \\mathrm{e}^{-t}\\right)\\,\\mathrm{d}t = \\int \\frac{1}{t+1}\\,\\mathrm{d}t + \\int \\mathrm{e}^{-t}\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate each term and include $+C$",
+              "explanation": "Here $t + 1$ has derivative $1$ and $-t$ has derivative $-1$. Integrate each term and add a single constant of integration $C$. (Since the original domain has $t \\ge 0$, $t + 1 > 0$, so both $\\ln|t+1|$ and $\\ln(t+1)$ are acceptable.)",
+              "math": "\\ln|t+1| - \\mathrm{e}^{-t} + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 2 marks: (A1) $\\ln|t+1|$ (accept $\\ln(t+1)$ since $t \\ge 0$); (A1) $-\\mathrm{e}^{-t} + C$ (awarding credit for the negative sign and constant of integration)."
+          ],
+          "examinerNotes": "Always include $+C$ when evaluating an indefinite integral—omitting it routinely loses the final A1 mark on Paper 1. Check your answer by differentiating: $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\ln|t+1| - \\mathrm{e}^{-t} + C\\right) = \\frac{1}{t+1} + \\mathrm{e}^{-t}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Initially the particle is at $\\mathrm{O}$.",
+          "prompt": "Find an expression for the displacement, $s$ metres, in terms of $t$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate displacement to velocity",
+              "explanation": "From the IB Data Booklet kinematics relationship $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$, displacement is obtained by integrating velocity with respect to $t$. Since $t \\ge 0$, we have $t + 1 > 0$, so $|t + 1| = t + 1$.",
+              "math": "s(t) = \\int v(t)\\,\\mathrm{d}t = \\ln(t+1) - \\mathrm{e}^{-t} + C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Use the initial condition to find $C$",
+              "explanation": "\"Initially the particle is at $\\mathrm{O}$\" means $s = 0$ when $t = 0$. Substitute $(t, s) = (0, 0)$ and use $\\ln 1 = 0$ and $\\mathrm{e}^0 = 1$.",
+              "math": "0 = \\ln(0 + 1) - \\mathrm{e}^{0} + C \\implies 0 = 0 - 1 + C \\implies C = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the final displacement expression",
+              "explanation": "Substitute $C = 1$ back into the expression for $s$ (for $t \\ge 0$).",
+              "math": "s = \\ln(t+1) - \\mathrm{e}^{-t} + 1, \\quad t \\ge 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 3 marks: (M1) attempt to substitute $t = 0$ and $s = 0$ into their integral from part (a); (A1) $C = 1$; A1 $s = \\ln(t+1) - \\mathrm{e}^{-t} + 1$ (valid for $t \\ge 0$)."
+          ],
+          "examinerNotes": "A classic trap is assuming that \"initially at $\\mathrm{O}$\" automatically means $C = 0$. Always substitute $t = 0$ explicitly because $\\mathrm{e}^{0} = 1 \\ne 0$, which shifts the constant to $C = 1$. You can also verify with a definite integral: $s(t) = \\int_0^t \\left(\\frac{1}{u+1} + \\mathrm{e}^{-u}\\right)\\,\\mathrm{d}u = \\left[\\ln(u+1) - \\mathrm{e}^{-u}\\right]_0^t = \\ln(t+1) - \\mathrm{e}^{-t} + 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.10-ex1",
+      "label": "Extra Practice 1 (Standard Integrals & Substitution)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "SL 5.10 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "integration by substitution",
+        "reverse chain rule",
+        "linear composite",
+        "logarithmic integral",
+        "trigonometric integral"
+      ],
+      "context": "Find each of the following indefinite integrals by inspection (reverse chain rule) or substitution.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int 2x(x^2 + 1)^4\\,\\mathrm{d}x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Choose a substitution (or recognise the reverse chain rule)",
+              "explanation": "Notice that $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2 + 1) = 2x$ appears directly as a factor in the integrand. Let $u = x^2 + 1$.",
+              "math": "u = x^2 + 1 \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x \\implies \\mathrm{d}u = 2x\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate using the power rule and substitute back",
+              "explanation": "From the IB Data Booklet, $\\int u^n\\,\\mathrm{d}u = \\frac{u^{n+1}}{n+1} + C$ for $n \\ne -1$. Replace $u$ with $x^2 + 1$ at the end.",
+              "math": "\\int u^4\\,\\mathrm{d}u = \\frac{1}{5}u^5 + C = \\frac{1}{5}(x^2 + 1)^5 + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognise reverse chain rule or let $u = x^2 + 1$ with $\\mathrm{d}u = 2x\\,\\mathrm{d}x$.",
+            "A1 $\\frac{1}{5}(x^2 + 1)^5 + C$."
+          ],
+          "examinerNotes": "Always check by differentiating: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[\\frac{1}{5}(x^2 + 1)^5 + C\\right] = (x^2 + 1)^4 \\cdot 2x$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int \\cos(2x + 3)\\,\\mathrm{d}x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute for the linear inner function",
+              "explanation": "Let $u = 2x + 3$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2$ and $\\mathrm{d}x = \\frac{1}{2}\\,\\mathrm{d}u$.",
+              "math": "\\int \\cos(2x + 3)\\,\\mathrm{d}x = \\frac{1}{2}\\int \\cos u\\,\\mathrm{d}u",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the standard cosine integral and substitute back",
+              "explanation": "From the IB Data Booklet, $\\int \\cos u\\,\\mathrm{d}u = \\sin u + C$. Substitute $u = 2x + 3$.",
+              "math": "\\frac{1}{2}\\sin(2x + 3) + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) let $u = 2x + 3$ (or divide by the linear coefficient $2$).",
+            "A1 $\\frac{1}{2}\\sin(2x + 3) + C$."
+          ],
+          "examinerNotes": "Be careful not to multiply by $2$ instead of dividing by $2$, and check the sign: the derivative of $+\\sin x$ is $+\\cos x$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int \\frac{\\sin x}{\\cos x}\\,\\mathrm{d}x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute for the denominator",
+              "explanation": "The numerator $\\sin x$ is the negative of the derivative of the denominator $\\cos x$. Let $u = \\cos x$, so $\\mathrm{d}u = -\\sin x\\,\\mathrm{d}x$, giving $\\sin x\\,\\mathrm{d}x = -\\mathrm{d}u$.",
+              "math": "\\int \\frac{\\sin x}{\\cos x}\\,\\mathrm{d}x = -\\int \\frac{1}{u}\\,\\mathrm{d}u",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the logarithmic integral and substitute back",
+              "explanation": "From the IB Data Booklet, $\\int \\frac{1}{u}\\,\\mathrm{d}u = \\ln|u| + C$. Replace $u$ with $\\cos x$ (keeping absolute value bars because $\\cos x$ can be negative). Note that $-\\ln|\\cos x| = \\ln|\\sec x|$.",
+              "math": "-\\ln|\\cos x| + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) let $u = \\cos x$ with $\\mathrm{d}u = -\\sin x\\,\\mathrm{d}x$ (or use $\\int \\frac{f'(x)}{f(x)}\\,\\mathrm{d}x = \\ln|f(x)| + C$).",
+            "A1 $-\\ln|\\cos x| + C$ (equivalently $\\ln|\\sec x| + C$)."
+          ],
+          "examinerNotes": "Remember the absolute value bars around $\\cos x$ because $\\cos x$ takes negative values on parts of its domain. Also note that this gives the standard integral $\\int \\tan x\\,\\mathrm{d}x = -\\ln|\\cos x| + C = \\ln|\\sec x| + C$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int \\frac{1}{3x - 1}\\,\\mathrm{d}x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute for the linear denominator",
+              "explanation": "Let $u = 3x - 1$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 3$ and $\\mathrm{d}x = \\frac{1}{3}\\,\\mathrm{d}u$.",
+              "math": "\\int \\frac{1}{3x - 1}\\,\\mathrm{d}x = \\frac{1}{3}\\int \\frac{1}{u}\\,\\mathrm{d}u",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the logarithmic integral and substitute back",
+              "explanation": "From the IB Data Booklet, $\\int \\frac{1}{u}\\,\\mathrm{d}u = \\ln|u| + C$. Replace $u$ with $3x - 1$.",
+              "math": "\\frac{1}{3}\\ln|3x - 1| + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) let $u = 3x - 1$ (or divide by the coefficient $3$).",
+            "A1 $\\frac{1}{3}\\ln|3x - 1| + C$."
+          ],
+          "examinerNotes": "Don't forget the factor $\\frac{1}{3}$ from the chain rule, the absolute value bars $|3x - 1|$, and the constant $+C$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.10-ex2",
+      "label": "Extra Practice 2 (Definite Integral by Substitution)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.10 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "definite integral",
+        "integration by substitution",
+        "reverse chain rule",
+        "trigonometric integral"
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Evaluate",
+          "prompt": "Evaluate $\\int_{0}^{\\pi/2} \\sin x \\cos^3 x\\,\\mathrm{d}x$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Choose the substitution (or apply reverse chain rule)",
+              "explanation": "Since $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x) = -\\sin x$, the integrand is of the form $-g'(x)[g(x)]^3$. Let $u = \\cos x$.",
+              "math": "u = \\cos x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = -\\sin x \\implies \\sin x\\,\\mathrm{d}x = -\\mathrm{d}u",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate using the power rule",
+              "explanation": "From the IB Data Booklet, $\\int u^n\\,\\mathrm{d}u = \\frac{u^{n+1}}{n+1} + C$. Integrating $-u^3$ gives $-\\frac{1}{4}u^4 = -\\frac{1}{4}\\cos^4 x$. (Equivalently, changing limits: $x = 0 \\Rightarrow u = 1$ and $x = \\frac{\\pi}{2} \\Rightarrow u = 0$, giving $\\int_1^0 -u^3\\,\\mathrm{d}u = \\int_0^1 u^3\\,\\mathrm{d}u$.)",
+              "math": "\\int_{0}^{\\pi/2} \\sin x \\cos^3 x\\,\\mathrm{d}x = \\left[-\\frac{1}{4}\\cos^4 x\\right]_{0}^{\\pi/2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the limits and simplify",
+              "explanation": "Use $\\cos\\!\\left(\\frac{\\pi}{2}\\right) = 0$ and $\\cos 0 = 1$ to evaluate the definite integral.",
+              "math": "-\\frac{1}{4}(0)^4 - \\left(-\\frac{1}{4}(1)^4\\right) = 0 + \\frac{1}{4} = \\frac{1}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognise reverse chain rule or substitute $u = \\cos x$ with $\\mathrm{d}u = -\\sin x\\,\\mathrm{d}x$.",
+            "(A1) correct antiderivative $-\\frac{1}{4}\\cos^4 x$ (or equivalent changed-limit integral $\\int_0^1 u^3\\,\\mathrm{d}u$).",
+            "A1 $\\frac{1}{4}$."
+          ],
+          "examinerNotes": "Watch the negative sign when differentiating $\\cos x$. Notice also that $\\int_0^{\\pi/2} \\sin x \\cos^3 x\\,\\mathrm{d}x > 0$ because both $\\sin x \\ge 0$ and $\\cos x \\ge 0$ on $\\left[0, \\frac{\\pi}{2}\\right]$, which gives a quick sign check against getting $-\\frac{1}{4}$."
+        }
+      ]
+    }
+  ]
+}

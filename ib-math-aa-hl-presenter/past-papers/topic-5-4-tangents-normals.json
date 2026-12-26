@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.4",
+  "topicTitle": "Tangents and normals",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.4",
+  "questions": [
+    {
+      "id": "math-t5-5.4-q1",
+      "label": "May 2025 P2 TZ1 Q5 (Tangent Gradient & Angle with x-axis)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ1, Q5",
+      "subtopics": [
+        "tangent gradient",
+        "chain rule",
+        "trigonometric derivative",
+        "angle of inclination"
+      ],
+      "context": "Consider the function $h(x) = 15\\cos\\left(\\frac{\\pi x}{50}\\right) + 15$, where $0 \\le x \\le 50$.\n\nThe tangent, $T_k$, to the curve $y = h(x)$ at the point $(k, h(k))$ is shown on the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-4-tangents-normals/q1-tangent.svg",
+          "alt": "Cosine curve y = h(x) on [0, 50] with tangent line Tk at (k, h(k))",
+          "caption": "Graph of y = h(x) and tangent Tₖ at (k, h(k))."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the gradient of $T_k$ in terms of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate using the chain rule",
+              "explanation": "The gradient of the tangent at $x = k$ is $h'(k)$. From the IB Data Booklet, the chain rule is $\\frac{\\text{d}y}{\\text{d}x} = \\frac{\\text{d}y}{\\text{d}u}\\frac{\\text{d}u}{\\text{d}x}$ and $\\frac{\\text{d}}{\\text{d}u}(\\cos u) = -\\sin u$. Let $u = \\frac{\\pi x}{50}$, so $\\frac{\\text{d}u}{\\text{d}x} = \\frac{\\pi}{50}$.",
+              "math": "h'(x) = \\frac{\\pi}{50}\\left(-15\\sin\\left(\\frac{\\pi x}{50}\\right)\\right) = -\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi x}{50}\\right) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi x}{50}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $x = k$",
+              "explanation": "Evaluate $h'(x)$ at $x = k$ to obtain the gradient of $T_k$ in terms of $k$.",
+              "math": "h'(k) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition of the need to differentiate.",
+            "A1 $-15\\sin\\left(\\frac{\\pi k}{50}\\right)$.",
+            "A1 chain rule factor $\\frac{\\pi}{50}$, giving $h'(k) = -\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi k}{50}\\right) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right)$."
+          ],
+          "examinerNotes": "Award A1A0 for a correct expression with additional terms or extra factors."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Consider the case where the angle between $T_k$ and the $x$-axis is $\\frac{\\pi}{8}$ radians.",
+          "prompt": "Find the possible values of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate the angle to the gradient of $T_k$",
+              "explanation": "Since $h(x)$ is strictly decreasing on $0 < x < 50$, the tangent $T_k$ slopes downward and therefore has a negative gradient. The angle with the positive $x$-axis is $\\pi - \\frac{\\pi}{8} = \\frac{7\\pi}{8}$.",
+              "math": "m = \\tan\\left(\\frac{7\\pi}{8}\\right) = -\\tan\\left(\\frac{\\pi}{8}\\right) \\approx -0.414214",
+              "markTag": "M1"
+            },
+            {
+              "label": "Form the trigonometric equation",
+              "explanation": "Set the gradient $h'(k)$ equal to $-\\tan\\left(\\frac{\\pi}{8}\\right)$.",
+              "math": "-\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right) = -\\tan\\left(\\frac{\\pi}{8}\\right) \\implies \\sin\\left(\\frac{\\pi k}{50}\\right) = \\frac{10\\tan(\\pi/8)}{3\\pi} \\approx 0.439494",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve on $0 \\le k \\le 50$ using GDC",
+              "explanation": "Since $0 \\le \\frac{\\pi k}{50} \\le \\pi$, there are two solutions symmetric about $k = 25$ (where $\\sin$ peaks at $1$). Give final answers to $3$ significant figures.",
+              "math": "k = 7.24211\\ldots \\approx 7.24 \\quad \\text{or} \\quad k = 50 - 7.24211\\ldots = 42.7578\\ldots \\approx 42.8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that gradient of tangent is $-\\tan\\left(\\frac{\\pi}{8}\\right)$ or $\\tan\\left(\\frac{7\\pi}{8}\\right)$ (accept $\\tan\\left(\\frac{\\pi}{8}\\right)$ or $-\\tan\\left(\\frac{7\\pi}{8}\\right)$ for the M1).",
+            "(A1) setting their $h'(k)$ equal to $-\\tan\\left(\\frac{\\pi}{8}\\right)$ or $\\tan\\left(\\frac{7\\pi}{8}\\right) = -0.414213\\ldots$.",
+            "A1 $k = 7.24$, $k = 42.8$."
+          ],
+          "examinerNotes": "Watch the sign of the gradient: the curve decreases across $[0, 50]$, so the gradient is negative ($-\\tan(\\pi/8)$), not $+\\tan(\\pi/8)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.4-q2",
+      "label": "May 2025 P2 TZ2 Q12 (Implicit Curve, Tangents & Volume about y-axis)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "May 2025, Paper 2, TZ2, Q12",
+      "subtopics": [
+        "implicit differentiation",
+        "tangents through origin",
+        "discriminant",
+        "domain of implicit curve",
+        "volume of revolution"
+      ],
+      "context": "The curve $C$ has equation $4x^2 + y^2 - 24x + 4y + 20 = 0$.\n\nThe following diagram shows $C$ with a maximum point at $\\text{A}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-4-tangents-normals/q2-curve.svg",
+          "alt": "Ellipse C with maximum point A",
+          "caption": "Curve C: 4x² + y² − 24x + 4y + 20 = 0 with maximum point A."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Use implicit differentiation to show that $\\frac{\\text{d}y}{\\text{d}x} = \\frac{4(3-x)}{y+2}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate each term with respect to $x$",
+              "explanation": "Apply the chain rule to terms containing $y$, giving a factor of $\\frac{\\text{d}y}{\\text{d}x}$.",
+              "math": "8x + 2y\\frac{\\text{d}y}{\\text{d}x} - 24 + 4\\frac{\\text{d}y}{\\text{d}x} = 0",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Isolate and factor $\\frac{\\text{d}y}{\\text{d}x}$",
+              "explanation": "Collect the $\\frac{\\text{d}y}{\\text{d}x}$ terms on the left and divide by $2y + 4$, then simplify by cancelling $2$.",
+              "math": "(2y + 4)\\frac{\\text{d}y}{\\text{d}x} = 24 - 8x \\implies \\frac{\\text{d}y}{\\text{d}x} = \\frac{24 - 8x}{2y + 4} = \\frac{12 - 4x}{y + 2} = \\frac{4(3 - x)}{y + 2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate implicitly.",
+            "A1 $8x - 24$.",
+            "A1 $2y\\frac{\\text{d}y}{\\text{d}x} + 4\\frac{\\text{d}y}{\\text{d}x}$ (must equal $0$, otherwise A1A0).",
+            "A1 $\\frac{\\text{d}y}{\\text{d}x} = \\frac{24-8x}{2y+4} = \\frac{12-4x}{y+2} = \\frac{4(3-x)}{y+2}$ (AG)."
+          ],
+          "examinerNotes": "Because this is a 'show that' question, every intermediate algebraic step (especially cancelling the factor of $2$) must be clearly displayed."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, determine the domain of $C$. Give your answer in the form $3 - \\sqrt{a} \\le x \\le 3 + \\sqrt{a}$, where $a \\in \\mathbb{Z}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Locate vertical tangents",
+              "explanation": "The leftmost and rightmost points of the closed curve occur where the tangent is vertical, i.e. $\\frac{\\text{d}y}{\\text{d}x}$ is undefined.",
+              "math": "y + 2 = 0 \\implies y = -2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $y = -2$ into the curve equation",
+              "explanation": "Find the corresponding boundary $x$-values by substituting $y = -2$ into $4x^2 + y^2 - 24x + 4y + 20 = 0$.",
+              "math": "4x^2 + (-2)^2 - 24x + 4(-2) + 20 = 0 \\implies 4x^2 - 24x + 16 = 0 \\implies x^2 - 6x + 4 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve using the quadratic formula",
+              "explanation": "Apply the IB Data Booklet quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ (or complete the square $(x-3)^2 = 5$).",
+              "math": "x = \\frac{6 \\pm \\sqrt{36 - 16}}{2} = \\frac{6 \\pm 2\\sqrt{5}}{2} = 3 \\pm \\sqrt{5}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the exact domain",
+              "explanation": "The curve lies between these two vertical tangents.",
+              "math": "3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5} \\quad (a = 5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognising boundaries of domain occur when $\\frac{\\text{d}y}{\\text{d}x}$ is undefined.",
+            "(A1) $y + 2 = 0 \\implies y = -2$.",
+            "(M1) substituting $y = -2$ into curve equation to obtain $x^2 - 6x + 4 = 0$ and attempting to solve.",
+            "A1 $3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5}$ (accept $a = 5$)."
+          ],
+          "examinerNotes": "A decimal answer such as $0.764 \\le x \\le 5.24$ loses the final A1 mark because the exact radical form was requested."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $(x_{\\text{A}}, y_{\\text{A}})$, the coordinates of $\\text{A}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set $\\frac{\\text{d}y}{\\text{d}x} = 0$",
+              "explanation": "At the maximum point $\\text{A}$, the tangent is horizontal, so the numerator of $\\frac{\\text{d}y}{\\text{d}x} = \\frac{4(3-x)}{y+2}$ vanishes.",
+              "math": "4(3 - x) = 0 \\implies x_{\\text{A}} = 3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = 3$ into $C$",
+              "explanation": "Solve the resulting quadratic in $y$ for the upper (maximum) solution.",
+              "math": "4(3)^2 + y^2 - 24(3) + 4y + 20 = 0 \\implies y^2 + 4y - 16 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Select the maximum $y$-value",
+              "explanation": "Use $(y+2)^2 = 20 \\implies y = -2 \\pm 2\\sqrt{5}$. Since $\\text{A}$ is the maximum point, choose the positive root.",
+              "math": "y_{\\text{A}} = -2 + 2\\sqrt{5} \\approx 2.47 \\implies \\text{A}\\left(3,\\, -2 + 2\\sqrt{5}\\right) \\text{ or } \\text{A}(3,\\, 2.47)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x_{\\text{A}} = 3$.",
+            "(M1) substituting their $x$ value into the curve equation.",
+            "A1 $y_{\\text{A}} = -2 + 2\\sqrt{5}$ or $2.47$, giving $\\text{A}(3, 2.47)$ or $\\text{A}(3, -2 + 2\\sqrt{5})$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "A line $y = mx$ is a tangent to $C$, where $m \\in \\mathbb{Z}$.",
+          "prompt": "Find the possible values of $m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $y = mx$ into $C$",
+              "explanation": "Eliminate $y$ to form a quadratic equation in $x$ whose roots give the points of intersection of the line and the ellipse.",
+              "math": "4x^2 + (mx)^2 - 24x + 4(mx) + 20 = 0 \\implies (4 + m^2)x^2 + (4m - 24)x + 20 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the tangency condition $\\Delta = 0$",
+              "explanation": "A line is tangent to an ellipse when there is exactly one repeated intersection point, so the discriminant $b^2 - 4ac$ (IB Data Booklet) equals $0$.",
+              "math": "(4m - 24)^2 - 4(4 + m^2)(20) = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the quadratic in $m$",
+              "explanation": "Expand and simplify (or solve directly using GDC).",
+              "math": "16m^2 - 192m + 576 - 320 - 80m^2 = 0 \\implies -64m^2 - 192m + 256 = 0 \\implies m^2 + 3m - 4 = 0 \\implies (m + 4)(m - 1) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "State both integer values",
+              "explanation": "Both solutions lie in $\\mathbb{Z}$.",
+              "math": "m = -4 \\quad \\text{or} \\quad m = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $(4 + m^2)x^2 + (4m - 24)x + 20 = 0$.",
+            "A1 discriminant expression $(4m - 24)^2 - 4(4 + m^2)(20)$.",
+            "M1 recognising discriminant $= 0$ (seen anywhere).",
+            "A1 both $m = -4$ and $m = 1$."
+          ],
+          "examinerNotes": "Always remember to check that the line is tangent, not passing through a given point on the curve—here setting $\\Delta = 0$ avoids messy simultaneous implicit equations."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "The line $y = -4x$ touches $C$ at point $\\text{B}$.",
+          "prompt": "Find $y_{\\text{B}}$, the $y$-coordinate of $\\text{B}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $y = -4x$ into $C$",
+              "explanation": "Using the quadratic from part (d) with $m = -4$ (or substituting $x = -\\frac{1}{4}y$ directly into $C$) gives a repeated root at $\\text{B}$.",
+              "math": "4x^2 + (-4x)^2 - 24x + 4(-4x) + 20 = 0 \\implies 20x^2 - 40x + 20 = 0 \\implies (x - 1)^2 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $x$ and compute $y_{\\text{B}}$",
+              "explanation": "Since $x = 1$, substitute into $y = -4x$.",
+              "math": "x = 1 \\implies y_{\\text{B}} = -4(1) = -4",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $x = -\\frac{1}{4}y$ (or $y = -4x$) into $C$.",
+            "(A1) correct equation in $y$, or $x = 1$.",
+            "A1 $y_{\\text{B}} = -4$ (loses final A1 if an extra value is given)."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The region bounded by the curve $C$, the $y$-axis and the lines $y = y_{\\text{A}}$ and $y = y_{\\text{B}}$ is rotated $360^\\circ$ about the $y$-axis to form a solid of revolution.",
+          "prompt": "Find the volume of the solid formed.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $x$ in terms of $y$ (left branch)",
+              "explanation": "Complete the square in $x$ on $4x^2 - 24x + y^2 + 4y + 20 = 0$. Because the bounded region lies between the $y$-axis and the nearer (left) branch of the ellipse, choose the minus sign.",
+              "math": "4(x - 3)^2 = 16 - 4y - y^2 \\implies x = 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}} = \\frac{24 - \\sqrt{256 - 64y - 16y^2}}{8}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set up the volume integral",
+              "explanation": "From the IB Data Booklet, the volume of revolution about the $y$-axis is $V = \\int_a^b \\pi x^2\\,\\text{d}y$, integrated from $y_{\\text{B}} = -4$ to $y_{\\text{A}} = -2 + 2\\sqrt{5}$.",
+              "math": "V = \\pi \\int_{-4}^{-2+2\\sqrt{5}} \\left(3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}\\right)^2 \\text{d}y",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate numerically using GDC",
+              "explanation": "Compute the definite integral to $3$ significant figures.",
+              "math": "V = 29.7080\\ldots \\approx 29.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to solve for $x$ by quadratic formula or completing the square.",
+            "A1 $x = \\frac{24 - \\sqrt{256 - 64y - 16y^2}}{8}$ or $x = 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}$ (condone $\\pm$ at this stage).",
+            "A1 $V = \\pi \\int_{-4}^{-2+2\\sqrt{5}} \\left(3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}\\right)^2 \\text{d}y$.",
+            "A1 volume $= 29.7$."
+          ],
+          "examinerNotes": "Make sure you pick the minus branch ($x \\le 3$), since the region is bounded by the $y$-axis ($x = 0$) and the left side of the ellipse."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.4-q3",
+      "label": "May 2025 P2 TZ3 Q12 (Integrating Factor ODE & Tangent Pencil)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2025, Paper 2, TZ3, Q12",
+      "subtopics": [
+        "integration by parts",
+        "integrating factor ODE",
+        "curve sketching",
+        "family of tangents",
+        "common intersection point"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int (x^2 - 5)\\text{e}^x\\,\\text{d}x$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "First integration by parts",
+              "explanation": "From the IB Data Booklet, $\\int u\\frac{\\text{d}v}{\\text{d}x}\\,\\text{d}x = uv - \\int v\\frac{\\text{d}u}{\\text{d}x}\\,\\text{d}x$. Choose $u = x^2 - 5$ and $\\frac{\\text{d}v}{\\text{d}x} = \\text{e}^x$, so $\\frac{\\text{d}u}{\\text{d}x} = 2x$ and $v = \\text{e}^x$.",
+              "math": "\\int (x^2 - 5)\\text{e}^x\\,\\text{d}x = (x^2 - 5)\\text{e}^x - 2\\int x\\text{e}^x\\,\\text{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Second integration by parts",
+              "explanation": "For $\\int x\\text{e}^x\\,\\text{d}x$, set $u = x$ and $\\frac{\\text{d}v}{\\text{d}x} = \\text{e}^x$, so $\\frac{\\text{d}u}{\\text{d}x} = 1$ and $v = \\text{e}^x$.",
+              "math": "(x^2 - 5)\\text{e}^x - 2\\left(x\\text{e}^x - \\int \\text{e}^x\\,\\text{d}x\\right) = (x^2 - 5)\\text{e}^x - 2(x\\text{e}^x - \\text{e}^x) + c",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Simplify and add constant of integration",
+              "explanation": "Factor out $\\text{e}^x$ and combine like terms.",
+              "math": "(x^2 - 2x - 3)\\text{e}^x + c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use integration by parts.",
+            "A1 $(x^2 - 5)\\text{e}^x - 2\\int x\\text{e}^x\\,\\text{d}x$.",
+            "(M1) attempt to use integration by parts a second time.",
+            "A1 $(x^2 - 5)\\text{e}^x - 2\\left(x\\text{e}^x - \\int \\text{e}^x\\,\\text{d}x\\right)$.",
+            "(A1) $(x^2 - 5)\\text{e}^x - 2(x\\text{e}^x - \\text{e}^x)$.",
+            "A1 $(x^2 - 2x - 3)\\text{e}^x + c$ (or equivalent)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "Consider the differential equation $\\frac{\\text{d}y}{\\text{d}x} = x^2 - y - 5$.",
+          "prompt": "By solving the differential equation, show that its solution can be expressed in the form $y = x^2 - 2x - 3 + C\\text{e}^{-x}$, where $C$ is a constant.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write in standard linear form and find integrating factor",
+              "explanation": "Rearrange to $\\frac{\\text{d}y}{\\text{d}x} + P(x)y = Q(x)$ with $P(x) = 1$, $Q(x) = x^2 - 5$. From the IB Data Booklet, the integrating factor is $I(x) = \\text{e}^{\\int P(x)\\,\\text{d}x}$.",
+              "math": "\\frac{\\text{d}y}{\\text{d}x} + y = x^2 - 5, \\qquad I(x) = \\text{e}^{\\int 1\\,\\text{d}x} = \\text{e}^x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through and integrate using part (a)",
+              "explanation": "The left-hand side collapses to $\\frac{\\text{d}}{\\text{d}x}(\\text{e}^x y)$ by the product rule.",
+              "math": "\\frac{\\text{d}}{\\text{d}x}(\\text{e}^x y) = (x^2 - 5)\\text{e}^x \\implies \\text{e}^x y = \\int (x^2 - 5)\\text{e}^x\\,\\text{d}x = (x^2 - 2x - 3)\\text{e}^x + C",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $y$",
+              "explanation": "Multiply both sides by $\\text{e}^{-x}$ to obtain the required form.",
+              "math": "y = x^2 - 2x - 3 + C\\text{e}^{-x}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) rearranging to $\\frac{\\text{d}y}{\\text{d}x} + y = x^2 - 5$ and attempting to find integrating factor.",
+            "A1 $\\text{e}^{\\int \\text{d}x} = \\text{e}^x$ (seen anywhere).",
+            "M1 $\\frac{\\text{d}}{\\text{d}x}(\\text{e}^x y) = (x^2 - 5)\\text{e}^x$ or $\\text{e}^x y = \\int (x^2 - 5)\\text{e}^x\\,\\text{d}x$.",
+            "A1 $\\text{e}^x y = (x^2 - 2x - 3)\\text{e}^x + C$, leading to $y = x^2 - 2x - 3 + C\\text{e}^{-x}$ (AG)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Sketch",
+          "context": "Using the general solution $y = x^2 - 2x - 3 + C\\text{e}^{-x}$ of $\\frac{\\text{d}y}{\\text{d}x} = x^2 - y - 5$:",
+          "prompt": "Sketch the curve of the particular solution which passes through the point $(-3, 2)$, for $-4 \\le x \\le 4$, clearly labelling the coordinates of any local maximum and minimum points.",
+          "marks": 5,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 8,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Determine $C$ from the initial condition $(-3, 2)$",
+              "explanation": "Substitute $x = -3$ and $y = 2$ into the general solution.",
+              "math": "2 = (-3)^2 - 2(-3) - 3 + C\\text{e}^{3} = 12 + C\\text{e}^{3} \\implies C = -10\\text{e}^{-3} \\approx -0.498",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Locate local extrema and intercepts with GDC",
+              "explanation": "Plot $y = x^2 - 2x - 3 - 10\\text{e}^{-x-3}$ for $-4 \\le x \\le 4$. Note the three $x$-intercepts ($-3.47$, $-1.49$, $3.01$) and endpoints $(-4, -6.18)$, $(4, 4.99)$.",
+              "math": "\\text{local max } (-2.70,\\, 2.28), \\qquad \\text{local min } (0.899,\\, -4.19)",
+              "markTag": "A1A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-4-tangents-normals/q3c-particular-answer.svg",
+                  "alt": "Particular solution curve for -4 <= x <= 4 with local max (-2.70, 2.28) and local min (0.899, -4.19)",
+                  "caption": "Particular solution passing through (−3, 2) on [−4, 4]."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "(M1) substituting $x = -3, y = 2$ into $y = x^2 - 2x - 3 + C\\text{e}^{-x}$.",
+            "A1 $C = -10\\text{e}^{-3} = -0.497870\\ldots$.",
+            "A1 approximately correct shape and $x$-intercepts (two negative, one positive).",
+            "A1 local maximum labelled $(-2.70, 2.28)$ and local minimum labelled $(0.899, -4.19)$.",
+            "A1 correct domain $-4 \\le x \\le 4$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of curves that are solutions of the differential equation $\\frac{\\text{d}y}{\\text{d}x} = x^2 - y - 5$.\n\nThe tangent at $x = -3$ is drawn for each of these curves.",
+          "prompt": "By considering the curve which passes through the point $(-3, p)$ and the curve which passes through the point $(-3, q)$, where $p, q \\in \\mathbb{R}$, $p \\ne q$, show that all these tangents intersect at a common point, and state its coordinates.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find the gradients directly from the ODE",
+              "explanation": "You do not need to solve for $C$: substitute $(-3, p)$ and $(-3, q)$ directly into $\\frac{\\text{d}y}{\\text{d}x} = x^2 - y - 5$.",
+              "math": "m_p = (-3)^2 - p - 5 = 4 - p, \\qquad m_q = (-3)^2 - q - 5 = 4 - q",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write both tangent equations",
+              "explanation": "Use point-slope form $y - y_1 = m(x - x_1)$ at $(-3, p)$ and $(-3, q)$.",
+              "math": "y - p = (4 - p)(x + 3) \\quad \\text{and} \\quad y - q = (4 - q)(x + 3)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve simultaneously",
+              "explanation": "Eliminate $y$ by subtracting the first equation from the second, then factor out $(q - p)$ and divide since $p \\ne q$.",
+              "math": "q - p = (x + 3)\\bigl((4 - p) - (4 - q)\\bigr) = (x + 3)(q - p) \\implies x + 3 = 1 \\implies x = -2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the common $y$-coordinate",
+              "explanation": "Substitute $x = -2$ into either tangent equation; $p$ (or $q$) cancels completely.",
+              "math": "y - p = (4 - p)(1) \\implies y = 4 \\implies \\text{common point } (-2,\\, 4)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substituting $(-3, p)$ or $(-3, q)$ into $\\frac{\\text{d}y}{\\text{d}x}$ to get gradients $4 - p$ and $4 - q$.",
+            "(M1) finding tangent equations.",
+            "A1 $y - p = (4 - p)(x + 3)$ and $y - q = (4 - q)(x + 3)$.",
+            "(M1) solving simultaneously.",
+            "A1 $x = -2$ (using $p \\ne q$).",
+            "A1 $y = 4$; hence all tangents intersect at $(-2, 4)$ (AG)."
+          ],
+          "examinerNotes": "Because the point $(-2, 4)$ is independent of both $p$ and $q$, every tangent line drawn along $x = -3$ passes through $(-2, 4)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.4-q4",
+      "label": "Nov 2025 P1 TZ3 Q9 (Normal to Quadratic & Shaded Area)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 15,
+      "source": "November 2025, Paper 1, TZ3, Q9",
+      "subtopics": [
+        "equation of normal",
+        "quadratic discriminant",
+        "vertex & axis of symmetry",
+        "area between curves"
+      ],
+      "context": "Consider the function defined by $f(x) = \\frac{1}{2}x^2 + kx + 13$, where $x \\in \\mathbb{R}$ and $k \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Given that the equation $f(x) = 0$ has no real roots, show that the greatest possible value of $k$ is $5$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the discriminant",
+              "explanation": "Using the IB Data Booklet discriminant formula $\\Delta = b^2 - 4ac$ with $a = \\frac{1}{2}$, $b = k$, and $c = 13$.",
+              "math": "\\Delta = k^2 - 4\\left(\\frac{1}{2}\\right)(13) = k^2 - 26",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the no-real-roots condition",
+              "explanation": "For no real roots, $\\Delta < 0$. Since $k$ is a positive integer ($k \\in \\mathbb{Z}^+$), find the largest integer whose square is less than $26$.",
+              "math": "k^2 - 26 < 0 \\implies k^2 < 26 \\implies k < \\sqrt{26} \\approx 5.099 \\implies k_{\\max} = 5",
+              "markTag": "M1"
+            }
+          ],
+          "markscheme": [
+            "A1 finding correct discriminant $k^2 - 26$.",
+            "M1 recognition that discriminant $b^2 - 4ac < 0$, yielding $k^2 < 26$, so (since $k \\in \\mathbb{Z}^+$) $k = 5$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "context": "For the remainder of this question, consider the case $k = 5$, so $f(x) = \\frac{1}{2}x^2 + 5x + 13$.",
+          "prompt": "Write down the equation of the axis of symmetry of the graph of $f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the axis of symmetry formula",
+              "explanation": "From the IB Data Booklet, the axis of symmetry of $ax^2 + bx + c$ is $x = -\\frac{b}{2a}$.",
+              "math": "x = -\\frac{5}{2\\left(\\frac{1}{2}\\right)} = -5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -5$ (must be written as an equation)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "context": "With $k = 5$, $f(x) = \\frac{1}{2}x^2 + 5x + 13$ has axis of symmetry $x = -5$.",
+          "prompt": "Hence, or otherwise, determine the coordinates of the minimum point on the graph of $f$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = -5$ into $f(x)$",
+              "explanation": "Alternatively, complete the square: $f(x) = \\frac{1}{2}(x + 5)^2 + \\frac{1}{2}$.",
+              "math": "f(-5) = \\frac{1}{2}(-5)^2 + 5(-5) + 13 = \\frac{25}{2} - 25 + 13 = \\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the coordinates",
+              "explanation": "State both $x$- and $y$-coordinates clearly.",
+              "math": "\\left(-5,\\, \\frac{1}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute their $x$ value into $\\frac{1}{2}x^2 + 5x + 13$, or completing the square $\\frac{1}{2}(x+5)^2 + \\frac{1}{2}$.",
+            "A1 $\\left(-5, \\frac{1}{2}\\right)$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "With $k = 5$, $f(x) = \\frac{1}{2}x^2 + 5x + 13$. The following diagram shows the graph of $f$ and a line $L$ which is normal to the curve at $x = -3$. The shaded area shown is bounded by the curve, the line $L$ and the $y$-axis.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-4-tangents-normals/q4-normal-shaded.svg",
+              "alt": "Graph of parabola f and normal line L at x = -3 with shaded region bounded by f, L, and the y-axis",
+              "caption": "Graph of f(x) and normal line L at x = −3 with shaded region bounded by f, L, and the y-axis."
+            }
+          ],
+          "prompt": "Show that the equation of $L$ is given by $y = -\\frac{1}{2}x + 1$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the point on the curve at $x = -3$",
+              "explanation": "Evaluate $f(-3)$ to get the $y$-coordinate where the normal meets the curve.",
+              "math": "f(-3) = \\frac{1}{2}(-3)^2 + 5(-3) + 13 = \\frac{9}{2} - 15 + 13 = \\frac{5}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the gradient of the tangent at $x = -3$",
+              "explanation": "Differentiate $f(x)$ using the power rule and substitute $x = -3$.",
+              "math": "\\frac{\\text{d}y}{\\text{d}x} = x + 5 \\implies \\left.\\frac{\\text{d}y}{\\text{d}x}\\right|_{x=-3} = -3 + 5 = 2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the gradient of the normal",
+              "explanation": "A normal is perpendicular to the tangent, so $m_N m_T = -1$, giving the negative reciprocal.",
+              "math": "m_N = -\\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Form the equation of $L$",
+              "explanation": "Substitute point $\\left(-3, \\frac{5}{2}\\right)$ and gradient $-\\frac{1}{2}$ into $y - y_1 = m(x - x_1)$ and simplify.",
+              "math": "y - \\frac{5}{2} = -\\frac{1}{2}(x + 3) \\implies y = -\\frac{1}{2}x - \\frac{3}{2} + \\frac{5}{2} = -\\frac{1}{2}x + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 at $x = -3$, $y = \\frac{5}{2}$ (seen anywhere).",
+            "A1 $\\frac{\\text{d}y}{\\text{d}x} = x + 5$.",
+            "A1 at $x = -3$, $\\frac{\\text{d}y}{\\text{d}x} = 2$.",
+            "(M1) normal gradient is negative reciprocal of their $\\frac{\\text{d}y}{\\text{d}x}$ at $x = -3$, giving $-\\frac{1}{2}$.",
+            "A1 $y - \\frac{5}{2} = -\\frac{1}{2}(x + 3)$ (or $\\frac{5}{2} = -\\frac{1}{2}(-3) + c \\implies c = 1$), leading to $y = -\\frac{1}{2}x + 1$ (AG)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "For $f(x) = \\frac{1}{2}x^2 + 5x + 13$ and the normal line $L: y = -\\frac{1}{2}x + 1$ at $x = -3$, the shaded region is bounded by the curve, the line $L$, and the $y$-axis.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-4-tangents-normals/q4-normal-shaded.svg",
+              "alt": "Graph of parabola f and normal line L at x = -3 with shaded region bounded by f, L, and the y-axis",
+              "caption": "Shaded region between f(x) and line L on [−3, 0]."
+            }
+          ],
+          "prompt": "Hence, find the shaded area.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the area integral",
+              "explanation": "On $[-3, 0]$, the curve $f(x)$ lies above the line $L$. Use $A = \\int_{-3}^{0} \\bigl(f(x) - L(x)\\bigr)\\,\\text{d}x$ (equivalently subtract the area of the trapezium under $L$, which is $\\frac{1}{2}\\left(\\frac{5}{2} + 1\\right)(3) = \\frac{21}{4}$).",
+              "math": "A = \\int_{-3}^{0} \\left[\\left(\\frac{1}{2}x^2 + 5x + 13\\right) - \\left(-\\frac{1}{2}x + 1\\right)\\right]\\text{d}x = \\int_{-3}^{0} \\left(\\frac{1}{2}x^2 + \\frac{11}{2}x + 12\\right)\\text{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule $\\int x^n\\,\\text{d}x = \\frac{x^{n+1}}{n+1}$ ($n \\ne -1$).",
+              "math": "A = \\left[\\frac{x^3}{6} + \\frac{11x^2}{4} + 12x\\right]_{-3}^{0}",
+              "markTag": "A2"
+            },
+            {
+              "label": "Evaluate at the limits",
+              "explanation": "Substitute $x = 0$ and $x = -3$ and subtract carefully with exact fractions (no calculator).",
+              "math": "A = 0 - \\left(\\frac{-27}{6} + \\frac{99}{4} - 36\\right) = -\\left(-\\frac{9}{2} + \\frac{99}{4} - 36\\right) = -\\left(\\frac{-18 + 99 - 144}{4}\\right) = -\\left(-\\frac{63}{4}\\right) = \\frac{63}{4}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to describe shaded area as the difference of two integrals, one combined integral $\\int_{-3}^{0}\\left(\\frac{1}{2}x^2 + \\frac{11}{2}x + 12\\right)\\text{d}x$, or $\\int_{-3}^{0} f(x)\\,\\text{d}x - \\frac{1}{2}\\left(\\frac{5}{2}+1\\right)(3)$.",
+            "A2 correct integration $\\left[\\frac{x^3}{6} + \\frac{11x^2}{4} + 12x\\right]_{-3}^{0}$ (award A1 for at least two terms correctly integrated).",
+            "(M1) substituting $0$ and $-3$ and subtracting.",
+            "A1 $\\frac{63}{4}$ (or $15.75$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.4-q5",
+      "label": "Nov 2025 P3 TZ1 Q1 (Investigation: Normals to y = k²/x)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 26,
+      "source": "November 2025, Paper 3, TZ1, Q1",
+      "subtopics": [
+        "normal to hyperbola",
+        "family of normals",
+        "Vieta's formulas",
+        "perpendicular proof",
+        "curve sketching"
+      ],
+      "context": "This question asks you to investigate lines normal to curves of the form $y = \\frac{k^2}{x}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "The curve $H$ has equation $y = \\frac{1}{x}$ where $x \\in \\mathbb{R}, x \\ne 0$. A line $N$ is normal to $H$ at $x = t$.",
+          "prompt": "Show that the gradient of $N$ is $t^2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $H$",
+              "explanation": "Write $y = x^{-1}$ and differentiate using the power rule, then evaluate at $x = t$ to get the tangent gradient.",
+              "math": "\\frac{\\text{d}y}{\\text{d}x} = -\\frac{1}{x^2} \\implies m_T = -\\frac{1}{t^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Take the negative reciprocal",
+              "explanation": "Since the normal is perpendicular to the tangent ($m_N m_T = -1$), invert and negate.",
+              "math": "m_N = \\frac{-1}{-\\frac{1}{t^2}} = t^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempts to find $\\frac{\\text{d}y}{\\text{d}x}$.",
+            "A1 $\\frac{\\text{d}y}{\\text{d}x} = -\\frac{1}{t^2}$ and $m_N = \\frac{-1}{-1/t^2}$ (or $m_1 m_2 = -1$), so gradient of $N$ is $t^2$ (AG)."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "context": "For $H: y = \\frac{1}{x}$ ($x \\ne 0$), the line $N$ is normal to $H$ at $x = t$ and has gradient $t^2$.",
+          "prompt": "Hence, show that the equation of $N$ is $y = t^2 x + \\frac{1}{t} - t^3$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply point-slope form",
+              "explanation": "At $x = t$, the point on $H$ is $\\left(t, \\frac{1}{t}\\right)$ and the gradient of $N$ is $t^2$.",
+              "math": "y - \\frac{1}{t} = t^2(x - t) \\implies y = t^2 x - t^3 + \\frac{1}{t} = t^2 x + \\frac{1}{t} - t^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $y - \\frac{1}{t} = t^2(x - t)$ (or equivalent intercept derivation), leading to $y = t^2 x + \\frac{1}{t} - t^3$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "The equation for $N$ (normal to $H: y = \\frac{1}{x}$ at $x = t$) is $y = t^2 x + \\frac{1}{t} - t^3$, which is written in the form $y = mx + c$.",
+          "prompt": "Show that either $c = \\frac{1}{\\sqrt{m}}(1 - m^2)$ or $c = \\frac{1}{\\sqrt{m}}(m^2 - 1)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Match gradient and $y$-intercept",
+              "explanation": "Comparing $y = t^2 x + \\frac{1}{t} - t^3$ with $y = mx + c$ gives both parameters in terms of $t$.",
+              "math": "m = t^2 \\quad (\\text{so } m^2 = t^4), \\qquad c = \\frac{1}{t} - t^3 = \\frac{1}{t}(1 - t^4)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $t$ in terms of $m$",
+              "explanation": "Remember to include both positive and negative square roots (since $t \\ne 0$, $m > 0$).",
+              "math": "t = \\pm \\sqrt{m}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute both roots into $c$",
+              "explanation": "Replace $t$ with $+\\sqrt{m}$ and $-\\sqrt{m}$ in $c = \\frac{1}{t}(1 - t^4)$.",
+              "math": "t = \\sqrt{m} \\implies c = \\frac{1}{\\sqrt{m}}(1 - m^2); \\qquad t = -\\sqrt{m} \\implies c = -\\frac{1}{\\sqrt{m}}(1 - m^2) = \\frac{1}{\\sqrt{m}}(m^2 - 1)",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $m = t^2$ ($m^2 = t^4$) or $c = \\frac{1}{t} - t^3 = \\frac{1}{t}(1 - t^4)$.",
+            "A1 $t = \\pm \\sqrt{m}$ (seen anywhere).",
+            "M1 substituting $t = \\sqrt{m}$ or $t = -\\sqrt{m}$ into $c$.",
+            "A1 $c = \\pm\\frac{1}{\\sqrt{m}}(1 - m^2)$, so either $c = \\frac{1}{\\sqrt{m}}(1 - m^2)$ or $c = \\frac{1}{\\sqrt{m}}(m^2 - 1)$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "context": "From part (b)(i), a normal line to $H: y = \\frac{1}{x}$ with gradient $m$ satisfies $m = t^2$ ($t \\ne 0$) and $c = \\pm\\frac{1}{\\sqrt{m}}(1 - m^2)$.",
+          "prompt": "Determine the set of values of $m$ for which there exists at least one line normal to $H$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Require real, defined $c$",
+              "explanation": "The expression $\\frac{1}{\\sqrt{m}}$ (and $m = t^2$ with $t \\in \\mathbb{R}, t \\ne 0$) is defined and real strictly when $m > 0$.",
+              "math": "m > 0 \\quad (m \\in \\mathbb{R}^+)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $m \\in \\mathbb{R}^+$ (or $m > 0$)."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "context": "For $m > 0$, the two possible $y$-intercepts of a normal line to $H: y = \\frac{1}{x}$ with gradient $m$ are $c_1 = \\frac{1}{\\sqrt{m}}(1 - m^2)$ and $c_2 = \\frac{1}{\\sqrt{m}}(m^2 - 1)$.",
+          "prompt": "Hence, or otherwise, determine the set of values of $m$ for which there exists exactly one line normal to $H$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the two intercepts equal",
+              "explanation": "The two lines coincide (giving a single line passing through the origin) when $1 - m^2 = 0$ with $m > 0$.",
+              "math": "\\frac{1}{\\sqrt{m}}(1 - m^2) = 0 \\implies m^2 = 1 \\implies m = 1 \\quad (\\text{since } m > 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $m = 1$."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Determine",
+          "context": "For $m > 0$, the two possible $y$-intercepts of a normal line to $H: y = \\frac{1}{x}$ with gradient $m$ are $c_1 = \\frac{1}{\\sqrt{m}}(1 - m^2)$ and $c_2 = \\frac{1}{\\sqrt{m}}(m^2 - 1)$.",
+          "prompt": "Hence, or otherwise, determine the set of values of $m$ for which there exists exactly two lines normal to $H$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Require distinct $y$-intercepts",
+              "explanation": "Whenever $m > 0$ and $m \\ne 1$, we have $c_1 = -c_2 \\ne 0$, giving two distinct parallel normal lines.",
+              "math": "m \\in \\mathbb{R}^+,\\; m \\ne 1 \\quad (\\text{i.e. } 0 < m < 1 \\text{ or } m > 1)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0 < m < 1$.",
+            "A1 $m > 1$ (equivalently $m \\in \\mathbb{R}^+, m \\ne 1$)."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Sketch",
+          "context": "Recall that $H$ has equation $y = \\frac{1}{x}$ ($x \\ne 0$).",
+          "prompt": "On the same set of axes, sketch the curve $H$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Sketch both branches of $y = \\frac{1}{x}$",
+              "explanation": "Draw a smooth rectangular hyperbola in quadrants I and III approaching both coordinate axes asymptotically.",
+              "math": "H: y = \\frac{1}{x} \\quad (x \\ne 0)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-4-tangents-normals/q5d-normal-lines-answer.svg",
+                  "alt": "Sketch of y = 1/x with two parallel normal lines for m = 2",
+                  "caption": "Sample answer showing H: y = 1/x and two parallel normal lines for m = 2 (symmetric y-intercepts ±c)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 a correct sketch of $y = \\frac{1}{x}$ in quadrants I and III approaching the axes as asymptotes."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Sketch",
+          "context": "From part (c)(ii), two distinct parallel normal lines exist for any $m > 0$ with $m \\ne 1$ (for example, $m = 2$). You are not required to state the equations of these lines nor determine where they intersect $H$ or the coordinate axes.",
+          "prompt": "On the same set of axes, for an appropriate value of $m$, sketch two lines that satisfy the result found in part (c)(ii). Clearly indicate the point at which each line is normal to $H$.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Choose a convenient gradient (e.g. $m = 2$)",
+              "explanation": "For $m = 2$, $t = \\pm\\sqrt{2}$, giving points of normality $\\left(\\sqrt{2}, \\frac{1}{\\sqrt{2}}\\right)$ and $\\left(-\\sqrt{2}, -\\frac{1}{\\sqrt{2}}\\right)$, and symmetric $y$-intercepts $c = \\mp\\frac{3}{\\sqrt{2}} \\approx \\mp 2.12$.",
+              "math": "N_1: y = 2x - \\frac{3}{\\sqrt{2}}, \\qquad N_2: y = 2x + \\frac{3}{\\sqrt{2}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Draw both parallel normals perpendicular to $H$",
+              "explanation": "Check that both lines are parallel, meet $H$ at right angles at opposite symmetric points, and cross the $y$-axis equidistant from the origin $\\text{O}$ (neither through $\\text{O}$).",
+              "math": "|y\\text{-intercepts}| = \\frac{3}{\\sqrt{2}} \\text{ (equidistant from } \\text{O}\\text{)}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-4-tangents-normals/q5d-normal-lines-answer.svg",
+                  "alt": "Two parallel normal lines N1 and N2 to y = 1/x for m = 2 with right-angle markers and symmetric y-intercepts",
+                  "caption": "Parallel normals N₁ and N₂ (m = 2) with points of normality and symmetric y-intercepts ±c."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 a line normal to $H$ such that $c \\ne 0$.",
+            "A1 a second parallel line which is normal to $H$ such that $c \\ne 0$, with $y$-intercepts approximately equidistant from $\\text{O}$."
+          ],
+          "examinerNotes": "Award at most A1A0 if the two lines are not parallel (one drawn for $0 < m < 1$ and one for $m > 1$) or if their $y$-intercepts are clearly not equidistant from $\\text{O}$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "The curve $F$ has equation $y = \\frac{k^2}{x}$ where $x \\in \\mathbb{R}, x \\ne 0$ and $k \\in \\mathbb{R}, k \\ne 0$. The point $\\text{A}\\!\\left(kt, \\frac{k}{t}\\right)$, where $t \\in \\mathbb{R}, t \\ne \\pm 1$, lies on $F$. The line normal to $F$ at $\\text{A}$ intersects $F$ again at point $\\text{B}$. The equation of this normal line is $y = t^2 x - kt^3 + \\frac{k}{t}$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-4-tangents-normals/q5e-hyperbola-ab.svg",
+              "alt": "Hyperbola F: y = k^2/x with point A(kt, k/t) and normal line segment AB meeting F again at B",
+              "caption": "Hyperbola F with normal segment [AB] (diagram not to scale)."
+            }
+          ],
+          "prompt": "Show that the $x$-coordinates of $\\text{A}$ and $\\text{B}$ satisfy the quadratic equation\n$$x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0.$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate the curve and normal line",
+              "explanation": "At intersection points $\\text{A}$ and $\\text{B}$, the $y$-values on $F$ and the normal line are equal.",
+              "math": "\\frac{k^2}{x} = t^2 x - kt^3 + \\frac{k}{t}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Clear fractions and form a quadratic",
+              "explanation": "Multiply both sides by $x$ ($x \\ne 0$) and rearrange so all terms are on one side.",
+              "math": "t^2 x^2 - kt^3 x + \\frac{k}{t}x - k^2 = 0 \\implies t^2 x^2 - k\\left(t^3 - \\frac{1}{t}\\right)x - k^2 = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide through by $t^2$",
+              "explanation": "Since $t \\ne 0$, dividing every term by $t^2$ yields the required monic quadratic.",
+              "math": "x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{k^2}{x} = t^2 x - kt^3 + \\frac{k}{t}$.",
+            "M1 attempts to form a quadratic equation in $x$.",
+            "A1 $t^2 x^2 - kt^3 x + \\frac{k}{t}x - k^2 = 0$ (or equivalent), leading to $x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0$ (AG)."
+          ],
+          "examinerNotes": "Simply verifying that $x = kt$ is a root only earns (A0)M1A0; you must derive the equation by intersecting the normal with $F$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Determine",
+          "context": "Continuing with $F: y = \\frac{k^2}{x}$ ($k \\ne 0$) and point $\\text{A}\\!\\left(kt, \\frac{k}{t}\\right)$ ($t \\ne \\pm 1$), the $x$-coordinates of $\\text{A}$ and $\\text{B}$ satisfy $x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0$.",
+          "prompt": "Hence, by considering either the sum or product of the roots of this quadratic equation, or otherwise, determine the coordinates of $\\text{B}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply Vieta's product (or sum) of roots",
+              "explanation": "From the IB Data Booklet, for $a_2 x^2 + a_1 x + a_0 = 0$, the product of roots is $\\frac{a_0}{a_2}$ and the sum of roots is $-\\frac{a_1}{a_2}$. Let $\\alpha = kt$ and $\\beta = x_{\\text{B}}$.",
+              "math": "kt \\cdot \\beta = -\\frac{k^2}{t^2} \\implies \\beta = -\\frac{k}{t^3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the $y$-coordinate of $\\text{B}$",
+              "explanation": "Substitute $x_{\\text{B}} = -\\frac{k}{t^3}$ into $F: y = \\frac{k^2}{x}$.",
+              "math": "y_{\\text{B}} = \\frac{k^2}{-k/t^3} = -kt^3 \\implies \\text{B}\\left(-\\frac{k}{t^3},\\, -kt^3\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognises product of roots is $-\\frac{k^2}{t^2}$ (or sum of roots is $k\\left(t - \\frac{1}{t^3}\\right)$, or factors out $(x - kt)$).",
+            "A1 $x_{\\text{B}} = -\\frac{k}{t^3}$.",
+            "A1 $y_{\\text{B}} = -kt^3$, giving $\\text{B}\\left(-\\frac{k}{t^3}, -kt^3\\right)$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Prove that",
+          "context": "Continuing with $F: y = \\frac{k^2}{x}$ ($k \\ne 0$), $\\text{A}\\!\\left(kt, \\frac{k}{t}\\right)$ ($t \\ne \\pm 1$), and $\\text{B}\\!\\left(-\\frac{k}{t^3}, -kt^3\\right)$: from $\\text{A}$, the line passing through the origin $\\text{O}$ intersects $F$ again at point $\\text{C}$.\n\nPoints $\\text{A}$, $\\text{B}$ and $\\text{C}$ form triangle $\\text{ABC}$ as shown in the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-4-tangents-normals/q5f-triangle-abc.svg",
+              "alt": "Hyperbola F: y = k^2/x showing triangle ABC with A(kt, k/t), B on the normal through A, and C on line AO",
+              "caption": "Triangle ABC on hyperbola F (diagram not to scale)."
+            }
+          ],
+          "prompt": "Prove that $\\text{B}\\hat{\\text{C}}\\text{A}$ is a right angle.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Determine the coordinates of $\\text{C}$",
+              "explanation": "Since $F: y = \\frac{k^2}{x}$ is an odd function (symmetric about the origin $\\text{O}$), the line through $\\text{A}$ and $\\text{O}$ meets $F$ again at the reflection of $\\text{A}$ in $\\text{O}$.",
+              "math": "\\text{C}\\left(-kt,\\, -\\frac{k}{t}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute gradients $m_{\\text{AC}}$ and $m_{\\text{BC}}$",
+              "explanation": "Use $m = \\frac{y_2 - y_1}{x_2 - x_1}$. Since $t \\ne \\pm 1$, $t^4 - 1 \\ne 0$, so we may safely cancel the common factor $k(t^4 - 1)$.",
+              "math": "m_{\\text{AC}} = \\frac{\\frac{k}{t}}{kt} = \\frac{1}{t^2}, \\qquad m_{\\text{BC}} = \\frac{-\\frac{k}{t} - (-kt^3)}{-kt - \\left(-\\frac{k}{t^3}\\right)} = \\frac{k\\left(t^3 - \\frac{1}{t}\\right)}{k\\left(\\frac{1}{t^3} - t\\right)} = \\frac{\\frac{t^4 - 1}{t}}{\\frac{1 - t^4}{t^3}} = -t^2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply the gradients and conclude",
+              "explanation": "Because the product of the two gradients equals $-1$, segments $[\\text{BC}]$ and $[\\text{CA}]$ are perpendicular.",
+              "math": "m_{\\text{AC}} \\cdot m_{\\text{BC}} = \\frac{1}{t^2} \\cdot (-t^2) = -1 \\implies [\\text{BC}] \\perp [\\text{CA}] \\implies \\text{B}\\hat{\\text{C}}\\text{A} = 90^\\circ",
+              "markTag": "M1A1R1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\text{C}\\left(-kt, -\\frac{k}{t}\\right)$.",
+            "(M1) attempts to find $m_{\\text{AC}}$ or $m_{\\text{BC}}$ (or vectors $\\overrightarrow{\\text{CA}}, \\overrightarrow{\\text{CB}}$, or side squares).",
+            "A1 $m_{\\text{AC}} = \\frac{1}{t^2}$ and $m_{\\text{BC}} = -t^2$ (for $t \\ne \\pm 1$).",
+            "(M1) attempts to find $m_{\\text{AC}} \\times m_{\\text{BC}}$ (or recognises $m_{\\text{AC}} = -1/m_{\\text{BC}}$).",
+            "A1 $\\frac{1}{t^2} \\times (-t^2) = -1$.",
+            "R1 hence $[\\text{BC}] \\perp [\\text{CA}]$, so $\\text{B}\\hat{\\text{C}}\\text{A}$ is a right angle (AG)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.4-q6",
+      "label": "May 2026 P1 TZA Q10 (Cubic Inflection, Stationary Points & Tangent)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 15,
+      "source": "May 2026, Paper 1, TZA, Q10",
+      "subtopics": [
+        "point of inflexion",
+        "horizontal tangents",
+        "second derivative test",
+        "cubic function"
+      ],
+      "context": "Consider the function $f(x) = ax^3 + bx^2 + cx + d$, where $x \\in \\mathbb{R}$ and where $a, b, c$ and $d$ are real constants.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "The graph of $f$ has a point of inflexion at $(-2, -2c + d + 24)$.",
+          "prompt": "Show that $a = \\frac{3}{2}$ and $b = 9$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find the first and second derivatives",
+              "explanation": "Differentiate $f(x) = ax^3 + bx^2 + cx + d$ twice using the power rule.",
+              "math": "f'(x) = 3ax^2 + 2bx + c, \\qquad f''(x) = 6ax + 2b",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use $f''(-2) = 0$ at the point of inflexion",
+              "explanation": "At a point of inflexion of a polynomial, $f''(x) = 0$.",
+              "math": "f''(-2) = -12a + 2b = 0 \\implies b = 6a",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use the point $(-2, -2c + d + 24)$ on the curve",
+              "explanation": "Substitute $x = -2$ into $f(x)$ and equate to $-2c + d + 24$. Notice $-2c$ and $d$ cancel on both sides.",
+              "math": "f(-2) = -8a + 4b - 2c + d = -2c + d + 24 \\implies -8a + 4b = 24",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve simultaneously for $a$ and $b$",
+              "explanation": "Substitute $b = 6a$ into $-8a + 4b = 24$.",
+              "math": "-8a + 24a = 24 \\implies 16a = 24 \\implies a = \\frac{3}{2}, \\qquad b = 6\\left(\\frac{3}{2}\\right) = 9",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Differentiate twice: $f'(x) = 3ax^2 + 2bx + c$, $f''(x) = 6ax + 2b$.",
+            "Set $f''(-2) = 0 \\implies b = 6a$.",
+            "Substitute $x = -2$ into $f(x)$: $-8a + 4b = 24$.",
+            "Solve simultaneously to obtain $a = \\frac{3}{2}$ and $b = 9$ (AG)."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; worked solution verified algebraically."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "With $a = \\frac{3}{2}$ and $b = 9$, we have $f(x) = \\frac{3}{2}x^3 + 9x^2 + cx + d$. It is given that the tangents to the graph of $f$ at $x = -3$ and $x = k$ are horizontal.",
+          "prompt": "Show that $c = \\frac{27}{2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $f'(-3) = 0$",
+              "explanation": "A horizontal tangent has gradient $0$. Substitute $a = \\frac{3}{2}$, $b = 9$ into $f'(x) = 3ax^2 + 2bx + c = \\frac{9}{2}x^2 + 18x + c$, then evaluate at $x = -3$.",
+              "math": "f'(-3) = \\frac{9}{2}(-3)^2 + 18(-3) + c = \\frac{81}{2} - 54 + c = -\\frac{27}{2} + c = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $c$",
+              "explanation": "Add $\\frac{27}{2}$ to both sides.",
+              "math": "c = \\frac{27}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Set $f'(-3) = \\frac{9}{2}(9) - 54 + c = 0$, giving $c = \\frac{27}{2}$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "context": "With $a = \\frac{3}{2}$, $b = 9$, and $c = \\frac{27}{2}$, we have $f'(x) = \\frac{9}{2}x^2 + 18x + \\frac{27}{2}$. The tangents at $x = -3$ and $x = k$ are horizontal.",
+          "prompt": "Find the value of $k$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Factor $f'(x) = 0$",
+              "explanation": "Factor out $\\frac{9}{2}$ from all three terms.",
+              "math": "\\frac{9}{2}(x^2 + 4x + 3) = 0 \\implies \\frac{9}{2}(x + 3)(x + 1) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify $k$",
+              "explanation": "The stationary points occur at $x = -3$ and $x = -1$ (equivalently symmetric about the inflexion $x = -2$).",
+              "math": "k = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solve $\\frac{9}{2}(x+3)(x+1) = 0$ (or symmetry about $x = -2$) to get $k = -1$."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "context": "From parts (a) and (b), $f''(x) = 9x + 18$ and $k = -1$ is a stationary point of $f$.",
+          "prompt": "State whether $f$ has a local maximum or a local minimum at $x = k$, justifying your answer.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the second derivative test at $x = -1$",
+              "explanation": "Substitute $x = -1$ into $f''(x) = 6ax + 2b = 9x + 18$.",
+              "math": "f''(-1) = 9(-1) + 18 = 9 > 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Conclude the nature of the turning point",
+              "explanation": "Since $f'(-1) = 0$ and $f''(-1) > 0$, the curve is concave up at $x = -1$.",
+              "math": "\\text{Local minimum at } x = -1",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Evaluate $f''(-1) = 9 > 0$ (or sign chart of $f'$ changing from negative to positive around $x = -1$), concluding local minimum at $x = -1$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "With $f(x) = \\frac{3}{2}x^3 + 9x^2 + \\frac{27}{2}x + d$, the graph of $f$ intersects the $y$-axis at the point $\\text{P}$.",
+          "prompt": "Show that the tangent to the graph of $f$ at $x = -3$ passes through $\\text{P}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the coordinates of $\\text{P}$ and $f(-3)$",
+              "explanation": "At the $y$-intercept, $x = 0$, so $\\text{P}$ is $(0, d)$. Now evaluate $f(-3)$.",
+              "math": "f(-3) = \\frac{3}{2}(-27) + 9(9) + \\frac{27}{2}(-3) + d = -\\frac{81}{2} + 81 - \\frac{81}{2} + d = d",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the tangent equation at $x = -3$",
+              "explanation": "Since the tangent at $x = -3$ is horizontal ($f'(-3) = 0$) and passes through $(-3, d)$, its equation is constant.",
+              "math": "y = d \\implies \\text{contains } \\text{P}(0,\\, d)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Find $\\text{P}(0, d)$ and $f(-3) = d$; since $f'(-3) = 0$, the tangent at $x = -3$ is the horizontal line $y = d$, which passes through $\\text{P}(0, d)$ (AG)."
+          ],
+          "examinerNotes": "May 2026 phone scan; marks shown on scan are [6], [7] for (b)(i)–(iii), and [2] for (c) — total [15] marks."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.4-ex1",
+      "label": "Extra Practice 1 (Tangent & Normal to a Quadratic)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.4 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "equation of tangent",
+        "equation of normal",
+        "power rule"
+      ],
+      "context": "Consider the curve $y = x^2 - 3x$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the equations of the tangent and normal to $y = x^2 - 3x$ at $x = 4$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the point on the curve and the gradient at $x = 4$",
+              "explanation": "Evaluate $y(4)$ and differentiate using the power rule to find $y'(4)$.",
+              "math": "y(4) = 4^2 - 3(4) = 4, \\qquad y' = 2x - 3 \\implies y'(4) = 2(4) - 3 = 5",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write the tangent equation",
+              "explanation": "Use point-slope form $y - f(a) = f'(a)(x - a)$ with $(4, 4)$ and $m_T = 5$.",
+              "math": "y - 4 = 5(x - 4) \\implies y = 5x - 16",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the normal equation",
+              "explanation": "The normal gradient is $m_N = -\\frac{1}{f'(a)} = -\\frac{1}{5}$.",
+              "math": "y - 4 = -\\frac{1}{5}(x - 4) \\implies y = -\\frac{1}{5}x + \\frac{24}{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Point $(4, 4)$ and gradient $y'(4) = 5$.",
+            "Tangent: $y = 5x - 16$.",
+            "Normal: $y = -\\frac{1}{5}x + \\frac{24}{5}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.4-ex2",
+      "label": "Extra Practice 2 (Tangent to ln x Through Origin)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.4 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "tangent from external point",
+        "natural logarithm derivative",
+        "equation of tangent"
+      ],
+      "context": "The tangent to $y = \\ln x$ at $x = a$ ($a > 0$) passes through the origin.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $a$ and the equation of the tangent.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the general tangent equation at $x = a$",
+              "explanation": "From the IB Data Booklet, $\\frac{\\text{d}}{\\text{d}x}(\\ln x) = \\frac{1}{x}$. At $x = a$, the point is $(a, \\ln a)$ and gradient is $\\frac{1}{a}$.",
+              "math": "y - \\ln a = \\frac{1}{a}(x - a)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute the origin $(0, 0)$ and solve for $a$",
+              "explanation": "Since the tangent passes through $(0, 0)$, set $x = 0, y = 0$.",
+              "math": "0 - \\ln a = \\frac{1}{a}(0 - a) \\implies -\\ln a = -1 \\implies \\ln a = 1 \\implies a = \\text{e}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the tangent equation",
+              "explanation": "Substitute $a = \\text{e}$ (and $\\ln\\text{e} = 1$) back into the tangent equation.",
+              "math": "y - 1 = \\frac{1}{\\text{e}}(x - \\text{e}) \\implies y = \\frac{x}{\\text{e}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Tangent at $x = a$: $y - \\ln a = \\frac{1}{a}(x - a)$.",
+            "Substitute $(0, 0)$: $-\\ln a = -1 \\implies a = \\text{e}$.",
+            "Equation of tangent: $y = \\frac{x}{\\text{e}}$."
+          ]
+        }
+      ]
+    }
+  ]
+}

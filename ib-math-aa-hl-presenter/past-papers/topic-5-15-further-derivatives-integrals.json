@@ -1,0 +1,1853 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 5.15",
+  "topicTitle": "Further derivatives and integrals",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — AHL 5.15",
+  "questions": [
+    {
+      "id": "math-t5-5.15-q1",
+      "label": "May 2025 P1 TZ2 Q10 (Exponentials, Logs & Rational Area)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ2, Q10",
+      "subtopics": [
+        "logarithmic integration",
+        "polynomial division",
+        "area under a curve",
+        "inverse functions",
+        "transformations"
+      ],
+      "context": "No calculator is permitted for this question. The function $f$ is defined by $f(x) = 4^x$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $f^{-1}(8)$. Express your answer in the form $\\frac{p}{q}$ where $p, q \\in \\mathbb{Z}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inverse equation",
+              "explanation": "Finding $f^{-1}(8)$ means solving $f(x) = 8$, or equivalently evaluating $\\log_4 8$.",
+              "math": "4^x = 8",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rewrite with a common base",
+              "explanation": "Express both $4$ and $8$ as powers of $2$ (or apply the change-of-base rule $\\log_4 8 = \\frac{\\log_2 8}{\\log_2 4}$).",
+              "math": "2^{2x} = 2^3 \\implies 2x = 3",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the fraction",
+              "explanation": "Divide both sides by $2$.",
+              "math": "f^{-1}(8) = \\frac{3}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $4^x = 8$ or $f^{-1}(x) = \\log_4 x$ or $f^{-1}(8) = \\log_4 8$.",
+            "(M1) Attempt to rewrite with the same base ($2^{2x} = 2^3$ or $4^x = 4^{3/2}$) or use change of base ($\\frac{\\log_2 8}{\\log_2 4}$).",
+            "A1 $f^{-1}(8) = \\frac{3}{2}$."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "The function $g$ is defined by $g(x) = 1 + \\log_2 x$, where $x \\in \\mathbb{R}^+$.",
+          "prompt": "Find an expression for $g^{-1}(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Interchange $x$ and $y$",
+              "explanation": "Write $y = 1 + \\log_2 x$ and swap $x$ and $y$ to solve for the inverse.",
+              "math": "x = 1 + \\log_2 y \\implies x - 1 = \\log_2 y",
+              "markTag": "M1"
+            },
+            {
+              "label": "Convert to exponential form",
+              "explanation": "Using the definition $\\log_a y = b \\iff y = a^b$, isolate $y$.",
+              "math": "g^{-1}(x) = 2^{x-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Interchanging $x$ and $y$ seen anywhere ($x = 1 + \\log_2 y$ or $y - 1 = \\log_2 x$).",
+            "A1 $g^{-1}(x) = 2^{x-1}$ (or equivalent)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Describe",
+          "context": "Recall that $g^{-1}(x) = 2^{x-1}$ and $f(x) = 4^x = 2^{2x}$.",
+          "prompt": "Describe a sequence of transformations that transforms the graph of $y = g^{-1}(x)$ to the graph of $y = f(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $f(x)$ with base $2$",
+              "explanation": "Express $f(x) = 4^x$ in the same base as $g^{-1}(x) = 2^{x-1}$ to compare transformations.",
+              "math": "f(x) = (2^2)^x = 2^{2x}",
+              "markTag": ""
+            },
+            {
+              "label": "Transform $y = 2^{x-1}$ into $y = 2^{2x}$ (Method 1)",
+              "explanation": "First replace $x$ with $x + 1$ (horizontal translation $1$ unit to the left) to get $y = 2^x$. Then replace $x$ with $2x$ (horizontal stretch/dilation of scale factor $\\frac{1}{2}$) to get $y = 2^{2x} = 4^x$.",
+              "math": "2^{x-1} \\xrightarrow{\\text{left } 1} 2^x \\xrightarrow{\\text{horiz. stretch s.f. } \\frac{1}{2}} 2^{2x} = 4^x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Alternative sequence (Method 2)",
+              "explanation": "Equivalently, since $2^{2x} = 2 \\cdot 2^{2x-1}$, apply a horizontal stretch of scale factor $\\frac{1}{2}$ and a vertical stretch of scale factor $2$ (in either order).",
+              "math": "2^{x-1} \\xrightarrow{\\text{horiz. stretch s.f. } \\frac{1}{2}} 2^{2x-1} \\xrightarrow{\\text{vert. stretch s.f. } 2} 2 \\cdot 2^{2x-1} = 2^{2x}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "Method 1: A1 for one correct transformation, A1 for both in the correct order — horizontal translation $1$ unit to the left (do not accept 'move'), followed by a horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (accept compression by factor $2$).",
+            "Method 2: A1 horizontal stretch/dilation scale factor $\\frac{1}{2}$, A1 vertical stretch/dilation scale factor $2$ (order is independent)."
+          ],
+          "examinerNotes": "Never write 'move' for a translation — IB requires 'translation' or 'shift'. When combining a horizontal translation and a horizontal stretch, the order matters."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Recall that $f(x) = 4^x$ and $g(x) = 1 + \\log_2 x$ for $x \\in \\mathbb{R}^+$.",
+          "prompt": "Show that $(f \\circ g)(x) = 4x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form the composite function",
+              "explanation": "Substitute $g(x) = 1 + \\log_2 x$ into $f(x) = 4^x$.",
+              "math": "(f \\circ g)(x) = f(1 + \\log_2 x) = 4^{1 + \\log_2 x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Split the exponent and change base",
+              "explanation": "Use $a^{m+n} = a^m a^n$ and rewrite $4 = 2^2$ so the base matches $\\log_2 x$.",
+              "math": "4^{1 + \\log_2 x} = 4 \\cdot 4^{\\log_2 x} = 4 \\cdot 2^{2\\log_2 x}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify using log laws",
+              "explanation": "Use the power rule $2\\log_2 x = \\log_2(x^2)$ and the inverse identity $2^{\\log_2 u} = u$.",
+              "math": "4 \\cdot 2^{\\log_2(x^2)} = 4x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to form composite $f(1 + \\log_2 x) = 4^{1 + \\log_2 x}$.",
+            "(A1) $4 \\times 4^{\\log_2 x}$ or $4 \\times 2^{2\\log_2 x}$ or $4^{\\log_2 2x}$ or $2^{2 + 2\\log_2 x}$ or $4^{\\log_4 4 + 2\\log_4 x}$.",
+            "A1 $4 \\times 2^{\\log_2(x^2)}$ or $2^{\\log_2(2x)^2}$ or $4^{\\log_4(4x^2)}$, leading to $4x^2$ (AG)."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1}$, $x \\ne -\\frac{1}{2}$.",
+          "prompt": "Show that $2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Start from the LHS and write $2x - 1$ with denominator $2x + 1$.",
+              "math": "2x - 1 + \\frac{1}{2x+1} = \\frac{(2x - 1)(2x + 1) + 1}{2x+1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand the difference of two squares",
+              "explanation": "Since $(2x - 1)(2x + 1) = 4x^2 - 1$, simplify the numerator.",
+              "math": "\\frac{4x^2 - 1 + 1}{2x+1} = \\frac{4x^2}{2x+1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{(2x-1)(2x+1) + 1}{2x+1}$.",
+            "A1 $\\frac{4x^2 - 1 + 1}{2x+1} = \\frac{4x^2}{2x+1}$ (AG). Accept working from RHS to LHS."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "context": "The diagram shows part of the graph of $h(x) = \\frac{4x^2}{2x+1}$ ($x \\ne -\\frac{1}{2}$). Let $R$ be the region enclosed by the graph of $h$ and the $x$-axis, between the lines $x = 1$ and $x = 3$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-15-further-derivatives-integrals/t5-15-q1-region.svg",
+              "alt": "Graph of h(x) = 4x^2/(2x+1) for x >= 0 with shaded region R between x = 1 and x = 3",
+              "caption": "Graph of $h$ and shaded region $R$ between $x = 1$ and $x = 3$ (May 2025 P1 TZ2 Q10)."
+            }
+          ],
+          "prompt": "Hence or otherwise, find the area of $R$, giving your answer in the form $p + q\\ln r$, where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the definite integral using part (d)(i)",
+              "explanation": "Since $h(x) > 0$ on $[1, 3]$, the area of $R$ is $\\int_1^3 h(x)\\,\\mathrm{d}x$. Replace $h(x)$ with the decomposed form from part (d)(i).",
+              "math": "A = \\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule to $2x - 1$ and the standard composite logarithmic integral $\\int \\frac{1}{ax+b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax+b| + C$ (here $a = 2, b = 1$).",
+              "math": "A = \\left[x^2 - x + \\frac{1}{2}\\ln|2x+1|\\right]_1^3",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Substitute the limits $x = 3$ and $x = 1$",
+              "explanation": "Evaluate the antiderivative at the upper and lower limits and subtract.",
+              "math": "A = \\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Combine logarithms into the required form",
+              "explanation": "Use $\\ln 7 - \\ln 3 = \\ln\\frac{7}{3}$.",
+              "math": "A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to integrate $\\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\mathrm{d}x$ (at least one correct term or $\\ln(2x+1)$ seen).",
+            "A1 for $x^2 - x$ and A1 for $\\frac{1}{2}\\ln|2x+1|$ (accept $\\frac{1}{2}\\ln(2x+1)$).",
+            "(M1) Substitute limits $3$ and $1$ into their integrated expression and subtract.",
+            "A1 $A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}$ (equivalent substitution method with $u = 2x+1$ or $u = 2x-1$ also earns full marks)."
+          ],
+          "examinerNotes": "Do not forget the chain-rule factor $\\frac{1}{2}$ when integrating $\\frac{1}{2x+1}$. Also combine $\\frac{1}{2}\\ln 7 - \\frac{1}{2}\\ln 3$ into $\\frac{1}{2}\\ln\\frac{7}{3}$ to match $p + q\\ln r$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q2",
+      "label": "May 2025 P2 TZ3 Q9 (Airplane Viewing Angle Related Rates)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "May 2025, Paper 2, TZ3, Q9",
+      "subtopics": [
+        "derivative of arctan",
+        "related rates",
+        "chain rule",
+        "inverse trigonometry"
+      ],
+      "context": "An airplane, $\\text{P}$, is flying over horizontal ground at a constant height of $6\\text{ km}$ and travelling at a constant speed. It is approaching a runway, $[\\text{AB}]$, which is $2\\text{ km}$ in length. Let $\\text{G}$ be the point on the ground directly below the airplane. When $\\text{GA} = x\\text{ km}$, the pilot's viewing angle of the runway, $\\text{A}\\hat{\\text{P}}\\text{B}$, is $\\theta$. This is shown in the diagram (not to scale).",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-15-further-derivatives-integrals/t5-15-q2-airplane.svg",
+          "alt": "Airplane P at height 6 km above G approaching runway AB of length 2 km with viewing angle theta",
+          "caption": "Diagram of airplane $\\text{P}$ approaching runway $[\\text{AB}]$ (not to scale, May 2025 P2 TZ3 Q9)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\theta = \\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Define the angle to the near end of the runway",
+              "explanation": "Let $\\alpha = \\text{A}\\hat{\\text{P}}\\text{G}$. Then from the diagram, $\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G}$, so $\\text{B}\\hat{\\text{P}}\\text{G} = \\theta + \\alpha$.",
+              "math": "\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Use right-triangle trigonometry",
+              "explanation": "In right triangles $\\text{PGB}$ (with $\\text{GB} = x + 2$) and $\\text{PGA}$ (with $\\text{GA} = x$), write $\\tan$ ratios and take $\\arctan$ of both sides.",
+              "math": "\\tan(\\theta + \\alpha) = \\frac{x+2}{6} \\implies \\theta + \\alpha = \\arctan\\left(\\frac{x+2}{6}\\right), \\quad \\tan\\alpha = \\frac{x}{6} \\implies \\alpha = \\arctan\\left(\\frac{x}{6}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Subtract to isolate $\\theta$",
+              "explanation": "Eliminate $\\alpha$ to obtain the required expression.",
+              "math": "\\theta = \\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "(M1) Let $\\text{A}\\hat{\\text{P}}\\text{G} = \\alpha$ and write $\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G}$.",
+            "A1 $\\tan(\\theta + \\alpha) = \\frac{x+2}{6}$ and $\\tan\\alpha = \\frac{x}{6}$ leading to $\\theta = \\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "When the viewing angle is $0.178$ radians, the rate at which the viewing angle is changing is $12.5$ radians per hour.",
+          "prompt": "Find the speed of the airplane.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Find the distance $x$ when $\\theta = 0.178$",
+              "explanation": "Set $\\theta = 0.178$ in the formula from part (a) and solve numerically using your GDC (in radian mode).",
+              "math": "\\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right) = 0.178 \\implies x = 4.63047\\ldots\\text{ km}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate $\\theta$ with respect to $x$",
+              "explanation": "Start from the IB Data Booklet derivative $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\arctan u) = \\frac{1}{1+u^2}$ and apply the chain rule to each term.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\frac{x+2}{6}\\right) = \\frac{\\frac{1}{6}}{1 + \\left(\\frac{x+2}{6}\\right)^2} = \\frac{6}{(x+2)^2 + 36}, \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\frac{x}{6}\\right) = \\frac{6}{x^2 + 36}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the related-rates chain rule",
+              "explanation": "Differentiate $\\theta$ with respect to time $t$ (in hours): $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}$.",
+              "math": "\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\left(\\frac{6}{(x+2)^2 + 36} - \\frac{6}{x^2 + 36}\\right)\\frac{\\mathrm{d}x}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $x$ and $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 12.5$",
+              "explanation": "Using the unrounded $x = 4.63047\\ldots$, we obtain $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}x} = -0.0294199\\ldots$. Since the plane approaches the runway, $x$ is decreasing so $\\frac{\\mathrm{d}x}{\\mathrm{d}t} < 0$.",
+              "math": "12.5 = -0.0294199\\ldots \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t} \\implies \\frac{\\mathrm{d}x}{\\mathrm{d}t} = -424.881\\ldots\\text{ km h}^{-1}",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the speed as a positive quantity",
+              "explanation": "Speed is the magnitude of velocity, rounded to $3$ significant figures.",
+              "math": "\\text{speed} = 425\\text{ km h}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Setting $\\theta = 0.178$: $\\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right) = 0.178$.",
+            "(A1) $x = 4.63047\\ldots$ (independent of the next three marks).",
+            "(A1) $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\frac{x+2}{6}\\right) = \\frac{6}{(x+2)^2+36}$ or $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\frac{x}{6}\\right) = \\frac{6}{x^2+36}$ seen anywhere.",
+            "(M1) Attempt to use the chain rule to differentiate with respect to $t$.",
+            "(A1) $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\left(\\frac{6}{(x+2)^2+36} - \\frac{6}{x^2+36}\\right)\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ or $-0.0294199\\ldots \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t}$.",
+            "(M1) Substituting their $x$ and $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 12.5$.",
+            "A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = -424.881\\ldots$, so speed $= 425\\text{ km h}^{-1}$."
+          ],
+          "examinerNotes": "Ensure your GDC is in radian mode. Remember that speed is positive even though $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ is negative (as the airplane is approaching $\\text{A}$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q3",
+      "label": "May 2025 P3 TZ2 Q1 (Rational Curve Family & Homogeneous DE)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ2, Q1",
+      "subtopics": [
+        "partial fractions",
+        "logarithmic integration",
+        "homogeneous differential equations",
+        "oblique asymptote",
+        "odd and even functions"
+      ],
+      "context": "The following question explores features of a family of curves. The family is then linked to a homogeneous differential equation.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "context": "Consider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -10,
+            "yMax": 10,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Identify key features and end behaviour",
+              "explanation": "The curve passes through $(-4, 0)$, $(0, 0)$, and $(4, 0)$, rises to a local maximum in $(-4, 0)$, drops through the origin to a local minimum in $(0, 4)$, and approaches linear growth near $y = x$ at both ends ($(\\pm 10, \\pm 7.24)$).",
+              "math": "y(-10) = -\\frac{840}{116} \\approx -7.24, \\qquad y(10) = \\frac{840}{116} \\approx 7.24",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-15-further-derivatives-integrals/t5-15-q3a-curve-answer.svg",
+                  "alt": "Answer sketch of y = x(x^2 - 16)/(x^2 + 16) for -10 <= x <= 10",
+                  "caption": "Graph of $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ for $-10 \\le x \\le 10$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 General shape of the curve passing through $(0, 0)$ with local maximum for $x < 0$, local minimum for $x > 0$, and oblique linear behaviour for large $|x|$."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "State",
+          "context": "Consider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator equal to zero",
+              "explanation": "Since $x^2 + 16 > 0$ for all $x \\in \\mathbb{R}$, $y = 0$ precisely when $x(x^2 - 16) = 0$.",
+              "math": "x(x - 4)(x + 4) = 0 \\implies (-4, 0),\\; (0, 0),\\; (4, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $(-4, 0)$, $(0, 0)$, $(4, 0)$. Award A0 if additional points are given."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "context": "Consider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+          "prompt": "State the coordinates of the local maximum point and the coordinates of the local minimum point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate extrema using GDC (or calculus)",
+              "explanation": "Using the GDC on $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ (or solving $f'(x) = 0 \\implies x^4 + 64x^2 - 256 = 0$), read off the local maximum and minimum to $3$ significant figures.",
+              "math": "\\text{Local max: } (-1.94, 1.20), \\qquad \\text{Local min: } (1.94, -1.20)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "A1 Local max $(-1.94, 1.20)$ (from $(-1.94347\\ldots, 1.20113\\ldots)$).",
+            "A1 Local min $(1.94, -1.20)$ (from $(1.94347\\ldots, -1.20113\\ldots)$)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State whether the function $f(x) = \\frac{x(x^2 - 16)}{x^2 + 16}$ is odd, even or neither. Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $f(-x)$",
+              "explanation": "Substitute $-x$ for $x$ in the definition of $f(x)$.",
+              "math": "f(-x) = \\frac{(-x)\\left((-x)^2 - 16\\right)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that $f$ is odd",
+              "explanation": "Since $f(-x) = -f(x)$ for all $x \\in \\mathbb{R}$, the function is odd (equivalently, its graph has rotational symmetry of order $2$ about the origin).",
+              "math": "\\text{odd}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 odd.",
+            "R1 Since $f(-x) = \\frac{(-x)((-x)^2 - 16)}{(-x)^2 + 16} = -f(x)$ (or rotational symmetry of order $2$ about $(0, 0)$). Do not award A1R0."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "context": "Now consider the general curve given by $y = \\frac{x(x^2 - A)}{x^2 + A}$, where $A$ is a positive constant and $x \\in \\mathbb{R}$.",
+          "prompt": "Given $f(x) = \\frac{x(x^2 - A)}{x^2 + A}$, prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the quotient rule",
+              "explanation": "Expand the numerator as $u(x) = x^3 - Ax$ with $u'(x) = 3x^2 - A$, and let $v(x) = x^2 + A$ with $v'(x) = 2x$. Use the IB Data Booklet quotient rule $f'(x) = \\frac{vu' - uv'}{v^2}$.",
+              "math": "f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Substitute $x = \\sqrt{A}$",
+              "explanation": "Replace $x^2$ by $A$ and notice $x^3 - Ax = x(x^2 - A) = 0$ at $x = \\sqrt{A}$.",
+              "math": "f'(\\sqrt{A}) = \\frac{(A + A)(3A - A) - 0}{(A + A)^2} = \\frac{(2A)(2A)}{(2A)^2} = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Since $f'(\\sqrt{A}) = 1$ contains no $A$, it is independent of $A$ (for all $A > 0$).",
+              "math": "f'(\\sqrt{A}) = 1 \\text{ (independent of } A\\text{)}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use quotient rule or product rule (with general $A$).",
+            "A1A1 Correct derivative $f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}$ (A1 numerator, A1 denominator).",
+            "A1 $f'(\\sqrt{A}) = \\frac{(2A)(2A) - 0}{(2A)^2} = 1$, hence independent of $A$ (AG)."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "Recall the general curve $y = \\frac{x(x^2 - A)}{x^2 + A}$, where $A > 0$ and $x \\in \\mathbb{R}$.",
+          "prompt": "Show that $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Write $x$ with denominator $x^2 + A$ and subtract $\\frac{2Ax}{x^2 + A}$.",
+              "math": "x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A} \\equiv \\frac{x^3 + Ax - 2Ax}{x^2 + A}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factor out $x$",
+              "explanation": "Combine like terms $Ax - 2Ax = -Ax$ and factorise the numerator.",
+              "math": "\\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 $\\frac{x(x^2 + A) - 2Ax}{x^2 + A}$ (or long division attempt on $\\frac{x^3 - Ax}{x^2 + A}$).",
+            "A1 $\\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$ (AG). Award no marks for numerical approaches."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Determine",
+          "context": "From part (d)(i), $y = x - \\frac{2Ax}{x^2 + A}$ where $A > 0$.",
+          "prompt": "Hence, determine the equation of the oblique asymptote to the curve.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Examine the behaviour as $x \\to \\pm\\infty$",
+              "explanation": "The denominator degree exceeds the numerator degree in $\\frac{2Ax}{x^2 + A}$, so $\\frac{2Ax}{x^2 + A} \\to 0$ as $x \\to \\pm\\infty$.",
+              "math": "\\lim_{x \\to \\pm\\infty} \\frac{2Ax}{x^2 + A} = 0 \\implies y = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $y = x$ (must be given as an equation; award A0 if just '$x$')."
+          ]
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Write down",
+          "context": "Recall that from part (c), $f'(\\sqrt{A}) = 1$, and from part (d)(ii), the oblique asymptote is $y = x$.",
+          "prompt": "Write down the coordinates of a point on the curve where the oblique asymptote is parallel to the tangent to the curve at that point.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the gradient of the asymptote",
+              "explanation": "The oblique asymptote $y = x$ has gradient $1$. From part (c), $f'(\\sqrt{A}) = 1$, and $f(\\sqrt{A}) = 0$. (By odd symmetry, $(-\\sqrt{A}, 0)$ also works.)",
+              "math": "(\\sqrt{A}, 0) \\quad \\text{(or } (-\\sqrt{A}, 0)\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $(\\sqrt{A}, 0)$ or $(-\\sqrt{A}, 0)$."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "Now consider the differential equation $x^2 \\frac{\\mathrm{d}y}{\\mathrm{d}x} = x(x+y) - y^2$, where $x \\ne 0$, $y \\ne \\pm x$. Using the substitution $y = vx$, the differential equation can be written as $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$.",
+          "prompt": "Using partial fractions, show that $\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the partial fractions decomposition",
+              "explanation": "Factor the denominator as $1 - v^2 = (1 + v)(1 - v)$ and split into partial fractions.",
+              "math": "\\frac{1}{1 - v^2} \\equiv \\frac{B}{1 + v} + \\frac{C}{1 - v} \\implies 1 \\equiv B(1 - v) + C(1 + v)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $B$ and $C$",
+              "explanation": "Substitute $v = 1$ to get $1 = 2C \\implies C = \\frac{1}{2}$, and $v = -1$ to get $1 = 2B \\implies B = \\frac{1}{2}$.",
+              "math": "\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\int \\left(\\frac{1/2}{1 + v} + \\frac{1/2}{1 - v}\\right)\\mathrm{d}v",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate each partial fraction",
+              "explanation": "Use $\\int \\frac{1}{a + bv}\\,\\mathrm{d}v = \\frac{1}{b}\\ln|a + bv| + C$. Notice the derivative of $1 - v$ is $-1$, producing a minus sign on the second term.",
+              "math": "= \\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Combine using logarithm laws",
+              "explanation": "Since $A > 0$, combine into a single logarithm with absolute value bars.",
+              "math": "= \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "Note: Award no marks for attempts at integration that do not involve partial fractions.",
+            "(M1) Attempt to write $\\frac{1}{1 - v^2} = \\frac{B}{1 + v} + \\frac{C}{1 - v}$.",
+            "A1 $B = \\frac{1}{2}$ and $C = \\frac{1}{2}$.",
+            "(M1) Attempt to integrate their partial fractions.",
+            "A1 $\\frac{1}{2}\\ln|1+v| - \\frac{1}{2}\\ln|1-v|$ (moduli must be present).",
+            "A1 Constant written as $\\frac{1}{2}\\ln A$ (or $+c$ rewritten as $\\mathrm{e}^{2c} = A$), leading to $\\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|$ (AG)."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "context": "From the differential equation $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$ (with $y = vx$, $x \\ne 0$, $y \\ne \\pm x$) and part (e), $\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|$, where $A > 0$.",
+          "prompt": "Hence, show that a solution to the original differential equation may be expressed in the form $x^2 = \\left|\\frac{A(x+y)}{x-y}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate variables and integrate",
+              "explanation": "Separate $v$ and $x$ in $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$, integrate the LHS with respect to $x$, and use part (e) on the RHS.",
+              "math": "\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2} \\implies \\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the power rule of logarithms and exponentiate",
+              "explanation": "Multiply both sides by $2$ so $2\\ln|x| = \\ln|x|^2 = \\ln(x^2)$, then remove logarithms.",
+              "math": "\\ln(x^2) = \\ln\\left|\\frac{A(1+v)}{1-v}\\right| \\implies x^2 = \\left|\\frac{A(1+v)}{1-v}\\right|",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute back $v = \\frac{y}{x}$",
+              "explanation": "Replace $v$ with $\\frac{y}{x}$ and multiply numerator and denominator inside the absolute value by $x$ (note $x \\ne 0$).",
+              "math": "x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| = \\left|\\frac{A(x+y)}{x-y}\\right|",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to separate variables and integrate $\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}$.",
+            "A1 $\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|$.",
+            "(M1) Attempt to use power rule of logs.",
+            "A1 $|x| = \\left|\\frac{A(1+v)}{1-v}\\right|^{1/2}$ or $x^2 = \\left|\\frac{A(1+v)}{1-v}\\right|$.",
+            "A1 Substitute $v = \\frac{y}{x}$ and simplify to $x^2 = \\left|\\frac{A(x+y)}{x-y}\\right|$ (AG). Max (M1)A1(M1)A1A0 for incorrect use or omission of moduli."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "From part (f), $x^2 = \\left|\\frac{A(x+y)}{x-y}\\right|$ where $A > 0$. Now consider only the case where $\\frac{A(x+y)}{x-y} > 0$.",
+          "prompt": "Show that a solution to the original differential equation is $y = \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Drop the absolute value bars",
+              "explanation": "Because $\\frac{A(x+y)}{x-y} > 0$, the modulus leaves the expression unchanged.",
+              "math": "x^2 = \\frac{A(x+y)}{x-y}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Clear the denominator and expand",
+              "explanation": "Multiply both sides by $x - y$ and expand both sides.",
+              "math": "x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay",
+              "markTag": "M1"
+            },
+            {
+              "label": "Group and factor out $y$",
+              "explanation": "Collect all $y$ terms on the right and remaining terms on the left, then factor out $y$ and $x$.",
+              "math": "x^3 - Ax = x^2 y + Ay \\implies x(x^2 - A) = y(x^2 + A)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Isolate $y$",
+              "explanation": "Divide by $x^2 + A$ (always positive since $A > 0$).",
+              "math": "y = \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "(A1) $x^2 = \\frac{A(x+y)}{x-y}$.",
+            "M1 Attempt to clear denominator: $x^3 - x^2 y = Ax + Ay$.",
+            "M1 Attempt to isolate $y$: $x^3 - Ax = x^2 y + Ay$.",
+            "A1 $x(x^2 - A) = y(x^2 + A)$ (must factor out $y$ for this mark), giving $y = \\frac{x(x^2 - A)}{x^2 + A}$ (AG)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q4",
+      "label": "Nov 2025 P1 TZ1 Q10 (Binomial Series for arctan & arcsin)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "November 2025, Paper 1, TZ1, Q10",
+      "subtopics": [
+        "generalized binomial theorem",
+        "term-by-term integration",
+        "arcsin integral",
+        "arctan integral",
+        "approximating pi"
+      ],
+      "context": "No calculator is permitted for this question. Consider the expression $\\frac{1}{1+x^2}$, where $|x| < 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the first four terms in the binomial expansion of $\\frac{1}{1+x^2}$ are $1 - x^2 + x^4 - x^6$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the generalized binomial expansion",
+              "explanation": "Write $\\frac{1}{1+x^2} = (1 + x^2)^{-1}$. From the IB Data Booklet, $(1 + u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\frac{n(n-1)(n-2)}{3!}u^3 + \\cdots$ for $|u| < 1$. Set $n = -1$ and $u = x^2$.",
+              "math": "1 + (-1)(x^2) + \\frac{(-1)(-2)}{2!}(x^2)^2 + \\frac{(-1)(-2)(-3)}{3!}(x^2)^3 + \\cdots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify each coefficient",
+              "explanation": "Evaluate $\\frac{(-1)(-2)}{2} = 1$ and $\\frac{(-1)(-2)(-3)}{6} = -1$.",
+              "math": "= 1 - x^2 + x^4 - x^6 + \\cdots",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt generalized binomial expansion with $n = -1$ and $u = x^2$.",
+            "A1 Third term $\\frac{(-1)(-2)}{2}(x^2)^2 = x^4$ shown clearly.",
+            "A1 Fourth term $\\frac{(-1)(-2)(-3)}{6}(x^2)^3 = -x^6$ shown clearly, giving $1 - x^2 + x^4 - x^6$ (AG)."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an approximation for $\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x$ up to and including the term in $x^7$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate term by term",
+              "explanation": "Integrate each term of $1 - x^2 + x^4 - x^6$ using the power rule $\\int x^k\\,\\mathrm{d}x = \\frac{x^{k+1}}{k+1}$ and include the constant of integration $C$.",
+              "math": "\\int \\left(1 - x^2 + x^4 - x^6\\right)\\mathrm{d}x = x - \\frac{1}{3}x^3 + \\frac{1}{5}x^5 - \\frac{1}{7}x^7 + C",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $x - \\frac{1}{3}x^3 + \\frac{1}{5}x^5 - \\frac{1}{7}x^7\\,(+ C)$. Award A1A0 for any three correct terms."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Expand",
+          "context": "Now consider the expression $\\frac{1}{\\sqrt{1-x^2}}$, where $|x| < 1$.",
+          "prompt": "Expand $\\frac{1}{\\sqrt{1-x^2}}$ up to and including the term in $x^4$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write as a negative fractional power",
+              "explanation": "Express $\\frac{1}{\\sqrt{1-x^2}} = (1 - x^2)^{-1/2}$ and apply the generalized binomial expansion with $n = -\\frac{1}{2}$ and $u = -x^2$.",
+              "math": "1 + \\left(-\\frac{1}{2}\\right)(-x^2) + \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}(-x^2)^2 + \\cdots",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Simplify coefficients",
+              "explanation": "Note $(-\\frac{1}{2})(-1) = \\frac{1}{2}$ and $\\frac{3/4}{2} = \\frac{3}{8}$, with $(-x^2)^2 = x^4$.",
+              "math": "= 1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4 + \\cdots",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt binomial expansion up to $x^4$ with $n = -\\frac{1}{2}$.",
+            "(A1) First two terms $1 - \\frac{1}{2}(-x^2)$ correct.",
+            "(A1) Third term $\\frac{(-\\frac{1}{2})(-\\frac{3}{2})}{2!}(-x^2)^2$ correct.",
+            "A1 $1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4$."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find a polynomial expression for $\\int \\frac{1}{\\sqrt{1-x^2}}\\,\\mathrm{d}x$ up to and including the term in $x^5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Integrate term by term",
+              "explanation": "Integrate $1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4$ term by term.",
+              "math": "\\int \\left(1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4\\right)\\mathrm{d}x = x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5 + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5\\,(+ C)$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The expression $\\frac{25}{48} + \\frac{k}{1280}$, where $k \\in \\mathbb{Z}^+$, can be used to approximate $\\arcsin\\frac{1}{2}$.",
+          "prompt": "Use the result from part (b)(ii) to find the value of $k$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Link the integral to $\\arcsin x$",
+              "explanation": "From the IB Data Booklet, $\\int \\frac{1}{\\sqrt{1-x^2}}\\,\\mathrm{d}x = \\arcsin x + C$. Since $\\arcsin 0 = 0$, the constant of integration is $C = 0$.",
+              "math": "\\arcsin x \\approx x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = \\frac{1}{2}$",
+              "explanation": "Evaluate each term at $x = \\frac{1}{2}$.",
+              "math": "\\arcsin\\frac{1}{2} \\approx \\frac{1}{2} + \\frac{1}{6}\\left(\\frac{1}{2}\\right)^3 + \\frac{3}{40}\\left(\\frac{1}{2}\\right)^5 = \\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Combine the first two fractions and identify $k$",
+              "explanation": "Since $\\frac{1}{2} + \\frac{1}{48} = \\frac{24 + 1}{48} = \\frac{25}{48}$, compare directly with $\\frac{25}{48} + \\frac{k}{1280}$.",
+              "math": "\\frac{25}{48} + \\frac{3}{1280} \\implies k = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\arcsin x = \\int \\frac{\\mathrm{d}x}{\\sqrt{1-x^2}}$ seen anywhere.",
+            "(M1) Substitute $x = \\frac{1}{2}$ into their antiderivative.",
+            "A1 $\\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280}$.",
+            "A1 $k = 3$ (accept $\\frac{25}{48} + \\frac{3}{1280}$)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an approximation for $\\pi$ in the form $\\frac{p}{640}$ where $p \\in \\mathbb{Z}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the exact value of $\\arcsin\\frac{1}{2}$",
+              "explanation": "Since $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$ and $\\frac{\\pi}{6} \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, we know $\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$.",
+              "math": "\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate and multiply by $6$",
+              "explanation": "Equate $\\frac{\\pi}{6}$ to the approximation from part (c) and multiply both sides by $6$.",
+              "math": "\\pi \\approx 6\\left(\\frac{25}{48} + \\frac{3}{1280}\\right) = \\frac{25}{8} + \\frac{18}{1280}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write as a single fraction over $640$",
+              "explanation": "Convert both terms to denominator $640$: $\\frac{25}{8} = \\frac{25 \\times 80}{640} = \\frac{2000}{640}$ and $\\frac{18}{1280} = \\frac{9}{640}$.",
+              "math": "\\pi \\approx \\frac{2000}{640} + \\frac{9}{640} = \\frac{2009}{640}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$ seen anywhere.",
+            "(M1) Equating $\\frac{\\pi}{6}$ to their expression from (c).",
+            "(A1) $\\frac{25}{8} + \\frac{18}{1280}$ or $\\frac{4000}{1280} + \\frac{18}{1280}$.",
+            "A1 $\\pi \\approx \\frac{2009}{640}$ (accept $p = 2009$). Condone '$=$' instead of '$\\approx$'."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q5",
+      "label": "Nov 2025 P1 TZ3 Q8 (Astrid & Bronwyn Beach Optimisation)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "November 2025, Paper 1, TZ3, Q8",
+      "subtopics": [
+        "derivative of sec",
+        "derivative of tan",
+        "optimisation",
+        "trigonometric identities"
+      ],
+      "context": "No calculator is permitted for this question. Astrid and Bronwyn are on vacation at Blackpool beach. Astrid is standing on the beach at point $\\text{R}$ and sees Bronwyn standing on the promenade at point $\\text{Q}$. $\\text{PR} = 400\\text{ m}$, $\\text{PQ} = 1000\\text{ m}$, $\\text{P}\\hat{\\text{R}}\\text{X} = \\theta$ where $0 < \\tan\\theta \\le \\frac{5}{2}$. Astrid walks in a straight line from $\\text{R}$ with speed $0.8\\text{ m s}^{-1}$ until reaching point $\\text{X}$ on the promenade. She then jogs along the promenade with speed $1.2\\text{ m s}^{-1}$. It is given that $\\text{RX} = 400\\sec\\theta$ and $\\text{XQ} = 1000 - 400\\tan\\theta$. The time, in seconds, for Astrid to reach Bronwyn is given by $T$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-15-further-derivatives-integrals/t5-15-q5-blackpool-beach.svg",
+          "alt": "Diagram of Blackpool beach showing promenade PQ of 1000 m, beach perpendicular PR of 400 m, path RX at angle theta at 0.8 m/s, and path XQ at 1.2 m/s",
+          "caption": "Astrid's route $\\text{R} \\to \\text{X} \\to \\text{Q}$ to reach Bronwyn (Nov 2025 P1 TZ3 Q8)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Sum the times for both segments",
+              "explanation": "Use $\\text{time} = \\frac{\\text{distance}}{\\text{speed}}$ for the beach walk ($\\text{RX}$) and the promenade jog ($\\text{XQ}$).",
+              "math": "T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Convert decimals to exact fractions",
+              "explanation": "Since $\\frac{400}{4/5} = 500$ and $\\frac{1}{6/5} = \\frac{5}{6}$, multiply numerator and denominator of the second fraction by $\\frac{5}{2}$ (to turn $1.2$ into $3$).",
+              "math": "T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to sum times for both sections using $T = \\frac{D}{S}$.",
+            "A1 $T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}$, simplifying to $T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recall the standard derivatives from the IB Data Booklet",
+              "explanation": "Use $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\sec\\theta) = \\sec\\theta\\tan\\theta$ and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$. The constant $\\frac{2500}{3}$ differentiates to $0$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\sec\\theta) = \\sec\\theta\\tan\\theta, \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate $T$ term by term",
+              "explanation": "Apply linearity of differentiation to $T = 500\\sec\\theta + \\frac{2500}{3} - \\frac{1000}{3}\\tan\\theta$.",
+              "math": "\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to differentiate $T$ ($\\sec\\theta\\tan\\theta$ or $\\sec^2\\theta$ seen).",
+            "A1A1 $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta$ (A1 for each term)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Astrid chooses the angle $\\theta$ of her walk across the beach to point $\\text{X}$, in order to reach Bronwyn in the shortest time possible. You may assume that $T$ has exactly one minimum value.",
+          "prompt": "Show that in this case $\\text{PX} = 160\\sqrt{5}\\text{ m}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set the derivative equal to zero",
+              "explanation": "At the minimum time, $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 0$. Factor out $\\sec\\theta$ (never zero) and rewrite $\\frac{\\tan\\theta}{\\sec\\theta} = \\sin\\theta$.",
+              "math": "500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta = 0 \\implies 500\\sin\\theta - \\frac{1000}{3} = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\sin\\theta$",
+              "explanation": "Isolate $\\sin\\theta$.",
+              "math": "\\sin\\theta = \\frac{2}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find exact $\\tan\\theta$",
+              "explanation": "Since $0 < \\theta < \\frac{\\pi}{2}$, $\\cos\\theta = \\sqrt{1 - \\sin^2\\theta} = \\sqrt{1 - \\frac{4}{9}} = \\frac{\\sqrt{5}}{3}$.",
+              "math": "\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{2/3}{\\sqrt{5}/3} = \\frac{2}{\\sqrt{5}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute $\\text{PX}$ and rationalise the denominator",
+              "explanation": "From right triangle $\\text{PRX}$, $\\text{PX} = 400\\tan\\theta$.",
+              "math": "\\text{PX} = 400 \\cdot \\frac{2}{\\sqrt{5}} = \\frac{800}{\\sqrt{5}} = \\frac{800\\sqrt{5}}{5} = 160\\sqrt{5}\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Set their $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 0$ and attempt to solve.",
+            "A1 $\\sin\\theta = \\frac{2}{3}$.",
+            "A1 $\\tan\\theta = \\frac{2}{\\sqrt{5}}$ or $\\sec\\theta = \\frac{3}{\\sqrt{5}}$ (or equivalent).",
+            "A1 $\\text{PX} = 400\\tan\\theta$ seen anywhere, or $\\text{PX} = \\frac{800}{\\sqrt{5}}$, leading to $160\\sqrt{5}$ (AG)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q6",
+      "label": "Nov 2025 P2 TZ1 Q11 (Integrating arccos & Continuous PDF)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "November 2025, Paper 2, TZ1, Q11",
+      "subtopics": [
+        "integral of arccos",
+        "integration by parts",
+        "continuous probability density function",
+        "expected value and variance"
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use integration by parts to find $\\int \\arccos x\\,\\mathrm{d}x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose $u$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+              "explanation": "From the IB Data Booklet integration by parts formula $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$, set $u = \\arccos x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$. Recall $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\arccos x) = -\\frac{1}{\\sqrt{1-x^2}}$.",
+              "math": "u = \\arccos x,\\quad \\frac{\\mathrm{d}u}{\\mathrm{d}x} = -\\frac{1}{\\sqrt{1-x^2}},\\quad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1,\\quad v = x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute into the integration by parts formula",
+              "explanation": "Be careful with the double negative when substituting $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$.",
+              "math": "\\int \\arccos x\\,\\mathrm{d}x = x\\arccos x + \\int \\frac{x}{\\sqrt{1-x^2}}\\,\\mathrm{d}x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate the remaining term by substitution",
+              "explanation": "Let $w = 1 - x^2$, so $\\mathrm{d}w = -2x\\,\\mathrm{d}x \\implies x\\,\\mathrm{d}x = -\\frac{1}{2}\\mathrm{d}w$.",
+              "math": "\\int \\frac{x}{\\sqrt{1-x^2}}\\,\\mathrm{d}x = -\\frac{1}{2}\\int w^{-1/2}\\,\\mathrm{d}w = -w^{1/2} = -\\sqrt{1-x^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Combine and include $+C$",
+              "explanation": "Include the constant of integration for an indefinite integral.",
+              "math": "\\int \\arccos x\\,\\mathrm{d}x = x\\arccos x - \\sqrt{1-x^2} + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to use integration by parts with $u = \\arccos x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$ (or substitution $x = \\cos\\theta$ then by parts).",
+            "(A1) $x\\arccos x + \\int \\frac{x}{\\sqrt{1-x^2}}\\,\\mathrm{d}x$.",
+            "(M1) Attempt to integrate $\\frac{x}{\\sqrt{1-x^2}}$ by substitution or inspection ($-\\sqrt{1-x^2}$).",
+            "A1 $x\\arccos x - \\sqrt{1-x^2} + C$. Do not award the final A1 if $+C$ is missing."
+          ],
+          "examinerNotes": "Always check that $+C$ is written for indefinite integrals — the markscheme explicitly deducts the final A1 if $+C$ is omitted."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "The probability density function of a random variable $X$ is given by $f(x) = \\begin{cases} 3x\\arccos(x^2), & 0 \\le x \\le k; \\\\ 0, & \\text{otherwise.} \\end{cases}$",
+          "prompt": "Show that $k^2\\arccos(k^2) - \\sqrt{1 - k^4} + \\frac{1}{3} = 0$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set the total area under the PDF equal to $1$",
+              "explanation": "For any continuous probability density function, $\\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm{d}x = 1$.",
+              "math": "\\int_0^k 3x\\arccos(x^2)\\,\\mathrm{d}x = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the substitution $u = x^2$",
+              "explanation": "Then $\\mathrm{d}u = 2x\\,\\mathrm{d}x \\implies 3x\\,\\mathrm{d}x = \\frac{3}{2}\\mathrm{d}u$. Limits change from $x = 0, k$ to $u = 0, k^2$.",
+              "math": "\\frac{3}{2}\\int_0^{k^2} \\arccos u\\,\\mathrm{d}u = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Use the result from part (a)",
+              "explanation": "Substitute the antiderivative from part (a).",
+              "math": "\\frac{3}{2}\\Big[u\\arccos u - \\sqrt{1 - u^2}\\Big]_0^{k^2} = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate limits and rearrange",
+              "explanation": "At $u = 0$, $0\\cdot\\arccos 0 - \\sqrt{1} = -1$. Subtracting $-1$ adds $+1$.",
+              "math": "\\frac{3}{2}\\left(k^2\\arccos(k^2) - \\sqrt{1-k^4} + 1\\right) = 1 \\implies k^2\\arccos(k^2) - \\sqrt{1-k^4} + 1 = \\frac{2}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Subtract $\\frac{2}{3}$ from both sides",
+              "explanation": "Simplify $1 - \\frac{2}{3} = \\frac{1}{3}$ to obtain the given equation.",
+              "math": "k^2\\arccos(k^2) - \\sqrt{1-k^4} + \\frac{1}{3} = 0",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "M1 $\\int_0^k 3x\\arccos(x^2)\\,\\mathrm{d}x = 1$ seen anywhere.",
+            "(M1) Attempt to integrate using $u = x^2$ ($\\frac{3}{2}\\int \\arccos u\\,\\mathrm{d}u$).",
+            "A1 $\\frac{3}{2}\\left[u\\arccos u - \\sqrt{1-u^2}\\right]_0^{k^2} = 1$ (or in terms of $x$).",
+            "A1 $\\frac{3}{2}\\left(k^2\\arccos(k^2) - \\sqrt{1-k^4} - (0 - 1)\\right) = 1$ leading to $k^2\\arccos(k^2) - \\sqrt{1-k^4} + \\frac{1}{3} = 0$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the value of $k$. Give your answer correct to six significant figures.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve the equation numerically on your GDC",
+              "explanation": "Graph $y = x^2\\arccos(x^2) - \\sqrt{1-x^4} + \\frac{1}{3}$ (in radian mode) on $[0, 1]$ and find its zero.",
+              "math": "k = 0.71324997\\ldots \\approx 0.713250",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $k = 0.713250$ (must be given to $6$ significant figures, including the trailing zero)."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{E}(X)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up and evaluate the expectation integral",
+              "explanation": "From the IB Data Booklet, $\\mathrm{E}(X) = \\int x f(x)\\,\\mathrm{d}x$. Use your GDC with $k = 0.713250$ (unrounded).",
+              "math": "\\mathrm{E}(X) = \\int_0^k 3x^2\\arccos(x^2)\\,\\mathrm{d}x = 0.456309\\ldots \\approx 0.456",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Substitute their $k$ into $\\mathrm{E}(X) = \\int_0^k 3x^2\\arccos(x^2)\\,\\mathrm{d}x$.",
+            "A1 $\\mathrm{E}(X) = 0.456$ (from $0.456309\\ldots$)."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{Var}(X)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate $\\mathrm{E}(X^2)$ on your GDC",
+              "explanation": "Compute $\\int_0^k x^2 f(x)\\,\\mathrm{d}x = \\int_0^k 3x^3\\arccos(x^2)\\,\\mathrm{d}x$.",
+              "math": "\\mathrm{E}(X^2) = \\int_0^k 3x^3\\arccos(x^2)\\,\\mathrm{d}x = 0.2371987\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the variance formula",
+              "explanation": "From the IB Data Booklet, $\\mathrm{Var}(X) = \\mathrm{E}(X^2) - [\\mathrm{E}(X)]^2$. Use unrounded values.",
+              "math": "\\mathrm{Var}(X) = 0.2371987\\ldots - (0.456309\\ldots)^2 = 0.0289805\\ldots \\approx 0.0290",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\mathrm{E}(X^2) = 0.237\\,(0.237198\\ldots)$.",
+            "(M1) Attempt to use $\\mathrm{Var}(X) = \\mathrm{E}(X^2) - [\\mathrm{E}(X)]^2$ (or $\\int_0^k (x - \\mu)^2 f(x)\\,\\mathrm{d}x$).",
+            "A1 $\\mathrm{Var}(X) = 0.0290$ (from $0.0289805\\ldots$)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\mu = \\mathrm{E}(X)$ and $\\sigma^2 = \\mathrm{Var}(X)$, find $\\mathrm{P}(\\mu - \\sigma < X < \\mu + \\sigma)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Calculate the standard deviation and interval bounds",
+              "explanation": "Use unrounded $\\mu = 0.456309\\ldots$ and $\\sigma^2 = 0.0289805\\ldots$.",
+              "math": "\\sigma = \\sqrt{0.0289805\\ldots} = 0.170236\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate the PDF over $(\\mu - \\sigma, \\mu + \\sigma)$",
+              "explanation": "Here $\\mu - \\sigma = 0.286073\\ldots$ and $\\mu + \\sigma = 0.626546\\ldots$, both strictly inside $[0, k]$.",
+              "math": "\\mathrm{P}(\\mu - \\sigma < X < \\mu + \\sigma) = \\int_{0.286073\\ldots}^{0.626546\\ldots} 3x\\arccos(x^2)\\,\\mathrm{d}x = 0.620012\\ldots \\approx 0.620",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\sigma = 0.170236\\ldots$ seen anywhere.",
+            "(A1) $\\int_{0.28607\\ldots}^{0.626549\\ldots} f(x)\\,\\mathrm{d}x$.",
+            "A1 $0.620$ (from $0.620012\\ldots$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q7",
+      "label": "Nov 2025 P3 TZ3 Q2 (Maclaurin Series of arctan & Error Bounds)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "November 2025, Paper 3, TZ3, Q2",
+      "subtopics": [
+        "Maclaurin series",
+        "integral of arctan",
+        "integration by parts",
+        "geometric series",
+        "alternating series error bound"
+      ],
+      "context": "The following question uses Maclaurin series to investigate approximations of mathematical constants and the accuracies of such approximations.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given $|x| < 1$, find the sum to infinity of the geometric series $1 - x^2 + x^4 - x^6 + \\cdots$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet infinite geometric series formula",
+              "explanation": "Use $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$, with first term $u_1 = 1$ and common ratio $r = -x^2$ (note $|-x^2| = x^2 < 1$).",
+              "math": "S_\\infty = \\frac{1}{1 - (-x^2)} = \\frac{1}{1 + x^2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use $S_\\infty = \\frac{u_1}{1-r}$.",
+            "A1 $\\frac{1}{1+x^2}$. (Allow $u_1 = 1, r = -x^2$ or $u_1 = 1 - x^2, r = x^4$.)"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, use integration to show that the Maclaurin series of $\\arctan x$ may be expressed as $\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\cdots$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate both sides of part (a)",
+              "explanation": "From the IB Data Booklet, $\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x = \\arctan x + C$. Integrate the geometric series term by term.",
+              "math": "\\arctan x = \\int \\left(1 - x^2 + x^4 - x^6 + \\cdots\\right)\\mathrm{d}x = C + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\cdots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the constant of integration",
+              "explanation": "Substitute $x = 0$ and use $\\arctan 0 = 0$.",
+              "math": "\\arctan 0 = C + 0 \\implies C = 0 \\implies \\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\cdots",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x = \\arctan x\\,(+C)$.",
+            "A1 $\\int (1 - x^2 + x^4 - x^6 + \\cdots)\\,\\mathrm{d}x = (C+) x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\cdots$. (These two A1 marks are independent.)",
+            "R1 When $x = 0$, $\\arctan 0 = C + 0 \\implies C = 0$, giving the given series (AG)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Using $x = \\frac{1}{\\sqrt{3}}$ and the first three (non-zero) terms of the Maclaurin series of $\\arctan x$, find an approximation for $\\pi$ to three decimal places.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the exact value of $\\arctan\\frac{1}{\\sqrt{3}}$",
+              "explanation": "Since $\\tan\\frac{\\pi}{6} = \\frac{1}{\\sqrt{3}}$, substitute $x = \\frac{1}{\\sqrt{3}}$ into the first three non-zero terms.",
+              "math": "\\frac{\\pi}{6} = \\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Multiply by $6$ and round to $3$ decimal places",
+              "explanation": "Evaluate using your GDC.",
+              "math": "\\pi \\approx 6(0.526030\\ldots) = 3.15618\\ldots \\approx 3.156",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6} \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5$.",
+            "M1 Attempt to evaluate the sum.",
+            "A1 $\\pi \\approx 3.156$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "The Maclaurin series of $\\arctan x$ is an alternating series. **Theorem:** For alternating series with terms of decreasing magnitude, the error obtained in using a finite number of terms is less than or equal to the absolute value of the next term in the sequence. Thus, for three non-zero terms, $\\left|\\arctan x - \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5}\\right)\\right| \\le \\left|-\\frac{x^7}{7}\\right|$.",
+          "prompt": "Determine how many (non-zero) terms of the series would need to be used, such that the error in approximating $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right)$ is less than $0.0001$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the magnitude of the $m$-th non-zero term",
+              "explanation": "If $k$ terms are used, the error bound is the magnitude of the next (i.e. $(k+1)$-th) term, $\\frac{x^{2m-1}}{2m-1}$ where $m = k + 1$.",
+              "math": "\\frac{1}{2m - 1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m-1} < 0.0001",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate consecutive error terms on the GDC",
+              "explanation": "Test $m = 4, 5, 6, 7$ (corresponding to powers $7, 9, 11, 13$) or solve numerically ($m > 6.60583\\ldots \\implies m = 7$).",
+              "math": "m=5: \\frac{(1/\\sqrt{3})^9}{9} \\approx 7.92\\times 10^{-4}, \\quad m=6: \\frac{(1/\\sqrt{3})^{11}}{11} \\approx 2.16\\times 10^{-4}, \\quad m=7: \\frac{(1/\\sqrt{3})^{13}}{13} \\approx 6.09\\times 10^{-5}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Interpret the index carefully",
+              "explanation": "The $7$th term ($x^{13}/13$) is the first error term smaller than $0.0001$, so we need the first $6$ non-zero terms.",
+              "math": "6 \\text{ (non-zero) terms}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognise the error term is $\\frac{x^{2m-1}}{2m-1}$ (accept $\\frac{x^{2m+1}}{2m+1}$ or $\\frac{x^n}{n}$).",
+            "M1 Solve $\\frac{1}{2m-1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m-1} < 0.0001$ (giving $m = 6.60583\\ldots \\implies 7$), OR evaluate consecutive error terms (or actual errors for $m = 4, 5, 6$).",
+            "A1 $6$ (non-zero) terms are needed."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "By using integration by parts, show that $\\int_0^{1/\\sqrt{3}} \\arctan x\\,\\mathrm{d}x = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose $u$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+              "explanation": "Apply the IB Data Booklet integration by parts formula with $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$, using $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\arctan x) = \\frac{1}{1+x^2}$.",
+              "math": "u = \\arctan x,\\quad \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1}{1+x^2},\\quad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1,\\quad v = x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set up the integrated parts",
+              "explanation": "Substitute into $\\int_a^b u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = [uv]_a^b - \\int_a^b v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$.",
+              "math": "\\int_0^{1/\\sqrt{3}} \\arctan x\\,\\mathrm{d}x = \\big[x\\arctan x\\big]_0^{1/\\sqrt{3}} - \\int_0^{1/\\sqrt{3}} \\frac{x}{1+x^2}\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Integrate $\\frac{x}{1+x^2}$ and evaluate limits",
+              "explanation": "Notice $\\frac{\\mathrm{d}}{\\mathrm{d}x}(1+x^2) = 2x$, so $\\int \\frac{x}{1+x^2}\\,\\mathrm{d}x = \\frac{1}{2}\\ln(1+x^2)$. At $x = \\frac{1}{\\sqrt{3}}$, $1 + x^2 = 1 + \\frac{1}{3} = \\frac{4}{3}$ and $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6}$.",
+              "math": "= \\left[x\\arctan x - \\frac{1}{2}\\ln(1+x^2)\\right]_0^{1/\\sqrt{3}} = \\left(\\frac{1}{\\sqrt{3}}\\cdot\\frac{\\pi}{6} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - (0 - 0) = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$ (or equivalent).",
+            "A1A1 $[x\\arctan x]_0^{1/\\sqrt{3}} - \\int_0^{1/\\sqrt{3}} \\frac{x}{1+x^2}\\,\\mathrm{d}x$ (A1 for each term).",
+            "A1 $[x\\arctan x]_0^{1/\\sqrt{3}} - \\frac{1}{2}[\\ln(1+x^2)]_0^{1/\\sqrt{3}} = \\frac{1}{\\sqrt{3}}\\arctan\\frac{1}{\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$ (AG)."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $\\int_0^{1/\\sqrt{3}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7}\\right)\\mathrm{d}x$, giving your answer to six decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Use your GDC (or integrate analytically to $\\left[\\frac{x^2}{2} - \\frac{x^4}{12} + \\frac{x^6}{30} - \\frac{x^8}{56}\\right]_0^{1/\\sqrt{3}}$).",
+              "math": "\\int_0^{1/\\sqrt{3}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7}\\right)\\mathrm{d}x = 0.1584215168\\ldots \\approx 0.158422",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $0.158422$ (must be rounded to $6$ decimal places)."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "prompt": "Use the results in parts (e) and (f) to find an approximation for $\\pi$. Give your answer to four decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate parts (e) and (f) and solve for $\\pi$",
+              "explanation": "Add $\\frac{1}{2}\\ln\\frac{4}{3}$ to both sides and multiply by $6\\sqrt{3}$.",
+              "math": "\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422 \\implies \\pi \\approx 6\\sqrt{3}\\left(0.158422 + \\frac{1}{2}\\ln\\frac{4}{3}\\right) = 3.14121\\ldots \\approx 3.1412",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to solve $\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422$ for $\\pi$.",
+            "A1 $\\pi \\approx 3.1412$."
+          ]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Verify",
+          "context": "$\\int_0^{1/\\sqrt{3}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\cdots\\right)\\mathrm{d}x$ may be written as $\\int_0^{1/\\sqrt{3}} x\\,\\mathrm{d}x + \\int_0^{1/\\sqrt{3}}\\left(-\\frac{x^3}{3}\\right)\\mathrm{d}x + \\int_0^{1/\\sqrt{3}}\\left(\\frac{x^5}{5}\\right)\\mathrm{d}x + \\int_0^{1/\\sqrt{3}}\\left(-\\frac{x^7}{7}\\right)\\mathrm{d}x + \\cdots$. Suppose $\\int_0^{1/\\sqrt{3}} \\arctan x\\,\\mathrm{d}x$ is approximated using the sum of the first four definite integrals.",
+          "prompt": "Verify that the theorem used in part (d) holds in this case.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute the theorem's error bound (the 5th definite integral)",
+              "explanation": "The next term in the alternating series of definite integrals is $\\int_0^{1/\\sqrt{3}} \\frac{x^9}{9}\\,\\mathrm{d}x$.",
+              "math": "\\left|\\int_0^{1/\\sqrt{3}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{1/\\sqrt{3}} = \\frac{(1/\\sqrt{3})^{10}}{90} = \\frac{1}{90 \\times 243} \\approx 4.57 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the actual error",
+              "explanation": "Subtract the approximation from part (f) from the exact value in part (e).",
+              "math": "\\left|\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422\\right| = |0.158458858\\ldots - 0.158422| \\approx 3.69 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare actual error with the bound",
+              "explanation": "Using the unrounded part (f) value gives $3.73 \\times 10^{-5}$, which is also strictly less than $4.57 \\times 10^{-5}$.",
+              "math": "3.69 \\times 10^{-5} < 4.57 \\times 10^{-5} \\implies \\text{the theorem holds}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Theorem error bound $\\left|\\int_0^{1/\\sqrt{3}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{1/\\sqrt{3}}$.",
+            "A1 $4.57 \\times 10^{-5}$.",
+            "(M1) Attempt to evaluate actual error: $\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422$.",
+            "A1 $3.69 \\times 10^{-5}$ (accept $3.73 \\times 10^{-5}$ using unrounded value from (f)).",
+            "R1 $3.69 \\times 10^{-5} < 4.57 \\times 10^{-5}$, hence theorem holds (AG)."
+          ]
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Determine",
+          "context": "Suppose that the maximum error in approximating $\\int_0^{1/\\sqrt{3}} \\arctan x\\,\\mathrm{d}x$ is required to be at most $1 \\times 10^{-6}$.",
+          "prompt": "Determine the smallest number of (non-zero) terms of the Maclaurin series for $\\arctan x$ that should be used.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the general error integral",
+              "explanation": "For an odd power $n$, the magnitude of the next definite integral term is $\\int_0^{1/\\sqrt{3}} \\frac{x^n}{n}\\,\\mathrm{d}x$.",
+              "math": "\\int_0^{1/\\sqrt{3}} \\frac{x^n}{n}\\,\\mathrm{d}x = \\left[\\frac{x^{n+1}}{n(n+1)}\\right]_0^{1/\\sqrt{3}} = \\frac{(1/\\sqrt{3})^{n+1}}{n(n+1)}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the inequality for odd $n$",
+              "explanation": "Require $\\frac{(1/\\sqrt{3})^{n+1}}{n(n+1)} < 1 \\times 10^{-6}$. Using GDC gives $n > 14.3336\\ldots$; checking consecutive odd values confirms $n = 13$ is too large and $n = 15$ satisfies the bound.",
+              "math": "n = 13: \\; 2.51 \\times 10^{-6} > 10^{-6}, \\qquad n = 15: \\; 6.35 \\times 10^{-7} < 10^{-6}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Determine the number of terms used",
+              "explanation": "The power $n = 15$ is the $8$th non-zero term (since $2(8) - 1 = 15$), which acts as the error term. Therefore we keep the first $7$ non-zero terms (up to $x^{13}/13$).",
+              "math": "7 \\text{ (non-zero) terms}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognise error is $\\int_0^{1/\\sqrt{3}} \\frac{x^n}{n}\\,\\mathrm{d}x$ (condone absent limits).",
+            "A1 $\\frac{(1/\\sqrt{3})^{n+1}}{n(n+1)} < 1 \\times 10^{-6}$ (or equivalent with $2m-1$ or $2m+1$).",
+            "(M1) Attempt to solve via GDC or test at least two consecutive odd values ($n > 9$).",
+            "A1 $n = 14.3336\\ldots \\implies n = 15$ (or values $2.512\\times 10^{-6}$ and $6.351\\times 10^{-7}$).",
+            "A1 Since the $8$th term is the error term, $7$ (non-zero) terms are required. (Method 4 using actual errors: 6 terms gives $2.01\\times 10^{-6}$, 7 terms gives $5.04\\times 10^{-7}$, so 7 terms.)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q8",
+      "label": "May 2026 P1 TZA Q11 (cot & cosec Identities & Derivatives)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2026, Paper 1, TZA, Q11",
+      "subtopics": [
+        "derivative of cot",
+        "derivative of tan",
+        "reciprocal trigonometric identities",
+        "trigonometric equations",
+        "Pythagoras theorem"
+      ],
+      "context": "No calculator is permitted for this question.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Prove",
+          "prompt": "Prove the identity $\\cot 2\\theta \\equiv \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite $\\cot 2\\theta$ using double-angle identities",
+              "explanation": "Use the IB Data Booklet identities $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta$ and $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.",
+              "math": "\\cot 2\\theta \\equiv \\frac{\\cos 2\\theta}{\\sin 2\\theta} \\equiv \\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\sin\\theta\\cos\\theta}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Split the fraction",
+              "explanation": "Divide each term in the numerator by $2\\sin\\theta\\cos\\theta$.",
+              "math": "\\equiv \\frac{1}{2}\\left(\\frac{\\cos^2\\theta}{\\sin\\theta\\cos\\theta} - \\frac{\\sin^2\\theta}{\\sin\\theta\\cos\\theta}\\right) \\equiv \\frac{1}{2}\\left(\\frac{\\cos\\theta}{\\sin\\theta} - \\frac{\\sin\\theta}{\\cos\\theta}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Express in terms of $\\cot\\theta$",
+              "explanation": "Since $\\frac{\\cos\\theta}{\\sin\\theta} = \\cot\\theta$ and $\\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta = \\frac{1}{\\cot\\theta}$, we reach the RHS.",
+              "math": "\\equiv \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 write $\\cot 2\\theta = \\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\sin\\theta\\cos\\theta}$, A1 split into $\\frac{1}{2}\\left(\\frac{\\cos\\theta}{\\sin\\theta} - \\frac{\\sin\\theta}{\\cos\\theta}\\right)$, A1 conclude $\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Hence, solve the equation $\\cot 2\\theta = \\frac{3}{2}\\cot\\theta\\left(\\cot^2\\theta - 1\\right)$ for $0 < \\theta < \\pi$ where $\\theta \\ne \\frac{\\pi}{2}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Substitute the identity from part (a)",
+              "explanation": "Replace $\\cot 2\\theta$ and let $u = \\cot\\theta$ (note $u \\ne 0$ since $\\theta \\ne \\frac{\\pi}{2}$, and $\\cot\\theta$ is defined for $0 < \\theta < \\pi$).",
+              "math": "\\frac{1}{2}\\left(u - \\frac{1}{u}\\right) = \\frac{3}{2}u(u^2 - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Clear fractions and factorise",
+              "explanation": "Multiply both sides by $2u$ and bring all terms to one side. Do not divide out $(u^2 - 1)$ because that loses roots!",
+              "math": "u^2 - 1 = 3u^2(u^2 - 1) \\implies (u^2 - 1)(3u^2 - 1) = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $\\cot\\theta$",
+              "explanation": "Either $u^2 = 1$ or $u^2 = \\frac{1}{3}$.",
+              "math": "\\cot\\theta = \\pm 1 \\quad \\text{or} \\quad \\cot\\theta = \\pm\\frac{1}{\\sqrt{3}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find all solutions in $(0, \\pi) \\setminus \\{\\frac{\\pi}{2}\\}$",
+              "explanation": "Convert to $\\tan\\theta = \\pm 1$ and $\\tan\\theta = \\pm\\sqrt{3}$. Notice $\\cot 2\\theta$ is also defined at all four angles (since $2\\theta \\in \\{\\frac{\\pi}{2}, \\frac{2\\pi}{3}, \\frac{4\\pi}{3}, \\frac{3\\pi}{2}\\}$).",
+              "math": "\\theta = \\frac{\\pi}{4},\\; \\frac{\\pi}{3},\\; \\frac{2\\pi}{3},\\; \\frac{3\\pi}{4}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Substituting (a) yields $(u^2 - 1)(3u^2 - 1) = 0$ where $u = \\cot\\theta$, giving $\\tan\\theta = \\pm 1, \\pm\\sqrt{3}$ and hence $\\theta = \\frac{\\pi}{4}, \\frac{\\pi}{3}, \\frac{2\\pi}{3}, \\frac{3\\pi}{4}$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; all four roots verified by direct substitution. Be careful not to cancel $(\\cot^2\\theta - 1)$ on both sides — doing so discards $\\frac{\\pi}{4}$ and $\\frac{3\\pi}{4}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "By differentiating both sides of the identity in part (a), show that $4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Rewrite $\\frac{1}{\\cot\\theta}$ as $\\tan\\theta$",
+              "explanation": "Simplify the identity from part (a) before differentiating so the standard derivatives apply directly.",
+              "math": "\\cot 2\\theta \\equiv \\frac{1}{2}\\left(\\cot\\theta - \\tan\\theta\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate both sides using standard AHL 5.15 derivatives",
+              "explanation": "Recall $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot\\theta) = -\\operatorname{cosec}^2\\theta$ (with chain-rule factor $2$ for $\\cot 2\\theta$) and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot 2\\theta) = -2\\operatorname{cosec}^2 2\\theta, \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}\\theta}\\left[\\frac{1}{2}(\\cot\\theta - \\tan\\theta)\\right] = \\frac{1}{2}\\left(-\\operatorname{cosec}^2\\theta - \\sec^2\\theta\\right)",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Multiply both sides by $-2$",
+              "explanation": "Clear the factor $-\\frac{1}{2}$ on the RHS to obtain the target identity.",
+              "math": "-2\\operatorname{cosec}^2 2\\theta \\equiv -\\frac{1}{2}\\left(\\operatorname{cosec}^2\\theta + \\sec^2\\theta\\right) \\implies 4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Rewrite $\\frac{1}{\\cot\\theta} = \\tan\\theta$; differentiate LHS using chain rule to get $-2\\operatorname{cosec}^2 2\\theta$; differentiate RHS to get $\\frac{1}{2}(-\\operatorname{cosec}^2\\theta - \\sec^2\\theta)$; multiply by $-2$ to obtain $4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Calculate",
+          "context": "Consider the right-angled triangle $\\Delta\\text{PQR}$, where $\\text{R}\\hat{\\text{P}}\\text{Q} = \\frac{\\pi}{2}$, $\\text{PR} = \\operatorname{cosec}\\theta$, $\\text{QR} = 2\\operatorname{cosec} 2\\theta$, where $0 < \\theta < \\frac{\\pi}{2}$ and all lengths are given in metres. $\\text{QR}$ has length $L$ metres and $\\Delta\\text{PQR}$ has area $A$ square metres.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-15-further-derivatives-integrals/t5-15-q8-triangle.svg",
+              "alt": "Right-angled triangle PQR with right angle at P, base PR = cosec theta, hypotenuse QR = 2 cosec 2theta",
+              "caption": "Right-angled triangle $\\Delta\\text{PQR}$ (not to scale, May 2026 P1 TZA Q11)."
+            }
+          ],
+          "prompt": "Calculate the ratio $L : A$ in the form $n : 1$, where $n \\in \\mathbb{Z}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Use Pythagoras' theorem and part (c) to find $\\text{PQ}$",
+              "explanation": "Since $\\text{R}\\hat{\\text{P}}\\text{Q} = \\frac{\\pi}{2}$, apply $\\text{PQ}^2 = \\text{QR}^2 - \\text{PR}^2$ and substitute $4\\operatorname{cosec}^2 2\\theta = \\operatorname{cosec}^2\\theta + \\sec^2\\theta$ from part (c).",
+              "math": "\\text{PQ}^2 = (2\\operatorname{cosec} 2\\theta)^2 - \\operatorname{cosec}^2\\theta = 4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta = \\sec^2\\theta",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Take the positive square root",
+              "explanation": "For $0 < \\theta < \\frac{\\pi}{2}$, $\\cos\\theta > 0$ so $\\sec\\theta > 0$.",
+              "math": "\\text{PQ} = \\sec\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Calculate the area $A$ and rewrite using $\\sin 2\\theta$",
+              "explanation": "Use $A = \\frac{1}{2}\\times\\text{base}\\times\\text{height}$ and the double-angle identity $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.",
+              "math": "A = \\frac{1}{2}\\operatorname{cosec}\\theta\\sec\\theta = \\frac{1}{2\\sin\\theta\\cos\\theta} = \\frac{1}{\\sin 2\\theta} = \\operatorname{cosec} 2\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Form the ratio $L : A$",
+              "explanation": "Divide both terms by $\\operatorname{cosec} 2\\theta > 0$.",
+              "math": "L : A = 2\\operatorname{cosec} 2\\theta : \\operatorname{cosec} 2\\theta = 2 : 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). By Pythagoras and (c), $\\text{PQ}^2 = 4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta = \\sec^2\\theta \\implies \\text{PQ} = \\sec\\theta$ (since $0 < \\theta < \\frac{\\pi}{2}$). Area $A = \\frac{1}{2}\\operatorname{cosec}\\theta\\sec\\theta = \\frac{1}{2\\sin\\theta\\cos\\theta} = \\operatorname{cosec} 2\\theta$. Since $L = 2\\operatorname{cosec} 2\\theta$, $L : A = 2 : 1$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-q9",
+      "label": "May 2026 P1 TZA Q12 (Rabbit Infection Logistic DE & Partial Fractions)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2026, Paper 1, TZA, Q12",
+      "subtopics": [
+        "partial fractions",
+        "logarithmic integration",
+        "separable differential equations",
+        "logistic growth model",
+        "long-term limit"
+      ],
+      "context": "No calculator is permitted for this question. Rowan is investigating the spread of an infection through a population of rabbits. He models $N$, the number (in thousands) of infected rabbits in the population, at time $t$ days. Rowan models the spread of the infection by the differential equation $\\frac{\\mathrm{d}N}{\\mathrm{d}t} = k\\left(-3 + 4N - N^2\\right)$, where $t \\ge 0$ and $k \\in \\mathbb{R}^+$. Initially, $1500$ rabbits are infected.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Express",
+          "prompt": "Express $\\frac{1}{-3 + 4x - x^2}$ in the form $\\frac{A}{x - 1} + \\frac{B}{3 - x}$, where $A, B \\in \\mathbb{R}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Factorise the quadratic denominator",
+              "explanation": "Check that $(x - 1)(3 - x) = 3x - x^2 - 3 + x = -3 + 4x - x^2$.",
+              "math": "\\frac{1}{(x - 1)(3 - x)} \\equiv \\frac{A}{x - 1} + \\frac{B}{3 - x} \\implies 1 \\equiv A(3 - x) + B(x - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $A$ and $B$",
+              "explanation": "Substitute $x = 1$ to get $1 = 2A \\implies A = \\frac{1}{2}$, and substitute $x = 3$ to get $1 = 2B \\implies B = \\frac{1}{2}$.",
+              "math": "\\frac{1}{-3 + 4x - x^2} \\equiv \\frac{1}{2(x - 1)} + \\frac{1}{2(3 - x)}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Factorise denominator as $(x - 1)(3 - x)$, set $1 \\equiv A(3 - x) + B(x - 1)$, solve to get $A = \\frac{1}{2}$, $B = \\frac{1}{2}$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln p$, where $p \\in \\mathbb{R}^+$ is a constant to be determined.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Separate variables and apply part (a)",
+              "explanation": "Divide by $-3 + 4N - N^2$ and integrate both sides using the partial fractions from part (a).",
+              "math": "\\int \\left(\\frac{1}{2(N - 1)} + \\frac{1}{2(3 - N)}\\right)\\mathrm{d}N = \\int k\\,\\mathrm{d}t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate both sides carefully",
+              "explanation": "Note the derivative of $3 - N$ with respect to $N$ is $-1$, producing a negative sign on the second logarithmic term.",
+              "math": "\\frac{1}{2}\\ln|N - 1| - \\frac{1}{2}\\ln|3 - N| = kt + C",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Multiply by $2$ and combine logarithms",
+              "explanation": "Combine using $\\ln a - \\ln b = \\ln\\frac{a}{b}$.",
+              "math": "\\ln\\left|\\frac{N - 1}{3 - N}\\right| = 2kt + 2C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Justify dropping the absolute value bars",
+              "explanation": "The equilibrium solutions are $N = 1$ and $N = 3$, and initially $1500$ rabbits are infected so $N(0) = 1.5 \\in (1, 3)$. Because $\\frac{\\mathrm{d}N}{\\mathrm{d}t} = k(N - 1)(3 - N) > 0$ on $(1, 3)$, $N$ increases while staying strictly between $1$ and $3$, so $N - 1 > 0$ and $3 - N > 0$.",
+              "math": "\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt + D \\quad (D = 2C)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Substitute the initial condition $t = 0, N = 1.5$",
+              "explanation": "Convert $1500$ rabbits into $N = 1.5$ (in thousands) and solve for $D$.",
+              "math": "D = \\ln\\left(\\frac{1.5 - 1}{3 - 1.5}\\right) = \\ln\\left(\\frac{0.5}{1.5}\\right) = \\ln\\left(\\frac{1}{3}\\right) = -\\ln 3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the final equation and state $p$",
+              "explanation": "Comparing with $2kt - \\ln p$ identifies $p = 3$.",
+              "math": "\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln 3 \\qquad (p = 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Separate variables and use (a); integrate to $\\frac{1}{2}\\ln|N-1| - \\frac{1}{2}\\ln|3-N| = kt + C$; multiply by $2$ and combine logs; justify $1 < N < 3$ so moduli drop; substitute $t = 0, N = 1.5$ (NOT $1500$!) to obtain $D = -\\ln 3$, hence $\\ln\\left(\\frac{N-1}{3-N}\\right) = 2kt - \\ln 3$ with $p = 3$."
+          ],
+          "examinerNotes": "Watch the units trap: $N$ is measured in *thousands*, so initially $1500$ infected rabbits means $N(0) = 1.5$, not $1500$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $N$ in the form $N = \\frac{a + b\\mathrm{e}^{-2kt}}{1 + c\\mathrm{e}^{-2kt}}$, where $a, b, c \\in \\mathbb{Z}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Exponentiate both sides of part (b)",
+              "explanation": "Remove the natural logarithm using $\\mathrm{e}^{2kt - \\ln 3} = \\frac{1}{3}\\mathrm{e}^{2kt}$.",
+              "math": "\\frac{N - 1}{3 - N} = \\frac{1}{3}\\mathrm{e}^{2kt}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Cross-multiply to clear denominators",
+              "explanation": "Multiply both sides by $3(3 - N)$ and expand.",
+              "math": "3(N - 1) = (3 - N)\\mathrm{e}^{2kt} \\implies 3N - 3 = 3\\mathrm{e}^{2kt} - N\\mathrm{e}^{2kt}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Isolate $N$",
+              "explanation": "Collect terms containing $N$ on the left and factor out $N$.",
+              "math": "N\\left(\\mathrm{e}^{2kt} + 3\\right) = 3\\mathrm{e}^{2kt} + 3 \\implies N = \\frac{3\\mathrm{e}^{2kt} + 3}{\\mathrm{e}^{2kt} + 3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Multiply numerator and denominator by $\\mathrm{e}^{-2kt}$",
+              "explanation": "Rewrite in the required form with constant term $1$ in the denominator ($a = 3, b = 3, c = 3$).",
+              "math": "N = \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Exponentiate to $\\frac{N-1}{3-N} = \\frac{1}{3}\\mathrm{e}^{2kt}$, solve for $N = \\frac{3\\mathrm{e}^{2kt}+3}{\\mathrm{e}^{2kt}+3}$, multiply top and bottom by $\\mathrm{e}^{-2kt}$ to get $N = \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}}$ ($a = b = c = 3$)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "According to Rowan's model, the number of infected rabbits approaches a limit, $L$, over the long term.",
+          "prompt": "Find the value of $L$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Take the limit as $t \\to \\infty$",
+              "explanation": "Since $k \\in \\mathbb{R}^+$, we have $-2kt \\to -\\infty$ as $t \\to \\infty$, so $\\mathrm{e}^{-2kt} \\to 0$.",
+              "math": "\\lim_{t \\to \\infty} N(t) = \\lim_{t \\to \\infty} \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}} = \\frac{3 + 0}{1 + 0} = 3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Convert back from thousands to number of rabbits",
+              "explanation": "Because $N$ is the number of infected rabbits *in thousands*, the limiting number of infected rabbits is $3 \\times 1000$.",
+              "math": "L = 3000",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). As $t \\to \\infty$, $\\mathrm{e}^{-2kt} \\to 0$ (since $k > 0$), so $N \\to 3$. Since $N$ is in thousands, the number of infected rabbits approaches $L = 3000$."
+          ],
+          "examinerNotes": "Watch the units again: $N \\to 3$, which means $3000$ infected rabbits."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-ex1",
+      "label": "Extra Practice 1 (Standard HL Derivatives)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "AHL 5.15 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "derivative of tan",
+        "derivative of arctan",
+        "derivative of exponential base a",
+        "derivative of sec",
+        "chain rule"
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Differentiate",
+          "prompt": "Differentiate $\\tan 3x$ with respect to $x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet derivative and chain rule",
+              "explanation": "Recall $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\tan u) = \\sec^2 u$. With $u = 3x$, multiply by $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 3$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\tan 3x) = 3\\sec^2 3x",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$3\\sec^2 3x$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Differentiate",
+          "prompt": "Differentiate $\\arctan(x^2)$ with respect to $x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet derivative and chain rule",
+              "explanation": "Recall $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\arctan u) = \\frac{1}{1+u^2}$. Substitute $u = x^2$ and multiply by $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\big(\\arctan(x^2)\\big) = \\frac{1}{1 + (x^2)^2} \\cdot 2x = \\frac{2x}{1 + x^4}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{2x}{1 + x^4}$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Differentiate",
+          "prompt": "Differentiate $2^x$ with respect to $x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet derivative for $a^x$",
+              "explanation": "Recall $\\frac{\\mathrm{d}}{\\mathrm{d}x}(a^x) = a^x\\ln a$ and set $a = 2$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(2^x) = 2^x\\ln 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$2^x\\ln 2$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Differentiate",
+          "prompt": "Differentiate $\\sec x$ with respect to $x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Recall the IB Data Booklet derivative for $\\sec x$",
+              "explanation": "Directly from the formula booklet (or by differentiating $(\\cos x)^{-1}$ via the chain rule: $-(\\cos x)^{-2}(-\\sin x) = \\frac{\\sin x}{\\cos^2 x}$).",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sec x) = \\sec x\\tan x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\sec x\\tan x$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.15-ex2",
+      "label": "Extra Practice 2 (Standard HL Indefinite Integrals)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "AHL 5.15 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "completing the square integration",
+        "arctan integral",
+        "arcsin integral",
+        "integral of sec squared"
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int \\frac{1}{x^2 + 2x + 5}\\,\\mathrm{d}x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Complete the square in the denominator",
+              "explanation": "Rewrite $x^2 + 2x + 5$ in the form $u^2 + a^2$.",
+              "math": "x^2 + 2x + 5 = (x + 1)^2 - 1 + 5 = (x + 1)^2 + 4 = (x + 1)^2 + 2^2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the IB Data Booklet standard integral",
+              "explanation": "Use $\\int \\frac{1}{a^2 + u^2}\\,\\mathrm{d}u = \\frac{1}{a}\\arctan\\frac{u}{a} + C$ with $u = x + 1$ ($\\mathrm{d}u = \\mathrm{d}x$) and $a = 2$.",
+              "math": "\\int \\frac{1}{(x+1)^2 + 2^2}\\,\\mathrm{d}x = \\frac{1}{2}\\arctan\\left(\\frac{x+1}{2}\\right) + C",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$x^2 + 2x + 5 = (x+1)^2 + 4$, giving $\\frac{1}{2}\\arctan\\left(\\frac{x+1}{2}\\right) + C$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int \\frac{1}{\\sqrt{9 - x^2}}\\,\\mathrm{d}x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet standard integral",
+              "explanation": "Use $\\int \\frac{1}{\\sqrt{a^2 - x^2}}\\,\\mathrm{d}x = \\arcsin\\frac{x}{a} + C$ with $a^2 = 9 \\implies a = 3$ (no $\\frac{1}{a}$ factor in front of $\\arcsin$!).",
+              "math": "\\int \\frac{1}{\\sqrt{3^2 - x^2}}\\,\\mathrm{d}x = \\arcsin\\left(\\frac{x}{3}\\right) + C",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\arcsin\\left(\\frac{x}{3}\\right) + C$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int \\sec^2(2x + 5)\\,\\mathrm{d}x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Reverse the derivative of $\\tan(2x+5)$",
+              "explanation": "Since $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\tan(ax + b)) = a\\sec^2(ax + b)$, divide by $a = 2$ and add $C$.",
+              "math": "\\int \\sec^2(2x + 5)\\,\\mathrm{d}x = \\frac{1}{2}\\tan(2x + 5) + C",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{2}\\tan(2x + 5) + C$."
+          ]
+        }
+      ]
+    }
+  ]
+}

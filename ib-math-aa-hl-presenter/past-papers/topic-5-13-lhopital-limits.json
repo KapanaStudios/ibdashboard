@@ -1,0 +1,854 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 5.13",
+  "topicTitle": "L'Hôpital's rule and limits",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — AHL 5.13",
+  "questions": [
+    {
+      "id": "math-t5-5.13-q1",
+      "label": "May 2025 P1 TZ1 Q12 (Reduction Formula, Volume & Maclaurin Limit)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 1, TZ1, Q12",
+      "subtopics": [
+        "L'Hôpital's rule",
+        "Maclaurin series",
+        "limits",
+        "integration by parts",
+        "volume of revolution"
+      ],
+      "context": "Consider the family of functions $f_n(x) = \\cos^n x$, where $x \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "By writing $\\cos^n x$ as $\\cos^{n-1} x \\cos x$, show that $$\\int \\cos^n x\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n - 1)\\int \\cos^n x\\,\\mathrm{d}x$$ for $n > 1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "Apply the IB Formula Booklet integration by parts identity $\\int u\\,\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$ to $f_n(x) = \\cos^{n-1} x \\cos x$.",
+              "math": "u = \\cos^{n-1} x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = -(n - 1)\\cos^{n-2} x \\sin x, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x \\implies v = \\sin x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute into integration by parts",
+              "explanation": "Be careful with the double negative when forming $-\\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$.",
+              "math": "\\int \\cos^n x\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Apply the Pythagorean identity and expand",
+              "explanation": "Use the IB Formula Booklet identity $\\sin^2 x + \\cos^2 x = 1 \\implies \\sin^2 x = 1 - \\cos^2 x$, then split the integral into two terms.",
+              "math": "\\begin{aligned} \\int \\cos^n x\\,\\mathrm{d}x &= \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x (1 - \\cos^2 x)\\,\\mathrm{d}x \\\\ &= \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n - 1)\\int \\cos^n x\\,\\mathrm{d}x \\end{aligned}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to use integration by parts on $f_n(x) = \\cos^{n-1} x \\cos x$ with $u = \\cos^{n-1} x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x$.",
+            "A1A1 $\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + \\int (n - 1)\\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x$ (A1 for each term with correct signs).",
+            "A1 rewrite $\\sin^2 x$ as $1 - \\cos^2 x$ and expand to obtain $\\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n - 1)\\int \\cos^n x\\,\\mathrm{d}x$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $$\\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n - 1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x$$ for $n > 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Collect like integral terms on the left-hand side",
+              "explanation": "Add $(n - 1)\\int f_n(x)\\,\\mathrm{d}x$ to both sides of the result from part (a).",
+              "math": "\\int f_n(x)\\,\\mathrm{d}x + (n - 1)\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and divide by $n$",
+              "explanation": "Combine coefficients $1 + (n - 1) = n$ and divide both sides by $n$ ($n > 1$).",
+              "math": "n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int f_{n-2}(x)\\,\\mathrm{d}x \\implies \\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n - 1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to rearrange part (a) to collect terms in $\\int f_n(x)\\,\\mathrm{d}x$ or $\\int \\cos^n x\\,\\mathrm{d}x$.",
+            "A1 $n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int f_{n-2}(x)\\,\\mathrm{d}x$, leading to $\\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n - 1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x$ (AG)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an expression for $\\int \\cos^4 x\\,\\mathrm{d}x$, giving your answer in the form $p\\cos^3 x \\sin x + q\\cos x \\sin x + rx + c$ where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the reduction formula with $n = 4$",
+              "explanation": "Substitute $n = 4$ into the reduction formula proved in part (b).",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the reduction formula again with $n = 2$",
+              "explanation": "Reduce $\\int \\cos^2 x\\,\\mathrm{d}x$ using $n = 2$ (noting $f_0(x) = \\cos^0 x = 1$). Alternatively, use the double-angle identity $\\cos^2 x = \\frac{\\cos 2x + 1}{2}$ and rewrite $\\sin 2x = 2\\sin x\\cos x$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Expand and include the constant of integration",
+              "explanation": "Distribute $\\frac{3}{4}$ and integrate $1$ with respect to $x$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to apply the reduction formula from part (b) with $n = 4$: $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x$.",
+            "(M1) attempt to reduce $\\int \\cos^2 x\\,\\mathrm{d}x$ using the reduction formula again OR the double-angle identity $\\cos^2 x = \\frac{\\cos 2x + 1}{2}$.",
+            "(A1) $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x\\right)$ OR $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\frac{\\cos 2x + 1}{2}\\,\\mathrm{d}x$.",
+            "A1 $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c$."
+          ],
+          "examinerNotes": "If using the double-angle identity $\\int \\frac{\\cos 2x + 1}{2}\\,\\mathrm{d}x = \\frac{1}{4}\\sin 2x + \\frac{1}{2}x$, remember to convert $\\sin 2x = 2\\sin x\\cos x$ to match the required form $p\\cos^3 x\\sin x + q\\cos x\\sin x + rx + c$. Also do not forget $+c$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The region $R$ is enclosed by the graph of $y = \\cos^2 x$ and the $x$-axis where $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$, as shown in the following diagram. The region $R$ is rotated by $2\\pi$ radians around the $x$-axis to form a solid of revolution.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-13-lhopital-limits/q1-cos2x-region.svg",
+              "alt": "Graph of y = cos squared x showing shaded region R between x = -pi/2 and x = pi/2",
+              "caption": "Region R enclosed by y = cos²x and the x-axis for −π/2 ≤ x ≤ π/2 (May 2025 P1 TZ1 Q12)."
+            }
+          ],
+          "prompt": "Find the volume of the solid.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the volume of revolution integral",
+              "explanation": "Use the IB Formula Booklet volume of revolution formula $V = \\int_a^b \\pi y^2\\,\\mathrm{d}x$ with $y = \\cos^2 x$ and limits $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$.",
+              "math": "V = \\int_{-\\pi/2}^{\\pi/2} \\pi \\left(\\cos^2 x\\right)^2\\,\\mathrm{d}x = \\pi \\int_{-\\pi/2}^{\\pi/2} \\cos^4 x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the antiderivative from part (c)",
+              "explanation": "Substitute the limits $x = \\frac{\\pi}{2}$ and $x = -\\frac{\\pi}{2}$ into the expression found in part (c).",
+              "math": "V = \\pi\\left[\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x\\right]_{-\\pi/2}^{\\pi/2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the exact volume",
+              "explanation": "Since $\\cos\\left(\\pm\\frac{\\pi}{2}\\right) = 0$, both trigonometric product terms vanish at both limits.",
+              "math": "V = \\pi\\left(\\frac{3}{8}\\cdot\\frac{\\pi}{2} - \\frac{3}{8}\\left(-\\frac{\\pi}{2}\\right)\\right) = \\pi\\left(\\frac{3\\pi}{8}\\right) = \\frac{3\\pi^2}{8}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use $V = \\int \\pi y^2\\,\\mathrm{d}x$ with $y = \\cos^2 x$.",
+            "(A1) $V = \\int_{-\\pi/2}^{\\pi/2} \\pi (\\cos^2 x)^2\\,\\mathrm{d}x$ OR $2\\int_0^{\\pi/2} \\pi (\\cos^2 x)^2\\,\\mathrm{d}x$ (condone omitted $\\mathrm{d}x$).",
+            "(M1) attempt to substitute correct limits into their part (c) and subtract.",
+            "A1 $\\frac{3\\pi^2}{8}$ (FT marks available for $r\\pi^2$ based on non-zero $p, q, r$)."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the Maclaurin series of $f_n(x)$ up to the term in $x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recall the standard Maclaurin series for $\\cos x$",
+              "explanation": "From the IB Formula Booklet (AHL 5.19), $\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$. Raise this expansion to the power of $n$.",
+              "math": "f_n(x) = (\\cos x)^n = \\left(1 - \\frac{x^2}{2} + \\dots\\right)^n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand using the binomial theorem up to $x^2$",
+              "explanation": "Only the first two terms of the binomial expansion contribute powers up to $x^2$ (since $(-x^2/2)^2$ is already $x^4$). Alternatively, compute $f_n(0) = 1$, $f_n'(0) = 0$, and $f_n''(0) = -n$.",
+              "math": "f_n(x) = 1 + n\\left(-\\frac{x^2}{2}\\right) + \\dots = 1 - \\frac{nx^2}{2} + \\dots",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "Method 1: (M1) attempt to raise the Maclaurin series of $\\cos x$ to the power $n$: $\\left(1 - \\frac{x^2}{2} + \\dots\\right)^n$. A2 $1 - \\frac{nx^2}{2} + \\dots$.",
+            "Method 2: (M1) attempt to differentiate $f_n(x)$ twice. A1 $f_n'(x) = -n\\cos^{n-1} x\\sin x$, $f_n''(x) = -n\\cos^n x + n(n-1)\\cos^{n-2} x\\sin^2 x$, giving $f_n(0)=1$, $f_n'(0)=0$, $f_n''(0)=-n$. A1 $f_n(x) = 1 - \\frac{nx^2}{2} + \\dots$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find $\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2}$ in terms of $n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the Maclaurin expansion from (e)(i)",
+              "explanation": "Subtract $1$ from $f_n(x) = 1 - \\frac{nx^2}{2} + \\dots$ and divide numerator and denominator by $x^2$. (Alternatively, note the $\\frac{0}{0}$ indeterminate form and apply L'Hôpital's rule twice.)",
+              "math": "\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2} = \\lim_{x \\to 0} \\frac{-\\frac{nx^2}{2} + \\dots}{x^2} = \\lim_{x \\to 0}\\left(-\\frac{n}{2} + \\text{higher powers of } x\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit as $x \\to 0$",
+              "explanation": "All terms containing positive powers of $x$ vanish as $x \\to 0$.",
+              "math": "\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2} = -\\frac{n}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (Maclaurin): (M1) substitute $f_n(x) = 1 - \\frac{nx^2}{2} + \\dots$ into the limit. A1 $-\\frac{n}{2}$.",
+            "Method 2 (L'Hôpital): (M1) apply L'Hôpital's rule twice to $\\frac{\\cos^n x - 1}{x^2}$ (both $\\frac{0}{0}$): $\\lim_{x \\to 0} \\frac{-n\\cos^{n-1} x\\sin x}{2x} = \\lim_{x \\to 0} \\frac{n(n-1)\\cos^{n-2} x\\sin^2 x - n\\cos^n x}{2}$. A1 $-\\frac{n}{2}$.",
+            "Note: Do not award FT marks for an expression that does not involve $n$."
+          ],
+          "examinerNotes": "If choosing Method 2 (L'Hôpital's rule), always explicitly verify and state that the limit is of the indeterminate form $\\frac{0}{0}$ before each differentiation."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.13-q2",
+      "label": "May 2025 P1 TZ3 Q9 (Repeated L'Hôpital Limit)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 1, TZ3, Q9",
+      "subtopics": [
+        "L'Hôpital's rule",
+        "repeated L'Hôpital's rule",
+        "indeterminate form 0/0",
+        "trigonometric limits",
+        "Maclaurin series"
+      ],
+      "context": "No calculator is allowed for this question.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $\\lim_{x \\to 0} \\left(\\frac{x\\sin x}{1 - \\cos x}\\right)$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Check and state the indeterminate form",
+              "explanation": "Direct substitution at $x = 0$ gives $0$ in both numerator and denominator, so L'Hôpital's rule applies. Stating the indeterminate form explicitly earns the reasoning mark.",
+              "math": "\\lim_{x \\to 0} (x\\sin x) = 0, \\quad \\lim_{x \\to 0} (1 - \\cos x) = 0 \\implies \\text{indeterminate form } \\frac{0}{0}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Apply L'Hôpital's rule once",
+              "explanation": "Differentiate numerator using the product rule and denominator separately, keeping the $\\lim_{x \\to 0}$ notation.",
+              "math": "\\lim_{x \\to 0} \\left(\\frac{x\\sin x}{1 - \\cos x}\\right) = \\lim_{x \\to 0} \\left(\\frac{\\sin x + x\\cos x}{\\sin x}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Verify the second $\\frac{0}{0}$ form and apply L'Hôpital's rule again",
+              "explanation": "Substituting $x = 0$ into $\\frac{\\sin x + x\\cos x}{\\sin x}$ again gives $\\frac{0}{0}$, so apply L'Hôpital's rule a second time.",
+              "math": "\\lim_{x \\to 0} \\left(\\frac{\\sin x + x\\cos x}{\\sin x}\\right) = \\lim_{x \\to 0} \\left(\\frac{\\cos x + \\cos x - x\\sin x}{\\cos x}\\right) = \\lim_{x \\to 0} \\left(\\frac{2\\cos x - x\\sin x}{\\cos x}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $x = 0$ to evaluate the limit",
+              "explanation": "The denominator is now $\\cos 0 = 1 \\ne 0$, so direct substitution yields the exact value.",
+              "math": "\\frac{2\\cos 0 - 0\\cdot\\sin 0}{\\cos 0} = \\frac{2}{1} = 2",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (L'Hôpital): R1 identify indeterminate form $\\frac{0}{0}$ (subsequent marks independent). A1 $\\lim_{x \\to 0} \\frac{\\sin x + x\\cos x}{\\sin x}$.",
+            "(M1) apply L'Hôpital's rule again (since still $\\frac{0}{0}$; award M0 if not $\\frac{0}{0}$). A1 $\\lim_{x \\to 0} \\frac{2\\cos x - x\\sin x}{\\cos x}$. (OR A1 $\\lim_{x \\to 0}\\left(1 + \\frac{\\cos x}{(\\sin x)/x}\\right)$, R1 using $\\lim_{x \\to 0}\\frac{\\sin x}{x} = 1$.)",
+            "(M1) substitute $x = 0$. A1 $2$.",
+            "Alternative valid methods (all worth 6 marks): Method 2 multiply numerator and denominator by $(1 + \\cos x)$ to get $\\lim_{x \\to 0} \\frac{1 + \\cos x}{(\\sin x)/x} = 2$; Method 3 Maclaurin series $\\frac{x(x - x^3/3! + \\dots)}{x^2/2! - x^4/4! + \\dots} \\to 2$; Method 4 half-angle identities $\\lim_{x \\to 0} \\frac{2x\\sin(x/2)\\cos(x/2)}{2\\sin^2(x/2)} = 2$."
+          ],
+          "examinerNotes": "Always state the indeterminate form $\\frac{0}{0}$ before each use of L'Hôpital's rule — the first `R1` mark requires it, and the second `(M1)` is only awarded if the expression being differentiated is genuinely $\\frac{0}{0}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.13-q3",
+      "label": "May 2025 P2 TZ2 Q11 (Combinatorics & Continuous PDF with L'Hôpital)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "May 2025, Paper 2, TZ2, Q11",
+      "subtopics": [
+        "L'Hôpital's rule",
+        "improper integral",
+        "continuous probability density function",
+        "integration by parts",
+        "combinatorics"
+      ],
+      "context": "A mathematics class of $15$ students plays a game which requires three equal size teams. The game involves the spinning of a top. The time, $T$, in minutes that the spinning top is in motion can be modelled by the probability density function $f$ where $$f(t) = \\begin{cases} kt\\mathrm{e}^{-3t}, & t \\ge 0 \\\\ 0, & \\text{otherwise} \\end{cases}$$ and $k \\in \\mathbb{Z}^+$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-13-lhopital-limits/q3-spinning-top.svg",
+          "alt": "Line drawing of a spinning top with cylindrical handle and conical body",
+          "caption": "Spinning top used in the game (May 2025 P2 TZ2 Q11)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the total number of ways that the three teams can be chosen.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Choose three groups of $5$ sequentially",
+              "explanation": "Use the IB Formula Booklet combination formula $\\binom{n}{r} = \\frac{n!}{r!(n-r)!}$ to select $5$ students for the first team, $5$ from the remaining $10$, and the final $5$ from the remaining $5$.",
+              "math": "\\binom{15}{5} \\times \\binom{10}{5} \\times \\binom{5}{5} = 3003 \\times 252 \\times 1 = 756\\,756",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide by $3!$ because the teams are indistinguishable",
+              "explanation": "The three teams are not labelled (Team A, Team B, Team C), so any permutation of the three chosen groups represents the same partition.",
+              "math": "\\frac{756\\,756}{3!} = \\frac{756\\,756}{6} = 126\\,126",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1: (A1) $\\binom{15}{5}\\binom{10}{5}\\binom{5}{5} = 756\\,756$ OR $\\frac{15!}{5!\\,5!\\,5!}$. (A1) divide by $3! = 6$. A1 $126\\,126$.",
+            "Method 2: (A1) $\\binom{14}{4}$, (A1) $\\binom{14}{4}\\binom{9}{4}\\binom{4}{4}$, A1 $126\\,126$."
+          ],
+          "examinerNotes": "A very common trap is forgetting to divide by $3!$. Whenever identical-sized teams are unlabelled, permuting the teams does not create a new grouping."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\int_0^a f(t)\\,\\mathrm{d}t = \\frac{k}{9}\\left[1 - (3a + 1)\\mathrm{e}^{-3a}\\right]$, where $a \\in \\mathbb{R}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "Apply the IB Formula Booklet integration by parts formula $\\int u\\,\\frac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\mathrm{d}t = uv - \\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t}\\,\\mathrm{d}t$ to $\\int_0^a t\\mathrm{e}^{-3t}\\,\\mathrm{d}t$.",
+              "math": "u = t \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}t} = 1, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t} \\implies v = -\\frac{1}{3}\\mathrm{e}^{-3t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the antiderivative",
+              "explanation": "Integrate the remaining exponential term carefully.",
+              "math": "\\int_0^a f(t)\\,\\mathrm{d}t = k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\int_0^a \\mathrm{e}^{-3t}\\,\\mathrm{d}t\\right\\} = k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\left[-\\frac{1}{3}\\mathrm{e}^{-3t}\\right]_0^a\\right\\}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute limits and factor out $\\frac{k}{9}$",
+              "explanation": "Evaluate at $t = a$ and $t = 0$, remembering $\\mathrm{e}^0 = 1$.",
+              "math": "k\\left\\{\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - 0\\right) + \\frac{1}{3}\\left(-\\frac{1}{3}\\mathrm{e}^{-3a} + \\frac{1}{3}\\right)\\right\\} = k\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - \\frac{1}{9}\\mathrm{e}^{-3a} + \\frac{1}{9}\\right) = \\frac{k}{9}\\left[1 - (3a + 1)\\mathrm{e}^{-3a}\\right]",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use integration by parts with $u = t$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t}$.",
+            "A1 $\\int \\mathrm{e}^{-3t}\\,\\mathrm{d}t = -\\frac{1}{3}\\mathrm{e}^{-3t}$ (seen anywhere).",
+            "A1 $k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\left[-\\frac{1}{3}\\mathrm{e}^{-3t}\\right]_0^a\\right\\}$ (condone absent $k$ and limits up to here).",
+            "A1 $k\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - \\frac{1}{9}\\mathrm{e}^{-3a} + \\frac{1}{9}\\right)$, giving $\\frac{k}{9}\\left[1 - (3a + 1)\\mathrm{e}^{-3a}\\right]$ (AG)."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Use l'Hôpital's rule to find $\\lim_{x \\to \\infty} (3x + 1)\\mathrm{e}^{-3x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite as a quotient and apply L'Hôpital's rule",
+              "explanation": "Write $(3x + 1)\\mathrm{e}^{-3x} = \\frac{3x + 1}{\\mathrm{e}^{3x}}$, which is of the indeterminate form $\\frac{\\infty}{\\infty}$ as $x \\to \\infty$. Differentiate numerator and denominator separately.",
+              "math": "\\lim_{x \\to \\infty} \\frac{3x + 1}{\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{3}{3\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{1}{\\mathrm{e}^{3x}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "As $x \\to \\infty$, $\\mathrm{e}^{3x} \\to \\infty$, so its reciprocal tends to $0$.",
+              "math": "\\lim_{x \\to \\infty} \\frac{1}{\\mathrm{e}^{3x}} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{x \\to \\infty} \\frac{3x + 1}{\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{3}{3\\mathrm{e}^{3x}}$ (or $\\lim_{x \\to \\infty} \\frac{1}{\\mathrm{e}^{3x}}$; this first A1 must be seen).",
+            "A1 $= 0$."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, by considering $\\lim_{a \\to \\infty} \\int_0^a f(t)\\,\\mathrm{d}t$, find the value of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Take the limit of the integral from part (b)",
+              "explanation": "Substitute the result from part (c)(i) into the expression from part (b).",
+              "math": "\\lim_{a \\to \\infty} \\frac{k}{9}\\left[1 - (3a + 1)\\mathrm{e}^{-3a}\\right] = \\frac{k}{9}\\left(1 - \\lim_{a \\to \\infty} \\frac{3a + 1}{\\mathrm{e}^{3a}}\\right) = \\frac{k}{9}(1 - 0) = \\frac{k}{9}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set the total area under the PDF equal to $1$",
+              "explanation": "For a continuous probability density function (IB Formula Booklet AHL 4.14), $\\int_{-\\infty}^{\\infty} f(t)\\,\\mathrm{d}t = 1$, and $f(t) = 0$ for $t < 0$.",
+              "math": "\\frac{k}{9} = 1 \\implies k = 9",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{k}{9}(1 - 0)$.",
+            "(M1) recognise that the total area of a probability density function equals $1$ (seen anywhere).",
+            "A1 $k = 9$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the median length of time that a spinning top is in motion.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Form the median equation",
+              "explanation": "The median $m$ of a continuous PDF satisfies $\\int_0^m f(t)\\,\\mathrm{d}t = 0.5$ (IB Formula Booklet AHL 4.14). Substitute $k = 9$ into the formula from part (b).",
+              "math": "1 - (3m + 1)\\mathrm{e}^{-3m} = 0.5 \\iff (3m + 1)\\mathrm{e}^{-3m} = 0.5",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve using the GDC",
+              "explanation": "Use your GDC numerical solver or graph intersection to find the positive root $m$.",
+              "math": "m = 0.559449\\ldots \\approx 0.559\\text{ min} \\quad (\\text{or } 33.6\\text{ s})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognise that $\\int_0^m f(t)\\,\\mathrm{d}t = 0.5$ OR $1 - (3m + 1)\\mathrm{e}^{-3m} = 0.5$.",
+            "A1 $0.559\\text{ min}$ (from $0.559448\\ldots$) OR $33.6\\text{ s}$ (from $33.566939\\ldots$).",
+            "Note: FT only for positive $k$. Award (M1)(A1) for a final answer of $0.56$ with no working shown."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.13-q4",
+      "label": "Nov 2025 P3 TZ3 Q1 (Composed Sine Functions, Induction & L'Hôpital)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 26,
+      "source": "November 2025, Paper 3, TZ3, Q1",
+      "subtopics": [
+        "L'Hôpital's rule",
+        "composed functions",
+        "mathematical induction",
+        "chain rule",
+        "trigonometric graphs"
+      ],
+      "context": "The following question explores features of composed trigonometric functions, such as $\\sin(\\sin x),\\; \\sin(\\sin(\\sin x))$. Suppose $S_n(x)$ denotes the function $\\sin x$ composed within itself $n - 1$ times, defined for $n \\ge 1$, $n \\in \\mathbb{Z}^+$, where $0 \\le x \\le 2\\pi$. For example, $S_1(x) = \\sin x$ and $S_2(x) = \\sin(\\sin x)$ where $0 \\le x \\le 2\\pi$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 6.5,
+            "xStep": 1.57,
+            "yMin": -1.2,
+            "yMax": 1.2,
+            "yStep": 0.5
+          },
+          "prompt": "On the same axes, sketch and label the graphs of $y = S_1(x)$ and $y = S_2(x)$. On your sketch, show the values of the intercepts with the axes.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Sketch $y = S_1(x) = \\sin x$ on $0 \\le x \\le 2\\pi$",
+              "explanation": "Plot the standard sine curve restricted strictly to the domain $[0, 2\\pi]$, with $x$-intercepts at $0, \\pi, 2\\pi$, maximum $( \\frac{\\pi}{2}, 1 )$, and minimum $( \\frac{3\\pi}{2}, -1 )$.",
+              "math": "y = S_1(x) = \\sin x, \\quad 0 \\le x \\le 2\\pi",
+              "markTag": "A1A1A1"
+            },
+            {
+              "label": "Add and label $y = S_2(x) = \\sin(\\sin x)$ on the same axes",
+              "explanation": "Since $\\sin(0) = 0$, $S_2(x)$ shares the exact same $x$-intercepts $0, \\pi, 2\\pi$. Its maximum at $x = \\frac{\\pi}{2}$ is $\\sin(1) \\approx 0.841 < 1$, and its minimum at $x = \\frac{3\\pi}{2}$ is $\\sin(-1) \\approx -0.841 > -1$.",
+              "math": "S_2(0) = S_2(\\pi) = S_2(2\\pi) = 0, \\quad S_2\\left(\\frac{\\pi}{2}\\right) = \\sin(1) \\approx 0.841",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-13-lhopital-limits/q4a-s1-s2-answer.svg",
+                  "alt": "Graphs of y = sin x (solid blue) and y = sin(sin x) (dashed red) on 0 to 2pi with intercepts at 0, pi, 2pi",
+                  "caption": "Answer sketch: y = S₁(x) = sin x (solid) and y = S₂(x) = sin(sin x) (dashed) for 0 ≤ x ≤ 2π."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 correct shape of $y = \\sin x$.",
+            "A1 correct domain $0 \\le x \\le 2\\pi$.",
+            "A1 intercepts on the $x$-axis at $0, \\pi, 2\\pi$.",
+            "A1 correct shape of $y = \\sin(\\sin x)$ with a smaller maximum and larger minimum than $y = \\sin x$, and the same $x$-intercepts.",
+            "Note: Without labels $\\sin x$ and $\\sin(\\sin x)$, max A1A1A1A0. If sketched on separate axes, max A1A1A1A0. These deductions are independent."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_1(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Maximum of $\\sin x$",
+              "explanation": "On $0 \\le x \\le 2\\pi$, $S_1(x) = \\sin x$ attains its maximum at $x = \\frac{\\pi}{2}$.",
+              "math": "S_1\\left(\\frac{\\pi}{2}\\right) = \\sin\\left(\\frac{\\pi}{2}\\right) = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $1$."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_2(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $S_2$ at the maximum of $S_1$",
+              "explanation": "Since $\\sin u$ is strictly increasing on $[-1, 1]$, $S_2(x) = \\sin(S_1(x))$ is maximized when $S_1(x) = 1$ (at $x = \\frac{\\pi}{2}$).",
+              "math": "S_2\\left(\\frac{\\pi}{2}\\right) = \\sin(1) = 0.841470\\ldots \\approx 0.841",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0.841$ (accept $0.841470\\ldots$)."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_3(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $S_3$ at $x = \\frac{\\pi}{2}$",
+              "explanation": "Again because $\\sin u$ is strictly increasing on $[-1, 1]$, the maximum occurs at $x = \\frac{\\pi}{2}$.",
+              "math": "S_3\\left(\\frac{\\pi}{2}\\right) = \\sin(\\sin(1)) = 0.745624\\ldots \\approx 0.746",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0.746$ (accept $0.745624\\ldots$)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the least value of $n$ for which the maximum value of $S_n(x)$ is less than $0.6$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Iterate $S_{n+1}\\left(\\frac{\\pi}{2}\\right) = \\sin\\left(S_n\\left(\\frac{\\pi}{2}\\right)\\right)$ on the GDC",
+              "explanation": "Because the maximum of every $S_n(x)$ occurs at $x = \\frac{\\pi}{2}$, repeatedly apply $\\sin$ (in radians) starting from $S_1(\\pi/2) = 1$ and record each value.",
+              "math": "\\begin{aligned} S_4\\left(\\frac{\\pi}{2}\\right) &= 0.678430\\ldots \\\\ S_5\\left(\\frac{\\pi}{2}\\right) &= 0.627572\\ldots \\\\ S_6\\left(\\frac{\\pi}{2}\\right) &= 0.587181\\ldots < 0.6 \\end{aligned}",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the least integer value of $n$",
+              "explanation": "Since $S_5(\\pi/2) > 0.6$ and $S_6(\\pi/2) < 0.6$, the least value of $n$ is $6$.",
+              "math": "n = 6",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "(M1) use of GDC (e.g., iteration or tables) to evaluate $S_n\\left(\\frac{\\pi}{2}\\right)$ for successive $n$: $S_4(\\pi/2) = 0.678430\\ldots$, $S_5(\\pi/2) = 0.627571\\ldots$, $S_6(\\pi/2) = 0.587180\\ldots$.",
+            "A2 $n = 6$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Consider the graph of $y = S_2(x)$.",
+          "prompt": "By considering the equation $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, show that there are exactly two points of zero gradient, one at $x = \\frac{\\pi}{2}$ and one at $x = \\frac{3\\pi}{2}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate $y = \\sin(\\sin x)$ using the chain rule",
+              "explanation": "Apply the IB Formula Booklet chain rule $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u}\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ with $u = \\sin x$ and $y = \\sin u$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos(\\sin x)\\cos x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ and solve $\\cos x = 0$",
+              "explanation": "By the zero-product property, either $\\cos x = 0$ or $\\cos(\\sin x) = 0$. On $0 \\le x \\le 2\\pi$, solve $\\cos x = 0$.",
+              "math": "\\cos x = 0 \\implies x = \\frac{\\pi}{2} \\text{ or } x = \\frac{3\\pi}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Rule out solutions from $\\cos(\\sin x) = 0$",
+              "explanation": "For $\\cos(\\sin x) = 0$, we would need $\\sin x = \\pm\\frac{\\pi}{2} \\approx \\pm 1.571$ (or odd multiples of $\\frac{\\pi}{2}$). Since $-1 \\le \\sin x \\le 1$ and $\\frac{\\pi}{2} > 1$, there are no real solutions.",
+              "math": "\\cos(\\sin x) = 0 \\implies \\sin x = \\pm\\frac{\\pi}{2},\\ldots \\quad (\\text{no solution since } |\\sin x| \\le 1 < \\frac{\\pi}{2})",
+              "markTag": "M1R1"
+            },
+            {
+              "label": "Conclude",
+              "explanation": "Therefore, the graph of $y = S_2(x)$ on $[0, 2\\pi]$ has exactly two points of zero gradient: $x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$.",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate using the chain rule.",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos(\\sin x)\\cos x$.",
+            "M1 consider $\\cos x = 0$. A1 $x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$.",
+            "M1 consider $\\cos(\\sin x) = 0$. R1 $\\sin x = \\pm\\frac{\\pi}{2} \\implies$ no other solution for $x$ (since $|\\sin x| \\le 1 < \\frac{\\pi}{2}$).",
+            "AG hence exactly two points of zero gradient at $x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$.",
+            "Note: The M1R1 for $\\cos(\\sin x) = 0$ is independent of the M1A1 for $\\cos x = 0$."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "The derivative $S_n'(x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(S_n(x)\\right)$ can be expressed as a product of cosine functions, as follows: $$S_n'(x) = \\cos(S_{n-1}(x))\\cos(S_{n-2}(x))\\dots\\cos(S_1(x))\\cos x.$$",
+          "prompt": "Hence, show that $S_3'(x) = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 3$ and the definitions of $S_2(x)$ and $S_1(x)$",
+              "explanation": "Set $n = 3$ in the given product formula, then substitute $S_2(x) = \\sin(\\sin x)$ and $S_1(x) = \\sin x$.",
+              "math": "S_3'(x) = \\cos(S_2(x))\\cos(S_1(x))\\cos x = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $S_3'(x) = \\cos(S_2(x))\\cos(S_1(x))\\cos x = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x$ (AG)."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Prove",
+          "prompt": "Use mathematical induction to prove that for all $n \\in \\mathbb{Z}^+$ $$S_n'(x) = \\cos(S_{n-1}(x))\\cos(S_{n-2}(x))\\dots\\cos(S_1(x))\\cos x.$$",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Base case: $n = 1$",
+              "explanation": "Verify the statement holds when $n = 1$ (the product reduces to the single factor $\\cos x$).",
+              "math": "\\text{LHS} = \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x = \\text{RHS}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Clearly state the assumption that the proposition is true for some positive integer $k$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x)) = \\cos(S_{k-1}(x))\\cos(S_{k-2}(x))\\dots\\cos(S_1(x))\\cos x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step: differentiate $S_{k+1}(x) = \\sin(S_k(x))$",
+              "explanation": "Express $S_{k+1}(x)$ as $\\sin(S_k(x))$ and apply the chain rule. (Alternatively, write $S_{k+1}(x) = S_k(\\sin x)$ and differentiate as $S_k'(\\sin x)\\cos x$.)",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_{k+1}(x)) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\sin(S_k(x)) = \\cos(S_k(x))\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x))",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the inductive hypothesis",
+              "explanation": "Replace $\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x))$ using the inductive assumption to obtain the formula for $n = k + 1$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_{k+1}(x)) = \\cos(S_k(x))\\cos(S_{k-1}(x))\\cos(S_{k-2}(x))\\dots\\cos(S_1(x))\\cos x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "State the complete standard mathematical induction conclusion.",
+              "math": "\\text{True for } n = 1;\\; \\text{if true for } n = k \\text{ then true for } n = k + 1 \\implies \\text{true for all } n \\in \\mathbb{Z}^+",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 base case $n = 1$: $\\text{LHS} = \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x = \\text{RHS}$.",
+            "M1 assume true for some $k$: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x)) = \\cos(S_{k-1}(x))\\cos(S_{k-2}(x))\\dots\\cos(S_1(x))\\cos x$ (M0 for vague statements like 'let $n = k$').",
+            "M1 recognise $S_{k+1}(x) = \\sin(S_k(x))$ (or $S_k(\\sin x)$). A1 chain rule $\\cos(S_k(x))\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x))$ (or $S_k'(\\sin x)\\cos x$).",
+            "A1 apply assumption to obtain $\\cos(S_k(x))\\cos(S_{k-1}(x))\\dots\\cos(S_1(x))\\cos x$.",
+            "R1 complete induction concluding statement (only awarded if at least 3 of the previous 5 marks are awarded)."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "prompt": "Use l'Hôpital's rule to show that $\\lim_{x \\to 0} \\frac{S_n(x)}{x} = 1$, for $n \\in \\mathbb{Z}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Check indeterminate form and apply L'Hôpital's rule",
+              "explanation": "Since $\\sin 0 = 0$, by composition $S_n(0) = 0$ for all $n \\in \\mathbb{Z}^+$. Thus $\\lim_{x \\to 0} \\frac{S_n(x)}{x}$ is of the indeterminate form $\\frac{0}{0}$. Differentiate numerator (using the result from part (f)) and denominator, keeping the $\\lim_{x \\to 0}$ operator.",
+              "math": "\\lim_{x \\to 0} \\frac{S_n(x)}{x} = \\lim_{x \\to 0} \\frac{\\cos(S_{n-1}(x))\\cos(S_{n-2}(x))\\dots\\cos(S_1(x))\\cos x}{1}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $x = 0$ and evaluate",
+              "explanation": "Because $S_j(0) = 0$ for every $j \\in \\{1, 2, \\dots, n - 1\\}$ and $\\cos(0) = 1$, every factor in the product equals $1$.",
+              "math": "= \\frac{\\cos(0)\\cos(0)\\dots\\cos(0)\\cos(0)}{1} = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate numerator and denominator (L'Hôpital's rule).",
+            "A1 $\\lim_{x \\to 0} \\frac{\\cos(S_{n-1}(x))\\cos(S_{n-2}(x))\\dots\\cos(S_1(x))\\cos x}{1}$.",
+            "A1 $\\frac{\\cos(0)\\cos(0)\\dots\\cos(0)\\cos(0)}{1} = 1$ (AG).",
+            "Note: For candidates who omit the limit notation, award a maximum of (M1)A1A0."
+          ],
+          "examinerNotes": "Never drop $\\lim_{x \\to 0}$ prematurely when writing out L'Hôpital's rule — the markscheme explicitly caps candidates who omit the limit at (M1)A1A0."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.13-ex1",
+      "label": "Extra Practice 1 (L'Hôpital's Rule — Indeterminate Forms 0/0 and ∞/∞)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "AHL 5.13 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "L'Hôpital's rule",
+        "repeated L'Hôpital's rule",
+        "indeterminate form 0/0",
+        "indeterminate form infinity/infinity"
+      ],
+      "context": "Evaluate the following exact limits using l'Hôpital's rule. State the indeterminate form before each application.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to 0} \\frac{\\mathrm{e}^x - 1 - x}{x^2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "First application of L'Hôpital's rule",
+              "explanation": "At $x = 0$, both $\\mathrm{e}^0 - 1 - 0 = 0$ and $0^2 = 0$, so the limit has indeterminate form $\\frac{0}{0}$. Differentiate numerator and denominator.",
+              "math": "\\lim_{x \\to 0} \\frac{\\mathrm{e}^x - 1 - x}{x^2} = \\lim_{x \\to 0} \\frac{\\mathrm{e}^x - 1}{2x}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Second application of L'Hôpital's rule",
+              "explanation": "At $x = 0$, $\\frac{\\mathrm{e}^0 - 1}{2(0)} = \\frac{0}{0}$ is still indeterminate, so apply L'Hôpital's rule again.",
+              "math": "\\lim_{x \\to 0} \\frac{\\mathrm{e}^x - 1}{2x} = \\lim_{x \\to 0} \\frac{\\mathrm{e}^x}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "Substitute $x = 0$ directly.",
+              "math": "\\frac{\\mathrm{e}^0}{2} = \\frac{1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "R1 state $\\frac{0}{0}$ and apply L'Hôpital's rule: $\\lim_{x \\to 0} \\frac{\\mathrm{e}^x - 1}{2x}$.",
+            "M1 state $\\frac{0}{0}$ again and differentiate: $\\lim_{x \\to 0} \\frac{\\mathrm{e}^x}{2}$.",
+            "A1 $\\frac{1}{2}$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to 0} \\frac{\\sin 3x}{x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Verify $\\frac{0}{0}$ and apply L'Hôpital's rule",
+              "explanation": "At $x = 0$, $\\sin 0 = 0$ and $x = 0$ (indeterminate form $\\frac{0}{0}$). Differentiate numerator using the chain rule and denominator.",
+              "math": "\\lim_{x \\to 0} \\frac{\\sin 3x}{x} = \\lim_{x \\to 0} \\frac{3\\cos 3x}{1}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "Substitute $x = 0$, using $\\cos 0 = 1$.",
+              "math": "\\frac{3\\cos 0}{1} = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 state $\\frac{0}{0}$ and apply L'Hôpital's rule: $\\lim_{x \\to 0} \\frac{3\\cos 3x}{1}$.",
+            "A1 $3$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to \\infty} x^2 \\mathrm{e}^{-x}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite as a quotient of form $\\frac{\\infty}{\\infty}$",
+              "explanation": "Move $\\mathrm{e}^{-x}$ to the denominator so the limit is written in the $\\frac{\\infty}{\\infty}$ indeterminate form.",
+              "math": "\\lim_{x \\to \\infty} x^2 \\mathrm{e}^{-x} = \\lim_{x \\to \\infty} \\frac{x^2}{\\mathrm{e}^x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply L'Hôpital's rule twice",
+              "explanation": "Both $\\frac{x^2}{\\mathrm{e}^x}$ and $\\frac{2x}{\\mathrm{e}^x}$ are of the indeterminate form $\\frac{\\infty}{\\infty}$ as $x \\to \\infty$.",
+              "math": "\\lim_{x \\to \\infty} \\frac{x^2}{\\mathrm{e}^x} = \\lim_{x \\to \\infty} \\frac{2x}{\\mathrm{e}^x} = \\lim_{x \\to \\infty} \\frac{2}{\\mathrm{e}^x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "Since $\\mathrm{e}^x \\to \\infty$ as $x \\to \\infty$, the quotient tends to $0$.",
+              "math": "\\lim_{x \\to \\infty} \\frac{2}{\\mathrm{e}^x} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 rewrite as $\\lim_{x \\to \\infty} \\frac{x^2}{\\mathrm{e}^x}$ and identify indeterminate form $\\frac{\\infty}{\\infty}$.",
+            "M1 apply L'Hôpital's rule twice: $\\lim_{x \\to \\infty} \\frac{2x}{\\mathrm{e}^x} = \\lim_{x \\to \\infty} \\frac{2}{\\mathrm{e}^x}$.",
+            "A1 $0$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.13-ex2",
+      "label": "Extra Practice 2 (Limit Using Maclaurin Series of sin x)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "AHL 5.13 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "Maclaurin series",
+        "limits",
+        "trigonometric limits"
+      ],
+      "context": "No calculator is allowed for this question.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use the Maclaurin series of $\\sin x$ to find $\\lim_{x \\to 0} \\frac{x - \\sin x}{x^3}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the Maclaurin series of $\\sin x$",
+              "explanation": "From the IB Formula Booklet (AHL 5.19), expand $\\sin x$ up to at least the $x^3$ term (include $x^5$ to show higher-order terms).",
+              "math": "\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots = x - \\frac{x^3}{6} + \\frac{x^5}{120} - \\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute into the numerator and divide by $x^3$",
+              "explanation": "The $x$ terms cancel, leaving a leading term of $\\frac{x^3}{6}$.",
+              "math": "\\frac{x - \\sin x}{x^3} = \\frac{\\frac{x^3}{6} - \\frac{x^5}{120} + \\dots}{x^3} = \\frac{1}{6} - \\frac{x^2}{120} + \\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the limit as $x \\to 0$",
+              "explanation": "All remaining terms contain positive powers of $x$ and vanish as $x \\to 0$.",
+              "math": "\\lim_{x \\to 0} \\left(\\frac{1}{6} - \\frac{x^2}{120} + \\dots\\right) = \\frac{1}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 use $x - \\sin x = \\frac{x^3}{6} - \\frac{x^5}{120} + \\dots$.",
+            "A1 divide by $x^3$ to obtain $\\frac{1}{6} - \\frac{x^2}{120} + \\dots$.",
+            "A1 $\\frac{1}{6}$."
+          ]
+        }
+      ]
+    }
+  ]
+}

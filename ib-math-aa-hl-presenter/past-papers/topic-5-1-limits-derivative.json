@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.1",
+  "topicTitle": "Limits and the derivative",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.1",
+  "questions": [
+    {
+      "id": "math-t5-5.1-q1",
+      "label": "May 2025 P2 TZ3 Q10 (Fiona & Lucy Race Velocity)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "May 2025, Paper 2, TZ3, Q10",
+      "subtopics": [
+        "limits at infinity",
+        "horizontal asymptote",
+        "kinematics",
+        "velocity and acceleration",
+        "definite integration"
+      ],
+      "context": "Two athletes, Fiona and Lucy, compete in a $200$ metres race along a straight track.\n\nFiona's velocity, in $\\text{m s}^{-1}$, during the race can be modelled by\n$$v(t) = \\frac{8.14t}{\\sqrt{t^2 + 0.2}}, \\quad t \\ge 0$$\nwhere time, $t$, is measured in seconds from when the race starts.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $v(1)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 1$ into $v(t)$",
+              "explanation": "Evaluate Fiona's velocity function at $t = 1$ using a GDC and round to 3 significant figures.",
+              "math": "v(1) = \\frac{8.14(1)}{\\sqrt{1^2 + 0.2}} = \\frac{8.14}{\\sqrt{1.2}} = 7.43076\\ldots \\approx 7.43\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$7.43076\\ldots$",
+            "A1 $v(1) = 7.43\\text{ (m s}^{-1}\\text{)}$"
+          ],
+          "examinerNotes": "Always write down the full unrounded display briefly before rounding to 3 s.f. (Paper 2)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the time when Fiona's velocity is $5\\text{ m s}^{-1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the equation",
+              "explanation": "Equate Fiona's velocity model $v(t)$ to $5$.",
+              "math": "\\frac{8.14t}{\\sqrt{t^2 + 0.2}} = 5",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $t \\ge 0$",
+              "explanation": "Solve graphically/numerically on your GDC (or square both sides: $8.14^2 t^2 = 25(t^2 + 0.2) \\implies t = \\sqrt{\\frac{5}{8.14^2 - 25}}$).",
+              "math": "t = 0.348114\\ldots \\approx 0.348\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) equating $v(t)$ and $5$",
+            "$0.348114\\ldots$",
+            "A1 $0.348\\text{ (seconds)}$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the time when Fiona's acceleration is $4\\text{ m s}^{-2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate acceleration to the derivative of velocity",
+              "explanation": "From the IB Math AA HL Formula Booklet (kinematics, SL 5.11), acceleration is the rate of change of velocity: $a(t) = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = v'(t)$. Set $v'(t) = 4$.",
+              "math": "a(t) = v'(t) = 4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate or solve using GDC",
+              "explanation": "Applying the quotient and chain rules gives $v'(t) = \\frac{8.14(0.2)}{(t^2 + 0.2)^{3/2}}$. Using a GDC to solve $v'(t) = 4$ for $t \\ge 0$ (or solving $(t^2 + 0.2)^{3/2} = \\frac{1.628}{4}$ algebraically):",
+              "math": "t = 0.590930\\ldots \\approx 0.591\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognizing $a = v'(t)$",
+            "$0.590930\\ldots$",
+            "A1 $0.591\\text{ (seconds)}$"
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the limit of $v(t)$ as $t$ approaches infinity.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Consider large positive values of $t$",
+              "explanation": "Divide numerator and denominator by $t$ (valid since $t > 0$, so $t = \\sqrt{t^2}$), or inspect the horizontal asymptote of $v(t)$ on a GDC.",
+              "math": "v(t) = \\frac{8.14t}{\\sqrt{t^2 + 0.2}} = \\frac{8.14}{\\sqrt{1 + \\frac{0.2}{t^2}}}",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-1-limits-derivative/t5-1-q1-velocity-limit.svg",
+                  "alt": "Graph of Fiona's velocity v(t) approaching the horizontal asymptote v = 8.14 m/s",
+                  "caption": "As $t \\to \\infty$, $v(t) = \\frac{8.14t}{\\sqrt{t^2 + 0.2}}$ increases from $(0, 0)$ through $(1, 7.43)$ toward the horizontal asymptote $v = 8.14\\text{ m s}^{-1}$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "As $t \\to \\infty$, $\\frac{0.2}{t^2} \\to 0$, so $\\sqrt{1 + \\frac{0.2}{t^2}} \\to 1$.",
+              "math": "\\lim_{t \\to \\infty} v(t) = 8.14\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) considering large values of $t$",
+            "A1 $\\left(\\lim_{t \\to \\infty} v(t) =\\right) 8.14\\text{ (m s}^{-1}\\text{)}$"
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "State",
+          "prompt": "State a reason why the value in part (c)(i) is not valid in the context of this question.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Interpret the limit against the race domain",
+              "explanation": "A limit as $t \\to \\infty$ describes behaviour over arbitrarily large times, which falls outside the physical duration of a $200\\text{ m}$ race.",
+              "math": "0 \\le t \\le t_f \\quad (\\text{finite race duration})",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 EITHER: the race lasts a finite time (e.g. it ends after Fiona crosses the line) OR: the graph approaches the limiting value but Fiona will never attain that speed OR: Fiona cannot maintain that speed for a long period of time.",
+            "Note: Award R1 for a valid reason that does not contradict their answer to part (c)(i)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "Lucy's velocity, in $\\text{m s}^{-1}$, during the race can be modelled by\n$$w(t) = \\frac{8t}{\\sqrt{t^2 + 0.3}}, \\quad t \\ge 0.$$\nFiona completes the $200\\text{ m}$ race and crosses the finishing line in front of Lucy.",
+          "prompt": "Find the distance Lucy is from the finishing line when Fiona completes the $200$ metres.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Express distance travelled as a definite integral",
+              "explanation": "From the IB Math AA HL Formula Booklet (SL 5.11 kinematics), distance travelled from $t = 0$ to $t$ is $\\int_0^t |v(u)|\\,\\mathrm{d}u$. Since both $v(t) \\ge 0$ and $w(t) \\ge 0$ for $t \\ge 0$, Fiona's finishing time $t_f$ satisfies $\\int_0^{t_f} v(t)\\,\\mathrm{d}t = 200$.",
+              "math": "\\int_0^{t_f} \\frac{8.14t}{\\sqrt{t^2 + 0.2}}\\,\\mathrm{d}t = 200",
+              "markTag": "M1M1"
+            },
+            {
+              "label": "Find Fiona's finishing time $t_f$",
+              "explanation": "Integrating using substitution $u = t^2 + 0.2$ gives $s_F(t) = 8.14\\sqrt{t^2 + 0.2} - 8.14\\sqrt{0.2} = 8.14\\sqrt{t^2 + 0.2} - 3.64031\\ldots$. Setting $s_F(t_f) = 200$ (or solving the integral directly on a GDC):",
+              "math": "t_f = 25.01324\\ldots\\text{ s}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find Lucy's distance at time $t_f$",
+              "explanation": "Integrate Lucy's velocity $w(t)$ from $t = 0$ to $t = t_f = 25.01324\\ldots$ using a GDC (or exact antiderivative $8\\sqrt{t^2 + 0.3} - 8\\sqrt{0.3}$).",
+              "math": "\\int_0^{25.01324\\ldots} w(t)\\,\\mathrm{d}t = 195.77211\\ldots\\text{ m}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Subtract from $200\\text{ m}$",
+              "explanation": "Find how far behind the finishing line Lucy is when Fiona crosses it.",
+              "math": "200 - 195.77211\\ldots = 4.22788\\ldots \\approx 4.23\\text{ m}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognizing distance travelled by either athlete in the first $t$ seconds is $\\int_0^t v(t)\\,\\mathrm{d}t$ or $\\int_0^t w(t)\\,\\mathrm{d}t$ (or attempting to integrate $v(t)$ to $s(t) = 8.14\\sqrt{t^2 + 0.2} - 3.64031\\ldots$)",
+            "(M1) equating distance travelled by Fiona to $200\\text{ m}$: $\\int_0^{t_f} v(t)\\,\\mathrm{d}t = 200$",
+            "(A1) $t_f = 25.0132\\ldots$ (accept $25$)",
+            "(M1) recognition that a definite integral of $w(t)$ with $0$ and their $t_f$ is required: $195.772\\ldots$",
+            "(M1) distance from finishing line $= 200 - \\text{their Lucy's distance}$",
+            "A1 $4.23\\text{ (m)}$"
+          ],
+          "examinerNotes": "Keep full GDC precision for $t_f = 25.01324\\ldots$ when computing Lucy's distance; premature rounding to $25$ shifts the final answer."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.1-q2",
+      "label": "May 2025 P3 TZ1 Q2 (Curvature of Curves)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 32,
+      "source": "May 2025, Paper 3, TZ1, Q2",
+      "subtopics": [
+        "curvature",
+        "limits at infinity",
+        "optimization",
+        "higher derivatives",
+        "chain rule and quotient rule"
+      ],
+      "context": "Informally, the curvature of a curve can be thought of as the amount by which the curve deviates from being a straight line. In this question, you will investigate the curvature of a variety of functions.\n\nConsider any function $f$ that can be differentiated twice. The curvature, $k$, of any function $f$ is defined by\n$$k(x) = \\frac{|f''(x)|}{\\left(1 + (f'(x))^2\\right)^{\\frac{3}{2}}}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of linear functions $g(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+          "prompt": "Show that $k(x) = 0$ for this family of linear functions.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find first and second derivatives",
+              "explanation": "Differentiate $g(x) = mx + c$ twice with respect to $x$.",
+              "math": "g'(x) = m, \\qquad g''(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the curvature formula",
+              "explanation": "Substitute $g'(x) = m$ and $g''(x) = 0$ into $k(x)$, noting that the denominator $(1 + m^2)^{3/2} \\ge 1 > 0$ is strictly non-zero.",
+              "math": "k(x) = \\frac{|0|}{\\left(1 + m^2\\right)^{\\frac{3}{2}}} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = m$ OR $g''(x) = 0$ (seen anywhere). Note: Award A0 for $g''(x) = 0$ obtained from an incorrect $g'(x)$.",
+            "A1 $k(x) = \\frac{|0|}{(1 + m^2)^{3/2}}$ or $\\frac{0}{(1 + m^2)^{3/2}}$ (or stating numerator is zero and denominator is non-zero), leading to $k(x) = 0$ (AG)."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the family of quadratic functions $h(x) = ax^2 + bx + c$ for $x \\in \\mathbb{R}$, where $a \\in \\mathbb{R},\\; a \\ne 0$ and $b, c \\in \\mathbb{R}$. It is given that\n$$k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = -\\frac{12a|a|(2ax + b)}{\\left(1 + (2ax + b)^2\\right)^{\\frac{5}{2}}}.$$\nThe maximum value of $k(x)$ is denoted by $k_{\\max}$.",
+          "prompt": "By solving $k'(x) = 0$, find the value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator of $k'(x)$ to zero",
+              "explanation": "Since $a \\ne 0$ and the denominator $\\left(1 + (2ax + b)^2\\right)^{5/2} \\ge 1 > 0$, $k'(x) = 0$ holds if and only if $2ax + b = 0$.",
+              "math": "2ax + b = 0 \\implies x = -\\frac{b}{2a}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -\\frac{b}{2a}$. Note: Do not award A1 if $a = 0$ is included as a solution."
+          ],
+          "examinerNotes": "Geometrically, the maximum curvature of any parabola occurs at its vertex $x = -\\frac{b}{2a}$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "context": "For the quadratic family $h(x) = ax^2 + bx + c$ ($a \\ne 0$), $k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}}$, and the maximum value $k_{\\max}$ occurs at $x = -\\frac{b}{2a}$.",
+          "prompt": "Determine an expression for $k_{\\max}$, in terms of $a$ only.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = -\\frac{b}{2a}$ into $k(x)$",
+              "explanation": "Notice that $2a\\left(-\\frac{b}{2a}\\right) + b = -b + b = 0$.",
+              "math": "k\\left(-\\frac{b}{2a}\\right) = \\frac{2|a|}{\\left(1 + \\left(2a\\left(-\\frac{b}{2a}\\right) + b\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify while retaining the modulus",
+              "explanation": "The denominator simplifies to $(1 + 0)^{\\frac{3}{2}} = 1$, leaving $2|a|$.",
+              "math": "k_{\\max} = \\frac{2|a|}{1^{\\frac{3}{2}}} = 2|a|",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their value of $x$ into $k(x)$",
+            "A1 $2|a|$. Note: Award (M1)A0 if the modulus sign is not considered."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "context": "For the quadratic family $h(x) = ax^2 + bx + c$ ($a \\ne 0$), $k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}}$.",
+          "prompt": "State the value of $\\lim_{x \\to \\infty} k(x)$ and explain briefly the significance of this result.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the limit as $x \\to \\infty$",
+              "explanation": "Since $a \\ne 0$, as $x \\to \\infty$, $(2ax + b)^2 \\to \\infty$, so the denominator grows without bound while the numerator $2|a|$ stays constant.",
+              "math": "\\lim_{x \\to \\infty} k(x) = \\lim_{x \\to \\infty} \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}} = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Interpret the geometric significance",
+              "explanation": "Zero curvature corresponds to a straight line (from part (a)). Therefore, far from its vertex, a parabola flattens out relative to its slope.",
+              "math": "k(x) \\to 0 \\implies \\text{close to being a straight line for large positive } x",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{x \\to \\infty} k(x) = 0$ (or 'the curvature of a quadratic approaches zero as $x \\to \\infty$')",
+            "R1 for large positive values of $x$, quadratic functions are close to being straight (accept 'behaves like a linear function')."
+          ]
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "State",
+          "prompt": "Consider the quadratic functions\n$$p(x) = -2x^2 + 2x - 10, \\quad x \\in \\mathbb{R}$$\n$$q(x) = 2x^2 + 5x + 25, \\quad x \\in \\mathbb{R}.$$\nState which one of the following statements is true and justify your answer.\n\n**A.** $k_{\\max}$ of $p > k_{\\max}$ of $q$\n**B.** $k_{\\max}$ of $p < k_{\\max}$ of $q$\n**C.** $k_{\\max}$ of $p = k_{\\max}$ of $q$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare $k_{\\max} = 2|a|$ for $p$ and $q$",
+              "explanation": "For $p$, $a = -2$; for $q$, $a = 2$. Both have $|a| = 2$.",
+              "math": "k_{\\max}(p) = 2|-2| = 4, \\qquad k_{\\max}(q) = 2|2| = 4",
+              "markTag": "R1"
+            },
+            {
+              "label": "Select the true statement",
+              "explanation": "The two maximum curvatures are equal, so statement **C** is true.",
+              "math": "\\mathbf{C}:\\; k_{\\max}\\text{ of } p = k_{\\max}\\text{ of } q",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 **C** ($k_{\\max}$ of $p = k_{\\max}$ of $q$)",
+            "R1 $k_{\\max}$ of $p$ is $2|-2| = 4$ and $k_{\\max}$ of $q$ is $2|2| = 4$ (accept '$k_{\\max} = 2|a|$ and both quadratics have $|a| = 2$'). Do not award A1R0."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "context": "Consider the function $v(x) = \\ln x$, where $x \\in \\mathbb{R},\\; x > 0$. It is given that\n$$k(x) = \\frac{x}{\\left(1 + x^2\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{1 - 2x^2}{\\left(1 + x^2\\right)^{\\frac{5}{2}}}.$$",
+          "prompt": "Determine the exact value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $k'(x) = 0$ and solve for $x^2$",
+              "explanation": "Since $(1 + x^2)^{5/2} > 0$ for all $x \\in \\mathbb{R}$, set the numerator equal to zero.",
+              "math": "1 - 2x^2 = 0 \\implies x^2 = \\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the domain $x > 0$",
+              "explanation": "Reject the negative root because $v(x) = \\ln x$ is only defined for $x > 0$.",
+              "math": "x = \\frac{1}{\\sqrt{2}} \\left(= \\frac{\\sqrt{2}}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $x$: $x^2 = \\frac{1}{2}$",
+            "A1 $x = \\frac{1}{\\sqrt{2}}$. Note: Award A0 for $x = \\pm\\frac{1}{\\sqrt{2}}$ or decimal $x = 0.707$."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "context": "For $v(x) = \\ln x$ ($x > 0$), $k(x) = \\frac{x}{\\left(1 + x^2\\right)^{\\frac{3}{2}}}$ and $k_{\\max}$ occurs at $x = \\frac{1}{\\sqrt{2}}$.",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute the exact $x$-value into $k(x)$",
+              "explanation": "Substitute $x = \\frac{1}{\\sqrt{2}}$ into the expression for $k(x)$.",
+              "math": "k\\left(\\frac{1}{\\sqrt{2}}\\right) = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the denominator",
+              "explanation": "Compute $1 + \\frac{1}{2} = \\frac{3}{2}$ and raise it to the power $\\frac{3}{2}$.",
+              "math": "\\left(\\frac{3}{2}\\right)^{\\frac{3}{2}} = \\frac{3\\sqrt{3}}{2\\sqrt{2}} \\left(= \\sqrt{\\frac{27}{8}}\\right)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Simplify and rationalize the denominator",
+              "explanation": "Multiply by the reciprocal of the denominator; $\\sqrt{2}$ cancels cleanly.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their exact value of $x$ into $k(x)$ (max M1 if decimal is used)",
+            "(A1) denominator simplifies to $\\left(\\frac{3}{2}\\right)^{3/2}$",
+            "A1 $= \\frac{3\\sqrt{3}}{2\\sqrt{2}}$ (or equivalent surd e.g. $\\sqrt{\\frac{27}{8}}$)",
+            "A1 $= \\frac{2}{3\\sqrt{3}}$ (or equivalent e.g. $\\frac{\\sqrt{12}}{9}$), leading to $k_{\\max} = \\frac{2\\sqrt{3}}{9}$ (AG)."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the function $w(x) = \\mathrm{e}^x$, where $x \\in \\mathbb{R}$. It is given that\n$$k(x) = \\frac{\\mathrm{e}^x}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{\\mathrm{e}^x\\left(1 - 2\\mathrm{e}^{2x}\\right)}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{5}{2}}}.$$",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Solve $k'(x) = 0$ for $\\mathrm{e}^{2x}$ and $\\mathrm{e}^x$",
+              "explanation": "Since $\\mathrm{e}^x > 0$ and $(1 + \\mathrm{e}^{2x})^{5/2} > 0$ for all $x \\in \\mathbb{R}$, set $1 - 2\\mathrm{e}^{2x} = 0$.",
+              "math": "\\mathrm{e}^{2x} = \\frac{1}{2} \\implies \\mathrm{e}^x = \\frac{1}{\\sqrt{2}} \\quad \\left(x = -\\frac{1}{2}\\ln 2\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute into $k(x)$",
+              "explanation": "Substitute $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$ and $\\mathrm{e}^{2x} = \\frac{1}{2}$ directly into $k(x)$.",
+              "math": "k_{\\max} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\frac{1}{2}\\right)^{\\frac{3}{2}}} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(\\frac{3}{2}\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify to exact surd form",
+              "explanation": "As in part (c)(ii), evaluate $\\left(\\frac{3}{2}\\right)^{3/2} = \\frac{3\\sqrt{3}}{2\\sqrt{2}}$ and rationalize.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $\\mathrm{e}^{2x}$ (or $x$)",
+            "A1 $\\mathrm{e}^{2x} = \\frac{1}{2}$ (and $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$) OR $x = \\frac{1}{2}\\ln\\frac{1}{2} = -\\frac{1}{2}\\ln 2$",
+            "(M1) substitutes their exact values into $k(x)$",
+            "A1 $k_{\\max} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(\\frac{3}{2}\\right)^{3/2}}$",
+            "A1 $\\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} \\implies k_{\\max} = \\frac{2\\sqrt{3}}{9}$ (AG)."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Suggest",
+          "context": "Both $v(x) = \\ln x$ ($x > 0$) and $w(x) = \\mathrm{e}^x$ ($x \\in \\mathbb{R}$) have the same maximum curvature $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "prompt": "Suggest a reason why $v$ and $w$ have the same $k_{\\max}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Relate the graphs of $v(x)$ and $w(x)$",
+              "explanation": "$v(x) = \\ln x$ and $w(x) = \\mathrm{e}^x$ are inverse functions of each other, so their graphs are reflections of each other in the line $y = x$. Reflections preserve shape and therefore curvature.",
+              "math": "w = v^{-1} \\implies \\text{congruent graphs (reflections in } y = x\\text{)}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 EITHER: $w$ and $v$ are inverse functions of each other (and so are equally 'curved') OR: the graphs of $w$ and $v$ are reflections of each other in the line $y = x$ OR: $w$ and $v$ have the same shape."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider a family of curves $y = \\sqrt{r^2 - x^2}$, where $-r < x < r$, $y > 0$, and $r$ is a positive constant.",
+          "prompt": "Show that $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ using the chain rule",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 5), apply the chain rule $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u}\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ with $u = r^2 - x^2$ and $y = u^{1/2}$ (so $\\sqrt{r^2 - x^2} = y$).",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(-2x)(r^2 - x^2)^{-\\frac{1}{2}} = -\\frac{x}{\\sqrt{r^2 - x^2}} = -\\frac{x}{y}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate again using the quotient rule",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 5), apply the quotient rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{u}{v}\\right) = \\frac{vu' - uv'}{v^2}$ to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ (with $u = -x$, $v = y$).",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{y(-1) - (-x)\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2} = \\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and combine",
+              "explanation": "Replace $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and put the numerator over a common denominator $y$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{-y + x\\left(-\\frac{x}{y}\\right)}{y^2} = \\frac{-y^2 - x^2}{y^3} = -\\frac{x^2 + y^2}{y^3}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Use $x^2 + y^2 = r^2$",
+              "explanation": "Since $y = \\sqrt{r^2 - x^2}$, squaring gives $y^2 = r^2 - x^2 \\implies x^2 + y^2 = r^2$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempts to use the chain rule (or implicit differentiation on $y^2 = r^2 - x^2$) to find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{\\sqrt{r^2 - x^2}} = -\\frac{x}{y}$",
+            "(M1) attempts to use the quotient or product rule to find $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$",
+            "A1 $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}$ (or equivalent unsimplified in $x$ and $r$)",
+            "A1 correct substitution of $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$",
+            "A1 $= \\frac{-y^2 - x^2}{y^3}$, leading to $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$ (AG)."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "context": "For the semicircle $y = \\sqrt{r^2 - x^2}$ ($-r < x < r$, $y > 0$, $r > 0$), we have $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$.",
+          "prompt": "Hence, show that the curvature, $k$, is constant for this family of curves.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute into the curvature definition",
+              "explanation": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$ into $k = \\frac{|y''|}{(1 + (y')^2)^{3/2}}$.",
+              "math": "k = \\frac{\\left|-\\frac{r^2}{y^3}\\right|}{\\left(1 + \\left(-\\frac{x}{y}\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the absolute value in the numerator",
+              "explanation": "Since $r > 0$ and $y > 0$, $\\frac{r^2}{y^3} > 0$, so dropping the negative sign removes the absolute value bars.",
+              "math": "\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify the denominator using $x^2 + y^2 = r^2$",
+              "explanation": "Combine the terms inside the parentheses over $y^2$, then substitute $x^2 + y^2 = r^2$ (taking positive roots since $r > 0, y > 0$).",
+              "math": "\\left(1 + \\frac{x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{y^2 + x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{r^2}{y^2}\\right)^{\\frac{3}{2}} = \\frac{r^3}{y^3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide numerator by denominator",
+              "explanation": "The $y^3$ terms cancel, leaving $\\frac{1}{r}$, which is independent of $x$ and $y$.",
+              "math": "k = \\frac{\\frac{r^2}{y^3}}{\\frac{r^3}{y^3}} = \\frac{1}{r} \\quad (\\text{a constant})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and the given $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$ into $k(x)$",
+            "A1 numerator: recognizes $\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}$ (max 4/5 if omitted)",
+            "M1 denominator: attempts to express $1 + \\left(-\\frac{x}{y}\\right)^2$ as $\\frac{y^2 + x^2}{y^2}$",
+            "A1 denominator is $\\left(\\frac{r^2}{y^2}\\right)^{3/2} = \\frac{r^3}{y^3}$",
+            "A1 shows $k = \\frac{1}{r}$, which is a constant (AG)."
+          ],
+          "examinerNotes": "Because $r$ is constant, a circle of radius $r$ has constant curvature $k = \\frac{1}{r}$ everywhere — the larger the circle, the gentler the curve."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.1-q3",
+      "label": "May 2026 P1 TZA Q12 (Rabbit Infection DE & Limit)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2026, Paper 1, TZA, Q12",
+      "subtopics": [
+        "partial fractions",
+        "separable differential equations",
+        "logistic growth",
+        "limits at infinity",
+        "logarithmic integration"
+      ],
+      "context": "Rowan is investigating the spread of an infection through a population of rabbits.\n\nHe models $N$, the number (in thousands) of infected rabbits in the population, at time $t$ days. Rowan models the spread of the infection by the differential equation\n$$\\frac{\\mathrm{d}N}{\\mathrm{d}t} = k\\left(-3 + 4N - N^2\\right), \\quad \\text{where } t \\ge 0 \\text{ and } k \\in \\mathbb{R}^+.$$\nInitially, $1500$ rabbits are infected.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Express",
+          "prompt": "Express $\\frac{1}{-3 + 4x - x^2}$ in the form $\\frac{A}{x - 1} + \\frac{B}{3 - x}$, where $A, B \\in \\mathbb{R}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Factorize the quadratic denominator",
+              "explanation": "Check the product of the two given linear denominators: $(x - 1)(3 - x) = 3x - x^2 - 3 + x = -3 + 4x - x^2$.",
+              "math": "\\frac{1}{(x - 1)(3 - x)} \\equiv \\frac{A}{x - 1} + \\frac{B}{3 - x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Clear denominators and find $A$ and $B$",
+              "explanation": "Multiply both sides by $(x - 1)(3 - x)$ to obtain the identity $1 \\equiv A(3 - x) + B(x - 1)$. Substitute $x = 1$ and $x = 3$:",
+              "math": "x = 1:\\; 1 = 2A \\implies A = \\frac{1}{2}; \\qquad x = 3:\\; 1 = 2B \\implies B = \\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the partial fraction decomposition",
+              "explanation": "Substitute $A = \\frac{1}{2}$ and $B = \\frac{1}{2}$ back into the required form.",
+              "math": "\\frac{1}{-3 + 4x - x^2} = \\frac{1}{2(x - 1)} + \\frac{1}{2(3 - x)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Factorize $-3 + 4x - x^2 = (x - 1)(3 - x)$, set $1 = A(3 - x) + B(x - 1)$, solve to get $A = \\frac{1}{2},\\; B = \\frac{1}{2}$, and write $\\frac{1}{2(x - 1)} + \\frac{1}{2(3 - x)}$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln p$, where $p \\in \\mathbb{R}^+$ is a constant to be determined.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Separate the variables",
+              "explanation": "Divide both sides of the differential equation by $(-3 + 4N - N^2)$ and integrate with respect to $t$.",
+              "math": "\\int \\frac{1}{-3 + 4N - N^2}\\,\\mathrm{d}N = \\int k\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute the partial fractions from (a)",
+              "explanation": "Replace $x$ with $N$ using $\\frac{1}{-3 + 4N - N^2} = \\frac{1}{2(N - 1)} + \\frac{1}{2(3 - N)}$.",
+              "math": "\\frac{1}{2}\\int \\left(\\frac{1}{N - 1} + \\frac{1}{3 - N}\\right)\\mathrm{d}N = \\int k\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate both sides",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 5), $\\int \\frac{1}{u}\\,\\mathrm{d}u = \\ln|u| + C$. For $\\int \\frac{1}{3 - N}\\,\\mathrm{d}N$, the derivative of $3 - N$ is $-1$, introducing a minus sign.",
+              "math": "\\frac{1}{2}\\ln|N - 1| - \\frac{1}{2}\\ln|3 - N| = kt + C",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Combine logarithms and justify dropping absolute values",
+              "explanation": "Since initially $1500$ rabbits are infected, $N(0) = 1.5 \\in (1, 3)$. For $1 < N < 3$, $\\frac{\\mathrm{d}N}{\\mathrm{d}t} = k(N - 1)(3 - N) > 0$, so $N$ increases toward the equilibrium $N = 3$ while staying strictly in $(1, 3)$. Hence $N - 1 > 0$ and $3 - N > 0$. Multiply by $2$ and apply $\\ln a - \\ln b = \\ln\\frac{a}{b}$.",
+              "math": "\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt + 2C",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the initial condition $t = 0,\\; N = 1.5$",
+              "explanation": "Note that $N$ is in thousands, so $1500$ rabbits corresponds to $N = 1.5 = \\frac{3}{2}$.",
+              "math": "2C = \\ln\\left(\\frac{1.5 - 1}{3 - 1.5}\\right) = \\ln\\left(\\frac{0.5}{1.5}\\right) = \\ln\\left(\\frac{1}{3}\\right) = -\\ln 3 \\implies \\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln 3 \\quad (p = 3)",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Separate variables, apply partial fractions with $x = N$, integrate to $\\frac{1}{2}\\ln|N - 1| - \\frac{1}{2}\\ln|3 - N| = kt + C$ (watch the minus sign on $\\int\\frac{\\mathrm{d}N}{3-N}$), multiply by $2$, combine logs, justify $1 < N < 3$, substitute $t = 0, N = 1.5$ to obtain $2C = -\\ln 3$, giving $\\ln\\left(\\frac{N-1}{3-N}\\right) = 2kt - \\ln 3$ with $p = 3$."
+          ],
+          "examinerNotes": "Two classic traps here: (1) forgetting the negative sign when integrating $\\frac{1}{3 - N}$; (2) substituting $N = 1500$ instead of $N = 1.5$ (thousands)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $N$ in the form $N = \\frac{a + b\\mathrm{e}^{-2kt}}{1 + c\\mathrm{e}^{-2kt}}$, where $a, b, c \\in \\mathbb{Z}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Exponentiate both sides of part (b)",
+              "explanation": "Take the exponential of both sides of $\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln 3$ and simplify $\\mathrm{e}^{-\\ln 3} = \\frac{1}{3}$.",
+              "math": "\\frac{N - 1}{3 - N} = \\mathrm{e}^{2kt - \\ln 3} = \\frac{1}{3}\\mathrm{e}^{2kt}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Rearrange to isolate $N$",
+              "explanation": "Cross-multiply and collect all terms containing $N$ on the left-hand side.",
+              "math": "3(N - 1) = (3 - N)\\mathrm{e}^{2kt} \\implies N\\left(3 + \\mathrm{e}^{2kt}\\right) = 3 + 3\\mathrm{e}^{2kt}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rewrite in terms of $\\mathrm{e}^{-2kt}$",
+              "explanation": "Divide both numerator and denominator by $\\mathrm{e}^{2kt}$ (equivalently multiply by $\\mathrm{e}^{-2kt}$) so the denominator begins with $1$.",
+              "math": "N = \\frac{3 + 3\\mathrm{e}^{2kt}}{3 + \\mathrm{e}^{2kt}} = \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Exponentiate to $\\frac{N - 1}{3 - N} = \\frac{1}{3}\\mathrm{e}^{2kt}$, rearrange to $N = \\frac{3 + 3\\mathrm{e}^{2kt}}{3 + \\mathrm{e}^{2kt}}$, divide top and bottom by $\\mathrm{e}^{2kt}$ to get $N = \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}}$ ($a = 3,\\; b = 3,\\; c = 3$)."
+          ],
+          "examinerNotes": "Quick sanity check: at $t = 0$, $N(0) = \\frac{3 + 3}{1 + 3} = \\frac{6}{4} = 1.5$ thousand $= 1500$ rabbits."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "According to Rowan's model, the number of infected rabbits approaches a limit, $L$, over the long term.",
+          "prompt": "Find the value of $L$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Take the limit of $N$ as $t \\to \\infty$",
+              "explanation": "Since $k \\in \\mathbb{R}^+$, we have $-2kt \\to -\\infty$ as $t \\to \\infty$, and therefore $\\mathrm{e}^{-2kt} \\to 0$.",
+              "math": "\\lim_{t \\to \\infty} N = \\lim_{t \\to \\infty} \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}} = \\frac{3 + 0}{1 + 0} = 3",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-1-limits-derivative/t5-1-q3-rabbit-logistic.svg",
+                  "alt": "Logistic curve of infected rabbits N(kt) rising from 1.5 thousand toward the horizontal asymptote N = 3 thousand",
+                  "caption": "As $t \\to \\infty$, $N = \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}}$ increases from $(0, 1.5)$ through its inflection point $(N = 2)$ and approaches the asymptote $N = 3$ thousand ($L = 3000$ rabbits)."
+                }
+              ]
+            },
+            {
+              "label": "Convert from thousands to number of rabbits",
+              "explanation": "Because $N$ models the number of infected rabbits **in thousands**, multiply the limiting value of $N$ by $1000$.",
+              "math": "L = 3 \\times 1000 = 3000",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). As $t \\to \\infty$, $\\mathrm{e}^{-2kt} \\to 0$ (since $k > 0$), so $N \\to 3$. Since $N$ is in thousands, the limiting number of infected rabbits is $L = 3000$."
+          ],
+          "examinerNotes": "Always check the units of the model: $N \\to 3$ means $3$ **thousand** infected rabbits, so $L = 3000$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.1-ex1",
+      "label": "Extra Practice 1 (Evaluating Limits Algebraically)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.1 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "limits",
+        "factorising",
+        "limits at infinity",
+        "rational functions"
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Factorize and cancel the common factor",
+              "explanation": "Direct substitution gives $\\frac{0}{0}$. Factorize the difference of two squares and cancel $(x - 2)$, valid for $x \\ne 2$ (which is what the limit considers).",
+              "math": "\\frac{x^2 - 4}{x - 2} = \\frac{(x - 2)(x + 2)}{x - 2} = x + 2 \\quad (x \\ne 2)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "Substitute $x = 2$ into the simplified expression.",
+              "math": "\\lim_{x \\to 2} (x + 2) = 2 + 2 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $\\lim_{x \\to 2} (x + 2)$",
+            "A1 $4$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to \\infty} \\frac{3x + 1}{x - 2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Divide numerator and denominator by the highest power of $x$",
+              "explanation": "Divide every term by $x$ (for $x \\ne 0$).",
+              "math": "\\frac{3x + 1}{x - 2} = \\frac{3 + \\frac{1}{x}}{1 - \\frac{2}{x}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit as $x \\to \\infty$",
+              "explanation": "As $x \\to \\infty$, both $\\frac{1}{x} \\to 0$ and $\\frac{2}{x} \\to 0$.",
+              "math": "\\lim_{x \\to \\infty} \\frac{3 + \\frac{1}{x}}{1 - \\frac{2}{x}} = \\frac{3 + 0}{1 - 0} = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) dividing through by $x$ (or identifying the horizontal asymptote)",
+            "A1 $3$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.1-ex2",
+      "label": "Extra Practice 2 (Gradient of a Chord and Limit)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.1 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "gradient of a chord",
+        "limit definition of derivative",
+        "rate of change"
+      ],
+      "context": "*(Calculator.)* Consider the function $f(x) = x^3$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the gradient of the chord from $x = 2$ to $x = 2.01$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the gradient formula between two points",
+              "explanation": "Compute the coordinates $(2, f(2)) = (2, 8)$ and $(2.01, f(2.01)) = (2.01, 2.01^3)$, then calculate $\\frac{\\Delta y}{\\Delta x}$.",
+              "math": "m = \\frac{f(2.01) - f(2)}{2.01 - 2} = \\frac{2.01^3 - 8}{0.01}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate using a calculator",
+              "explanation": "Since $2.01^3 = 8.120601$, subtract $8$ and divide by $0.01$.",
+              "math": "m = \\frac{8.120601 - 8}{0.01} = \\frac{0.120601}{0.01} = 12.0601",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $\\frac{2.01^3 - 8}{0.01}$",
+            "A1 $12.0601$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State the limit of the gradient of the chord as the second point approaches $x = 2$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify the limit as the derivative $f'(2)$",
+              "explanation": "As $h \\to 0$, $\\frac{(2+h)^3 - 8}{h} = \\frac{12h + 6h^2 + h^3}{h} = 12 + 6h + h^2 \\to 12$. Equivalently, using the power rule, $f'(x) = 3x^2$, so $f'(2) = 3(2)^2 = 12$.",
+              "math": "\\lim_{h \\to 0} \\frac{f(2 + h) - f(2)}{h} = f'(2) = 12",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-1-limits-derivative/t5-1-ex2-chord-tangent.svg",
+                  "alt": "Graph of f(x) = x^3 around P(2, 8) showing secant chords PQ and PQ' tilting toward the tangent line with gradient 12",
+                  "caption": "As the second point moves along $f(x) = x^3$ toward $P(2, 8)$ (e.g. $Q(2.5) \\to Q'(2.25) \\to x = 2.01$), the chord gradient approaches the tangent gradient $f'(2) = 12$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 the limit is $f'(2) = 12$."
+          ]
+        }
+      ]
+    }
+  ]
+}

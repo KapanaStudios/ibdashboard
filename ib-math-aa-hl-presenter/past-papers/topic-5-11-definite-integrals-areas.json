@@ -1,0 +1,1862 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.11",
+  "topicTitle": "Definite integrals and areas",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.11",
+  "questions": [
+    {
+      "id": "math-t5-5.11-q1",
+      "label": "May 2025 P1 TZ1 Q3 (Area Between Exponential Curves)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "May 2025, Paper 1, TZ1, Q3",
+      "subtopics": [
+        "definite integral",
+        "area between curves",
+        "exponential function",
+        "symmetry"
+      ],
+      "context": "No calculator is allowed for this question.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the area completely enclosed by the curves $y = \\mathrm{e}^x$, $y = -\\mathrm{e}^x$, and the lines $x = -1$ and $x = 1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify upper and lower curves and set up the area integral",
+              "explanation": "Using the area between curves formula $A = \\int_a^b (f(x) - g(x))\\,\\mathrm{d}x$, note that $\\mathrm{e}^x > 0 > -\\mathrm{e}^x$ for all $x \\in \\mathbb{R}$, so $y = \\mathrm{e}^x$ is the upper curve and $y = -\\mathrm{e}^x$ is the lower curve on $[-1, 1]$ (equivalently, by symmetry across the $x$-axis, double $\\int_{-1}^{1} \\mathrm{e}^x\\,\\mathrm{d}x$).",
+              "math": "A = \\int_{-1}^{1} \\bigl(\\mathrm{e}^x - (-\\mathrm{e}^x)\\bigr)\\,\\mathrm{d}x = 2\\int_{-1}^{1} \\mathrm{e}^x\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the antiderivative",
+              "explanation": "From the IB Formula Booklet, $\\int \\mathrm{e}^x\\,\\mathrm{d}x = \\mathrm{e}^x + C$.",
+              "math": "A = 2\\bigl[\\mathrm{e}^x\\bigr]_{-1}^{1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the limits and subtract",
+              "explanation": "Apply the Fundamental Theorem of Calculus $\\int_a^b g'(x)\\,\\mathrm{d}x = g(b) - g(a)$ at $x = 1$ and $x = -1$.",
+              "math": "A = 2(\\mathrm{e}^1 - \\mathrm{e}^{-1})",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the exact simplified area",
+              "explanation": "Leave the answer in exact form since no calculator is allowed.",
+              "math": "A = 2\\left(\\mathrm{e} - \\frac{1}{\\mathrm{e}}\\right) = 2\\mathrm{e} - \\frac{2}{\\mathrm{e}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to set up integral $\\int_{-1}^{1} (\\mathrm{e}^x - (-\\mathrm{e}^x))\\,\\mathrm{d}x$ or $2\\int_{-1}^{1} \\mathrm{e}^x\\,\\mathrm{d}x$",
+            "(A1) $2[\\mathrm{e}^x]_{-1}^{1}$ (or $[\\mathrm{e}^x]_{-1}^{1}$ and $[-\\mathrm{e}^x]_{-1}^{1}$ separately)",
+            "(M1) attempt to substitute correct limits $x = 1$ and $x = -1$ and subtract",
+            "A1 $2\\left(\\mathrm{e} - \\frac{1}{\\mathrm{e}}\\right)$ (accept $2\\mathrm{e} - \\frac{2}{\\mathrm{e}}$ or $2\\mathrm{e} - 2\\mathrm{e}^{-1}$)"
+          ],
+          "examinerNotes": "Watch the double negative: $\\mathrm{e}^x - (-\\mathrm{e}^x) = 2\\mathrm{e}^x$, not $0$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q2",
+      "label": "May 2025 P1 TZ2 Q10 (Exponentials, Logs & Rational Integration)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ2, Q10",
+      "subtopics": [
+        "inverse functions",
+        "transformations",
+        "logarithms",
+        "algebraic division",
+        "definite integral"
+      ],
+      "context": "No calculator is allowed for this question.\n\nThe function $f$ is defined by $f(x) = 4^x$, where $x \\in \\mathbb{R}$.\n\nThe function $g$ is defined by $g(x) = 1 + \\log_2 x$, where $x \\in \\mathbb{R}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $f^{-1}(8)$. Express your answer in the form $\\frac{p}{q}$ where $p, q \\in \\mathbb{Z}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up equation using the inverse definition",
+              "explanation": "If $f^{-1}(8) = x$, then $f(x) = 8$ (equivalently $f^{-1}(x) = \\log_4 x$ so $f^{-1}(8) = \\log_4 8$).",
+              "math": "4^x = 8",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rewrite both sides with the same base",
+              "explanation": "Express $4$ and $8$ as powers of $2$ (or apply change of base $\\log_4 8 = \\frac{\\log_2 8}{\\log_2 4}$).",
+              "math": "(2^2)^x = 2^3 \\implies 2^{2x} = 2^3 \\implies 2x = 3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $x$",
+              "explanation": "Divide by $2$ to obtain the fraction in lowest terms.",
+              "math": "f^{-1}(8) = \\frac{3}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $4^x = 8$ or $f^{-1}(x) = \\log_4 x$ or $f^{-1}(8) = \\log_4 8$",
+            "(M1) attempt to use indices with same base ($2^{2x} = 2^3$) or change of base of logs",
+            "A1 $f^{-1}(8) = \\frac{3}{2}$"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $g^{-1}(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$",
+              "explanation": "Start with $y = 1 + \\log_2 x$ and interchange $x$ and $y$.",
+              "math": "x = 1 + \\log_2 y",
+              "markTag": "M1"
+            },
+            {
+              "label": "Isolate $y$ using the definition of a logarithm",
+              "explanation": "Subtract $1$ and convert from logarithmic form $\\log_2 y = x - 1$ to exponential form.",
+              "math": "x - 1 = \\log_2 y \\implies g^{-1}(x) = 2^{x-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) interchanging $x$ and $y$ (seen anywhere)",
+            "A1 $g^{-1}(x) = 2^{x-1}$ (or equivalent)"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Describe",
+          "prompt": "Describe a sequence of transformations that transforms the graph of $y = g^{-1}(x)$ to the graph of $y = f(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $f(x)$ with base $2$",
+              "explanation": "Compare $g^{-1}(x) = 2^{x-1}$ with $f(x) = 4^x = 2^{2x}$.",
+              "math": "2^{x-1} \\longrightarrow 2^{x} \\longrightarrow 2^{2x}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State both transformations in the correct order",
+              "explanation": "Replacing $x$ by $x + 1$ shifts $1$ unit left, giving $2^x$; then replacing $x$ by $2x$ compresses horizontally by scale factor $\\frac{1}{2}$, giving $2^{2x} = 4^x$. (Alternatively: horizontal stretch scale factor $\\frac{1}{2}$ giving $2^{2x-1} = \\frac{1}{2} \\cdot 4^x$, followed by vertical stretch scale factor $2$ — in either order.)",
+              "math": "\\text{1. Translation } \\binom{-1}{0}, \\quad \\text{2. Horizontal stretch scale factor } \\frac{1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1: A1 one correct transformation, A1 both in correct order: horizontal translation/shift by $1$ unit to the left, followed by a horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (do not accept 'move').",
+            "Method 2: A1 horizontal stretch/dilation with scale factor $\\frac{1}{2}$; A1 vertical stretch/dilation with scale factor $2$ (order not important)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $(f \\circ g)(x) = 4x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form the composite function",
+              "explanation": "Substitute $g(x) = 1 + \\log_2 x$ into $f(x) = 4^x$.",
+              "math": "(f \\circ g)(x) = f(g(x)) = 4^{1 + \\log_2 x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply index laws and rewrite base $4$ as $2^2$",
+              "explanation": "Split the sum in the exponent and use $4 = 2^2$.",
+              "math": "4^{1 + \\log_2 x} = 4 \\times 4^{\\log_2 x} = 4 \\times 2^{2\\log_2 x} = 4 \\times 2^{\\log_2(x^2)}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify using $a^{\\log_a b} = b$",
+              "explanation": "Since $2^{\\log_2(x^2)} = x^2$ for $x > 0$, complete the proof.",
+              "math": "(f \\circ g)(x) = 4x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to find composite function $f(1 + \\log_2 x) = 4^{1+\\log_2 x}$",
+            "(A1) $4 \\times 4^{\\log_2 x}$ or $4 \\times 2^{2\\log_2 x}$ or $4^{\\log_2 2x}$ or $2^{2+2\\log_2 x}$",
+            "A1 $4 \\times 2^{\\log_2 x^2}$ (or $2^{\\log_2(2x)^2}$ or $4^{\\log_4(4x^2)}$) $\\implies 4x^2$ (AG)"
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Multiply $(2x - 1)$ by $\\frac{2x+1}{2x+1}$.",
+              "math": "2x - 1 + \\frac{1}{2x+1} = \\frac{(2x - 1)(2x + 1) + 1}{2x + 1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand using difference of two squares and simplify",
+              "explanation": "$(2x - 1)(2x + 1) = 4x^2 - 1$.",
+              "math": "\\frac{4x^2 - 1 + 1}{2x + 1} = \\frac{4x^2}{2x + 1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{(2x-1)(2x+1)+1}{2x+1}$",
+            "A1 $\\frac{4x^2-1+1}{2x+1} = \\frac{4x^2}{2x+1}$ (AG; accept working from RHS to LHS)"
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Hence or otherwise, find",
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1}$, $x \\neq -\\frac{1}{2}$. The following diagram shows part of the graph of $h$. Let $R$ be the region enclosed by the graph of $h$ and the $x$-axis, between the lines $x = 1$ and $x = 3$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q2-h-region.svg",
+              "alt": "Graph of h(x) = 4x^2/(2x+1) for x >= 0 showing the shaded region R enclosed between the curve, the x-axis, x = 1, and x = 3.",
+              "caption": "Graph of $h$ and shaded region $R$ (May 2025 P1 TZ2 Q10)."
+            }
+          ],
+          "prompt": "Hence or otherwise, find the area of $R$, giving your answer in the form $p + q\\ln r$, where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the definite integral using the rewritten form",
+              "explanation": "Since $h(x) > 0$ on $[1, 3]$, the area is $\\int_1^3 h(x)\\,\\mathrm{d}x$. Replace $h(x)$ using part (d)(i).",
+              "math": "A = \\int_1^3 \\left(2x - 1 + \\frac{1}{2x + 1}\\right)\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Recall $\\int \\frac{1}{ax+b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax+b| + C$. Here $2x+1 > 0$ on $[1, 3]$.",
+              "math": "A = \\left[x^2 - x + \\frac{1}{2}\\ln(2x + 1)\\right]_1^3",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Substitute limits $x = 3$ and $x = 1$",
+              "explanation": "Evaluate the antiderivative at the upper and lower limits and subtract.",
+              "math": "A = \\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify using laws of logarithms",
+              "explanation": "Combine $\\frac{1}{2}\\ln 7 - \\frac{1}{2}\\ln 3 = \\frac{1}{2}\\ln\\frac{7}{3}$.",
+              "math": "A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) enclosed area is $\\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\mathrm{d}x$, attempt to integrate (at least one correct term or $\\ln(2x+1)$ seen)",
+            "A1 for $x^2 - x$",
+            "A1 for $\\frac{1}{2}\\ln|2x+1|$ (accept $\\frac{1}{2}\\ln(2x+1)$)",
+            "(M1) substitute correct limits into their integrated expression and subtract: $(9-3+\\frac{1}{2}\\ln 7)-(1-1+\\frac{1}{2}\\ln 3)$",
+            "A1 $A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}$ (or equivalent in form $p + q\\ln r$ with $p,q,r\\in\\mathbb{Q}^+$)"
+          ],
+          "examinerNotes": "Don't forget the factor of $\\frac{1}{2}$ from the chain rule when integrating $\\frac{1}{2x+1}$. Also combine $\\ln 7 - \\ln 3$ into $\\ln\\frac{7}{3}$ to match the required form $p + q\\ln r$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q3",
+      "label": "May 2025 P2 TZ1 Q11 (Marathon Time PDF & Definite Integrals)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 2, TZ1, Q11",
+      "subtopics": [
+        "definite integral",
+        "probability density function",
+        "conditional probability",
+        "quartiles",
+        "linear transformation of random variable"
+      ],
+      "context": "In a marathon race, the random variable $T$ represents the time, in hours, taken for a runner to complete the race. No runner completes the race in less than $2.25$ hours, and no runner completes it in more than $7.5$ hours.\n\nThe probability density function for $T$ is modelled by $f$, defined by\n$$f(t) = \\begin{cases} \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right), & 2.25 \\le t < 4.5 \\\\ \\frac{4}{21}\\left(1 + \\cos\\left(\\frac{\\pi}{3}(t - 4.5)\\right)\\right), & 4.5 \\le t \\le 7.5 \\\\ 0, & \\text{otherwise.} \\end{cases}$$\nThe graph of $f$ has a maximum point at $t = 4.5$ as shown in the following diagram:",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q3-pdf.svg",
+          "alt": "Graph of the probability density function y = f(t) starting at t = 2.25, peaking at t = 4.5 just below y = 0.4, and ending at t = 7.5.",
+          "caption": "Probability density function $y = f(t)$ (May 2025 P2 TZ1 Q11)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\int_{2.25}^{4.5} f(t)\\,\\mathrm{d}t$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Use the first branch of $f(t)$ on $[2.25, 4.5]$ on your GDC (or analytically: $\\int_{2.25}^{4.5} \\cos\\left(\\frac{4\\pi}{9}(t-2.25)\\right)\\mathrm{d}t = \\left[\\frac{9}{4\\pi}\\sin\\left(\\frac{4\\pi}{9}(t-2.25)\\right)\\right]_{2.25}^{4.5} = 0$, leaving $\\frac{4}{21}(4.5 - 2.25) = \\frac{4}{21} \\cdot \\frac{9}{4} = \\frac{3}{7}$).",
+              "math": "\\int_{2.25}^{4.5} \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right)\\mathrm{d}t = \\frac{3}{7} \\approx 0.429",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{3}{7}$ ($= 0.428571\\dots = 0.429$)"
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the mode of $T$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read the maximum of the PDF",
+              "explanation": "The mode of a continuous random variable is the value of $t$ where $f(t)$ attains its maximum.",
+              "math": "\\text{mode} = 4.5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 mode of $T = 4.5$"
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine which is greater, the mode of $T$ or the median of $T$, justifying your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare the probability below the mode with $0.5$",
+              "explanation": "From part (a)(i), the area to the left of $t = 4.5$ is $\\frac{3}{7} \\approx 0.429 < 0.5$.",
+              "math": "\\mathrm{P}(T < 4.5) = \\frac{3}{7} < 0.5 \\implies \\mathrm{P}(T > 4.5) = \\frac{4}{7} > 0.5",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Since the median $m$ satisfies $\\mathrm{P}(T < m) = 0.5$, the median must lie to the right of $4.5$ (specifically $m \\approx 4.69$).",
+              "math": "\\text{median} > \\text{mode}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 the median is greater",
+            "R1 $\\mathrm{P}(T < 4.5) < 0.5$ or $\\mathrm{P}(T > 4.5) > 0.5$ or $\\mathrm{P}(T < 4.5) < \\mathrm{P}(T > 4.5)$ or median $= 4.69$ (accept reference to areas)"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The runners who finish the race in $3.5$ hours or less are considered to be fast runners.",
+          "prompt": "Find the probability that a runner chosen at random is a fast runner.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the integral from $2.25$ to $3.5$",
+              "explanation": "Since $f(t) = 0$ for $t < 2.25$, integrate the first branch over $[2.25, 3.5]$.",
+              "math": "\\mathrm{P}(T \\le 3.5) = \\int_{2.25}^{3.5} f(t)\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "Ensure your GDC is in **radians**.",
+              "math": "\\mathrm{P}(T \\le 3.5) = 0.103749\\dots \\approx 0.104",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition of the need to integrate $f$: $\\int_{2.25}^{3.5} f(t)\\,\\mathrm{d}t$",
+            "A1 $0.104$ ($0.103749\\dots$)"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The runners who finish the race in $3.5$ hours or less are considered to be fast runners.",
+          "prompt": "Find the probability that a fast runner chosen at random finishes the race in $3$ hours or less.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the conditional probability formula",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. Since $T \\le 3 \\subset T \\le 3.5$, the intersection is simply $T \\le 3$.",
+              "math": "\\mathrm{P}(T \\le 3 \\mid T \\le 3.5) = \\frac{\\mathrm{P}(T \\le 3)}{\\mathrm{P}(T \\le 3.5)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate $\\mathrm{P}(T \\le 3)$ on GDC",
+              "explanation": "Compute $\\int_{2.25}^{3} f(t)\\,\\mathrm{d}t$ using the first branch (in radians) and keep full accuracy from part (b).",
+              "math": "\\frac{0.0247152\\dots}{0.103749\\dots}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute the quotient to 3 significant figures",
+              "explanation": "Round the final answer to 3 significant figures.",
+              "math": "\\mathrm{P}(T \\le 3 \\mid T \\le 3.5) = 0.238220\\dots \\approx 0.238",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use conditional probability formula $\\frac{\\mathrm{P}(T \\le 3)}{\\mathrm{P}(T \\le 3.5)}$ (accept strict inequalities)",
+            "(A1) $\\frac{0.0247152\\dots}{0.103749\\dots}$",
+            "A1 $0.238$ ($0.238220\\dots$)"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the lower quartile of $T$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recognize that $Q_1 < 4.5$ and set up the CDF equation",
+              "explanation": "Because $\\mathrm{P}(T < 4.5) = \\frac{3}{7} \\approx 0.429 > 0.25$, the lower quartile $q$ lies on the first branch $[2.25, 4.5)$.",
+              "math": "\\int_{2.25}^{q} \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right)\\mathrm{d}t = 0.25",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate and solve for $q$ using GDC",
+              "explanation": "Antiderivative gives $\\frac{4}{21}\\left[t - \\frac{9}{4\\pi}\\sin\\left(\\frac{4\\pi}{9}(t - 2.25)\\right)\\right]_{2.25}^{q} = 0.25$. Solve numerically on GDC.",
+              "math": "q = 4.01290\\dots \\approx 4.01",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that lower quartile $q$ satisfies $\\int_{2.25}^{q} f(t)\\,\\mathrm{d}t = 0.25$",
+            "(A1) $\\int_{2.25}^{q} \\frac{4}{21}\\left(1 - \\cos\\left(\\frac{4\\pi}{9}(t-2.25)\\right)\\right)\\mathrm{d}t = 0.25$ (condone missing $\\mathrm{d}t$)",
+            "A1 $q = 4.01$ ($4.01290\\dots$)"
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Determine",
+          "context": "Each runner's time is converted to a score which is calculated as $a - bt$, where $t$ represents their time in hours, and $a, b > 0$. Consider the random variable $P$ which represents the score of a runner. It is given that $\\mathrm{E}(P) = 100$ and the maximum possible score is $150$.",
+          "prompt": "Use $\\mathrm{E}(T) = 4.723$ to determine the value of $a$ and the value of $b$, giving your answers to the nearest integer.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply linearity of expectation",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{E}(aX + b) = a\\mathrm{E}(X) + b$. Here $P = a - bT$.",
+              "math": "\\mathrm{E}(P) = a - b\\mathrm{E}(T) \\implies a - 4.723b = 100",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use the maximum possible score",
+              "explanation": "Since $b > 0$, the maximum score occurs at the minimum possible time $t = 2.25$.",
+              "math": "a - 2.25b = 150",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the simultaneous equations and round",
+              "explanation": "Subtract the first equation from the second: $2.473b = 50$.",
+              "math": "b = \\frac{50}{2.473} = 20.2183\\dots \\approx 20, \\qquad a = 150 + 2.25(20.2183\\dots) = 195.491\\dots \\approx 195",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use $\\mathrm{E}(P) = \\mathrm{E}(a - bT) = a - b\\mathrm{E}(T)$",
+            "(A1) $a - 4.723b = 100$",
+            "(M1) recognition that maximum score is achieved at fastest time $t = 2.25$",
+            "(A1) $a - 2.25b = 150$",
+            "A1 $a = 195$, $b = 20$ (must be rounded to nearest integer)"
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "Each runner's time is converted to a score $P = a - bT$, where $a$ and $b$ are the constants found in part (e).",
+          "prompt": "Given also that $\\mathrm{Var}(T) = 0.906$, find $\\mathrm{Var}(P)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply variance scaling rule",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{Var}(aX + b) = a^2\\mathrm{Var}(X)$. Adding $a$ does not affect variance, and multiplying by $-b$ scales variance by $(-b)^2 = b^2$.",
+              "math": "\\mathrm{Var}(P) = \\mathrm{Var}(a - bT) = b^2\\mathrm{Var}(T)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute unrounded $b$ and evaluate",
+              "explanation": "Use $b = 20.218358\\dots$ (or accept any value rounding to $[362, 370]$ inclusive for rounded $b = 20$).",
+              "math": "\\mathrm{Var}(P) = (20.218358\\dots)^2 (0.906) = 370.356\\dots \\approx 370",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use $\\mathrm{Var}(P) = \\mathrm{Var}(a - bT) = b^2\\mathrm{Var}(T)$",
+            "A1 $\\mathrm{Var}(P) = 370$ (accept any answer rounding to a value in $[362, 370]$ inclusive if using less accurate $b$)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q4",
+      "label": "May 2025 P2 TZ1 Q12 (Geometric Series, Inverse Function & Area)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "May 2025, Paper 2, TZ1, Q12",
+      "subtopics": [
+        "even function",
+        "geometric series",
+        "inverse function",
+        "area between curves",
+        "definite integral"
+      ],
+      "context": "Consider the family of functions $f_n$ defined by $f_n(x) = \\sum_{r=0}^{n} (-2x^2)^r$, where $x \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_n$ is an even function for all values of $n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $-x$ into $f_n$",
+              "explanation": "A function is even if $f_n(-x) = f_n(x)$ for all $x$ in its domain.",
+              "math": "f_n(-x) = \\sum_{r=0}^{n} \\bigl(-2(-x)^2\\bigr)^r",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify $(-x)^2 = x^2$",
+              "explanation": "Since $(-x)^2 = x^2$, the base inside the sum is unchanged.",
+              "math": "f_n(-x) = \\sum_{r=0}^{n} (-2x^2)^r = f_n(x)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to replace $x$ with $-x$",
+            "A1 $f_n(-x) = \\sum_{r=0}^{n} (-2(-x)^2)^r$ or $-2(-x)^2 = -2x^2$ (seen anywhere)",
+            "A1 $f_n(-x) = f_n(x)$, so $f_n$ is even for all values of $n$ (AG)"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_3(x) = 1 - 2x^2 + 4x^4 - 8x^6$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Expand the summation for $r = 0, 1, 2, 3$",
+              "explanation": "Write out each term explicitly and simplify the powers.",
+              "math": "f_3(x) = 1 + (-2x^2) + (-2x^2)^2 + (-2x^2)^3 = 1 - 2x^2 + 4x^4 - 8x^6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $f_3(x) = 1 - 2x^2 + (-2x^2)^2 + (-2x^2)^3 = 1 - 2x^2 + 4x^4 - 8x^6$ (AG)"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a similar expression for $f_4(x)$ in ascending powers of $x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add the $r = 4$ term",
+              "explanation": "$(-2x^2)^4 = 16x^8$.",
+              "math": "f_4(x) = 1 - 2x^2 + 4x^4 - 8x^6 + 16x^8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $1 - 2x^2 + 4x^4 - 8x^6 + 16x^8$"
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the function $f(x) = \\lim_{n \\to \\infty} f_n(x)$ defined over the domain $-k < x < k$ where $k > 0$. The largest possible value of $k$ is $K$.",
+          "prompt": "Find the value of $K$, giving your answer in exact form.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the common ratio and convergence condition",
+              "explanation": "The series is geometric with first term $u_1 = 1$ and common ratio $r = -2x^2$. It converges if and only if $|r| < 1$.",
+              "math": "|-2x^2| < 1 \\implies x^2 < \\frac{1}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $x$ and state $K$",
+              "explanation": "Taking square roots gives $-\\frac{1}{\\sqrt{2}} < x < \\frac{1}{\\sqrt{2}}$.",
+              "math": "K = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition of geometric series with common ratio $-2x^2$",
+            "(A1) converges for $|-2x^2| < 1 \\implies x^2 < \\frac{1}{2}$",
+            "A1 largest $K = \\frac{1}{\\sqrt{2}}$ (accept $\\frac{\\sqrt{2}}{2}$)"
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Express",
+          "context": "Consider the function $f(x) = \\lim_{n \\to \\infty} f_n(x)$ for $-K < x < K$.",
+          "prompt": "Express $f(x)$ as a rational function in the form $\\frac{1}{a + bx^2}$, where $a$ and $b$ are constants to be determined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the sum to infinity formula",
+              "explanation": "From the IB Formula Booklet, $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$. Substitute $u_1 = 1$ and $r = -2x^2$.",
+              "math": "f(x) = \\frac{1}{1 - (-2x^2)} = \\frac{1}{1 + 2x^2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) use of $S_\\infty$ formula with $u_1 = 1$ and $r = -2x^2$",
+            "A1 $f(x) = \\frac{1}{1 + 2x^2}$ ($a = 1$, $b = 2$)"
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Justify",
+          "context": "The function $g$ is defined as $g(x) = f(x)$ for $0 \\le x < K$, where $f(x) = \\frac{1}{1 + 2x^2}$ and $K = \\frac{1}{\\sqrt{2}}$.",
+          "prompt": "Justify that $g^{-1}$ exists.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Show $g$ is strictly monotonic",
+              "explanation": "On $0 \\le x < \\frac{1}{\\sqrt{2}}$, $g'(x) = \\frac{-4x}{(1+2x^2)^2} < 0$ for all $x > 0$ (and $g$ has no turning points on $(0, K)$), so $g$ is strictly decreasing.",
+              "math": "g \\text{ is strictly decreasing on } [0, K)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that $g$ is one-to-one",
+              "explanation": "A strictly decreasing function passes the horizontal line test, so it is one-to-one and therefore invertible.",
+              "math": "g \\text{ is one-to-one} \\implies g^{-1} \\text{ exists}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g$ is a one-to-one function",
+            "R1 since $g$ is a (strictly) decreasing function (or has no turning points / passes the horizontal line test)"
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "context": "The function $g$ is defined as $g(x) = \\frac{1}{1 + 2x^2}$ for $0 \\le x < \\frac{1}{\\sqrt{2}}$.",
+          "prompt": "Find $g^{-1}(x)$, giving its domain.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$ and rearrange for $y^2$",
+              "explanation": "Write $x = \\frac{1}{1 + 2y^2}$ and solve for $y^2$.",
+              "math": "x + 2xy^2 = 1 \\implies y^2 = \\frac{1 - x}{2x}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Select the positive square root",
+              "explanation": "Because the domain of $g$ is $x \\ge 0$, the range of $g^{-1}$ is $y \\ge 0$, so take the positive root.",
+              "math": "g^{-1}(x) = \\sqrt{\\frac{1 - x}{2x}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the domain of $g^{-1}$",
+              "explanation": "The domain of $g^{-1}$ equals the range of $g$. Since $g$ is strictly decreasing on $\\left[0, \\frac{1}{\\sqrt{2}}\\right)$, $g(0) = 1$ and $\\lim_{x \\to (1/\\sqrt{2})^-} g(x) = \\frac{1}{1 + 1} = \\frac{1}{2}$.",
+              "math": "\\frac{1}{2} < x \\le 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to rearrange and swap $x$ and $y$",
+            "(A1) $y^2 = \\frac{1-x}{2x}$",
+            "A1 $g^{-1}(x) = \\sqrt{\\frac{1-x}{2x}}$ (must include $g^{-1}(x) =$)",
+            "A1 domain $\\frac{1}{2} < x \\le 1$ (awarded independently)"
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "The region $R$ is completely enclosed by the curves $y = g(x)$, $y = g^{-1}(x)$ and the $x$- and $y$-axes, as shown on the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q4-region-r.svg",
+              "alt": "Shaded region R in the first quadrant enclosed by the curves y = g(x), y = g^-1(x), the x-axis, and the y-axis.",
+              "caption": "Region $R$ enclosed by $y = g(x)$, $y = g^{-1}(x)$, and the axes (May 2025 P2 TZ1 Q12)."
+            }
+          ],
+          "prompt": "Find the area of $R$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the intersection point of $y = g(x)$ and $y = g^{-1}(x)$",
+              "explanation": "Since $g$ is strictly decreasing, its graph intersects $y = g^{-1}(x)$ on the line $y = x$. Solve $\\frac{1}{1+2x^2} = x \\iff 2x^3 + x - 1 = 0$ on GDC.",
+              "math": "x = 0.58975451\\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Split the area at the intersection (Method 1)",
+              "explanation": "To the left of $x = 0.58975\\dots$, the upper boundary is $y = g(x)$; to the right, it is $y = g^{-1}(x)$ (ending at $x = 1$). (Equivalently, by symmetry about $y = x$: $A = 2\\int_0^{0.58975\\dots} (g(x) - x)\\,\\mathrm{d}x$.)",
+              "math": "A = \\int_0^{0.58975\\dots} \\frac{1}{1 + 2x^2}\\,\\mathrm{d}x + \\int_{0.58975\\dots}^{1} \\sqrt{\\frac{1 - x}{2x}}\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate each integral numerically on GDC",
+              "explanation": "Store the intersection coordinate to full GDC accuracy before integrating.",
+              "math": "A = 0.491548\\dots + 0.143738\\dots = 0.635286\\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Round to 3 significant figures",
+              "explanation": "Give the final area to 3 significant figures.",
+              "math": "\\text{Area of } R = 0.635",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) curves intersect at $x = 0.5897545107\\dots$",
+            "(M1) split area: $\\int_0^{x^*} g(x)\\,\\mathrm{d}x + \\int_{x^*}^1 g^{-1}(x)\\,\\mathrm{d}x$ (or symmetry $2\\int_0^{x^*}(g(x)-x)\\,\\mathrm{d}x$, or $(x^*)^2 + 2\\int_{x^*}^1 g^{-1}(x)\\,\\mathrm{d}x$)",
+            "(A1) $0.491548\\dots + 0.143738\\dots$ (at least one correct integral value seen; or $0.317643\\dots$ for Method 2)",
+            "A1 Area of $R = 0.635$"
+          ],
+          "examinerNotes": "Because $g$ and $g^{-1}$ are reflections of each other across $y = x$, solving $g(x) = x$ is faster and more accurate on a GDC than solving $g(x) = g^{-1}(x)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q5",
+      "label": "Nov 2025 P1 TZ1 Q3 (Area Enclosed by Line and Parabola)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 1, TZ1, Q3",
+      "subtopics": [
+        "parabola",
+        "linear function",
+        "area between curves",
+        "definite integral"
+      ],
+      "context": "No calculator is allowed for this question.\n\nA line with equation $y = -3x + 9$ intersects the axes at the points $P(0, 9)$ and $Q(3, 0)$. A parabola of the form $y = ax^2 + c$, where $a, c \\in \\mathbb{Z}$, also passes through the points $P$ and $Q$. This is shown in the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q5a-line-parabola.svg",
+          "alt": "Line y = -3x + 9 and parabola y = ax^2 + c intersecting at P(0, 9) and Q(3, 0).",
+          "caption": "Line and parabola passing through $P(0, 9)$ and $Q(3, 0)$ (Nov 2025 P1 TZ1 Q3)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $c$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read the $y$-intercept",
+              "explanation": "Since the parabola passes through $P(0, 9)$, substituting $x = 0$ gives $c = 9$.",
+              "math": "c = 9",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $c = 9$"
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $Q(3, 0)$ into $y = ax^2 + 9$",
+              "explanation": "Use $c = 9$ and the $x$-intercept $(3, 0)$.",
+              "math": "0 = a(3)^2 + 9 \\implies 9a + 9 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $a$",
+              "explanation": "Isolate $a$.",
+              "math": "a = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $(3, 0)$ into $y = ax^2 + c$ with their $c$: $9a + 9 = 0$",
+            "A1 $a = -1$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The region enclosed by the line and the parabola is shaded in the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q5b-shaded-region.svg",
+              "alt": "Shaded region enclosed between the parabola y = 9 - x^2 above and the line y = -3x + 9 below, between P(0, 9) and Q(3, 0).",
+              "caption": "Shaded enclosed region between the line and parabola (Nov 2025 P1 TZ1 Q3)."
+            }
+          ],
+          "prompt": "Find the area of the shaded region.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the area integral between $x = 0$ and $x = 3$",
+              "explanation": "On $[0, 3]$, the parabola $y = 9 - x^2$ is above the line $y = 9 - 3x$. Subtract lower from upper.",
+              "math": "A = \\int_0^3 \\bigl((9 - x^2) - (9 - 3x)\\bigr)\\,\\mathrm{d}x = \\int_0^3 (3x - x^2)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Use the power rule $\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1}$.",
+              "math": "A = \\left[\\frac{3}{2}x^2 - \\frac{1}{3}x^3\\right]_0^3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the limits and simplify",
+              "explanation": "Evaluate at $x = 3$ and $x = 0$ (the lower limit gives $0$).",
+              "math": "A = \\left(\\frac{3}{2}(3)^2 - \\frac{1}{3}(3)^3\\right) - 0 = \\frac{27}{2} - 9 = \\frac{9}{2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to subtract areas: $\\int_0^3 ((9-x^2)-(9-3x))\\,\\mathrm{d}x$ (or $\\int_0^3 (9-x^2)\\,\\mathrm{d}x - \\text{triangle area}$)",
+            "(A1) correct integration $\\left[\\frac{3}{2}x^2 - \\frac{1}{3}x^3\\right]_0^3$ (or $\\left[9x - \\frac{1}{3}x^3\\right]_0^3$)",
+            "(M1) attempt to substitute correct limits into integrated expression",
+            "A1 Area $= \\frac{9}{2}$ (square units)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q6",
+      "label": "Nov 2025 P1 TZ3 Q9 (Normal to Quadratic & Shaded Area)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 15,
+      "source": "November 2025, Paper 1, TZ3, Q9",
+      "subtopics": [
+        "discriminant",
+        "quadratic vertex",
+        "normal line",
+        "area between curves",
+        "definite integral"
+      ],
+      "context": "No calculator is allowed for this question.\n\nConsider the function defined by $f(x) = \\frac{1}{2}x^2 + kx + 13$, where $x \\in \\mathbb{R}$ and $k \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Given that the equation $f(x) = 0$ has no real roots, show that the greatest possible value of $k$ is $5$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the discriminant and set it less than zero",
+              "explanation": "From the IB Formula Booklet, $\\Delta = b^2 - 4ac$. For no real roots, $\\Delta < 0$. Here $a = \\frac{1}{2}$, $b = k$, $c = 13$.",
+              "math": "\\Delta = k^2 - 4\\left(\\frac{1}{2}\\right)(13) = k^2 - 26 < 0",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Deduce the largest positive integer $k$",
+              "explanation": "Since $k^2 < 26$ and $k \\in \\mathbb{Z}^+$, compare $5^2 = 25 < 26$ and $6^2 = 36 > 26$.",
+              "math": "k \\le 5 \\implies \\text{greatest possible } k = 5",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 finding correct discriminant $k^2 - 26$",
+            "M1 recognition that discriminant $b^2 - 4ac < 0 \\implies k^2 < 26 \\implies k = 5$ (since $k \\in \\mathbb{Z}^+$) (AG)"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "context": "For the remainder of this question, consider the case $k = 5$, so $f(x) = \\frac{1}{2}x^2 + 5x + 13$.",
+          "prompt": "Write down the equation of the axis of symmetry of the graph of $f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the axis of symmetry formula",
+              "explanation": "From the IB Formula Booklet, $x = -\\frac{b}{2a}$. Substitute $a = \\frac{1}{2}$ and $b = 5$.",
+              "math": "x = -\\frac{5}{2\\left(\\frac{1}{2}\\right)} = -5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -5$ (must be written as an equation)"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Hence, or otherwise, determine",
+          "context": "Here $k = 5$, so $f(x) = \\frac{1}{2}x^2 + 5x + 13$.",
+          "prompt": "Hence, or otherwise, determine the coordinates of the minimum point on the graph of $f$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $f(-5)$",
+              "explanation": "Substitute the axis of symmetry $x = -5$ into $f(x)$ (or complete the square: $f(x) = \\frac{1}{2}(x+5)^2 + \\frac{1}{2}$).",
+              "math": "f(-5) = \\frac{1}{2}(-5)^2 + 5(-5) + 13 = \\frac{25}{2} - 25 + 13 = \\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the minimum point as a coordinate pair",
+              "explanation": "Combine the $x$- and $y$-coordinates.",
+              "math": "\\left(-5, \\frac{1}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $x = -5$ into $\\frac{1}{2}x^2 + 5x + 13$ (or complete the square)",
+            "A1 $\\left(-5, \\frac{1}{2}\\right)$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Here $k = 5$, so $f(x) = \\frac{1}{2}x^2 + 5x + 13$. The following diagram shows the graph of $f$ and a line $L$ which is normal to the curve at $x = -3$. The shaded area shown is bounded by the curve, the line $L$ and the $y$-axis.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q6-normal-shaded.svg",
+              "alt": "Graph of the parabola f(x) = 0.5x^2 + 5x + 13 and the normal line L at x = -3, with the shaded region bounded by the curve, line L, and the y-axis.",
+              "caption": "Graph of $f$, normal line $L$ at $x = -3$, and shaded region (Nov 2025 P1 TZ3 Q9)."
+            }
+          ],
+          "prompt": "Show that the equation of $L$ is given by $y = -\\frac{1}{2}x + 1$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the $y$-coordinate at $x = -3$",
+              "explanation": "Evaluate $f(-3)$.",
+              "math": "f(-3) = \\frac{1}{2}(-3)^2 + 5(-3) + 13 = \\frac{9}{2} - 15 + 13 = \\frac{5}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate and find the tangent gradient at $x = -3$",
+              "explanation": "Use the power rule to find $f'(x)$ and substitute $x = -3$.",
+              "math": "f'(x) = x + 5 \\implies f'(-3) = -3 + 5 = 2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the gradient of the normal line",
+              "explanation": "For perpendicular lines, $m_{\\text{normal}} = -\\frac{1}{m_{\\text{tangent}}}$.",
+              "math": "m_L = -\\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Use point-slope form to obtain the equation of $L$",
+              "explanation": "Substitute point $\\left(-3, \\frac{5}{2}\\right)$ and gradient $-\\frac{1}{2}$ into $y - y_1 = m(x - x_1)$.",
+              "math": "y - \\frac{5}{2} = -\\frac{1}{2}(x + 3) \\implies y = -\\frac{1}{2}x + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 at $x = -3$, $y = \\frac{5}{2}$",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x + 5$",
+            "A1 at $x = -3$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2$",
+            "(M1) normal gradient is negative reciprocal of tangent gradient: $-\\frac{1}{2}$",
+            "A1 $y - \\frac{5}{2} = -\\frac{1}{2}(x + 3)$ (or $\\frac{5}{2} = -\\frac{1}{2}(-3) + c \\implies c = 1$) $\\implies y = -\\frac{1}{2}x + 1$ (AG)"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Hence, find",
+          "context": "Here $f(x) = \\frac{1}{2}x^2 + 5x + 13$ and the normal line $L$ at $x = -3$ has equation $y = -\\frac{1}{2}x + 1$. The shaded area is bounded by the curve, the line $L$ and the $y$-axis.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q6-normal-shaded.svg",
+              "alt": "Graph of the parabola f(x) = 0.5x^2 + 5x + 13 and the normal line L at x = -3, with the shaded region bounded by the curve, line L, and the y-axis.",
+              "caption": "Shaded region bounded by $f$, normal line $L$, and the $y$-axis."
+            }
+          ],
+          "prompt": "Hence, find the shaded area.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the area integral from $x = -3$ to $x = 0$",
+              "explanation": "On $[-3, 0]$, the parabola $f(x)$ lies above the line $L$. Subtract $L$ from $f(x)$.",
+              "math": "A = \\int_{-3}^{0} \\left[\\left(\\frac{1}{2}x^2 + 5x + 13\\right) - \\left(-\\frac{1}{2}x + 1\\right)\\right]\\mathrm{d}x = \\int_{-3}^{0} \\left(\\frac{1}{2}x^2 + \\frac{11}{2}x + 12\\right)\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule to each term.",
+              "math": "A = \\left[\\frac{x^3}{6} + \\frac{11x^2}{4} + 12x\\right]_{-3}^{0}",
+              "markTag": "A2"
+            },
+            {
+              "label": "Substitute limits $x = 0$ and $x = -3$",
+              "explanation": "Be careful with signs when subtracting the value at $x = -3$.",
+              "math": "A = 0 - \\left(\\frac{(-3)^3}{6} + \\frac{11(-3)^2}{4} + 12(-3)\\right) = -\\left(-\\frac{9}{2} + \\frac{99}{4} - 36\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify to an exact fraction",
+              "explanation": "Convert to quarters: $-\\frac{18}{4} + \\frac{99}{4} - \\frac{144}{4} = -\\frac{63}{4}$.",
+              "math": "A = \\frac{63}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) area as difference of two integrals, single integral $\\int_{-3}^{0}(\\frac{1}{2}x^2+\\frac{11}{2}x+12)\\,\\mathrm{d}x$, or integral minus trapezium area $\\frac{1}{2}(\\frac{5}{2}+1)(3)$",
+            "A2 correct integration $\\left[\\frac{x^3}{6}+\\frac{11x^2}{4}+12x\\right]_{-3}^{0}$ (award A1 for at least two terms correct)",
+            "(M1) substituting $0$ and $-3$ into integrated expression and subtracting",
+            "A1 $\\frac{63}{4}$"
+          ],
+          "examinerNotes": "Watch the negative lower limit: $(-3)^3 = -27$, $(-3)^2 = +9$, and $0 - F(-3) = -F(-3)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q7",
+      "label": "Nov 2025 P3 TZ3 Q2 (Maclaurin Series & Definite Integrals for π)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "November 2025, Paper 3, TZ3, Q2",
+      "subtopics": [
+        "Maclaurin series",
+        "geometric series",
+        "integration by parts",
+        "definite integral",
+        "alternating series error bound"
+      ],
+      "context": "The following question uses Maclaurin series to investigate approximations of mathematical constants and the accuracies of such approximations.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given $|x| < 1$, find the sum to infinity of the geometric series $1 - x^2 + x^4 - x^6 + \\dots$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the geometric sum to infinity formula",
+              "explanation": "From the IB Formula Booklet, $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$. Here $u_1 = 1$ and $r = -x^2$ (note $|-x^2| = x^2 < 1$ since $|x| < 1$).",
+              "math": "S_\\infty = \\frac{1}{1 - (-x^2)} = \\frac{1}{1 + x^2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use $S_\\infty = \\frac{u_1}{1 - r}$ with $u_1 = 1, r = -x^2$",
+            "A1 $\\frac{1}{1 + x^2}$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence, use integration to show that",
+          "prompt": "Hence, use integration to show that the Maclaurin series of $\\arctan x$ may be expressed as $\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate both sides of $\\frac{1}{1+x^2} = 1 - x^2 + x^4 - x^6 + \\dots$",
+              "explanation": "From the IB Formula Booklet, $\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x = \\arctan x + C$. Integrate the series term by term.",
+              "math": "\\arctan x = C + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Determine the constant of integration",
+              "explanation": "Substitute $x = 0$ and use $\\arctan 0 = 0$.",
+              "math": "0 = C + 0 \\implies C = 0 \\implies \\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x = \\arctan x (+ c)$",
+            "A1 $\\int (1 - x^2 + x^4 - x^6 + \\dots)\\,\\mathrm{d}x = (c +) x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots$",
+            "R1 when $x = 0$, $\\arctan 0 = c + 0 \\implies c = 0$, hence shown (AG)"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Using $x = \\frac{1}{\\sqrt{3}}$ and the first three (non-zero) terms of the Maclaurin series of $\\arctan x$, find an approximation for $\\pi$ to three decimal places.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{1}{\\sqrt{3}}$ and use $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}$",
+              "explanation": "Truncate after the $x^5$ term.",
+              "math": "\\frac{\\pi}{6} \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Multiply by $6$ and round to 3 decimal places",
+              "explanation": "Simplify: $\\frac{\\pi}{6} \\approx \\frac{1}{\\sqrt{3}}\\left(1 - \\frac{1}{9} + \\frac{1}{45}\\right) = \\frac{41}{45\\sqrt{3}}$, so $\\pi \\approx \\frac{246}{45\\sqrt{3}} = \\frac{82\\sqrt{3}}{45}$.",
+              "math": "\\pi \\approx 3.156181\\dots \\approx 3.156",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6} \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5$",
+            "M1 attempt to evaluate the three-term sum",
+            "A1 $\\pi \\approx 3.156$ (to 3 decimal places)"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "The Maclaurin series of $\\arctan x$ is an example of an alternating series, i.e. a series where consecutive terms are positive and negative. Consider the following theorem:\n\n**Theorem:** For alternating series with terms of decreasing magnitude, the error obtained in using a finite number of terms is less than or equal to the absolute value of the next term in the sequence.\n\nUsing the theorem, the maximum error in using the first three (non-zero) terms as an approximation to $\\arctan x$ is given by $\\left|-\\frac{x^7}{7}\\right|$. In other words, $\\left|\\arctan x - \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5}\\right)\\right| \\le \\left|-\\frac{x^7}{7}\\right|$.",
+          "prompt": "Determine how many (non-zero) terms of the series would need to be used, such that the error in approximating $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right)$ is less than $0.0001$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the magnitude of the $m$-th non-zero term",
+              "explanation": "The $m$-th non-zero term has odd power $2m - 1$. If we use $m - 1$ terms, the maximum error is bounded by the $m$-th term.",
+              "math": "\\frac{1}{2m - 1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m - 1} < 0.0001",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve on GDC or check consecutive terms",
+              "explanation": "Solving numerically gives $m > 6.60583\\dots$, so the first error term below $0.0001$ is $m = 7$ (power $13$): for $m = 6$ ($x^{11}/11$), error $= 0.00021599\\dots > 0.0001$; for $m = 7$ ($x^{13}/13$), error $= 0.00006092\\dots < 0.0001$.",
+              "math": "m = 7 \\implies \\text{error term is } \\frac{x^{13}}{13} \\approx 6.09 \\times 10^{-5} < 0.0001",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the number of terms used",
+              "explanation": "Because the $7$th term is the first omitted (error) term, we need the first $6$ non-zero terms.",
+              "math": "6 \\text{ (non-zero) terms}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that the error term is $\\frac{x^{2m-1}}{2m-1}$ (accept $\\frac{x^{2m+1}}{2m+1}$ or $\\frac{x^n}{n}$)",
+            "M1 solve $\\frac{1}{2m-1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2m-1} < 0.0001$ ($m = 6.60583\\dots$), or evaluate consecutive terms ($x^{11}/11 = 0.0002159\\dots$, $x^{13}/13 = 0.00006092\\dots$)",
+            "A1 $6$ (non-zero) terms are needed"
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "By using integration by parts, show that $\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose $u$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+              "explanation": "From the IB Formula Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Let $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$.",
+              "math": "\\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1}{1 + x^2}, \\qquad v = x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply integration by parts",
+              "explanation": "Substitute into the formula with limits $0$ and $\\frac{1}{\\sqrt{3}}$.",
+              "math": "\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\bigl[x\\arctan x\\bigr]_{0}^{\\frac{1}{\\sqrt{3}}} - \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\frac{x}{1 + x^2}\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Evaluate the remaining integral and substitute limits",
+              "explanation": "Notice $\\frac{\\mathrm{d}}{\\mathrm{d}x}(1 + x^2) = 2x$, so $\\int \\frac{x}{1+x^2}\\,\\mathrm{d}x = \\frac{1}{2}\\ln(1 + x^2)$.",
+              "math": "\\bigl[x\\arctan x\\bigr]_{0}^{\\frac{1}{\\sqrt{3}}} - \\frac{1}{2}\\bigl[\\ln(1 + x^2)\\bigr]_{0}^{\\frac{1}{\\sqrt{3}}} = \\frac{1}{\\sqrt{3}}\\cdot\\frac{\\pi}{6} - \\frac{1}{2}\\ln\\left(1 + \\frac{1}{3}\\right) = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$ (or equivalent)",
+            "A1A1 $\\bigl[x\\arctan x\\bigr]_0^{1/\\sqrt{3}} - \\int_0^{1/\\sqrt{3}} \\frac{x}{1+x^2}\\,\\mathrm{d}x$ (A1 for each term)",
+            "A1 $\\bigl[x\\arctan x\\bigr]_0^{1/\\sqrt{3}} - \\frac{1}{2}\\bigl[\\ln(1+x^2)\\bigr]_0^{1/\\sqrt{3}} = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$ (AG)"
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7}\\right)\\mathrm{d}x$, giving your answer to six decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate term by term to get $\\left[\\frac{x^2}{2} - \\frac{x^4}{12} + \\frac{x^6}{30} - \\frac{x^8}{56}\\right]_0^{1/\\sqrt{3}}$ (or evaluate directly on GDC).",
+              "math": "\\frac{1}{6} - \\frac{1}{108} + \\frac{1}{810} - \\frac{1}{4536} = 0.1584215168\\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Round to six decimal places",
+              "explanation": "Round carefully to 6 decimal places.",
+              "math": "0.158422",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A2 $0.158422$ (must be given to six decimal places)"
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "prompt": "Use the results in parts (e) and (f) to find an approximation for $\\pi$. Give your answer to four decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate the exact integral and its approximation",
+              "explanation": "Set part (e) equal to part (f).",
+              "math": "\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\pi$ and round to 4 decimal places",
+              "explanation": "Rearrange $\\pi \\approx 6\\sqrt{3}\\left(0.158422 + \\frac{1}{2}\\ln\\frac{4}{3}\\right)$.",
+              "math": "\\pi \\approx 3.1412096\\dots \\approx 3.1412",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to solve $\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422$ for $\\pi$",
+            "A1 $\\pi \\approx 3.1412$ (to 4 decimal places)"
+          ]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Verify",
+          "context": "$\\int_0^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots\\right)\\mathrm{d}x$ may be considered as the sum of alternating terms:\n$$\\int_0^{\\frac{1}{\\sqrt{3}}} x\\,\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(-\\frac{x^3}{3}\\right)\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(\\frac{x^5}{5}\\right)\\mathrm{d}x + \\int_0^{\\frac{1}{\\sqrt{3}}} \\left(-\\frac{x^7}{7}\\right)\\mathrm{d}x + \\dots$$\n$\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is approximated using the sum of the first four definite integrals.",
+          "prompt": "Verify that the theorem used in part (d) holds in this case.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute the theorem's upper bound (absolute value of the 5th term)",
+              "explanation": "The next (5th) term in the series is $\\int_0^{1/\\sqrt{3}} \\frac{x^9}{9}\\,\\mathrm{d}x$.",
+              "math": "\\left|\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_{0}^{\\frac{1}{\\sqrt{3}}} = \\frac{1}{90 \\times 3^5} = \\frac{1}{21870} \\approx 4.57 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the actual error",
+              "explanation": "Subtract the 4-term approximation in part (f) from the exact integral in part (e).",
+              "math": "\\left|\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422\\right| = 0.158458858\\dots - 0.158422 = 3.69 \\times 10^{-5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare actual error with the bound",
+              "explanation": "Using the unrounded part (f) value gives $3.73 \\times 10^{-5}$, which is also smaller than $4.57 \\times 10^{-5}$.",
+              "math": "3.69 \\times 10^{-5} < 4.57 \\times 10^{-5} \\implies \\text{theorem holds}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "(M1) theorem error is $\\left|\\int_0^{1/\\sqrt{3}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{1/\\sqrt{3}}$",
+            "A1 $4.57 \\times 10^{-5}$",
+            "(M1) attempt to evaluate actual error: $\\left(\\frac{\\pi}{6\\sqrt{3}}-\\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422$",
+            "A1 $3.69 \\times 10^{-5}$ (accept $3.73 \\times 10^{-5}$ using unrounded answer from part (f))",
+            "R1 $3.69 \\times 10^{-5} < 4.57 \\times 10^{-5}$, hence theorem holds (AG)"
+          ]
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Determine",
+          "context": "Suppose that the maximum error in approximating $\\int_0^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is required to be at most $1 \\times 10^{-6}$.",
+          "prompt": "Determine the smallest number of (non-zero) terms of the Maclaurin series for $\\arctan x$ that should be used.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express the integral error bound for odd power $n$",
+              "explanation": "If the first omitted (error) term has odd degree $n$, its magnitude is $\\int_0^{1/\\sqrt{3}} \\frac{x^n}{n}\\,\\mathrm{d}x = \\left[\\frac{x^{n+1}}{n(n+1)}\\right]_0^{1/\\sqrt{3}}$.",
+              "math": "\\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{n+1}}{n(n+1)} < 1 \\times 10^{-6}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve on GDC (or test consecutive odd integers $n$)",
+              "explanation": "Solving numerically gives $n = 14.3336\\dots$, so the smallest odd $n$ satisfying the bound is $n = 15$ (check: $n = 13$ gives $2.51 \\times 10^{-6} > 10^{-6}$; $n = 15$ gives $6.35 \\times 10^{-7} < 10^{-6}$).",
+              "math": "n = 14.3336\\dots \\implies n = 15",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Convert omitted power $n = 15$ to number of terms used",
+              "explanation": "Since $n = 15 = 2(8) - 1$ corresponds to the $8$th non-zero term, we use the first $7$ non-zero terms.",
+              "math": "7 \\text{ (non-zero) terms}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition error is of the form $\\int_0^{1/\\sqrt{3}} \\frac{x^n}{n}\\,\\mathrm{d}x$ (condone absent limits)",
+            "A1 $\\frac{(1/\\sqrt{3})^{n+1}}{n(n+1)} < 1 \\times 10^{-6}$ (or with $n = 2m-1$ or $n = 2m+1$)",
+            "(M1) solve using GDC or evaluate consecutive odd $n$ ($n=13 \\implies 2.51\\times 10^{-6}$, $n=15 \\implies 6.35\\times 10^{-7}$)",
+            "A1 $n = 14.3336\\dots \\implies n = 15$ (or $m = 7.6668\\dots$ / $6.6668\\dots$)",
+            "A1 (hence $8$th term is the error term, so) require $7$ (non-zero) terms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q8",
+      "label": "May 2026 P2 TZA Q4 (Extrema & Enclosed Area)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2026, Paper 2, TZA, Q4",
+      "subtopics": [
+        "local maximum",
+        "local minimum",
+        "area between curves",
+        "definite integral",
+        "GDC"
+      ],
+      "context": "Consider the function $g$ defined as $g(x) = x^3 - 3x + 2\\sin x$, where $x \\in \\mathbb{R}$.\n\nThe graph of $g$ has a local maximum at point $\\mathrm{A}$ and a local minimum at point $\\mathrm{B}$. The line $(\\mathrm{AB})$ passes through the origin $\\mathrm{O}$ at $(0, 0)$.\n\nThe region $\\mathrm{R}$ is enclosed by the graph of $g$ and the line segment $[\\mathrm{OB}]$, as shown on the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q8-curve-region-r.svg",
+          "alt": "Graph of y = g(x) = x^3 - 3x + 2sin(x) passing through the origin O, with local maximum A, local minimum B, line segment AB through O, and shaded region R enclosed between OB and y = g(x).",
+          "caption": "Graph of $y = g(x)$, line $(\\mathrm{AB})$, and region $\\mathrm{R}$ (May 2026 P2 TZA Q4)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of point $\\mathrm{A}$ and the coordinates of point $\\mathrm{B}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve $g'(x) = 0$ (or use GDC max/min feature)",
+              "explanation": "Ensure your GDC is in **radians**. Differentiating gives $g'(x) = 3x^2 - 3 + 2\\cos x = 0$. Since $g(-x) = -g(x)$, $g$ is an odd function so the extrema are symmetric about the origin.",
+              "math": "x = \\pm 0.700108\\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate $y$-coordinates and round to 3 significant figures",
+              "explanation": "Compute $g(\\pm 0.700108\\dots) = \\mp 0.468565\\dots$.",
+              "math": "\\mathrm{A}(-0.700, 0.469), \\qquad \\mathrm{B}(0.700, -0.469)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Using GDC in radians on $g(x) = x^3 - 3x + 2\\sin x$: $\\mathrm{A}(-0.700, 0.469)$ and $\\mathrm{B}(0.700, -0.469)$ (3 s.f.)."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; verified in Python to full precision."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of $\\mathrm{R}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the equation of line $(\\mathrm{OB})$",
+              "explanation": "Use unrounded coordinates of $\\mathrm{B}(x_B, y_B) = (0.700108395\\dots, -0.468564643\\dots)$. Since the line passes through $\\mathrm{O}(0, 0)$, its equation is $y = m x$ where $m = \\frac{y_B}{x_B}$.",
+              "math": "m = \\frac{-0.468564643\\dots}{0.700108395\\dots} = -0.669274424\\dots \\implies y_{\\mathrm{OB}} = -0.669274424\\dots\\,x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set up the area integral between line and curve",
+              "explanation": "From the diagram (and checking at $x = x_B/2$: $y_{\\mathrm{OB}} = -0.234 > -0.321 = g(x_B/2)$), the line segment $[\\mathrm{OB}]$ lies **above** the curve $y = g(x)$ on $(0, x_B)$.",
+              "math": "\\text{Area of } \\mathrm{R} = \\int_0^{x_B} \\bigl(y_{\\mathrm{OB}} - g(x)\\bigr)\\,\\mathrm{d}x = \\int_0^{0.700108\\dots} \\bigl(-0.669274\\dots\\,x - (x^3 - 3x + 2\\sin x)\\bigr)\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the definite integral and round",
+              "explanation": "Using GDC (or exact antiderivative $\\left[\\frac{m+3}{2}x^2 - \\frac{x^4}{4} + 2\\cos x\\right]_0^{x_B}$), compute the area to 3 significant figures.",
+              "math": "\\text{Area of } \\mathrm{R} = 0.0406871\\dots \\approx 0.0407",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Find equation of line $(\\mathrm{OB})$: $y = \\frac{y_B}{x_B}x \\approx -0.669x$; integrate $\\int_0^{x_B} (y_{\\mathrm{OB}} - g(x))\\,\\mathrm{d}x = 0.040687\\dots \\approx 0.0407$ (3 s.f.)."
+          ],
+          "examinerNotes": "Always store $x_B$ and $y_B$ to full precision on your GDC; rounding prematurely to $0.700$ and $-0.469$ introduces noticeable error in a small area like $0.0407$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-q9",
+      "label": "May 2026 P3 TZA Q1 (Summing Powers of Integers & Integral Bounds)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 30,
+      "source": "May 2026, Paper 3, TZA, Q1",
+      "subtopics": [
+        "definite integral",
+        "Riemann sum bounds",
+        "arithmetic series",
+        "telescoping sum",
+        "sum of squares"
+      ],
+      "context": "This question considers different methods of summing powers of integers.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "The sum of the first $n$ positive integers, each raised to the power zero, is given by $S_0(n) = 1^0 + 2^0 + \\dots + n^0$ where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find the value of $S_0(4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate each term",
+              "explanation": "Every positive integer raised to the power $0$ equals $1$.",
+              "math": "S_0(4) = 1^0 + 2^0 + 3^0 + 4^0 = 1 + 1 + 1 + 1 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $S_0(4) = 4$."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "context": "$S_0(n) = 1^0 + 2^0 + \\dots + n^0$ where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Write down a simplified expression for $S_0(n)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum $n$ ones",
+              "explanation": "There are $n$ terms, each equal to $1$.",
+              "math": "S_0(n) = n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $S_0(n) = n$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The sum of the first $n$ positive integers, each raised to the power $1$, is given by $S_1(n) = 1^1 + 2^1 + \\dots + n^1$ where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Use the fact that $S_1(n)$ is the sum of $n$ terms of an arithmetic sequence to show that $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify arithmetic sequence parameters",
+              "explanation": "From the IB Formula Booklet, $S_n = \\frac{n}{2}(u_1 + u_n)$ (or $\\frac{n}{2}(2u_1 + (n-1)d)$). Here $u_1 = 1$, $d = 1$, and $u_n = n$.",
+              "math": "S_1(n) = \\frac{n}{2}(1 + n)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Expand and split the fraction",
+              "explanation": "Expand the numerator and divide each term by $2$.",
+              "math": "S_1(n) = \\frac{n^2 + n}{2} = \\frac{n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Use $S_n = \\frac{n}{2}(u_1 + u_n)$ with $u_1 = 1, u_n = n$ (or $d = 1$) to expand $\\frac{n(n+1)}{2} = \\frac{n^2}{2} + \\frac{n}{2}$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The sum of the first $n$ square numbers is given by $S_2(n) = 1^2 + 2^2 + 3^2 + \\dots + n^2$ where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find $S_2(5)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum the first five square numbers",
+              "explanation": "Compute $1^2 + 2^2 + 3^2 + 4^2 + 5^2$.",
+              "math": "S_2(5) = 1 + 4 + 9 + 16 + 25 = 55",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $S_2(5) = 55$."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "context": "The following graph shows three rectangles, where the heights of the rectangles are consecutive square numbers, and the width of each rectangle is $1$. The graph may be extended in a similar way to include any number of rectangles. The curve $y = f(x)$ passes through the top right corner of each rectangle.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q9d-rectangles.svg",
+              "alt": "Three shaded rectangles of width 1 and heights 1, 4, and 9 on the intervals [0,1], [1,2], and [2,3], with curve y = f(x) passing through the origin and the top right corner of each rectangle.",
+              "caption": "Rectangles of consecutive square heights and curve $y = f(x)$ (May 2026 P3 TZA Q1)."
+            }
+          ],
+          "prompt": "Write down an expression for $f(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the top right corners",
+              "explanation": "The top right corners are $(1, 1)$, $(2, 4)$, $(3, 9)$, and in general $(k, k^2)$.",
+              "math": "f(x) = x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $f(x) = x^2$."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Show that",
+          "context": "The graph from part (d)(i) is extended to $n$ rectangles of width $1$ and heights $1^2, 2^2, \\dots, n^2$ on $[0, n]$, with the curve $y = x^2$ passing through the top right corner $(k, k^2)$ of each rectangle.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-11-definite-integrals-areas/q9d-rectangles.svg",
+              "alt": "Three shaded rectangles of width 1 and heights 1, 4, and 9 on [0,3] with y = f(x) passing through their top right corners.",
+              "caption": "Upper-rectangle area comparison for $y = x^2$."
+            }
+          ],
+          "prompt": "By considering the total area of the first $n$ rectangles and the area under the curve, show that $S_2(n) > \\frac{n^3}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express the total area of the first $n$ rectangles",
+              "explanation": "Each rectangle has width $1$ and height $r^2$ for $r = 1, 2, \\dots, n$.",
+              "math": "A_{\\text{rect}} = \\sum_{r=1}^{n} 1 \\cdot r^2 = 1^2 + 2^2 + \\dots + n^2 = S_2(n)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute the area under $y = x^2$ from $x = 0$ to $x = n$",
+              "explanation": "Evaluate the definite integral analytically.",
+              "math": "\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare the two areas",
+              "explanation": "Because $f(x) = x^2$ is strictly increasing on $[0, n]$, each right-endpoint rectangle lies strictly above the curve on $(r-1, r)$, so the sum of rectangle areas strictly exceeds the area under the curve.",
+              "math": "S_2(n) > \\frac{n^3}{3}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Total rectangle area $= 1(1^2 + 2^2 + \\dots + n^2) = S_2(n)$; area under curve $= \\int_0^n x^2\\,\\mathrm{d}x = \\frac{n^3}{3}$; since $x^2$ is strictly increasing on $[0, n]$, the rectangles completely contain the region under the curve, so $S_2(n) > \\frac{n^3}{3}$."
+          ]
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Use a similar method to show that $S_2(n) < \\frac{n^3}{3} + n^2 + n$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Place the rectangles under the curve by shifting the curve or using left endpoints",
+              "explanation": "Shift the curve $y = x^2$ one unit to the left to $y = (x + 1)^2$ on $[0, n]$ (equivalently, integrate $y = x^2$ on $[0, n+1]$ and compare with the left-endpoint rectangles of heights $0^2, 1^2, \\dots, n^2$, or shift rectangles right by $1$ unit onto $[1, n+1]$).",
+              "math": "A_{\\text{rect}} = S_2(n) < \\int_0^n (x + 1)^2\\,\\mathrm{d}x = \\int_1^{n+1} x^2\\,\\mathrm{d}x",
+              "markTag": "M1R1"
+            },
+            {
+              "label": "Evaluate the upper-bound definite integral",
+              "explanation": "Note that the integral over $[1, n+1]$ equals $\\frac{(n+1)^3}{3} - \\frac{1}{3}$. (Equivalently, $\\int_0^n (x^2 + 2x + 1)\\,\\mathrm{d}x = \\frac{n^3}{3} + n^2 + n$.)",
+              "math": "\\int_0^n (x + 1)^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3} + x^2 + x\\right]_0^n = \\frac{n^3}{3} + n^2 + n",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Because $y = (x+1)^2$ is strictly increasing and passes through the top **left** corner $(r-1, r^2)$ of each rectangle on $[r-1, r]$, the rectangles lie strictly beneath the curve.",
+              "math": "S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Compare $S_2(n)$ with $\\int_0^n (x+1)^2\\,\\mathrm{d}x$ (rectangles lie below strictly increasing curve through top-left corners $(r-1, r^2)$), or equivalently shift rectangles right onto $[1, n+1]$ under $y = x^2$ (giving $\\frac{(n+1)^3 - 1}{3} = \\frac{n^3}{3} + n^2 + n$). Conclude $S_2(n) < \\frac{n^3}{3} + n^2 + n$."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the sequence $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$. Some of the values of $u_n$ and $\\sum_{r=1}^{n} u_r$ are shown in the following table.",
+          "table": {
+            "headers": [
+              "$n$",
+              "$u_n$",
+              "$\\sum_{r=1}^{n} u_r$"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$1$",
+                "$1$"
+              ],
+              [
+                "$2$",
+                "$7$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "$4$",
+                "$37$",
+                "$64$"
+              ]
+            ]
+          },
+          "prompt": "Find the value of $a$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $u_3$",
+              "explanation": "Substitute $n = 3$ into $u_n = n^3 - (n - 1)^3$.",
+              "math": "a = u_3 = 3^3 - 2^3 = 27 - 8 = 19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $a = 19$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compute the cumulative sum up to $n = 3$",
+              "explanation": "Add $u_3 = a = 19$ to $\\sum_{r=1}^2 u_r = 8$ (check: $27 + 37 = 64$ matches row $4$).",
+              "math": "b = 8 + 19 = 27",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $b = 27$."
+          ]
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest an expression for $\\sum_{r=1}^{n} u_r$ in terms of $n$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Recognize the pattern of cube numbers",
+              "explanation": "The values are $1, 8, 27, 64$ for $n = 1, 2, 3, 4$.",
+              "math": "\\sum_{r=1}^{n} u_r = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $\\sum_{r=1}^{n} u_r = n^3$."
+          ]
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Prove",
+          "context": "Here $u_r = r^3 - (r - 1)^3$ for $r \\in \\mathbb{Z}^+$.",
+          "prompt": "Use the definition of $u_n$ to prove that your suggestion is true.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write out the telescoping sum",
+              "explanation": "Substitute $u_r = r^3 - (r - 1)^3$ for $r = 1, 2, 3, \\dots, n$.",
+              "math": "\\sum_{r=1}^{n} u_r = (1^3 - 0^3) + (2^3 - 1^3) + (3^3 - 2^3) + \\dots + \\bigl(n^3 - (n - 1)^3\\bigr)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Cancel consecutive opposite terms",
+              "explanation": "Every intermediate cube cancels: $1^3 - 1^3 = 0$, $2^3 - 2^3 = 0$, $\\dots$, $(n-1)^3 - (n-1)^3 = 0$, leaving only $n^3 - 0^3$.",
+              "math": "\\sum_{r=1}^{n} u_r = n^3 - 0^3 = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Expand telescoping sum $(1^3 - 0^3) + (2^3 - 1^3) + \\dots + (n^3 - (n-1)^3)$ and show all intermediate terms cancel, leaving $n^3$."
+          ]
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Find",
+          "context": "Here $u_n = n^3 - (n - 1)^3$.",
+          "prompt": "Find a quadratic expression for $u_n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand $(n - 1)^3$",
+              "explanation": "Use the binomial expansion $(n - 1)^3 = n^3 - 3n^2 + 3n - 1$.",
+              "math": "u_n = n^3 - (n^3 - 3n^2 + 3n - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Distribute the negative sign and cancel $n^3$.",
+              "math": "u_n = 3n^2 - 3n + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Expand $(n-1)^3 = n^3 - 3n^2 + 3n - 1$ to obtain $u_n = 3n^2 - 3n + 1$."
+          ]
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Hence, write",
+          "prompt": "Hence, write $\\sum_{r=1}^{n} u_r$ in terms of $S_2(n)$, $S_1(n)$ and $S_0(n)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply linearity of summation",
+              "explanation": "Substitute $u_r = 3r^2 - 3r + 1$ and split the sum term by term.",
+              "math": "\\sum_{r=1}^{n} u_r = 3\\sum_{r=1}^{n} r^2 - 3\\sum_{r=1}^{n} r + \\sum_{r=1}^{n} 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Express in terms of $S_2(n)$, $S_1(n)$, and $S_0(n)$",
+              "explanation": "Replace each sum with its defined notation.",
+              "math": "\\sum_{r=1}^{n} u_r = 3S_2(n) - 3S_1(n) + S_0(n)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $\\sum_{r=1}^{n} u_r = 3S_2(n) - 3S_1(n) + S_0(n)$."
+          ]
+        },
+        {
+          "part": "(g)(iii)",
+          "commandTerm": "Hence, show that",
+          "prompt": "Hence, show that $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute known expressions into part (g)(ii)",
+              "explanation": "Use $\\sum_{r=1}^{n} u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n) = n$.",
+              "math": "n^3 = 3S_2(n) - 3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $3S_2(n)$",
+              "explanation": "Combine the $n$ terms: $-\\frac{3n}{2} + n = -\\frac{n}{2}$.",
+              "math": "3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide both sides by $3$",
+              "explanation": "Simplify every coefficient.",
+              "math": "S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Substitute $\\sum_{r=1}^{n} u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, $S_0(n) = n$ into $3S_2(n) - 3S_1(n) + S_0(n)$, rearrange $3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}$, and divide by $3$."
+          ]
+        },
+        {
+          "part": "(g)(iv)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the expression for $S_2(n)$ given in (g)(iii) is consistent with the inequalities in part (d).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Verify the lower bound $S_2(n) > \\frac{n^3}{3}$",
+              "explanation": "Since $n \\in \\mathbb{Z}^+$, both $\\frac{n^2}{2} > 0$ and $\\frac{n}{6} > 0$.",
+              "math": "S_2(n) - \\frac{n^3}{3} = \\frac{n^2}{2} + \\frac{n}{6} > 0 \\implies S_2(n) > \\frac{n^3}{3}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Verify the upper bound $S_2(n) < \\frac{n^3}{3} + n^2 + n$",
+              "explanation": "Compare the lower-degree coefficients: $\\frac{1}{2} < 1$ and $\\frac{1}{6} < 1$ with $n > 0$.",
+              "math": "\\left(\\frac{n^3}{3} + n^2 + n\\right) - S_2(n) = \\frac{n^2}{2} + \\frac{5n}{6} > 0 \\implies S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). For $n \\in \\mathbb{Z}^+$, $0 < \\frac{n^2}{2} + \\frac{n}{6} < n^2 + n$, so $\\frac{n^3}{3} < \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6} < \\frac{n^3}{3} + n^2 + n$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-ex1",
+      "label": "Extra Practice 1 (Area Between Parabola and Line)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.11 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "area between curves",
+        "definite integral",
+        "intersection points"
+      ],
+      "context": "No calculator is allowed for this question.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the area enclosed by $y = x^2$ and $y = x + 2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the points of intersection",
+              "explanation": "Set the two equations equal and factor the quadratic.",
+              "math": "x^2 = x + 2 \\implies x^2 - x - 2 = 0 \\implies (x - 2)(x + 1) = 0 \\implies x = -1,\\; x = 2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Set up and integrate $(\\text{upper} - \\text{lower})$",
+              "explanation": "On $[-1, 2]$, the line $y = x + 2$ lies above the parabola $y = x^2$ (check at $x = 0$: $2 > 0$).",
+              "math": "A = \\int_{-1}^{2} (x + 2 - x^2)\\,\\mathrm{d}x = \\left[\\frac{x^2}{2} + 2x - \\frac{x^3}{3}\\right]_{-1}^{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the limits and simplify",
+              "explanation": "Evaluate at $x = 2$ and $x = -1$ and subtract.",
+              "math": "A = \\left(2 + 4 - \\frac{8}{3}\\right) - \\left(\\frac{1}{2} - 2 + \\frac{1}{3}\\right) = \\frac{10}{3} - \\left(-\\frac{7}{6}\\right) = \\frac{9}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Intersections $x = -1$, $x = 2$.",
+            "$\\int_{-1}^{2} (x + 2 - x^2)\\,\\mathrm{d}x = \\left[\\frac{x^2}{2} + 2x - \\frac{x^3}{3}\\right]_{-1}^{2} = \\frac{10}{3} + \\frac{7}{6} = \\frac{9}{2}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.11-ex2",
+      "label": "Extra Practice 2 (Signed Area vs Total Area of sin x)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.11 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "total area",
+        "signed area",
+        "trigonometric integral",
+        "definite integral"
+      ],
+      "context": "No calculator is allowed for this question.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the total area between $y = \\sin x$ and the $x$-axis for $0 \\le x \\le 2\\pi$, and explain why $\\int_0^{2\\pi} \\sin x\\,\\mathrm{d}x$ is different.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Split the integral at the $x$-intercept $x = \\pi$",
+              "explanation": "On $[0, \\pi]$, $\\sin x \\ge 0$; on $[\\pi, 2\\pi]$, $\\sin x \\le 0$. Take the absolute value of the negative part.",
+              "math": "A = \\int_0^{\\pi} \\sin x\\,\\mathrm{d}x + \\left|\\int_{\\pi}^{2\\pi} \\sin x\\,\\mathrm{d}x\\right|",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate each integral",
+              "explanation": "Recall $\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$.",
+              "math": "A = \\bigl[-\\cos x\\bigr]_0^{\\pi} + \\left|\\bigl[-\\cos x\\bigr]_{\\pi}^{2\\pi}\\right| = (1 - (-1)) + |-1 - 1| = 2 + 2 = 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Explain why the single integral differs",
+              "explanation": "The definite integral $\\int_0^{2\\pi} \\sin x\\,\\mathrm{d}x = [-\\cos x]_0^{2\\pi} = -1 - (-1) = 0$ evaluates the **signed** area: the region below the $x$-axis on $[\\pi, 2\\pi]$ contributes $-2$, which cancels the $+2$ above the axis on $[0, \\pi]$.",
+              "math": "\\int_0^{2\\pi} \\sin x\\,\\mathrm{d}x = 2 + (-2) = 0 \\neq 4",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$\\int_0^{\\pi} \\sin x\\,\\mathrm{d}x + \\left|\\int_{\\pi}^{2\\pi} \\sin x\\,\\mathrm{d}x\\right| = 2 + 2 = 4$.",
+            "The single integral $\\int_0^{2\\pi} \\sin x\\,\\mathrm{d}x = 0$ because the part below the $x$-axis counts negatively and cancels the positive part."
+          ]
+        }
+      ]
+    }
+  ]
+}

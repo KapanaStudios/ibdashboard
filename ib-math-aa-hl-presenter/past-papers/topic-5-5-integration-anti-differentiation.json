@@ -1,0 +1,940 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.5",
+  "topicTitle": "Integration as anti-differentiation and area",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.5",
+  "questions": [
+    {
+      "id": "math-t5-5.5-q1",
+      "label": "May 2025 P2 TZ1 Q3 (Population Rate of Change)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ1, Q3",
+      "subtopics": [
+        "definite integral",
+        "rate of change",
+        "net change",
+        "exponential decay",
+        "anti-differentiation"
+      ],
+      "context": "A population, $P$, has a rate of change modelled by $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = -104\\,000\\,\\mathrm{e}^{-0.0145t}$, where $t$ is the time measured in years since the start of $2022$. At the start of $2022$, the population was $6.78 \\times 10^6$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Based on this model, find the predicted population at the start of $2026$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Determine the time interval",
+              "explanation": "Since $t$ is measured in years from the start of $2022$, the start of $2022$ corresponds to $t = 0$ and the start of $2026$ corresponds to $t = 2026 - 2022 = 4$.",
+              "math": "t_0 = 0, \\qquad t_1 = 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set up the definite integral for the change in population",
+              "explanation": "By the Fundamental Theorem of Calculus (net change from a rate), integrating the rate of change $\\frac{\\mathrm{d}P}{\\mathrm{d}t}$ from $t = 0$ to $t = 4$ gives the total change in population $P(4) - P(0)$.",
+              "math": "\\Delta P = \\int_0^4 \\frac{\\mathrm{d}P}{\\mathrm{d}t}\\,\\mathrm{d}t = \\int_0^4 -104\\,000\\,\\mathrm{e}^{-0.0145t}\\,\\mathrm{d}t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the definite integral using the GDC",
+              "explanation": "Evaluating the definite integral numerically on a GDC (or analytically via $\\int \\mathrm{e}^{kt}\\,\\mathrm{d}t = \\frac{1}{k}\\mathrm{e}^{kt} + C$ from the IB Data Booklet) gives the net decrease in population over the $4$ years.",
+              "math": "\\Delta P = \\left[\\frac{-104\\,000}{-0.0145}\\mathrm{e}^{-0.0145t}\\right]_0^4 = -404\\,165.89\\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Add the initial population and round to 3 significant figures",
+              "explanation": "Add the change in population to the initial population $P(0) = 6.78 \\times 10^6$ (keeping full calculator accuracy during intermediate steps).",
+              "math": "P(4) = 6.78 \\times 10^6 - 404\\,165.89\\dots = 6\\,375\\,834.1\\dots \\approx 6\\,380\\,000 \\; (6.38 \\times 10^6)",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (definite integral): (M1) attempt to find change in population using a definite integral.",
+            "(A1) $t = 4$ at the start of $2026$ (seen anywhere).",
+            "(A1) $\\int_0^4 -104\\,000\\mathrm{e}^{-0.0145t}\\,\\mathrm{d}t$.",
+            "(A1) $= -404\\,165.8\\dots$ (more accurately $-404\\,165.89\\dots$).",
+            "(M1) attempt to add initial population to their change in population: $6.78 \\times 10^6 - 404\\,165.8\\dots = 6\\,375\\,834.1\\dots$.",
+            "A1 $6\\,380\\,000$ (or $6.38 \\times 10^6$).",
+            "Method 2 (indefinite integral): (M1) $P = \\int -104\\,000\\mathrm{e}^{-0.0145t}\\,\\mathrm{d}t$; (A1) $\\frac{-104\\,000\\mathrm{e}^{-0.0145t}}{-0.0145} + c = 7\\,172\\,413.7\\dots\\mathrm{e}^{-0.0145t} + c$; (M1) substitute $(0, 6.78 \\times 10^6)$ to find $c = -392\\,413.7\\dots$; (A1) full model; (A1) $t = 4$; A1 $6\\,380\\,000$ (or $6.38 \\times 10^6$)."
+          ],
+          "examinerNotes": "Do not confuse a rate of change with the population itself, and remember the negative sign in $-104\\,000\\mathrm{e}^{-0.0145t}$ indicates a decreasing population. In Paper 2, write the definite integral clearly before evaluating on your GDC."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.5-q2",
+      "label": "Nov 2025 P1 TZ1 Q9 (Derivative Sign Diagrams & Anti-differentiation)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "November 2025, Paper 1, TZ1, Q9",
+      "subtopics": [
+        "anti-differentiation",
+        "constant of integration",
+        "stationary points",
+        "point of inflexion",
+        "sign diagram"
+      ],
+      "context": "The function $f$ has a derivative given by $f'(x) = 3x^2 + 12x - 15$. The graph of $y = f(x)$ has horizontal tangents at the points where $x = a$ and $x = b$, where $a < b$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set the first derivative equal to zero",
+              "explanation": "A horizontal tangent occurs where the gradient $f'(x)$ is zero.",
+              "math": "3x^2 + 12x - 15 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Factorise and solve the quadratic equation",
+              "explanation": "Divide through by $3$ and factorise the resulting monic quadratic.",
+              "math": "x^2 + 4x - 5 = 0 \\implies (x + 5)(x - 1) = 0 \\implies x = -5 \\text{ or } x = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Assign $a$ and $b$ using $a < b$",
+              "explanation": "Since $a < b$, $a$ is the smaller root and $b$ is the larger root.",
+              "math": "a = -5, \\qquad b = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that $f'(x) = 0$ (seen anywhere).",
+            "(M1) attempt to solve quadratic equation (condone not seeing $= 0$).",
+            "A1 $a = -5$, $b = 1$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "context": "The following diagram shows three intervals along the $x$-axis defined by $a$ and $b$. The sign of the first derivative of $f$ is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-5-integration-anti-differentiation/t5-5-q2-sign-fprime.svg",
+              "alt": "Sign diagram of f'(x) showing positive for x < a, negative for a < x < b, and positive for x > b",
+              "caption": "Sign diagram of $f'(x)$ for $x < a$, $a < x < b$, and $x > b$."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a local maximum point or a local minimum point on the graph of $y = f(x)$ at $x = a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read the sign change of $f'(x)$ at $x = a$",
+              "explanation": "From the sign diagram, $f'(x)$ is positive for $x < a$ (so $f$ is increasing) and negative for $a < x < b$ (so $f$ is decreasing). Thus the gradient changes from positive to negative as $x$ increases through $a$.",
+              "math": "f'(x): (+) \\longrightarrow 0 \\longrightarrow (-) \\text{ at } x = a",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude the nature of the stationary point",
+              "explanation": "A function that changes from increasing to decreasing at a stationary point attains a local maximum there. (Alternatively, $f''(x) = 6x + 12$ gives $f''(-5) = -18 < 0$.)",
+              "math": "\\text{Local maximum point at } x = a",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 (local) maximum.",
+            "R1 $f'(x)$ (or gradient) changes from positive to negative at $x = a$, OR $f(x)$ changes from increasing to decreasing at $x = a$, OR $f''(a) = -18$ (accept $f''(a) < 0$).",
+            "Note: Do not award A0R1."
+          ],
+          "examinerNotes": "Always state the direction of change explicitly (from positive to negative, not just 'changes sign')."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The second derivative $f''(x)$ is zero at $x = c$.",
+          "prompt": "Find the value of $c$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $f'(x)$ to find $f''(x)$",
+              "explanation": "Apply the power rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ from the IB Data Booklet to $f'(x) = 3x^2 + 12x - 15$.",
+              "math": "f''(x) = 6x + 12",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set $f''(c) = 0$ and solve for $c$",
+              "explanation": "Substitute $x = c$ into $f''(x) = 0$ and solve the linear equation.",
+              "math": "6c + 12 = 0 \\implies 6c = -12 \\implies c = -2",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $f''(x) = 6x + 12$.",
+            "(A1) $6c + 12 = 0$.",
+            "A1 $c = -2$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "State",
+          "context": "The second derivative $f''(x)$ is zero at $x = c$. The following diagram shows two intervals along the $x$-axis defined by $c$. The sign of the second derivative is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-5-integration-anti-differentiation/t5-5-q2-sign-fdoubleprime.svg",
+              "alt": "Sign diagram of f''(x) showing negative for x < c and positive for x > c",
+              "caption": "Sign diagram of $f''(x)$ for $x < c$ and $x > c$."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a point of inflexion on the graph of $y = f(x)$ at $x = c$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Check whether $f''(x)$ changes sign at $x = c$",
+              "explanation": "The sign diagram shows $f''(x) < 0$ (concave down) for $x < c$ and $f''(x) > 0$ (concave up) for $x > c$. Therefore the second derivative changes sign (and concavity changes) at $x = c$.",
+              "math": "f''(x): (-) \\longrightarrow 0 \\longrightarrow (+) \\text{ at } x = c",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Because $f''(x)$ changes sign at $x = c$, there is a point of inflexion on $y = f(x)$ at $x = c$.",
+              "math": "\\text{Yes, there is a point of inflexion at } x = c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 yes (there is a point of inflexion at $x = c$).",
+            "R1 $f''(x)$ (or second derivative) changes sign at $x = c$, OR concavity (of $f$) changes at $x = c$, OR $f'(x)$ / gradient is decreasing to the left of $c$ and increasing to the right of $c$.",
+            "Note: Award R0 if their only reason is that $f''(c) = 0$. Do not award A0R1."
+          ],
+          "examinerNotes": "Stating $f''(c) = 0$ alone is insufficient for a point of inflexion; you must explicitly mention the sign change of $f''(x)$ (or change in concavity)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Given that $f(-2) = 36$, find $f(x)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Recognise anti-differentiation",
+              "explanation": "To recover $f(x)$ from $f'(x) = 3x^2 + 12x - 15$, integrate $f'(x)$ with respect to $x$ using the IB Data Booklet power rule $\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1} + C$ ($n \\neq -1$).",
+              "math": "f(x) = \\int \\left(3x^2 + 12x - 15\\right)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term and include $+C$",
+              "explanation": "Compute each term's antiderivative and simplify the coefficients, keeping the constant of integration $C$.",
+              "math": "f(x) = 3\\left(\\frac{x^3}{3}\\right) + 12\\left(\\frac{x^2}{2}\\right) - 15x + C = x^3 + 6x^2 - 15x + C",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the boundary condition $f(-2) = 36$",
+              "explanation": "Plug in $x = -2$ and $f(-2) = 36$ to solve for $C$.",
+              "math": "36 = (-2)^3 + 6(-2)^2 - 15(-2) + C = -8 + 24 + 30 + C = 46 + C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find $C$ and write the final expression for $f(x)$",
+              "explanation": "Solve for $C$ and substitute back into the general antiderivative.",
+              "math": "C = 36 - 46 = -10 \\implies f(x) = x^3 + 6x^2 - 15x - 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognize to find $\\int f'(x)\\,\\mathrm{d}x$.",
+            "(A1) $x^3 + 6x^2 - 15x\\,(+C)$.",
+            "(M1) substitution of $(-2, 36)$ into their integrated expression (must contain $+C$).",
+            "A1 $C = -10$ and $f(x) = x^3 + 6x^2 - 15x - 10$."
+          ],
+          "examinerNotes": "Watch the signs carefully when evaluating at $x = -2$: $(-2)^3 = -8$, $6(-2)^2 = +24$, and $-15(-2) = +30$. Never forget $+C$ before substituting."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.5-q3",
+      "label": "May 2026 P1 TZA Q2 (Velocity to Displacement)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2026, Paper 1, TZA, Q2",
+      "subtopics": [
+        "anti-differentiation",
+        "kinematics",
+        "exponential integral",
+        "logarithmic integral",
+        "initial condition"
+      ],
+      "context": "A particle $P$ is travelling along a straight line, with displacement measured relative to a point $O$ on the line. The velocity, $v\\text{ m s}^{-1}$, of the particle at time $t$ seconds is given by $$v = \\frac{1}{t + 1} + \\mathrm{e}^{-t}, \\quad \\text{where } t \\ge 0.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\displaystyle\\int \\left(\\frac{1}{t + 1} + \\mathrm{e}^{-t}\\right)\\,\\mathrm{d}t$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply standard IB Data Booklet integrals",
+              "explanation": "From the IB Math AA HL Data Booklet, $\\int \\frac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$ and $\\int \\mathrm{e}^x\\,\\mathrm{d}x = \\mathrm{e}^x + C$. Using the linear substitutions $u = t + 1$ ($\\mathrm{d}u = \\mathrm{d}t$) and $w = -t$ ($\\mathrm{d}w = -\\mathrm{d}t$), integrate each term separately.",
+              "math": "\\int \\frac{1}{t + 1}\\,\\mathrm{d}t = \\ln|t + 1| + C_1, \\qquad \\int \\mathrm{e}^{-t}\\,\\mathrm{d}t = -\\mathrm{e}^{-t} + C_2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Combine terms with a single constant of integration",
+              "explanation": "Since $t \\ge 0$, we have $t + 1 > 0$, so $\\ln|t + 1| = \\ln(t + 1)$ (either form is valid here). Include $+C$ for the indefinite integral.",
+              "math": "\\int \\left(\\frac{1}{t + 1} + \\mathrm{e}^{-t}\\right)\\,\\mathrm{d}t = \\ln(t + 1) - \\mathrm{e}^{-t} + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $\\ln|t + 1|$ (or $\\ln(t + 1)$ since $t \\ge 0$).",
+            "A1 $-\\mathrm{e}^{-t} + C$ (deduct 1 mark if $+C$ is omitted, as is standard in IB P1)."
+          ],
+          "examinerNotes": "Always check your antiderivative by differentiating: $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\ln(t + 1) - \\mathrm{e}^{-t} + C\\right) = \\frac{1}{t + 1} + \\mathrm{e}^{-t}$. May 2026 phone scan without official markscheme."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Initially the particle is at $O$.",
+          "prompt": "Find an expression for the displacement, $s$ metres, in terms of $t$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate displacement and velocity",
+              "explanation": "Velocity is the derivative of displacement, $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$, so $s(t) = \\int v(t)\\,\\mathrm{d}t$. Using the result from part (a) and noting $t + 1 > 0$ for $t \\ge 0$:",
+              "math": "s = \\ln(t + 1) - \\mathrm{e}^{-t} + C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the initial condition $s(0) = 0$",
+              "explanation": "Initially ($t = 0$), the particle is at $O$, so $s = 0$. Substitute $t = 0$ and $s = 0$ into the equation and evaluate $\\ln 1 = 0$ and $\\mathrm{e}^0 = 1$.",
+              "math": "0 = \\ln(0 + 1) - \\mathrm{e}^0 + C \\implies 0 = 0 - 1 + C \\implies C = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the displacement expression",
+              "explanation": "Substitute $C = 1$ back into $s(t)$.",
+              "math": "s = \\ln(t + 1) - \\mathrm{e}^{-t} + 1 \\quad (t \\ge 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) recognise $s = \\int v\\,\\mathrm{d}t$ and write $s = \\ln(t + 1) - \\mathrm{e}^{-t} + C$.",
+            "(M1) substitute $t = 0, s = 0$ to solve for $C$ (getting $C = 1$).",
+            "A1 $s = \\ln(t + 1) - \\mathrm{e}^{-t} + 1$."
+          ],
+          "examinerNotes": "Common trap: assuming $C = 0$ just because $s(0) = 0$. Here $-\\mathrm{e}^0 = -1$, so $C$ must be $+1$ to cancel it! May 2026 phone scan without official markscheme."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.5-q4",
+      "label": "May 2026 P3 TZA Q1 (Summing Powers of Integers & Area Bounds)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 30,
+      "source": "May 2026, Paper 3, TZA, Q1",
+      "subtopics": [
+        "area under a curve",
+        "definite integral",
+        "summation",
+        "arithmetic sequence",
+        "telescoping series"
+      ],
+      "context": "This question considers different methods of summing powers of integers.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "The sum of the first $n$ positive integers, each raised to the power zero, is given by $S_0(n) = 1^0 + 2^0 + \\dots + n^0$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find the value of $S_0(4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate each term for $n = 4$",
+              "explanation": "Any non-zero number raised to the power $0$ equals $1$.",
+              "math": "S_0(4) = 1^0 + 2^0 + 3^0 + 4^0 = 1 + 1 + 1 + 1 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $S_0(4) = 4$."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "context": "Recall that $S_0(n) = 1^0 + 2^0 + \\dots + n^0$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Write down a simplified expression for $S_0(n)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add $n$ copies of $1$",
+              "explanation": "There are $n$ terms in the sum and every term equals $1$.",
+              "math": "S_0(n) = \\underbrace{1 + 1 + \\dots + 1}_{n \\text{ terms}} = n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $S_0(n) = n$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The sum of the first $n$ positive integers, each raised to the power $1$, is given by $S_1(n) = 1^1 + 2^1 + \\dots + n^1$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Use the fact that $S_1(n)$ is the sum of $n$ terms of an arithmetic sequence to show that $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify arithmetic sequence parameters",
+              "explanation": "The series $1 + 2 + 3 + \\dots + n$ is an arithmetic series with first term $u_1 = 1$, common difference $d = 1$, and last term $u_n = n$.",
+              "math": "u_1 = 1, \\qquad d = 1, \\qquad u_n = n",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the IB Data Booklet arithmetic sum formula",
+              "explanation": "From the IB Math AA HL Data Booklet, $S_n = \\frac{n}{2}\\bigl(2u_1 + (n - 1)d\\bigr) = \\frac{n}{2}(u_1 + u_n)$.",
+              "math": "S_1(n) = \\frac{n}{2}(1 + n) \\quad \\text{or} \\quad \\frac{n}{2}\\bigl(2(1) + (n - 1)(1)\\bigr)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand and simplify to the required form",
+              "explanation": "Multiply out the bracket and split the fraction to match the target expression.",
+              "math": "S_1(n) = \\frac{n(n + 1)}{2} = \\frac{n^2 + n}{2} = \\frac{n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 identifying $u_1 = 1$, $d = 1$ (or $u_1 = 1$, $u_n = n$).",
+            "(M1) substituting into $S_n = \\frac{n}{2}(u_1 + u_n)$ or $\\frac{n}{2}(2u_1 + (n-1)d)$.",
+            "A1 expanding $\\frac{n^2 + n}{2}$ to obtain the given result $\\frac{n^2}{2} + \\frac{n}{2}$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The sum of the first $n$ square numbers is given by $S_2(n) = 1^2 + 2^2 + 3^2 + \\dots + n^2$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find $S_2(5)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add the first $5$ square numbers",
+              "explanation": "Compute each square from $1^2$ to $5^2$ and sum them.",
+              "math": "S_2(5) = 1^2 + 2^2 + 3^2 + 4^2 + 5^2 = 1 + 4 + 9 + 16 + 25 = 55",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $S_2(5) = 55$."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "context": "The following graph shows three rectangles, where the heights of the rectangles are consecutive square numbers, and the width of each rectangle is $1$. The graph may be extended in a similar way to include any number of rectangles. The curve $y = f(x)$ passes through the top right corner of each rectangle.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-5-integration-anti-differentiation/t5-5-q4-rects-upper.svg",
+              "alt": "Graph of curve f passing through top-right corners (1, 1), (2, 4), and (3, 9) of three shaded rectangles of width 1 and heights 1, 4, and 9",
+              "caption": "Three shaded rectangles of width $1$ and heights $1, 4, 9$ with curve $f$ passing through each top-right corner."
+            }
+          ],
+          "prompt": "Write down an expression for $f(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify the pattern of the top-right corners",
+              "explanation": "The top-right corners of the rectangles are $(1, 1)$, $(2, 4)$, $(3, 9)$, and in general $(k, k^2)$ for each positive integer $k$. The curve also passes through $(0, 0)$.",
+              "math": "f(x) = x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $f(x) = x^2$."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Show that",
+          "context": "Consider the graph from (d)(i) extended to $n$ rectangles of width $1$ with heights given by consecutive square numbers $1^2, 2^2, \\dots, n^2$, and the curve $y = f(x)$ passing through the top right corner of each rectangle. Recall $S_2(n) = 1^2 + 2^2 + \\dots + n^2$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-5-integration-anti-differentiation/t5-5-q4-rects-upper.svg",
+              "alt": "Graph of curve f passing through top-right corners (1, 1), (2, 4), and (3, 9) of three shaded rectangles of width 1 and heights 1, 4, and 9",
+              "caption": "Reference graph for $n = 3$ rectangles extending to $n$ rectangles on $[0, n]$."
+            }
+          ],
+          "prompt": "By considering the total area of the first $n$ rectangles and the area under the curve, show that $S_2(n) > \\frac{n^3}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express the total area of the first $n$ rectangles",
+              "explanation": "Each rectangle has width $1$ and the $k$-th rectangle (on $[k-1, k]$) has height $k^2$, so its area is $1 \\times k^2 = k^2$.",
+              "math": "A_{\\text{rect}} = 1(1^2) + 1(2^2) + \\dots + 1(n^2) = S_2(n)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare the rectangles to the area under $y = x^2$ on $[0, n]$",
+              "explanation": "Because $f(x) = x^2$ is strictly increasing on $[0, n]$ and passes through the top-right corner $(k, k^2)$ of each rectangle, every rectangle extends strictly above the curve on $[k-1, k)$. Thus the total area of the $n$ rectangles is strictly greater than the area under $y = x^2$ from $x = 0$ to $x = n$.",
+              "math": "S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate using the IB Data Booklet power rule $\\int x^m\\,\\mathrm{d}x = \\frac{x^{m+1}}{m+1} + C$ and apply the limits $0$ and $n$.",
+              "math": "\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3} - 0 = \\frac{n^3}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude the inequality",
+              "explanation": "Combine the area inequality with the evaluated integral.",
+              "math": "S_2(n) > \\frac{n^3}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 total area of the first $n$ rectangles is $1^2 + 2^2 + \\dots + n^2 = S_2(n)$.",
+            "(M1) stating that the rectangles lie above $y = x^2$ on $[0, n]$ (since $f$ is increasing on $x \\ge 0$), so $S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x$.",
+            "A1 evaluating $\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3}$.",
+            "A1 clearly concluding $S_2(n) > \\frac{n^3}{3}$."
+          ]
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Show that",
+          "context": "Recall the curve $y = f(x)$ and the rectangles of width $1$ with heights $1^2, 2^2, \\dots, n^2$, where $S_2(n) = 1^2 + 2^2 + \\dots + n^2$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-5-integration-anti-differentiation/t5-5-q4-rects-upper.svg",
+              "alt": "Graph of curve f passing through top-right corners (1, 1), (2, 4), and (3, 9) of three shaded rectangles of width 1 and heights 1, 4, and 9",
+              "caption": "Original right-endpoint rectangles from (d)(i)."
+            }
+          ],
+          "prompt": "Use a similar method to show that $S_2(n) < \\frac{n^3}{3} + n^2 + n$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Translate the rectangles right by $1$ unit to lie beneath $y = x^2$",
+              "explanation": "Place the $n$ rectangles of width $1$ and heights $1^2, 2^2, \\dots, n^2$ on the intervals $[1, 2], [2, 3], \\dots, [n, n + 1]$, so each rectangle touches $y = x^2$ at its top-left corner $(k, k^2)$. Because $y = x^2$ is strictly increasing on $[1, n + 1]$, every rectangle lies completely beneath the curve. (Equivalently, keep the rectangles on $[0, n]$ and shift the curve left to $y = (x + 1)^2$.)",
+              "math": "A_{\\text{rect}} = S_2(n) < \\int_1^{n+1} x^2\\,\\mathrm{d}x",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-5-integration-anti-differentiation/t5-5-q4-rects-lower-sol.svg",
+                  "alt": "Solution diagram showing y = x squared on [1, 4] above three rectangles of width 1 and heights 1, 4, and 9",
+                  "caption": "For $n = 3$, shifting the three rectangles to $[1, 2], [2, 3], [3, 4]$ places them strictly beneath $y = x^2$ on $[1, 4]$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate $x^2$ from $x = 1$ to $x = n + 1$.",
+              "math": "\\int_1^{n+1} x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_1^{n+1} = \\frac{(n + 1)^3}{3} - \\frac{1^3}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand $(n + 1)^3$ and simplify",
+              "explanation": "Use $(n + 1)^3 = n^3 + 3n^2 + 3n + 1$ and cancel the constant terms $+1$ and $-1$.",
+              "math": "\\frac{n^3 + 3n^2 + 3n + 1 - 1}{3} = \\frac{n^3 + 3n^2 + 3n}{3} = \\frac{n^3}{3} + n^2 + n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Conclude the upper bound",
+              "explanation": "Combine the strict inequality with the simplified integral value.",
+              "math": "S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) translating rectangles $1$ unit right to $[1, n+1]$ beneath $y = x^2$ (or shifting the curve to $y = (x+1)^2$ on $[0, n]$) and writing $S_2(n) < \\int_1^{n+1} x^2\\,\\mathrm{d}x$ (or $\\int_0^n (x+1)^2\\,\\mathrm{d}x$).",
+            "A1 antiderivative and limits: $\\frac{(n+1)^3 - 1}{3}$.",
+            "(M1) expanding $(n+1)^3 = n^3 + 3n^2 + 3n + 1$ and simplifying.",
+            "A1 concluding $S_2(n) < \\frac{n^3}{3} + n^2 + n$."
+          ],
+          "examinerNotes": "Watch the lower limit! Using $\\int_0^{n+1} x^2\\,\\mathrm{d}x$ gives $\\frac{n^3}{3} + n^2 + n + \\frac{1}{3}$ (missing the target by $+\\frac{1}{3}$). Because the first rectangle starts at $x = 1$, integrate from $1$ to $n + 1$. May 2026 phone scan without official markscheme."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the sequence $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$. Some of the values of $u_n$ and $\\sum_{r=1}^n u_r$ are shown in the following table.",
+          "table": {
+            "headers": [
+              "$n$",
+              "$u_n$",
+              "$\\sum_{r=1}^n u_r$"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$1$",
+                "$1$"
+              ],
+              [
+                "$2$",
+                "$7$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "$4$",
+                "$37$",
+                "$64$"
+              ]
+            ]
+          },
+          "prompt": "Find the value of $a$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 3$ into the formula for $u_n$",
+              "explanation": "In the row for $n = 3$, $a = u_3$.",
+              "math": "a = u_3 = 3^3 - (3 - 1)^3 = 27 - 8 = 19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $a = 19$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "context": "Consider the sequence $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$ and the table of values of $u_n$ and $\\sum_{r=1}^n u_r$.",
+          "table": {
+            "headers": [
+              "$n$",
+              "$u_n$",
+              "$\\sum_{r=1}^n u_r$"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$1$",
+                "$1$"
+              ],
+              [
+                "$2$",
+                "$7$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "$4$",
+                "$37$",
+                "$64$"
+              ]
+            ]
+          },
+          "prompt": "Find the value of $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add $u_3$ to the previous partial sum",
+              "explanation": "Using $a = u_3 = 19$, compute $\\sum_{r=1}^3 u_r = \\sum_{r=1}^2 u_r + u_3$. (Check: $27 + 37 = 64$, matching the $n = 4$ row!)",
+              "math": "b = 8 + 19 = 27",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $b = 27$."
+          ]
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Suggest",
+          "context": "From the table for $u_n = n^3 - (n - 1)^3$ ($n \\in \\mathbb{Z}^+$), the values of $\\sum_{r=1}^n u_r$ for $n = 1, 2, 3, 4$ are $1, 8, 27, 64$.",
+          "prompt": "Suggest an expression for $\\sum_{r=1}^n u_r$ in terms of $n$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Recognise the perfect cubes",
+              "explanation": "Notice that $1 = 1^3$, $8 = 2^3$, $27 = 3^3$, and $64 = 4^3$.",
+              "math": "\\sum_{r=1}^n u_r = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $\\sum_{r=1}^n u_r = n^3$."
+          ]
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Prove",
+          "context": "Recall $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Use the definition of $u_n$ to prove that your suggestion is true.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Expand the sum term by term",
+              "explanation": "Write out $\\sum_{r=1}^n \\bigl(r^3 - (r - 1)^3\\bigr)$ showing the first few terms and the last two terms.",
+              "math": "\\sum_{r=1}^n u_r = (1^3 - 0^3) + (2^3 - 1^3) + (3^3 - 2^3) + \\dots + \\bigl((n-1)^3 - (n-2)^3\\bigr) + \\bigl(n^3 - (n-1)^3\\bigr)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Cancel consecutive opposite terms (telescoping sum)",
+              "explanation": "Every intermediate cube cancels: $1^3$ cancels $-1^3$, $2^3$ cancels $-2^3$, up to $(n-1)^3$ cancelling $-(n-1)^3$.",
+              "math": "\\sum_{r=1}^n u_r = -0^3 + n^3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to obtain $n^3$",
+              "explanation": "Since $0^3 = 0$, only $n^3$ remains for every $n \\in \\mathbb{Z}^+$.",
+              "math": "\\sum_{r=1}^n u_r = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) writing out $\\sum_{r=1}^n (r^3 - (r-1)^3)$ explicitly with at least the first two and last terms.",
+            "A1 clearly showing telescoping cancellation of intermediate terms.",
+            "A1 simplifying $n^3 - 0^3 = n^3$ to prove the conjecture."
+          ]
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Find",
+          "context": "Recall $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find a quadratic expression for $u_n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand $(n - 1)^3$",
+              "explanation": "Use the binomial expansion $(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$.",
+              "math": "(n - 1)^3 = n^3 - 3n^2 + 3n - 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Subtract from $n^3$ and simplify",
+              "explanation": "Distribute the negative sign carefully; the $n^3$ terms cancel.",
+              "math": "u_n = n^3 - (n^3 - 3n^2 + 3n - 1) = 3n^2 - 3n + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) expanding $(n - 1)^3 = n^3 - 3n^2 + 3n - 1$.",
+            "A1 $u_n = 3n^2 - 3n + 1$."
+          ]
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Write",
+          "context": "Recall $S_0(n) = \\sum_{r=1}^n r^0$, $S_1(n) = \\sum_{r=1}^n r^1$, and $S_2(n) = \\sum_{r=1}^n r^2$.",
+          "prompt": "Hence, write $\\sum_{r=1}^n u_r$ in terms of $S_2(n)$, $S_1(n)$ and $S_0(n)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Split the sum using linearity",
+              "explanation": "Substitute $u_r = 3r^2 - 3r + 1 = 3r^2 - 3r^1 + r^0$ and separate into three sums, factoring out constants.",
+              "math": "\\sum_{r=1}^n u_r = \\sum_{r=1}^n (3r^2 - 3r + 1) = 3\\sum_{r=1}^n r^2 - 3\\sum_{r=1}^n r^1 + \\sum_{r=1}^n r^0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rewrite using $S_2(n)$, $S_1(n)$, and $S_0(n)$",
+              "explanation": "Replace each sum with its corresponding notation.",
+              "math": "\\sum_{r=1}^n u_r = 3S_2(n) - 3S_1(n) + S_0(n)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) splitting $\\sum_{r=1}^n (3r^2 - 3r + 1)$ into separate sums.",
+            "A1 $3S_2(n) - 3S_1(n) + S_0(n)$."
+          ]
+        },
+        {
+          "part": "(g)(iii)",
+          "commandTerm": "Show that",
+          "context": "Recall from earlier parts that $\\sum_{r=1}^n u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n) = n$.",
+          "prompt": "Hence, show that $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute the known expressions into the identity",
+              "explanation": "Substitute $\\sum_{r=1}^n u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n) = n$ into $3S_2(n) - 3S_1(n) + S_0(n) = \\sum_{r=1}^n u_r$.",
+              "math": "n^3 = 3S_2(n) - 3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Isolate $3S_2(n)$ and combine like terms",
+              "explanation": "Expand the bracket and move all terms except $3S_2(n)$ to the left-hand side.",
+              "math": "3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{3n}{2} - n = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide both sides by $3$",
+              "explanation": "Divide every term by $3$ to obtain the target formula.",
+              "math": "S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) substituting $\\sum u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n) = n$ into (g)(ii).",
+            "A1 simplifying to $3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}$.",
+            "A1 dividing by $3$ to show $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$."
+          ]
+        },
+        {
+          "part": "(g)(iv)",
+          "commandTerm": "Show that",
+          "context": "From part (d), for all $n \\in \\mathbb{Z}^+$, $\\frac{n^3}{3} < S_2(n) < \\frac{n^3}{3} + n^2 + n$.",
+          "prompt": "Show that the expression for $S_2(n)$ given in (g)(iii) is consistent with the inequalities in part (d).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Verify the lower bound $S_2(n) > \\frac{n^3}{3}$",
+              "explanation": "Compare each term for $n \\in \\mathbb{Z}^+$ (so $n > 0$).",
+              "math": "S_2(n) - \\frac{n^3}{3} = \\frac{n^2}{2} + \\frac{n}{6} > 0 \\quad \\text{for all } n \\in \\mathbb{Z}^+ \\implies S_2(n) > \\frac{n^3}{3}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Verify the upper bound $S_2(n) < \\frac{n^3}{3} + n^2 + n$",
+              "explanation": "Subtract $S_2(n)$ from the upper bound and confirm the difference is strictly positive for all $n \\in \\mathbb{Z}^+$. (Equivalently, note $\\frac{1}{2} < 1$ and $\\frac{1}{6} < 1$, so $\\frac{n^2}{2} < n^2$ and $\\frac{n}{6} < n$.)",
+              "math": "\\left(\\frac{n^3}{3} + n^2 + n\\right) - S_2(n) = \\frac{n^2}{2} + \\frac{5n}{6} > 0 \\quad \\text{for all } n \\in \\mathbb{Z}^+ \\implies S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "R1 showing $\\frac{n^2}{2} + \\frac{n}{6} > 0$ for all $n \\in \\mathbb{Z}^+$, hence $S_2(n) > \\frac{n^3}{3}$.",
+            "R1 showing $\\frac{n^2}{2} < n^2$ and $\\frac{n}{6} < n$ (or subtracting to get $\\frac{n^2}{2} + \\frac{5n}{6} > 0$) for all $n \\in \\mathbb{Z}^+$, hence $S_2(n) < \\frac{n^3}{3} + n^2 + n$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.5-ex1",
+      "label": "Extra Practice 1 (Anti-differentiation with Boundary Condition)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.5 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "anti-differentiation",
+        "constant of integration",
+        "boundary condition",
+        "polynomial integration"
+      ],
+      "context": "Given $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 + x$ and $y = 10$ when $x = 1$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find $y$ in terms of $x$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate using the power rule",
+              "explanation": "Apply the IB Data Booklet rule $\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1} + C$ ($n \\neq -1$) term by term, including the constant of integration $C$.",
+              "math": "y = \\int (3x^2 + x)\\,\\mathrm{d}x = x^3 + \\frac{1}{2}x^2 + C",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the boundary condition $(1, 10)$",
+              "explanation": "Use $x = 1$ and $y = 10$ to find $C$.",
+              "math": "10 = 1^3 + \\frac{1}{2}(1)^2 + C = 1.5 + C \\implies C = 8.5",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the final equation for $y$",
+              "explanation": "Substitute $C = 8.5$ (or $\\frac{17}{2}$) back into the equation.",
+              "math": "y = x^3 + \\frac{1}{2}x^2 + 8.5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $y = x^3 + \\frac{1}{2}x^2 + C$.",
+            "(M1) substitute $x = 1, y = 10$ to obtain $10 = 1.5 + C \\implies C = 8.5$.",
+            "A1 $y = x^3 + \\frac{1}{2}x^2 + 8.5$ (accept $+\\frac{17}{2}$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.5-ex2",
+      "label": "Extra Practice 2 (Area Under a Quadratic Curve)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.5 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "definite integral",
+        "area under a curve",
+        "polynomial integration"
+      ],
+      "context": "Consider the curve $y = 3x^2 + 4$. Note that $3x^2 + 4 > 0$ for all $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the area between $y = 3x^2 + 4$, the $x$-axis and the lines $x = 2$ and $x = 6$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the definite integral",
+              "explanation": "Since $y = 3x^2 + 4 > 0$ on $[2, 6]$, the area between the curve and the $x$-axis is given directly by the definite integral from $x = 2$ to $x = 6$.",
+              "math": "A = \\int_2^6 (3x^2 + 4)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the antiderivative",
+              "explanation": "Integrate term by term using $\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1}$ ($n \\neq -1$).",
+              "math": "A = \\left[x^3 + 4x\\right]_2^6",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate at the upper and lower limits",
+              "explanation": "Subtract the value at $x = 2$ from the value at $x = 6$.",
+              "math": "A = (6^3 + 4 \\cdot 6) - (2^3 + 4 \\cdot 2) = (216 + 24) - (8 + 8) = 240 - 16 = 224",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $\\int_2^6 (3x^2 + 4)\\,\\mathrm{d}x$.",
+            "A1 $[x^3 + 4x]_2^6$.",
+            "A1 $240 - 16 = 224$."
+          ]
+        }
+      ]
+    }
+  ]
+}

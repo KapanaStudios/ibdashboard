@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.2",
+  "topicTitle": "Increasing and decreasing functions",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.2",
+  "questions": [
+    {
+      "id": "math-t5-5.2-q1",
+      "label": "May 2025 P2 TZ2 Q3 (Decreasing & Concave-Up Intervals)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ2, Q3",
+      "subtopics": [
+        "increasing and decreasing functions",
+        "first derivative test",
+        "concavity",
+        "second derivative",
+        "GDC root finding"
+      ],
+      "context": "The derivative of a function $f$ is given by $f'(x) = 4 + 2x - 3e^x$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the values of $x$ for which $f$ is decreasing.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "State the condition for $f$ to be decreasing",
+              "explanation": "A differentiable function $f$ is decreasing where its gradient (first derivative) is negative.",
+              "math": "f'(x) < 0 \\implies 4 + 2x - 3e^x < 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Graph $y = f'(x)$ on GDC and find its roots",
+              "explanation": "Plot $y = 4 + 2x - 3e^x$ on the GDC and solve $f'(x) = 0$ numerically to locate the critical values where the sign of $f'(x)$ can change.",
+              "math": "x = -1.73554\\ldots \\approx -1.74 \\qquad \\text{or} \\qquad x = 0.517999\\ldots \\approx 0.518",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-2-increasing-decreasing-functions/t5-2-q1-fp-graph.svg",
+                  "alt": "Graph of f'(x) = 4 + 2x - 3e^x showing roots at x = -1.74 and x = 0.518 and shaded regions where f'(x) < 0",
+                  "caption": "GDC sketch of $y = f'(x)$ showing $f'(x) < 0$ outside the two roots."
+                }
+              ]
+            },
+            {
+              "label": "Identify the intervals where $f'(x) < 0$",
+              "explanation": "From the graph (or checking $f'(-2) \\approx -0.406 < 0$, $f'(0) = 1 > 0$, and $f'(1) \\approx -2.15 < 0$), $f'(x)$ lies below the $x$-axis outside the two roots.",
+              "math": "x < -1.74 \\quad \\text{or} \\quad x > 0.518",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) one critical value (seen anywhere): $x = -1.73554\\ldots$ or $x = 0.517999\\ldots$",
+            "(M1) recognizing that for $f$ to be decreasing $f'(x) < 0$",
+            "A1 $x \\le -1.74$ and $x \\ge 0.518$ OR $x < -1.74$ and $x > 0.518$"
+          ],
+          "examinerNotes": "On Paper 2, sketch $y = f'(x)$ directly rather than attempting to solve $4 + 2x - 3e^x = 0$ algebraically. The official markscheme accepts either strict ($<, >$) or weak ($\\le, \\ge$) inequalities."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the values of $x$ for which the graph of $f$ is concave-up.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $f'(x)$ to find $f''(x)$",
+              "explanation": "A graph is concave-up where its second derivative is positive (equivalently, where $f'(x)$ is increasing). Using the IB Math AA HL Formula Booklet rules $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(e^x) = e^x$:",
+              "math": "f''(x) = 2 - 3e^x > 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the critical value where $f''(x) = 0$",
+              "explanation": "Solve $2 - 3e^x = 0$ algebraically (or locate the local maximum of $y = f'(x)$ on the GDC).",
+              "math": "3e^x = 2 \\implies e^x = \\frac{2}{3} \\implies x = \\ln\\left(\\frac{2}{3}\\right) \\approx -0.405465\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve the inequality $f''(x) > 0$",
+              "explanation": "Since $e^x$ is strictly increasing, $e^x < \\frac{2}{3}$ holds for all $x$ strictly below $\\ln\\left(\\frac{2}{3}\\right)$ (check: $f''(0) = -1 < 0$ and $f''(-1) = 2 - 3e^{-1} \\approx 0.896 > 0$).",
+              "math": "x < \\ln\\left(\\frac{2}{3}\\right) \\quad (\\text{or } x < -0.405)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) correct critical value $x = -0.405465\\ldots \\left(= \\ln\\frac{2}{3}\\right)$ (seen anywhere)",
+            "(M1) attempt to find maximum of $f'$ OR recognizing that $f''(x) > 0$ OR sketching graph of $f''$ OR $f''(x) = 2 - 3e^x$",
+            "A1 concave-up for $x < \\ln\\frac{2}{3}$ OR $x < -0.405$"
+          ],
+          "examinerNotes": "You can also read the answer directly off the GDC graph of $f'(x)$: the graph of $f$ is concave-up where $f'(x)$ is increasing, which is to the left of its maximum at $x \\approx -0.405$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.2-q2",
+      "label": "Nov 2025 P1 TZ1 Q9 (Stationary Points, Inflexion & Antiderivative)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "November 2025, Paper 1, TZ1, Q9",
+      "subtopics": [
+        "stationary points",
+        "first derivative sign diagram",
+        "second derivative test",
+        "point of inflexion",
+        "indefinite integration"
+      ],
+      "context": "The function $f$ has a derivative given by $f'(x) = 3x^2 + 12x - 15$.\n\nThe graph of $y = f(x)$ has horizontal tangents at the points where $x = a$ and $x = b$, $a < b$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set the first derivative equal to zero",
+              "explanation": "Horizontal tangents occur where the gradient of the curve is zero, so $f'(x) = 0$.",
+              "math": "3x^2 + 12x - 15 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Factorise the quadratic equation",
+              "explanation": "Divide through by the common factor $3$ and factorise the resulting quadratic.",
+              "math": "x^2 + 4x - 5 = 0 \\implies (x + 5)(x - 1) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Assign $a$ and $b$ using $a < b$",
+              "explanation": "The roots are $x = -5$ and $x = 1$. Since $a < b$, match $a$ to the smaller value and $b$ to the larger value.",
+              "math": "a = -5, \\qquad b = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that $f'(x) = 0$ (seen anywhere)",
+            "(M1) attempt to solve quadratic equation (condone not seeing $= 0$)",
+            "A1 $a = -5$, $b = 1$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "context": "The following diagram shows three intervals along the $x$-axis defined by $a$ and $b$. The sign of the **first derivative** of $f$ is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-2-increasing-decreasing-functions/t5-2-q2-fp-sign-diagram.svg",
+              "alt": "Sign diagram of the first derivative of f with points a and b on the x-axis showing signs +, -, +",
+              "caption": "Sign diagram of $f'(x)$ (Nov 2025 P1 TZ1 Q9)."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a local maximum point or a local minimum point on the graph of $y = f(x)$ at $x = a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read the sign change of $f'(x)$ across $x = a$",
+              "explanation": "To the left of $a$, $f'(x) > 0$ so $f$ is increasing. To the right of $a$, $f'(x) < 0$ so $f$ is decreasing.",
+              "math": "f'(x):\\; + \\longrightarrow - \\quad \\text{at } x = a",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude the nature of the stationary point",
+              "explanation": "Because the function rises into $x = a$ and falls away from it (also confirmed by $f''(-5) = -18 < 0$), the point is a local maximum.",
+              "math": "\\text{Local maximum at } x = a",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 (local) maximum",
+            "R1 ($f'(x)$/gradient) changes from positive to negative (at $x = a$) OR $f(x)$ changes from increasing to decreasing (at $x = a$) OR $f''(a) = -18$ (accept $f''(a) < 0$)",
+            "Note: Do not award A0R1."
+          ],
+          "examinerNotes": "You cannot earn the reasoning mark R1 unless you correctly state 'local maximum'."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The second derivative $f''(x)$ is zero at $x = c$.",
+          "prompt": "Find the value of $c$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $f'(x)$ to find $f''(x)$",
+              "explanation": "Apply the power rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ term by term to $f'(x) = 3x^2 + 12x - 15$.",
+              "math": "f''(x) = 6x + 12",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = c$ and set equal to zero",
+              "explanation": "Use the given condition $f''(c) = 0$.",
+              "math": "6c + 12 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $c$",
+              "explanation": "Isolate $c$.",
+              "math": "6c = -12 \\implies c = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $f''(x) = 6x + 12$",
+            "(A1) $6c + 12 = 0$",
+            "A1 $c = -2$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "State",
+          "context": "The following diagram shows two intervals along the $x$-axis defined by $c$. The sign of the **second derivative** is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-2-increasing-decreasing-functions/t5-2-q2-fpp-sign-diagram.svg",
+              "alt": "Sign diagram of the second derivative of f with point c on the x-axis showing signs -, +",
+              "caption": "Sign diagram of $f''(x)$ (Nov 2025 P1 TZ1 Q9)."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a point of inflexion on the graph of $y = f(x)$ at $x = c$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Check whether $f''(x)$ changes sign across $x = c$",
+              "explanation": "From the sign diagram, $f''(x) < 0$ (concave-down) to the left of $c$ and $f''(x) > 0$ (concave-up) to the right of $c$.",
+              "math": "f''(x):\\; - \\longrightarrow + \\quad \\text{at } x = c",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that a point of inflexion exists",
+              "explanation": "Because the second derivative changes sign (so concavity changes) at $x = c$, there is a point of inflexion there.",
+              "math": "\\text{Yes, there is a point of inflexion at } x = c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 yes (there is a point of inflexion at $x = c$)",
+            "R1 ($f''(x)$/second derivative) changes sign at $x = c$ OR concavity (of $f$) changes at $x = c$ OR $f'(x)$/gradient decreasing to the left of $c$, and increasing to the right of $c$",
+            "Note: Award R0 if their only reason is that $f''(c) = 0$. Do not award A0R1."
+          ],
+          "examinerNotes": "Simply writing '$f''(c) = 0$' is never sufficient to prove a point of inflexion (e.g., $y = x^4$ at $x = 0$ has $f''(0) = 0$ with no inflexion). Always explicitly mention the change in sign of $f''(x)$ or change in concavity."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Given that $f(-2) = 36$, find $f(x)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the indefinite integral of $f'(x)$",
+              "explanation": "To recover $f(x)$ from $f'(x)$, integrate with respect to $x$.",
+              "math": "f(x) = \\int (3x^2 + 12x - 15)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term including $+C$",
+              "explanation": "Apply the IB Math AA HL Formula Booklet rule $\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1} + C$ ($n \\neq -1$) to each term and remember the constant of integration $C$.",
+              "math": "f(x) = \\frac{3x^3}{3} + \\frac{12x^2}{2} - 15x + C = x^3 + 6x^2 - 15x + C",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the condition $f(-2) = 36$",
+              "explanation": "Substitute $x = -2$ and $f(-2) = 36$ into the integrated expression containing $+C$.",
+              "math": "36 = (-2)^3 + 6(-2)^2 - 15(-2) + C = -8 + 24 + 30 + C = 46 + C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $C$ and write the final expression for $f(x)$",
+              "explanation": "Subtract $46$ from both sides to obtain $C = -10$.",
+              "math": "C = -10 \\implies f(x) = x^3 + 6x^2 - 15x - 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognize to find $\\int f'(x)\\,\\mathrm{d}x$",
+            "(A1) $x^3 + 6x^2 - 15x (+C)$",
+            "(M1) substitution of $(-2, 36)$ into their integrated expression (must contain $+C$)",
+            "A1 $C = -10$ and $f(x) = x^3 + 6x^2 - 15x - 10$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.2-q3",
+      "label": "May 2026 P2 TZA Q2 (Decreasing Interval from Quadratic Derivative)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "May 2026, Paper 2, TZA, Q2",
+      "subtopics": [
+        "increasing and decreasing functions",
+        "quadratic inequality",
+        "first derivative",
+        "quadratic formula"
+      ],
+      "context": "Consider a function $f$ which has a first derivative given by $f'(x) = x^2 - x - 1$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the range of values of $x$ for which $f$ is decreasing.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the decreasing inequality",
+              "explanation": "A differentiable function $f$ is decreasing where its first derivative is negative.",
+              "math": "f'(x) < 0 \\implies x^2 - x - 1 < 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the roots of $f'(x) = 0$",
+              "explanation": "Use the GDC or the IB Math AA HL Formula Booklet quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ with $a = 1$, $b = -1$, $c = -1$.",
+              "math": "x = \\frac{-(-1) \\pm \\sqrt{(-1)^2 - 4(1)(-1)}}{2(1)} = \\frac{1 \\pm \\sqrt{5}}{2} \\approx -0.61803\\ldots,\\; 1.61803\\ldots",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-2-increasing-decreasing-functions/t5-2-q3-fp-graph.svg",
+                  "alt": "Graph of the upward-opening parabola f'(x) = x^2 - x - 1 showing roots at x = -0.618 and x = 1.62, vertex at (0.5, -1.25), and shaded interval where f'(x) < 0",
+                  "caption": "Graph of $y = f'(x) = x^2 - x - 1$ showing $f'(x) < 0$ between the roots."
+                }
+              ]
+            },
+            {
+              "label": "Write the interval where $f'(x) < 0$",
+              "explanation": "Because the leading coefficient of $x^2$ is positive ($1 > 0$), the parabola $y = f'(x)$ opens upward and lies below the $x$-axis strictly between its two roots (check: $f'(0) = -1 < 0$).",
+              "math": "\\frac{1 - \\sqrt{5}}{2} < x < \\frac{1 + \\sqrt{5}}{2} \\qquad (\\text{or } -0.618 < x < 1.62)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Expected marking points:",
+            "(M1) recognizing $f'(x) < 0$ (i.e., $x^2 - x - 1 < 0$)",
+            "(M1) finding critical values via GDC or quadratic formula $x = \\frac{1 \\pm \\sqrt{5}}{2}$",
+            "(A1) correct roots $-0.61803\\ldots$ and $1.61803\\ldots$ (or exact $\\frac{1 - \\sqrt{5}}{2}, \\frac{1 + \\sqrt{5}}{2}$)",
+            "A1 $\\frac{1 - \\sqrt{5}}{2} < x < \\frac{1 + \\sqrt{5}}{2}$ OR $-0.618 < x < 1.62$ (accept $\\le$)"
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; worked solution verified algebraically and numerically. Both exact surd form and 3 significant figure decimal form are equivalent on Paper 2."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.2-ex1",
+      "label": "Extra Practice 1 (Cubic Increasing & Decreasing Intervals)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.2 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "increasing and decreasing functions",
+        "cubic function",
+        "sign diagram",
+        "factorisation"
+      ],
+      "context": "No calculator is allowed for this question. Consider the function $f(x) = x^3 - 6x^2 + 9x + 1$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the intervals where $f$ is increasing and decreasing.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate and factorise $f'(x)$",
+              "explanation": "Apply the power rule term by term, factor out $3$, and factorise the quadratic.",
+              "math": "f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Build a sign diagram for $f'(x)$",
+              "explanation": "The critical values are $x = 1$ and $x = 3$. Test a point in each interval: $f'(0) = 9 > 0$, $f'(2) = -3 < 0$, and $f'(4) = 9 > 0$.",
+              "math": "f'(x) > 0 \\text{ on } (-\\infty, 1) \\cup (3, \\infty), \\qquad f'(x) < 0 \\text{ on } (1, 3)",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-2-increasing-decreasing-functions/t5-2-ex1-sign-diagram.svg",
+                  "alt": "Sign diagram of f'(x) = 3(x - 1)(x - 3) with critical values 1 and 3 showing +, -, +",
+                  "caption": "Sign diagram of $f'(x)$ showing where $f$ is increasing and decreasing."
+                }
+              ]
+            },
+            {
+              "label": "State the intervals",
+              "explanation": "Where $f'(x) > 0$, $f$ is increasing; where $f'(x) < 0$, $f$ is decreasing.",
+              "math": "\\text{Increasing: } x < 1 \\text{ or } x > 3; \\qquad \\text{Decreasing: } 1 < x < 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f'(x) = 3(x - 1)(x - 3)$",
+            "Increasing for $x < 1$ or $x > 3$; decreasing for $1 < x < 3$ (accept weak inequalities $\\le, \\ge$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.2-ex2",
+      "label": "Extra Practice 2 (Showing an Exponential Product Is Increasing)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.2 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "increasing and decreasing functions",
+        "product rule",
+        "exponential function",
+        "show that proof"
+      ],
+      "context": "No calculator is allowed for this question. Consider the function $g(x) = xe^{-x}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $g(x) = xe^{-x}$ is increasing for $x < 1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the product rule and chain rule",
+              "explanation": "Using the IB Math AA HL Formula Booklet product rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(uv) = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ with $u = x$ ($u' = 1$) and $v = e^{-x}$ ($v' = -e^{-x}$ by the chain rule):",
+              "math": "g'(x) = x(-e^{-x}) + e^{-x}(1) = e^{-x} - xe^{-x}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Factorise $g'(x)$ and justify its sign",
+              "explanation": "Factor out $e^{-x}$. Since $e^{-x} > 0$ for all $x \\in \\mathbb{R}$, when $x < 1$ we have $1 - x > 0$, so the product $g'(x)$ is strictly positive.",
+              "math": "g'(x) = (1 - x)e^{-x} > 0 \\quad \\text{for } x < 1 \\;(\\text{since } 1 - x > 0 \\text{ and } e^{-x} > 0)",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$g'(x) = (1 - x)e^{-x}$",
+            "Since $e^{-x} > 0$ for all $x \\in \\mathbb{R}$ and $1 - x > 0$ when $x < 1$, $g'(x) > 0$, hence $g$ is increasing for $x < 1$."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.3",
+  "topicTitle": "Derivatives of powers",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.3",
+  "questions": [
+    {
+      "id": "math-t5-5.3-q1",
+      "label": "May 2025 P1 TZ1 Q1 (Local Minimum of Cubic)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 1, TZ1, Q1",
+      "subtopics": [
+        "power rule",
+        "polynomial derivative",
+        "stationary points",
+        "local minimum"
+      ],
+      "context": "Consider the function $f(x) = \\frac{4x^3}{3} - 16x$, where $x \\in \\mathbb{R}$. The graph of $y = f(x)$ has a local minimum point at $(p, q)$ where $p > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $p$ and the value of $q$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate term by term using the power rule",
+              "explanation": "Apply the IB Math AA HL Formula Booklet derivative rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ to each term of $f(x)$.",
+              "math": "f'(x) = \\frac{4}{3}(3x^2) - 16(1) = 4x^2 - 16",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve $f'(x) = 0$ for the positive stationary point",
+              "explanation": "At a local minimum point, the gradient is zero ($f'(x) = 0$). Solve the quadratic equation and select the positive root because $p > 0$.",
+              "math": "4x^2 - 16 = 0 \\implies x^2 = 4 \\implies x = \\pm 2 \\implies p = 2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate $q = f(p)$",
+              "explanation": "Substitute $p = 2$ back into the original function $f(x)$ to find the exact $y$-coordinate of the local minimum point. (As a check, $f''(x) = 8x$, so $f''(2) = 16 > 0$, confirming a local minimum.)",
+              "math": "q = f(2) = \\frac{4(2^3)}{3} - 16(2) = \\frac{32}{3} - 32 = \\frac{32 - 96}{3} = -\\frac{64}{3}",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-3-derivatives-of-powers/t5-3-q1-cubic-min.svg",
+                  "alt": "Graph of f(x) = (4/3)x^3 - 16x showing its local maximum at (-2, 64/3) and local minimum at (2, -64/3).",
+                  "caption": "Visual check: $y = \\frac{4x^3}{3} - 16x$ has a local minimum at $(2, -\\frac{64}{3})$ and a local maximum at $(-2, \\frac{64}{3})$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 $f'(x) = 4x^2 - 16$",
+            "(M1) sets their derivative equal to zero: $4x^2 - 16 = 0$ ($x = \\pm 2$)",
+            "A1 $p = 2$ (accept $x = 2$)",
+            "(M1) substitutes their positive $p$ into $f(x)$: $y = \\frac{4(2^3)}{3} - 16(2) = \\frac{32}{3} - 32 = -\\frac{64}{3}$",
+            "A1 $q = -\\frac{64}{3}$ (accept $y = \\frac{-64}{3}$)"
+          ],
+          "examinerNotes": "On Paper 1 (no calculator), leave $q$ as the exact improper fraction $-\\frac{64}{3}$ rather than a rounded decimal. Remember to substitute $p = 2$ into $f(x)$, not $f'(x)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.3-q2",
+      "label": "May 2025 P3 TZ1 Q1 (Probability Generating Functions)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 23,
+      "source": "May 2025, Paper 3, TZ1, Q1",
+      "subtopics": [
+        "polynomial derivative",
+        "power rule",
+        "probability generating functions",
+        "expected value",
+        "product rule"
+      ],
+      "context": "This question asks you to use polynomial functions to model some situations in probability. Two unbiased tetrahedral (four-sided) dice with faces labelled $1, 2, 3$ and $4$ are thrown and the scores recorded. The random variable $M$ denotes the maximum of these two scores. The probability distribution of $M$ is given in the following table.",
+      "table": {
+        "headers": [
+          "$m$",
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$"
+        ],
+        "rows": [
+          [
+            "$\\mathrm{P}(M = m)$",
+            "$\\frac{1}{16}$",
+            "$\\frac{3}{16}$",
+            "$\\frac{5}{16}$",
+            "$\\frac{7}{16}$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{E}(M)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the discrete expectation formula",
+              "explanation": "From the IB Math AA HL Formula Booklet, the expected value of a discrete random variable is $\\mathrm{E}(X) = \\sum x\\,\\mathrm{P}(X = x)$.",
+              "math": "\\mathrm{E}(M) = 1 \\times \\frac{1}{16} + 2 \\times \\frac{3}{16} + 3 \\times \\frac{5}{16} + 4 \\times \\frac{7}{16}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the sum",
+              "explanation": "Combine the numerators over the common denominator $16$ and reduce the fraction.",
+              "math": "\\mathrm{E}(M) = \\frac{1 + 6 + 15 + 28}{16} = \\frac{50}{16} = \\frac{25}{8} = 3.125",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempts to use $\\mathrm{E}(M) = \\sum m\\,\\mathrm{P}(M = m)$: $1 \\times \\frac{1}{16} + 2 \\times \\frac{3}{16} + 3 \\times \\frac{5}{16} + 4 \\times \\frac{7}{16}$ (or equivalent)",
+            "A1 $\\frac{25}{8}$ ($= 3.125 = \\frac{50}{16} = 3.13$)"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "An alternative way to represent the probability distribution of $M$ is to use a polynomial function, $G$, where $G(t) = \\sum_{m=1}^{4} \\mathrm{P}(M = m)t^m$. Hence, for the distribution of $M$, $G(t) = \\frac{1}{16}t + \\frac{3}{16}t^2 + \\frac{5}{16}t^3 + \\frac{7}{16}t^4$.",
+          "prompt": "Find $G(1)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 1$ into $G(t)$",
+              "explanation": "Setting $t = 1$ sums all probabilities in the distribution, which must equal $1$.",
+              "math": "G(1) = \\frac{1}{16} + \\frac{3}{16} + \\frac{5}{16} + \\frac{7}{16} = \\frac{16}{16} = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $G(1) = 1$"
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Recall that $G(t) = \\frac{1}{16}t + \\frac{3}{16}t^2 + \\frac{5}{16}t^3 + \\frac{7}{16}t^4$.",
+          "prompt": "Find $G'(t)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate each power of $t$",
+              "explanation": "Apply the IB Math AA HL Formula Booklet power rule $\\frac{\\mathrm{d}}{\\mathrm{d}t}(t^n) = nt^{n-1}$ term by term.",
+              "math": "G'(t) = \\frac{1}{16}(1) + \\frac{3}{16}(2t) + \\frac{5}{16}(3t^2) + \\frac{7}{16}(4t^3)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify each coefficient",
+              "explanation": "Write the polynomial derivative with simplified fractions (unsimplified $\\frac{1}{16} + \\frac{6}{16}t + \\frac{15}{16}t^2 + \\frac{28}{16}t^3$ is also accepted).",
+              "math": "G'(t) = \\frac{1}{16} + \\frac{3}{8}t + \\frac{15}{16}t^2 + \\frac{7}{4}t^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A2 $G'(t) = \\frac{1}{16} + \\frac{3}{8}t + \\frac{15}{16}t^2 + \\frac{7}{4}t^3$ (or $\\frac{1}{16} + \\frac{6}{16}t + \\frac{15}{16}t^2 + \\frac{28}{16}t^3$)",
+            "Note: Award A1A0 for three correct terms."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $G'(1) = \\mathrm{E}(M)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $t = 1$ into $G'(t)$",
+              "explanation": "Replace $t$ with $1$ in the derivative found above.",
+              "math": "G'(1) = \\frac{1}{16} + \\frac{3}{8}(1) + \\frac{15}{16}(1)^2 + \\frac{7}{4}(1)^3 = \\frac{1}{16} + \\frac{6}{16} + \\frac{15}{16} + \\frac{28}{16}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate and match $\\mathrm{E}(M)$",
+              "explanation": "Sum the fractions and compare directly to the value of $\\mathrm{E}(M)$ obtained earlier.",
+              "math": "G'(1) = \\frac{50}{16} = \\frac{25}{8} = \\mathrm{E}(M)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes $t = 1$ into their $G'(t)$",
+            "A1 $G'(1) = \\frac{1}{16} + \\frac{3}{8} + \\frac{15}{16} + \\frac{7}{4}$ (or $\\frac{1}{16} + \\frac{6}{16} + \\frac{15}{16} + \\frac{28}{16}$)",
+            "A1 $= \\frac{25}{8}$ ($= 3.125 = \\frac{50}{16}$)",
+            "AG $= \\mathrm{E}(M)$"
+          ],
+          "examinerNotes": "Because this is a \"show that\" question, display the substituted numerical sum before stating $\\frac{25}{8} = \\mathrm{E}(M)$. Note: maximum M1A1A0FT applies if either $G'(t)$ or $\\mathrm{E}(M)$ was incorrect."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "A bag contains two red balls and three yellow balls. Two balls are selected at random without replacement from the bag. The random variable $X$ denotes the total number of red balls selected. The probability distribution of $X$ can be represented by the polynomial function, $G_X$, where $G_X(t) = \\sum_{x=0}^{2} \\mathrm{P}(X = x)t^x$.",
+          "prompt": "Show that $G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2$, making it clear how the coefficients of $G_X(t)$ have been determined.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Calculate the constant term $\\mathrm{P}(X = 0)$",
+              "explanation": "Zero red balls means selecting two yellow balls without replacement (from $3$ yellow out of $5$, then $2$ yellow out of $4$).",
+              "math": "\\mathrm{P}(X = 0) = \\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} = \\frac{3}{10}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Calculate the $t$-coefficient $\\mathrm{P}(X = 1)$",
+              "explanation": "One red ball can happen in two mutually exclusive orders: red then yellow, or yellow then red. (Equivalently, $\\frac{\\binom{2}{1}\\binom{3}{1}}{\\binom{5}{2}}$.)",
+              "math": "\\mathrm{P}(X = 1) = \\frac{2}{5} \\times \\frac{3}{4} + \\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} + \\frac{6}{20} = \\frac{12}{20} = \\frac{3}{5}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Calculate $\\mathrm{P}(X = 2)$ and form $G_X(t)$",
+              "explanation": "Two red balls without replacement gives $\\frac{2}{5} \\times \\frac{1}{4}$ (or by complement, $1 - (\\frac{3}{10} + \\frac{3}{5})$). Assemble $\\sum_{x=0}^{2} \\mathrm{P}(X = x)t^x$.",
+              "math": "\\mathrm{P}(X = 2) = \\frac{2}{5} \\times \\frac{1}{4} = \\frac{1}{10} \\implies G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempts to find at least one required probability",
+            "A1 $\\mathrm{P}(X = 0) = \\frac{3}{5} \\times \\frac{2}{4}$ or $\\frac{{}^2C_0 \\times {}^3C_2}{{}^5C_2} = \\frac{3}{10}$",
+            "A1A1 $\\mathrm{P}(X = 1) = \\frac{2}{5} \\times \\frac{3}{4} + \\frac{3}{5} \\times \\frac{2}{4}$ ($= 2 \\times \\frac{6}{20} = \\frac{3}{5}$), or A2 for $\\frac{{}^2C_1 \\times {}^3C_1}{{}^5C_2}$",
+            "A1 $\\mathrm{P}(X = 2) = \\frac{2}{5} \\times \\frac{1}{4}$ or $\\frac{{}^2C_2 \\times {}^3C_0}{{}^5C_2}$ or $1 - \\left(\\frac{3}{10} + \\frac{3}{5}\\right) = \\frac{1}{10}$, leading to $G_X(t) = \\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2$ (AG)"
+          ],
+          "examinerNotes": "Do not state the three probabilities without showing the multiplication/combination working — no A marks are awarded for unsupported probabilities."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "An unbiased coin and a biased coin are tossed. The probability of obtaining a tail on the biased coin is $p$. The random variable $Y$ denotes the total number of tails obtained from tossing both coins. The probability distribution of $Y$ can be represented by the polynomial function, $G_Y$, where $G_Y(t) = \\sum_{y=0}^{2} \\mathrm{P}(Y = y)t^y$.",
+          "prompt": "Given that the coefficient of $t^2$ in $G_Y(t)$ is $\\frac{1}{3}$, find the value of $p$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up an equation for $\\mathrm{P}(Y = 2)$",
+              "explanation": "The coefficient of $t^2$ is $\\mathrm{P}(Y = 2)$, which is the probability of obtaining a tail on both independent coins.",
+              "math": "\\mathrm{P}(Y = 2) = \\frac{1}{2}p = \\frac{1}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $p$",
+              "explanation": "Multiply both sides by $2$.",
+              "math": "p = \\frac{2}{3} \\; (\\approx 0.667)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\mathrm{P}(Y = 2) = \\frac{1}{2}p$ or $\\frac{1}{2}p = \\frac{1}{3}$",
+            "A1 $p = \\frac{2}{3}$ ($= 0.667$)"
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "context": "Use $G_Y(t) = \\sum_{y=0}^{2} \\mathrm{P}(Y = y)t^y$ where the unbiased coin has $\\mathrm{P}(\\text{T}) = \\frac{1}{2}$, the biased coin has $\\mathrm{P}(\\text{T}) = p$, and the coefficient of $t^2$ is $\\frac{1}{3}$.",
+          "prompt": "Find an expression for $G_Y(t)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute $\\mathrm{P}(Y = 0)$",
+              "explanation": "Zero tails means a head on the unbiased coin ($\\frac{1}{2}$) and a head on the biased coin ($1 - p = \\frac{1}{3}$).",
+              "math": "\\mathrm{P}(Y = 0) = \\frac{1}{2}\\left(1 - \\frac{2}{3}\\right) = \\frac{1}{2} \\times \\frac{1}{3} = \\frac{1}{6}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute $\\mathrm{P}(Y = 1)$",
+              "explanation": "One tail occurs as (tail, head) or (head, tail). As a check, $\\frac{1}{6} + \\frac{1}{2} + \\frac{1}{3} = 1$.",
+              "math": "\\mathrm{P}(Y = 1) = \\frac{1}{2}\\left(\\frac{1}{3}\\right) + \\frac{1}{2}\\left(\\frac{2}{3}\\right) = \\frac{1}{6} + \\frac{2}{6} = \\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the polynomial $G_Y(t)$",
+              "explanation": "Substitute the three probabilities into $G_Y(t) = \\mathrm{P}(Y = 0)t^0 + \\mathrm{P}(Y = 1)t^1 + \\mathrm{P}(Y = 2)t^2$.",
+              "math": "G_Y(t) = \\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) uses their $G_Y(t) = \\mathrm{P}(Y = 0)t^0 + \\mathrm{P}(Y = 1)t^1 + \\frac{1}{3}t^2$ with their value of $p$",
+            "(A1) $\\mathrm{P}(Y = 0) = \\frac{1}{6}$",
+            "(A1) $\\mathrm{P}(Y = 1) = \\frac{1}{2}$",
+            "A1 $G_Y(t) = \\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2$"
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The random variable $Z$ denotes the sum of the total number of red balls selected, $X$, and the total number of tails obtained from tossing both coins, $Y$. The probability distribution of $Z$ can be represented by the function, $G_Z$, where $G_Z(t) = G_X(t)G_Y(t)$.",
+          "prompt": "For random variable $Z$, it can be shown that $G_Z'(1) = \\mathrm{E}(Z)$. Use this result to find $\\mathrm{E}(Z)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Expand $G_Z(t) = G_X(t)G_Y(t)$",
+              "explanation": "Substitute the expressions for $G_X(t)$ and $G_Y(t)$ and multiply out the polynomials.",
+              "math": "G_Z(t) = \\left(\\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2\\right)\\left(\\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2\\right) = \\frac{1}{20} + \\frac{1}{4}t + \\frac{5}{12}t^2 + \\frac{1}{4}t^3 + \\frac{1}{30}t^4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate $G_Z(t)$ term by term",
+              "explanation": "Apply the power rule $\\frac{\\mathrm{d}}{\\mathrm{d}t}(t^n) = nt^{n-1}$ to each term. (Alternatively, apply the product rule directly: $G_Z'(t) = G_X'(t)G_Y(t) + G_X(t)G_Y'(t)$.)",
+              "math": "G_Z'(t) = \\frac{1}{4} + \\frac{5}{6}t + \\frac{3}{4}t^2 + \\frac{2}{15}t^3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $t = 1$ to find $\\mathrm{E}(Z)$",
+              "explanation": "Evaluate $G_Z'(1)$ over the common denominator $60$ (or equivalently check via $G_X'(1) + G_Y'(1) = \\frac{4}{5} + \\frac{7}{6}$ since $G_X(1) = G_Y(1) = 1$).",
+              "math": "\\mathrm{E}(Z) = G_Z'(1) = \\frac{1}{4} + \\frac{5}{6} + \\frac{3}{4} + \\frac{2}{15} = \\frac{15 + 50 + 45 + 8}{60} = \\frac{118}{60} = \\frac{59}{30} \\approx 1.97",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (GDC): (A1) $G_Z(t) = \\left(\\frac{3}{10} + \\frac{3}{5}t + \\frac{1}{10}t^2\\right)\\left(\\frac{1}{6} + \\frac{1}{2}t + \\frac{1}{3}t^2\\right)$ (or expanded $\\frac{1}{20} + \\frac{1}{4}t + \\frac{5}{12}t^2 + \\frac{1}{4}t^3 + \\frac{1}{30}t^4$); (M1) evaluates $G_Z'(1) = 1.96666\\ldots$; A2 $\\mathrm{E}(Z) = 1.97$ ($= \\frac{59}{30}$).",
+            "Method 2 (Expansion or Product Rule): (A1) forms $G_Z(t)$; M1 differentiates to $G_Z'(t) = \\frac{1}{4} + \\frac{5}{6}t + \\frac{3}{4}t^2 + \\frac{2}{15}t^3$ or uses the product rule; (M1) substitutes $t = 1$; A1 $\\mathrm{E}(Z) = \\frac{59}{30}$ ($\\approx 1.97$).",
+            "Method 3 (Linearity of Expectation via Product Rule): (A1) forms $G_Z(t)$; (M1) recognizes $G_Z'(1) = G_X'(1) + G_Y'(1) \\implies \\mathrm{E}(Z) = \\mathrm{E}(X) + \\mathrm{E}(Y)$; (M1) finds $G_X'(1) = \\frac{4}{5}$ and $G_Y'(1) = \\frac{7}{6}$; A1 $\\mathrm{E}(Z) = \\frac{59}{30}$ ($\\approx 1.97$)."
+          ],
+          "examinerNotes": "On Paper 3 (calculator allowed), you can check your algebraic derivative quickly using numerical differentiation at $t = 1$. The product rule shortcut $G_Z'(1) = G_X'(1)G_Y(1) + G_X(1)G_Y'(1) = G_X'(1) + G_Y'(1)$ avoids expanding the quartic altogether."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.3-ex1",
+      "label": "Extra Practice 1 (Derivative with Negative Power)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 2,
+      "source": "SL 5.3 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "power rule",
+        "negative exponents",
+        "polynomial derivative"
+      ],
+      "context": "Consider the function $y = 2x^4 - \\frac{3}{x^2} + 5$ (for $x \\ne 0$).",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Differentiate $y = 2x^4 - \\frac{3}{x^2} + 5$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite the fraction using a negative exponent",
+              "explanation": "Before applying the power rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(ax^n) = anx^{n-1}$ ($n \\in \\mathbb{Z}$), rewrite $\\frac{3}{x^2}$ as $3x^{-2}$.",
+              "math": "y = 2x^4 - 3x^{-2} + 5",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate each term",
+              "explanation": "Notice that $-3 \\times (-2) = +6$, the exponent drops from $-2$ to $-3$, and the derivative of the constant $5$ is $0$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 8x^3 + 6x^{-3} = 8x^3 + \\frac{6}{x^3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) rewrites $-\\frac{3}{x^2} = -3x^{-2}$",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 8x^3 + 6x^{-3}$ (accept $8x^3 + \\frac{6}{x^3}$)"
+          ],
+          "examinerNotes": "Watch the exponent when subtracting $1$ from a negative power: $-2 - 1 = -3$, not $-1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.3-ex2",
+      "label": "Extra Practice 2 (Gradient & Zero-Gradient Points)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.3 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "power rule",
+        "gradient at a point",
+        "stationary points"
+      ],
+      "context": "Consider the curve $y = x^3 - 4x$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the gradient of $y = x^3 - 4x$ at $x = 2$, and the $x$-coordinates where the gradient is zero.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate using the power rule",
+              "explanation": "Apply the IB Math AA HL Formula Booklet derivative rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ to each term.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the gradient at $x = 2$",
+              "explanation": "Substitute $x = 2$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=2} = 3(2)^2 - 4 = 12 - 4 = 8",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$",
+              "explanation": "Set the gradient function equal to zero and take both square roots (accept either $\\pm\\frac{2}{\\sqrt{3}}$ or the rationalized form $\\pm\\frac{2\\sqrt{3}}{3}$).",
+              "math": "3x^2 - 4 = 0 \\implies x^2 = \\frac{4}{3} \\implies x = \\pm\\frac{2}{\\sqrt{3}} \\;\\left(= \\pm\\frac{2\\sqrt{3}}{3}\\right)",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-3-derivatives-of-powers/t5-3-ex2-cubic-gradients.svg",
+                  "alt": "Graph of y = x^3 - 4x showing horizontal tangents at x = ±2/√3 and a tangent of gradient 8 at (2, 0).",
+                  "caption": "Visual check: horizontal tangents occur at $x = \\pm\\frac{2}{\\sqrt{3}}$, and the tangent at $(2, 0)$ has gradient $8$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 4$",
+            "A1 gradient at $x = 2$ is $8$",
+            "(M1) sets $3x^2 - 4 = 0$",
+            "A1 $x = \\pm\\frac{2}{\\sqrt{3}}$ (accept $\\pm\\frac{2\\sqrt{3}}{3}$)"
+          ],
+          "examinerNotes": "Always include both the positive and negative roots when solving $x^2 = k$ for $k > 0$."
+        }
+      ]
+    }
+  ]
+}

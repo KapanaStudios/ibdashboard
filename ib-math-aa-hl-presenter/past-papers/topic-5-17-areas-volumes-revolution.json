@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 5.17",
+  "topicTitle": "Areas and volumes of revolution",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — AHL 5.17",
+  "questions": [
+    {
+      "id": "math-t5-5.17-q1",
+      "label": "May 2025 P1 TZ1 Q12 (Reduction Formula & Volume of cos²x)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 1, TZ1, Q12",
+      "subtopics": [
+        "integration by parts",
+        "reduction formula",
+        "volume of revolution about x-axis",
+        "Maclaurin series",
+        "limits"
+      ],
+      "context": "Consider the family of functions $f_n(x) = \\cos^n x$, where $x \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "By writing $\\cos^n x$ as $\\cos^{n-1} x \\cos x$, show that\n$$\\int \\cos^n x\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n - 1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n - 1)\\int \\cos^n x\\,\\mathrm{d}x$$\nfor $n > 1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply integration by parts",
+              "explanation": "Using the IB Data Booklet formula $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$, split $f_n(x) = \\cos^{n-1} x \\cos x$ and choose $u$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+              "math": "u = \\cos^{n-1} x, \\quad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = -(n-1)\\cos^{n-2} x \\sin x, \\quad v = \\sin x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute into the integration by parts formula",
+              "explanation": "Track the double negative sign carefully: $-\\int (\\sin x)\\big(-(n-1)\\cos^{n-2} x \\sin x\\big)\\,\\mathrm{d}x = +(n-1)\\int \\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x$.",
+              "math": "\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Use the Pythagorean identity",
+              "explanation": "Apply the IB Data Booklet identity $\\cos^2 x + \\sin^2 x = 1$ in the form $\\sin^2 x = 1 - \\cos^2 x$ and expand.",
+              "math": "\\begin{aligned} \\int \\cos^n x\\,\\mathrm{d}x &= \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x (1 - \\cos^2 x)\\,\\mathrm{d}x \\\\ &= \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n-1)\\int \\cos^n x\\,\\mathrm{d}x \\end{aligned}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to use integration by parts on $f_n(x) = \\cos^{n-1} x \\cos x$ with $u = \\cos^{n-1} x$, $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\cos x$.",
+            "A1A1 $\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x \\sin^2 x\\,\\mathrm{d}x$ (A1 for each term with correct signs).",
+            "A1 substitute $\\sin^2 x = 1 - \\cos^2 x$: $\\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x(1 - \\cos^2 x)\\,\\mathrm{d}x$.",
+            "AG $\\int \\cos^n x\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int \\cos^{n-2} x\\,\\mathrm{d}x - (n-1)\\int \\cos^n x\\,\\mathrm{d}x$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $\\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n - 1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x$ for $n > 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Collect the $\\int f_n(x)\\,\\mathrm{d}x$ terms",
+              "explanation": "Add $(n - 1)\\int \\cos^n x\\,\\mathrm{d}x$ to both sides of the equation from part (a) and rewrite $\\cos^k x$ as $f_k(x)$.",
+              "math": "\\int f_n(x)\\,\\mathrm{d}x + (n-1)\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Combine and divide by $n$",
+              "explanation": "Since $1 + (n - 1) = n$ and $n > 1$ (so $n \\ne 0$), divide both sides by $n$ to obtain the reduction formula.",
+              "math": "n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int f_{n-2}(x)\\,\\mathrm{d}x \\implies \\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n-1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to rearrange part (a) to collect terms in $\\int f_n(x)\\,\\mathrm{d}x$ (or $\\int \\cos^n x\\,\\mathrm{d}x$).",
+            "A1 $n\\int f_n(x)\\,\\mathrm{d}x = \\cos^{n-1} x \\sin x + (n-1)\\int f_{n-2}(x)\\,\\mathrm{d}x$.",
+            "AG $\\int f_n(x)\\,\\mathrm{d}x = \\frac{1}{n}\\cos^{n-1} x \\sin x + \\frac{n-1}{n}\\int f_{n-2}(x)\\,\\mathrm{d}x$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find an expression for $\\int \\cos^4 x\\,\\mathrm{d}x$, giving your answer in the form $p\\cos^3 x \\sin x + q\\cos x \\sin x + rx + c$ where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the reduction formula with $n = 4$",
+              "explanation": "Substitute $n = 4$ into the formula from part (b).",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reduce $\\int \\cos^2 x\\,\\mathrm{d}x$ with $n = 2$",
+              "explanation": "Apply part (b) again with $n = 2$ (noting $f_0(x) = \\cos^0 x = 1$). Alternatively, use the double-angle identity $\\cos^2 x = \\frac{\\cos 2x + 1}{2}$, which yields the same result since $\\frac{1}{4}\\sin 2x = \\frac{1}{2}\\cos x \\sin x$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Expand and include the constant of integration",
+              "explanation": "Distribute $\\frac{3}{4}$ and integrate $1$ with respect to $x$.",
+              "math": "\\int \\cos^4 x\\,\\mathrm{d}x = \\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use part (b) (or (a)) with $n = 4$: $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\cos^2 x\\,\\mathrm{d}x$.",
+            "(M1) attempt to reduce $\\int \\cos^2 x\\,\\mathrm{d}x$ using part (b) again OR using double-angle formula $\\cos^2 x = \\frac{\\cos 2x + 1}{2}$.",
+            "(A1) $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\left(\\frac{1}{2}\\cos x \\sin x + \\frac{1}{2}\\int 1\\,\\mathrm{d}x\\right)$ OR $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{4}\\int \\frac{\\cos 2x + 1}{2}\\,\\mathrm{d}x$.",
+            "A1 $\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x + c$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The region $R$ is enclosed by the graph of $y = \\cos^2 x$ and the $x$-axis where $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$, as shown in the following diagram. The region $R$ is rotated by $2\\pi$ radians around the $x$-axis to form a solid of revolution.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q1-region.svg",
+              "alt": "Shaded region R bounded by y = cos squared x and the x-axis from -pi/2 to pi/2",
+              "caption": "Region $R$ enclosed by $y = \\cos^2 x$ and the $x$-axis for $-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}$."
+            }
+          ],
+          "prompt": "Find the volume of the solid.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the volume of revolution integral",
+              "explanation": "Use the IB Data Booklet formula for rotation about the $x$-axis, $V = \\int_a^b \\pi y^2\\,\\mathrm{d}x$, with $y = \\cos^2 x$ and limits $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$ (or $2\\pi \\int_0^{\\pi/2} \\cos^4 x\\,\\mathrm{d}x$ by symmetry).",
+              "math": "V = \\pi \\int_{-\\pi/2}^{\\pi/2} \\left(\\cos^2 x\\right)^2\\,\\mathrm{d}x = \\pi \\int_{-\\pi/2}^{\\pi/2} \\cos^4 x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute the antiderivative from part (c)",
+              "explanation": "Evaluate $\\left[\\frac{1}{4}\\cos^3 x \\sin x + \\frac{3}{8}\\cos x \\sin x + \\frac{3}{8}x\\right]_{-\\pi/2}^{\\pi/2}$. Since $\\cos\\left(\\pm\\frac{\\pi}{2}\\right) = 0$, every trigonometric term vanishes at both limits.",
+              "math": "V = \\pi\\left[\\left(0 + 0 + \\frac{3}{8}\\cdot\\frac{\\pi}{2}\\right) - \\left(0 + 0 + \\frac{3}{8}\\cdot\\left(-\\frac{\\pi}{2}\\right)\\right)\\right]",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify to find the exact volume",
+              "explanation": "Combine the two $\\frac{3\\pi}{16}$ terms and multiply by $\\pi$.",
+              "math": "V = \\pi\\left(\\frac{3\\pi}{16} + \\frac{3\\pi}{16}\\right) = \\pi \\cdot \\frac{3\\pi}{8} = \\frac{3\\pi^2}{8}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use the formula for volume of revolution with $\\pi$ and $(\\cos^2 x)^2$.",
+            "(A1) $V = \\int_{-\\pi/2}^{\\pi/2} \\pi(\\cos^2 x)^2\\,\\mathrm{d}x$ OR $2\\int_0^{\\pi/2} \\pi(\\cos^2 x)^2\\,\\mathrm{d}x$ (condone omission of $\\mathrm{d}x$).",
+            "(M1) attempt to substitute correct limits into their (c) and subtract.",
+            "A1 $\\frac{3\\pi^2}{8}$ (FT awarded for $r\\pi^2$ based on non-zero $p, q, r$)."
+          ],
+          "examinerNotes": "Watch the exponent: $y = \\cos^2 x$ gives $y^2 = \\cos^4 x$, matching part (c) directly. Do not forget the factor of $\\pi$ outside the integral, giving $\\pi^2$ in the final answer."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the Maclaurin series of $f_n(x)$ up to the term in $x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recall the Maclaurin series for $\\cos x$",
+              "explanation": "From the IB Data Booklet, $\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots$. Raise this expansion to the power $n$.",
+              "math": "f_n(x) = (\\cos x)^n = \\left(1 - \\frac{x^2}{2} + \\cdots\\right)^n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the binomial expansion up to $x^2$",
+              "explanation": "Using the IB Data Booklet binomial theorem $(1 + u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\cdots$ with $u = -\\frac{x^2}{2} + \\cdots$, keep terms up to $x^2$. (Alternatively, differentiate directly: $f_n(0) = 1$, $f_n'(0) = 0$, $f_n''(0) = -n$, so $f_n(x) = 1 + \\frac{-n}{2!}x^2 + \\cdots$.)",
+              "math": "f_n(x) = 1 + n\\left(-\\frac{x^2}{2}\\right) + \\cdots = 1 - \\frac{nx^2}{2} + \\cdots",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) raise Maclaurin expansion for $\\cos x$ to the power $n$: $\\left(1 - \\frac{x^2}{2} + \\cdots\\right)^n$; A2 $1 - \\frac{nx^2}{2} + \\cdots$.",
+            "METHOD 2: (M1) differentiate $f_n(x)$ twice; A1 $f_n'(x) = -n\\cos^{n-1} x\\sin x$, $f_n''(x) = -n\\cos^n x + n(n-1)\\cos^{n-2} x\\sin^2 x$, giving $f_n(0)=1, f_n'(0)=0, f_n''(0)=-n$; A1 $1 - \\frac{nx^2}{2} + \\cdots$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find $\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2}$ in terms of $n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the Maclaurin expansion",
+              "explanation": "Replace $f_n(x)$ with $1 - \\frac{nx^2}{2} + \\cdots$ from part (e)(i) and simplify the numerator.",
+              "math": "\\lim_{x \\to 0} \\frac{f_n(x) - 1}{x^2} = \\lim_{x \\to 0} \\frac{\\left(1 - \\frac{nx^2}{2} + \\cdots\\right) - 1}{x^2} = \\lim_{x \\to 0} \\frac{-\\frac{nx^2}{2} + \\cdots}{x^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Divide by $x^2$ and take the limit",
+              "explanation": "All higher-order terms still contain positive powers of $x$ and tend to $0$ as $x \\to 0$. (Alternatively, apply l'Hôpital's rule twice to get $\\lim_{x\\to 0}\\frac{n(n-1)\\cos^{n-2}x\\sin^2 x - n\\cos^n x}{2} = -\\frac{n}{2}$.)",
+              "math": "\\lim_{x \\to 0} \\left(-\\frac{n}{2} + \\text{higher powers of } x\\right) = -\\frac{n}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) substitute Maclaurin expansion for $f_n(x)$ and cancel $1$; A1 $-\\frac{n}{2}$.",
+            "METHOD 2: (M1) apply l'Hôpital's rule twice to $\\frac{\\cos^n x - 1}{x^2}$; A1 $-\\frac{n}{2}$.",
+            "Note: Do not award FT marks for an expression that does not involve $n$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-q2",
+      "label": "May 2025 P1 TZ3 Q7 (Volume About y-axis of x² + y⁴ = r⁴)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 1, TZ3, Q7",
+      "subtopics": [
+        "volume of revolution about y-axis",
+        "implicit curve",
+        "symmetry",
+        "exact integration"
+      ],
+      "context": "The curve $x^2 + y^4 = r^4$, where $0 \\le x \\le r^2$, is shown in the following diagram. The region enclosed by the curve and the $y$-axis is rotated through $2\\pi$ radians about the $y$-axis to form a solid of revolution.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q2-curve.svg",
+          "alt": "Curve x squared plus y to the fourth equals r to the fourth in the right half-plane meeting the x-axis at r squared",
+          "caption": "The curve $x^2 + y^4 = r^4$ for $0 \\le x \\le r^2$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for the volume of the solid in the form $V = a\\pi r^b$, where $a, b \\in \\mathbb{Q}^+$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Rearrange for $x^2$ and find the $y$-intercepts",
+              "explanation": "Since we are rotating about the $y$-axis, isolate $x^2$ in terms of $y$ (no need to take a square root). Setting $x = 0$ gives the integration limits along the $y$-axis: $y^4 = r^4 \\implies y = \\pm r$ (assuming $r > 0$ from $0 \\le x \\le r^2$).",
+              "math": "x^2 = r^4 - y^4, \\qquad x = 0 \\implies y = -r \\text{ or } y = r",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q2-limits-ans.svg",
+                  "alt": "Shaded region bounded by x squared plus y to the fourth equals r to the fourth showing y-intercepts r and -r",
+                  "caption": "The curve meets the $y$-axis at $y = -r$ and $y = r$, symmetric about the $x$-axis."
+                }
+              ]
+            },
+            {
+              "label": "Set up the volume integral",
+              "explanation": "Substitute $x^2 = r^4 - y^4$ into the IB Data Booklet formula for rotation about the $y$-axis, $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$. By symmetry about the $x$-axis, this also equals $2\\pi \\int_0^r (r^4 - y^4)\\,\\mathrm{d}y$.",
+              "math": "V = \\pi \\int_{-r}^{r} \\left(r^4 - y^4\\right)\\,\\mathrm{d}y \\quad \\left(= 2\\pi \\int_{0}^{r} \\left(r^4 - y^4\\right)\\,\\mathrm{d}y\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate with respect to $y$",
+              "explanation": "Treat $r^4$ as a constant when integrating with respect to $y$.",
+              "math": "V = \\pi\\left[r^4 y - \\frac{y^5}{5}\\right]_{-r}^{r}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute limits and simplify",
+              "explanation": "Evaluate at $y = r$ and $y = -r$, then simplify to the form $a\\pi r^b$.",
+              "math": "V = \\pi\\left(\\left(r^5 - \\frac{r^5}{5}\\right) - \\left(-r^5 + \\frac{r^5}{5}\\right)\\right) = \\pi\\left(\\frac{4r^5}{5} + \\frac{4r^5}{5}\\right) = \\frac{8}{5}\\pi r^5",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $x^2 = r^4 - y^4$ (seen anywhere).",
+            "(M1) substituting their expression for $x^2$ into $\\int_a^b \\pi x^2\\,\\mathrm{d}y$.",
+            "(A1) $\\pi \\int_{-r}^r (r^4 - y^4)\\,\\mathrm{d}y$ OR $2\\pi \\int_0^r (r^4 - y^4)\\,\\mathrm{d}y$.",
+            "A1 $\\pi\\left[r^4 y - \\frac{y^5}{5}\\right]_{-r}^r$ OR $2\\pi\\left[r^4 y - \\frac{y^5}{5}\\right]_0^r$ (award A1 for $r^4 y - \\frac{y^5}{5}$ seen).",
+            "(A1) $\\pi\\left(\\left(r^5 - \\frac{r^5}{5}\\right) - \\left(-r^5 + \\frac{r^5}{5}\\right)\\right)$ OR $2\\pi\\left(r^5 - \\frac{r^5}{5}\\right)$.",
+            "A1 $V = \\frac{8}{5}\\pi r^5$."
+          ],
+          "examinerNotes": "Because $r$ is a constant parameter, $\\int r^4\\,\\mathrm{d}y = r^4 y$ (not $\\frac{r^5}{5}$). Remember the solid from $-r$ to $r$ is already complete — only double the integral if you change the limits to $0$ to $r$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-q3",
+      "label": "May 2025 P2 TZ2 Q12 (Implicit Ellipse & Volume About y-axis)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "May 2025, Paper 2, TZ2, Q12",
+      "subtopics": [
+        "implicit differentiation",
+        "domain of implicit curve",
+        "tangents to conics",
+        "completing the square",
+        "volume of revolution about y-axis"
+      ],
+      "context": "The curve $C$ has equation $4x^2 + y^2 - 24x + 4y + 20 = 0$. The following diagram shows $C$ with a maximum point at $A$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q3-ellipse.svg",
+          "alt": "Ellipse C in the right half-plane with maximum point A",
+          "caption": "The curve $C$ with maximum point $A$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Use implicit differentiation to show that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4(3 - x)}{y + 2}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate each term with respect to $x$",
+              "explanation": "Apply the chain rule to every term containing $y$, leaving $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ explicit.",
+              "math": "8x + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} - 24 + 4\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Factor and isolate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Group terms with $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ on the left, move the remaining terms to the right, divide, and simplify by factoring out $2$.",
+              "math": "(2y + 4)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 24 - 8x \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{24 - 8x}{2y + 4} = \\frac{12 - 4x}{y + 2} = \\frac{4(3 - x)}{y + 2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate implicitly.",
+            "A1A1 $8x + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} - 24 + 4\\frac{\\mathrm{d}y}{\\mathrm{d}x} (= 0)$ (A1 for $8x - 24$ and A1 for $2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 4\\frac{\\mathrm{d}y}{\\mathrm{d}x}$).",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{24 - 8x}{2y + 4}$ $\\left(= \\frac{12 - 4x}{y + 2}\\right)$.",
+            "AG $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4(3 - x)}{y + 2}$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, determine the domain of $C$. Give your answer in the form $3 - \\sqrt{a} \\le x \\le 3 + \\sqrt{a}$, where $a \\in \\mathbb{Z}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Locate vertical tangents",
+              "explanation": "The leftmost and rightmost points of the closed curve occur where the tangent is vertical, i.e., where $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is undefined.",
+              "math": "y + 2 = 0 \\implies y = -2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $y = -2$ into the curve equation",
+              "explanation": "Form a quadratic equation in $x$ and simplify.",
+              "math": "4x^2 + (-2)^2 - 24x + 4(-2) + 20 = 0 \\implies 4x^2 - 24x + 16 = 0 \\implies x^2 - 6x + 4 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for the exact boundary values",
+              "explanation": "Use completing the square $(x - 3)^2 - 5 = 0$ or the quadratic formula $x = \\frac{6 \\pm \\sqrt{20}}{2} = 3 \\pm \\sqrt{5}$.",
+              "math": "3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognising boundaries of domain when $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is undefined.",
+            "(A1) $y + 2 = 0 \\implies y = -2$.",
+            "(M1) substituting $y = -2$ into $C$ and attempting to solve $4x^2 - 24x + 16 = 0$ ($x^2 - 6x + 4 = 0$).",
+            "A1 $3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5}$ (accept $a = 5$; max M1A1M1A0 for decimal answer $0.764 \\le x \\le 5.24$)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $(x_A, y_A)$, the coordinates of $A$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set the gradient equal to zero",
+              "explanation": "At the maximum point $A$, the tangent is horizontal, so the numerator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is zero.",
+              "math": "4(3 - x_A) = 0 \\implies x_A = 3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = 3$ into $C$ and select the upper solution",
+              "explanation": "Solve the quadratic in $y$ and take the larger value since $A$ is the maximum point.",
+              "math": "4(3)^2 + y^2 - 24(3) + 4y + 20 = 0 \\implies y^2 + 4y - 16 = 0 \\implies y = -2 \\pm 2\\sqrt{5}",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the coordinates of $A$",
+              "explanation": "Choosing the positive root gives $y_A = -2 + 2\\sqrt{5} \\approx 2.4721$.",
+              "math": "A\\left(3,\\, -2 + 2\\sqrt{5}\\right) \\approx A(3,\\, 2.47)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x_A = 3$.",
+            "(M1) substituting $x = 3$ into curve equation: $4(3)^2 + y^2 - 24(3) + 4y + 20 = 0$.",
+            "A1 $y_A = 2.47$ ($2.472135\\ldots$) OR $-2 + 2\\sqrt{5}$, giving $A(3, 2.47)$ or $A(3, -2 + 2\\sqrt{5})$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "A line $y = mx$ is a tangent to $C$, where $m \\in \\mathbb{Z}$.",
+          "prompt": "Find the possible values of $m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $y = mx$ into $C$",
+              "explanation": "Collect terms in $x^2$, $x$, and constant terms to form a quadratic equation in $x$.",
+              "math": "4x^2 + (mx)^2 - 24x + 4(mx) + 20 = 0 \\implies (4 + m^2)x^2 + (4m - 24)x + 20 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set the discriminant equal to zero",
+              "explanation": "For $y = mx$ to be tangent to $C$, the quadratic must have exactly one repeated root, so $\\Delta = b^2 - 4ac = 0$ (IB Data Booklet formula).",
+              "math": "(4m - 24)^2 - 4(4 + m^2)(20) = 0",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Simplify and solve for $m$",
+              "explanation": "Expand and factor the quadratic in $m$ (or solve via GDC).",
+              "math": "\\begin{aligned} 16m^2 - 192m + 576 - 320 - 80m^2 &= 0 \\\\ -64m^2 - 192m + 256 &= 0 \\\\ m^2 + 3m - 4 = (m + 4)(m - 1) &= 0 \\implies m = -4 \\text{ or } m = 1 \\end{aligned}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $4x^2 + (mx)^2 - 24x + 4(mx) + 20 = 0$ $\\big((4 + m^2)x^2 + (4m - 24)x + 20 = 0\\big)$.",
+            "A1 $(4m - 24)^2 - 4(4 + m^2)(20)$.",
+            "M1 recognising discriminant $= 0$ (seen anywhere).",
+            "A1 both $m = -4$ and $m = 1$."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "The line $y = -4x$ touches $C$ at point $B$.",
+          "prompt": "Find $y_B$, the $y$-coordinate of $B$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $y = -4x$ into $C$ (or $x = -\\frac{1}{4}y$)",
+              "explanation": "Using $m = -4$ in the quadratic from part (d) gives a perfect square in $x$.",
+              "math": "4x^2 + (-4x)^2 - 24x + 4(-4x) + 20 = 0 \\implies 20x^2 - 40x + 20 = 0 \\implies (x - 1)^2 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find $x$ and then $y_B$",
+              "explanation": "The unique intersection is at $x = 1$. Substitute back into $y = -4x$.",
+              "math": "x = 1 \\implies y_B = -4(1) = -4",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) substitute $x = -\\frac{1}{4}y$ into $C$; (A1) $4\\left(-\\frac{1}{4}y\\right)^2 + y^2 - 24\\left(-\\frac{1}{4}y\\right) + 4y + 20 = 0$; A1 $y_B = -4$.",
+            "METHOD 2: (M1) substitute $y = -4x$ into $C$; (A1) $x = 1$; A1 $y_B = -4$.",
+            "Note: Award (M1)A1A0 if an extra value is given for $y_B$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The region bounded by the curve $C$, the $y$-axis and the lines $y = y_A$ and $y = y_B$, is rotated $360^\\circ$ about the $y$-axis to form a solid of revolution.",
+          "prompt": "Find the volume of the solid formed.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rearrange $C$ to express $x$ in terms of $y$",
+              "explanation": "Complete the square in $x$ (or apply the quadratic formula to $4x^2 - 24x + (y^2 + 4y + 20) = 0$) and select the **negative** square root because the region touches the $y$-axis and is bounded by the **left** branch of the ellipse.",
+              "math": "4(x - 3)^2 = 16 - 4y - y^2 \\implies x = 3 - \\frac{\\sqrt{16 - 4y - y^2}}{2} = 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set up the volume integral with exact limits",
+              "explanation": "Use the IB Data Booklet formula $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$ with limits $y_B = -4$ and $y_A = -2 + 2\\sqrt{5} \\approx 2.4721$.",
+              "math": "V = \\pi \\int_{-4}^{-2 + 2\\sqrt{5}} \\left(3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}\\right)^2\\,\\mathrm{d}y",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q3f-region-ans.svg",
+                  "alt": "Shaded region bounded by the left branch of ellipse C, the y-axis, y = -4, and y = -2 + 2 sqrt 5",
+                  "caption": "The region rotated $360^\\circ$ about the $y$-axis is bounded on the right by the left branch of $C$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate using the GDC",
+              "explanation": "Use numerical integration on the GDC, keeping full precision in the upper limit $y_A = -2 + 2\\sqrt{5}$.",
+              "math": "V = 29.708027\\ldots \\approx 29.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to solve for $x$ by quadratic formula or completing the square.",
+            "A1 $x = \\frac{24 - \\sqrt{256 - 64y - 16y^2}}{8}$ $\\left(= 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}\\right)$ (condone $\\pm$ at this stage).",
+            "A1 $V = \\pi \\int_{-4}^{-2 + 2\\sqrt{5}} \\left(3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}\\right)^2\\,\\mathrm{d}y$ (equivalent forms accepted).",
+            "A1 $V = 29.7$ ($29.708027\\ldots$).",
+            "Note: Award (M1)A1A1 for a final answer of $30$ with no working shown."
+          ],
+          "examinerNotes": "Watch the branch choice: the region lies between the $y$-axis and the **left** side of the ellipse, so you must use the minus sign in $x = 3 - \\frac{1}{2}\\sqrt{16 - 4y - y^2}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-q4",
+      "label": "Nov 2025 P2 TZ1 Q8 (Split Volume Between Two Curves)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2025, Paper 2, TZ1, Q8",
+      "subtopics": [
+        "volume of revolution about y-axis",
+        "washer method",
+        "region between two curves",
+        "splitting limits"
+      ],
+      "context": "The following diagram shows the graphs of two functions, $f$ and $g$, where $f(x) = \\sqrt{x^2 - 16}$ for $4 \\le x \\le 5$, and $g(x) = 2 + \\frac{x^2}{25}$ for $0 \\le x \\le 5$. The graphs of $f$ and $g$ intersect at the point $(5, 3)$. The region bounded by the graphs of $f$, $g$ and both axes is rotated $360^\\circ$ about the $y$-axis to form a solid of revolution.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q4-region.svg",
+          "alt": "Graphs of f(x) = sqrt(x^2 - 16) and g(x) = 2 + x^2/25 meeting at (5, 3)",
+          "caption": "Graphs of $f(x)$ and $g(x)$ intersecting at $(5, 3)$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the volume of the solid formed.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Express $x^2$ in terms of $y$ for both curves",
+              "explanation": "For rotation about the $y$-axis, solve each equation directly for $x^2$. Notice $f$ runs from $(4, 0)$ to $(5, 3)$ ($0 \\le y \\le 3$) and $g$ starts on the $y$-axis at $(0, 2)$ and runs to $(5, 3)$ ($2 \\le y \\le 3$).",
+              "math": "\\begin{aligned} f: \\; y = \\sqrt{x^2 - 16} &\\implies y^2 = x^2 - 16 \\implies x^2 = y^2 + 16 \\\\ g: \\; y = 2 + \\frac{x^2}{25} &\\implies \\frac{x^2}{25} = y - 2 \\implies x^2 = 25y - 50 \\end{aligned}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Identify the outer solid and inner hole by height",
+              "explanation": "From $y = 0$ to $y = 3$, the outer boundary is $f$. From $y = 2$ to $y = 3$, the region stops at $g$, creating a hollow cavity around the $y$-axis. Apply the IB Data Booklet formula $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$ to each part and subtract (do NOT subtract over $0 \\le y \\le 3$!).",
+              "math": "V = \\pi \\int_{0}^{3} \\left(y^2 + 16\\right)\\,\\mathrm{d}y - \\pi \\int_{2}^{3} \\left(25y - 50\\right)\\,\\mathrm{d}y",
+              "markTag": "A1M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q4-region-ans.svg",
+                  "alt": "Shaded region showing solid outer boundary f(x) from y=0 to y=3 and inner hole g(x) from y=2 to y=3",
+                  "caption": "Subtract only the inner hole generated by $g(x)$ for $2 \\le y \\le 3$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate the volume (GDC or exact)",
+              "explanation": "Evaluating each integral gives $57\\pi - \\frac{25\\pi}{2} = \\frac{89\\pi}{2} \\approx 179.0708 - 39.2699 = 139.8008\\ldots$.",
+              "math": "V = 57\\pi - \\frac{25\\pi}{2} = \\frac{89\\pi}{2} \\approx 140 \\text{ cubic units}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to write at least one function in terms of $y$.",
+            "(A1) $x^2 = y^2 + 16$ OR $x^2 = 25y - 50$ (or equivalent).",
+            "(A1) one correct expression for volume: $\\pi\\int_0^3 (y^2 + 16)\\,\\mathrm{d}y$ OR $\\pi\\int_2^3 (25y - 50)\\,\\mathrm{d}y$.",
+            "(M1) attempt to subtract two volumes with limits for $y$.",
+            "(A1) $\\pi\\int_0^3 (y^2 + 16)\\,\\mathrm{d}y - \\pi\\int_2^3 (25y - 50)\\,\\mathrm{d}y$ (max M1A1A1M0A0A0 for combining under $\\int_0^3$).",
+            "A1 $V = 140$ cubic units ($139.8008\\ldots$, exact $\\frac{89\\pi}{2}$)."
+          ],
+          "examinerNotes": "Classic IB trap: combining both terms into a single integral $\\int_0^3 \\big((y^2+16) - (25y-50)\\big)\\,\\mathrm{d}y$ is wrong because $g$ only exists for $2 \\le y \\le 3$ (below $y = 2$, $25y - 50 < 0$!)."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-q5",
+      "label": "Nov 2025 P2 TZ3 Q5 (Bowl Volume From Exponential Curve)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "November 2025, Paper 2, TZ3, Q5",
+      "subtopics": [
+        "volume of revolution about y-axis",
+        "inverse function",
+        "exponential and logarithm",
+        "GDC integration"
+      ],
+      "context": "Consider the function $f(x) = \\mathrm{e}^{\\frac{3x}{4}}$, where $x \\ge 0$. The region enclosed by the curve $y = f(x)$, the line $y = 8$ and the $y$-axis is rotated by $2\\pi$ radians about the $y$-axis to form a solid. This is shown in the following diagrams.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q5-graph-and-solid.svg",
+          "alt": "Grid showing the graph of y = e^(3x/4) from y = 1 to y = 8 alongside the resulting bowl-shaped solid of revolution",
+          "caption": "Graph of $y = \\mathrm{e}^{\\frac{3x}{4}}$ and the solid formed by rotating the enclosed region about the $y$-axis."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the volume of the solid formed.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Make $x$ the subject (or find $f^{-1}$)",
+              "explanation": "Take the natural logarithm of both sides of $y = \\mathrm{e}^{\\frac{3x}{4}}$ and solve for $x$.",
+              "math": "\\ln y = \\frac{3x}{4} \\implies x = \\frac{4}{3}\\ln y",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Identify the $y$-limits and set up the volume integral",
+              "explanation": "At $x = 0$, $y = \\mathrm{e}^0 = 1$, and the top boundary is $y = 8$. Substitute $x = \\frac{4}{3}\\ln y$ into the IB Data Booklet formula $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$.",
+              "math": "V = \\pi \\int_{1}^{8} \\left(\\frac{4}{3}\\ln y\\right)^2\\,\\mathrm{d}y",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the definite integral using the GDC",
+              "explanation": "Compute numerically to 3 significant figures (exact value: $\\frac{16\\pi}{9}\\left(8(\\ln 8)^2 - 16\\ln 8 + 14\\right)$).",
+              "math": "V = 85.5716\\ldots \\approx 85.6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to rearrange $y = \\mathrm{e}^{\\frac{3x}{4}}$ to get $x$ in terms of $y$ OR find $f^{-1}(x)$.",
+            "(A1) $x = \\frac{4}{3}\\ln y$ OR $f^{-1}(x) = \\frac{4}{3}\\ln x$.",
+            "(M1) attempt to use $\\pi \\int x^2\\,\\mathrm{d}y$ OR $\\pi \\int (f^{-1}(x))^2\\,\\mathrm{d}x$ for their rearrangement.",
+            "(A1) $\\pi \\int_1^8 \\left(\\frac{4}{3}\\ln y\\right)^2\\,\\mathrm{d}y$ OR $\\pi \\int_1^8 \\left(\\frac{4}{3}\\ln x\\right)^2\\,\\mathrm{d}x$.",
+            "A1 $85.6$ ($85.5716\\ldots$; exact $\\frac{16\\pi}{9}(8(\\ln 8)^2 - 16\\ln 8 + 14)$)."
+          ],
+          "examinerNotes": "Check the lower limit carefully: the $y$-intercept of $y = \\mathrm{e}^{\\frac{3x}{4}}$ is $(0, 1)$, NOT $(0, 0)$ (and $\\ln 0$ is undefined!)."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-q6",
+      "label": "May 2026 P2 TZA Q9 (Torus Volume via Washer Method)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2026, Paper 2, TZA, Q9",
+      "subtopics": [
+        "volume of revolution about y-axis",
+        "washer method",
+        "circle equation",
+        "semicircle area"
+      ],
+      "context": "Consider the curve $(x - d)^2 + (y - 2)^2 = 4$ where $x, y \\in \\mathbb{R}$ and $d > 2$, shown in the following diagram. The region enclosed by the curve is rotated through $2\\pi$ radians around the $y$-axis to form a solid, $S$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q6-circle.svg",
+          "alt": "Circle centered at (d, 2) with radius 2 tangent to the x-axis at (d, 0) and top at y = 4",
+          "caption": "The circle $(x - d)^2 + (y - 2)^2 = 4$ for $d > 2$ (May 2026 P2 TZA Q9)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the volume of $S$ is given by $4\\pi d \\int_0^4 \\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Solve the circle equation for $x$ in terms of $y$",
+              "explanation": "Isolate $(x - d)^2$ and take both square roots to obtain the right semicircle $x_R(y)$ and the left semicircle $x_L(y)$. Since $d > 2$, both branches lie strictly to the right of the $y$-axis ($x_L(y) > 0$ for all $y \\in [0, 4]$).",
+              "math": "(x - d)^2 = 4 - (y - 2)^2 \\implies x_R(y) = d + \\sqrt{4 - (y - 2)^2}, \\quad x_L(y) = d - \\sqrt{4 - (y - 2)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the washer formula from the Data Booklet",
+              "explanation": "Starting from the IB Data Booklet formula $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$, subtract the volume swept by the inner (left) branch from the volume swept by the outer (right) branch over the full vertical extent $y = 0$ to $y = 4$.",
+              "math": "V = \\pi \\int_{0}^{4} x_R(y)^2\\,\\mathrm{d}y - \\pi \\int_{0}^{4} x_L(y)^2\\,\\mathrm{d}y = \\pi \\int_{0}^{4} \\left(x_R(y)^2 - x_L(y)^2\\right)\\,\\mathrm{d}y",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-17-areas-volumes-revolution/t5-17-q6a-washer-ans.svg",
+                  "alt": "Circle showing horizontal washer slice at height y with inner radius x_L(y) and outer radius x_R(y)",
+                  "caption": "At height $y$, the washer has outer radius $x_R(y) = d + \\sqrt{4 - (y-2)^2}$ and inner radius $x_L(y) = d - \\sqrt{4 - (y-2)^2}$."
+                }
+              ]
+            },
+            {
+              "label": "Expand and simplify $x_R(y)^2 - x_L(y)^2$",
+              "explanation": "Write $u = \\sqrt{4 - (y - 2)^2}$. Then $(d + u)^2 - (d - u)^2 = (d^2 + 2du + u^2) - (d^2 - 2du + u^2) = 4du$.",
+              "math": "\\begin{aligned} x_R(y)^2 - x_L(y)^2 &= \\left(d + \\sqrt{4 - (y - 2)^2}\\right)^2 - \\left(d - \\sqrt{4 - (y - 2)^2}\\right)^2 \\\\ &= 4d\\sqrt{4 - (y - 2)^2} \\end{aligned}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factor constants outside the integral",
+              "explanation": "Since $4d$ is constant with respect to $y$, pull it outside the integral to obtain the required result.",
+              "math": "V = \\pi \\int_{0}^{4} 4d\\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y = 4\\pi d \\int_{0}^{4} \\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 6 marks: (M1A1) solve for $x_R = d + \\sqrt{4-(y-2)^2}$ and $x_L = d - \\sqrt{4-(y-2)^2}$; (M1A1) set up $V = \\pi\\int_0^4 (x_R^2 - x_L^2)\\,\\mathrm{d}y$ with limits $0$ and $4$; (A1) simplify $x_R^2 - x_L^2 = 4d\\sqrt{4-(y-2)^2}$; (A1) factor $4d$ out to obtain $4\\pi d\\int_0^4 \\sqrt{4-(y-2)^2}\\,\\mathrm{d}y$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; worked solution verified algebraically and numerically. Note why $d > 2$ is given: the circle has radius $2$, so it does not cross or touch the $y$-axis."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "It is given that the volume of $S$ is $50\\pi^2\\text{ cm}^3$.",
+          "prompt": "Find the value of $d$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Recognize that $x = \\sqrt{4 - (y - 2)^2}$ is a semicircle of radius $2$ centered at $y = 2$, so its area from $y = 0$ to $y = 4$ is $\\frac{1}{2}\\pi(2^2) = 2\\pi$ (this can also be verified on the GDC as $6.283185\\ldots$).",
+              "math": "\\int_{0}^{4} \\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y = \\frac{1}{2}\\pi (2)^2 = 2\\pi \\implies V = 4\\pi d(2\\pi) = 8\\pi^2 d",
+              "markTag": "M1"
+            },
+            {
+              "label": "Equate to $50\\pi^2$ and solve for $d$",
+              "explanation": "Cancel $\\pi^2$ from both sides and divide by $8$.",
+              "math": "8\\pi^2 d = 50\\pi^2 \\implies d = \\frac{50}{8} = \\frac{25}{4} = 6.25",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 2 marks: (M1) evaluate $\\int_0^4 \\sqrt{4-(y-2)^2}\\,\\mathrm{d}y = 2\\pi$ (or GDC $\\approx 6.2832$) and equate $8\\pi^2 d = 50\\pi^2$; (A1) $d = \\frac{25}{4} = 6.25$ (also checkable via Pappus's theorem: $V = (\\pi \\cdot 2^2)(2\\pi d) = 8\\pi^2 d$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-ex1",
+      "label": "Extra Practice 1 (Volume About the x-axis)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "AHL 5.17 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "volume of revolution about x-axis",
+        "exact integration",
+        "non-calculator"
+      ],
+      "context": "*(No calculator.)* Consider the region bounded by $y = \\sqrt{x}$, the $x$-axis, and the line $x = 4$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "The region is rotated through $2\\pi$ about the $x$-axis. Find the exact volume.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the volume integral",
+              "explanation": "Use the IB Data Booklet formula $V = \\int_a^b \\pi y^2\\,\\mathrm{d}x$ with $y = \\sqrt{x}$ ($y^2 = x$) and limits $x = 0$ (where $\\sqrt{x} = 0$) to $x = 4$.",
+              "math": "V = \\pi \\int_{0}^{4} \\left(\\sqrt{x}\\right)^2\\,\\mathrm{d}x = \\pi \\int_{0}^{4} x\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate and evaluate",
+              "explanation": "Find the antiderivative $\\frac{x^2}{2}$ and substitute the limits.",
+              "math": "V = \\pi\\left[\\frac{x^2}{2}\\right]_{0}^{4} = \\pi\\left(\\frac{16}{2} - 0\\right) = 8\\pi",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1A1) $V = \\pi \\int_0^4 x\\,\\mathrm{d}x$.",
+            "A1 $V = \\pi\\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-ex2",
+      "label": "Extra Practice 2 (Volume About the y-axis)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "AHL 5.17 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "volume of revolution about y-axis",
+        "exact integration",
+        "non-calculator"
+      ],
+      "context": "*(No calculator.)* Consider the region in the first quadrant bounded by $y = x^2$, the $y$-axis, and the lines $y = 1$ and $y = 4$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "The region is rotated through $2\\pi$ about the $y$-axis. Find the exact volume.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the volume integral in terms of $y$",
+              "explanation": "From $y = x^2$, we have $x^2 = y$ directly. Substitute into the IB Data Booklet formula $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$ with limits $y = 1$ to $y = 4$.",
+              "math": "V = \\pi \\int_{1}^{4} y\\,\\mathrm{d}y",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate and evaluate",
+              "explanation": "Evaluate $\\left[\\frac{y^2}{2}\\right]_1^4$ and multiply by $\\pi$.",
+              "math": "V = \\pi\\left[\\frac{y^2}{2}\\right]_{1}^{4} = \\pi \\cdot \\frac{16 - 1}{2} = \\frac{15\\pi}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1A1) $x^2 = y$, so $V = \\pi \\int_1^4 y\\,\\mathrm{d}y$.",
+            "A1 $V = \\pi \\cdot \\frac{16 - 1}{2} = \\frac{15\\pi}{2}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-ex3",
+      "label": "Extra Practice 3 (Area Between Curve and y-axis)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "AHL 5.17 Knowledge & Practice — Extra Practice Q3",
+      "subtopics": [
+        "area bounded by y-axis",
+        "inverse function",
+        "exact integration",
+        "non-calculator"
+      ],
+      "context": "*(No calculator.)*",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the exact area of the region bounded by $y = \\ln x$, the $y$-axis, the $x$-axis, and the line $y = 2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $x$ in terms of $y$",
+              "explanation": "Rearrange $y = \\ln x$ into exponential form. Note that for $0 \\le y \\le 2$, $x = \\mathrm{e}^y > 0$ lies strictly to the right of the $y$-axis.",
+              "math": "y = \\ln x \\implies x = \\mathrm{e}^y",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set up and evaluate the area integral",
+              "explanation": "Use the IB Data Booklet formula $A = \\int_a^b x\\,\\mathrm{d}y$ with limits $y = 0$ to $y = 2$.",
+              "math": "A = \\int_{0}^{2} \\mathrm{e}^y\\,\\mathrm{d}y = \\left[\\mathrm{e}^y\\right]_{0}^{2} = \\mathrm{e}^2 - \\mathrm{e}^0 = \\mathrm{e}^2 - 1",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = \\mathrm{e}^y$.",
+            "(M1) $A = \\int_0^2 \\mathrm{e}^y\\,\\mathrm{d}y$.",
+            "A1 $A = \\mathrm{e}^2 - 1$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.17-ex4",
+      "label": "Extra Practice 4 (Washer Volume About the x-axis)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "AHL 5.17 Knowledge & Practice — Extra Practice Q4",
+      "subtopics": [
+        "volume of revolution about x-axis",
+        "washer method",
+        "region between two curves",
+        "GDC intersection"
+      ],
+      "context": "*(Calculator allowed.)* Consider the region enclosed by the graphs of $y = x + 2$ and $y = \\mathrm{e}^x$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "The region is rotated through $2\\pi$ about the $x$-axis. Find the volume, correct to three significant figures.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the points of intersection using the GDC",
+              "explanation": "Solve $x + 2 = \\mathrm{e}^x$ graphically or numerically on the GDC, storing full precision for both roots.",
+              "math": "x_1 \\approx -1.841406, \\qquad x_2 \\approx 1.146193",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set up the washer volume integral",
+              "explanation": "Between $x_1$ and $x_2$, $x + 2 \\ge \\mathrm{e}^x > 0$ (check at $x = 0$: $2 > 1$). Subtract the inner volume swept by $y = \\mathrm{e}^x$ from the outer volume swept by $y = x + 2$ using the IB Data Booklet formula $V = \\int_a^b \\pi y^2\\,\\mathrm{d}x$.",
+              "math": "V = \\pi \\int_{-1.8414}^{1.1462} \\left((x + 2)^2 - \\left(\\mathrm{e}^x\\right)^2\\right)\\,\\mathrm{d}x = \\pi \\int_{-1.8414}^{1.1462} \\left((x + 2)^2 - \\mathrm{e}^{2x}\\right)\\,\\mathrm{d}x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate using the GDC",
+              "explanation": "Evaluate with stored unrounded limits and round to three significant figures.",
+              "math": "V = 17.0993\\ldots \\approx 17.1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1A1) intersection points $x \\approx -1.8414$ and $x \\approx 1.1462$.",
+            "(M1A1) $V = \\pi \\int_{-1.8414}^{1.1462} \\left((x + 2)^2 - \\mathrm{e}^{2x}\\right)\\,\\mathrm{d}x$ (outer curve $x + 2 \\ge \\mathrm{e}^x$).",
+            "A1 $V \\approx 17.1$ (3 s.f., $17.0993\\ldots$)."
+          ],
+          "examinerNotes": "Never write $\\big((x+2) - \\mathrm{e}^x\\big)^2$ inside a volume integral — you must square each radius first and then subtract: $(x+2)^2 - \\mathrm{e}^{2x}$."
+        }
+      ]
+    }
+  ]
+}

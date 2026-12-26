@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.7",
+  "topicTitle": "The second derivative",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.7",
+  "questions": [
+    {
+      "id": "math-t5-5.7-q1",
+      "label": "May 2025 P2 TZ2 Q3 (Decreasing & Concave-Up Intervals)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ2, Q3",
+      "subtopics": [
+        "second derivative",
+        "concavity",
+        "decreasing function",
+        "exponential derivative",
+        "GDC"
+      ],
+      "context": "The derivative of a function $f$ is given by $f'(x) = 4 + 2x - 3\\mathrm{e}^x$, where $x \\in \\mathbb{R}$. *(Calculator allowed.)*",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the values of $x$ for which $f$ is decreasing.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "State the condition for a decreasing function",
+              "explanation": "A differentiable function $f$ is decreasing when its first derivative is negative (or non-positive on an interval with isolated zeros).",
+              "math": "f'(x) < 0 \\implies 4 + 2x - 3\\mathrm{e}^x < 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the critical values using the GDC",
+              "explanation": "Graph $y = 4 + 2x - 3\\mathrm{e}^x$ on your GDC and find the two $x$-intercepts where $f'(x) = 0$.",
+              "math": "x = -1.73554\\ldots \\quad \\text{or} \\quad x = 0.517999\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Read off the intervals where $f'(x) < 0$",
+              "explanation": "From the graph, $f'(x)$ lies below the $x$-axis to the left of $-1.74$ and to the right of $0.518$. Round the critical values to three significant figures.",
+              "math": "x < -1.74 \\quad \\text{and} \\quad x > 0.518 \\quad (\\text{or } x \\le -1.74 \\text{ and } x \\ge 0.518)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-q1-sol-fp.svg",
+                  "alt": "Graph of f'(x) = 4 + 2x - 3e^x showing negative regions for x < -1.74 and x > 0.518",
+                  "caption": "Graph of $f'(x) = 4 + 2x - 3\\mathrm{e}^x$: $f$ is decreasing where $f'(x) < 0$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "(A1) one critical value seen anywhere ($x = -1.73554\\ldots$ or $x = 0.517999\\ldots$)",
+            "(M1) recognizing that for $f$ to be decreasing, $f'(x) < 0$",
+            "A1 $x \\le -1.74$ and $x \\ge 0.518$ OR $x < -1.74$ and $x > 0.518$"
+          ],
+          "examinerNotes": "You do not need to find $f(x)$ itself. Graphing the given $f'(x)$ directly gives both roots and the signs in seconds."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the values of $x$ for which the graph of $f$ is concave-up.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate concavity to $f''(x)$",
+              "explanation": "The graph of $f$ is concave-up where $f'(x)$ is increasing, i.e., where the second derivative $f''(x) > 0$. Differentiate $f'(x) = 4 + 2x - 3\\mathrm{e}^x$ term by term.",
+              "math": "f''(x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(4 + 2x - 3\\mathrm{e}^x\\bigr) = 2 - 3\\mathrm{e}^x > 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for the critical value",
+              "explanation": "Set $f''(x) = 0$ (equivalently, locate the maximum of $f'(x)$ on the GDC) and solve exactly using natural logarithms.",
+              "math": "2 - 3\\mathrm{e}^x = 0 \\implies \\mathrm{e}^x = \\frac{2}{3} \\implies x = \\ln\\left(\\frac{2}{3}\\right) \\approx -0.405465\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the concave-up interval",
+              "explanation": "Since $\\mathrm{e}^x$ is strictly increasing, $2 - 3\\mathrm{e}^x > 0 \\iff \\mathrm{e}^x < \\frac{2}{3} \\iff x < \\ln\\left(\\frac{2}{3}\\right)$.",
+              "math": "x < \\ln\\left(\\frac{2}{3}\\right) \\quad (\\text{or } x < -0.405)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-q1-sol-fpp.svg",
+                  "alt": "Graph of f''(x) = 2 - 3e^x showing f''(x) > 0 for x < ln(2/3)",
+                  "caption": "Graph of $f''(x) = 2 - 3\\mathrm{e}^x$: $f$ is concave-up where $f''(x) > 0$, i.e. $x < \\ln\\frac{2}{3}$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "(A1) correct critical value $x = -0.405465\\ldots = \\ln\\left(\\frac{2}{3}\\right)$ seen anywhere",
+            "(M1) attempt to find maximum of $f'$ OR recognising that $f''(x) > 0$ OR sketching graph of $f''$ OR $f''(x) = 2 - 3\\mathrm{e}^x$",
+            "A1 concave-up for $x < \\ln\\left(\\frac{2}{3}\\right)$ OR $x < -0.405$"
+          ],
+          "examinerNotes": "Watch the inequality direction: because $-3\\mathrm{e}^x$ is subtracted, dividing by $-3$ reverses the inequality from $>$ to $<$. Notice also that $x = \\ln\\frac{2}{3}$ is the exact $x$-coordinate of the local maximum of $f'$."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.7-q2",
+      "label": "May 2025 P3 TZ1 Q2 (Curvature of Curves)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 32,
+      "source": "May 2025, Paper 3, TZ1, Q2",
+      "subtopics": [
+        "second derivative",
+        "curvature",
+        "chain and quotient rules",
+        "implicit differentiation",
+        "inverse functions"
+      ],
+      "context": "Informally, the curvature of a curve can be thought of as the amount by which the curve deviates from being a straight line. In this question, you will investigate the curvature of a variety of functions.\n\nConsider any function $f$ that can be differentiated twice. The curvature, $k$, of any function $f$ is defined by $$k(x) = \\frac{\\lvert f''(x) \\rvert}{\\left(1 + \\bigl(f'(x)\\bigr)^2\\right)^{\\frac{3}{2}}}.$$ *(Calculator allowed.)*",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show",
+          "context": "Consider the family of linear functions $g(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+          "prompt": "Show that $k(x) = 0$ for this family of linear functions.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the first and second derivatives",
+              "explanation": "Differentiate $g(x) = mx + c$ twice with respect to $x$ ($m$ and $c$ are constants).",
+              "math": "g'(x) = m, \\qquad g''(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the curvature formula",
+              "explanation": "Substitute $g'(x) = m$ and $g''(x) = 0$ into $k(x)$. Since $1 + m^2 \\ge 1 > 0$, the denominator is strictly positive (non-zero).",
+              "math": "k(x) = \\frac{|0|}{\\left(1 + m^2\\right)^{\\frac{3}{2}}} = \\frac{0}{\\left(1 + m^2\\right)^{\\frac{3}{2}}} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = m$ OR $g''(x) = 0$ (seen anywhere; award A0 for $g''(x) = 0$ obtained from an incorrect $g'(x)$)",
+            "A1 $k(x) = \\frac{|0|}{(1+m^2)^{3/2}}$ OR $\\frac{0}{(1+m^2)^{3/2}}$ OR stating the numerator is zero and denominator is non-zero",
+            "AG $\\implies k(x) = 0$"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the family of quadratic functions $h(x) = ax^2 + bx + c$ for $x \\in \\mathbb{R}$, where $a \\in \\mathbb{R}$, $a \\neq 0$ and $b, c \\in \\mathbb{R}$. For this family of quadratic functions, it is given that $$k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = -\\frac{12a|a|(2ax + b)}{\\left(1 + (2ax + b)^2\\right)^{\\frac{5}{2}}}.$$ The maximum value of $k(x)$ is denoted by $k_{\\max}$.",
+          "prompt": "By solving $k'(x) = 0$, find the value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $k'(x) = 0$",
+              "explanation": "A fraction equals zero when its numerator equals zero (the denominator $\\left(1+(2ax+b)^2\\right)^{5/2} > 0$). Since $a \\neq 0$, we must have $2ax + b = 0$.",
+              "math": "-12a|a|(2ax + b) = 0 \\implies 2ax + b = 0 \\implies x = -\\frac{b}{2a}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -\\frac{b}{2a}$ (do not award A1 if $a = 0$ is included as a solution)"
+          ],
+          "examinerNotes": "Geometrically, $x = -\\frac{b}{2a}$ is the axis of symmetry (vertex) of the parabola, where the curve bends most sharply."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine an expression for $k_{\\max}$, in terms of $a$ only.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = -\\frac{b}{2a}$ into $k(x)$",
+              "explanation": "Evaluate $k\\left(-\\frac{b}{2a}\\right)$ using the given formula for $k(x)$.",
+              "math": "k\\left(-\\frac{b}{2a}\\right) = \\frac{2|a|}{\\left(1 + \\left(2a\\left(-\\frac{b}{2a}\\right) + b\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify keeping the modulus sign",
+              "explanation": "Since $2a\\left(-\\frac{b}{2a}\\right) + b = -b + b = 0$, the denominator simplifies to $1^{3/2} = 1$.",
+              "math": "k_{\\max} = \\frac{2|a|}{1^{\\frac{3}{2}}} = 2|a|",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their value of $x$ into $k(x)$",
+            "A1 $k_{\\max} = 2|a|$ (award (M1)A0 if the modulus sign is not considered)"
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the value of $\\lim_{x \\to \\infty} k(x)$ and explain briefly the significance of this result.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the limit as $x \\to \\infty$",
+              "explanation": "As $x \\to \\infty$, since $a \\neq 0$, $(2ax + b)^2 \\to \\infty$, so the denominator grows without bound while the numerator $2|a|$ is constant.",
+              "math": "\\lim_{x \\to \\infty} k(x) = \\lim_{x \\to \\infty} \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}} = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Interpret the limit geometrically",
+              "explanation": "Because curvature measures deviation from a straight line, $k(x) \\to 0$ tells us the parabola flattens out far from its vertex.",
+              "math": "\\text{For large positive } x, \\text{ quadratic functions are close to being straight lines.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{x \\to \\infty} k(x) = 0$ OR the curvature (of a quadratic) approaches zero as $x \\to \\infty$",
+            "R1 for large positive values of $x$, quadratic functions are close to being straight (or behave like a linear function)"
+          ]
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "State",
+          "context": "Consider the quadratic functions $$p(x) = -2x^2 + 2x - 10 \\text{ where } x \\in \\mathbb{R} \\quad \\text{and} \\quad q(x) = 2x^2 + 5x + 25 \\text{ where } x \\in \\mathbb{R}.$$",
+          "prompt": "State which one of the following statements is true and justify your answer.\n\n**A.** $k_{\\max}$ of $p > k_{\\max}$ of $q$\n**B.** $k_{\\max}$ of $p < k_{\\max}$ of $q$\n**C.** $k_{\\max}$ of $p = k_{\\max}$ of $q$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $k_{\\max}$ for both quadratics",
+              "explanation": "Apply $k_{\\max} = 2|a|$ to $p$ (with $a = -2$) and to $q$ (with $a = 2$).",
+              "math": "k_{\\max}\\text{ of } p = 2|-2| = 4, \\qquad k_{\\max}\\text{ of } q = 2|2| = 4",
+              "markTag": "R1"
+            },
+            {
+              "label": "Select the true statement",
+              "explanation": "Both parabolas have the exact same maximum curvature because $|a| = 2$ for both (the sign of $a$ only flips the parabola upside down; $b$ and $c$ only translate it).",
+              "math": "\\mathbf{C.}\\; k_{\\max}\\text{ of } p = k_{\\max}\\text{ of } q",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 **C** ($k_{\\max}$ of $p = k_{\\max}$ of $q$)",
+            "R1 $k_{\\max}$ of $p$ is $2 \\times |-2| = 4$ and $k_{\\max}$ of $q$ is $2 \\times |2| = 4$ (accept '$k_{\\max} = 2|a|$ and both have $|a| = 2$'; do not award A1R0)"
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "context": "Consider the function $v(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$. For $v$, it is given that $$k(x) = \\frac{x}{\\left(1 + x^2\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{1 - 2x^2}{\\left(1 + x^2\\right)^{\\frac{5}{2}}}.$$",
+          "prompt": "Determine the exact value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $k'(x) = 0$ and solve for $x^2$",
+              "explanation": "Since $(1 + x^2)^{5/2} > 0$, set the numerator equal to zero.",
+              "math": "1 - 2x^2 = 0 \\implies x^2 = \\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Select the positive exact root",
+              "explanation": "Because the domain of $v(x) = \\ln x$ is $x > 0$, reject the negative root and keep the exact surd.",
+              "math": "x = \\frac{1}{\\sqrt{2}} \\quad \\left(= \\frac{\\sqrt{2}}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $x$ ($x^2 = \\frac{1}{2}$)",
+            "A1 $x = \\frac{1}{\\sqrt{2}}$ (award A0 for $\\pm\\frac{1}{\\sqrt{2}}$ or decimal $0.707$)"
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{1}{\\sqrt{2}}$ into $k(x)$",
+              "explanation": "Replace $x$ with the exact value from part (c)(i) in $k(x) = \\frac{x}{(1+x^2)^{3/2}}$.",
+              "math": "k\\left(\\frac{1}{\\sqrt{2}}\\right) = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the denominator",
+              "explanation": "Compute $1 + \\frac{1}{2} = \\frac{3}{2}$ and raise both numerator and denominator to the power $\\frac{3}{2}$.",
+              "math": "\\left(1 + \\frac{1}{2}\\right)^{\\frac{3}{2}} = \\left(\\frac{3}{2}\\right)^{\\frac{3}{2}} = \\frac{3\\sqrt{3}}{2\\sqrt{2}} \\quad \\left(= \\sqrt{\\frac{27}{8}}\\right)",
+              "markTag": "(A1)A1"
+            },
+            {
+              "label": "Divide and rationalise the denominator",
+              "explanation": "Multiply by the reciprocal of the denominator so $\\sqrt{2}$ cancels, then multiply top and bottom by $\\sqrt{3}$.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their exact value of $x$ into $k(x)$ (max (M1)(A0)A0A0 if $x$ is a decimal)",
+            "(A1) denominator expressed as $\\left(\\frac{3}{2}\\right)^{3/2}$",
+            "A1 denominator simplified to $\\frac{3\\sqrt{3}}{2\\sqrt{2}}$ (or equivalent surd such as $\\sqrt{\\frac{27}{8}}$)",
+            "A1 $\\frac{2}{3\\sqrt{3}}$ (or $\\frac{\\sqrt{12}}{9}$), leading to AG $k_{\\max} = \\frac{2\\sqrt{3}}{9}$"
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show",
+          "context": "Consider the function $w(x) = \\mathrm{e}^x$, where $x \\in \\mathbb{R}$. For $w$, it is given that $$k(x) = \\frac{\\mathrm{e}^x}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{\\mathrm{e}^x\\left(1 - 2\\mathrm{e}^{2x}\\right)}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{5}{2}}}.$$",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Solve $k'(x) = 0$ for $\\mathrm{e}^{2x}$ and $\\mathrm{e}^x$",
+              "explanation": "Since $\\mathrm{e}^x > 0$ and $(1 + \\mathrm{e}^{2x})^{5/2} > 0$, we only need $1 - 2\\mathrm{e}^{2x} = 0$. (Equivalently, $x = \\frac{1}{2}\\ln\\frac{1}{2} = -\\frac{1}{2}\\ln 2$.)",
+              "math": "1 - 2\\mathrm{e}^{2x} = 0 \\implies \\mathrm{e}^{2x} = \\frac{1}{2} \\implies \\mathrm{e}^x = \\frac{1}{\\sqrt{2}}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute exact values into $k(x)$",
+              "explanation": "Substitute $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$ and $\\mathrm{e}^{2x} = \\frac{1}{2}$ directly into the curvature expression for $w$.",
+              "math": "k_{\\max} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\frac{1}{2}\\right)^{\\frac{3}{2}}} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(\\frac{3}{2}\\right)^{\\frac{3}{2}}}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify to obtain $\\frac{2\\sqrt{3}}{9}$",
+              "explanation": "Evaluate $\\left(\\frac{3}{2}\\right)^{3/2} = \\frac{3\\sqrt{3}}{2\\sqrt{2}}$, simplify the fraction, and rationalise the denominator.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $\\mathrm{e}^{2x}$ (or $x$)",
+            "A1 $\\mathrm{e}^{2x} = \\frac{1}{2}$ (and $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$) OR $x = \\frac{1}{2}\\ln\\frac{1}{2} = -\\frac{1}{2}\\ln 2$ (max (M1)(A0)(M0)A0A0 if decimal)",
+            "(M1) substitutes exact value into $k(x)$",
+            "A1 $\\frac{1/\\sqrt{2}}{(3/2)^{3/2}}$",
+            "A1 $\\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} \\to \\frac{2}{3\\sqrt{3}} \\to$ AG $k_{\\max} = \\frac{2\\sqrt{3}}{9}$ (may cite part (c)(ii) once the identical expression is reached)"
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest a reason why $v$ and $w$ have the same $k_{\\max}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Connect $v(x) = \\ln x$ and $w(x) = \\mathrm{e}^x$ geometrically",
+              "explanation": "The functions $v$ and $w$ are inverses of each other, so their graphs are reflections of each other across the line $y = x$. A reflection is an isometry, preserving all curvature values (note that the max-curvature points $\\left(\\frac{1}{\\sqrt{2}}, -\\frac{1}{2}\\ln 2\\right)$ and $\\left(-\\frac{1}{2}\\ln 2, \\frac{1}{\\sqrt{2}}\\right)$ are exact mirror images).",
+              "math": "w = v^{-1} \\implies \\text{graphs are reflections in } y = x",
+              "markTag": "R1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-q2-sol-inv.svg",
+                  "alt": "Graphs of w(x) = e^x and v(x) = ln x reflected in y = x with mirror points of maximum curvature",
+                  "caption": "Reflection across $y = x$ maps $w(x) = \\mathrm{e}^x$ onto $v(x) = \\ln x$ and swaps their maximum-curvature points."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "R1 $w$ and $v$ are inverse functions of each other (so equally 'curved') OR graphs are reflections of each other in $y = x$ OR they have the same shape"
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show",
+          "context": "Consider a family of curves $y = \\sqrt{r^2 - x^2}$, where $-r < x < r$, $y > 0$ and $r$ is a positive constant.",
+          "prompt": "Show that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ using the chain rule",
+              "explanation": "Write $y = (r^2 - x^2)^{\\frac{1}{2}}$ and apply the chain rule (IB Formula Booklet SL 5.6). Since $y = \\sqrt{r^2 - x^2}$, simplify in terms of $y$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(-2x)(r^2 - x^2)^{-\\frac{1}{2}} = -\\frac{x}{\\sqrt{r^2 - x^2}} = -\\frac{x}{y}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Differentiate again using the quotient rule",
+              "explanation": "Apply the quotient rule (IB Formula Booklet SL 5.6) $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{u}{v}\\right) = \\frac{vu' - uv'}{v^2}$ to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ with $u = -x$ and $v = y$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{y(-1) - (-x)\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2} = \\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$",
+              "explanation": "Replace $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and combine the terms in the numerator over a common denominator $y$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{-y + x\\left(-\\frac{x}{y}\\right)}{y^2} = \\frac{-y^2 - x^2}{y^3} = -\\frac{x^2 + y^2}{y^3}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Use $x^2 + y^2 = r^2$",
+              "explanation": "Since $y = \\sqrt{r^2 - x^2}$, squaring gives $y^2 = r^2 - x^2 \\implies x^2 + y^2 = r^2$. Substituting completes the proof.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use the chain rule (or implicit differentiation on $y^2 = r^2 - x^2$) to find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{\\sqrt{r^2 - x^2}} = -\\frac{x}{y}$",
+            "(M1) attempt to use quotient or product rule (or implicit differentiation) to find $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$",
+            "A1 $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}$ (or equivalent)",
+            "A1 correct substitution of $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$",
+            "A1 $\\frac{-y^2 - x^2}{y^3} \\implies$ AG $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$"
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show",
+          "prompt": "Hence, show that the curvature, $k$, is constant for this family of curves.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ into $k(x)$",
+              "explanation": "Use $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$ in the curvature definition.",
+              "math": "k = \\frac{\\left|-\\frac{r^2}{y^3}\\right|}{\\left(1 + \\left(-\\frac{x}{y}\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the absolute value in the numerator",
+              "explanation": "Since $r > 0$ and $y > 0$, $\\frac{r^2}{y^3} > 0$, so taking the modulus drops the negative sign.",
+              "math": "\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify the denominator using $x^2 + y^2 = r^2$",
+              "explanation": "Combine the terms inside the bracket over $y^2$, substitute $y^2 + x^2 = r^2$, and raise to the power $\\frac{3}{2}$ (using $r > 0$ and $y > 0$).",
+              "math": "\\left(1 + \\frac{x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{y^2 + x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{r^2}{y^2}\\right)^{\\frac{3}{2}} = \\frac{r^3}{y^3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide numerator by denominator",
+              "explanation": "The $y^3$ terms cancel, leaving an expression independent of $x$ and $y$. Since $r$ is a positive constant, $k = \\frac{1}{r}$ is constant.",
+              "math": "k = \\frac{\\frac{r^2}{y^3}}{\\frac{r^3}{y^3}} = \\frac{r^2}{y^3} \\times \\frac{y^3}{r^3} = \\frac{1}{r} \\quad (\\text{constant})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and given $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ into $k(x)$",
+            "A1 numerator: recognizes $\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}$ (max (M1)A0M1A1A1 if modulus is not considered)",
+            "M1 denominator: writes $1 + \\left(-\\frac{x}{y}\\right)^2$ as $\\frac{y^2 + x^2}{y^2}$",
+            "A1 denominator equals $\\left(\\frac{r^2}{y^2}\\right)^{3/2} = \\frac{r^3}{y^3}$",
+            "A1 $k = \\frac{1}{r}$, AG which is a constant"
+          ],
+          "examinerNotes": "These curves are upper semicircles of radius $r$ centred at the origin. A circle of radius $r$ has constant curvature $k = \\frac{1}{r}$: smaller circles curve more sharply than larger circles."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.7-q3",
+      "label": "Nov 2025 P1 TZ1 Q9 (Sign Diagrams & Inflexion)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "November 2025, Paper 1, TZ1, Q9",
+      "subtopics": [
+        "second derivative",
+        "first derivative sign diagram",
+        "point of inflexion",
+        "stationary points",
+        "antidifferentiation"
+      ],
+      "context": "The function $f$ has a derivative given by $f'(x) = 3x^2 + 12x - 15$. *(No calculator.)*",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "The graph of $y = f(x)$ has horizontal tangents at the points where $x = a$ and $x = b$, $a < b$.",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set $f'(x) = 0$",
+              "explanation": "Horizontal tangents occur where the gradient function equals zero.",
+              "math": "3x^2 + 12x - 15 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Factorise the quadratic",
+              "explanation": "Divide through by $3$ and factorise.",
+              "math": "x^2 + 4x - 5 = 0 \\implies (x + 5)(x - 1) = 0 \\implies x = -5 \\text{ or } x = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Assign $a$ and $b$ using $a < b$",
+              "explanation": "Since $a < b$, the smaller root is $a$ and the larger root is $b$.",
+              "math": "a = -5, \\qquad b = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that $f'(x) = 0$ (seen anywhere)",
+            "(M1) attempt to solve quadratic equation (condone omitting $= 0$)",
+            "A1 $a = -5,\\; b = 1$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "context": "The following diagram shows three intervals along the $x$-axis defined by $a$ and $b$. The sign of the **first derivative** of $f$ is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-q3-sign-fp.svg",
+              "alt": "Sign diagram of the first derivative f'(x) showing positive for x < a, negative for a < x < b, and positive for x > b",
+              "caption": "Sign diagram of $f'(x)$ (Nov 2025 P1 TZ1 Q9)."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a local maximum point or a local minimum point on the graph of $y = f(x)$ at $x = a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Observe the sign change across $x = a$",
+              "explanation": "From the diagram, $f'(x)$ is positive ($+$) to the left of $a$ and negative ($-$) to the right of $a$, meaning $f$ changes from increasing to decreasing at $x = a$. (Equivalently, $f''(-5) = 6(-5) + 12 = -18 < 0$.)",
+              "math": "f'(x): + \\longrightarrow - \\text{ at } x = a",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the classification",
+              "explanation": "A transition from increasing to decreasing indicates a peak.",
+              "math": "\\text{Local maximum point at } x = a",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 (local) maximum",
+            "R1 $f'(x)$ / gradient changes from positive to negative at $x = a$ OR $f(x)$ changes from increasing to decreasing at $x = a$ OR $f''(a) = -18 < 0$ (do not award A0R1)"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The second derivative $f''(x)$ is zero at $x = c$.",
+          "prompt": "Find the value of $c$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $f'(x)$ to find $f''(x)$",
+              "explanation": "Apply the power rule to $f'(x) = 3x^2 + 12x - 15$.",
+              "math": "f''(x) = 6x + 12",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set $f''(c) = 0$",
+              "explanation": "Substitute $x = c$ into the second derivative and equate to zero.",
+              "math": "6c + 12 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $c$",
+              "explanation": "Isolate $c$.",
+              "math": "6c = -12 \\implies c = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $f''(x) = 6x + 12$",
+            "(A1) $6c + 12 = 0$",
+            "A1 $c = -2$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "State",
+          "context": "The following diagram shows two intervals along the $x$-axis defined by $c$. The sign of the **second derivative** is shown in each interval.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-q3-sign-fpp.svg",
+              "alt": "Sign diagram of the second derivative f''(x) showing negative for x < c and positive for x > c",
+              "caption": "Sign diagram of $f''(x)$ (Nov 2025 P1 TZ1 Q9)."
+            }
+          ],
+          "prompt": "State, with a reason, whether there is a point of inflexion on the graph of $y = f(x)$ at $x = c$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Check whether $f''(x)$ changes sign at $x = c$",
+              "explanation": "From the diagram, $f''(x)$ changes from negative ($-$) to the left of $c$ to positive ($+$) to the right of $c$, so the concavity of $f$ changes from concave-down to concave-up (equivalently, $f'$ changes from decreasing to increasing).",
+              "math": "f''(x): - \\longrightarrow + \\text{ at } x = c",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Since $f''$ changes sign across $x = c$, there is a point of inflexion there.",
+              "math": "\\text{Yes, there is a point of inflexion at } x = c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 yes (there is a point of inflexion at $x = c$)",
+            "R1 $f''(x)$ / second derivative changes sign at $x = c$ OR concavity (of $f$) changes at $x = c$ OR $f'(x)$ decreasing to the left of $c$ and increasing to the right of $c$ (award R0 if only reason is $f''(c) = 0$; do not award A0R1)"
+          ],
+          "examinerNotes": "Never write only '$f''(c) = 0$' as your reason — IB markschemes strictly award R0 unless you state that $f''$ **changes sign** (or concavity changes)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Given that $f(-2) = 36$, find $f(x)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Integrate $f'(x)$ including $+C$",
+              "explanation": "Use the power rule for integration (IB Formula Booklet SL 5.5) $\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1} + C$.",
+              "math": "f(x) = \\int (3x^2 + 12x - 15)\\,\\mathrm{d}x = x^3 + 6x^2 - 15x + C",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $f(-2) = 36$ to solve for $C$",
+              "explanation": "Evaluate each term carefully with negative signs.",
+              "math": "36 = (-2)^3 + 6(-2)^2 - 15(-2) + C = -8 + 24 + 30 + C = 46 + C \\implies C = -10",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Write the complete function",
+              "explanation": "Substitute $C = -10$ back into $f(x)$.",
+              "math": "f(x) = x^3 + 6x^2 - 15x - 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognize to find $\\int f'(x)\\,\\mathrm{d}x$",
+            "(A1) $x^3 + 6x^2 - 15x\\,(+C)$",
+            "(M1) substitution of $(-2, 36)$ into their integrated expression (must contain $+C$)",
+            "A1 $C = -10$, giving $f(x) = x^3 + 6x^2 - 15x - 10$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.7-q4",
+      "label": "Nov 2025 P2 TZ3 Q12 (Homogeneous DE, Euler & Concavity)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "November 2025, Paper 2, TZ3, Q12",
+      "subtopics": [
+        "second derivative",
+        "Euler's method",
+        "concavity",
+        "implicit differentiation",
+        "homogeneous differential equation"
+      ],
+      "context": "Consider the following homogeneous differential equation $$(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2$$ where $x > 0$ and $y > \\frac{x}{2}$. It is given that $y = \\frac{3}{2}$ when $x = 1$. *(Calculator allowed.)*",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ when $x = 1$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $(x, y) = \\left(1, \\frac{3}{2}\\right)$",
+              "explanation": "Evaluate both sides of the differential equation at $x = 1$, $y = \\frac{3}{2}$.",
+              "math": "\\left(1^2 + 1\\cdot\\frac{3}{2}\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1^2 + 1\\cdot\\frac{3}{2} - 3\\left(\\frac{3}{2}\\right)^2 \\implies \\frac{5}{2}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{5}{2} - \\frac{27}{4} = -\\frac{17}{4}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Multiply both sides by $\\frac{2}{5}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{17}{4} \\times \\frac{2}{5} = -\\frac{17}{10} = -1.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1.7$ (exact $-\\frac{17}{10}$)"
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Use",
+          "prompt": "Use Euler's method with two equal steps to estimate the value of $y$ when $x = 1.4$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the IB Formula Booklet Euler formula",
+              "explanation": "From the IB Formula Booklet (AHL 5.18), $y_{n+1} = y_n + h \\times f(x_n, y_n)$ and $x_{n+1} = x_n + h$, where $f(x, y) = \\frac{x^2 + xy - 3y^2}{x^2 + xy}$. With two equal steps from $x = 1$ to $x = 1.4$, the step length is $h = \\frac{1.4 - 1}{2} = 0.2$.",
+              "math": "x_0 = 1,\\quad y_0 = 1.5,\\quad h = 0.2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compute Step 1 ($x_1 = 1.2$)",
+              "explanation": "Use $\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\Big|_{(1, 1.5)} = -1.7$ from part (a)(i).",
+              "math": "y_1 = 1.5 + 0.2(-1.7) = 1.5 - 0.34 = 1.16",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute Step 2 ($x_2 = 1.4$)",
+              "explanation": "First compute the gradient at $(1.2, 1.16)$, then take the second Euler step and round to three significant figures.",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{(1.2,\\, 1.16)} = \\frac{1.2^2 + 1.2(1.16) - 3(1.16)^2}{1.2^2 + 1.2(1.16)} = \\frac{-1.2048}{2.832} \\approx -0.4254237\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Final estimate at $x = 1.4$",
+              "explanation": "Substitute into Euler's formula for $y_2$.",
+              "math": "y_2 = 1.16 + 0.2(-0.4254237\\ldots) = 1.074915\\ldots \\approx 1.07 \\quad (\\text{accept } 1.075)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use Euler's formula with step length $h = 0.2$",
+            "(A1) $1.5 + 0.2 \\times (-1.7)$ OR $y_1 = 1.16$ at $x_1 = 1.2$",
+            "A1 $y_2 = 1.07$ (from $1.07491524\\ldots$; accept $1.075$)"
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "Hence, state the concavity of the solution curve for $1 \\le x \\le 1.4$. You may assume that the concavity does not change in this interval. Give a reason for your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare consecutive changes in $y$ (or gradients)",
+              "explanation": "Across equal steps of $h = 0.2$, the change in $y$ increases from $\\Delta y_1 = 1.16 - 1.5 = -0.34$ to $\\Delta y_2 = 1.0749 - 1.16 \\approx -0.0851$. Equivalently, the gradient $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ increases from $-1.7$ at $x = 1$ to $-0.4254\\ldots$ at $x = 1.2$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x}: -1.7 \\longrightarrow -0.4254\\ldots \\quad (\\text{increasing})",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the concavity",
+              "explanation": "Because the gradient $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is increasing (equivalently, the decrease in $y$ is getting smaller), the curve bends upward.",
+              "math": "\\text{The solution curve is concave up on } 1 \\le x \\le 1.4.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-q4-sol-euler.svg",
+                  "alt": "Euler approximation segments with slopes -1.70 and -0.425 compared against the exact concave-up solution curve",
+                  "caption": "Euler segments become less steep (gradient increases from $-1.70$ to $-0.425$), showing the solution curve is concave up."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "R1 change (decrease) in the $y$ values is decreasing, OR the gradient is increasing (as the gradient at $x = 1.2$ is $-0.425423\\ldots$)",
+            "A1 concave up (do not award R0A1; no FT from parts (i) or (ii))"
+          ],
+          "examinerNotes": "Be careful with wording: the gradient goes from $-1.7$ to $-0.425$, which is **increasing** (less negative), even though the magnitude is decreasing."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show",
+          "prompt": "Show that $$(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}.$$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find $\\frac{\\mathrm{d}}{\\mathrm{d}x}(xy)$ by the product rule",
+              "explanation": "Since $y$ is a function of $x$, differentiate $xy$ implicitly using the product rule (IB Formula Booklet SL 5.6).",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(xy) = x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate both sides implicitly",
+              "explanation": "Apply the product rule to the LHS $(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and differentiate each term of the RHS $x^2 + xy - 3y^2$ with respect to $x$.",
+              "math": "(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} + \\left(2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y - 6y\\frac{\\mathrm{d}y}{\\mathrm{d}x}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Expand and isolate $(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$",
+              "explanation": "Expand the second term on the LHS, move all terms without $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ to the RHS, and collect like terms (the $2x\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ terms move over cleanly!).",
+              "math": "\\begin{aligned}(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} &= 2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y - 6y\\frac{\\mathrm{d}y}{\\mathrm{d}x} - 2x\\frac{\\mathrm{d}y}{\\mathrm{d}x} - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - y\\frac{\\mathrm{d}y}{\\mathrm{d}x} \\\\ &= 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\end{aligned}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}}{\\mathrm{d}x}(xy) = x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y$ (seen anywhere)",
+            "M1 attempt to differentiate either LHS or RHS implicitly using the product rule (or quotient rule after rearranging)",
+            "A1A1 correct LHS and correct RHS: $(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} + \\left(2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y - 6y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+            "AG $(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ when $x = 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = 1$, $y = \\frac{3}{2}$, and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1.7$",
+              "explanation": "Use the identity proved in part (b)(i) together with the gradient found in part (a)(i).",
+              "math": "\\frac{5}{2}\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\left(2 + \\frac{3}{2}\\right) - 1(-1.7)^2 - \\left(1 + \\frac{21}{2}\\right)(-1.7)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the exact and decimal value",
+              "explanation": "Simplify the RHS: $\\frac{7}{2} - 2.89 + \\frac{23}{2}(1.7) = 3.5 - 2.89 + 19.55 = 20.16$. Divide by $2.5$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{20.16}{2.5} = 8.064 = \\frac{1008}{125} \\approx 8.06",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute their $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $x = 1, y = \\frac{3}{2}$ into the identity",
+            "A1 $8.064\\;\\left(= \\frac{1008}{125}\\right)$ OR $8.06$ (award (M1)A0 for $8.1$ with no working)"
+          ],
+          "examinerNotes": "Notice $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}(1) = 8.064 > 0$, confirming independently that the curve is concave up at $x = 1$, matching part (a)(iii)!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Determine constants $A, B \\in \\mathbb{R}$ such that $$\\frac{1 + v}{1 - 4v^2} \\equiv \\frac{A}{1 - 2v} + \\frac{B}{1 + 2v}.$$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over the common denominator",
+              "explanation": "Since $1 - 4v^2 = (1 - 2v)(1 + 2v)$, equate the numerators.",
+              "math": "1 + v \\equiv A(1 + 2v) + B(1 - 2v)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute convenient values of $v$",
+              "explanation": "Setting $v = \\frac{1}{2}$ eliminates $B$; setting $v = -\\frac{1}{2}$ eliminates $A$.",
+              "math": "v = \\frac{1}{2}:\\; \\frac{3}{2} = 2A \\implies A = \\frac{3}{4}; \\qquad v = -\\frac{1}{2}:\\; \\frac{1}{2} = 2B \\implies B = \\frac{1}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to make numerators of common denominator equivalent: $1 + v = A(1 + 2v) + B(1 - 2v)$",
+            "A1 $A = \\frac{3}{4}\\;(0.75)$, $B = \\frac{1}{4}\\;(0.25)$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show",
+          "prompt": "By solving the differential equation $(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2$ where $x > 0$, $y > \\frac{x}{2}$ and $y = \\frac{3}{2}$ when $x = 1$, show that $x^6(2y - x)^3 = 2(x + 2y)$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Apply the homogeneous substitution $y = vx$",
+              "explanation": "Use the substitution $y = vx$, so by the product rule $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$. Substitute into the differential equation and divide through by $x^2$ (valid since $x > 0$).",
+              "math": "(1 + v)\\left(v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\right) = 1 + v - 3v^2",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify and separate variables",
+              "explanation": "Expand $v(1+v) = v + v^2$ and subtract from the RHS to obtain $1 - 4v^2$. Then separate the variables $v$ and $x$.",
+              "math": "(1 + v)x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - 4v^2 \\implies \\int \\frac{1 + v}{1 - 4v^2}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate using the partial fractions from part (c)",
+              "explanation": "Replace the LHS integrand with $\\frac{3/4}{1 - 2v} + \\frac{1/4}{1 + 2v}$ and integrate each term carefully (note the chain-rule factors $-\\frac{1}{2}$ and $+\\frac{1}{2}$). Since $y > \\frac{x}{2} \\implies v > \\frac{1}{2}$, we have $2v - 1 > 0$ and $2v + 1 > 0$.",
+              "math": "-\\frac{3}{8}\\ln(2v - 1) + \\frac{1}{8}\\ln(2v + 1) + c = \\ln x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the constant of integration $c$",
+              "explanation": "When $x = 1$ and $y = \\frac{3}{2}$, we have $v = \\frac{y}{x} = \\frac{3}{2}$, so $2v - 1 = 2$, $2v + 1 = 4$, and $\\ln 1 = 0$.",
+              "math": "-\\frac{3}{8}\\ln 2 + \\frac{1}{8}\\ln 4 + c = 0 \\implies -\\frac{3}{8}\\ln 2 + \\frac{2}{8}\\ln 2 + c = 0 \\implies c = \\frac{1}{8}\\ln 2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Eliminate logarithms and substitute $v = \\frac{y}{x}$",
+              "explanation": "Multiply through by $8$, rearrange, and apply the laws of logarithms before exponentiating both sides.",
+              "math": "\\begin{aligned}8\\ln x + 3\\ln\\left(\\frac{2y}{x} - 1\\right) &= \\ln\\left(\\frac{2y}{x} + 1\\right) + \\ln 2 \\\\ x^8\\left(\\frac{2y - x}{x}\\right)^3 &= 2\\left(\\frac{x + 2y}{x}\\right) \\\\ x^6(2y - x)^3 &= 2(x + 2y)\\end{aligned}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $y = vx$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+            "A1 $(1 + v)\\left(v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\right) = 1 + v - 3v^2$ (or equivalent)",
+            "A1 $\\int \\frac{1 + v}{1 - 4v^2}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x$",
+            "A1A1 $\\ln x = -\\frac{3}{8}\\ln|1 - 2v| + \\frac{1}{8}\\ln|1 + 2v| + c$ (or with $(2v-1)$ and $(2v+1)$)",
+            "(M1) substitute $x = 1, v = 1.5$ (or $x = 1, y = 1.5$) to find $c = \\frac{1}{8}\\ln 2$",
+            "A1 $8\\ln x + 3\\ln\\left(\\frac{2y}{x} - 1\\right) = \\ln\\left(1 + \\frac{2y}{x}\\right) + \\ln 2$ (or equivalent)",
+            "A1 $x^8\\left(\\frac{2y}{x} - 1\\right)^3 = 2\\left(1 + \\frac{2y}{x}\\right) \\implies$ AG $x^6(2y - x)^3 = 2(x + 2y)$"
+          ],
+          "examinerNotes": "Check your final implicit equation against the initial condition $(1, \\frac{3}{2})$: LHS $= 1^6(3 - 1)^3 = 8$; RHS $= 2(1 + 3) = 8$. Always do this quick sanity check!"
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.7-q5",
+      "label": "May 2026 P1 TZA Q10 (Cubic Inflexion & Horizontal Tangents)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 15,
+      "source": "May 2026, Paper 1, TZA, Q10",
+      "subtopics": [
+        "second derivative",
+        "point of inflexion",
+        "stationary points",
+        "second derivative test",
+        "tangent line"
+      ],
+      "context": "Consider the function $f(x) = ax^3 + bx^2 + cx + d$, where $x \\in \\mathbb{R}$ and where $a, b, c$ and $d$ are real constants. The graph of $f$ has a point of inflexion at $(-2, -2c + d + 24)$. *(No calculator.)*",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show",
+          "prompt": "Show that $a = \\frac{3}{2}$ and $b = 9$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Substitute the inflexion point into $f(x)$",
+              "explanation": "Since $(-2, -2c + d + 24)$ lies on the graph of $f$, evaluate $f(-2)$ and equate it to $-2c + d + 24$.",
+              "math": "\\begin{aligned}f(-2) = a(-2)^3 + b(-2)^2 + c(-2) + d &= -2c + d + 24 \\\\ -8a + 4b - 2c + d &= -2c + d + 24 \\\\ -8a + 4b &= 24 \\implies -2a + b = 6\\end{aligned}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find $f'(x)$ and $f''(x)$, then set $f''(-2) = 0$",
+              "explanation": "At a point of inflexion of a smooth cubic function, the second derivative must equal zero.",
+              "math": "f'(x) = 3ax^2 + 2bx + c, \\qquad f''(x) = 6ax + 2b",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Form the second equation",
+              "explanation": "Substitute $x = -2$ into $f''(x) = 0$.",
+              "math": "f''(-2) = -12a + 2b = 0 \\implies b = 6a",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve the simultaneous equations",
+              "explanation": "Substitute $b = 6a$ into $-2a + b = 6$.",
+              "math": "-2a + 6a = 6 \\implies 4a = 6 \\implies a = \\frac{3}{2}, \\qquad b = 6\\left(\\frac{3}{2}\\right) = 9",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 6-mark breakdown:",
+            "(M1)A1 substitutes $(-2, -2c + d + 24)$ into $f(x)$ to obtain $-8a + 4b = 24$ (or $-2a + b = 6$)",
+            "(M1) differentiates twice to obtain $f''(x) = 6ax + 2b$ and sets $f''(-2) = 0$",
+            "A1 obtains $-12a + 2b = 0$ (or $b = 6a$)",
+            "(M1)A1 solves the simultaneous equations to show $a = \\frac{3}{2}$ and $b = 9$ (note $f''(x) = 9x + 18$ changes sign at $x = -2$, confirming it is a point of inflexion)"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show",
+          "context": "It is given that the tangents to the graph of $f$ at $x = -3$ and $x = k$ are horizontal.",
+          "prompt": "Show that $c = \\frac{27}{2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write $f'(x)$ using $a = \\frac{3}{2}$ and $b = 9$",
+              "explanation": "Substitute the values from part (a) into $f'(x) = 3ax^2 + 2bx + c$.",
+              "math": "f'(x) = \\frac{9}{2}x^2 + 18x + c",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use $f'(-3) = 0$ to find $c$",
+              "explanation": "Since the tangent at $x = -3$ is horizontal, set $f'(-3) = 0$ and solve for $c$.",
+              "math": "\\frac{9}{2}(-3)^2 + 18(-3) + c = 0 \\implies \\frac{81}{2} - 54 + c = 0 \\implies -\\frac{27}{2} + c = 0 \\implies c = \\frac{27}{2}",
+              "markTag": "M1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 2 marks (part of the 7-mark block for (b)):",
+            "(A1) $f'(x) = \\frac{9}{2}x^2 + 18x + c$",
+            "(M1) sets $f'(-3) = 0 \\implies \\frac{81}{2} - 54 + c = 0 \\implies$ AG $c = \\frac{27}{2}$"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set $f'(x) = 0$ with $c = \\frac{27}{2}$",
+              "explanation": "Factor out $\\frac{9}{2}$ from the quadratic derivative.",
+              "math": "\\frac{9}{2}x^2 + 18x + \\frac{27}{2} = 0 \\implies \\frac{9}{2}\\left(x^2 + 4x + 3\\right) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Factorise and identify the second root",
+              "explanation": "Factorise $x^2 + 4x + 3 = (x + 3)(x + 1)$.",
+              "math": "(x + 3)(x + 1) = 0 \\implies x = -3 \\quad \\text{or} \\quad x = -1",
+              "markTag": "M1"
+            },
+            {
+              "label": "State $k$",
+              "explanation": "Since $x = -3$ is already given, the other horizontal tangent occurs at $k = -1$.",
+              "math": "k = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 3 marks (part of the 7-mark block for (b)):",
+            "(M1) sets $\\frac{9}{2}x^2 + 18x + \\frac{27}{2} = 0$ (or divides by $\\frac{9}{2}$ to get $x^2 + 4x + 3 = 0$)",
+            "(M1) factorises $(x + 3)(x + 1) = 0$ (or uses symmetry about inflexion $x = -2$: $k = -2 + 1 = -1$)",
+            "A1 $k = -1$"
+          ],
+          "examinerNotes": "Quick check using cubic symmetry: the point of inflexion $x = -2$ always lies midway between the two stationary points! Since $-3$ is $1$ unit left of $-2$, $k$ must be $1$ unit right: $k = -1$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "prompt": "State whether $f$ has a local maximum or a local minimum at $x = k$, justifying your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the second derivative test at $x = -1$",
+              "explanation": "Substitute $a = \\frac{3}{2}$ and $b = 9$ into $f''(x) = 6ax + 2b = 9x + 18$, then evaluate at $x = k = -1$.",
+              "math": "f''(-1) = 9(-1) + 18 = 9 > 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude local minimum",
+              "explanation": "Since $f'(-1) = 0$ and $f''(-1) > 0$, the graph is concave-up at $x = -1$, so there is a local minimum. (Equivalently, $f'(x) = \\frac{9}{2}(x+3)(x+1)$ changes sign from negative on $-3 < x < -1$ to positive on $x > -1$.)",
+              "math": "\\text{Local minimum at } x = k\\;(= -1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 2 marks (part of the 7-mark block for (b)):",
+            "A1 local minimum",
+            "R1 $f''(-1) = 9 > 0$ (OR $f'(x)$ changes sign from negative to positive across $x = -1$)"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show",
+          "context": "The graph of $f$ intersects the $y$-axis at the point $\\text{P}$.",
+          "prompt": "Show that the tangent to the graph of $f$ at $x = -3$ passes through $\\text{P}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the coordinates of $\\text{P}$",
+              "explanation": "The $y$-intercept occurs when $x = 0$.",
+              "math": "f(0) = d \\implies \\text{P}(0, d)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the equation of the tangent at $x = -3$",
+              "explanation": "Because the tangent at $x = -3$ is horizontal ($f'(-3) = 0$), its equation is simply $y = f(-3)$. Evaluate $f(-3)$ with $a = \\frac{3}{2}$, $b = 9$, and $c = \\frac{27}{2}$.",
+              "math": "f(-3) = \\frac{3}{2}(-27) + 9(9) + \\frac{27}{2}(-3) + d = -\\frac{81}{2} + 81 - \\frac{81}{2} + d = d",
+              "markTag": "A1"
+            },
+            {
+              "label": "Verify that $\\text{P}$ lies on the tangent line",
+              "explanation": "The horizontal tangent at $x = -3$ has equation $y = d$. Since the $y$-coordinate of $\\text{P}(0, d)$ is $d$, the tangent passes through $\\text{P}$.",
+              "math": "y = d \\text{ passes through } \\text{P}(0, d)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 2 marks:",
+            "A1 finds $\\text{P}(0, d)$ and states horizontal tangent at $x = -3$ is $y = f(-3)$",
+            "A1 shows $f(-3) = -\\frac{81}{2} + 81 - \\frac{81}{2} + d = d$, hence tangent $y = d$ passes through $\\text{P}(0, d)$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.7-ex1",
+      "label": "Extra Practice 1 (Concavity & Inflexion of a Cubic)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.7 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "second derivative",
+        "concave-up",
+        "point of inflexion",
+        "cubic polynomial"
+      ],
+      "context": "Consider the function $f(x) = x^3 - 3x^2$, for $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find where $f$ is concave-up and find the coordinates of the point of inflexion.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the first and second derivatives",
+              "explanation": "Differentiate $f(x) = x^3 - 3x^2$ twice using the power rule.",
+              "math": "f'(x) = 3x^2 - 6x, \\qquad f''(x) = 6x - 6",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve $f''(x) > 0$ for concave-up",
+              "explanation": "A curve is concave-up where its second derivative is positive.",
+              "math": "6x - 6 > 0 \\implies x > 1",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find and justify the point of inflexion",
+              "explanation": "Set $f''(x) = 0 \\implies x = 1$. For $x < 1$, $f''(x) < 0$; for $x > 1$, $f''(x) > 0$, so $f''$ changes sign at $x = 1$. Evaluate $f(1) = 1^3 - 3(1)^2 = -2$.",
+              "math": "\\text{Point of inflexion at } (1, -2)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-ex1-sol.svg",
+                  "alt": "Graph of f(x) = x^3 - 3x^2 showing concave-down for x < 1, concave-up for x > 1, and inflexion point (1, -2)",
+                  "caption": "$f(x) = x^3 - 3x^2$: concave-down for $x < 1$, concave-up for $x > 1$, inflexion at $(1, -2)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "$f''(x) = 6x - 6 > 0$ for $x > 1$",
+            "Point of inflexion at $(1, -2)$ since $f''$ changes sign across $x = 1$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.7-ex2",
+      "label": "Extra Practice 2 (Why f''(0) = 0 Is Not Enough)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 2,
+      "source": "SL 5.7 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "second derivative",
+        "point of inflexion",
+        "change of concavity"
+      ],
+      "context": "Consider the function $f(x) = x^4$ (i.e., $y = x^4$), for $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why $y = x^4$ has $f''(0) = 0$ but no point of inflexion at $x = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate twice and evaluate at $x = 0$",
+              "explanation": "Apply the power rule twice to $f(x) = x^4$.",
+              "math": "f'(x) = 4x^3, \\qquad f''(x) = 12x^2 \\implies f''(0) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Check the sign of $f''(x)$ on either side of $x = 0$",
+              "explanation": "Since $x^2 > 0$ for all $x \\neq 0$, we have $f''(x) = 12x^2 > 0$ on both sides of $x = 0$. Thus $f''(x)$ does not change sign (there is no change of concavity; the curve remains concave-up on both sides), so there is no point of inflexion at $x = 0$.",
+              "math": "f''(x) = 12x^2 \\ge 0 \\text{ for all } x \\in \\mathbb{R} \\implies \\text{no sign change at } x = 0",
+              "markTag": "R1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-7-second-derivative/t5-7-ex2-sol.svg",
+                  "alt": "Side-by-side graphs of y = x^4 and f''(x) = 12x^2 showing f''(0) = 0 with positive values on both sides",
+                  "caption": "$f''(0) = 0$, but $f''(x) = 12x^2 > 0$ on both sides of $0$, so concavity does not change."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "$f''(x) = 12x^2 \\ge 0$ on both sides of $0$",
+            "No change of sign in $f''$ (no change of concavity), so no point of inflexion at $x = 0$"
+          ]
+        }
+      ]
+    }
+  ]
+}

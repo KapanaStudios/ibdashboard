@@ -1,0 +1,893 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.9",
+  "topicTitle": "Kinematics",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.9",
+  "questions": [
+    {
+      "id": "math-t5-5.9-q1",
+      "label": "May 2025 P2 TZ2 Q5 (Particle Velocity & Speed)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 2, TZ2, Q5",
+      "subtopics": [
+        "maximum speed",
+        "total distance travelled",
+        "change of direction",
+        "acceleration from velocity"
+      ],
+      "context": "A particle $P$ moves in a straight line. The velocity $v\\text{ m s}^{-1}$ of $P$, at time $t$ seconds is given by\n\n$$v(t) = \\mathrm{e}^{-\\sin t}\\cos(2t), \\quad \\text{for } 0 \\le t \\le 5.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum speed of $P$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate speed to velocity",
+              "explanation": "Speed is the magnitude (absolute value) of velocity, so the maximum speed is the largest value of $|v(t)|$ on $0 \\le t \\le 5$. Make sure the GDC is in **radian** mode.",
+              "math": "\\text{speed} = |v(t)| = \\left|\\mathrm{e}^{-\\sin t}\\cos(2t)\\right|",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the largest magnitude using the GDC",
+              "explanation": "Graphing $y = v(t)$ on $0 \\le t \\le 5$ gives a local maximum of $(3.3683\\ldots,\\; 1.1255\\ldots)$ and a global minimum of $(4.71238\\ldots,\\; -2.71828\\ldots) = \\left(\\frac{3\\pi}{2},\\; -\\mathrm{e}\\right)$. Because $|-2.71828\\ldots| > 1.1255\\ldots$, the maximum speed occurs at the minimum of $v(t)$.",
+              "math": "\\max |v(t)| = |-\\mathrm{e}| = \\mathrm{e} \\approx 2.72\\text{ m s}^{-1}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-9-kinematics/t5-9-q1-velocity-sol.svg",
+                  "alt": "Graph of v(t) = e^(-sin t) cos(2t) on [0, 5] showing zeros at pi/4, 3pi/4, 5pi/4 and the minimum at (3pi/2, -e).",
+                  "caption": "Graph of $v(t) = \\mathrm{e}^{-\\sin t}\\cos(2t)$ for $0 \\le t \\le 5$ showing the shaded regions for $|v(t)|$, the zeros (direction changes), and the global minimum at $(3\\pi/2,\\; -\\mathrm{e})$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that maximum speed occurs when $|v|$ is greatest",
+            "one correct coordinate for minimum: $(4.71238\\ldots,\\; -2.71828\\ldots)$",
+            "A1 $2.72\\; (= \\mathrm{e})\\;(\\text{m s}^{-1})$"
+          ],
+          "examinerNotes": "Watch out for degree mode: working in degrees gives $1$ and scores (M1)A0. Always check negative minima of $v(t)$ when finding maximum speed!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the total distance travelled by $P$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the IB Data Booklet distance formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (SL 5.9), the total distance travelled from $t_1$ to $t_2$ is $\\int_{t_1}^{t_2} |v(t)|\\,\\mathrm{d}t$. Substitute $t_1 = 0$ and $t_2 = 5$.",
+              "math": "\\text{distance} = \\int_0^5 |v(t)|\\,\\mathrm{d}t = \\int_0^5 \\left|\\mathrm{e}^{-\\sin t}\\cos(2t)\\right|\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate using the GDC",
+              "explanation": "Compute the definite integral numerically on the GDC (radian mode) to obtain the total area between the curve and the $t$-axis (shown shaded in part (a)).",
+              "math": "\\text{distance} = 3.84591\\ldots \\approx 3.85\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitution of limits into correct formula: $\\int_0^5 |v|\\,\\mathrm{d}t$",
+            "$3.84591\\ldots$",
+            "A1 $3.85\\text{ (metres)}$"
+          ],
+          "examinerNotes": "Do not omit the absolute value signs; $\\int_0^5 v(t)\\,\\mathrm{d}t$ gives displacement rather than total distance travelled."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the acceleration when $P$ changes direction for the second time.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set $v(t) = 0$ to locate direction changes",
+              "explanation": "A particle changes direction when $v(t) = 0$ and $v(t)$ changes sign. Since $\\mathrm{e}^{-\\sin t} > 0$ for all $t$, the zeros occur when $\\cos(2t) = 0$.",
+              "math": "v(t) = 0 \\implies \\cos(2t) = 0 \\implies 2t = \\frac{\\pi}{2},\\; \\frac{3\\pi}{2},\\; \\frac{5\\pi}{2},\\; \\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify the second change of direction",
+              "explanation": "Dividing by $2$ gives the times in $[0, 5]$ where $v(t)$ changes sign: $t = \\frac{\\pi}{4},\\; \\frac{3\\pi}{4},\\; \\frac{5\\pi}{4}$. The second time is $t = \\frac{3\\pi}{4}$.",
+              "math": "t = \\frac{3\\pi}{4} \\approx 2.35619\\ldots\\text{ s}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate $a = v'(t)$ at $t = \\frac{3\\pi}{4}$",
+              "explanation": "From the IB Formula Booklet (SL 5.9), $a(t) = \\frac{\\mathrm{d}v}{\\mathrm{d}t}$. Evaluate numerically on the GDC (or differentiate using the product and chain rules: $v'(t) = \\mathrm{e}^{-\\sin t}\\left(-\\cos t\\cos(2t) - 2\\sin(2t)\\right)$, giving $2\\mathrm{e}^{-1/\\sqrt{2}}$).",
+              "math": "a\\!\\left(\\frac{3\\pi}{4}\\right) = v'\\!\\left(\\frac{3\\pi}{4}\\right) = 2\\mathrm{e}^{-\\frac{1}{\\sqrt{2}}} = 0.986137\\ldots \\approx 0.986\\text{ m s}^{-2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $v = 0$ (seen anywhere)",
+            "(A1) $t = 2.35619\\ldots \\left(= \\frac{3\\pi}{4}\\right)$",
+            "$a = 0.986137\\ldots$",
+            "A1 $a = 0.986 \\left(= 2\\mathrm{e}^{-\\frac{1}{\\sqrt{2}}}\\right)\\;(\\text{m s}^{-2})$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.9-q2",
+      "label": "May 2025 P2 TZ3 Q10 (Fiona & Lucy Race Velocity)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "May 2025, Paper 2, TZ3, Q10",
+      "subtopics": [
+        "velocity and acceleration",
+        "limits at infinity",
+        "definite integral for distance",
+        "two-object kinematics"
+      ],
+      "context": "Two athletes, Fiona and Lucy, compete in a $200$ metres race along a straight track.\n\nFiona's velocity, in $\\text{m s}^{-1}$, during the race can be modelled by\n\n$$v(t) = \\frac{8.14t}{\\sqrt{t^2 + 0.2}}, \\quad \\text{where } t \\ge 0.$$\n\nTime, $t$, is measured in seconds from when the race starts.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $v(1)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 1$",
+              "explanation": "Substitute $t = 1$ into Fiona's velocity function and round to 3 significant figures.",
+              "math": "v(1) = \\frac{8.14(1)}{\\sqrt{1^2 + 0.2}} = \\frac{8.14}{\\sqrt{1.2}} = 7.43076\\ldots \\approx 7.43\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$7.43076\\ldots$",
+            "A1 $v(1) = 7.43\\;(\\text{m s}^{-1})$"
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the time when Fiona's velocity is $5\\text{ m s}^{-1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $v(t) = 5$",
+              "explanation": "Equate Fiona's velocity model to $5\\text{ m s}^{-1}$.",
+              "math": "\\frac{8.14t}{\\sqrt{t^2 + 0.2}} = 5",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $t \\ge 0$",
+              "explanation": "Solve using the GDC (or square both sides: $66.2596t^2 = 25(t^2 + 0.2) \\implies t^2 = \\frac{5}{41.2596}$).",
+              "math": "t = 0.348114\\ldots \\approx 0.348\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) equating $v(t)$ and $5$",
+            "$0.348114\\ldots$",
+            "A1 $0.348\\text{ (seconds)}$"
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the time when Fiona's acceleration is $4\\text{ m s}^{-2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use $a(t) = v'(t)$ from the IB Formula Booklet",
+              "explanation": "Acceleration is the derivative of velocity (SL 5.9). Set $v'(t) = 4$. (Using the quotient rule gives $v'(t) = \\frac{8.14 \\times 0.2}{(t^2 + 0.2)^{3/2}} = \\frac{1.628}{(t^2 + 0.2)^{3/2}}$.)",
+              "math": "a(t) = v'(t) = 4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $t \\ge 0$",
+              "explanation": "Solve numerically on the GDC (or algebraically: $(t^2 + 0.2)^{3/2} = \\frac{1.628}{4} = 0.407$).",
+              "math": "t = 0.590930\\ldots \\approx 0.591\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognizing $a = v'(t)$",
+            "$0.590930\\ldots$",
+            "A1 $0.591\\text{ (seconds)}$"
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the limit of $v(t)$ as $t$ approaches infinity.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Consider large values of $t$",
+              "explanation": "For $t > 0$, divide numerator and denominator by $t = \\sqrt{t^2}$.",
+              "math": "\\lim_{t \\to \\infty} \\frac{8.14t}{\\sqrt{t^2 + 0.2}} = \\lim_{t \\to \\infty} \\frac{8.14}{\\sqrt{1 + \\frac{0.2}{t^2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "As $t \\to \\infty$, $\\frac{0.2}{t^2} \\to 0$, so the denominator approaches $1$.",
+              "math": "\\lim_{t \\to \\infty} v(t) = 8.14\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) considering large values of $t$",
+            "A1 $\\left(\\lim_{t \\to \\infty} v(t) =\\right) 8.14\\;(\\text{m s}^{-1})$"
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "State",
+          "prompt": "State a reason why the value in part (c)(i) is not valid in the context of this question.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Connect the limit to the real race",
+              "explanation": "In a $200\\text{ m}$ race, $t$ does not approach infinity: the race ends in finite time (about $25\\text{ s}$), Fiona never actually attains the asymptotic speed $8.14\\text{ m s}^{-1}$, and an athlete cannot maintain top speed indefinitely.",
+              "math": "\\text{The race lasts a finite time (so } t \\not\\to \\infty\\text{).}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 EITHER the race lasts a finite time (e.g. it ends after Fiona crosses the line) OR the graph approaches the limiting value but Fiona will never attain that speed OR Fiona cannot maintain that speed for a long period of time."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "Lucy's velocity, in $\\text{m s}^{-1}$, during the race can be modelled by\n\n$$w(t) = \\frac{8t}{\\sqrt{t^2 + 0.3}}, \\quad \\text{where } t \\ge 0.$$\n\nFiona completes the race and crosses the finishing line in front of Lucy.",
+          "prompt": "Find the distance Lucy is from the finishing line when Fiona completes the $200$ metres.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Express distance as a definite integral",
+              "explanation": "From the IB Formula Booklet (SL 5.9), since both velocities are non-negative for $t \\ge 0$, the distance covered by either athlete in the first $t$ seconds is $\\int_0^t v(u)\\,\\mathrm{d}u$ (or $\\int_0^t w(u)\\,\\mathrm{d}u$).",
+              "math": "s_F(t_f) = \\int_0^{t_f} \\frac{8.14t}{\\sqrt{t^2 + 0.2}}\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Set Fiona's distance equal to $200\\text{ m}$ and solve for $t_f$",
+              "explanation": "Equate $\\int_0^{t_f} v(t)\\,\\mathrm{d}t = 200$. Integrating by substitution ($u = t^2 + 0.2$) gives $8.14\\sqrt{t_f^2 + 0.2} - 8.14\\sqrt{0.2} = 200$, i.e. $8.14\\sqrt{t_f^2 + 0.2} - 3.64031\\ldots = 200$.",
+              "math": "t_f = 25.0132\\ldots\\text{ s}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Calculate Lucy's distance at $t = t_f$",
+              "explanation": "Integrate Lucy's velocity $w(t)$ from $0$ to $t_f = 25.0132\\ldots$ using the GDC (or analytically: $8\\sqrt{t_f^2 + 0.3} - 8\\sqrt{0.3}$).",
+              "math": "\\int_0^{25.0132\\ldots} \\frac{8t}{\\sqrt{t^2 + 0.3}}\\,\\mathrm{d}t = 195.772\\ldots\\text{ m}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Subtract from $200\\text{ m}$",
+              "explanation": "Find how far behind the finishing line Lucy is when Fiona finishes.",
+              "math": "200 - 195.772\\ldots = 4.22788\\ldots \\approx 4.23\\text{ m}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognizing distance travelled is $\\int_0^t v(t)\\,\\mathrm{d}t$ or $\\int_0^t w(t)\\,\\mathrm{d}t$ (or attempt to integrate $v(t)$)",
+            "(M1) equating Fiona's distance to $200$ (if integrating, must include constant of integration: $8.14\\sqrt{t^2 + 0.2} - 3.64031\\ldots = 200$)",
+            "(A1) $t_f = 25.0132\\ldots$ (accept $25$)",
+            "(M1) recognition that $\\int_0^{t_f} w(t)\\,\\mathrm{d}t$ ($= 195.772\\ldots$) is required",
+            "(M1) distance from finishing line $= 200 -$ Lucy's distance",
+            "A1 $4.23\\text{ (m)}$"
+          ],
+          "examinerNotes": "Retain full unrounded calculator accuracy for $t_f = 25.01324\\ldots$ when computing Lucy's integral; using the rounded $25\\text{ s}$ loses accuracy."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.9-q3",
+      "label": "Nov 2025 P2 TZ1 Q10 (Airplane & Car on Runway)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "November 2025, Paper 2, TZ1, Q10",
+      "subtopics": [
+        "two-object kinematics",
+        "displacement from velocity",
+        "relative distance",
+        "exponential integration"
+      ],
+      "context": "An airplane lands on a runway $100$ metres in front of a stationary car. At the instant the airplane lands, the car begins to travel in the same direction towards the airplane.\n\nLet $t$ represent the number of seconds after the airplane lands. For $t \\ge 0$, the velocities of the airplane and the car in $\\text{m s}^{-1}$, can be modelled by the following equations:\n\n$$v_{\\text{air}} = 60\\mathrm{e}^{-0.1t}$$\n\n$$v_{\\text{car}} = 5t$$",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-9-kinematics/t5-9-q3-runway.svg",
+          "alt": "Diagram showing a car moving right along a runway toward an airplane landing 100 m ahead of it.",
+          "caption": "Initial configuration when the airplane lands $100\\text{ m}$ in front of the car (diagram not to scale)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "When the airplane lands, write down the speed of the airplane.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 0$ into $v_{\\text{air}}$",
+              "explanation": "The airplane lands at $t = 0$.",
+              "math": "v_{\\text{air}}(0) = 60\\mathrm{e}^{0} = 60\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 speed of airplane $= 60\\;(\\text{m s}^{-1})$"
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "When the airplane lands, write down the speed of the car.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 0$ into $v_{\\text{car}}$",
+              "explanation": "The car starts from rest at $t = 0$.",
+              "math": "v_{\\text{car}}(0) = 5(0) = 0\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 speed of car $= 0\\;(\\text{m s}^{-1})$"
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $t$ when the airplane and the car have the same speed.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate the two velocity functions",
+              "explanation": "Both velocities are positive for $t > 0$, so their speeds are equal when $v_{\\text{air}}(t) = v_{\\text{car}}(t)$.",
+              "math": "60\\mathrm{e}^{-0.1t} = 5t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve using the GDC",
+              "explanation": "Find the intersection point of $y = 60\\mathrm{e}^{-0.1t}$ and $y = 5t$ for $t \\ge 0$.",
+              "math": "t = 6.35564\\ldots \\approx 6.36\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognizing $v_{\\text{air}} = v_{\\text{car}}$ when speeds are the same",
+            "$6.35564\\ldots$",
+            "A1 $t = 6.36\\text{ (s)}$"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the speed at this time.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 6.35564\\ldots$ into $v_{\\text{car}}$ (or $v_{\\text{air}}$)",
+              "explanation": "Use the unrounded value of $t$ to evaluate the common speed.",
+              "math": "v = 5(6.35564\\ldots) = 31.7782\\ldots \\approx 31.8\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$31.7782\\ldots$",
+            "A1 speed $= 31.8\\;(\\text{m s}^{-1})$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "Let $d(t)$ represent the distance, in metres, between the car and the back of the airplane after $t$ seconds.",
+          "prompt": "If $d(0) = 100$, find $d(t)$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Integrate both velocity functions",
+              "explanation": "From the IB Formula Booklet (SL 5.9), $s(t) = \\int v(t)\\,\\mathrm{d}t$. Integrate $v_{\\text{air}}(t)$ and $v_{\\text{car}}(t)$ with respect to $t$.",
+              "math": "s_{\\text{air}}(t) = \\int 60\\mathrm{e}^{-0.1t}\\,\\mathrm{d}t = -600\\mathrm{e}^{-0.1t} + C_1, \\qquad s_{\\text{car}}(t) = \\int 5t\\,\\mathrm{d}t = \\frac{5}{2}t^2 + C_2",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Form the distance expression between the two objects",
+              "explanation": "Taking the car's initial position as $0$ and the back of the airplane's initial position as $100$, subtract the car's position from the airplane's position (combining constants into $C = C_1 - C_2$).",
+              "math": "d(t) = s_{\\text{air}}(t) - s_{\\text{car}}(t) = -600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the initial condition $d(0) = 100$",
+              "explanation": "Substitute $t = 0$ and $d(0) = 100$ to solve for $C$.",
+              "math": "100 = -600\\mathrm{e}^{0} - 0 + C \\implies C = 700",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write the final expression for $d(t)$",
+              "explanation": "Substitute $C = 700$ back into $d(t)$. (Equivalently, as a non-negative distance, $d(t) = \\left|600\\mathrm{e}^{-0.1t} + \\frac{5}{2}t^2 - 700\\right|$.)",
+              "math": "d(t) = -600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + 700",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognizing to integrate either velocity function: $\\int 60\\mathrm{e}^{-0.1t}\\,\\mathrm{d}t,\\; \\int 5t\\,\\mathrm{d}t$",
+            "(A1)(A1) correct integration: $-600\\mathrm{e}^{-0.1t}$, $\\frac{5}{2}t^2 (+ C)$ (award A1 for each term)",
+            "(M1) recognize to subtract displacements (seen anywhere)",
+            "(M1) substituting initial condition into $d(t)$ (or $s_{\\text{air}}(t)$ with $s_{\\text{car}}(0) = 0$)",
+            "(A1) $C = 700$ (or $-700$)",
+            "A1 $d(t) = -600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + 700$ (accept $\\left|600\\mathrm{e}^{-0.1t} + \\frac{5}{2}t^2 - 700\\right|$)"
+          ],
+          "examinerNotes": "Watch the sign of the integral: $\\int 60\\mathrm{e}^{-0.1t}\\,\\mathrm{d}t = \\frac{60}{-0.1}\\mathrm{e}^{-0.1t} = -600\\mathrm{e}^{-0.1t}$. A very common slip is getting $+600$ or $-6$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Hence, find",
+          "context": "Here $d(t)$ is the distance, in metres, between the car and the back of the airplane after $t$ seconds.",
+          "prompt": "Hence, find how long it takes for the car to reach the back of the airplane.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $d(t) = 0$",
+              "explanation": "The car reaches the back of the airplane when the distance between them is zero.",
+              "math": "-600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + 700 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $t > 0$ using the GDC",
+              "explanation": "Find the positive root numerically.",
+              "math": "t = 15.0586\\ldots \\approx 15.1\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognizing to solve their $d(t) = 0$",
+            "$15.0586\\ldots$",
+            "A1 $t = 15.1\\text{ (s)}$"
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance travelled by the car when it reaches the back of the airplane.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate the car's velocity from $0$ to $t = 15.0586\\ldots$",
+              "explanation": "Since $v_{\\text{car}}(t) = 5t \\ge 0$ for all $t \\ge 0$, the distance travelled by the car is $\\int_0^{t} 5u\\,\\mathrm{d}u = \\frac{5}{2}t^2$.",
+              "math": "s_{\\text{car}} = \\int_0^{15.0586\\ldots} 5t\\,\\mathrm{d}t = \\frac{5}{2}(15.0586\\ldots)^2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate to 3 significant figures",
+              "explanation": "Compute the final distance (sanity check: the airplane travels $600(1 - \\mathrm{e}^{-0.1(15.0586\\ldots)}) \\approx 466.9\\text{ m}$, and $466.9 + 100 = 566.9\\text{ m}$).",
+              "math": "s_{\\text{car}} = 566.904\\ldots \\approx 567\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to find the distance travelled by the car",
+            "(A1) $\\int_0^{15.0586} 5t\\,\\mathrm{d}t$ or $\\frac{5}{2}(15.0586)^2$",
+            "$566.904\\ldots$",
+            "A1 $567\\text{ (m)}$ (accept $570\\text{ (m)}$ from 3 s.f. answer in (d))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.9-q4",
+      "label": "Nov 2025 P2 TZ3 Q10 (Damped Oscillation Kinematics)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "November 2025, Paper 2, TZ3, Q10",
+      "subtopics": [
+        "damped oscillation",
+        "maximum velocity",
+        "total distance travelled",
+        "geometric sequence",
+        "sum to infinity"
+      ],
+      "context": "A particle $P$ moves in a straight line so that its displacement, $s\\text{ cm}$, from a fixed point $\\mathrm{O}$ at time $t$ seconds is given by\n\n$$s(t) = 2^{\\left(1 - \\frac{t}{5}\\right)}\\sin\\!\\left(\\frac{2\\pi t}{3}\\right), \\quad \\text{where } t \\ge 0.$$\n\nThe following diagram shows part of the graph of $y = s(t)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-9-kinematics/t5-9-q4-displacement.svg",
+          "alt": "Graph of the damped sinusoidal displacement function s(t) against t for t >= 0.",
+          "caption": "Part of the graph of $y = s(t)$ for $t \\ge 0$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum displacement of $P$ from $\\mathrm{O}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the global maximum of $s(t)$ on $t \\ge 0$",
+              "explanation": "Because the exponential factor $2^{1 - t/5}$ strictly decreases as $t$ increases, the largest displacement occurs at the very first peak of $s(t)$.",
+              "math": "\\text{first maximum at } t = 0.718442\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Read off the maximum displacement",
+              "explanation": "Use the GDC maximum tool (in radian mode) to evaluate $s(t)$ at this point.",
+              "math": "s_{\\max} = 1.80645\\ldots \\approx 1.81\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to find a maximum point: $(0.718442\\ldots,\\; 1.80645\\ldots)$",
+            "$1.80645\\ldots$",
+            "A1 (maximum displacement) $= 1.81\\text{ (cm)}$"
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum velocity of $P$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate velocity to displacement",
+              "explanation": "From the IB Formula Booklet (SL 5.9), velocity is the derivative of displacement: $v(t) = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$.",
+              "math": "v(t) = \\frac{\\mathrm{d}s}{\\mathrm{d}t} = 2^{1-\\frac{t}{5}}\\left(-\\frac{\\ln 2}{5}\\sin\\!\\left(\\frac{2\\pi t}{3}\\right) + \\frac{2\\pi}{3}\\cos\\!\\left(\\frac{2\\pi t}{3}\\right)\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify where the maximum gradient occurs",
+              "explanation": "Because the amplitude $2^{1 - t/5}$ decreases with time, the steepest positive slope of $s(t)$ (the maximum velocity) occurs at the endpoint $t = 0$, not at a turning point of $v(t)$.",
+              "math": "v_{\\max} = v(0) = 2^{1}\\left(0 + \\frac{2\\pi}{3}\\cdot 1\\right) = \\frac{4\\pi}{3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate to 3 significant figures",
+              "explanation": "Compute the decimal value of $\\frac{4\\pi}{3}$.",
+              "math": "v_{\\max} = 4.18879\\ldots \\approx 4.19\\text{ cm s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$",
+            "(M1) recognition that the gradient at $t = 0$ represents the maximum velocity",
+            "A1 $v = 4.19 \\left(= \\frac{4\\pi}{3}\\right)\\;(\\text{cm s}^{-1})$"
+          ],
+          "examinerNotes": "Always check the boundary $t = 0$ when maximizing a function on $t \\ge 0$. Graphically, $s(t)$ is clearly steepest at the origin!"
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the minimum value of the displacement function $s(t)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the global minimum of $s(t)$ on $t \\ge 0$",
+              "explanation": "Since the amplitude decays exponentially, the lowest value of $s(t)$ occurs at the first trough.",
+              "math": "\\text{first minimum at } t = 2.21844\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Read off the minimum displacement",
+              "explanation": "Evaluate $s(t)$ at this trough using the GDC.",
+              "math": "s_{\\min} = -1.46729\\ldots \\approx -1.47\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to find a minimum point: $(2.21844\\ldots,\\; -1.46729\\ldots)$",
+            "$-1.46729\\ldots$",
+            "A1 $-1.47$"
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the displacement of $P$ from $\\mathrm{O}$ when $t = 3.5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 3.5$ into $s(t)$",
+              "explanation": "Evaluate directly on the GDC (radian mode).",
+              "math": "s(3.5) = 2^{1 - \\frac{3.5}{5}}\\sin\\!\\left(\\frac{7\\pi}{3}\\right) = 2^{0.3}\\cdot\\frac{\\sqrt{3}}{2} = 1.06620\\ldots \\approx 1.07\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(t = 3.5)\\; s = 1.06620\\ldots$",
+            "A1 $s = 1.07$"
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Hence, determine",
+          "prompt": "Hence, determine the **total distance** travelled by $P$ in the first $3.5$ seconds.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Break the motion into monotonic segments on $[0, 3.5]$",
+              "explanation": "Between $t = 0$ and $t = 3.5$, the particle moves out to the first maximum ($s = 1.80645\\ldots$ at $t \\approx 0.718$), reverses back past $\\mathrm{O}$ to the first minimum ($s = -1.46729\\ldots$ at $t \\approx 2.218$), and reverses again to $s = 1.06620\\ldots$ at $t = 3.5$ (still before the second peak at $t \\approx 3.718$).",
+              "math": "\\text{distance} = 2(1.80645\\ldots) + 2(1.46729\\ldots) + 1.06620\\ldots",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Sum the distances",
+              "explanation": "Add the lengths of all legs (equivalently, $\\int_0^{3.5} \\left|\\frac{\\mathrm{d}s}{\\mathrm{d}t}\\right|\\,\\mathrm{d}t$ on the GDC).",
+              "math": "\\text{distance} = 7.61369\\ldots \\approx 7.61\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) attempt to sum distances from O involving maximum, minimum, and distance at $t = 3.5$; (A1) $1.80645\\ldots \\times 2 + 1.46729\\ldots \\times 2 + 1.06620\\ldots$; A1 $7.61\\text{ (cm)}$",
+            "METHOD 2: (M1) attempt to integrate $|\\mathrm{d}s/\\mathrm{d}t|$; (A1) $\\int_0^{3.5} \\left|\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(2^{1-t/5}\\sin\\left(\\frac{2\\pi t}{3}\\right)\\right)\\right|\\,\\mathrm{d}t$; A1 $7.61\\text{ (cm)}$"
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Write down",
+          "context": "The first time that $P$ returns and passes through $\\mathrm{O}$ is when $t = T$.",
+          "prompt": "Write down the value of $T$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $s(t) = 0$ for the first positive root",
+              "explanation": "Since $2^{1 - t/5} > 0$, zeros occur when $\\sin\\!\\left(\\frac{2\\pi t}{3}\\right) = 0$, i.e. $\\frac{2\\pi t}{3} = \\pi, 2\\pi, \\ldots$. The first positive root is half of the period $3$.",
+              "math": "\\frac{2\\pi T}{3} = \\pi \\implies T = 1.5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $(T =) 1.5$"
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Determine",
+          "context": "The particle passes through $\\mathrm{O}$ every $T = 1.5$ seconds.\n\nA sequence $u_1, u_2, u_3, \\ldots$ is formed where $u_1, u_2, u_3, \\ldots$ are the largest distances from $\\mathrm{O}$ in each of the intervals $0 < t < T$, $T < t < 2T$, $2T < t < 3T, \\ldots$ respectively.\n\nIt is known that $u_1, u_2, u_3, \\ldots$ form a geometric sequence.",
+          "prompt": "Determine the value of the common ratio $r$ of this geometric sequence.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the ratio of consecutive maximum distances",
+              "explanation": "From parts (a)(i) and (b)(i), the first two largest distances from $\\mathrm{O}$ are $u_1 = 1.80645\\ldots$ and $u_2 = |-1.46729\\ldots| = 1.46729\\ldots$ (and the next peak is $u_3 = 1.19181\\ldots$ at $t \\approx 3.718$). Since $u_n$ is a geometric sequence, $r = \\frac{u_2}{u_1} = \\frac{u_3}{u_2}$.",
+              "math": "r = \\frac{u_2}{u_1} = \\frac{1.46729\\ldots}{1.80645\\ldots}",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-9-kinematics/t5-9-q4-annotated-sol.svg",
+                  "alt": "Annotated displacement graph showing T = 1.5, t = 3.5, and maximum distances u1, u2, u3 inside the decaying envelope.",
+                  "caption": "Graph of $s(t)$ inside the decaying envelope $\\pm 2^{1-t/5}$, highlighting $T = 1.5$, $s(3.5) \\approx 1.07$, and the sequence $u_1, u_2, u_3$."
+                }
+              ]
+            },
+            {
+              "label": "Simplify to 3 significant figures",
+              "explanation": "Note that every half-period $T = 1.5\\text{ s}$ multiplies the envelope $2^{1 - t/5}$ by $2^{-1.5/5} = 2^{-3/10}$, confirming the exact common ratio.",
+              "math": "r = 2^{-\\frac{3}{10}} = 0.812252\\ldots \\approx 0.812",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to divide two of $u_1, u_2, u_3, \\ldots$: $\\frac{u_2}{u_1} = \\frac{1.46729\\ldots}{1.80645\\ldots}$ or $\\frac{u_3}{u_2} = \\frac{1.19181\\ldots}{1.46729\\ldots}$ or $r^2 = \\frac{u_3}{u_1}$",
+            "$0.812252\\ldots$",
+            "A1 $(r =) 0.812$"
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Calculate",
+          "context": "Here $u_1, u_2, u_3, \\ldots$ are the largest distances from $\\mathrm{O}$ in each consecutive half-period of length $T = 1.5\\text{ s}$, forming a geometric sequence with $u_1 = 1.80645\\ldots$ and common ratio $r = 0.812252\\ldots$.",
+          "prompt": "Calculate the total distance travelled by the particle if it were to continue to move in this way indefinitely.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the IB Formula Booklet sum-to-infinity formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (SL 1.8), for a geometric series with $|r| < 1$, $S_\\infty = \\frac{u_1}{1 - r}$. Here $r = 0.812252\\ldots < 1$.",
+              "math": "S_\\infty = \\frac{u_1}{1 - r} = \\frac{1.80645\\ldots}{1 - 0.812252\\ldots} = 9.62170\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Account for both outgoing and return legs",
+              "explanation": "In each interval $(k-1)T < t < kT$, the particle travels from $\\mathrm{O}$ out to distance $u_k$ and then **back** to $\\mathrm{O}$, covering a total distance of $2u_k$.",
+              "math": "\\text{total distance} = 2S_\\infty = 2 \\times 9.62170\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate to 3 significant figures",
+              "explanation": "Round the final total distance to 3 significant figures.",
+              "math": "\\text{total distance} = 19.2434\\ldots \\approx 19.2\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use $S_\\infty = \\frac{u_1}{1 - r} = \\frac{1.80645\\ldots}{1 - 0.812252\\ldots}$ ($= 9.62167\\ldots$)",
+            "(M1) recognition that the total distance is double their $S_\\infty$",
+            "$19.2433\\ldots$",
+            "A1 $19.2\\text{ (cm)}$"
+          ],
+          "examinerNotes": "Do not forget the factor of $2$! Each term $u_k$ is only the maximum distance from $\\mathrm{O}$ (one-way trip), not the full out-and-back excursion."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.9-q5",
+      "label": "May 2026 P1 TZA Q2 (Velocity to Displacement)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2026, Paper 1, TZA, Q2",
+      "subtopics": [
+        "indefinite integration",
+        "displacement from velocity",
+        "logarithmic integral",
+        "exponential integral"
+      ],
+      "context": "A particle $P$ is travelling along a straight line, with displacement measured relative to a point $\\mathrm{O}$ on the line. The velocity, $v\\text{ m s}^{-1}$, of the particle at time $t$ seconds is given by\n\n$$v = \\frac{1}{t + 1} + \\mathrm{e}^{-t}, \\quad \\text{where } t \\ge 0.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\displaystyle\\int \\left(\\frac{1}{t + 1} + \\mathrm{e}^{-t}\\right)\\mathrm{d}t$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate each term using IB Formula Booklet identities",
+              "explanation": "From the IB Math AA HL Formula Booklet (SL 5.5), $\\int \\frac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$ and $\\int \\mathrm{e}^{x}\\,\\mathrm{d}x = \\mathrm{e}^{x} + C$. Apply linear substitution (or chain rule in reverse) to each term, noting that $t + 1 > 0$ for $t \\ge 0$.",
+              "math": "\\int \\left(\\frac{1}{t + 1} + \\mathrm{e}^{-t}\\right)\\mathrm{d}t = \\ln(t + 1) - \\mathrm{e}^{-t} + C",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles:",
+            "A1 $\\ln(t + 1)$ (or $\\ln|t + 1|$)",
+            "A1 $-\\mathrm{e}^{-t} + C$ (award mark for both correct sign on $-\\mathrm{e}^{-t}$ and constant of integration $+C$; penalize missing $+C$ once per standard IB convention)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Initially the particle is at $\\mathrm{O}$.",
+          "prompt": "Find an expression for the displacement, $s$ metres, in terms of $t$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Connect displacement to the integral of velocity",
+              "explanation": "Since $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$ (SL 5.9), integrate the velocity expression from part (a) to get $s(t)$.",
+              "math": "s(t) = \\int v\\,\\mathrm{d}t = \\ln(t + 1) - \\mathrm{e}^{-t} + C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the initial condition $s(0) = 0$",
+              "explanation": "\"Initially the particle is at $\\mathrm{O}$\" means $s = 0$ when $t = 0$. Substitute to find $C$.",
+              "math": "0 = \\ln(0 + 1) - \\mathrm{e}^{0} + C = 0 - 1 + C \\implies C = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the expression for $s(t)$",
+              "explanation": "Substitute $C = 1$ into the displacement formula (check: $s(0) = \\ln 1 - 1 + 1 = 0$ and $s'(t) = \\frac{1}{t+1} + \\mathrm{e}^{-t}$).",
+              "math": "s = \\ln(t + 1) - \\mathrm{e}^{-t} + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles:",
+            "(M1) writing $s(t) = \\ln(t + 1) - \\mathrm{e}^{-t} + C$ (using result from (a))",
+            "(M1) substituting $t = 0,\\; s = 0$ to find $C = 1$",
+            "A1 $s = \\ln(t + 1) - \\mathrm{e}^{-t} + 1$"
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; worked solution verified by differentiation and initial condition $s(0) = 0$. Do not assume $C = 0$ just because $s(0) = 0$: here $\\mathrm{e}^{0} = 1$, so $C = 1$!"
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.9-ex1",
+      "label": "Extra Practice 1 (Cubic Displacement — No Calculator)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "SL 5.9 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "at rest",
+        "acceleration",
+        "turning points",
+        "total distance travelled"
+      ],
+      "context": "(No calculator.) A particle moves in a straight line with displacement $s(t) = t^3 - 6t^2 + 9t$ for $0 \\le t \\le 4$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find when the particle is at rest, its acceleration at those times, and the total distance travelled.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate $s(t)$ to find velocity and solve $v(t) = 0$",
+              "explanation": "From the IB Formula Booklet (SL 5.9), $v(t) = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$. The particle is at rest when $v(t) = 0$.",
+              "math": "v(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3) = 0 \\implies t = 1,\\; t = 3",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate $v(t)$ to find acceleration at $t = 1$ and $t = 3$",
+              "explanation": "From the IB Formula Booklet (SL 5.9), $a(t) = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 6t - 12$.",
+              "math": "a(1) = 6(1) - 12 = -6, \\qquad a(3) = 6(3) - 12 = 6",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find total distance using positions at endpoints and turning points",
+              "explanation": "Evaluate $s(t)$ at $t = 0, 1, 3, 4$: $s(0) = 0$, $s(1) = 4$, $s(3) = 0$, $s(4) = 4$. Sum the absolute changes over each interval.",
+              "math": "|s(1) - s(0)| + |s(3) - s(1)| + |s(4) - s(3)| = 4 + 4 + 4 = 12",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$v = 3t^2 - 12t + 9 = 3(t - 1)(t - 3) = 0$ at $t = 1, 3$",
+            "$a = 6t - 12$: $a(1) = -6$, $a(3) = 6$",
+            "$s(0) = 0,\\; s(1) = 4,\\; s(3) = 0,\\; s(4) = 4$: total distance $= 4 + 4 + 4 = 12$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.9-ex2",
+      "label": "Extra Practice 2 (Displacement vs Distance — Calculator)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "SL 5.9 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "displacement",
+        "total distance travelled",
+        "definite integral"
+      ],
+      "context": "(Calculator.) A particle moves in a straight line with velocity $v(t) = 4\\sin t - t$ for $0 \\le t \\le 4$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the displacement and the total distance travelled.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute displacement using $\\int_0^4 v(t)\\,\\mathrm{d}t$",
+              "explanation": "From the IB Formula Booklet (SL 5.9), net displacement from $t = 0$ to $t = 4$ is the signed definite integral (radian mode).",
+              "math": "\\int_0^4 (4\\sin t - t)\\,\\mathrm{d}t = \\left[-4\\cos t - \\frac{t^2}{2}\\right]_0^4 = 4 - 4\\cos 4 - 8 \\approx -1.39",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute total distance using $\\int_0^4 |v(t)|\\,\\mathrm{d}t$",
+              "explanation": "The velocity crosses zero at $t \\approx 2.4746$ (where the particle changes direction). Integrate $|v(t)|$ on the GDC (radian mode).",
+              "math": "\\int_0^4 |4\\sin t - t|\\,\\mathrm{d}t = 9.54727\\ldots \\approx 9.55",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Displacement: $\\int_0^4 v\\,\\mathrm{d}t = 4 - 4\\cos 4 - 8 \\approx -1.39$",
+            "Total distance: $\\int_0^4 |v|\\,\\mathrm{d}t \\approx 9.55$"
+          ]
+        }
+      ]
+    }
+  ]
+}

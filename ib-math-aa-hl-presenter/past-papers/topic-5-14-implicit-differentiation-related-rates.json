@@ -1,0 +1,1581 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 5.14",
+  "topicTitle": "Implicit differentiation and related rates",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — AHL 5.14",
+  "questions": [
+    {
+      "id": "math-t5-5.14-q1",
+      "label": "May 2025 P2 TZ2 Q12 (Implicit Ellipse, Tangents & Volume)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "May 2025, Paper 2, TZ2, Q12",
+      "subtopics": [
+        "implicit differentiation",
+        "vertical tangent domain",
+        "discriminant tangency",
+        "volume of revolution about y-axis",
+        "ellipse"
+      ],
+      "context": "The curve $C$ has equation $4x^2 + y^2 - 24x + 4y + 20 = 0$. The following diagram shows $C$ with a maximum point at $A$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q1-ellipse.svg",
+          "alt": "Ellipse curve C with maximum point A in the xy-plane",
+          "caption": "Curve $C$ with maximum point $A$ (May 2025 P2 TZ2 Q12)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Use implicit differentiation to show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{4(3 - x)}{y + 2}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate every term with respect to $x$",
+              "explanation": "Apply the power rule and chain rule (IB Math AA HL Formula Booklet: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u}\\frac{\\mathrm{d}u}{\\mathrm{d}x}$), treating $y$ as an implicit function of $x$ so that $\\frac{\\mathrm{d}}{\\mathrm{d}x}(y^2) = 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "8x + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} - 24 + 4\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Collect $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ terms and isolate",
+              "explanation": "Group the terms containing $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ on the left-hand side and move $8x - 24$ to the right-hand side.",
+              "math": "(2y + 4)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 24 - 8x \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{24 - 8x}{2y + 4} = \\frac{12 - 4x}{y + 2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factorise the numerator",
+              "explanation": "Factor out $4$ from the numerator to obtain the required expression.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4(3 - x)}{y + 2}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate implicitly.",
+            "A1 for $8x - 24$ and A1 for $2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 4\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ (award A1A0 if RHS is written as $-20$ instead of $0$).",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{24 - 8x}{2y + 4}$ (or $\\frac{12 - 4x}{y + 2}$).",
+            "AG $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4(3 - x)}{y + 2}$."
+          ],
+          "examinerNotes": "Never forget that the derivative of the constant $20$ is $0$ — a common slip is leaving $-20$ on the right-hand side."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, determine the domain of $C$. Give your answer in the form $3 - \\sqrt{a} \\le x \\le 3 + \\sqrt{a}$, where $a \\in \\mathbb{Z}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Locate vertical tangents",
+              "explanation": "For a closed smooth curve like an ellipse, the minimum and maximum $x$-values occur where the tangent is vertical, i.e. where $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is undefined.",
+              "math": "y + 2 = 0 \\implies y = -2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $y = -2$ into the equation of $C$",
+              "explanation": "Replace $y$ with $-2$ in $4x^2 + y^2 - 24x + 4y + 20 = 0$ and simplify.",
+              "math": "4x^2 + (-2)^2 - 24x + 4(-2) + 20 = 0 \\implies 4x^2 - 24x + 16 = 0 \\implies x^2 - 6x + 4 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $x$ exactly and write the domain",
+              "explanation": "Complete the square or use the quadratic formula from the Formula Booklet: $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
+              "math": "(x - 3)^2 - 5 = 0 \\implies x = 3 \\pm \\sqrt{5} \\implies 3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognising boundaries of domain occur when $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is undefined.",
+            "(A1) $y + 2 = 0 \\implies y = -2$.",
+            "(M1) substituting $y = -2$ into curve equation and attempting to solve $x^2 - 6x + 4 = 0$.",
+            "A1 $3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5}$ (accept $a = 5$)."
+          ],
+          "examinerNotes": "Exact surd form is required; giving only the decimal approximation $0.764 \\le x \\le 5.24$ loses the final A1 mark."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $(x_A, y_A)$, the coordinates of $A$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use horizontal tangent condition",
+              "explanation": "At the maximum point $A$, the tangent is horizontal, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$.",
+              "math": "4(3 - x_A) = 0 \\implies x_A = 3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = 3$ into the curve equation",
+              "explanation": "Find the two $y$-coordinates on $C$ where $x = 3$ (the maximum and minimum of the ellipse).",
+              "math": "4(3)^2 + y^2 - 24(3) + 4y + 20 = 0 \\implies y^2 + 4y - 16 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Select the larger $y$-value for the maximum $A$",
+              "explanation": "Complete the square: $(y + 2)^2 = 20 \\implies y = -2 \\pm 2\\sqrt{5}$. Choose the positive root since $A$ is the maximum point.",
+              "math": "y_A = -2 + 2\\sqrt{5} \\approx 2.47 \\implies A\\bigl(3,\\, -2 + 2\\sqrt{5}\\bigr) \\text{ or } A(3,\\, 2.47)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x_A = 3$.",
+            "(M1) substituting $x = 3$ into the curve equation.",
+            "A1 $y_A = 2.47$ or $y_A = -2 + 2\\sqrt{5}$ (accept $A(3, 2.47)$ or $A(3, -2 + 2\\sqrt{5})$)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "A line $y = mx$ is a tangent to $C$, where $m \\in \\mathbb{Z}$.",
+          "prompt": "Find the possible values of $m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $y = mx$ into the equation of $C$",
+              "explanation": "Find the intersection equation in terms of $x$ and parameter $m$.",
+              "math": "4x^2 + (mx)^2 - 24x + 4mx + 20 = 0 \\implies (4 + m^2)x^2 + (4m - 24)x + 20 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set the discriminant to zero for tangency",
+              "explanation": "From the IB Math AA HL Formula Booklet, a quadratic $ax^2 + bx + c = 0$ has exactly one repeated root when $\\Delta = b^2 - 4ac = 0$.",
+              "math": "(4m - 24)^2 - 4(4 + m^2)(20) = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the quadratic equation for $m$",
+              "explanation": "Expand and simplify: $16m^2 - 192m + 576 - 320 - 80m^2 = 0$.",
+              "math": "-64m^2 - 192m + 256 = 0 \\implies m^2 + 3m - 4 = 0 \\implies (m + 4)(m - 1) = 0 \\implies m = -4 \\text{ or } m = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $(4 + m^2)x^2 + (4m - 24)x + 20 = 0$.",
+            "A1 discriminant $(4m - 24)^2 - 4(4 + m^2)(20)$.",
+            "M1 recognising discriminant $= 0$ (seen anywhere).",
+            "A1 both $m = -4$ and $m = 1$."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "The line $y = -4x$ touches $C$ at point $B$.",
+          "prompt": "Find $y_B$, the $y$-coordinate of $B$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $y = -4x$ into the equation of $C$",
+              "explanation": "Eliminate $y$ to find the $x$-coordinate of tangency $B$. (Equivalently, substitute $x = -\\frac{1}{4}y$ to solve directly for $y$.)",
+              "math": "4x^2 + (-4x)^2 - 24x + 4(-4x) + 20 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $x$",
+              "explanation": "Combine like terms and factorise the perfect square.",
+              "math": "20x^2 - 40x + 20 = 0 \\implies (x - 1)^2 = 0 \\implies x = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute $y_B$",
+              "explanation": "Use $y = -4x$ at $x = 1$.",
+              "math": "y_B = -4(1) = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $x = -\\frac{1}{4}y$ (or $y = -4x$) into the equation of $C$.",
+            "(A1) correct equation in $y$ (or $x = 1$).",
+            "A1 $y_B = -4$ (award (M1)A1A0 if an extra value is given for $y_B$)."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The region bounded by the curve $C$, the $y$-axis and the lines $y = y_A$ and $y = y_B$ is rotated $360^\\circ$ about the $y$-axis to form a solid of revolution.",
+          "prompt": "Find the volume of the solid formed.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $x$ in terms of $y$",
+              "explanation": "Complete the square in $x$ (or use the quadratic formula) on $4x^2 - 24x + (y^2 + 4y + 20) = 0$.",
+              "math": "4(x - 3)^2 - 36 = -y^2 - 4y - 20 \\implies (x - 3)^2 = \\frac{16 - 4y - y^2}{4} \\implies x = 3 \\pm \\sqrt{\\frac{16 - 4y - y^2}{4}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Select the left branch closest to the $y$-axis",
+              "explanation": "The region is bounded by the $y$-axis ($x = 0$) and the nearer (left) side of $C$, where $x \\le 3$, so choose the negative square root.",
+              "math": "x = 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}} = \\frac{24 - \\sqrt{256 - 64y - 16y^2}}{8}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set up and evaluate the volume integral on GDC",
+              "explanation": "Using the IB Math AA HL Formula Booklet volume of revolution about the $y$-axis, $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$, integrate from $y_B = -4$ to $y_A = -2 + 2\\sqrt{5}$.",
+              "math": "V = \\pi \\int_{-4}^{-2 + 2\\sqrt{5}} \\left(3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}\\right)^2 \\mathrm{d}y = 29.7080\\ldots \\approx 29.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to solve for $x$ by quadratic formula or completing the square.",
+            "A1 $x = 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}$ or $\\frac{24 - \\sqrt{256 - 64y - 16y^2}}{8}$ (condone $\\pm$ at this stage).",
+            "A1 correct integral setup $V = \\pi \\int_{-4}^{-2+2\\sqrt{5}} x^2\\,\\mathrm{d}y$ with the minus branch.",
+            "A1 volume $= 29.7$ ($29.708027\\ldots$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-q2",
+      "label": "May 2025 P2 TZ3 Q9 (Airplane Viewing Angle Related Rates)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "May 2025, Paper 2, TZ3, Q9",
+      "subtopics": [
+        "related rates",
+        "inverse tangent derivative",
+        "chain rule",
+        "angle of depression"
+      ],
+      "context": "An airplane, $P$, is flying over horizontal ground at a constant height of $6\\text{ km}$ and travelling at a constant speed. It is approaching a runway, $[AB]$, which is $2\\text{ km}$ in length. Let $G$ be the point on the ground directly below the airplane. When $GA = x\\text{ km}$, the pilot's viewing angle of the runway, $\\text{A}\\hat{\\text{P}}\\text{B}$, is $\\theta$. This is shown in the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q2-airplane.svg",
+          "alt": "Airplane P at height 6 km approaching runway AB of length 2 km with viewing angle theta",
+          "caption": "Diagram not to scale (May 2025 P2 TZ3 Q9)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\theta = \\arctan\\left(\\dfrac{x + 2}{6}\\right) - \\arctan\\left(\\dfrac{x}{6}\\right)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Define the angle $\\alpha = \\text{A}\\hat{\\text{P}}\\text{G}$",
+              "explanation": "From the diagram, the viewing angle is the difference between the two right-triangle angles at $P$.",
+              "math": "\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G} \\implies \\text{B}\\hat{\\text{P}}\\text{G} = \\theta + \\alpha",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply right-triangle trigonometry in $\\triangle PGA$ and $\\triangle PGB$",
+              "explanation": "Using $\\tan = \\frac{\\text{opposite}}{\\text{adjacent}}$ with adjacent side $PG = 6$, opposite sides $GA = x$ and $GB = x + 2$.",
+              "math": "\\tan(\\theta + \\alpha) = \\frac{x + 2}{6} \\implies \\theta + \\alpha = \\arctan\\left(\\frac{x + 2}{6}\\right), \\qquad \\tan\\alpha = \\frac{x}{6} \\implies \\alpha = \\arctan\\left(\\frac{x}{6}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Subtract to isolate $\\theta$",
+              "explanation": "Substitute $\\alpha$ into $\\theta = (\\theta + \\alpha) - \\alpha$.",
+              "math": "\\theta = \\arctan\\left(\\frac{x + 2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) $\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G}$ (may be seen in diagram).",
+            "A1 $\\tan(\\theta + \\alpha) = \\frac{x+2}{6}$ and $\\tan\\alpha = \\frac{x}{6}$ leading to their $\\arctan$ expressions.",
+            "AG $\\theta = \\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "When the viewing angle is $0.178\\text{ radians}$, the rate at which the viewing angle is changing is $12.5\\text{ radians per hour}$.",
+          "prompt": "Find the speed of the airplane.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Find $x$ when $\\theta = 0.178$",
+              "explanation": "Solve $\\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right) = 0.178$ numerically using a GDC.",
+              "math": "\\arctan\\left(\\frac{x + 2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right) = 0.178 \\implies x = 4.63047\\ldots\\text{ km}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate $\\theta$ with respect to $x$ using the Formula Booklet",
+              "explanation": "Start from the IB Math AA HL Formula Booklet identity $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\arctan u) = \\frac{1}{1 + u^2}$ and apply the chain rule to each term.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\left(\\frac{x + 2}{6}\\right)\\right) = \\frac{1/6}{1 + \\left(\\frac{x+2}{6}\\right)^2} = \\frac{6}{(x + 2)^2 + 36}, \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\left(\\frac{x}{6}\\right)\\right) = \\frac{6}{x^2 + 36}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Relate the rates using the chain rule",
+              "explanation": "Apply $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ and substitute $x = 4.63047\\ldots$.",
+              "math": "\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\left(\\frac{6}{(x + 2)^2 + 36} - \\frac{6}{x^2 + 36}\\right)\\frac{\\mathrm{d}x}{\\mathrm{d}t} \\approx -0.0294199\\ldots\\,\\frac{\\mathrm{d}x}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 12.5$ and interpret speed",
+              "explanation": "Solve for $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$. It is negative because $x$ is decreasing as the airplane approaches the runway; speed is its magnitude.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{12.5}{-0.0294199\\ldots} = -424.881\\ldots \\implies \\text{speed} = 425\\text{ km h}^{-1}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) setting $\\theta = 0.178$.",
+            "(A1) $x = 4.63047\\ldots$",
+            "(A1) $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\arctan\\left(\\frac{x+2}{6}\\right) = \\frac{6}{(x+2)^2+36}$ or $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\arctan\\left(\\frac{x}{6}\\right) = \\frac{6}{x^2+36}$.",
+            "(M1) attempt to use the chain rule with respect to $t$.",
+            "(A1) $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = -0.0294199\\ldots\\,\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ (or equivalent).",
+            "(M1) substituting their $x$ and $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 12.5$.",
+            "A1 speed $= 425\\text{ km h}^{-1}$ (accept $\\text{km hr}^{-1}$)."
+          ],
+          "examinerNotes": "Speed is always positive — state $425\\text{ km h}^{-1}$ rather than $-425\\text{ km h}^{-1}$! Keep full unrounded values in your GDC during intermediate steps."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-q3",
+      "label": "May 2025 P3 TZ1 Q2 (Curvature of Curves)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 32,
+      "source": "May 2025, Paper 3, TZ1, Q2",
+      "subtopics": [
+        "curvature",
+        "implicit second derivative",
+        "inverse functions",
+        "limits at infinity",
+        "exact optimisation"
+      ],
+      "context": "Informally, the curvature of a curve can be thought of as the amount by which the curve deviates from being a straight line. In this question, you will investigate the curvature of a variety of functions.\n\nConsider any function $f$ that can be differentiated twice. The curvature, $k$, of any function $f$ is defined by\n$$k(x) = \\frac{|f''(x)|}{\\bigl(1 + (f'(x))^2\\bigr)^{\\frac{3}{2}}}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of linear functions $g(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+          "prompt": "Show that $k(x) = 0$ for this family of linear functions.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the first and second derivatives",
+              "explanation": "Differentiate $g(x) = mx + c$ twice with respect to $x$.",
+              "math": "g'(x) = m, \\qquad g''(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the curvature formula",
+              "explanation": "Since $1 + m^2 \\ge 1 > 0$, the denominator is strictly non-zero while the numerator is $0$.",
+              "math": "k(x) = \\frac{|0|}{(1 + m^2)^{\\frac{3}{2}}} = \\frac{0}{(1 + m^2)^{\\frac{3}{2}}} = 0",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = m$ or $g''(x) = 0$ (must follow from correct $g'(x)$).",
+            "A1 $k(x) = \\frac{|0|}{(1+m^2)^{3/2}}$ or stating numerator is zero and denominator is non-zero.",
+            "AG $k(x) = 0$."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the family of quadratic functions $h(x) = ax^2 + bx + c$ for $x \\in \\mathbb{R}$, where $a \\in \\mathbb{R}$, $a \\ne 0$ and $b, c \\in \\mathbb{R}$. It is given that\n$$k(x) = \\frac{2|a|}{\\bigl(1 + (2ax + b)^2\\bigr)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = -\\frac{12a|a|(2ax + b)}{\\bigl(1 + (2ax + b)^2\\bigr)^{\\frac{5}{2}}}.$$\nThe maximum value of $k(x)$ is denoted by $k_{\\max}$.",
+          "prompt": "By solving $k'(x) = 0$, find the value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator of $k'(x)$ to zero",
+              "explanation": "Since $a \\ne 0$, the only factor that can vanish is $2ax + b$.",
+              "math": "2ax + b = 0 \\implies x = -\\frac{b}{2a}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -\\frac{b}{2a}$ (do not award if $a = 0$ is included as a solution)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine an expression for $k_{\\max}$, in terms of $a$ only.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = -\\frac{b}{2a}$ into $k(x)$",
+              "explanation": "The term $2ax + b$ evaluates to $0$ at the vertex.",
+              "math": "k\\left(-\\frac{b}{2a}\\right) = \\frac{2|a|}{\\left(1 + \\left(2a\\left(-\\frac{b}{2a}\\right) + b\\right)^2\\right)^{\\frac{3}{2}}} = \\frac{2|a|}{(1 + 0)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify keeping the modulus sign",
+              "explanation": "Because $a$ may be positive or negative and curvature is non-negative, keep $|a|$.",
+              "math": "k_{\\max} = 2|a|",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substituting $x = -\\frac{b}{2a}$ into $k(x)$.",
+            "A1 $k_{\\max} = 2|a|$ (award (M1)A0 if the modulus sign is omitted)."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "prompt": "For $h(x) = ax^2 + bx + c$ ($a \\ne 0$) with $k(x) = \\dfrac{2|a|}{\\bigl(1 + (2ax + b)^2\\bigr)^{\\frac{3}{2}}}$, state the value of $\\lim\\limits_{x \\to \\infty} k(x)$ and explain briefly the significance of this result.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the limit as $x \\to \\infty$",
+              "explanation": "As $x \\to \\infty$, $(2ax + b)^2 \\to \\infty$ (since $a \\ne 0$), so the denominator grows without bound while the numerator $2|a|$ is constant.",
+              "math": "\\lim_{x \\to \\infty} k(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Interpret geometrically",
+              "explanation": "Relate zero curvature to a straight line (from part (a)).",
+              "math": "\\text{For large positive } x,\\text{ the parabola becomes close to being straight.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{x \\to \\infty} k(x) = 0$ (or curvature approaches zero as $x \\to \\infty$).",
+            "R1 for large positive values of $x$, quadratic functions are close to being straight (or behave like a linear function)."
+          ]
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "State",
+          "context": "Consider the quadratic functions $p(x) = -2x^2 + 2x - 10$ where $x \\in \\mathbb{R}$ and $q(x) = 2x^2 + 5x + 25$ where $x \\in \\mathbb{R}$.",
+          "prompt": "State which one of the following statements is true and justify your answer.\n\nA. $k_{\\max}$ of $p > k_{\\max}$ of $q$\n\nB. $k_{\\max}$ of $p < k_{\\max}$ of $q$\n\nC. $k_{\\max}$ of $p = k_{\\max}$ of $q$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $k_{\\max}$ for both quadratics",
+              "explanation": "Using $k_{\\max} = 2|a|$, both $p$ and $q$ have $|a| = 2$.",
+              "math": "k_{\\max}(p) = 2|-2| = 4, \\qquad k_{\\max}(q) = 2|2| = 4",
+              "markTag": "R1"
+            },
+            {
+              "label": "Select the correct statement",
+              "explanation": "Both maximum curvatures are equal, so statement C is true.",
+              "math": "\\textbf{C}\\; (k_{\\max}\\text{ of }p = k_{\\max}\\text{ of }q)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 C ($k_{\\max}$ of $p = k_{\\max}$ of $q$).",
+            "R1 $k_{\\max}$ of $p$ is $2|-2| = 4$ and $k_{\\max}$ of $q$ is $2|2| = 4$ (or both have $|a| = 2$)."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "context": "Consider the function $v(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$. For $v$, it is given that\n$$k(x) = \\frac{x}{(1 + x^2)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{1 - 2x^2}{(1 + x^2)^{\\frac{5}{2}}}.$$",
+          "prompt": "Determine the exact value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $k'(x) = 0$ and solve for $x^2$",
+              "explanation": "The denominator $(1 + x^2)^{5/2}$ is strictly positive for all $x > 0$, so set the numerator equal to zero.",
+              "math": "1 - 2x^2 = 0 \\implies x^2 = \\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reject the negative root using the domain $x > 0$",
+              "explanation": "Keep only the positive exact value.",
+              "math": "x = \\frac{1}{\\sqrt{2}} \\;\\left(= \\frac{\\sqrt{2}}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $x$ ($x^2 = \\frac{1}{2}$).",
+            "A1 $x = \\frac{1}{\\sqrt{2}}$ (award A0 for $\\pm\\frac{1}{\\sqrt{2}}$ or decimal $0.707$)."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "For $v(x) = \\ln x$ ($x > 0$) with $k(x) = \\dfrac{x}{(1 + x^2)^{\\frac{3}{2}}}$, show that $k_{\\max} = \\dfrac{2\\sqrt{3}}{9}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{1}{\\sqrt{2}}$ into $k(x)$",
+              "explanation": "Use the exact value from part (c)(i).",
+              "math": "k\\left(\\frac{1}{\\sqrt{2}}\\right) = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the denominator exactly",
+              "explanation": "Compute $1 + \\frac{1}{2} = \\frac{3}{2}$, then raise to the power $\\frac{3}{2}$.",
+              "math": "\\left(\\frac{3}{2}\\right)^{\\frac{3}{2}} = \\sqrt{\\frac{27}{8}} = \\frac{3\\sqrt{3}}{2\\sqrt{2}}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Divide and rationalise the denominator",
+              "explanation": "Multiply by the reciprocal and simplify the surds.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their exact $x$ into $k(x)$.",
+            "(A1) $\\left(1 + \\frac{1}{2}\\right)^{3/2} = \\left(\\frac{3}{2}\\right)^{3/2}$.",
+            "A1 $\\frac{3\\sqrt{3}}{2\\sqrt{2}}$ (or equivalent e.g. $\\sqrt{\\frac{27}{8}}$).",
+            "A1 $\\frac{2}{3\\sqrt{3}}$ (or $\\frac{\\sqrt{12}}{9}$) leading to AG $\\frac{2\\sqrt{3}}{9}$."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the function $w(x) = \\mathrm{e}^x$, where $x \\in \\mathbb{R}$. For $w$, it is given that\n$$k(x) = \\frac{\\mathrm{e}^x}{\\bigl(1 + \\mathrm{e}^{2x}\\bigr)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{\\mathrm{e}^x\\bigl(1 - 2\\mathrm{e}^{2x}\\bigr)}{\\bigl(1 + \\mathrm{e}^{2x}\\bigr)^{\\frac{5}{2}}}.$$",
+          "prompt": "Show that $k_{\\max} = \\dfrac{2\\sqrt{3}}{9}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Solve $k'(x) = 0$ for $\\mathrm{e}^x$",
+              "explanation": "Since $\\mathrm{e}^x > 0$ and $(1 + \\mathrm{e}^{2x})^{5/2} > 0$, we need $1 - 2\\mathrm{e}^{2x} = 0$.",
+              "math": "\\mathrm{e}^{2x} = \\frac{1}{2} \\implies \\mathrm{e}^x = \\frac{1}{\\sqrt{2}} \\quad \\left(x = -\\frac{1}{2}\\ln 2\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute into $k(x)$",
+              "explanation": "Substitute $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$ and $\\mathrm{e}^{2x} = \\frac{1}{2}$ directly into $k(x)$.",
+              "math": "k_{\\max} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\frac{1}{2}\\right)^{\\frac{3}{2}}} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(\\frac{3}{2}\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify to obtain the exact result",
+              "explanation": "Evaluate $\\left(\\frac{3}{2}\\right)^{3/2} = \\frac{3\\sqrt{3}}{2\\sqrt{2}}$ and rationalise the denominator.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and solves for $\\mathrm{e}^{2x}$ (or $x$).",
+            "A1 $\\mathrm{e}^{2x} = \\frac{1}{2}$ (so $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$) or $x = -\\frac{1}{2}\\ln 2$ (no decimals).",
+            "(M1) substitutes into $k(x)$.",
+            "A1 $\\frac{1/\\sqrt{2}}{(3/2)^{3/2}}$.",
+            "A1 $\\frac{2}{3\\sqrt{3}}$ leading to AG $\\frac{2\\sqrt{3}}{9}$."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest a reason why $v(x) = \\ln x$ and $w(x) = \\mathrm{e}^x$ have the same $k_{\\max}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Geometric symmetry of inverse functions",
+              "explanation": "Inverse functions are reflections of one another in the line $y = x$, which preserves shape and therefore curvature.",
+              "math": "w = v^{-1} \\implies \\text{graphs are reflections in } y = x,\\text{ so they have the same shape and } k_{\\max}.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 $w$ and $v$ are inverse functions of each other (or reflections in $y = x$, or have the same shape)."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider a family of curves $y = \\sqrt{r^2 - x^2}$, where $-r < x < r$, $y > 0$ and $r$ is a positive constant.",
+          "prompt": "Show that $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\dfrac{r^2}{y^3}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ implicitly (or by chain rule)",
+              "explanation": "Square both sides to write $x^2 + y^2 = r^2$ (note $y > 0$), then differentiate implicitly with respect to $x$.",
+              "math": "2x + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0 \\implies y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -x \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate a second time using the product rule",
+              "explanation": "Apply the IB Math AA HL Formula Booklet product rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(uv) = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ to $y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -x$.",
+              "math": "\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 + y\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -1",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and simplify",
+              "explanation": "Put over a common denominator and substitute $x^2 + y^2 = r^2$.",
+              "math": "y\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -1 - \\frac{x^2}{y^2} = -\\frac{y^2 + x^2}{y^2} = -\\frac{r^2}{y^2} \\implies \\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}",
+              "markTag": "A1A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate implicitly on $y^2 = r^2 - x^2$ (or chain rule on $y = (r^2-x^2)^{1/2}$).",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ (or $-\\frac{x}{\\sqrt{r^2-x^2}}$).",
+            "(M1) attempt to use product rule / quotient rule for $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$.",
+            "A1 $\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 + y\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -1$ (or equivalent).",
+            "A1 correct substitution of $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$.",
+            "A1 $\\frac{-y^2 - x^2}{y^3}$ leading to AG $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that the curvature, $k$, is constant for this family of curves ($y = \\sqrt{r^2 - x^2}$, $-r < x < r$, $y > 0$, $r > 0$).",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$ into $k(x)$",
+              "explanation": "Use the curvature formula $k = \\frac{|y''|}{(1 + (y')^2)^{3/2}}$.",
+              "math": "k = \\frac{\\left|-\\dfrac{r^2}{y^3}\\right|}{\\left(1 + \\left(-\\dfrac{x}{y}\\right)^2\\right)^{\\frac{3}{2}}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the absolute value in the numerator",
+              "explanation": "Since $r > 0$ and $y > 0$, $\\frac{r^2}{y^3} > 0$, so dropping the negative sign removes the absolute value bars.",
+              "math": "\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify the denominator using $x^2 + y^2 = r^2$",
+              "explanation": "Combine the fractions inside the brackets, then apply the exponent $\\frac{3}{2}$ (using $r > 0$ and $y > 0$).",
+              "math": "\\left(1 + \\frac{x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{y^2 + x^2}{y^2}\\right)^{\\frac{3}{2}} = \\left(\\frac{r^2}{y^2}\\right)^{\\frac{3}{2}} = \\frac{r^3}{y^3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Cancel $y^3$ and conclude",
+              "explanation": "The result depends only on the constant radius $r$ (the curvature of a circle of radius $r$ is $\\frac{1}{r}$).",
+              "math": "k = \\frac{r^2/y^3}{r^3/y^3} = \\frac{1}{r} \\quad (\\text{which is a constant})",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ into $k(x)$.",
+            "A1 numerator: recognises $\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}$.",
+            "M1 denominator: writes $1 + (-x/y)^2$ as $\\frac{y^2+x^2}{y^2}$.",
+            "A1 denominator equals $\\left(\\frac{r^2}{y^2}\\right)^{3/2} = \\frac{r^3}{y^3}$.",
+            "A1 $k = \\frac{1}{r}$, AG which is a constant."
+          ],
+          "examinerNotes": "You must explicitly justify removing the absolute value bars using $r > 0$ and $y > 0$, or you lose 1 mark!"
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-q4",
+      "label": "Nov 2025 P1 TZ3 Q8 (Astrid & Bronwyn Beach Time Optimisation)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "November 2025, Paper 1, TZ3, Q8",
+      "subtopics": [
+        "optimisation",
+        "trigonometric derivatives",
+        "secant and tangent",
+        "shortest time problem"
+      ],
+      "context": "Astrid and Bronwyn are on vacation at Blackpool beach. Astrid is standing on the beach at point $R$ and sees Bronwyn standing on the promenade at point $Q$. $PR = 400\\text{ m}$, $PQ = 1000\\text{ m}$, $\\text{P}\\hat{\\text{R}}\\text{X} = \\theta$ where $0 < \\tan\\theta \\le \\frac{5}{2}$.\n\nAstrid walks in a straight line from $R$ with speed $0.8\\text{ m s}^{-1}$ until reaching point $X$ on the promenade. She then jogs along the promenade with speed $1.2\\text{ m s}^{-1}$. This is shown in the following diagram.\n\nIt is given that $RX = 400\\sec\\theta$ and $XQ = 1000 - 400\\tan\\theta$. The time, in seconds, for Astrid to reach Bronwyn is given by $T$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q4-beach.svg",
+          "alt": "Schematic of Astrid walking from R to X at 0.8 m/s across sandy beach and jogging X to Q at 1.2 m/s along promenade",
+          "caption": "Schematic diagram of Blackpool beach (Nov 2025 P1 TZ3 Q8)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $T = 500\\sec\\theta + \\dfrac{2500 - 1000\\tan\\theta}{3}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Sum the times for both segments",
+              "explanation": "Use $\\text{time} = \\frac{\\text{distance}}{\\text{speed}}$ for the beach walk $RX$ and the promenade jog $XQ$.",
+              "math": "T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Convert decimals to exact fractions",
+              "explanation": "Since $0.8 = \\frac{4}{5}$, $\\frac{400}{0.8} = 500$. Since $1.2 = \\frac{6}{5}$, $\\frac{1}{1.2} = \\frac{5}{6}$, so multiply numerator and denominator by $\\frac{5}{2}$: $\\frac{1000 - 400\\tan\\theta}{6/5} = \\frac{5000 - 2000\\tan\\theta}{6} = \\frac{2500 - 1000\\tan\\theta}{3}$.",
+              "math": "T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to sum times for both sections using $T = \\frac{D}{S}$.",
+            "A1 $T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}$.",
+            "AG $T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\dfrac{\\mathrm{d}T}{\\mathrm{d}\\theta}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recall standard derivatives from the Formula Booklet",
+              "explanation": "From the IB Math AA HL Formula Booklet: $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\sec\\theta) = \\sec\\theta\\tan\\theta$ and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(500\\sec\\theta) = 500\\sec\\theta\\tan\\theta, \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}\\theta}\\left(\\frac{2500}{3} - \\frac{1000}{3}\\tan\\theta\\right) = -\\frac{1000}{3}\\sec^2\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Combine the terms",
+              "explanation": "The constant term $\\frac{2500}{3}$ differentiates to $0$.",
+              "math": "\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to differentiate $T$ ($\\sec\\theta\\tan\\theta$ or $\\sec^2\\theta$ seen).",
+            "A1A1 $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Astrid chooses the angle $\\theta$ of her walk across the beach to point $X$, in order to reach Bronwyn in the shortest time possible. You may assume that $T$ has exactly one minimum value.",
+          "prompt": "Show that in this case $PX = 160\\sqrt{5}\\text{ m}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 0$ and simplify using $\\sec\\theta = \\frac{1}{\\cos\\theta}$",
+              "explanation": "Factor out $\\sec\\theta$ (which is never zero for $0 < \\theta < \\frac{\\pi}{2}$).",
+              "math": "\\sec\\theta\\left(500\\tan\\theta - \\frac{1000}{3}\\sec\\theta\\right) = 0 \\implies 500\\frac{\\sin\\theta}{\\cos\\theta} = \\frac{1000}{3\\cos\\theta} \\implies 500\\sin\\theta = \\frac{1000}{3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\sin\\theta$ and find $\\tan\\theta$",
+              "explanation": "Since $0 < \\theta < \\frac{\\pi}{2}$, $\\cos\\theta = \\sqrt{1 - \\sin^2\\theta} > 0$ (Pythagorean identity from the Formula Booklet).",
+              "math": "\\sin\\theta = \\frac{2}{3} \\implies \\cos\\theta = \\sqrt{1 - \\frac{4}{9}} = \\frac{\\sqrt{5}}{3} \\implies \\tan\\theta = \\frac{2}{\\sqrt{5}}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find $PX = 400\\tan\\theta$ and rationalise",
+              "explanation": "In right triangle $RPX$, $\\tan\\theta = \\frac{PX}{PR} = \\frac{PX}{400}$. Check that $\\frac{2}{\\sqrt{5}} \\approx 0.894 \\le \\frac{5}{2}$, so $X$ lies on $[PQ]$.",
+              "math": "PX = 400 \\cdot \\frac{2}{\\sqrt{5}} = \\frac{800}{\\sqrt{5}} = \\frac{800\\sqrt{5}}{5} = 160\\sqrt{5}\\text{ m}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) set $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 0$ and attempt to solve.",
+            "A1 $\\sin\\theta = \\frac{2}{3}$.",
+            "A1 $\\tan\\theta = \\frac{2}{\\sqrt{5}}$ (or $\\sec\\theta = \\frac{3}{\\sqrt{5}}$).",
+            "A1 $PX = 400\\tan\\theta$ or $PX = \\frac{800}{\\sqrt{5}}$, leading to AG $160\\sqrt{5}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-q5",
+      "label": "Nov 2025 P2 TZ1 Q9 (Triangle Cosine Rule Related Rates)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 2, TZ1, Q9",
+      "subtopics": [
+        "related rates",
+        "cosine rule",
+        "area of a triangle",
+        "implicit differentiation"
+      ],
+      "context": "Consider triangle $ABC$ with $AB = 15\\text{ cm}$, $BC = 20\\text{ cm}$, $AC = x\\text{ cm}$ and $\\text{A}\\hat{\\text{B}}\\text{C} = \\theta$ where $0 < \\theta < \\dfrac{\\pi}{2}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q5-triangle.svg",
+          "alt": "Triangle ABC with sides AB = 15, BC = 20, AC = x and included angle theta at B",
+          "caption": "Diagram not to scale (Nov 2025 P2 TZ1 Q9)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Angle $\\theta$ is decreasing at the constant rate of $\\dfrac{\\pi}{60}$ radians per minute. Determine how fast the length of $AC$ is changing when the area of the triangle is $140\\text{ cm}^2$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Relate $x$ and $\\theta$ using the cosine rule",
+              "explanation": "From the IB Math AA HL Formula Booklet, $c^2 = a^2 + b^2 - 2ab\\cos C$.",
+              "math": "x^2 = 15^2 + 20^2 - 2(15)(20)\\cos\\theta = 625 - 600\\cos\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate implicitly with respect to time $t$",
+              "explanation": "Apply the chain rule to both sides with respect to $t$.",
+              "math": "2x\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 600\\sin\\theta\\,\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} \\implies \\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{300\\sin\\theta}{x}\\,\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find $\\sin\\theta$ and $\\cos\\theta$ when the area is $140\\text{ cm}^2$",
+              "explanation": "From the Formula Booklet, $A = \\frac{1}{2}ab\\sin C$. Since $0 < \\theta < \\frac{\\pi}{2}$, $\\cos\\theta > 0$.",
+              "math": "\\frac{1}{2}(15)(20)\\sin\\theta = 140 \\implies \\sin\\theta = \\frac{14}{15} \\implies \\cos\\theta = \\sqrt{1 - \\frac{196}{225}} = \\frac{\\sqrt{29}}{15}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute $x$ and substitute all values including $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = -\\frac{\\pi}{60}$",
+              "explanation": "Since $\\theta$ is **decreasing**, $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ is negative.",
+              "math": "x = \\sqrt{625 - 600\\cdot\\frac{\\sqrt{29}}{15}} = \\sqrt{625 - 40\\sqrt{29}} \\approx 20.2384\\text{ cm}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$",
+              "explanation": "Substitute $\\sin\\theta = \\frac{14}{15}$, $x = \\sqrt{625 - 40\\sqrt{29}}$, and $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = -\\frac{\\pi}{60}$.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{300\\left(\\frac{14}{15}\\right)}{\\sqrt{625 - 40\\sqrt{29}}}\\left(-\\frac{\\pi}{60}\\right) = -0.724402\\ldots \\approx -0.724\\text{ cm min}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to relate $x$ and $\\theta$ using the cosine rule: $x^2 = 625 - 600\\cos\\theta$.",
+            "(M1) attempt to relate the rates (chain rule or implicit differentiation with respect to $t$).",
+            "(A1) $2x\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 600\\sin\\theta\\,\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ (or equivalent).",
+            "(M1) attempt to find $\\sin\\theta$, $\\cos\\theta$ or $\\theta$ when area $= 140$.",
+            "(A1) $\\sin\\theta = \\frac{14}{15}$ or $\\cos\\theta = \\frac{\\sqrt{29}}{15}$ or $\\theta = 1.20358\\ldots\\text{ rad}$.",
+            "(A1) correct substitution including negative rate $-\\frac{\\pi}{60}$.",
+            "A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = -0.724\\text{ cm min}^{-1}$ (award 6/7 if $+0.724$ is given)."
+          ],
+          "examinerNotes": "Watch the sign! Because $\\theta$ is decreasing, $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = -\\frac{\\pi}{60}$, so $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = -0.724\\text{ cm min}^{-1}$. Omitting the negative sign drops the final A1."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-q6",
+      "label": "Nov 2025 P2 TZ3 Q12 (Homogeneous ODE, Euler & Implicit Second Derivative)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "November 2025, Paper 2, TZ3, Q12",
+      "subtopics": [
+        "implicit second derivative",
+        "Euler's method",
+        "concavity",
+        "partial fractions",
+        "homogeneous differential equation"
+      ],
+      "context": "Consider the following homogeneous differential equation\n$$(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2 \\quad \\text{where } x > 0 \\text{ and } y > \\frac{x}{2}.$$\nIt is given that $y = \\dfrac{3}{2}$ when $x = 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ when $x = 1$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $(x, y) = \\left(1, \\frac{3}{2}\\right)$",
+              "explanation": "Evaluate both sides of $(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2$ at $x = 1, y = \\frac{3}{2}$.",
+              "math": "\\left(1 + \\frac{3}{2}\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 + \\frac{3}{2} - 3\\left(\\frac{9}{4}\\right) \\implies \\frac{5}{2}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{17}{4} \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{17}{10} = -1.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1.7$ (or $-\\frac{17}{10}$)."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Use",
+          "prompt": "Use Euler's method with two equal steps to estimate the value of $y$ when $x = 1.4$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Determine step size $h$ and apply Euler's formula",
+              "explanation": "From the IB Math AA HL Formula Booklet: $y_{n+1} = y_n + h f(x_n, y_n)$ and $x_{n+1} = x_n + h$, where $h = \\frac{1.4 - 1}{2} = 0.2$.",
+              "math": "y_1 = 1.5 + 0.2(-1.7) = 1.16 \\quad \\text{at } x_1 = 1.2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the gradient at $(1.2, 1.16)$ and complete step 2",
+              "explanation": "Evaluate $f(1.2, 1.16) = \\frac{1.2^2 + 1.2(1.16) - 3(1.16)^2}{1.2^2 + 1.2(1.16)} = -0.4254237\\ldots$, then advance to $x_2 = 1.4$.",
+              "math": "y_2 = 1.16 + 0.2(-0.4254237\\ldots) = 1.074915\\ldots \\approx 1.07",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use Euler's formula with step length $h = 0.2$.",
+            "(A1) $1.5 + 0.2(-1.7)$ or $y_1 = 1.16$.",
+            "A1 $1.07$ (accept $1.075$; full value $1.07491524\\ldots$)."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "Hence, state the concavity of the solution curve for $1 \\le x \\le 1.4$. You may assume that the concavity does not change in this interval. Give a reason for your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare consecutive gradients",
+              "explanation": "The gradient changes from $-1.7$ at $x = 1$ to $-0.425423\\ldots$ at $x = 1.2$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is increasing (equivalently, the decrease in $y$ becomes smaller at each step).",
+              "math": "-0.425423\\ldots > -1.7 \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\text{ is increasing}",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the concavity",
+              "explanation": "An increasing first derivative implies a positive second derivative, hence concave up.",
+              "math": "\\text{Concave up}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "R1 change (decrease) in the $y$-values is decreasing, OR the gradient is increasing (as the gradient at $1.2$ is $-0.425423\\ldots$).",
+            "A1 concave up (do not award R0A1; no follow-through from (i) or (ii))."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that\n$$(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}.$$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $xy$ using the product rule",
+              "explanation": "From the IB Math AA HL Formula Booklet product rule: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(uv) = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(xy) = x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate both sides of the DE implicitly with respect to $x$",
+              "explanation": "Apply the product rule to $(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ on the LHS, and differentiate each term on the RHS.",
+              "math": "(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} + \\left(2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y - 6y\\frac{\\mathrm{d}y}{\\mathrm{d}x}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Expand and isolate the $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ term",
+              "explanation": "Move $\\left(2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to the RHS and collect like terms in $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}}{\\mathrm{d}x}(xy) = x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y$ (seen anywhere).",
+            "M1 attempt to differentiate LHS or RHS implicitly using product rule.",
+            "A1 for correct LHS and A1 for correct RHS.",
+            "AG $(x^2+xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x+7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ when $x = 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = 1$, $y = \\frac{3}{2}$, and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1.7$",
+              "explanation": "Substitute into the identity from part (b)(i).",
+              "math": "\\frac{5}{2}\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{7}{2} - (-1.7)^2 - \\frac{23}{2}(-1.7)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the exact fraction and decimal",
+              "explanation": "RHS $= 3.5 - 2.89 + 19.55 = 20.16$, then divide by $2.5$. (Notice this is positive, confirming concave up!)",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{20.16}{2.5} = 8.064 = \\frac{1008}{125} \\approx 8.06",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute their $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $x = 1, y = \\frac{3}{2}$.",
+            "A1 $8.064$ (or $\\frac{1008}{125}$) or $8.06$ (award (M1)A0 for $8.1$ with no working)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Determine constants $A, B \\in \\mathbb{R}$ such that $\\dfrac{1 + v}{1 - 4v^2} \\equiv \\dfrac{A}{1 - 2v} + \\dfrac{B}{1 + 2v}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over the common denominator $1 - 4v^2 = (1 - 2v)(1 + 2v)$",
+              "explanation": "Equate numerators to form an identity in $v$.",
+              "math": "1 + v \\equiv A(1 + 2v) + B(1 - 2v)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute roots $v = \\frac{1}{2}$ and $v = -\\frac{1}{2}$",
+              "explanation": "Setting $v = \\frac{1}{2}$ eliminates $B$; setting $v = -\\frac{1}{2}$ eliminates $A$.",
+              "math": "v = \\frac{1}{2}:\\; \\frac{3}{2} = 2A \\implies A = \\frac{3}{4}; \\qquad v = -\\frac{1}{2}:\\; \\frac{1}{2} = 2B \\implies B = \\frac{1}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $1 + v = A(1 + 2v) + B(1 - 2v)$.",
+            "A1 $A = \\frac{3}{4}$ ($0.75$), $B = \\frac{1}{4}$ ($0.25$)."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "By solving the differential equation $(x^2 + xy)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2$ where $x > 0$, $y > \\dfrac{x}{2}$ and $y = \\dfrac{3}{2}$ when $x = 1$, show that $x^6(2y - x)^3 = 2(x + 2y)$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Substitute $y = vx$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+              "explanation": "Use the homogeneous substitution $y = vx$ (so $v > \\frac{1}{2}$ since $y > \\frac{x}{2}$ and $x > 0$) and cancel $x^2 > 0$.",
+              "math": "(1 + v)\\left(v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\right) = 1 + v - 3v^2 \\implies (1 + v)x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - 4v^2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Separate variables and integrate using part (c)",
+              "explanation": "Write $\\int \\frac{1+v}{1-4v^2}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x$ and substitute $\\frac{1+v}{1-4v^2} = \\frac{3/4}{1-2v} + \\frac{1/4}{1+2v}$.",
+              "math": "\\int \\left(\\frac{3}{4(1 - 2v)} + \\frac{1}{4(1 + 2v)}\\right)\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x \\implies -\\frac{3}{8}\\ln|1 - 2v| + \\frac{1}{8}\\ln|1 + 2v| + c = \\ln x",
+              "markTag": "A1A1A1"
+            },
+            {
+              "label": "Find the constant of integration $c$",
+              "explanation": "At $x = 1$, $v = \\frac{y}{x} = \\frac{3}{2}$, so $2v - 1 = 2$ and $2v + 1 = 4$. (Note $|1 - 2v| = 2v - 1 > 0$ since $v > \\frac{1}{2}$.)",
+              "math": "-\\frac{3}{8}\\ln 2 + \\frac{1}{8}\\ln 4 + c = \\ln 1 = 0 \\implies -\\frac{1}{8}\\ln 2 + c = 0 \\implies c = \\frac{1}{8}\\ln 2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rearrange into the implicit algebraic form",
+              "explanation": "Multiply through by $8$, combine logarithms using $\\ln a + \\ln b = \\ln(ab)$, exponentiate, and substitute $v = \\frac{y}{x}$.",
+              "math": "8\\ln x + 3\\ln(2v - 1) = \\ln(2v + 1) + \\ln 2 \\implies x^8\\left(\\frac{2y}{x} - 1\\right)^3 = 2\\left(\\frac{2y}{x} + 1\\right) \\implies x^6(2y - x)^3 = 2(x + 2y)",
+              "markTag": "A1A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute $y = vx$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+            "A1 $(1 + v)\\left(v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\right) = 1 + v - 3v^2$ (or equivalent).",
+            "A1 $\\int \\frac{1+v}{1-4v^2}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x$.",
+            "A1A1 $\\ln x = -\\frac{3}{8}\\ln|1 - 2v| + \\frac{1}{8}\\ln|1 + 2v| (+ c)$.",
+            "(M1) substituting $x = 1, v = 1.5$ to find $c = \\frac{1}{8}\\ln 2$.",
+            "A1 $8\\ln x + 3\\ln\\left(\\frac{2y}{x} - 1\\right) = \\ln\\left(1 + \\frac{2y}{x}\\right) + \\ln 2$ (or equivalent).",
+            "A1 $x^8\\left(\\frac{2y}{x} - 1\\right)^3 = 2\\left(1 + \\frac{2y}{x}\\right)$ leading to AG $x^6(2y - x)^3 = 2(x + 2y)$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-q7",
+      "label": "May 2026 P2 TZA Q6 (Airtight Syringe Pressure Related Rates)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "May 2026, Paper 2, TZA, Q6",
+      "subtopics": [
+        "related rates",
+        "inverse proportionality",
+        "implicit differentiation",
+        "product rule"
+      ],
+      "context": "The air inside an airtight syringe is compressed so that its volume, $V\\text{ cm}^3$, decreases. The air pressure, $P$ Newtons per $\\text{cm}^2$, within the syringe is inversely proportional to the volume so that $PV = 135$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q7-syringe.svg",
+          "alt": "Airtight syringe with plunger, volume tick marks, and pointer labeling the trapped air",
+          "caption": "Airtight syringe containing air (May 2026 P2 TZA Q6)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "At a given time, the volume of air is $20\\text{ cm}^3$ and is decreasing at a rate of $8\\text{ cm}^3$ per minute. Find the rate of increase in the air pressure at this time.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $PV = 135$ with respect to time $t$",
+              "explanation": "Use the IB Math AA HL Formula Booklet product rule $\\frac{\\mathrm{d}}{\\mathrm{d}t}(PV) = P\\frac{\\mathrm{d}V}{\\mathrm{d}t} + V\\frac{\\mathrm{d}P}{\\mathrm{d}t}$ (or rewrite $P = 135V^{-1}$ and apply the chain rule: $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = -135V^{-2}\\frac{\\mathrm{d}V}{\\mathrm{d}t}$).",
+              "math": "P\\frac{\\mathrm{d}V}{\\mathrm{d}t} + V\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 0 \\implies \\frac{\\mathrm{d}P}{\\mathrm{d}t} = -\\frac{P}{V}\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -\\frac{135}{V^2}\\frac{\\mathrm{d}V}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $V = 20$ and $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8$",
+              "explanation": "Since the volume is **decreasing**, $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8\\text{ cm}^3\\text{ min}^{-1}$. (Note $P = \\frac{135}{20} = 6.75\\text{ N cm}^{-2}$.)",
+              "math": "\\frac{\\mathrm{d}P}{\\mathrm{d}t} = -\\frac{135}{20^2}(-8) = \\frac{1080}{400} = 2.7\\text{ N cm}^{-2}\\text{ min}^{-1}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles:",
+            "(M1) differentiating $PV = 135$ implicitly with respect to $t$ (or $P = 135V^{-1}$ using the chain rule).",
+            "(A1) $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = -\\frac{135}{V^2}\\frac{\\mathrm{d}V}{\\mathrm{d}t}$ (or $P\\frac{\\mathrm{d}V}{\\mathrm{d}t} + V\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 0$).",
+            "(M1) substituting $V = 20$ and $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8$ (with negative sign).",
+            "A1 $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 2.7$ (or $\\frac{27}{10}$) $\\text{N cm}^{-2}\\text{ min}^{-1}$."
+          ],
+          "examinerNotes": "Always check the sign of the given rate: volume is decreasing, so $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8$, giving a positive rate of increase in pressure."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-q8",
+      "label": "May 2026 P3 TZA Q2 (Polar Curves in the Complex Plane)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 25,
+      "source": "May 2026, Paper 3, TZA, Q2",
+      "subtopics": [
+        "polar curves",
+        "complex plane",
+        "implicit differentiation",
+        "parametric gradient",
+        "cardioid horizontal tangents"
+      ],
+      "context": "This question asks you to explore curves in the complex plane defined by $r = a + b\\sin\\theta$, where $a$ and $b$ are real constants.\n\nA complex number $z$ can be represented by a point in the complex plane whose position is determined by the modulus, $r$, and the argument, $\\theta$, of $z$. The set of points which satisfy a given relationship between $r$ and $\\theta$ form a curve in the complex plane.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "First consider the case where $a = 4$ and $b = 0$ so that $r = 4$. The curve defined by $r = 4$ is the set of points in the complex plane which represent complex numbers with a modulus of $4$.",
+          "prompt": "Suppose that $z$ is a complex number such that $r = 4$. Find all possible values of $z$ such that $z$ is purely real.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Write purely real numbers with modulus $4$",
+              "explanation": "If $z = x$ with $x \\in \\mathbb{R}$, then $|z| = |x| = 4$.",
+              "math": "z = 4 \\text{ and } z = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = 4$ and $z = -4$ (or $\\pm 4$)."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Suppose that $z$ is a complex number such that $r = 4$. Find all possible values of $z$ such that $z$ is purely imaginary.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Write purely imaginary numbers with modulus $4$",
+              "explanation": "If $z = \\mathrm{i}y$ with $y \\in \\mathbb{R}$, then $|z| = |y| = 4$.",
+              "math": "z = 4\\mathrm{i} \\text{ and } z = -4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = 4\\mathrm{i}$ and $z = -4\\mathrm{i}$ (or $\\pm 4\\mathrm{i}$)."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Suppose that $z$ is a complex number such that $r = 4$. Find all possible values of $z$ such that the argument of $z$ is $\\dfrac{\\pi}{4}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert from modulus-argument form to Cartesian form",
+              "explanation": "Using the IB Math AA HL Formula Booklet form $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$ with $r = 4$ and $\\theta = \\frac{\\pi}{4}$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{4} + \\mathrm{i}\\sin\\frac{\\pi}{4}\\right) = 4\\left(\\frac{\\sqrt{2}}{2} + \\mathrm{i}\\frac{\\sqrt{2}}{2}\\right) = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}$ (accept $4\\mathrm{e}^{\\mathrm{i}\\pi/4}$ or $4\\operatorname{cis}\\frac{\\pi}{4}$)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve defined by $r = 4$ on an Argand diagram, showing clearly the values of the intercepts with the real and imaginary axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -5,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Identify the locus",
+              "explanation": "$|z| = 4$ is a circle centred at the origin $(0, 0)$ with radius $4$.",
+              "math": "x^2 + y^2 = 16",
+              "markTag": "A1"
+            },
+            {
+              "label": "Label all four axis intercepts",
+              "explanation": "Plot and label $-4$, $4$ on the real axis and $-4\\mathrm{i}$, $4\\mathrm{i}$ on the imaginary axis.",
+              "math": "\\text{Intercepts: } 4,\\; -4,\\; 4\\mathrm{i},\\; -4\\mathrm{i}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q8b-argand-ans.svg",
+                  "alt": "Argand diagram showing the circle r = 4 centred at the origin with intercepts 4, -4, 4i, and -4i",
+                  "caption": "Answer sketch: $r = 4$ on an Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 circle centred at the origin; A1 intercepts clearly labelled at $4, -4, 4\\mathrm{i}, -4\\mathrm{i}$."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where $a = 0$ and $b = 4$ so that $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$.",
+          "prompt": "Write down the greatest possible value of $r$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the maximum value of $\\sin\\theta$",
+              "explanation": "On $0 \\le \\theta \\le \\pi$, the maximum value of $\\sin\\theta$ is $1$ (at $\\theta = \\frac{\\pi}{2}$).",
+              "math": "r_{\\max} = 4(1) = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $r = 4$."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "For this greatest value of $r$ on $r = 4\\sin\\theta$ ($0 \\le \\theta \\le \\pi$), find $z$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the argument $\\theta$ when $r = 4$",
+              "explanation": "Solve $4\\sin\\theta = 4$ for $0 \\le \\theta \\le \\pi$.",
+              "math": "\\sin\\theta = 1 \\implies \\theta = \\frac{\\pi}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Convert to Cartesian form",
+              "explanation": "Substitute $r = 4$ and $\\theta = \\frac{\\pi}{2}$ into $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{2} + \\mathrm{i}\\sin\\frac{\\pi}{2}\\right) = 4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) $\\sin\\theta = 1 \\implies \\theta = \\frac{\\pi}{2}$; A1 $z = 4\\mathrm{i}$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the points on the curve defined by $r = 4\\sin\\theta$ lie on the curve $x^2 + (y - 2)^2 = 4$, where $x = \\operatorname{Re}(z)$ and $y = \\operatorname{Im}(z)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Multiply $r = 4\\sin\\theta$ by $r$",
+              "explanation": "Multiplying both sides by $r$ lets us substitute $r^2 = x^2 + y^2$ and $r\\sin\\theta = y$.",
+              "math": "r^2 = 4r\\sin\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Replace polar quantities with Cartesian $x$ and $y$",
+              "explanation": "Since $x^2 + y^2 = r^2\\cos^2\\theta + r^2\\sin^2\\theta = r^2$ and $y = r\\sin\\theta$:",
+              "math": "x^2 + y^2 = 4y \\implies x^2 + y^2 - 4y = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Complete the square in $y$",
+              "explanation": "Add $4$ to both sides to obtain the standard equation of a circle.",
+              "math": "x^2 + (y - 2)^2 = 4",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) showing $x^2 + y^2 = r^2$ or multiplying $r = 4\\sin\\theta$ by $r$; (M1) substituting $y = r\\sin\\theta$; A1 $x^2 + y^2 - 4y = 0$; A1 completing the square to reach AG $x^2 + (y-2)^2 = 4$."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the curve $x^2 + (y - 2)^2 = 4$.",
+          "prompt": "Find an expression for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $x$ and $y$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate implicitly with respect to $x$",
+              "explanation": "Apply the chain rule to $(y - 2)^2$, treating $y$ as a function of $x$.",
+              "math": "2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Isolate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Divide both sides by $2(y - 2)$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2} = \\frac{x}{2 - y}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) implicit differentiation; (A1) $2x + 2(y-2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$; A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y-2}$ (or $\\frac{x}{2-y}$)."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find the values of $x$ for which the gradient of the curve $x^2 + (y - 2)^2 = 4$ is undefined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the denominator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "The gradient is undefined (vertical tangent) when $y - 2 = 0$.",
+              "math": "y - 2 = 0 \\implies y = 2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $y = 2$ into the circle equation",
+              "explanation": "Solve for the two corresponding $x$-values.",
+              "math": "x^2 + (2 - 2)^2 = 4 \\implies x^2 = 4 \\implies x = -2 \\text{ and } x = 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) setting $y - 2 = 0$ and substituting into $x^2 + (y-2)^2 = 4$; A1 $x = -2$ and $x = 2$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Sketch",
+          "prompt": "The curve defined by $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$, is a circle. Sketch this curve on an Argand diagram, showing clearly the values of any intercepts with the real and imaginary axes.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -1,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Plot the circle with centre $2\\mathrm{i}$ and radius $2$",
+              "explanation": "From part (d), $x^2 + (y - 2)^2 = 4$ is a circle centred at $(0, 2)$ with radius $2$. It is tangent to the real axis at $0$ and crosses the imaginary axis at $0$ and $4\\mathrm{i}$.",
+              "math": "\\text{Intercepts: } 0 \\text{ and } 4\\mathrm{i}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q8f-argand-ans.svg",
+                  "alt": "Argand diagram showing the circle r = 4 sin theta centred at 2i with radius 2 and intercepts 0 and 4i",
+                  "caption": "Answer sketch: $r = 4\\sin\\theta$ ($0 \\le \\theta \\le \\pi$) on an Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 circle centred at $2\\mathrm{i}$ tangent to the real axis at $0$, with intercepts $0$ and $4\\mathrm{i}$ clearly labelled."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Finally, consider the case where $a = 4$ and $b = 4$. The curve defined by $r = 4 + 4\\sin\\theta$, where $0 \\le \\theta \\le 2\\pi$, is shown on the following Argand diagram. The curve has a horizontal tangent at point $A$, point $B$ and point $C$. The real parts of the numbers represented by $A$, $B$ and $C$ are negative, positive and zero, respectively.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q8g-cardioid.svg",
+              "alt": "Argand diagram of cardioid r = 4 + 4 sin theta showing points A, B, and C",
+              "caption": "Cardioid $r = 4 + 4\\sin\\theta$ ($0 \\le \\theta \\le 2\\pi$) with horizontal tangent points $A, B, C$ (May 2026 P3 TZA Q2)."
+            }
+          ],
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the gradient of the curve at the point $(r\\cos\\theta, r\\sin\\theta)$ is given by\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}.$$",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express $x$ and $y$ in terms of $\\theta$",
+              "explanation": "Substitute $r = 4 + 4\\sin\\theta$ into $x = r\\cos\\theta$ and $y = r\\sin\\theta$.",
+              "math": "x = 4\\cos\\theta + 4\\sin\\theta\\cos\\theta, \\qquad y = 4\\sin\\theta + 4\\sin^2\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate $y$ with respect to $\\theta$",
+              "explanation": "Use the chain rule on $4\\sin^2\\theta$ and factorise.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta + 8\\sin\\theta\\cos\\theta = 4\\cos\\theta(1 + 2\\sin\\theta)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate $x$ with respect to $\\theta$",
+              "explanation": "Use the product rule on $4\\sin\\theta\\cos\\theta$, then apply the Pythagorean identity $\\cos^2\\theta = 1 - \\sin^2\\theta$ from the Formula Booklet.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = -4\\sin\\theta + 4(\\cos^2\\theta - \\sin^2\\theta) = 4(1 - \\sin\\theta - 2\\sin^2\\theta)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the parametric chain rule",
+              "explanation": "Compute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$ and cancel the common factor of $4$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4\\cos\\theta(1 + 2\\sin\\theta)}{4(1 - \\sin\\theta - 2\\sin^2\\theta)} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) expressing $x = (4+4\\sin\\theta)\\cos\\theta$ and $y = (4+4\\sin\\theta)\\sin\\theta$; A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta(1+2\\sin\\theta)$; (M1) product rule / double angle on $x$ and Pythagorean identity; A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = 4(1-\\sin\\theta-2\\sin^2\\theta)$; A1 applying $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$ leading to AG."
+          ]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-14-implicit-differentiation-related-rates/t5-14-q8g-cardioid.svg",
+              "alt": "Argand diagram of cardioid r = 4 + 4 sin theta showing points A, B, and C",
+              "caption": "Cardioid $r = 4 + 4\\sin\\theta$ ($0 \\le \\theta \\le 2\\pi$) with horizontal tangent points $A, B, C$."
+            }
+          ],
+          "prompt": "Hence, find the value of $\\theta$ ($0 \\le \\theta \\le 2\\pi$) which corresponds to the point $A$ on $r = 4 + 4\\sin\\theta$, where $\\operatorname{Re}(A) < 0$ and the tangent is horizontal.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the numerator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "Horizontal tangents occur when $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ (and denominator $\\ne 0$).",
+              "math": "\\cos\\theta(1 + 2\\sin\\theta) = 0 \\implies \\cos\\theta = 0 \\;\\text{ or }\\; \\sin\\theta = -\\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify the angle matching point $A$",
+              "explanation": "On $0 \\le \\theta \\le 2\\pi$: $\\cos\\theta = 0$ gives $\\theta = \\frac{\\pi}{2}$ (point $C$ with $x = 0$) and $\\theta = \\frac{3\\pi}{2}$ (cusp at origin where denominator $= 0$). Meanwhile, $\\sin\\theta = -\\frac{1}{2}$ gives $\\theta = \\frac{7\\pi}{6}$ (where $\\cos\\theta = -\\frac{\\sqrt{3}}{2} < 0$, so $x < 0$) and $\\theta = \\frac{11\\pi}{6}$ (where $\\cos\\theta > 0$, point $B$).",
+              "math": "\\theta = \\frac{7\\pi}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) solving $\\cos\\theta(1 + 2\\sin\\theta) = 0$ to obtain $\\sin\\theta = -\\frac{1}{2}$ (or listing candidate angles); A1 $\\theta = \\frac{7\\pi}{6}$ (rejecting $\\frac{11\\pi}{6}$ since $\\operatorname{Re}(A) < 0$, $\\frac{\\pi}{2}$ since $\\operatorname{Re}(C) = 0$, and $\\frac{3\\pi}{2}$ where denominator $= 0$)."
+          ],
+          "examinerNotes": "Always check the denominator at $\\theta = \\frac{3\\pi}{2}$: $1 - (-1) - 2(-1)^2 = 0$, which is the sharp cusp at the origin, not a smooth horizontal tangent."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-ex1",
+      "label": "Extra Practice 1 (Implicit Derivative at a Point)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "AHL 5.14 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "implicit differentiation",
+        "product rule",
+        "gradient at a point"
+      ],
+      "context": "Consider the curve $x^2 + xy + y^2 = 7$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ at $(1, 2)$ on $x^2 + xy + y^2 = 7$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate implicitly with respect to $x$",
+              "explanation": "Use the product rule on $xy$ and the chain rule on $y^2$.",
+              "math": "2x + y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $(x, y) = (1, 2)$ and solve",
+              "explanation": "Substitute directly before rearranging for speed and accuracy.",
+              "math": "2(1) + 2 + (1 + 4)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0 \\implies 4 + 5y' = 0 \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{4}{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate implicitly with product rule on $xy$.",
+            "A1 $2x + y + xy' + 2yy' = 0$.",
+            "A1 $4 + 5y' = 0 \\implies y' = -\\frac{4}{5}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-ex2",
+      "label": "Extra Practice 2 (Expanding Sphere Volume Rate)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "AHL 5.14 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "related rates",
+        "volume of a sphere",
+        "chain rule"
+      ],
+      "context": "A sphere's radius increases at $0.5\\text{ cm s}^{-1}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the rate of increase of its volume when $r = 10\\text{ cm}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate the sphere volume formula with respect to $t$",
+              "explanation": "From the IB Math AA HL Formula Booklet: $V = \\frac{4}{3}\\pi r^3$. Apply the chain rule $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}r}\\cdot\\frac{\\mathrm{d}r}{\\mathrm{d}t}$.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 4\\pi r^2\\frac{\\mathrm{d}r}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $r = 10$ and $\\frac{\\mathrm{d}r}{\\mathrm{d}t} = 0.5$",
+              "explanation": "Give both the exact answer in terms of $\\pi$ and the $3$ s.f. approximation.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 4\\pi(10)^2(0.5) = 200\\pi \\approx 628\\text{ cm}^3\\text{ s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) chain rule applied to $V = \\frac{4}{3}\\pi r^3$.",
+            "A1 $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 4\\pi r^2\\frac{\\mathrm{d}r}{\\mathrm{d}t}$.",
+            "A1 $200\\pi \\approx 628\\text{ cm}^3\\text{ s}^{-1}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.14-ex3",
+      "label": "Extra Practice 3 (Sliding Ladder Related Rates)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "AHL 5.14 Knowledge & Practice — Extra Practice Q3",
+      "subtopics": [
+        "related rates",
+        "Pythagoras theorem",
+        "implicit differentiation"
+      ],
+      "context": "A $5\\text{ m}$ ladder slides down a vertical wall with its foot moving away from the wall along horizontal ground at $0.3\\text{ m s}^{-1}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "How fast is the top moving down when the foot is $3\\text{ m}$ from the wall?",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the Pythagorean relation and find $y$",
+              "explanation": "Let $x$ be the distance of the foot from the wall and $y$ be the height of the top.",
+              "math": "x^2 + y^2 = 5^2 = 25; \\qquad x = 3 \\implies y = \\sqrt{25 - 9} = 4\\text{ m}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate implicitly with respect to time $t$",
+              "explanation": "Use the chain rule on both $x^2$ and $y^2$.",
+              "math": "2x\\frac{\\mathrm{d}x}{\\mathrm{d}t} + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}t} = 0 \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}t} = -\\frac{x}{y}\\frac{\\mathrm{d}x}{\\mathrm{d}t}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute values and interpret direction",
+              "explanation": "The negative sign indicates the top is moving **down**.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -\\frac{3}{4}(0.3) = -0.225\\text{ m s}^{-1} \\implies \\text{moving down at } 0.225\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $x^2 + y^2 = 25$.",
+            "A1 $y = 4\\text{ m}$ when $x = 3\\text{ m}$.",
+            "(M1) $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -\\frac{x}{y}\\frac{\\mathrm{d}x}{\\mathrm{d}t}$.",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -0.225$, so the top moves down at $0.225\\text{ m s}^{-1}$."
+          ]
+        }
+      ]
+    }
+  ]
+}

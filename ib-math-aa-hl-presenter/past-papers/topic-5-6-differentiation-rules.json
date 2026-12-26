@@ -1,0 +1,2185 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 5.6",
+  "topicTitle": "Differentiation rules",
+  "theme": "Topic 5 — Calculus",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 5 Calculus — SL 5.6",
+  "questions": [
+    {
+      "id": "math-t5-5.6-q1",
+      "label": "May 2025 P1 TZ2 Q6 (Closest Point to the Origin)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ2, Q6",
+      "subtopics": [
+        "chain rule",
+        "product rule",
+        "optimization",
+        "natural logarithm derivative"
+      ],
+      "context": "Consider the function $f(x) = \\sqrt{x^2 \\ln x + 4 - x^2}$, where $x \\in \\mathbb{R}$, $x > 0$. (Paper 1 — no calculator allowed.)",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the distance, $l$, between the origin and any point on the graph of $f$ is given by $l = \\sqrt{x^2 \\ln x + 4}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the 2D distance formula",
+              "explanation": "From the IB Data Booklet, the distance between $(x_1, y_1)$ and $(x_2, y_2)$ is $d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$. Substitute $(0, 0)$ and $(x, f(x))$.",
+              "math": "l = \\sqrt{(x - 0)^2 + \\left(\\sqrt{x^2 \\ln x + 4 - x^2} - 0\\right)^2} = \\sqrt{x^2 + x^2 \\ln x + 4 - x^2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to the given expression",
+              "explanation": "The $x^2$ and $-x^2$ terms cancel inside the square root.",
+              "math": "l = \\sqrt{x^2 \\ln x + 4}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 correct substitution into the distance formula: $l = \\sqrt{(x - 0)^2 + (\\sqrt{x^2 \\ln x + 4 - x^2} - 0)^2}$ (or $l^2 = x^2 \\ln x + 4 - x^2 + x^2$) leading to $\\sqrt{x^2 + x^2 \\ln x + 4 - x^2}$.",
+            "AG $l = \\sqrt{x^2 \\ln x + 4}$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the $x$-coordinate of the point on the graph of $f$ which is closest to the origin.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Recognise the optimisation condition",
+              "explanation": "The point closest to the origin minimises $l$ (and equivalently minimises $l^2$, since $l > 0$). At the minimum, the first derivative equals zero.",
+              "math": "\\frac{\\mathrm{d}l}{\\mathrm{d}x} = 0 \\quad \\text{(or } \\frac{\\mathrm{d}(l^2)}{\\mathrm{d}x} = 0\\text{)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the chain rule and product rule",
+              "explanation": "Using the IB Data Booklet chain rule $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u}\\frac{\\mathrm{d}u}{\\mathrm{d}x}$, product rule $(uv)' = uv' + vu'$, and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x}$ on $l = (x^2 \\ln x + 4)^{1/2}$:",
+              "math": "\\frac{\\mathrm{d}l}{\\mathrm{d}x} = \\frac{1}{2}\\left(x^2 \\ln x + 4\\right)^{-1/2} \\left(x^2 \\cdot \\frac{1}{x} + 2x \\ln x\\right) = \\frac{x + 2x\\ln x}{2\\sqrt{x^2 \\ln x + 4}}",
+              "markTag": "M1M1A1"
+            },
+            {
+              "label": "Set the derivative equal to zero",
+              "explanation": "A fraction equals zero when its numerator is zero. Factor out $x$ and use the given domain $x > 0$ (so $x \\ne 0$).",
+              "math": "x + 2x\\ln x = 0 \\implies x(1 + 2\\ln x) = 0 \\implies \\ln x = -\\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $x$",
+              "explanation": "Exponentiate both sides to obtain the exact value of $x$.",
+              "math": "x = \\mathrm{e}^{-1/2} = \\frac{1}{\\sqrt{\\mathrm{e}}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognising $\\frac{\\mathrm{d}l}{\\mathrm{d}x} = 0$ (seen anywhere).",
+            "(M1)(M1)A1 attempt to use chain rule with $l$ and product rule on $x^2 \\ln x + 4$, obtaining $\\frac{1}{2}(x^2 \\ln x + 4)^{-1/2}\\left[x^2 \\cdot \\frac{1}{x} + 2x\\ln x\\right]$ — OR (M1)(M1)A1 recognising to minimise $l^2 = x^2 \\ln x + 4$ and applying product rule to get $x^2 \\cdot \\frac{1}{x} + 2x\\ln x$.",
+            "A1 $x + 2x\\ln x = 0$ (or equivalent) $\\implies \\ln x = -\\frac{1}{2}$.",
+            "A1 $x = \\mathrm{e}^{-1/2}$ ($= \\frac{1}{\\sqrt{\\mathrm{e}}}$)."
+          ],
+          "examinerNotes": "Award A0 if $x = 0$ is included in the final answer: the domain specifies $x > 0$ and $\\ln 0$ is undefined. Minimising $l^2 = x^2 \\ln x + 4$ avoids carrying the square root through the differentiation."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q2",
+      "label": "May 2025 P2 TZ1 Q5 (Cosine Curve & Tangent Angle)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ1, Q5",
+      "subtopics": [
+        "chain rule",
+        "trigonometric differentiation",
+        "tangent gradient",
+        "angle of inclination"
+      ],
+      "context": "Consider the function $h(x) = 15\\cos\\left(\\frac{\\pi x}{50}\\right) + 15$, where $0 \\le x \\le 50$. The tangent, $T_k$, to the curve $y = h(x)$ at the point $(k, h(k))$ is shown on the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-5-6-differentiation-rules/q2-tangent.svg",
+          "alt": "Graph of y = h(x) from x = 0 to x = 50 with tangent line T_k at (k, h(k))",
+          "caption": "Curve $y = h(x)$ and tangent $T_k$ at $(k, h(k))$ (May 2025 P2 TZ1 Q5)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the gradient of $T_k$ in terms of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $h(x)$ using the chain rule",
+              "explanation": "From the IB Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x) = -\\sin x$. Applying the chain rule with inner function $u = \\frac{\\pi x}{50}$ (so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{\\pi}{50}$) and noting the derivative of the constant $15$ is $0$:",
+              "math": "h'(x) = 15\\left(-\\sin\\left(\\frac{\\pi x}{50}\\right)\\right) \\cdot \\frac{\\pi}{50} = -\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi x}{50}\\right) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi x}{50}\\right)",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Evaluate at $x = k$",
+              "explanation": "Substitute $x = k$ to express the gradient of the tangent $T_k$ in terms of $k$.",
+              "math": "h'(k) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition of the need to differentiate.",
+            "A1A1 $h'(k) = -\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi k}{50}\\right)$ $\\left(= -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right)\\right)$: award A1 for $-15\\sin\\left(\\frac{\\pi k}{50}\\right)$ and A1 for factor of $\\frac{\\pi}{50}$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Consider the case where the angle between $T_k$ and the $x$-axis is $\\frac{\\pi}{8}$ radians. Find the possible values of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate the acute angle to the negative gradient",
+              "explanation": "On $0 \\le x \\le 50$, $\\sin\\left(\\frac{\\pi x}{50}\\right) \\ge 0$, so $h'(k) \\le 0$ (the curve is decreasing, as shown in the diagram). A line making an acute angle $\\frac{\\pi}{8}$ with the $x$-axis and sloping downward has gradient $-\\tan\\left(\\frac{\\pi}{8}\\right) = \\tan\\left(\\frac{7\\pi}{8}\\right)$.",
+              "math": "h'(k) = -\\tan\\left(\\frac{\\pi}{8}\\right) = \\tan\\left(\\frac{7\\pi}{8}\\right) \\approx -0.414214",
+              "markTag": "M1"
+            },
+            {
+              "label": "Set up and solve the trigonometric equation on $[0, 50]$",
+              "explanation": "Equate $h'(k)$ to $-\\tan\\left(\\frac{\\pi}{8}\\right)$ and solve using GDC or inverse sine (noting the symmetry $k_2 = 50 - k_1$).",
+              "math": "-\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right) = -\\tan\\left(\\frac{\\pi}{8}\\right) \\implies \\sin\\left(\\frac{\\pi k}{50}\\right) = \\frac{10\\tan(\\pi/8)}{3\\pi} \\approx 0.439494",
+              "markTag": "A1"
+            },
+            {
+              "label": "Give both solutions to 3 significant figures",
+              "explanation": "Both solutions lie strictly inside $0 \\le k \\le 50$.",
+              "math": "k = 7.24212\\ldots, \\; 42.75788\\ldots \\implies k = 7.24 \\text{ or } k = 42.8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognition that gradient of tangent $= -\\tan\\left(\\frac{\\pi}{8}\\right)$ or $\\tan\\left(\\frac{7\\pi}{8}\\right)$ (accept $\\tan(\\pi/8)$ or $-\\tan(7\\pi/8)$ for the (M1)).",
+            "(A1) setting their $h'(k)$ equal to $-\\tan\\left(\\frac{\\pi}{8}\\right) \\approx -0.414213\\ldots$.",
+            "A1 $k = 7.24$, $k = 42.8$ (from $7.24211\\ldots$ and $42.7578\\ldots$)."
+          ],
+          "examinerNotes": "Make sure your GDC is in radian mode because the angle is $\\frac{\\pi}{8}$ radians. A common mistake is forgetting the negative sign on the gradient when the tangent slopes downward."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q3",
+      "label": "May 2025 P2 TZ3 Q5 (Quotient Rule & Tangent Angle)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 2, TZ3, Q5",
+      "subtopics": [
+        "quotient rule",
+        "chain rule",
+        "factorising derivatives",
+        "angle of inclination"
+      ],
+      "context": "Consider the function $f(x) = \\frac{(2x + a)^3}{(x + 5)^2}$, where $x \\ne -5$ and $a \\in \\mathbb{R}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $f'(x)$, in terms of $a$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the quotient rule with the chain rule",
+              "explanation": "From the IB Data Booklet, $\\left(\\frac{u}{v}\\right)' = \\frac{vu' - uv'}{v^2}$. Let $u = (2x + a)^3$ and $v = (x + 5)^2$, so $u' = 3(2x + a)^2 \\cdot 2 = 6(2x + a)^2$ and $v' = 2(x + 5)$.",
+              "math": "f'(x) = \\frac{6(2x + a)^2 (x + 5)^2 - 2(2x + a)^3 (x + 5)}{\\left((x + 5)^2\\right)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Factorise and simplify",
+              "explanation": "Factor out $2(2x + a)^2 (x + 5)$ from the numerator and cancel one factor of $(x + 5)$.",
+              "math": "f'(x) = \\frac{2(2x + a)^2 (x + 5)\\bigl[3(x + 5) - (2x + a)\\bigr]}{(x + 5)^4} = \\frac{2(2x + a)^2 (x - a + 15)}{(x + 5)^3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) use of quotient rule or product rule.",
+            "(A1) $\\frac{3 \\times 2(2x + a)^2 (x + 5)^2 - 2(2x + a)^3 (x + 5)}{((x + 5)^2)^2}$ (or product-rule equivalent).",
+            "A1 $\\frac{6(2x + a)^2 (x + 5)^2 - 2(2x + a)^3 (x + 5)}{(x + 5)^4}$ $\\left(= \\frac{2(x - a + 15)(2x + a)^2}{(x + 5)^3}\\right)$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "When $x = 1$, the tangent to the graph of $f$ makes an angle of $70^\\circ$ to the horizontal. Find the two possible values of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Relate the gradient to the tangent of $70^\\circ$",
+              "explanation": "The gradient of a line making an angle of $70^\\circ$ with the horizontal (positive sense) is $m = \\tan 70^\\circ$.",
+              "math": "f'(1) = \\tan 70^\\circ \\approx 2.747477",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $x = 1$ into $f'(x)$",
+              "explanation": "Replace $x$ by $1$ in the simplified (or unsimplified) derivative.",
+              "math": "\\frac{2(2 + a)^2 (16 - a)}{6^3} = \\tan 70^\\circ \\iff \\frac{(2 + a)^2 (16 - a)}{108} = \\tan 70^\\circ",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve the cubic equation for $a > 0$ using GDC",
+              "explanation": "Plotting $y = \\frac{2(2 + a)^2(16 - a)}{216} - \\tan 70^\\circ$ for $a > 0$ (remember $a \\in \\mathbb{R}^+$) yields two positive roots (the negative root is rejected).",
+              "math": "a = 2.72844\\ldots \\text{ or } a = 14.96968\\ldots \\implies a = 2.73 \\text{ or } a = 15.0",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) recognising $f'(1)$ is equal to $\\tan 70^\\circ$ ($= 2.74747\\ldots$).",
+            "(A1) $\\frac{6(2 + a)^2 \\cdot 6^2 - 2(2 + a)^3 \\cdot 6}{6^4} = \\tan 70^\\circ$ (or equivalent).",
+            "A1A1 $a = 2.73$, $a = 15.0$ (from $2.72844\\ldots$, $14.96968\\ldots$)."
+          ],
+          "examinerNotes": "Ensure your GDC is in degree mode for $\\tan 70^\\circ$. Round $14.96968\\ldots$ correctly to three significant figures as $15.0$ (not $15$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q4",
+      "label": "May 2025 P3 TZ1 Q2 (Curvature of Functions Investigation)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 32,
+      "source": "May 2025, Paper 3, TZ1, Q2",
+      "subtopics": [
+        "curvature formula",
+        "chain rule",
+        "quotient rule",
+        "implicit differentiation",
+        "limits"
+      ],
+      "context": "Informally, the curvature of a curve can be thought of as the amount by which the curve deviates from being a straight line. In this question, you will investigate the curvature of a variety of functions.\n\nConsider any function $f$ that can be differentiated twice. The curvature, $k$, of any function $f$ is defined by:\n$$k(x) = \\frac{|f''(x)|}{\\left(1 + (f'(x))^2\\right)^{\\frac{3}{2}}}$$\nThe maximum value of $k(x)$ is denoted by $k_{\\max}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of linear functions $g(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+          "prompt": "Show that $k(x) = 0$ for this family of linear functions.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the first and second derivatives",
+              "explanation": "Differentiate $g(x) = mx + c$ twice with respect to $x$.",
+              "math": "g'(x) = m, \\qquad g''(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the curvature formula",
+              "explanation": "The denominator $(1 + m^2)^{3/2} \\ge 1$ is strictly positive (non-zero), while the numerator $|0| = 0$.",
+              "math": "k(x) = \\frac{|0|}{(1 + m^2)^{3/2}} = \\frac{0}{(1 + m^2)^{3/2}} = 0",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = m$ or $g''(x) = 0$ (seen anywhere; A0 if $g''(x) = 0$ follows from wrong $g'(x)$).",
+            "A1 $k(x) = \\frac{|0|}{(1 + m^2)^{3/2}} = 0$, or stating numerator is zero and denominator is non-zero.",
+            "AG $k(x) = 0$."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the family of quadratic functions $h(x) = ax^2 + bx + c$ for $x \\in \\mathbb{R}$, where $a \\in \\mathbb{R}$, $a \\ne 0$ and $b, c \\in \\mathbb{R}$. It is given that:\n$$k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = -\\frac{12a|a|(2ax + b)}{\\left(1 + (2ax + b)^2\\right)^{\\frac{5}{2}}}$$",
+          "prompt": "By solving $k'(x) = 0$, find the value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator of $k'(x)$ to zero",
+              "explanation": "Since $a \\ne 0$, $|a| > 0$, so $-12a|a| \\ne 0$. Thus $k'(x) = 0$ only when $2ax + b = 0$.",
+              "math": "2ax + b = 0 \\implies x = -\\frac{b}{2a}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -\\frac{b}{2a}$ (do not award A1 if $a = 0$ is included)."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "context": "For $h(x) = ax^2 + bx + c$ ($a \\ne 0$), $k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}}$.",
+          "prompt": "Determine an expression for $k_{\\max}$, in terms of $a$ only.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = -\\frac{b}{2a}$ into $k(x)$",
+              "explanation": "Note that $2a\\left(-\\frac{b}{2a}\\right) + b = -b + b = 0$.",
+              "math": "k\\left(-\\frac{b}{2a}\\right) = \\frac{2|a|}{\\left(1 + \\left(2a\\left(-\\frac{b}{2a}\\right) + b\\right)^2\\right)^{3/2}} = \\frac{2|a|}{1^{3/2}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify keeping the modulus",
+              "explanation": "Keep the absolute value bars since $a$ may be positive or negative.",
+              "math": "k_{\\max} = 2|a|",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes their value of $x$ into $k(x)$.",
+            "A1 $k_{\\max} = 2|a|$ (award (M1)A0 if the modulus sign is omitted)."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "context": "For $h(x) = ax^2 + bx + c$ ($a \\ne 0$), $k(x) = \\frac{2|a|}{\\left(1 + (2ax + b)^2\\right)^{\\frac{3}{2}}}$.",
+          "prompt": "State the value of $\\lim_{x \\to \\infty} k(x)$ and explain briefly the significance of this result.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the limit as $x \\to \\infty$",
+              "explanation": "As $x \\to \\infty$, $(2ax + b)^2 \\to \\infty$ (since $a \\ne 0$), so the denominator grows without bound while the numerator $2|a|$ is constant.",
+              "math": "\\lim_{x \\to \\infty} k(x) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Interpret geometrically",
+              "explanation": "Recall that a straight line has curvature $0$.",
+              "math": "\\text{For large positive } x,\\text{ quadratic functions behave nearly like straight lines.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{x \\to \\infty} k(x) = 0$ (or curvature approaches zero as $x \\to \\infty$).",
+            "R1 for large positive values of $x$, quadratic functions are close to being straight (behave like a linear function)."
+          ]
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "State",
+          "context": "Consider the quadratic functions:\n- $p(x) = -2x^2 + 2x - 10$, where $x \\in \\mathbb{R}$\n- $q(x) = 2x^2 + 5x + 25$, where $x \\in \\mathbb{R}$",
+          "prompt": "State which one of the following statements is true and justify your answer.\n\n- **A.** $k_{\\max}$ of $p > k_{\\max}$ of $q$\n- **B.** $k_{\\max}$ of $p < k_{\\max}$ of $q$\n- **C.** $k_{\\max}$ of $p = k_{\\max}$ of $q$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare $k_{\\max} = 2|a|$ for both quadratics",
+              "explanation": "For $p$, $a = -2$; for $q$, $a = 2$. Both have $|a| = 2$.",
+              "math": "k_{\\max}\\text{ of } p = 2|-2| = 4, \\qquad k_{\\max}\\text{ of } q = 2|2| = 4",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the correct option",
+              "explanation": "The maximum curvatures are equal.",
+              "math": "\\textbf{C}\\quad (k_{\\max}\\text{ of } p = k_{\\max}\\text{ of } q)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 **C** ($k_{\\max}$ of $p = k_{\\max}$ of $q$).",
+            "R1 $k_{\\max}$ of $p$ is $2|-2| = 4$ and $k_{\\max}$ of $q$ is $2|2| = 4$ (or both have $|a| = 2$). Do not award A1R0."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "context": "Consider the function $v(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$. It is given that:\n$$k(x) = \\frac{x}{(1 + x^2)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{1 - 2x^2}{(1 + x^2)^{\\frac{5}{2}}}$$",
+          "prompt": "Determine the exact value of $x$ where $k_{\\max}$ occurs. You are **not** required to justify that this value of $x$ leads to a maximum.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $k'(x) = 0$",
+              "explanation": "The denominator $(1 + x^2)^{5/2}$ is always positive, so set the numerator equal to zero.",
+              "math": "1 - 2x^2 = 0 \\implies x^2 = \\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the domain $x > 0$",
+              "explanation": "Reject the negative root because $v(x) = \\ln x$ is only defined for $x > 0$.",
+              "math": "x = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $x$: $x^2 = \\frac{1}{2}$.",
+            "A1 $x = \\frac{1}{\\sqrt{2}}$ (A0 for $\\pm \\frac{1}{\\sqrt{2}}$ or decimal $0.707$)."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "context": "For $v(x) = \\ln x$ ($x > 0$), $k(x) = \\frac{x}{(1 + x^2)^{\\frac{3}{2}}}$, and $k_{\\max}$ occurs at $x = \\frac{1}{\\sqrt{2}}$.",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute exact $x = \\frac{1}{\\sqrt{2}}$ into $k(x)$",
+              "explanation": "Do not use a decimal approximation; exact surds are required for a 'show that' proof.",
+              "math": "k\\left(\\frac{1}{\\sqrt{2}}\\right) = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2\\right)^{3/2}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the denominator",
+              "explanation": "Simplify $1 + \\frac{1}{2} = \\frac{3}{2}$ and raise to the power $\\frac{3}{2}$.",
+              "math": "\\left(\\frac{3}{2}\\right)^{3/2} = \\frac{3\\sqrt{3}}{2\\sqrt{2}} = \\sqrt{\\frac{27}{8}}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Divide and rationalise the denominator",
+              "explanation": "Cancel $\\sqrt{2}$ and multiply numerator and denominator by $\\sqrt{3}$.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes exact value of $x$ into $k(x)$ (max (M1)(A0)A0A0 if decimal used).",
+            "(A1) $\\left(1 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2\\right)^{3/2} = \\left(\\frac{3}{2}\\right)^{3/2}$.",
+            "A1 $\\frac{3\\sqrt{3}}{2\\sqrt{2}}$ (or equivalent e.g. $\\sqrt{\\frac{27}{8}}$).",
+            "A1 $\\frac{2}{3\\sqrt{3}}$ (or $\\frac{\\sqrt{12}}{9}$), AG $k_{\\max} = \\frac{2\\sqrt{3}}{9}$."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the function $w(x) = \\mathrm{e}^x$, where $x \\in \\mathbb{R}$. It is given that:\n$$k(x) = \\frac{\\mathrm{e}^x}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{3}{2}}} \\quad \\text{and} \\quad k'(x) = \\frac{\\mathrm{e}^x\\left(1 - 2\\mathrm{e}^{2x}\\right)}{\\left(1 + \\mathrm{e}^{2x}\\right)^{\\frac{5}{2}}}$$",
+          "prompt": "Show that $k_{\\max} = \\frac{2\\sqrt{3}}{9}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set $k'(x) = 0$ and solve for $\\mathrm{e}^{2x}$ and $\\mathrm{e}^x$",
+              "explanation": "Since $\\mathrm{e}^x > 0$ and $(1 + \\mathrm{e}^{2x})^{5/2} > 0$, we require $1 - 2\\mathrm{e}^{2x} = 0$.",
+              "math": "\\mathrm{e}^{2x} = \\frac{1}{2} \\implies \\mathrm{e}^x = \\frac{1}{\\sqrt{2}} \\quad \\left(\\text{or } x = -\\frac{1}{2}\\ln 2 = \\ln\\frac{1}{\\sqrt{2}}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute exact values into $k(x)$",
+              "explanation": "Substitute $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$ and $\\mathrm{e}^{2x} = \\frac{1}{2}$ directly into $k(x)$.",
+              "math": "k_{\\max} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(1 + \\frac{1}{2}\\right)^{3/2}} = \\frac{\\frac{1}{\\sqrt{2}}}{\\left(\\frac{3}{2}\\right)^{3/2}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify to the exact surd",
+              "explanation": "Simplify the compound fraction and rationalise the denominator.",
+              "math": "k_{\\max} = \\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}} = \\frac{2\\sqrt{3}}{9}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) sets $k'(x) = 0$ and attempts to solve for $\\mathrm{e}^{2x}$ (or $x$).",
+            "A1 $\\mathrm{e}^{2x} = \\frac{1}{2}$ (so $\\mathrm{e}^x = \\frac{1}{\\sqrt{2}}$), or $x = \\frac{1}{2}\\ln\\frac{1}{2} = -\\frac{1}{2}\\ln 2$.",
+            "(M1) substitutes exact value into $k(x)$.",
+            "A1 $\\frac{1/\\sqrt{2}}{(3/2)^{3/2}}$.",
+            "A1 $\\frac{1}{\\sqrt{2}} \\times \\frac{2\\sqrt{2}}{3\\sqrt{3}} = \\frac{2}{3\\sqrt{3}}$, AG $k_{\\max} = \\frac{2\\sqrt{3}}{9}$."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest a reason why $v(x) = \\ln x$ and $w(x) = \\mathrm{e}^x$ have the same $k_{\\max}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Connect inverse functions and reflection symmetry",
+              "explanation": "Reflection in the line $y = x$ is an isometry that preserves the shape and curvature of a curve.",
+              "math": "v(x) = \\ln x \\text{ and } w(x) = \\mathrm{e}^x \\text{ are inverse functions (reflections in } y = x\\text{).}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 $w$ and $v$ are inverse functions of each other (or their graphs are reflections in the line $y = x$, or they have the same shape)."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the family of curves $y = \\sqrt{r^2 - x^2}$, where $-r < x < r$, $y > 0$ and $r$ is a positive constant.",
+          "prompt": "Show that $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ using the chain rule",
+              "explanation": "Write $y = (r^2 - x^2)^{1/2}$ and differentiate using the chain rule.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(r^2 - x^2)^{-1/2}(-2x) = -\\frac{x}{\\sqrt{r^2 - x^2}} = -\\frac{x}{y}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the quotient rule to find $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$",
+              "explanation": "Differentiate $-\\frac{x}{y}$ with respect to $x$ using $\\left(\\frac{u}{v}\\right)' = \\frac{vu' - uv'}{v^2}$ with $u = -x$ and $v = y$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{y(-1) - (-x)\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2} = \\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and simplify",
+              "explanation": "Multiply numerator and denominator by $y$, then use $x^2 + y^2 = r^2$ (since $y = \\sqrt{r^2 - x^2}$).",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{-y + x\\left(-\\frac{x}{y}\\right)}{y^2} = \\frac{-y^2 - x^2}{y^3} = -\\frac{x^2 + y^2}{y^3} = -\\frac{r^2}{y^3}",
+              "markTag": "A1A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1)A1 attempt to use chain rule (or implicit differentiation on $y^2 = r^2 - x^2$) to get $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{\\sqrt{r^2 - x^2}} = -\\frac{x}{y}$.",
+            "(M1)A1 attempt to use quotient or product rule to find $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{-y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}}{y^2}$.",
+            "A1 correct substitution of $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$.",
+            "A1 $\\frac{-y^2 - x^2}{y^3}$, AG $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "context": "For the semicircle $y = \\sqrt{r^2 - x^2}$ ($-r < x < r$, $y > 0$, $r > 0$), $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$.",
+          "prompt": "Hence, show that the curvature, $k$, is constant for this family of curves.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute into the curvature formula",
+              "explanation": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -\\frac{r^2}{y^3}$ into $k = \\frac{|y''|}{(1 + (y')^2)^{3/2}}$.",
+              "math": "k = \\frac{\\left|-\\frac{r^2}{y^3}\\right|}{\\left(1 + \\left(-\\frac{x}{y}\\right)^2\\right)^{3/2}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the numerator using $r > 0, y > 0$",
+              "explanation": "Since $r > 0$ and $y > 0$, $\\frac{r^2}{y^3} > 0$, so taking the absolute value removes the negative sign.",
+              "math": "\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify the denominator using $x^2 + y^2 = r^2$",
+              "explanation": "Combine over a common denominator $y^2$, replace $y^2 + x^2$ with $r^2$, and raise to the power $\\frac{3}{2}$.",
+              "math": "\\left(1 + \\frac{x^2}{y^2}\\right)^{3/2} = \\left(\\frac{y^2 + x^2}{y^2}\\right)^{3/2} = \\left(\\frac{r^2}{y^2}\\right)^{3/2} = \\frac{r^3}{y^3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide and conclude $k$ is constant",
+              "explanation": "The $y^3$ terms cancel, leaving an expression depending only on the constant radius $r$.",
+              "math": "k = \\frac{r^2 / y^3}{r^3 / y^3} = \\frac{1}{r} \\quad (\\text{a constant})",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) substitutes $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$ into $k(x)$.",
+            "A1 numerator: recognises $\\left|-\\frac{r^2}{y^3}\\right| = \\frac{r^2}{y^3}$ (max (M1)A0M1A1A1 if omitted).",
+            "M1 denominator: writes $1 + \\left(-\\frac{x}{y}\\right)^2 = \\frac{y^2 + x^2}{y^2}$.",
+            "A1 denominator equals $\\left(\\frac{r^2}{y^2}\\right)^{3/2} = \\frac{r^3}{y^3}$.",
+            "A1 $k = \\frac{1}{r}$, AG which is a constant."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q5",
+      "label": "May 2025 P3 TZ2 Q1 (Rational Curve Family & Homogeneous DE)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ2, Q1",
+      "subtopics": [
+        "quotient rule",
+        "oblique asymptote",
+        "partial fractions",
+        "homogeneous differential equation",
+        "curve sketching"
+      ],
+      "context": "The following question explores features of a family of curves. The family is then linked to a homogeneous differential equation.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "context": "Consider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -8,
+            "yMax": 8,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Plot key features using GDC",
+              "explanation": "The curve passes through $(-4, 0)$, $(0, 0)$, and $(4, 0)$, rises to a local maximum at $(-1.94, 1.20)$, falls to a local minimum at $(1.94, -1.20)$, and approaches $y = x$ for large $|x|$.",
+              "math": "f(-10) \\approx -7.24, \\quad f(10) \\approx 7.24",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-6-differentiation-rules/q5-a-i-sketch.svg",
+                  "alt": "Sketch of y = x(x^2 - 16)/(x^2 + 16) for -10 <= x <= 10",
+                  "caption": "Answer sketch of $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ for $-10 \\le x \\le 10$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 general shape of curve passing through $(0, 0)$ (with one local maximum for $x < 0$, one local minimum for $x > 0$, and crossing the $x$-axis on either side of the origin)."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "State",
+          "context": "Consider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator equal to zero",
+              "explanation": "The denominator $x^2 + 16 > 0$ for all $x \\in \\mathbb{R}$, so $y = 0 \\iff x(x^2 - 16) = 0$.",
+              "math": "x(x - 4)(x + 4) = 0 \\implies (-4, 0),\\; (0, 0),\\; (4, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $(-4, 0)$, $(0, 0)$, $(4, 0)$ (award A0 if additional points are given)."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "context": "Consider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+          "prompt": "State the coordinates of the local maximum point and the coordinates of the local minimum point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the turning points from the GDC (or $y' = 0$)",
+              "explanation": "Using GDC max/min features (equivalently solving $x^4 + 64x^2 - 256 = 0$, giving $x = \\pm 4\\sqrt{\\sqrt{5} - 2}$):",
+              "math": "\\text{Local max: } (-1.94, 1.20), \\qquad \\text{Local min: } (1.94, -1.20)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "A1 Max $(-1.94, 1.20)$ (from $(-1.94347\\ldots, 1.20113\\ldots)$).",
+            "A1 Min $(1.94, -1.20)$ (from $(1.94347\\ldots, -1.20113\\ldots)$)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "context": "Consider the function $f(x) = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+          "prompt": "State whether the function $f$ is odd, even or neither. Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $f(-x)$",
+              "explanation": "Replace $x$ with $-x$ and simplify.",
+              "math": "f(-x) = \\frac{(-x)\\left((-x)^2 - 16\\right)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that $f$ is odd",
+              "explanation": "Since $f(-x) = -f(x)$ for all $x \\in \\mathbb{R}$, the function is odd (equivalently, rotational symmetry of order $2$ about the origin).",
+              "math": "f \\text{ is odd.}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 odd.",
+            "R1 since $f(-x) = \\frac{(-x)((-x)^2 - 16)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)$ (or rotational symmetry of order $2$ about $(0,0)$). Do not award A1R0."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "context": "Now consider the general curve given by $y = \\frac{x(x^2 - A)}{x^2 + A}$, where $A$ is a positive constant and $x \\in \\mathbb{R}$.",
+          "prompt": "Given $f(x) = \\frac{x(x^2 - A)}{x^2 + A}$, prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the quotient rule",
+              "explanation": "Expand the numerator as $u = x^3 - Ax$ (so $u' = 3x^2 - A$) and let $v = x^2 + A$ (so $v' = 2x$). Use $\\left(\\frac{u}{v}\\right)' = \\frac{vu' - uv'}{v^2}$.",
+              "math": "f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Substitute $x = \\sqrt{A}$",
+              "explanation": "Note that $x^2 = A$ and $x^3 - Ax = x(x^2 - A) = 0$.",
+              "math": "f'(\\sqrt{A}) = \\frac{(A + A)(3A - A) - 2\\sqrt{A}(0)}{(A + A)^2} = \\frac{(2A)(2A)}{(2A)^2} = 1",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use quotient rule or product rule (M1 only if $A = 16$ or specific constant used).",
+            "A1A1 $f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}$ (A1 numerator, A1 denominator).",
+            "A1 $f'(\\sqrt{A}) = \\frac{(2A)(2A) - 0}{(2A)^2} = 1$, AG hence independent of $A$."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider $f(x) = \\frac{x(x^2 - A)}{x^2 + A}$, where $A > 0$.",
+          "prompt": "Show that $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Write $x$ with denominator $x^2 + A$ and combine the numerators.",
+              "math": "x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A} \\equiv \\frac{x^3 + Ax - 2Ax}{x^2 + A}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factorise the numerator",
+              "explanation": "Combine like terms and factor out $x$.",
+              "math": "\\equiv \\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "M1 $\\frac{x(x^2 + A) - 2Ax}{x^2 + A}$ (or valid polynomial long division attempt).",
+            "A1 $\\frac{x^3 - Ax}{x^2 + A}$ (or quotient $x$, remainder $-2Ax$), AG $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Determine",
+          "context": "For the curve $y = \\frac{x(x^2 - A)}{x^2 + A} = x - \\frac{2Ax}{x^2 + A}$ ($A > 0$):",
+          "prompt": "Hence, determine the equation of the oblique asymptote to the curve.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the limit as $x \\to \\pm\\infty$",
+              "explanation": "The degree of the denominator $x^2 + A$ exceeds the degree of the numerator $2Ax$, so the fractional term vanishes as $x \\to \\pm\\infty$.",
+              "math": "\\frac{2Ax}{x^2 + A} \\to 0 \\text{ as } x \\to \\pm\\infty \\implies y = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $y = x$ (must be given as an equation; award A0 for just '$x$')."
+          ]
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Write down",
+          "context": "For $f(x) = \\frac{x(x^2 - A)}{x^2 + A}$ ($A > 0$), $f'(\\sqrt{A}) = 1$ and the oblique asymptote is $y = x$ (gradient $1$).",
+          "prompt": "Write down the coordinates of a point on the curve where the oblique asymptote is parallel to the tangent to the curve at that point.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the tangent gradient to the asymptote gradient",
+              "explanation": "The oblique asymptote $y = x$ has gradient $1$. We already proved $f'(\\sqrt{A}) = 1$ (and by odd symmetry, $f'(-\\sqrt{A}) = 1$ too), and $f(\\pm\\sqrt{A}) = 0$.",
+              "math": "\\left(\\sqrt{A},\\; 0\\right) \\quad \\text{or} \\quad \\left(-\\sqrt{A},\\; 0\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $(\\sqrt{A}, 0)$ OR $(-\\sqrt{A}, 0)$."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "Now consider the differential equation $x^2 \\frac{\\mathrm{d}y}{\\mathrm{d}x} = x(x + y) - y^2$, where $x \\ne 0$, $y \\ne \\pm x$. Using the substitution $y = vx$, the differential equation can be written as $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$.",
+          "prompt": "Using partial fractions, show that $\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Decompose into partial fractions",
+              "explanation": "Factorise $1 - v^2 = (1 + v)(1 - v)$ and write as a sum of two simple fractions.",
+              "math": "\\frac{1}{1 - v^2} \\equiv \\frac{B}{1 + v} + \\frac{C}{1 - v} \\implies 1 \\equiv B(1 - v) + C(1 + v)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $B$ and $C$",
+              "explanation": "Substitute $v = -1$ to find $B$, and $v = 1$ to find $C$.",
+              "math": "v = -1: 1 = 2B \\implies B = \\frac{1}{2}; \\qquad v = 1: 1 = 2C \\implies C = \\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate term by term with moduli",
+              "explanation": "Mind the minus sign from the chain rule when integrating $\\frac{1}{1 - v}$!",
+              "math": "\\int \\left(\\frac{1/2}{1 + v} + \\frac{1/2}{1 - v}\\right)\\mathrm{d}v = \\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Combine using logarithm laws",
+              "explanation": "Since $A > 0$, $\\ln A = \\ln|A|$, so combine all three terms into a single logarithm.",
+              "math": "= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to write $\\frac{1}{1 - v^2} = \\frac{B}{1 + v} + \\frac{C}{1 - v}$ (no marks without partial fractions).",
+            "A1 $B = \\frac{1}{2}$ and $C = \\frac{1}{2}$.",
+            "(M1) attempt to integrate their partial fractions.",
+            "A1A1 $\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A$ (moduli required; or $+ c$ with $\\mathrm{e}^{2c} = A$).",
+            "AG $= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "context": "From $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$ (with $y = vx$, $x \\ne 0$, $y \\ne \\pm x$), we have $\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$, where $A > 0$.",
+          "prompt": "Hence, show that a solution to the original differential equation may be expressed in the form $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate variables and integrate",
+              "explanation": "Write $\\frac{\\mathrm{d}x}{x} = \\frac{\\mathrm{d}v}{1 - v^2}$ and integrate both sides using the result above.",
+              "math": "\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2} \\implies \\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply by $2$ and remove logarithms",
+              "explanation": "Use the power rule of logarithms $2\\ln|x| = \\ln|x|^2 = \\ln(x^2)$.",
+              "math": "\\ln(x^2) = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right| \\implies x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute back $v = \\frac{y}{x}$ and simplify",
+              "explanation": "Multiply numerator and denominator inside the modulus by $x$.",
+              "math": "x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| = \\left|\\frac{A(x + y)}{x - y}\\right|",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to separate variables and integrate.",
+            "A1 $\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$.",
+            "(M1) attempt to use power rule of logs: $\\ln|x|^2 = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ (or exponent $\\frac{1}{2}$).",
+            "A1 $x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|$ (or $|x| = \\left|\\frac{A(1 + v)}{1 - v}\\right|^{1/2}$).",
+            "A1 $x^2 = \\left|\\frac{A(1 + y/x)}{1 - y/x}\\right|$, AG $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$ (moduli required)."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "From $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$, now consider only the case where $\\frac{A(x + y)}{x - y} > 0$.",
+          "prompt": "Show that a solution to the original differential equation is $y = \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Drop the absolute value bars",
+              "explanation": "Since $\\frac{A(x + y)}{x - y} > 0$, $|\\cdot|$ leaves the expression unchanged.",
+              "math": "x^2 = \\frac{A(x + y)}{x - y}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Clear the denominator and expand",
+              "explanation": "Multiply both sides by $(x - y)$.",
+              "math": "x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay",
+              "markTag": "M1"
+            },
+            {
+              "label": "Isolate $y$ by factorising",
+              "explanation": "Group $y$ terms on one side and remaining terms on the other, then factor out $y$ and $x$.",
+              "math": "x^3 - Ax = x^2 y + Ay \\implies x(x^2 - A) = y(x^2 + A)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide by $x^2 + A$",
+              "explanation": "Since $A > 0$, $x^2 + A > 0$ for all $x \\in \\mathbb{R}$.",
+              "math": "y = \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $x^2 = \\frac{A(x + y)}{x - y}$.",
+            "M1 attempt to clear denominator: $x^3 - x^2 y = Ax + Ay$.",
+            "M1 attempt to isolate $y$: $x^3 - Ax = x^2 y + Ay$.",
+            "A1 $x(x^2 - A) = y(x^2 + A)$ (or $x^3 - Ax = y(x^2 + A)$; $y$ must be factored out), AG $y = \\frac{x(x^2 - A)}{x^2 + A}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q6",
+      "label": "Nov 2025 P3 TZ1 Q2 (Wolf Population Logistic & Gompertz Models)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "November 2025, Paper 3, TZ1, Q2",
+      "subtopics": [
+        "chain rule",
+        "logarithmic differentiation",
+        "separation of variables",
+        "logistic and Gompertz models",
+        "Euler's method"
+      ],
+      "context": "Historically, a population of wolves in an area had a stable size of $200$. After some years of disruption, the population was reduced to $40$ wolves. At this point, the area became a protected space and the population began to grow again.\n\nResearchers wish to model the size of the wolf population, $x$, as a function of $t$, where $t$ is the time, in years, since the area became protected.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "State",
+          "context": "Initially, the researchers consider using the logistic model $x = \\frac{L}{1 + C\\mathrm{e}^{-kt}}$, where $L, C, k \\in \\mathbb{R}^+$. They decide to let $L = 200$.",
+          "prompt": "State the assumption being made in assuming $L = 200$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Interpret the carrying capacity $L$",
+              "explanation": "As $t \\to \\infty$, $\\mathrm{e}^{-kt} \\to 0$ so $x \\to L$.",
+              "math": "\\text{The stable / long-term population (carrying capacity) remains } 200.",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 that the stable/long-term population will be the same as before the reduction (condone 'the maximum value / carrying capacity of the population will be $200$')."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "With $L = 200$, $x = \\frac{200}{1 + C\\mathrm{e}^{-kt}}$. At $t = 0$, the population of wolves is $40$.",
+          "prompt": "Find the value of $C$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 0$ and $x = 40$",
+              "explanation": "Since $\\mathrm{e}^0 = 1$, solve the resulting linear equation for $C$.",
+              "math": "40 = \\frac{200}{1 + C\\mathrm{e}^0} \\implies 40(1 + C) = 200 \\implies C = 4",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to substitute into logistic function: $40 = \\frac{200}{1 + C\\mathrm{e}^0}$.",
+            "A1 $C = 4$."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "context": "With $L = 200$ and $C = 4$, $x = \\frac{200}{1 + 4\\mathrm{e}^{-kt}}$. At $t = 5$, the population of wolves has increased to $70$.",
+          "prompt": "Find the value of $k$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 5$ and $x = 70$",
+              "explanation": "Isolate the exponential term, take natural logarithms, and divide by $-5$.",
+              "math": "70 = \\frac{200}{1 + 4\\mathrm{e}^{-5k}} \\implies 1 + 4\\mathrm{e}^{-5k} = \\frac{200}{70} \\implies \\mathrm{e}^{-5k} = \\frac{130}{280}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $k$",
+              "explanation": "Give exact form or 3 significant figures.",
+              "math": "k = -\\frac{1}{5}\\ln\\left(\\frac{130}{280}\\right) \\approx 0.153451\\ldots \\implies k = 0.153",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) correct substitution: $70 = \\frac{200}{1 + 4\\mathrm{e}^{-5k}}$.",
+            "A1 $k = 0.153$ $\\left(0.153451\\ldots,\\; -\\frac{1}{5}\\ln\\left(\\frac{130}{280}\\right)\\right)$."
+          ]
+        },
+        {
+          "part": "(a)(iv)",
+          "commandTerm": "Use",
+          "context": "Using the logistic model $x = \\frac{200}{1 + 4\\mathrm{e}^{-kt}}$ with $k = 0.153451\\ldots$:",
+          "prompt": "Use your model to predict the size of the wolf population in the area $10$ years after it became protected. Give your answer correct to the nearest whole number.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 10$",
+              "explanation": "Use the unrounded value of $k$ to avoid premature rounding error.",
+              "math": "x = \\frac{200}{1 + 4\\mathrm{e}^{-10 \\times 0.153451\\ldots}} = 107.397\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Round $107.397\\ldots$ to the nearest integer.",
+              "math": "x = 107 \\text{ wolves}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) correct substitution: $x = \\frac{200}{1 + 4\\mathrm{e}^{-10 \\times 0.153451\\ldots}} = 107.397\\ldots$.",
+            "A1 $x = 107$."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "context": "An alternative model is the Gompertz model, which satisfies the differential equation $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = ax\\ln\\left(\\frac{200}{x}\\right)$, where $a \\in \\mathbb{R}^+$.",
+          "prompt": "Write down the value of $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ when $x = 200$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = 200$",
+              "explanation": "Since $\\ln\\left(\\frac{200}{200}\\right) = \\ln 1 = 0$, the derivative equals zero.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = a(200)\\ln(1) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0$."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Interpret",
+          "prompt": "Interpret your answer to the value of $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ when $x = 200$ in context.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Interpret zero rate of change",
+              "explanation": "A zero rate of change means the wolf population is no longer increasing or decreasing.",
+              "math": "\\text{The wolf population is steady / stable (in equilibrium) at } 200.",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 the population is steady/stable (at $200$) OR this ($200$) is the equilibrium population (accept 'the rate of change of wolf population is zero'; do not accept '$200$ is the maximum')."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Show that",
+          "context": "Consider the function $f(x) = \\ln(\\ln 200 - \\ln x)$, where $0 < x < 200$.",
+          "prompt": "Show that $f'(x) = \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the chain rule to the nested logarithms",
+              "explanation": "Using $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln u) = \\frac{1}{u}\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ with $u = \\ln 200 - \\ln x$ (noting $\\ln 200$ is constant):",
+              "math": "f'(x) = \\frac{1}{\\ln 200 - \\ln x} \\times \\left(-\\frac{1}{x}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use the quotient law of logarithms",
+              "explanation": "Rewrite $\\ln 200 - \\ln x = \\ln\\left(\\frac{200}{x}\\right)$.",
+              "math": "f'(x) = \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 $\\frac{1}{\\ln 200 - \\ln x} \\times$ an attempt to differentiate $\\ln 200 - \\ln x$.",
+            "A1 $f'(x) = \\frac{1}{\\ln 200 - \\ln x} \\times \\left(-\\frac{1}{x}\\right)$ (or three-factor chain rule directly on $\\ln(\\ln(200/x))$).",
+            "AG $= \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}$."
+          ]
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "Show that",
+          "context": "Using $f(x) = \\ln(\\ln 200 - \\ln x)$ with $f'(x) = \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}$:",
+          "prompt": "Hence, use separation of variables to show that the general solution of $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = ax\\ln\\left(\\frac{200}{x}\\right)$, where $0 < x < 200$, can be written as $\\ln x = \\ln 200 - A\\mathrm{e}^{-at}$, where $A$ is an arbitrary positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate the variables",
+              "explanation": "Group $x$ terms on the left (inserting a minus sign on both sides to match $f'(x)$) and $t$ terms on the right.",
+              "math": "\\int \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}\\,\\mathrm{d}x = \\int -a\\,\\mathrm{d}t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate both sides",
+              "explanation": "Notice $\\ln 200 - \\ln x > 0$ because $0 < x < 200$, so no absolute value is needed inside the outer logarithm.",
+              "math": "\\ln(\\ln 200 - \\ln x) = -at + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Exponentiate and rearrange",
+              "explanation": "Let $A = \\mathrm{e}^c > 0$ and isolate $\\ln x$.",
+              "math": "\\ln 200 - \\ln x = \\mathrm{e}^{-at + c} = A\\mathrm{e}^{-at} \\implies \\ln x = \\ln 200 - A\\mathrm{e}^{-at}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "M1 attempt to separate variables.",
+            "A1 $\\int \\frac{-1}{x\\ln(200/x)}\\,\\mathrm{d}x = \\int -a\\,\\mathrm{d}t$ (or with $+$ signs on both sides).",
+            "A1A1 $\\ln(\\ln 200 - \\ln x) = -at (+ c)$ (A1 LHS, A1 RHS).",
+            "A1 $\\ln 200 - \\ln x = \\mathrm{e}^{-at + c}$ or $A\\mathrm{e}^{-at}$ ($A = \\mathrm{e}^c$).",
+            "AG $\\ln x = \\ln 200 - A\\mathrm{e}^{-at}$."
+          ]
+        },
+        {
+          "part": "(b)(v)",
+          "commandTerm": "Find",
+          "context": "For the Gompertz model $\\ln x = \\ln 200 - A\\mathrm{e}^{-at}$, at $t = 0$ the wolf population is $40$.",
+          "prompt": "Use the size of the wolf population at $t = 0$ to find the value of $A$. Give your answer in the form $A = \\ln p$, where $p \\in \\mathbb{Z}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 0$ and $x = 40$",
+              "explanation": "Rearrange for $A$ and use the quotient rule of logarithms.",
+              "math": "\\ln 40 = \\ln 200 - A\\mathrm{e}^0 \\implies A = \\ln 200 - \\ln 40 = \\ln\\left(\\frac{200}{40}\\right) = \\ln 5",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) correct substitution $\\ln 40 = \\ln 200 - A\\mathrm{e}^0$.",
+            "A1 $A = \\ln 5$ ($p = 5$; award A1A0 for unsupported $1.61$)."
+          ]
+        },
+        {
+          "part": "(b)(vi)",
+          "commandTerm": "Show that",
+          "context": "With $A = \\ln 5$, $\\ln x = \\ln 200 - (\\ln 5)\\mathrm{e}^{-at}$. At $t = 5$, the population is $x = 70$.",
+          "prompt": "Use the size of the wolf population at $t = 5$ to show that $a = 0.0855$, correct to three significant figures.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 5$ and $x = 70$",
+              "explanation": "Isolate $\\mathrm{e}^{-5a}$ and take natural logarithms.",
+              "math": "\\ln 70 = \\ln 200 - (\\ln 5)\\mathrm{e}^{-5a} \\implies \\mathrm{e}^{-5a} = \\frac{\\ln(200/70)}{\\ln 5}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $a$ to at least 4 significant figures before rounding",
+              "explanation": "Show the unrounded value or exact expression before rounding to 3 s.f.",
+              "math": "a = \\frac{1}{5}\\ln\\left(\\frac{\\ln 5}{\\ln(200/70)}\\right) = 0.0854528\\ldots \\approx 0.0855",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "A1 correct substitution $\\ln 70 = \\ln 200 - \\ln 5 \\times \\mathrm{e}^{-5a}$.",
+            "A1 $a = 0.0854528\\ldots$ (or exact $0.2\\ln\\left(\\frac{\\ln 5}{\\ln(200/70)}\\right)$).",
+            "AG $a = 0.0855$ to $3$ significant figures."
+          ]
+        },
+        {
+          "part": "(b)(vii)",
+          "commandTerm": "Use",
+          "context": "For the Gompertz model $\\ln x = \\ln 200 - (\\ln 5)\\mathrm{e}^{-at}$ with $a = 0.0854528\\ldots$ (or $0.0855$):",
+          "prompt": "Use the Gompertz model to predict the size of the wolf population at $t = 10$. Give your answer correct to the nearest whole number.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $t = 10$",
+              "explanation": "Compute $\\ln x$, then exponentiate to find $x$.",
+              "math": "\\ln x = \\ln 200 - (\\ln 5)\\mathrm{e}^{-10 \\times 0.0854528\\ldots} \\implies x = 100.839\\ldots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Using $3$ s.f. $a = 0.0855$ gives $100.871\\ldots$, which also rounds to $101$.",
+              "math": "x = 101 \\text{ wolves}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) correct substitution $\\ln x = \\ln 200 - \\ln 5 \\times \\mathrm{e}^{-10 \\times 0.0854528\\ldots}$.",
+            "(A1) $100.839\\ldots$ (accept $100.871\\ldots$ from $a = 0.0855$).",
+            "A1 $101$ to the nearest whole number."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Comment",
+          "context": "The logistic model predicted $107$ wolves and the Gompertz model predicted $101$ wolves at $t = 10$. After $10$ years, the actual wolf population is measured and found to be $85$.",
+          "prompt": "Comment on the predictions made by the two models.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare both predictions to the true value $85$",
+              "explanation": "Both $107$ and $101$ are greater than $85$, and $101$ is closer to $85$.",
+              "math": "\\text{Both are overestimates; the Gompertz model } (101) \\text{ is closer to } 85.",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 both are overestimates OR the Gompertz model is closer to the true value."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Use",
+          "context": "Researchers find that about $3\\%$ of the wolf population emigrate each year. They adapt the Gompertz model to:\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0.0855x\\ln\\left(\\frac{200}{x}\\right) - 0.03x$$",
+          "prompt": "Use Euler's method, with a step size of $0.5$ years and an initial value of $x_0 = 70$ when $t = 5$, to find an estimate for the size of the wolf population when $t = 10$. Give your answer correct to the nearest whole number.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the Euler recurrence formula",
+              "explanation": "From the IB Data Booklet, $x_{n+1} = x_n + h \\cdot f(t_n, x_n)$ with $h = 0.5$, $t_0 = 5$, and $x_0 = 70$. Reaching $t = 10$ requires $10$ steps.",
+              "math": "x_{n+1} = x_n + 0.5\\left(0.0855x_n \\ln\\left(\\frac{200}{x_n}\\right) - 0.03x_n\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Iterate $10$ steps to $t = 10$",
+              "explanation": "Evaluate sequentially: $x_1(5.5) = 72.092$, $x_2(6.0) = 74.155$, $x_3(6.5) = 76.188$, $x_4(7.0) = 78.188$, $x_5(7.5) = 80.155$, $x_6(8.0) = 82.086$, $x_7(8.5) = 83.980$, $x_8(9.0) = 85.835$, $x_9(9.5) = 87.652$.",
+              "math": "x_{10}(t = 10) = 89.42803\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Round $89.42803\\ldots$ to the nearest integer.",
+              "math": "\\approx 89 \\text{ wolves}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to use Euler's method.",
+            "(A1) $x_{n+1} = x_n + 0.5\\left(0.0855x_n \\ln\\left(\\frac{200}{x_n}\\right) - 0.03x_n\\right)$.",
+            "(A1) evidence of correct use of Euler's method (any correct value of $x_{n+1}$ for $n = 2, 3, \\ldots$).",
+            "A1 after $10$ years the population will be $89$ wolves ($89.42803\\ldots$)."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Comment",
+          "context": "The adapted Gompertz model predicts $89$ wolves at $t = 10$, compared with $107$ (logistic), $101$ (original Gompertz), and $85$ (actual).",
+          "prompt": "Comment on your answer.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare with the actual count and earlier models",
+              "explanation": "While $89$ is still a slight overestimate of $85$, it is much closer and more realistic than either $101$ or $107$.",
+              "math": "\\text{Much closer to } 85 \\text{ (more accurate/realistic), though still a slight overestimate.}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 correctly compare their result to the actual number of wolves ($85$) or to the other models or both (e.g., it is more accurate / realistic than the other models)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q7",
+      "label": "Nov 2025 P3 TZ3 Q1 (Nested Sine Functions & Chain Rule Induction)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 26,
+      "source": "November 2025, Paper 3, TZ3, Q1",
+      "subtopics": [
+        "chain rule",
+        "nested trigonometric functions",
+        "mathematical induction",
+        "l'Hôpital's rule",
+        "curve sketching"
+      ],
+      "context": "Suppose $S_n(x)$ denotes the function $\\sin x$ composed within itself $n - 1$ times, defined for $n \\ge 1$, $n \\in \\mathbb{Z}^+$, where $0 \\le x \\le 2\\pi$.\n\nFor example, $S_1(x) = \\sin x$ and $S_2(x) = \\sin(\\sin x)$, where $0 \\le x \\le 2\\pi$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "On the same axes, sketch and label the graphs of $y = S_1(x)$ and $y = S_2(x)$. On your sketch, show the values of the intercepts with the axes.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 6.5,
+            "xStep": 1.57,
+            "yMin": -1.2,
+            "yMax": 1.2,
+            "yStep": 0.5
+          },
+          "steps": [
+            {
+              "label": "Sketch $y = S_1(x) = \\sin x$ on $[0, 2\\pi]$",
+              "explanation": "Starts at $(0,0)$, max $( \\frac{\\pi}{2}, 1)$, zero $(\\pi, 0)$, min $(\\frac{3\\pi}{2}, -1)$, ends at $(2\\pi, 0)$.",
+              "math": "x\\text{-intercepts: } 0,\\; \\pi,\\; 2\\pi",
+              "markTag": "A1A1A1"
+            },
+            {
+              "label": "Overlay and label $y = S_2(x) = \\sin(\\sin x)$",
+              "explanation": "Same $x$-intercepts $0, \\pi, 2\\pi$, smaller maximum $\\sin(1) \\approx 0.841$ at $x = \\frac{\\pi}{2}$, and larger minimum $-\\sin(1) \\approx -0.841$ at $x = \\frac{3\\pi}{2}$. Label both curves clearly.",
+              "math": "S_2\\left(\\frac{\\pi}{2}\\right) = \\sin(1) \\approx 0.841, \\qquad S_2\\left(\\frac{3\\pi}{2}\\right) = -\\sin(1) \\approx -0.841",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-6-differentiation-rules/q7-a-sketch.svg",
+                  "alt": "Graphs of y = sin(x) and y = sin(sin(x)) on [0, 2pi]",
+                  "caption": "Answer sketch of $y = S_1(x) = \\sin x$ and $y = S_2(x) = \\sin(\\sin x)$ for $0 \\le x \\le 2\\pi$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 correct shape $y = \\sin x$.",
+            "A1 correct domain $0 \\le x \\le 2\\pi$.",
+            "A1 intercepts on $x$-axis at $0$, $\\pi$, $2\\pi$.",
+            "A1 correct shape $y = \\sin(\\sin x)$ with smaller max and larger min than $y = \\sin x$ and same $x$-intercepts. Max A1A1A1A0 if unlabelled or on separate axes."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_1(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Maximum of $\\sin x$ on $[0, 2\\pi]$",
+              "explanation": "Occurs at $x = \\frac{\\pi}{2}$.",
+              "math": "\\max S_1(x) = \\sin\\left(\\frac{\\pi}{2}\\right) = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $1$."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_2(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $S_2\\left(\\frac{\\pi}{2}\\right)$",
+              "explanation": "Since $\\sin u$ is strictly increasing on $[0, 1] \\subset [0, \\frac{\\pi}{2}]$, the maximum occurs when the inner $\\sin x = 1$.",
+              "math": "\\max S_2(x) = \\sin(1) = 0.841470\\ldots \\approx 0.841",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0.841$ ($0.841470\\ldots$)."
+          ]
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_3(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $S_3\\left(\\frac{\\pi}{2}\\right)$",
+              "explanation": "Apply $\\sin$ once more to $0.841470\\ldots$ (in radians).",
+              "math": "\\max S_3(x) = \\sin(\\sin(1)) = 0.745624\\ldots \\approx 0.746",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0.746$ ($0.745624\\ldots$)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the least value of $n$ for which the maximum value of $S_n(x)$ is less than $0.6$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Iterate $S_n\\left(\\frac{\\pi}{2}\\right) = \\sin\\left(S_{n-1}\\left(\\frac{\\pi}{2}\\right)\\right)$",
+              "explanation": "Using GDC recursion (in radian mode) starting from $S_3(\\frac{\\pi}{2}) \\approx 0.7456$:",
+              "math": "S_4\\left(\\frac{\\pi}{2}\\right) = 0.678430\\ldots, \\quad S_5\\left(\\frac{\\pi}{2}\\right) = 0.627571\\ldots, \\quad S_6\\left(\\frac{\\pi}{2}\\right) = 0.587180\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify the first term below $0.6$",
+              "explanation": "$S_5(\\frac{\\pi}{2}) > 0.6$ while $S_6(\\frac{\\pi}{2}) < 0.6$.",
+              "math": "n = 6",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "(M1) use of GDC (e.g. tables) to vary $n$: $S_4(\\pi/2) = 0.678430\\ldots$, $S_5(\\pi/2) = 0.627571\\ldots$, $S_6(\\pi/2) = 0.587180\\ldots$.",
+            "A2 $n = 6$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Consider the graph of $y = S_2(x) = \\sin(\\sin x)$ for $0 \\le x \\le 2\\pi$.",
+          "prompt": "By considering the equation $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, show that there are exactly two points of zero gradient, one at $x = \\frac{\\pi}{2}$ and one at $x = \\frac{3\\pi}{2}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate $y = \\sin(\\sin x)$ using the chain rule",
+              "explanation": "From the IB Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin u) = \\cos u \\cdot \\frac{\\mathrm{d}u}{\\mathrm{d}x}$. With $u = \\sin x$, $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\cos x$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos(\\sin x)\\cos x = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the first factor $\\cos x = 0$",
+              "explanation": "Find all solutions on $0 \\le x \\le 2\\pi$.",
+              "math": "\\cos x = 0 \\implies x = \\frac{\\pi}{2} \\text{ or } x = \\frac{3\\pi}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Examine the second factor $\\cos(\\sin x) = 0$",
+              "explanation": "Since $-1 \\le \\sin x \\le 1$ and $\\frac{\\pi}{2} \\approx 1.571 > 1$, the argument of the outer cosine never reaches $\\pm\\frac{\\pi}{2}$.",
+              "math": "\\cos(\\sin x) = 0 \\implies \\sin x = \\pm\\frac{\\pi}{2} \\quad (\\text{no real solutions since } |\\sin x| \\le 1)",
+              "markTag": "M1R1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1)A1 attempt to use chain rule giving $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos(\\sin x)\\cos x$.",
+            "M1A1 considers $\\cos x = 0$ giving $x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$.",
+            "M1R1 considers $\\cos(\\sin x) = 0 \\implies \\sin x = \\pm\\frac{\\pi}{2} \\implies$ no other solution for $x$ (since $|\\sin x| \\le 1 < \\frac{\\pi}{2}$).",
+            "AG hence exactly two points of zero gradient at $x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$."
+          ]
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "The derivative $S_n'(x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}(S_n(x))$ can be expressed as a product of cosine functions:\n$$S_n'(x) = \\cos(S_{n-1}(x))\\cos(S_{n-2}(x)) \\cdots \\cos(S_1(x))\\cos x$$",
+          "prompt": "Hence, show that $S_3'(x) = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 3$ into the product formula",
+              "explanation": "Replace $S_2(x) = \\sin(\\sin x)$ and $S_1(x) = \\sin x$.",
+              "math": "S_3'(x) = \\cos(S_2(x))\\cos(S_1(x))\\cos x = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $S_3'(x) = \\cos(S_2(x))\\cos(S_1(x))\\cos x$, AG $S_3'(x) = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Prove",
+          "context": "Prove the derivative formula for all $n \\in \\mathbb{Z}^+$:\n$$S_n'(x) = \\cos(S_{n-1}(x))\\cos(S_{n-2}(x)) \\cdots \\cos(S_1(x))\\cos x$$",
+          "prompt": "Use mathematical induction to prove that for all $n \\in \\mathbb{Z}^+$, $S_n'(x) = \\cos(S_{n-1}(x))\\cos(S_{n-2}(x)) \\cdots \\cos(S_1(x))\\cos x$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Verify directly that LHS $=$ RHS when $n = 1$ (where the product contains only the single factor $\\cos x$).",
+              "math": "\\text{LHS} = \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x = \\text{RHS}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Clearly assume the statement is true for some positive integer $k$.",
+              "math": "S_k'(x) = \\cos(S_{k-1}(x))\\cos(S_{k-2}(x)) \\cdots \\cos(S_1(x))\\cos x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step ($n = k + 1$)",
+              "explanation": "Use the recursive definition $S_{k+1}(x) = \\sin(S_k(x))$, differentiate with the chain rule, and substitute the inductive hypothesis.",
+              "math": "S_{k+1}'(x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(\\sin(S_k(x))\\bigr) = \\cos(S_k(x)) \\cdot S_k'(x) = \\cos(S_k(x))\\cos(S_{k-1}(x)) \\cdots \\cos(S_1(x))\\cos x",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "State the complete principle of mathematical induction conclusion.",
+              "math": "\\text{True for } n = 1,\\text{ and } n = k \\implies n = k + 1;\\text{ hence true for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 base case $n = 1$: $\\text{LHS} = \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x = \\text{RHS}$.",
+            "M1 clearly assumes true for some $k$ (M0 for 'let $n = k$').",
+            "M1 recognises $S_{k+1}(x) = \\sin(S_k(x))$ (or $S_k(\\sin x)$).",
+            "A1 applies chain rule: $\\cos(S_k(x))\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x))$.",
+            "A1 substitutes inductive assumption to get $\\cos(S_k(x))\\cos(S_{k-1}(x)) \\cdots \\cos x$.",
+            "R1 concluding statement (only awarded if at least 3 of previous 5 marks awarded)."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "We have $S_n(0) = 0$ and $S_n'(x) = \\cos(S_{n-1}(x))\\cos(S_{n-2}(x)) \\cdots \\cos(S_1(x))\\cos x$.",
+          "prompt": "Use l'Hôpital's rule to show that $\\lim_{x \\to 0} \\frac{S_n(x)}{x} = 1$, for $n \\in \\mathbb{Z}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Check the indeterminate form and apply l'Hôpital's rule",
+              "explanation": "Since $S_n(0) = 0$, the limit has the indeterminate form $\\frac{0}{0}$. Differentiate numerator and denominator separately with respect to $x$, keeping the $\\lim_{x \\to 0}$ operator.",
+              "math": "\\lim_{x \\to 0} \\frac{S_n(x)}{x} = \\lim_{x \\to 0} \\frac{\\cos(S_{n-1}(x))\\cos(S_{n-2}(x)) \\cdots \\cos(S_1(x))\\cos x}{1}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the limit at $x = 0$",
+              "explanation": "Since $S_j(0) = 0$ for every $j \\ge 1$, every cosine factor evaluates to $\\cos(0) = 1$.",
+              "math": "= \\frac{\\cos(0)\\cos(0)\\cdots\\cos(0)\\cos(0)}{1} = 1",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to differentiate numerator and denominator.",
+            "A1 $\\lim_{x \\to 0} \\frac{\\cos(S_{n-1}(x))\\cos(S_{n-2}(x)) \\cdots \\cos(S_1(x))\\cos x}{1}$.",
+            "A1 $\\frac{\\cos(0)\\cos(0) \\cdots \\cos(0)\\cos(0)}{1}$, AG $= 1$ (max (M1)A1A0 if limit notation omitted)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q8",
+      "label": "May 2026 P2 TZA Q12 (Rational Function Limits, Asymptotes & Zero Gradient)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2026, Paper 2, TZA, Q12",
+      "subtopics": [
+        "quotient rule",
+        "rational functions",
+        "limits",
+        "oblique asymptote",
+        "modulus transformation"
+      ],
+      "context": "The function $f$ is defined as $f(x) = \\frac{x^2 + ax + b}{x + 1}$, where $x \\ne -1$ and $a, b \\in \\mathbb{Z}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "First consider the case where $\\lim_{x \\to -1} f(x)$ is finite.",
+          "prompt": "Show that $b = a - 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the numerator equal to zero at $x = -1$",
+              "explanation": "As $x \\to -1$, the denominator $x + 1 \\to 0$. For the limit to be finite, $(x + 1)$ must be a factor of the numerator $x^2 + ax + b$ (so the limit has the form $\\frac{0}{0}$).",
+              "math": "(-1)^2 + a(-1) + b = 0 \\implies 1 - a + b = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rearrange for $b$",
+              "explanation": "Isolate $b$ to obtain the required relation.",
+              "math": "b = a - 1",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 recognising numerator vanishes at $x = -1$; A1 $1 - a + b = 0 \\implies b = a - 1$ (split of printed [4] for (a)(i)+(a)(ii))."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "Using $b = a - 1$, $f(x) = \\frac{x^2 + ax + (a - 1)}{x + 1}$ for $x \\ne -1$.",
+          "prompt": "Find $\\lim_{x \\to -1} f(x)$ in terms of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Factorise the numerator and cancel $(x + 1)$",
+              "explanation": "Group terms or factorise directly: $x^2 + ax + a - 1 = (x + 1)(x + a - 1)$.",
+              "math": "\\lim_{x \\to -1} \\frac{(x + 1)(x + a - 1)}{x + 1} = \\lim_{x \\to -1} (x + a - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "Substitute $x = -1$ (equivalently apply l'Hôpital's rule: $\\lim_{x \\to -1} \\frac{2x + a}{1} = a - 2$).",
+              "math": "\\lim_{x \\to -1} f(x) = -1 + a - 1 = a - 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 factoring numerator (or l'Hôpital's rule); A1 $a - 2$ (split of printed [4] for (a)(i)+(a)(ii))."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where the graph of $f(x) = \\frac{x^2 + ax + b}{x + 1}$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "prompt": "Write down the equation of the vertical asymptote.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "Since $f$ has a vertical asymptote, it occurs where the denominator vanishes (and the numerator is non-zero).",
+              "math": "x + 1 = 0 \\implies x = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $x = -1$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "The graph of $f(x) = \\frac{x^2 + ax + b}{x + 1}$ has a vertical asymptote and oblique asymptote $y = x - 4$.",
+          "prompt": "Show that $a = -3$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Perform polynomial division",
+              "explanation": "Divide $x^2 + ax + b$ by $x + 1$ to separate the linear quotient (oblique asymptote) from the proper fraction remainder.",
+              "math": "\\frac{x^2 + ax + b}{x + 1} = x + (a - 1) + \\frac{b - a + 1}{x + 1}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Match the oblique asymptote $y = x - 4$",
+              "explanation": "As $x \\to \\pm\\infty$, $\\frac{b - a + 1}{x + 1} \\to 0$, so the oblique asymptote is $y = x + (a - 1)$.",
+              "math": "a - 1 = -4 \\implies a = -3",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1A1 polynomial division (or writing $x^2 + ax + b = (x + 1)(x - 4) + r$); A1 $a - 1 = -4 \\implies a = -3$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "With $a = -3$, $f(x) = \\frac{x^2 - 3x + b}{x + 1}$, where $x \\ne -1$, $b \\in \\mathbb{Z}$. The graph has a vertical asymptote at $x = -1$ and at least one point of zero gradient.",
+          "prompt": "Show that $b \\ge -3$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate $f(x)$ using the quotient rule",
+              "explanation": "From the IB Data Booklet, $\\left(\\frac{u}{v}\\right)' = \\frac{vu' - uv'}{v^2}$ with $u = x^2 - 3x + b$, $v = x + 1$.",
+              "math": "f'(x) = \\frac{(x + 1)(2x - 3) - (x^2 - 3x + b)(1)}{(x + 1)^2} = \\frac{x^2 + 2x - 3 - b}{(x + 1)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set $f'(x) = 0$ and apply the discriminant condition",
+              "explanation": "At least one real point of zero gradient requires $x^2 + 2x - (3 + b) = 0$ to have at least one real root ($\\Delta \\ge 0$).",
+              "math": "\\Delta = 2^2 - 4(1)(-3 - b) = 4 + 12 + 4b = 4(b + 4) \\ge 0 \\implies b \\ge -4",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Exclude $b = -4$ using the vertical asymptote condition",
+              "explanation": "If $b = -4$, then $b = a - 1$, so the numerator factors as $(x + 1)(x - 4)$ and the discontinuity at $x = -1$ is a removable hole (not a vertical asymptote). Also, in $f'(x) = 1 - \\frac{b + 4}{(x + 1)^2} = 0$, $(x + 1)^2 = b + 4 > 0$ since $x \\ne -1$.",
+              "math": "b \\ne -4 \\implies b > -4; \\quad \\text{since } b \\in \\mathbb{Z},\\; b \\ge -3",
+              "markTag": "R1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1A1 quotient rule giving $f'(x) = \\frac{x^2 + 2x - 3 - b}{(x + 1)^2}$ (or $1 - \\frac{b + 4}{(x + 1)^2}$); M1A1 discriminant $\\Delta = 4(b + 4) \\ge 0 \\implies b \\ge -4$; R1 excludes $b = -4$ (no vertical asymptote / hole); A1 since $b \\in \\mathbb{Z}$, $b \\ge -3$."
+          ],
+          "examinerNotes": "Watch the subtle trap! The discriminant alone gives $b \\ge -4$, but $b = -4$ gives $f(x) = x - 4$ ($x \\ne -1$), which has no vertical asymptote (and no turning points). Because $b$ is an integer, $b > -4 \\implies b \\ge -3$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Sketch",
+          "context": "In the case where $a = -3$ and $b = 1$, $f(x) = \\frac{x^2 - 3x + 1}{x + 1} = x - 4 + \\frac{5}{x + 1}$ ($x \\ne -1$).",
+          "prompt": "Sketch the graph of $y = f(|x|)$, showing any asymptotes with their equations, the value of the intercept with the $y$-axis, and the coordinates of any local maximum or minimum points.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -8,
+            "xMax": 8,
+            "xStep": 2,
+            "yMin": -6,
+            "yMax": 5,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Determine asymptotes and $y$-intercept",
+              "explanation": "Keep the branch of $y = f(x)$ for $x \\ge 0$ (which has no vertical asymptote, since $x = -1 < 0$) and reflect it symmetrically across the $y$-axis.",
+              "math": "\\text{Oblique asymptotes: } y = x - 4 \\; (x > 0),\\; y = -x - 4 \\; (x < 0); \\qquad y\\text{-intercept: } (0, 1)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find all local extrema",
+              "explanation": "For $x > 0$, $f'(x) = 1 - \\frac{5}{(x + 1)^2} = 0 \\implies x = -1 + \\sqrt{5} \\approx 1.24$, $y = -5 + 2\\sqrt{5} \\approx -0.528$. By even symmetry, $(-1.24, -0.528)$ is also a local minimum. Since $f'(0^+) = -4 < 0$, the cusp at $(0, 1)$ is a local maximum.",
+              "math": "\\text{Local max: } (0, 1); \\qquad \\text{Local mins: } (\\pm 1.24,\\; -0.528)",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-6-differentiation-rules/q8-e-i-sketch.svg",
+                  "alt": "Sketch of y = f(|x|) with oblique asymptotes y = x - 4 and y = -x - 4",
+                  "caption": "Answer sketch of $y = f(|x|)$ showing oblique asymptotes, $y$-intercept $(0, 1)$ (local max), and local minima $(\\pm 1.24, -0.528)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Even-symmetric curve with NO vertical asymptote, oblique asymptotes $y = x - 4$ and $y = -x - 4$, $y$-intercept / local max at $(0, 1)$, and local minima at $(\\pm 1.24, -0.528)$ (exact $(\\pm(-1+\\sqrt{5}), -5+2\\sqrt{5})$) (split of printed [7] for (e)(i)+(e)(ii))."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Solve",
+          "context": "With $a = -3$ and $b = 1$, $f(x) = x - 4 + \\frac{5}{x + 1}$ ($x \\ne -1$).",
+          "prompt": "Solve $f(|x|) < f(x)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Restrict to $x < 0$",
+              "explanation": "For $x \\ge 0$, $f(|x|) = f(x)$, so the strict inequality cannot hold. For $x < 0$ ($x \\ne -1$), $|x| = -x$, so we solve $f(-x) < f(x)$.",
+              "math": "\\left(-x - 4 + \\frac{5}{1 - x}\\right) - \\left(x - 4 + \\frac{5}{1 + x}\\right) < 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify algebraically",
+              "explanation": "Combine the fractions over $(1 - x)(1 + x) = 1 - x^2$ and factor out $2x$.",
+              "math": "-2x + \\frac{10x}{1 - x^2} = \\frac{2x(4 + x^2)}{1 - x^2} < 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Analyse the signs for $x < 0$",
+              "explanation": "Since $x < 0$, $2x < 0$, and $4 + x^2 > 0$, the fraction is negative iff the denominator $1 - x^2 > 0$ (i.e. $-1 < x < 1$). Intersect with $x < 0$.",
+              "math": "-1 < x < 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 considering $x < 0$ and setting $f(-x) < f(x)$ (or GDC graph comparison); A1 $\\frac{2x(4 + x^2)}{1 - x^2} < 0$; A1 $-1 < x < 0$ (split of printed [7] for (e)(i)+(e)(ii))."
+          ],
+          "examinerNotes": "Always check the open endpoints: at $x = -1$, $f(x)$ has a vertical asymptote (undefined), and at $x = 0$, $f(|0|) = f(0)$ (fails strict inequality)."
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-q9",
+      "label": "May 2026 P3 TZA Q2 (Polar Curves in the Complex Plane & Cardioid Gradient)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 25,
+      "source": "May 2026, Paper 3, TZA, Q2",
+      "subtopics": [
+        "parametric differentiation",
+        "implicit differentiation",
+        "polar curves",
+        "Argand diagram",
+        "horizontal tangents"
+      ],
+      "context": "A complex number $z$ can be represented by a point in the complex plane whose position is determined by the modulus, $r$, and the argument, $\\theta$, of $z$. The set of points satisfying a given relationship between $r$ and $\\theta$ forms a curve in the complex plane.\n\nConsider a family of curves defined by $r = a + b\\sin\\theta$, where $a$ and $b$ are real constants.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "First consider the case where $a = 4$ and $b = 0$, so that $r = 4$ (the set of complex numbers with modulus $4$).",
+          "prompt": "Find all possible values of $z$ such that $z$ is purely real.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Real numbers with $|z| = 4$",
+              "explanation": "On the real axis, $\\text{Im}(z) = 0$, so $|z| = 4$ gives two points.",
+              "math": "z = 4 \\text{ or } z = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = \\pm 4$."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "Suppose that $z$ is a complex number such that $r = 4$.",
+          "prompt": "Find all possible values of $z$ such that $z$ is purely imaginary.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Imaginary numbers with $|z| = 4$",
+              "explanation": "On the imaginary axis, $\\text{Re}(z) = 0$, so $|z| = 4$ gives two points.",
+              "math": "z = 4\\mathrm{i} \\text{ or } z = -4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = \\pm 4\\mathrm{i}$."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "context": "Suppose that $z$ is a complex number such that $r = 4$.",
+          "prompt": "Find all possible values of $z$ such that the argument of $z$ is $\\frac{\\pi}{4}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert modulus-argument form to Cartesian form",
+              "explanation": "Use $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$ with $r = 4$ and $\\theta = \\frac{\\pi}{4}$.",
+              "math": "z = 4\\left(\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\mathrm{i}\\right) = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}$ (or $4\\mathrm{e}^{\\mathrm{i}\\pi/4}$)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "context": "Consider the curve defined by $r = 4$.",
+          "prompt": "Sketch the curve defined by $r = 4$ on an Argand diagram, showing clearly the values of the intercepts with the real and imaginary axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 2,
+            "yMin": -5,
+            "yMax": 5,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Draw a circle centred at the origin with radius $4$",
+              "explanation": "Mark the intercepts $4$ and $-4$ on the real axis and $4\\mathrm{i}$ and $-4\\mathrm{i}$ (or $4, -4$) on the imaginary axis.",
+              "math": "|z| = 4 \\implies x^2 + y^2 = 16",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-6-differentiation-rules/q9-b-sketch.svg",
+                  "alt": "Argand diagram of the circle r = 4",
+                  "caption": "Answer sketch of $r = 4$ on an Argand diagram with intercepts $\\pm 4$ and $\\pm 4\\mathrm{i}$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 circle centred at origin; A1 intercepts clearly labelled at $4, -4, 4\\mathrm{i}, -4\\mathrm{i}$ (or $4, -4$ on Im axis)."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where $a = 0$ and $b = 4$, so that $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$.",
+          "prompt": "Write down the greatest possible value of $r$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Maximum of $4\\sin\\theta$",
+              "explanation": "The maximum value of $\\sin\\theta$ on $[0, \\pi]$ is $1$.",
+              "math": "r_{\\max} = 4(1) = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $r = 4$."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "context": "For $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$, the greatest value of $r$ is $4$.",
+          "prompt": "For this value of $r$, find $z$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the corresponding angle $\\theta$",
+              "explanation": "On $0 \\le \\theta \\le \\pi$, $\\sin\\theta = 1$ uniquely at $\\theta = \\frac{\\pi}{2}$.",
+              "math": "4\\sin\\theta = 4 \\implies \\theta = \\frac{\\pi}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Convert to Cartesian form",
+              "explanation": "Evaluate $z = 4(\\cos\\frac{\\pi}{2} + \\mathrm{i}\\sin\\frac{\\pi}{2})$.",
+              "math": "z = 4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 finding $\\theta = \\frac{\\pi}{2}$; A1 $z = 4\\mathrm{i}$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "For $r = 4\\sin\\theta$, $0 \\le \\theta \\le \\pi$, let $x = \\text{Re}(z)$ and $y = \\text{Im}(z)$.",
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the points on the curve defined by $r = 4\\sin\\theta$ lie on the curve $x^2 + (y - 2)^2 = 4$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Multiply $r = 4\\sin\\theta$ by $r$ (or compute $x^2 + y^2$)",
+              "explanation": "Note that $x^2 + y^2 = r^2\\cos^2\\theta + r^2\\sin^2\\theta = r^2$.",
+              "math": "x^2 + y^2 = r^2 = 4(r\\sin\\theta) = 4y",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Complete the square in $y$",
+              "explanation": "Bring $4y$ to the left and add $4$ to both sides.",
+              "math": "x^2 + y^2 - 4y = 0 \\implies x^2 + (y - 2)^2 = 4",
+              "markTag": "M1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1A1 using $x^2 + y^2 = r^2$ and $r\\sin\\theta = y$ to get $x^2 + y^2 = 4y$; M1 completing the square; A1AG $x^2 + (y - 2)^2 = 4$."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the curve $x^2 + (y - 2)^2 = 4$.",
+          "prompt": "Find an expression for $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $x$ and $y$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate implicitly with respect to $x$",
+              "explanation": "Apply the chain rule to $(y - 2)^2$ to get $2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Divide through by $2(y - 2)$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2} \\quad (y \\ne 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 implicit differentiation attempt; A1 $2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$; A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2}$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "context": "For $x^2 + (y - 2)^2 = 4$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2}$.",
+          "prompt": "Hence or otherwise, find the values of $x$ for which the gradient of the curve is undefined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "The gradient is undefined (vertical tangent) when $y - 2 = 0$, i.e. $y = 2$.",
+              "math": "y = 2 \\implies x^2 + (2 - 2)^2 = 4 \\implies x^2 = 4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $x$",
+              "explanation": "Both points $(2, 2)$ and $(-2, 2)$ lie on the circle.",
+              "math": "x = 2 \\text{ or } x = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 setting $y = 2$ and substituting into circle equation; A1 $x = \\pm 2$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Sketch",
+          "context": "The curve defined by $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$, is the circle $x^2 + (y - 2)^2 = 4$.",
+          "prompt": "Sketch this curve on an Argand diagram, showing clearly the values of any intercepts with the real and imaginary axes.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "xMin": -3,
+            "xMax": 3,
+            "xStep": 1,
+            "yMin": -0.5,
+            "yMax": 4.5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Draw circle centred at $2\\mathrm{i}$ with radius $2$",
+              "explanation": "The circle is tangent to the real axis at the origin $0$ and crosses the imaginary axis at $0$ and $4\\mathrm{i}$.",
+              "math": "\\text{Centre } (0, 2),\\; r = 2; \\qquad \\text{intercepts: } 0,\\; 4\\mathrm{i}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-5-6-differentiation-rules/q9-f-sketch.svg",
+                  "alt": "Argand diagram of the circle r = 4 sin(theta)",
+                  "caption": "Answer sketch of $r = 4\\sin\\theta$ ($0 \\le \\theta \\le \\pi$), tangent to the real axis at $0$ with upper intercept $4\\mathrm{i}$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 circle centred at $(0, 2)$ with radius $2$, touching origin and intercepting imaginary axis at $4\\mathrm{i}$."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Finally, consider the case where $a = 4$ and $b = 4$. The curve defined by $r = 4 + 4\\sin\\theta$, where $0 \\le \\theta \\le 2\\pi$, is shown on the following Argand diagram. The curve has a horizontal tangent at point $A$, point $B$ and point $C$. The real parts of the numbers represented by $A$, $B$ and $C$ are negative, positive and zero, respectively.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-6-differentiation-rules/q9-cardioid.svg",
+              "alt": "Argand diagram of cardioid r = 4 + 4 sin(theta) with points A, B, and C",
+              "caption": "Cardioid $r = 4 + 4\\sin\\theta$ ($0 \\le \\theta \\le 2\\pi$) with horizontal-tangent points $A$, $B$, $C$ (May 2026 P3 TZA Q2)."
+            }
+          ],
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the gradient of the curve at the point $(r\\cos\\theta, r\\sin\\theta)$ is given by $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write $x$ and $y$ parametrically in terms of $\\theta$",
+              "explanation": "Substitute $r = 4 + 4\\sin\\theta$ into $x = r\\cos\\theta$ and $y = r\\sin\\theta$.",
+              "math": "x = 4\\cos\\theta + 4\\sin\\theta\\cos\\theta, \\qquad y = 4\\sin\\theta + 4\\sin^2\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compute $\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta}$ using the chain rule",
+              "explanation": "Differentiate term by term and factor out $4\\cos\\theta$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta + 8\\sin\\theta\\cos\\theta = 4\\cos\\theta(1 + 2\\sin\\theta)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta}$ using the product rule and trig identity",
+              "explanation": "Differentiate $4\\sin\\theta\\cos\\theta$ using the product rule (or rewrite as $2\\sin 2\\theta$), then replace $\\cos^2\\theta = 1 - \\sin^2\\theta$.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = -4\\sin\\theta + 4(\\cos^2\\theta - \\sin^2\\theta) = 4(1 - \\sin\\theta - 2\\sin^2\\theta)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Form the parametric gradient $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$",
+              "explanation": "Cancel the common factor of $4$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4\\cos\\theta(1 + 2\\sin\\theta)}{4(1 - \\sin\\theta - 2\\sin^2\\theta)} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 writing $x$ and $y$ in terms of $\\theta$; A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta(1 + 2\\sin\\theta)$; M1A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = 4(1 - \\sin\\theta - 2\\sin^2\\theta)$ using $\\cos^2\\theta = 1 - \\sin^2\\theta$; A1AG dividing $\\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$ to obtain the given expression."
+          ]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "context": "On the cardioid $r = 4 + 4\\sin\\theta$ ($0 \\le \\theta \\le 2\\pi$), $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}$. Point $A$ has a horizontal tangent and negative real part.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-5-6-differentiation-rules/q9-cardioid.svg",
+              "alt": "Argand diagram of cardioid r = 4 + 4 sin(theta) with points A, B, and C",
+              "caption": "Cardioid $r = 4 + 4\\sin\\theta$ showing point $A$ (negative real part, horizontal tangent)."
+            }
+          ],
+          "prompt": "Hence, find the value of $\\theta$ which corresponds to the point $A$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the numerator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to zero",
+              "explanation": "Horizontal tangents satisfy $\\cos\\theta(1 + 2\\sin\\theta) = 0$ with non-zero denominator.",
+              "math": "\\cos\\theta = 0 \\implies \\theta = \\frac{\\pi}{2},\\; \\frac{3\\pi}{2}; \\qquad \\sin\\theta = -\\frac{1}{2} \\implies \\theta = \\frac{7\\pi}{6},\\; \\frac{11\\pi}{6}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Select the solution corresponding to point $A$",
+              "explanation": "At $\\theta = \\frac{\\pi}{2}$, $x = 0$ (point $C$). At $\\theta = \\frac{3\\pi}{2}$, the denominator is $0$ (cusp at origin). Between $\\frac{7\\pi}{6}$ and $\\frac{11\\pi}{6}$, $\\text{Re}(z) = 4(1 + \\sin\\theta)\\cos\\theta = 2\\cos\\theta < 0$ at $\\theta = \\frac{7\\pi}{6}$ (giving $A = (-\\sqrt{3}, -1)$).",
+              "math": "\\theta = \\frac{7\\pi}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). M1 solving $\\cos\\theta(1 + 2\\sin\\theta) = 0$ for $\\sin\\theta = -\\frac{1}{2}$; A1 selecting $\\theta = \\frac{7\\pi}{6}$ (since $\\text{Re}(z) < 0$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-ex1",
+      "label": "Extra Practice 1 (Product, Quotient, and Chain Rules)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "SL 5.6 Knowledge & Practice — Extra Practice Q1",
+      "subtopics": [
+        "product rule",
+        "quotient rule",
+        "chain rule",
+        "exponential and logarithmic derivatives"
+      ],
+      "context": "Differentiate each of the following functions with respect to $x$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Differentiate $x^2 \\mathrm{e}^{3x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the product rule and chain rule",
+              "explanation": "From the IB Data Booklet, $(uv)' = uv' + vu'$. With $u = x^2$ ($u' = 2x$) and $v = \\mathrm{e}^{3x}$ ($v' = 3\\mathrm{e}^{3x}$):",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^2 \\mathrm{e}^{3x}\\right) = x^2\\left(3\\mathrm{e}^{3x}\\right) + \\mathrm{e}^{3x}(2x)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Factorise",
+              "explanation": "Factor out $\\mathrm{e}^{3x}$.",
+              "math": "= \\mathrm{e}^{3x}(2x + 3x^2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 correct product rule and chain rule application.",
+            "A1 $\\mathrm{e}^{3x}(2x + 3x^2)$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Differentiate $\\ln(x^2 + 1)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the chain rule",
+              "explanation": "From the IB Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln u) = \\frac{1}{u}\\frac{\\mathrm{d}u}{\\mathrm{d}x}$. With $u = x^2 + 1$, $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(\\ln(x^2 + 1)\\bigr) = \\frac{1}{x^2 + 1} \\cdot 2x = \\frac{2x}{x^2 + 1}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 chain rule applied to $\\ln(x^2 + 1)$.",
+            "A1 $\\frac{2x}{x^2 + 1}$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Differentiate $\\frac{\\sin x}{x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the quotient rule",
+              "explanation": "From the IB Data Booklet, $\\left(\\frac{u}{v}\\right)' = \\frac{vu' - uv'}{v^2}$. With $u = \\sin x$ ($u' = \\cos x$) and $v = x$ ($v' = 1$):",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{\\sin x}{x}\\right) = \\frac{x\\cos x - \\sin x}{x^2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 correct quotient rule setup.",
+            "A1 $\\frac{x\\cos x - \\sin x}{x^2}$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Differentiate $\\mathrm{e}^{x^2 + 2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the chain rule",
+              "explanation": "From the IB Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^u) = \\mathrm{e}^u \\frac{\\mathrm{d}u}{\\mathrm{d}x}$. With $u = x^2 + 2$, $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{x^2 + 2}\\right) = 2x\\,\\mathrm{e}^{x^2 + 2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 chain rule applied to $\\mathrm{e}^{x^2 + 2}$.",
+            "A1 $2x\\,\\mathrm{e}^{x^2 + 2}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-t5-5.6-ex2",
+      "label": "Extra Practice 2 (Gradient Using the Chain Rule)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 3,
+      "source": "SL 5.6 Knowledge & Practice — Extra Practice Q2",
+      "subtopics": [
+        "chain rule",
+        "gradient at a point",
+        "fractional powers"
+      ],
+      "context": "Consider the curve $y = \\sqrt{4x + 1}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the gradient of $y = \\sqrt{4x + 1}$ at $x = 2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite as a fractional power and apply the chain rule",
+              "explanation": "Write $y = (4x + 1)^{1/2}$ and differentiate with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(4x + 1)^{-1/2} \\cdot 4 = \\frac{2}{\\sqrt{4x + 1}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate at $x = 2$",
+              "explanation": "Substitute $x = 2$ into the gradient function.",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x = 2} = \\frac{2}{\\sqrt{4(2) + 1}} = \\frac{2}{\\sqrt{9}} = \\frac{2}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2}{\\sqrt{4x + 1}}$.",
+            "A1 at $x = 2$, gradient $= \\frac{2}{3}$."
+          ]
+        }
+      ]
+    }
+  ]
+}
