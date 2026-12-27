@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 1.8",
+  "topicTitle": "Sum of infinite convergent geometric series",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — SL 1.8",
+  "questions": [
+    {
+      "id": "math-t1-1.8-q1",
+      "label": "Arithmetic, Geometric & Infinite Series Convergence",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "May 2025, Paper 1, TZ3, Q10 (No Calculator)",
+      "subtopics": [
+        "arithmetic sequence",
+        "geometric sequence",
+        "common ratio",
+        "infinite geometric series",
+        "convergence condition"
+      ],
+      "context": "Consider the sequence $\\{u_n\\}$, with $n$th term given by $u_n$. The first three terms are\n\n$$u_1 = k - 5, \\quad u_2 = 3 - 2k \\quad \\text{and} \\quad u_3 = 5k + 3,$$\n\nwhere $k \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the case when $\\{u_n\\}$ is arithmetic.",
+          "prompt": "Find the value of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the arithmetic sequence condition",
+              "explanation": "In an arithmetic sequence, consecutive terms share a constant common difference $d = u_2 - u_1 = u_3 - u_2$.",
+              "math": "(3 - 2k) - (k - 5) = (5k + 3) - (3 - 2k)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify both sides",
+              "explanation": "Expand the brackets carefully and collect like terms on each side of the equation.",
+              "math": "8 - 3k = 7k",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $k$",
+              "explanation": "Add $3k$ to both sides to get $10k = 8$, then divide by $10$ and simplify the fraction.",
+              "math": "k = \\frac{8}{10} = \\frac{4}{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to equate differences of consecutive terms: $(3 - 2k) - (k - 5) = (5k + 3) - (3 - 2k)$ **(M1)**",
+            "Correct simplified equation: $8 - 3k = 7k$ **A1**",
+            "$k = \\frac{4}{5}$ (or $0.8$) **A1**"
+          ],
+          "examinerNotes": "Equivalently, use the arithmetic mean property $\\frac{u_1 + u_3}{2} = u_2$, which gives $3k - 1 = 3 - 2k \\implies 5k = 4 \\implies k = \\frac{4}{5}$. Keep brackets around subtracted expressions to avoid sign errors."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Hence, or otherwise, find",
+          "prompt": "Hence, or otherwise, find $u_3$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $k = \\frac{4}{5}$ into $u_3$",
+              "explanation": "Replace $k$ in the expression $u_3 = 5k + 3$ with the value found in part (a)(i).",
+              "math": "u_3 = 5\\left(\\frac{4}{5}\\right) + 3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate $u_3$",
+              "explanation": "Simplify the product and add $3$.",
+              "math": "u_3 = 4 + 3 = 7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting their value of $k$ into the expression for $u_3$: $5\\left(\\frac{4}{5}\\right) + 3$ **(A1)**",
+            "$u_3 = 7$ **A1**"
+          ],
+          "examinerNotes": "As a quick check, $u_1 = -\\frac{21}{5}$, $u_2 = \\frac{7}{5}$, and $u_3 = \\frac{35}{5} = 7$, which increases by a constant common difference $d = \\frac{28}{5} = 5.6$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the case where $k = 12$.",
+          "prompt": "Show that the first three terms of $\\{u_n\\}$ form a geometric sequence.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $k = 12$ into the first three terms",
+              "explanation": "Evaluate $u_1$, $u_2$, and $u_3$ when $k = 12$.",
+              "math": "u_1 = 12 - 5 = 7, \\quad u_2 = 3 - 2(12) = -21, \\quad u_3 = 5(12) + 3 = 63",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Compare consecutive ratios",
+              "explanation": "In a geometric sequence, the ratio of consecutive terms is constant: $r = \\frac{u_2}{u_1} = \\frac{u_3}{u_2}$.",
+              "math": "\\frac{u_2}{u_1} = \\frac{-21}{7} = -3 \\quad \\text{and} \\quad \\frac{u_3}{u_2} = \\frac{63}{-21} = -3",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Since both consecutive ratios are equal to the same constant $r = -3$, the three terms form a geometric sequence.",
+              "math": "\\text{Common ratio } r = -3 \\implies u_1, u_2, u_3 \\text{ form a geometric sequence.}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Substituting $k = 12$ into $u_1, u_2,$ or $u_3$ **(M1)**",
+            "$u_1 = 7$, $u_2 = -21$, and $u_3 = 63$ **(A1)**",
+            "$\\frac{-21}{7} = \\frac{63}{-21} = -3$ (or $(-21)^2 = 7 \\times 63$) **R1**",
+            "$u_1, u_2,$ and $u_3$ are in geometric sequence **AG**"
+          ],
+          "examinerNotes": "Always compute both ratios explicitly in a 'Show that' question; merely finding $r = -3$ from $u_2/u_1$ alone is not enough to prove the third term follows the same ratio."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "State",
+          "prompt": "Given that $\\{u_n\\}$ is geometric, state a reason why the sum of an infinite number of terms of this sequence does not exist.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the convergence condition for an infinite geometric series",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.8), the sum to infinity $S_\\infty = \\frac{u_1}{1-r}$ exists only when $|r| < 1$. Here $r = -3$, so $|r| = 3 \\ge 1$, meaning the series does not converge.",
+              "math": "|r| = |-3| = 3 \\ge 1 \\implies \\text{the series does not converge.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Since $|r| \\ge 1$ (accept $|r| > 1$ or $r < -1$), the series is not convergent **R1 AG**"
+          ],
+          "examinerNotes": "Writing '$r$ is negative' is NOT a valid reason—an alternating geometric series with $-1 < r < 0$ still converges. You must explicitly compare $|r|$ to $1$ (or state $r < -1$)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "context": "The sequence, $\\{u_n\\}$, is geometric for a second value of $k$.",
+          "prompt": "Show that $k^2 - 10k - 24 = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate consecutive ratios in terms of $k$",
+              "explanation": "For a geometric sequence, $\\frac{u_2}{u_1} = \\frac{u_3}{u_2}$, or equivalently $u_2^2 = u_1 u_3$.",
+              "math": "\\frac{3 - 2k}{k - 5} = \\frac{5k + 3}{3 - 2k} \\implies (3 - 2k)^2 = (k - 5)(5k + 3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand all brackets",
+              "explanation": "Expand both the squared binomial on the left and the product of binomials on the right.",
+              "math": "9 - 12k + 4k^2 = 5k^2 + 3k - 25k - 15 = 5k^2 - 22k - 15",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rearrange to the given quadratic",
+              "explanation": "Move all terms to the right-hand side to obtain the required equation.",
+              "math": "0 = k^2 - 10k - 24 \\implies k^2 - 10k - 24 = 0",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find ratios in terms of $k$ and equate: $\\frac{3 - 2k}{k - 5} = \\frac{5k + 3}{3 - 2k}$ or $(3 - 2k)^2 = (k - 5)(5k + 3)$ **(M1)**",
+            "Correct expansion of all brackets leading to given result: $9 - 12k + 4k^2 = 5k^2 - 22k - 15$ **A1**",
+            "$k^2 - 10k - 24 = 0$ **AG**"
+          ],
+          "examinerNotes": "Note that $k = 12$ from part (b) already satisfies $12^2 - 10(12) - 24 = 0$, which is a helpful sanity check while expanding."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the first three terms of $\\{u_n\\}$ for this second value of $k$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Factorize the quadratic equation",
+              "explanation": "Look for two numbers that multiply to $-24$ and add to $-10$: these are $-12$ and $+2$.",
+              "math": "k^2 - 10k - 24 = 0 \\implies (k + 2)(k - 12) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the second value of $k$",
+              "explanation": "Since $k = 12$ was already used in part (b), the second value is $k = -2$.",
+              "math": "k = -2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $k = -2$ into $u_1, u_2, u_3$",
+              "explanation": "Evaluate each of the first three terms using $k = -2$.",
+              "math": "u_1 = (-2) - 5 = -7, \\quad u_2 = 3 - 2(-2) = 7, \\quad u_3 = 5(-2) + 3 = -7",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing need to factorize, complete the square, or use the quadratic formula: $(k + 2)(k - 12) = 0$ **(M1)**",
+            "$k = -2$ (accept $k = -2$ and $k = 12$) **A1**",
+            "Substituting their value of $k$ (other than $k = 12$) into $u_1, u_2, u_3$ **(M1)**",
+            "$u_1 = -7$, $u_2 = 7$, and $u_3 = -7$ **A1**"
+          ],
+          "examinerNotes": "Here the common ratio is $r = -1$, so the sequence simply alternates $-7, 7, -7, 7, \\ldots$ indefinitely."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Hence, write down",
+          "prompt": "Hence, write down the value of $S_{2m}$, the sum of the first $2m$ terms, for this second value of $k$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Pair consecutive terms",
+              "explanation": "Since the sequence is $-7, 7, -7, 7, \\ldots$, every consecutive pair sums to $(-7) + 7 = 0$. The first $2m$ terms consist of exactly $m$ complete pairs, so the sum is $0$. (Equivalently, from $S_{2m} = \\frac{u_1(1 - r^{2m})}{1 - r}$ with $r = -1$, $1 - (-1)^{2m} = 1 - 1 = 0$.)",
+              "math": "S_{2m} = m(-7 + 7) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$S_{2m} = 0$ **A1**"
+          ],
+          "examinerNotes": "Notice that even though $S_{2m} = 0$ for every positive integer $m$, the infinite series still does not converge because $S_{2m-1} = -7$ and $|r| = |-1| = 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.8-q2",
+      "label": "Infinite Series Function, Inverse & Enclosed Area",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "May 2025, Paper 2, TZ1, Q12 (Calculator Allowed)",
+      "subtopics": [
+        "even function",
+        "sigma notation",
+        "infinite geometric series",
+        "interval of convergence",
+        "inverse function",
+        "area between curves"
+      ],
+      "context": "Consider the family of functions $f_n$ defined by\n\n$$f_n(x) = \\sum_{r=0}^{n} \\left(-2x^2\\right)^r,$$\n\nwhere $x \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_n$ is an even function for all values of $n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Replace $x$ with $-x$",
+              "explanation": "A function $f_n$ is even if $f_n(-x) = f_n(x)$ for all $x$ in its domain. Substitute $-x$ into the definition of $f_n(x)$.",
+              "math": "f_n(-x) = \\sum_{r=0}^{n} \\left(-2(-x)^2\\right)^r",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify $(-x)^2$",
+              "explanation": "Since $(-x)^2 = x^2$ for all $x \\in \\mathbb{R}$, the expression inside the summation is unchanged.",
+              "math": "-2(-x)^2 = -2x^2 \\implies f_n(-x) = \\sum_{r=0}^{n} \\left(-2x^2\\right)^r",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude that $f_n$ is even",
+              "explanation": "Recognize that the resulting sum is exactly $f_n(x)$.",
+              "math": "f_n(-x) = f_n(x) \\implies f_n \\text{ is even for all values of } n.",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to replace $x$ with $-x$ **M1**",
+            "$f_n(-x) = \\sum_{r=0}^{n}(-2(-x)^2)^r$ or $-2(-x)^2 = -2x^2$ seen anywhere **A1**",
+            "$f_n(-x) = f_n(x)$ **A1**, so $f_n$ is even for all values of $n$ **AG**"
+          ],
+          "examinerNotes": "Writing out the definition $f_n(-x) = f_n(x)$ explicitly is essential for full marks in an even-function proof."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_3(x) = 1 - 2x^2 + 4x^4 - 8x^6$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Expand the sum for $n = 3$",
+              "explanation": "Substitute $r = 0, 1, 2, 3$ into $(-2x^2)^r$ and add the four terms.",
+              "math": "f_3(x) = (-2x^2)^0 + (-2x^2)^1 + (-2x^2)^2 + (-2x^2)^3 = 1 - 2x^2 + 4x^4 - 8x^6",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "$f_3(x) = 1 - 2x^2 + (-2x^2)^2 + (-2x^2)^3$ **A1**",
+            "$= 1 - 2x^2 + 4x^4 - 8x^6$ **AG**"
+          ],
+          "examinerNotes": "Make sure to show the unsimplified powers $(-2x^2)^2$ and $(-2x^2)^3$ before stating the final 'Show that' line."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a similar expression for $f_4(x)$ in ascending powers of $x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Include the $r = 4$ term",
+              "explanation": "Add the next term $(-2x^2)^4 = 16x^8$ to $f_3(x)$.",
+              "math": "f_4(x) = 1 - 2x^2 + 4x^4 - 8x^6 + 16x^8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f_4(x) = 1 - 2x^2 + 4x^4 - 8x^6 + 16x^8$ **A1**"
+          ],
+          "examinerNotes": "Because $r = 4$ is even, $(-2)^4 = +16$ so the new term is positive."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the function $f(x) = \\lim_{n \\to \\infty} f_n(x)$ defined over the domain $-k < x < k$ where $k > 0$. The largest possible value of $k$ is $K$.",
+          "prompt": "Find the value of $K$, giving your answer in exact form.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the geometric series and common ratio",
+              "explanation": "The limit $f(x) = \\sum_{r=0}^{\\infty} (-2x^2)^r$ is an infinite geometric series with first term $u_1 = 1$ and common ratio $r = -2x^2$.",
+              "math": "u_1 = 1, \\quad r = -2x^2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the convergence condition $|r| < 1$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.8), an infinite geometric series converges if and only if $|r| < 1$.",
+              "math": "|-2x^2| < 1 \\implies 2x^2 < 1 \\implies x^2 < \\frac{1}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $x$ and state $K$",
+              "explanation": "Taking square roots gives the symmetric interval of convergence, from which we read the largest possible value $K$.",
+              "math": "-\\frac{1}{\\sqrt{2}} < x < \\frac{1}{\\sqrt{2}} \\implies K = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition of geometric series with common ratio $-2x^2$ **(M1)**",
+            "Converges for $|-2x^2| < 1$ (so $x^2 < \\frac{1}{2}$) **(A1)**",
+            "$-\\frac{1}{\\sqrt{2}} < x < \\frac{1}{\\sqrt{2}} \\implies K = \\frac{1}{\\sqrt{2}} \\left(= \\frac{\\sqrt{2}}{2}\\right)$ **A1**"
+          ],
+          "examinerNotes": "Both $\\frac{1}{\\sqrt{2}}$ and the rationalized form $\\frac{\\sqrt{2}}{2}$ are exact and receive full marks."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Express",
+          "prompt": "Express $f(x)$ as a rational function in the form $\\frac{1}{a + bx^2}$, where $a$ and $b$ are constants to be determined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute into the sum to infinity formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.8), for $|r| < 1$, $S_\\infty = \\frac{u_1}{1 - r}$. Substitute $u_1 = 1$ and $r = -2x^2$.",
+              "math": "f(x) = \\frac{1}{1 - (-2x^2)}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the denominator",
+              "explanation": "Simplify $1 - (-2x^2)$ and identify the constants $a$ and $b$.",
+              "math": "f(x) = \\frac{1}{1 + 2x^2} \\quad (a = 1, \\; b = 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Use of formula for $S_\\infty$ with first term $1$ and common ratio $-2x^2$ **(M1)**",
+            "$f(x) = \\frac{1}{1 + 2x^2}$ ($a = 1, b = 2$) **A1**"
+          ],
+          "examinerNotes": "Watch the double negative carefully: $1 - (-2x^2) = 1 + 2x^2$, not $1 - 2x^2$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Justify",
+          "context": "The function $g$ is defined as $g(x) = f(x)$ for $0 \\le x < K$.",
+          "prompt": "Justify that $g^{-1}$ exists.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Check monotonicity on $0 \\le x < K$",
+              "explanation": "On $0 \\le x < \\frac{1}{\\sqrt{2}}$, as $x$ increases, $2x^2$ strictly increases, so $1 + 2x^2$ strictly increases, and therefore $g(x) = \\frac{1}{1 + 2x^2}$ is strictly decreasing (equivalently, $g'(x) = \\frac{-4x}{(1+2x^2)^2} < 0$ for $0 < x < K$).",
+              "math": "g(x) = \\frac{1}{1 + 2x^2} \\text{ is strictly decreasing on } 0 \\le x < \\frac{1}{\\sqrt{2}}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that $g$ is one-to-one",
+              "explanation": "Because $g$ is strictly decreasing (has no turning points), every horizontal line intersects the graph at most once, so $g$ is a one-to-one function and $g^{-1}$ exists.",
+              "math": "\\text{Hence } g \\text{ is one-to-one} \\implies g^{-1} \\text{ exists.}",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "$g$ is a one-to-one function **(A1)**",
+            "Since $g$ is a (strictly) decreasing function OR $g$ has no points of zero gradient (turning points) **R1**"
+          ],
+          "examinerNotes": "Saying 'it passes the horizontal line test' without stating that $g$ is one-to-one or strictly decreasing can miss the reasoning mark."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $g^{-1}(x)$, giving its domain.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$ and solve for $y^2$",
+              "explanation": "Write $x = g(y) = \\frac{1}{1 + 2y^2}$, multiply both sides by $1 + 2y^2$, and isolate $y^2$.",
+              "math": "x = \\frac{1}{1 + 2y^2} \\implies x + 2xy^2 = 1 \\implies y^2 = \\frac{1 - x}{2x}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Take the positive square root",
+              "explanation": "Because the domain of $g$ is $x \\ge 0$, the range of $g^{-1}$ is $y \\ge 0$, so we select the positive root.",
+              "math": "g^{-1}(x) = \\sqrt{\\frac{1 - x}{2x}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Determine the domain of $g^{-1}$",
+              "explanation": "The domain of $g^{-1}$ equals the range of $g$. At $x = 0$, $g(0) = 1$; as $x \\to \\left(\\frac{1}{\\sqrt{2}}\\right)^-$, $g(x) \\to \\frac{1}{1 + 2(1/2)} = \\frac{1}{2}$. Since $g$ is strictly decreasing, its range is $\\frac{1}{2} < y \\le 1$.",
+              "math": "\\text{Domain of } g^{-1}: \\; \\frac{1}{2} < x \\le 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to rearrange and swap $x$ and $y$ (at any stage) **(M1)**",
+            "$y^2 = \\frac{1 - x}{2x}$ **(A1)**",
+            "$g^{-1}(x) = \\sqrt{\\frac{1 - x}{2x}}$ **A1** (award **A0** if $g^{-1}(x)$ is missing)",
+            "Domain: $\\frac{1}{2} < x \\le 1$ **A1** (awarded independently)"
+          ],
+          "examinerNotes": "Pay close attention to the strict versus inclusive inequalities on the domain: $x = 0$ is included in the domain of $g$ so $1$ is included ($\\le 1$), while $x = K$ is excluded so $\\frac{1}{2}$ is excluded ($> \\frac{1}{2}$)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "The region $R$ is completely enclosed by the curves $y = g(x)$, $y = g^{-1}(x)$ and the $x$- and $y$-axes, as shown on the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-1-8-infinite-geometric-series/q2-region-r.svg",
+              "alt": "Shaded region R enclosed by y = g(x), y = g inverse(x), and the x- and y-axes",
+              "caption": "Region R enclosed by y = g(x), y = g⁻¹(x), and the coordinate axes"
+            }
+          ],
+          "prompt": "Find the area of $R$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the intersection point of $y = g(x)$ and $y = g^{-1}(x)$",
+              "explanation": "Since $g$ is strictly decreasing, $y = g(x)$ and $y = g^{-1}(x)$ intersect on the line of reflection $y = x$. Solve $\\frac{1}{1 + 2x^2} = x$ (i.e. $2x^3 + x - 1 = 0$) using a GDC.",
+              "math": "x = 0.58975451\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set up the area integral using symmetry",
+              "explanation": "By symmetry about $y = x$, the area of $R$ is twice the area between $y = g(x)$ and $y = x$ for $0 \\le x \\le 0.58975\\ldots$ (equivalently, $\\int_0^{0.58975\\ldots} g(x)\\,\\mathrm{d}x + \\int_{0.58975\\ldots}^{1} g^{-1}(x)\\,\\mathrm{d}x$).",
+              "math": "\\text{Area of } R = 2 \\int_{0}^{0.58975451\\ldots} \\left(\\frac{1}{1 + 2x^2} - x\\right) \\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral using GDC",
+              "explanation": "Compute the half-area numerically on your GDC.",
+              "math": "\\int_{0}^{0.58975451\\ldots} \\left(\\frac{1}{1 + 2x^2} - x\\right) \\mathrm{d}x = 0.31764326\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Double to find the total area of $R$",
+              "explanation": "Multiply by $2$ and round to 3 significant figures.",
+              "math": "\\text{Area of } R = 2(0.31764326\\ldots) = 0.635286\\ldots \\approx 0.635",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Curves intersect at $x = 0.5897545107\\ldots$ **(A1)**",
+            "Attempt to add $\\int_0^{0.589\\ldots} g(x)\\,\\mathrm{d}x + \\int_{0.589\\ldots}^1 g^{-1}(x)\\,\\mathrm{d}x$ OR $2\\int_0^{0.589\\ldots}(g(x)-x)\\,\\mathrm{d}x$ OR $(0.589\\ldots)^2 + 2\\int_{0.589\\ldots}^1 g^{-1}(x)\\,\\mathrm{d}x$ **(M1)**",
+            "One correct intermediate value seen ($0.491548\\ldots$ or $0.143738\\ldots$ or $0.317643\\ldots$) **(A1)**",
+            "Area of $R = 0.635$ (3 s.f.) **A1**"
+          ],
+          "examinerNotes": "Using symmetry across $y = x$ avoids integrating $\\sqrt{\\frac{1-x}{2x}}$ altogether, which makes GDC entry simpler and less error-prone. Always retain full calculator accuracy for the intersection $x$-coordinate."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.8-q3",
+      "label": "Self-Composite Linear Functions & Induction",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 27,
+      "source": "May 2025, Paper 3, TZ3, Q1 (Calculator Allowed)",
+      "subtopics": [
+        "composite functions",
+        "geometric series",
+        "mathematical induction",
+        "sum to infinity",
+        "limiting behaviour"
+      ],
+      "context": "This question asks you to explore self-composite linear functions, of the form $f(x) = mx + c$, for varying values of $m$.\n\nA function composed with itself is called a self-composite function. For a function $f$, the function composition with itself is given by $(f \\circ f)(x) = f(f(x))$.\n\nLet $f^n$ denote the $n$th composition of $f$ with itself where\n\n$$f^n(x) = \\underbrace{(f \\circ f \\circ \\cdots \\circ f)}_{n \\text{ times}}(x).$$\n\nHence, for example, $f^2(x) = (f \\circ f)(x)$ and $f^3(x) = (f \\circ f \\circ f)(x) = f(f(f(x)))$.\n\nConsider the linear function $f(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f^2(x) = m^2x + c(1 + m)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the composition $f(f(x))$",
+              "explanation": "Substitute $f(x) = mx + c$ into $f$.",
+              "math": "f^2(x) = f(mx + c)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the rule for $f$ and expand",
+              "explanation": "Replace $x$ in $mx + c$ with $mx + c$, then expand the brackets.",
+              "math": "f^2(x) = m(mx + c) + c = m^2x + cm + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Factor out $c$",
+              "explanation": "Group the constant terms by factoring out $c$.",
+              "math": "f^2(x) = m^2x + c(1 + m)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $f^2(x)$, e.g., $f(mx + c)$ **(M1)**",
+            "$= m(mx + c) + c$ **A1**",
+            "$= m^2x + cm + c$ **A1**",
+            "$f^2(x) = m^2x + c(1 + m)$ **AG**"
+          ],
+          "examinerNotes": "Show both the expanded form $m^2x + cm + c$ and the factored final form."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f^3(x) = m^3x + c(1 + m + m^2)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply $f$ to $f^2(x)$",
+              "explanation": "Use $f^3(x) = f(f^2(x))$ and substitute the result from part (a)(i).",
+              "math": "f^3(x) = m\\left(m^2x + c(1 + m)\\right) + c",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and factor out $c$",
+              "explanation": "Distribute $m$ and collect the three terms containing $c$.",
+              "math": "f^3(x) = m^3x + mc + m^2c + c = m^3x + c(1 + m + m^2)",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $f^3(x)$, e.g., $f^2(mx + c)$ or $f(m^2x + c(1+m))$ **(M1)**",
+            "$f^3(x) = m(m^2x + c(1+m)) + c = m^3x + mc + m^2c + c$ **A1**",
+            "$f^3(x) = m^3x + c(1 + m + m^2)$ **AG**"
+          ],
+          "examinerNotes": "Notice how each composition multiplies the previous result by $m$ and adds $c$, creating a geometric series in $m$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an expression for $f^4(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Extend the pattern to $n = 4$",
+              "explanation": "Continue the pattern from $f^2(x)$ and $f^3(x)$ to write $f^4(x)$.",
+              "math": "f^4(x) = m^4x + c(1 + m + m^2 + m^3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f^4(x) = m^4x + c(1 + m + m^2 + m^3)$ (or equivalent) **A1**"
+          ],
+          "examinerNotes": "Sigma notation $m^4x + c\\sum_{i=0}^{3} m^i$ is also accepted."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest a similar expression for $f^n(x)$, $n \\in \\mathbb{Z}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Generalize the coefficient of $x$",
+              "explanation": "After $n$ compositions, the leading term in $x$ is $m^n x$.",
+              "math": "\\text{Term in } x: \\; m^n x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Generalize the constant term",
+              "explanation": "The bracketed factor contains the sum of powers of $m$ from $m^0 = 1$ up to $m^{n-1}$.",
+              "math": "f^n(x) = m^n x + c(1 + m + m^2 + \\cdots + m^{n-1})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$m^n x$ **A1**",
+            "$+ c(1 + m + m^2 + \\cdots + m^{n-1})$ (or $c\\sum_{i=0}^{n-1} m^i$ or $c\\left(\\frac{1-m^n}{1-m}\\right)$) **A1**"
+          ],
+          "examinerNotes": "Check that the final exponent inside the bracket is $n - 1$, not $n$: for $n = 3$ the highest power is $m^2$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "By using your expression from part (b)(ii), or otherwise, find an expression in terms of $n$ for $f^n(x)$ when $m = 1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $m = 1$ into $f^n(x)$",
+              "explanation": "Replace every $m$ with $1$ in the general expression from part (b)(ii).",
+              "math": "f^n(x) = (1)^n x + c(\\underbrace{1 + 1 + 1 + \\cdots + 1}_{n \\text{ terms}})",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Count the number of terms",
+              "explanation": "Since the exponents run from $0$ to $n - 1$, there are exactly $n$ copies of $1$ inside the parentheses.",
+              "math": "1 + 1 + \\cdots + 1 = n",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify $f^n(x)$",
+              "explanation": "Write the simplified linear expression.",
+              "math": "f^n(x) = x + nc",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute $m = 1$ into their $f^n(x)$ **(M1)**",
+            "$f^n(x) = x + c(1 + 1 + \\cdots + 1)$ **(A1)**",
+            "$f^n(x) = x + nc$ **A1**"
+          ],
+          "examinerNotes": "Geometrically, $f(x) = x + c$ is a vertical translation by $c$, so composing it $n$ times translates by $nc$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "prompt": "For $m \\neq 1$, use mathematical induction to prove that\n\n$$f^n(x) = m^n x + c\\left(\\frac{1 - m^n}{1 - m}\\right) \\quad \\text{for } n \\in \\mathbb{Z}^+.$$",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Explicitly substitute $n = 1$ into the formula and verify it reproduces $f(x) = mx + c$.",
+              "math": "f^1(x) = m^1 x + c\\left(\\frac{1 - m^1}{1 - m}\\right) = mx + c = f(x) \\quad (\\text{true for } n = 1)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Inductive hypothesis ($n = k$)",
+              "explanation": "Assume the statement is true for some positive integer $k \\in \\mathbb{Z}^+$.",
+              "math": "\\text{Assume } f^k(x) = m^k x + c\\left(\\frac{1 - m^k}{1 - m}\\right) \\text{ is true for some } k \\in \\mathbb{Z}^+.",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step: compute $f^{k+1}(x) = f(f^k(x))$",
+              "explanation": "Apply $f$ to the assumed formula for $f^k(x)$.",
+              "math": "f^{k+1}(x) = m\\left(m^k x + c\\left(\\frac{1 - m^k}{1 - m}\\right)\\right) + c = m^{k+1}x + cm\\left(\\frac{1 - m^k}{1 - m}\\right) + c",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Combine over the common denominator $1 - m$",
+              "explanation": "Write $c = \\frac{c(1 - m)}{1 - m}$, combine the numerators, and simplify.",
+              "math": "f^{k+1}(x) = m^{k+1}x + c\\left(\\frac{m(1 - m^k) + (1 - m)}{1 - m}\\right) = m^{k+1}x + c\\left(\\frac{m - m^{k+1} + 1 - m}{1 - m}\\right) = m^{k+1}x + c\\left(\\frac{1 - m^{k+1}}{1 - m}\\right)",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Conclude the induction proof",
+              "explanation": "State the principle of mathematical induction clearly to complete the proof.",
+              "math": "\\text{Since true for } n = 1 \\text{ and } n = k \\implies n = k+1, \\text{ true for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Explicitly check $n = 1$: $f^1(x) = m^1 x + c\\left(\\frac{1-m^1}{1-m}\\right) = mx + c$, hence true for $n = 1$ **R1**",
+            "Assume true for $n = k$: $f^k(x) = m^k x + c\\left(\\frac{1-m^k}{1-m}\\right)$ for some $k \\in \\mathbb{Z}^+$ **M1**",
+            "Attempt to find $f(f^k(x))$ or $f^k(f(x))$ **(M1)**",
+            "Correct substitution giving $m^{k+1}x + cm\\left(\\frac{1-m^k}{1-m}\\right) + c$ (or equivalent) **A1**",
+            "Attempt to put over a common denominator $1 - m$ **(M1)**",
+            "Correct unsimplified numerator: $m^{k+1}x + c\\left(\\frac{m(1-m^k) + (1-m)}{1-m}\\right)$ **A1**",
+            "Simplifying to $m^{k+1}x + c\\left(\\frac{1-m^{k+1}}{1-m}\\right)$ **A1**",
+            "Complete concluding statement: since true for $n = 1$ and true for $n = k+1$ if true for $n = k$, hence true for all $n \\in \\mathbb{Z}^+$ **R1**"
+          ],
+          "examinerNotes": "Do not write 'assume $n = k$ is true'—always explicitly state that the *statement/formula* is assumed true for $n = k$ ($k \\in \\mathbb{Z}^+$). Also note the final **R1** requires earning at least 4 of the previous 7 marks."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "Consider $f^n(x) = m^n x + c\\left(\\frac{1 - m^n}{1 - m}\\right)$ where $-1 < m < 1$.",
+          "prompt": "As $n \\to \\infty$, the family of graphs $y = f^n(x)$ approaches the graph of a straight line, $L$. Determine the equation of $L$, giving your answer in terms of $c$ and $m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Evaluate the limit of $m^n$ as $n \\to \\infty$",
+              "explanation": "Because $-1 < m < 1$ (i.e. $|m| < 1$), raising $m$ to larger and larger powers drives $m^n$ to $0$ (just as in a convergent infinite geometric series).",
+              "math": "\\text{Since } |m| < 1, \\quad m^n \\to 0 \\text{ as } n \\to \\infty.",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Take the limit of each term in $f^n(x)$",
+              "explanation": "Apply $m^n \\to 0$ separately to both the $x$-term and the constant term.",
+              "math": "m^n x \\to 0 \\quad \\text{and} \\quad c\\left(\\frac{1 - m^n}{1 - m}\\right) \\to \\frac{c}{1 - m}",
+              "markTag": "(A1)A1"
+            },
+            {
+              "label": "State the equation of line $L$",
+              "explanation": "Combine the limits to obtain the horizontal line $L$.",
+              "math": "y = \\frac{c}{1 - m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to apply $m^n \\to 0$ (as $n \\to \\infty$) to at least one term **(M1)**",
+            "$m^n x \\to 0$ **(A1)**",
+            "$c\\left(\\frac{1 - m^n}{1 - m}\\right) \\to \\frac{c}{1 - m}$ **A1**",
+            "$y = \\frac{c}{1 - m}$ **A1**"
+          ],
+          "examinerNotes": "You must include '$y =$' to give the *equation* of the line $L$. Notice that $x = \\frac{c}{1 - m}$ is the fixed point of $f(x) = mx + c$, where $mx + c = x$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider $f^n(x) = m^n x + c\\left(\\frac{1 - m^n}{1 - m}\\right)$ where $m = -1$.",
+          "prompt": "Show that $f^n(x) = -x + c$ when $n$ is odd.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $m = -1$ into the formula",
+              "explanation": "Use brackets around $-1$ carefully when raising it to the power $n$.",
+              "math": "f^n(x) = (-1)^n x + c\\left(\\frac{1 - (-1)^n}{1 - (-1)}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use $(-1)^n = -1$ for odd $n$",
+              "explanation": "When $n$ is odd, $(-1)^n = -1$. Substitute this and simplify.",
+              "math": "f^n(x) = (-1)x + c\\left(\\frac{1 - (-1)}{1 - (-1)}\\right) = -x + c(1) = -x + c",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "$f^n(x) = (-1)^n x + c\\left(\\frac{1 - (-1)^n}{1 - (-1)}\\right)$ **A1** (award **A0** for missing brackets around $-1$)",
+            "$(-1)^n = -1$ when $n$ is odd, giving $f^n(x) = -x + c\\left(\\frac{1-(-1)}{1-(-1)}\\right)$ **R1**",
+            "$f^n(x) = -x + c$ **AG**"
+          ],
+          "examinerNotes": "Never argue using only specific numerical examples like $n = 1$ or $n = 3$; state the general property $(-1)^n = -1$ for odd $n$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $f^n(x)$ when $n$ is even.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use $(-1)^n = 1$ for even $n$",
+              "explanation": "When $n$ is even, $(-1)^n = 1$. Substitute into the formula with $m = -1$.",
+              "math": "f^n(x) = (1)x + c\\left(\\frac{1 - 1}{1 - (-1)}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "The numerator $1 - 1 = 0$, so the entire constant term vanishes.",
+              "math": "f^n(x) = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Evidence that an even $n$ has been considered, e.g., $(-1)^2 = 1$ **(M1)**",
+            "$f^n(x) = x$ (accept $x$) **A1**"
+          ],
+          "examinerNotes": "A function $f(x) = -x + c$ is a reflection, so applying it an even number of times always returns the identity $x$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.8-q4",
+      "label": "Infinite Series & Repeating Decimals",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "November 2025, Paper 2, TZ1, Q6 (Calculator Allowed)",
+      "subtopics": [
+        "infinite geometric series",
+        "sum to infinity",
+        "repeating decimals",
+        "sigma notation"
+      ],
+      "context": "Consider the infinite series\n\n$$\\sum_{k=0}^{\\infty} \\left(\\frac{53}{1000}\\right)\\left(\\frac{1}{100}\\right)^k.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the exact value of $S_\\infty$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the first term and common ratio",
+              "explanation": "When $k = 0$, the first term is $u_1 = \\frac{53}{1000}$. Each subsequent term is multiplied by $r = \\frac{1}{100}$, which satisfies $|r| < 1$, so the series converges.",
+              "math": "u_1 = \\frac{53}{1000}, \\quad r = \\frac{1}{100}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute into the sum to infinity formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.8), $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$.",
+              "math": "S_\\infty = \\frac{\\frac{53}{1000}}{1 - \\frac{1}{100}} = \\frac{\\frac{53}{1000}}{\\frac{99}{100}}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify to an exact fraction",
+              "explanation": "Multiply the numerator by the reciprocal of the denominator and reduce.",
+              "math": "S_\\infty = \\frac{53}{1000} \\times \\frac{100}{99} = \\frac{53}{990}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$u_1 = \\frac{53}{1000}$ and $r = \\frac{1}{100}$, substituted into $S_\\infty = \\frac{u_1}{1-r}$ **(M1)(A1)**",
+            "$S_\\infty = \\frac{53}{990}$ (accept $0.0\\overline{53}$) **A1**"
+          ],
+          "examinerNotes": "Always check the starting index of the sum ($k = 0$, not $k = 1$) to verify the first term $u_1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Use",
+          "context": "Let $0.2\\overline{53}$ represent the repeating decimal $0.2535353\\ldots$.",
+          "prompt": "Use your answer from part (a) to express $0.2\\overline{53}$ as a fraction such that the numerator and denominator have no common factors.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Split the decimal into non-repeating and repeating parts",
+              "explanation": "Notice that $\\frac{53}{990} = 0.0535353\\ldots$, so $0.2\\overline{53}$ is simply $0.2$ plus $S_\\infty$.",
+              "math": "0.2\\overline{53} = 0.2 + \\frac{53}{990} = \\frac{1}{5} + \\frac{53}{990}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Add the fractions and check for common factors",
+              "explanation": "Convert $\\frac{1}{5} = \\frac{198}{990}$ and add the numerators. Since $251$ is prime and does not divide $990$, the fraction is in simplest form.",
+              "math": "\\frac{198}{990} + \\frac{53}{990} = \\frac{251}{990}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0.2 + \\frac{53}{990}$ **M1**",
+            "$\\frac{251}{990}$ **A1**"
+          ],
+          "examinerNotes": "Quick GDC check: $251 \\div 990 = 0.2535353535\\ldots$. Also verify $\\gcd(251, 990) = 1$ since $990 = 2 \\times 3^2 \\times 5 \\times 11$ and none of $2, 3, 5, 11$ divide $251$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.8-q5",
+      "label": "Damped Oscillation & Infinite Total Distance",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "November 2025, Paper 2, TZ3, Q10 (Calculator Allowed)",
+      "subtopics": [
+        "kinematics",
+        "damped harmonic motion",
+        "total distance travelled",
+        "geometric sequence",
+        "sum to infinity"
+      ],
+      "context": "A particle $P$ moves in a straight line so that its displacement, $s\\,\\text{cm}$, from a fixed point $\\text{O}$ at time $t$ seconds is given by\n\n$$s(t) = 2^{\\left(1 - \\frac{t}{5}\\right)} \\sin\\left(\\frac{2\\pi t}{3}\\right), \\quad \\text{where } t \\ge 0.$$\n\nThe following diagram shows part of the graph of $y = s(t)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-1-8-infinite-geometric-series/q5-displacement-graph.svg",
+          "alt": "Graph of damped sinusoidal displacement y = s(t) starting at the origin",
+          "caption": "Part of the graph of y = s(t)"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum displacement of $P$ from $\\text{O}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the first local maximum on GDC",
+              "explanation": "Since the amplitude $2^{1 - t/5}$ decays exponentially with $t$, the overall maximum displacement occurs at the first peak.",
+              "math": "t = 0.718442\\ldots \\implies s(t) = 1.806451\\ldots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to 3 significant figures",
+              "explanation": "State the maximum displacement with units.",
+              "math": "s_{\\max} = 1.81\\,\\text{cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find a maximum point: $(0.718442\\ldots, 1.80645\\ldots)$ **(M1)**",
+            "Maximum displacement $= 1.81\\,\\text{cm}$ **A1**"
+          ],
+          "examinerNotes": "Note that the maximum does *not* occur at $t = 0.75$ (where $\\sin(2\\pi t/3) = 1$) because the decaying exponential factor shifts the peak slightly earlier to $t \\approx 0.718$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum velocity of $P$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate velocity to displacement",
+              "explanation": "Velocity is the derivative of displacement with respect to time.",
+              "math": "v(t) = \\frac{\\mathrm{d}s}{\\mathrm{d}t}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify where the maximum velocity occurs",
+              "explanation": "The gradient of $s(t)$ is steepest at $t = 0$ (since the oscillation is damped, every later zero-crossing has a smaller slope).",
+              "math": "v_{\\max} = v(0) = \\left.\\frac{\\mathrm{d}s}{\\mathrm{d}t}\\right|_{t=0}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $v(0)$",
+              "explanation": "Differentiating via the product rule at $t = 0$ gives $v(0) = 2^1 \\cdot \\frac{2\\pi}{3}\\cos(0) = \\frac{4\\pi}{3}$ (or read directly from GDC).",
+              "math": "v_{\\max} = \\frac{4\\pi}{3} = 4.18879\\ldots \\approx 4.19\\,\\text{cm}\\,\\text{s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$ **(M1)**",
+            "Recognition that the gradient at $t = 0$ represents the maximum velocity **(M1)**",
+            "$v = 4.19\\,\\left(\\text{or } \\frac{4\\pi}{3}\\right)\\,\\text{cm}\\,\\text{s}^{-1}$ **A1**"
+          ],
+          "examinerNotes": "Watch out for the common trap of setting $v'(t) = 0$ only inside $t > 0$—the global maximum of $v(t)$ on $t \\ge 0$ lies at the endpoint $t = 0$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the minimum value of the displacement function $s(t)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the first local minimum on GDC",
+              "explanation": "Because the wave decays over time, the global minimum occurs at the first trough.",
+              "math": "t = 2.218442\\ldots \\implies s(t) = -1.467294\\ldots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to 3 significant figures",
+              "explanation": "Give the signed minimum value of $s(t)$.",
+              "math": "s_{\\min} = -1.47\\,\\text{cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find a minimum point: $(2.21844\\ldots, -1.46729\\ldots)$ **(M1)**",
+            "$-1.47$ **A1**"
+          ],
+          "examinerNotes": "Keep the negative sign here because the question asks for the minimum *value of the displacement function* $s(t)$, not the minimum distance."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the displacement of $P$ from $\\text{O}$ when $t = 3.5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 3.5$ into $s(t)$",
+              "explanation": "Evaluate $s(3.5)$ on your GDC (in radian mode).",
+              "math": "s(3.5) = 2^{1 - 0.7} \\sin\\left(\\frac{7\\pi}{3}\\right) = 1.066202\\ldots \\approx 1.07\\,\\text{cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$s(3.5) = 1.06620\\ldots \\approx 1.07$ **A1**"
+          ],
+          "examinerNotes": "Make sure your GDC is set to **radians** whenever differentiating or evaluating $\\sin\\left(\\frac{2\\pi t}{3}\\right)$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Hence, determine",
+          "prompt": "Hence, determine the **total distance** travelled by $P$ in the first $3.5$ seconds.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Break the motion into monotonic segments",
+              "explanation": "From $t = 0$ to $t = 3.5$, the particle goes from $\\text{O}$ out to $+1.80645\\ldots$ and back to $\\text{O}$, then out to $-1.46729\\ldots$ and back to $\\text{O}$, and finally out to $+1.06620\\ldots$ at $t = 3.5$.",
+              "math": "d = 2(1.806451\\ldots) + 2(1.467294\\ldots) + 1.066202\\ldots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Sum the segment lengths",
+              "explanation": "Evaluate the total distance using unrounded values (or check with $\\int_0^{3.5} |s'(t)|\\,\\mathrm{d}t$).",
+              "math": "d = 7.61369\\ldots \\approx 7.61\\,\\text{cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to sum distances from $\\text{O}$ involving maximum, minimum, and displacement at $t = 3.5$ **(M1)**",
+            "$1.80645\\ldots \\times 2 + 1.46729\\ldots \\times 2 + 1.06620\\ldots$ **(A1)**",
+            "$7.61\\,\\text{cm}$ **A1**"
+          ],
+          "examinerNotes": "Notice $t = 3.5 < 3.718\\ldots$, so at $t = 3.5$ the particle has not yet reached the second positive peak—it is still moving away from $\\text{O}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Write down",
+          "context": "The first time that $P$ returns and passes through $\\text{O}$ is when $t = T$.",
+          "prompt": "Write down the value of $T$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $s(t) = 0$ for the first positive root",
+              "explanation": "Since $2^{1 - t/5} > 0$, $s(t) = 0$ when $\\sin\\left(\\frac{2\\pi t}{3}\\right) = 0$. The first positive zero is at $\\frac{2\\pi t}{3} = \\pi \\implies t = \\frac{3}{2}$.",
+              "math": "T = 1.5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$T = 1.5$ **A1**"
+          ],
+          "examinerNotes": "The full period of $\\sin\\left(\\frac{2\\pi t}{3}\\right)$ is $3$ seconds, so the particle passes through $\\text{O}$ every half-period: $T = 1.5$ seconds."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Determine",
+          "context": "The particle passes through $\\text{O}$ every $T$ seconds. A sequence $u_1, u_2, u_3 \\ldots$ is formed where $u_1, u_2, u_3 \\ldots$ are the largest distances from $\\text{O}$ in each of the intervals $0 < t < T$, $T < t < 2T$, $2T < t < 3T \\ldots$ respectively. It is known that $u_1, u_2, u_3 \\ldots$ form a geometric sequence.",
+          "prompt": "Determine the value of the common ratio $r$ of this geometric sequence.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the ratio of two consecutive maximum distances",
+              "explanation": "From parts (a)(i) and (b)(i), $u_1 = 1.806451\\ldots$ and $u_2 = |-1.467294\\ldots| = 1.467294\\ldots$. (Equivalently, since each peak occurs $T = 1.5$ seconds later, the amplitude scales by $2^{-1.5/5} = 2^{-0.3}$.)",
+              "math": "r = \\frac{u_2}{u_1} = \\frac{1.467294\\ldots}{1.806451\\ldots} = 2^{-0.3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate and round to 3 significant figures",
+              "explanation": "Record the common ratio.",
+              "math": "r = 0.812252\\ldots \\approx 0.812",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to divide two of $u_1, u_2, u_3 \\ldots$: e.g., $\\frac{1.46729\\ldots}{1.80645\\ldots}$ or $\\frac{1.19181\\ldots}{1.46729\\ldots}$ **(M1)**",
+            "$r = 0.812$ ($0.812252\\ldots$) **A1**"
+          ],
+          "examinerNotes": "Because $u_n$ are *distances* (all positive), $r = +0.812$, not $-0.812$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the **total distance** travelled by the particle if it were to continue to move in this way indefinitely.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the sum to infinity of the maximum distances",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.8), since $|r| = 0.812252\\ldots < 1$, the sum to infinity converges.",
+              "math": "S_\\infty = \\frac{u_1}{1 - r} = \\frac{1.806451\\ldots}{1 - 0.812252\\ldots} = 9.621699\\ldots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Account for both outward and return travel",
+              "explanation": "During each interval of length $T$, the particle moves from $\\text{O}$ to a distance $u_k$ and then **back** to $\\text{O}$, travelling a distance of $2u_k$ per interval.",
+              "math": "\\text{Total distance} = 2 \\times S_\\infty = 2 \\times 9.621699\\ldots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to 3 significant figures",
+              "explanation": "State the final infinite total distance with units.",
+              "math": "\\text{Total distance} = 19.2433\\ldots \\approx 19.2\\,\\text{cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use the sum to infinity formula: $S_\\infty = \\frac{1.80645\\ldots}{1 - 0.812252\\ldots} = 9.62167\\ldots$ **(M1)**",
+            "Recognition that the total distance is double their $S_\\infty$: $2 \\times 9.62167\\ldots$ **(M1)**",
+            "$19.2\\,\\text{cm}$ **A1**"
+          ],
+          "examinerNotes": "This is identical in structure to bouncing-ball problems: double the sum to infinity because every swing goes both away from $\\text{O}$ and back to $\\text{O}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.8-q6",
+      "label": "Maclaurin Series for arctan(x) & Error Bounds",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "November 2025, Paper 3, TZ3, Q2 (Calculator Allowed)",
+      "subtopics": [
+        "infinite geometric series",
+        "Maclaurin series",
+        "integration",
+        "integration by parts",
+        "alternating series error bound"
+      ],
+      "context": "The following question uses Maclaurin series to investigate approximations of mathematical constants and the accuracies of such approximations.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given $|x| < 1$, find the sum to infinity of the geometric series $1 - x^2 + x^4 - x^6 + \\ldots$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify $u_1$ and $r$ and apply $S_\\infty$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.8), $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$. Here $u_1 = 1$ and $r = -x^2$ (since $|x| < 1 \\implies |-x^2| < 1$).",
+              "math": "S_\\infty = \\frac{1}{1 - (-x^2)}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Remove the double negative in the denominator.",
+              "math": "S_\\infty = \\frac{1}{1 + x^2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use $S_\\infty = \\frac{u_1}{1 - r}$ **(M1)**",
+            "$\\frac{1}{1 + x^2}$ **A1**"
+          ],
+          "examinerNotes": "You can also group pairs with $u_1 = 1 - x^2$ and $r = x^4$, which simplifies to the same result $\\frac{1-x^2}{1-x^4} = \\frac{1}{1+x^2}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence, use",
+          "prompt": "Hence, use integration to show that the Maclaurin series of $\\arctan x$ may be expressed as\n\n$$\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\ldots.$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate the left-hand side",
+              "explanation": "From the IB Math AA HL Formula Booklet, the integral of $\\frac{1}{1+x^2}$ is $\\arctan x$.",
+              "math": "\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\arctan x + c_1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate the series term-by-term",
+              "explanation": "Integrate each term of $1 - x^2 + x^4 - x^6 + \\ldots$ using the power rule.",
+              "math": "\\int (1 - x^2 + x^4 - x^6 + \\ldots)\\,\\mathrm{d}x = c_2 + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Determine the constant of integration using $x = 0$",
+              "explanation": "Equating the two results gives $\\arctan x = c + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\ldots$. Substitute $x = 0$ to find $c = 0$.",
+              "math": "\\arctan 0 = c + 0 \\implies c = 0 \\implies \\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\ldots",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "$\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x = \\arctan x$ $(+ c)$ **A1**",
+            "$\\int (1 - x^2 + x^4 - x^6 + \\ldots)\\,\\mathrm{d}x = (c +)\\, x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\ldots$ **A1**",
+            "When $x = 0$, $\\arctan 0 = c + 0 \\implies c = 0$, giving the required series **R1 AG**"
+          ],
+          "examinerNotes": "Never forget to explicitly find the constant of integration $c = 0$ by substituting $x = 0$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Using $x = \\frac{1}{\\sqrt{3}}$ and the first **three** (non-zero) terms of the Maclaurin series of $\\arctan x$, find an approximation for $\\pi$ to three decimal places.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the approximation using $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}$",
+              "explanation": "Substitute $x = \\frac{1}{\\sqrt{3}}$ into the first three terms of the series.",
+              "math": "\\frac{\\pi}{6} = \\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the sum and multiply by $6$",
+              "explanation": "Compute the three terms on a GDC, then multiply by $6$ to isolate $\\pi$.",
+              "math": "\\frac{\\pi}{6} \\approx 0.52603017\\ldots \\implies \\pi \\approx 6(0.52603017\\ldots) = 3.156181\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Round to three decimal places",
+              "explanation": "Provide the final approximation to 3 d.p.",
+              "math": "\\pi \\approx 3.156",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6} \\approx \\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 + \\frac{1}{5}\\left(\\frac{1}{\\sqrt{3}}\\right)^5$ **A1**",
+            "Attempt to evaluate the three-term sum **M1**",
+            "$\\pi \\approx 3.156$ (3 d.p.) **A1**"
+          ],
+          "examinerNotes": "Watch the requested rounding carefully: the question specifies **three decimal places**, so write $3.156$ (not $3.16$)."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "The Maclaurin series of $\\arctan x$ is an example of an alternating series, i.e., a series where consecutive terms are positive and negative. Consider the following theorem:\n\n> **Theorem:** For alternating series with terms of decreasing magnitude, the error obtained in using a finite number of terms is less than or equal to the absolute value of the next term in the sequence.\n\nUsing the theorem, the maximum error in using the first three (non-zero) terms as an approximation to $\\arctan x$ is given by $\\left|-\\frac{x^7}{7}\\right|$. In other words,\n\n$$\\left|\\arctan x - \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5}\\right)\\right| \\le \\left|-\\frac{x^7}{7}\\right|.$$",
+          "prompt": "Determine how many (non-zero) terms of the series would need to be used, such that the error in approximating $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right)$ is less than $0.0001$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the general error bound term",
+              "explanation": "If we use $k$ non-zero terms, the next term has exponent and denominator $n = 2k + 1$.",
+              "math": "\\frac{1}{n}\\left(\\frac{1}{\\sqrt{3}}\\right)^n < 0.0001",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Test consecutive odd values of $n$ on GDC",
+              "explanation": "Evaluate the error bound term for increasing odd powers $n = 7, 9, 11, 13$.",
+              "math": "n = 11\\;(k = 5): \\; \\frac{(1/\\sqrt{3})^{11}}{11} = 0.0002160\\ldots > 0.0001; \\quad n = 13\\;(k = 6): \\; \\frac{(1/\\sqrt{3})^{13}}{13} = 0.00006092\\ldots < 0.0001",
+              "markTag": "M1"
+            },
+            {
+              "label": "Conclude the number of terms required",
+              "explanation": "Since the 7th term ($n = 13$) is the first term smaller than $0.0001$, we need the first $6$ non-zero terms.",
+              "math": "6 \\text{ (non-zero) terms are needed.}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that the error term is $\\frac{x^{2m-1}}{2m-1}$ (or $\\frac{x^{2m+1}}{2m+1}$ or $\\frac{x^n}{n}$) **(M1)**",
+            "Solve inequality giving $n = 12.211675\\ldots$ (or test consecutive terms: $n=11 \\to 0.0002159\\ldots$, $n=13 \\to 0.00006092\\ldots$) **M1**",
+            "$6$ (non-zero) terms are needed **A1**"
+          ],
+          "examinerNotes": "A very common off-by-one error is answering $7$ instead of $6$. Remember the error bound is the *next* term after the ones you keep: keeping $6$ terms leaves the 7th term ($n=13$) as the error bound."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "By using integration by parts, show that\n\n$$\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}.$$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose $u$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$",
+              "explanation": "Use integration by parts $\\int u\\,\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\,\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$.",
+              "math": "u = \\arctan x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1}{1 + x^2}; \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 \\implies v = x",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the integration by parts formula",
+              "explanation": "Substitute into the formula with limits $0$ and $\\frac{1}{\\sqrt{3}}$.",
+              "math": "\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x = \\Big[x\\arctan x\\Big]_{0}^{\\frac{1}{\\sqrt{3}}} - \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\frac{x}{1 + x^2}\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Evaluate the remaining integral and limits",
+              "explanation": "Notice the numerator $x$ is half the derivative of $1 + x^2$, so $\\int \\frac{x}{1+x^2}\\,\\mathrm{d}x = \\frac{1}{2}\\ln(1 + x^2)$.",
+              "math": "= \\left[x\\arctan x - \\frac{1}{2}\\ln(1 + x^2)\\right]_{0}^{\\frac{1}{\\sqrt{3}}} = \\frac{1}{\\sqrt{3}}\\left(\\frac{\\pi}{6}\\right) - \\frac{1}{2}\\ln\\left(1 + \\frac{1}{3}\\right) - (0 - 0)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to the given exact form",
+              "explanation": "Combine terms inside the fraction and logarithm.",
+              "math": "= \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$u = \\arctan x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$ **(A1)**",
+            "$[x\\arctan x]_0^{1/\\sqrt{3}} - \\int_0^{1/\\sqrt{3}} \\frac{x}{1+x^2}\\,\\mathrm{d}x$ **A1A1** (one mark per term)",
+            "$[x\\arctan x]_0^{1/\\sqrt{3}} - \\frac{1}{2}[\\ln(1+x^2)]_0^{1/\\sqrt{3}} = \\frac{1}{\\sqrt{3}}\\arctan\\frac{1}{\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$ **A1**",
+            "$= \\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}$ **AG**"
+          ],
+          "examinerNotes": "At the lower limit $x = 0$, both $0\\arctan(0) = 0$ and $\\ln(1 + 0) = \\ln 1 = 0$ vanish cleanly."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $\\displaystyle \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7}\\right)\\mathrm{d}x$, giving your answer to six decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate term-by-term or evaluate on GDC",
+              "explanation": "Using the power rule, the antiderivative is $\\frac{x^2}{2} - \\frac{x^4}{12} + \\frac{x^6}{30} - \\frac{x^8}{56}$. Evaluating between $0$ and $\\frac{1}{\\sqrt{3}}$ gives:",
+              "math": "\\left[\\frac{x^2}{2} - \\frac{x^4}{12} + \\frac{x^6}{30} - \\frac{x^8}{56}\\right]_{0}^{\\frac{1}{\\sqrt{3}}} = 0.158421517\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to six decimal places",
+              "explanation": "Keep exactly six decimal places as requested.",
+              "math": "0.158422",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0.158422$ (6 d.p.) **A2**"
+          ],
+          "examinerNotes": "Remember to store the unrounded value $0.158421517\\ldots$ in your GDC for later parts, though the markscheme accepts both rounded and unrounded values in part (h)."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Use",
+          "prompt": "Use the results in parts (e) and (f) to find an approximation for $\\pi$. Give your answer to four decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate the exact integral to the approximation",
+              "explanation": "Set the exact expression from part (e) equal to the numerical estimate from part (f).",
+              "math": "\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\pi$ and round to 4 d.p.",
+              "explanation": "Add $\\frac{1}{2}\\ln\\frac{4}{3}$ and multiply by $6\\sqrt{3}$.",
+              "math": "\\pi \\approx 6\\sqrt{3}\\left(0.158422 + \\frac{1}{2}\\ln\\frac{4}{3}\\right) = 3.14121\\ldots \\approx 3.1412",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3} \\approx 0.158422$ for $\\pi$ **M1**",
+            "$\\pi \\approx 3.1412$ (4 d.p.) **A1**"
+          ],
+          "examinerNotes": "Integrating the Maclaurin series improved the accuracy dramatically: with just four terms, $\\pi \\approx 3.1412$ is already accurate to 3 decimal places."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Verify",
+          "context": "$\\displaystyle \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\ldots\\right)\\mathrm{d}x$ may be considered as the sum of alternating terms.\n\nHence,\n\n$$\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\left(x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\ldots\\right)\\mathrm{d}x = \\int_{0}^{\\frac{1}{\\sqrt{3}}} x\\,\\mathrm{d}x + \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\left(-\\frac{x^3}{3}\\right)\\mathrm{d}x + \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\left(\\frac{x^5}{5}\\right)\\mathrm{d}x + \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\left(-\\frac{x^7}{7}\\right)\\mathrm{d}x + \\ldots.$$\n\n$\\displaystyle \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is approximated using the sum of the first four definite integrals.",
+          "prompt": "Verify that the theorem used in part (d) holds in this case.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the theorem's error bound (5th definite integral)",
+              "explanation": "The next term after $-\\frac{x^7}{7}$ is $+\\frac{x^9}{9}$. Compute the absolute value of its definite integral.",
+              "math": "\\left|\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_{0}^{\\frac{1}{\\sqrt{3}}} = \\frac{(1/3)^5}{90} = 4.5725 \\times 10^{-5} \\approx 4.57 \\times 10^{-5}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the actual error",
+              "explanation": "Subtract the four-term approximation from part (f) from the exact value in part (e).",
+              "math": "\\left|\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422\\right| = |0.158458858\\ldots - 0.158422| = 3.69 \\times 10^{-5}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compare actual error and error bound",
+              "explanation": "Verify that the actual error is less than or equal to the theorem's bound.",
+              "math": "3.69 \\times 10^{-5} < 4.57 \\times 10^{-5} \\implies \\text{the theorem holds.}",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "Theorem error is given by $\\left|\\int_0^{1/\\sqrt{3}} \\frac{x^9}{9}\\,\\mathrm{d}x\\right| = \\left[\\frac{x^{10}}{90}\\right]_0^{1/\\sqrt{3}}$ **(M1)**",
+            "$= 4.57 \\times 10^{-5}$ **A1**",
+            "Attempt to evaluate actual error: $\\left(\\frac{\\pi}{6\\sqrt{3}} - \\frac{1}{2}\\ln\\frac{4}{3}\\right) - 0.158422$ **(M1)**",
+            "$= 3.69 \\times 10^{-5}$ (accept $3.73 \\times 10^{-5}$ using unrounded part (f)) **A1**",
+            "$3.69 \\times 10^{-5} < 4.57 \\times 10^{-5}$, hence theorem holds **R1 AG**"
+          ],
+          "examinerNotes": "Using the unrounded integral $0.158421517\\ldots$ gives an actual error of $3.73 \\times 10^{-5}$, which is also strictly less than $4.57 \\times 10^{-5}$."
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Determine",
+          "context": "Suppose that the maximum error in approximating $\\displaystyle \\int_{0}^{\\frac{1}{\\sqrt{3}}} \\arctan x\\,\\mathrm{d}x$ is required to be at most $1 \\times 10^{-6}$.",
+          "prompt": "Determine the smallest number of (non-zero) terms of the Maclaurin series for $\\arctan x$ that should be used.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express the general integral error bound",
+              "explanation": "For an odd power $n$, the magnitude of the corresponding error integral is:",
+              "math": "\\int_{0}^{\\frac{1}{\\sqrt{3}}} \\frac{x^n}{n}\\,\\mathrm{d}x = \\frac{\\left(\\frac{1}{\\sqrt{3}}\\right)^{n+1}}{n(n+1)} < 1 \\times 10^{-6}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Solve using GDC or test consecutive odd values of $n$",
+              "explanation": "Solving numerically gives $n = 14.3336\\ldots$, so the first odd integer satisfying the inequality is $n = 15$. We can confirm by checking $n = 13$ and $n = 15$ directly:",
+              "math": "n = 13: \\; 2.5123 \\times 10^{-6} > 1 \\times 10^{-6}; \\qquad n = 15: \\; 6.3507 \\times 10^{-7} < 1 \\times 10^{-6}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State the number of non-zero terms required",
+              "explanation": "Since $n = 15$ is the $8$th odd number (the $8$th term of the series), keeping the first $7$ non-zero terms makes the $8$th term the error bound.",
+              "math": "\\text{We require } 7 \\text{ (non-zero) terms.}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition error is of the form $\\int_0^{1/\\sqrt{3}} \\left(\\frac{x^n}{n}\\right)\\mathrm{d}x$ **(M1)**",
+            "$\\frac{(1/\\sqrt{3})^{n+1}}{n(n+1)} < 1 \\times 10^{-6}$ **A1**",
+            "Attempt to solve using GDC **(M1)**",
+            "$n = 14.3336\\ldots \\implies n = 15$ (or check $n = 13 \\to 2.51 \\times 10^{-6}$ and $n = 15 \\to 6.35 \\times 10^{-7}$) **A1**",
+            "(Hence 8th term is the error term, so) we require $7$ (non-zero) terms **A1**"
+          ],
+          "examinerNotes": "Double-check the mapping between term count and exponent: $n = 1$ (1st term), $3$ (2nd), $5$ (3rd), $7$ (4th), $9$ (5th), $11$ (6th), $13$ (7th), $15$ (8th error term). So $7$ non-zero terms are needed."
+        }
+      ]
+    }
+  ]
+}

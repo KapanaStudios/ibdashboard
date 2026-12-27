@@ -1,0 +1,1115 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 1.7",
+  "topicTitle": "Rational exponents, laws of logarithms and exponential equations",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — SL 1.7",
+  "questions": [
+    {
+      "id": "math-t1-1.7-q1",
+      "label": "Complex Exponential with Base 3",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 1, TZ1, Q7 (No Calculator)",
+      "subtopics": [
+        "logarithms",
+        "natural logarithm",
+        "exponential form",
+        "complex numbers",
+        "Euler form"
+      ],
+      "context": "Consider the complex number $z = 3^{i-1}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write",
+          "prompt": "Write the integer $3$ in the form $e^a$ where $a \\in \\mathbb{R}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the inverse relationship between $e^x$ and $\\ln x$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.5), exponential and logarithmic functions are inverses: $a^x = b \\iff x = \\log_a b$, and in particular $x = e^{\\ln x}$ for $x > 0$.",
+              "math": "3 = e^{\\ln 3} \\quad (a = \\ln 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(3 =) e^{\\ln 3}$ OR $a = \\ln 3$ **A1**"
+          ],
+          "examinerNotes": "Always remember that any positive real base $b$ can be rewritten as $b = e^{\\ln b}$, which is the key step when converting $b^{z}$ into Euler form."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Hence, giving your answer in the form $p\\cos(\\ln q)$ where $p, q \\in \\mathbb{Q}^+$, find $\\operatorname{Re}(z)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $z$ in Euler form",
+              "explanation": "Substitute $3 = e^{\\ln 3}$ from part (a) into $z = 3^{i-1}$ and apply the law of exponents $(e^a)^b = e^{ab}$ and $e^{u+v} = e^u e^v$.",
+              "math": "z = \\left(e^{\\ln 3}\\right)^{i-1} = e^{(i-1)\\ln 3} = e^{-\\ln 3} e^{i\\ln 3} = \\frac{1}{3} e^{i\\ln 3}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Extract the real part using Euler's formula",
+              "explanation": "From the Formula Booklet (AHL 1.14), $r e^{i\\theta} = r(\\cos\\theta + i\\sin\\theta)$. Setting $r = \\frac{1}{3}$ and $\\theta = \\ln 3$ gives the real part directly.",
+              "math": "\\operatorname{Re}(z) = \\frac{1}{3}\\cos(\\ln 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$z = \\frac{1}{3} e^{i\\ln 3}$ OR $(\\operatorname{Re}(z) =) e^{-\\ln 3}\\cos(\\ln 3)$ **(A1)**",
+            "$(\\operatorname{Re}(z) =) \\frac{1}{3}\\cos(\\ln 3)$ **A1**"
+          ],
+          "examinerNotes": "Notice that $e^{-\\ln 3} = e^{\\ln(3^{-1})} = \\frac{1}{3}$ must be simplified to a rational number $p \\in \\mathbb{Q}^+$ to satisfy the required form $p\\cos(\\ln q)$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, giving your answer in the form $p\\cos(\\ln q)$ where $p, q \\in \\mathbb{Q}^+$, find $\\operatorname{Re}\\!\\left(\\frac{1}{z}\\right)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Express $\\frac{1}{z}$ in Euler form",
+              "explanation": "Take the reciprocal of $z = \\frac{1}{3} e^{i\\ln 3}$ (or equivalently negate the exponent in $z = e^{(i-1)\\ln 3}$).",
+              "math": "\\frac{1}{z} = 3 e^{-i\\ln 3} = 3\\bigl(\\cos(-\\ln 3) + i\\sin(-\\ln 3)\\bigr)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Take the real part and simplify using evenness of cosine",
+              "explanation": "Since cosine is an even function, $\\cos(-\\theta) = \\cos\\theta$, so $\\cos(-\\ln 3) = \\cos(\\ln 3)$ (equivalently $\\cos\\!\\left(\\ln\\frac{1}{3}\\right)$).",
+              "math": "\\operatorname{Re}\\!\\left(\\frac{1}{z}\\right) = 3\\cos(-\\ln 3) = 3\\cos(\\ln 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{z} = 3e^{-i\\ln 3}\\;(= 3(\\cos(-\\ln 3) + i\\sin(-\\ln 3)))$ OR $\\left(\\operatorname{Re}\\!\\left(\\frac{1}{z}\\right) =\\right) e^{\\ln 3}\\cos(-\\ln 3)$ **(A1)**",
+            "$3\\cos(\\ln 3)$ OR $3\\cos\\!\\left(\\ln\\frac{1}{3}\\right)$ **A1**"
+          ],
+          "examinerNotes": "Both $3\\cos(\\ln 3)$ and $3\\cos\\!\\left(\\ln\\frac{1}{3}\\right)$ are accepted because $\\cos(-\\ln 3) = \\cos(\\ln 3)$ and $-\\ln 3 = \\ln\\!\\left(\\frac{1}{3}\\right)$ with $q = \\frac{1}{3} \\in \\mathbb{Q}^+$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.7-q2",
+      "label": "Logarithmic Inequality by Induction",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ1, Q8 (No Calculator)",
+      "subtopics": [
+        "laws of logarithms",
+        "log inequality",
+        "mathematical induction",
+        "increasing functions"
+      ],
+      "context": "Seema claims that $n > \\log_2 n$ for $n \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $1 + \\log_2 n \\ge \\log_2(n + 1)$ for $n \\in \\mathbb{Z}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $1$ as $\\log_2 2$ and combine logarithms",
+              "explanation": "Use the identity $1 = \\log_a a$ and the product law $\\log_a x + \\log_a y = \\log_a(xy)$ from the Formula Booklet (SL 1.7).",
+              "math": "1 + \\log_2 n = \\log_2 2 + \\log_2 n = \\log_2(2n)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare arguments for $n \\in \\mathbb{Z}^+$",
+              "explanation": "Since $n \\ge 1$, adding $n$ to both sides gives $2n \\ge n + 1$. Because $\\log_2 x$ is a strictly increasing function for $x > 0$, the inequality is preserved when taking $\\log_2$.",
+              "math": "n \\ge 1 \\implies 2n \\ge n + 1 \\implies \\log_2(2n) \\ge \\log_2(n + 1)",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the required result",
+              "explanation": "Substituting $\\log_2(2n) = 1 + \\log_2 n$ completes the proof.",
+              "math": "1 + \\log_2 n \\ge \\log_2(n + 1) \\quad \\text{for } n \\in \\mathbb{Z}^+",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$1 + \\log_2 n = \\log_2 2 + \\log_2 n = \\log_2(2n)$ **A1**",
+            "$2n \\ge n + 1$ OR $\\log_2(2n) \\ge \\log_2(n + 1)$ (for $n \\in \\mathbb{Z}^+$) (since $\\log_2 x$ is an increasing function) **R1**",
+            "$1 + \\log_2 n \\ge \\log_2(n + 1)$ (for $n \\in \\mathbb{Z}^+$) **AG**",
+            "*Note: Do not award A0R1.*"
+          ],
+          "examinerNotes": "Explicitly justify why $2n \\ge n + 1$ implies $\\log_2(2n) \\ge \\log_2(n + 1)$ by noting that $\\log_2 x$ is an increasing function (since the base $2 > 1$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Use",
+          "prompt": "Use mathematical induction and the result from part (a) to prove that Seema's claim is valid.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Verify the base case $n = 1$",
+              "explanation": "Let $P_n$ be the statement $n > \\log_2 n$. Evaluate both sides for $n = 1$.",
+              "math": "\\text{LHS} = 1, \\quad \\text{RHS} = \\log_2 1 = 0 \\implies 1 > 0 \\text{ (true for } n = 1\\text{)}",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the inductive hypothesis",
+              "explanation": "Clearly assume the statement holds for some positive integer $n = k$. Avoid vague phrasing such as \"let $n = k$\".",
+              "math": "\\text{Assume } P_k \\text{ is true for some } k \\in \\mathbb{Z}^+: \\quad k > \\log_2 k",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the hypothesis to the $n = k + 1$ left-hand side",
+              "explanation": "Add $1$ to both sides of the inductive hypothesis $k > \\log_2 k$.",
+              "math": "k + 1 > 1 + \\log_2 k",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the result from part (a)",
+              "explanation": "Chain the inequality from part (a), $1 + \\log_2 k \\ge \\log_2(k + 1)$, to reach the target RHS for $P_{k+1}$.",
+              "math": "k + 1 > 1 + \\log_2 k \\ge \\log_2(k + 1) \\implies k + 1 > \\log_2(k + 1)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the concluding induction statement",
+              "explanation": "Combine the base case and inductive step to conclude the claim holds for all positive integers.",
+              "math": "\\text{If } P_k \\text{ is true then } P_{k+1} \\text{ is true; since } P_1 \\text{ is true, } n > \\log_2 n \\;\\forall n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "For $n = 1$: $\\log_2 1 = 0$ and $1 > 0$ OR $\\text{LHS} = 1$, $\\text{RHS} = \\log_2 1 = 0$ OR $\\log_2 2 > \\log_2 1$ (so true for $n = 1$) **R1**",
+            "Assume true for $n = k$, i.e. $k > \\log_2 k$ **M1** *(Award M0 for \"let $n = k$\" or \"assume $n = k$ is true\"; \"Assume $P_k$ true\" is accepted.)*",
+            "Hence $1 + k > 1 + \\log_2 k$ (using assumption) **M1**",
+            "$\\ge \\log_2(k + 1)$ (using result from part (a)) **A1**",
+            "Hence if true for $n = k$ then true for $n = k + 1$, and as true for $n = 1$, therefore true for all $n \\in \\mathbb{Z}^+$ **R1** *(Only award final R1 if the first three marks have been awarded.)*"
+          ],
+          "examinerNotes": "In induction proofs, the final R1 mark depends on having earned the base case R1, the clearly worded assumption M1, and the inductive step M1. Note also that $a > b$ and $b \\ge c$ implies strict inequality $a > c$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.7-q3",
+      "label": "Exponential, Logarithmic and Rational Functions",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ2, Q10 (No Calculator)",
+      "subtopics": [
+        "inverse functions",
+        "exponential equations",
+        "logarithms",
+        "transformations",
+        "composite functions",
+        "integration yielding ln"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 4^x$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $f^{-1}(8)$. Express your answer in the form $\\frac{p}{q}$ where $p, q \\in \\mathbb{Z}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inverse equation",
+              "explanation": "By definition of an inverse function, $f^{-1}(8) = x \\iff f(x) = 8$.",
+              "math": "4^x = 8 \\quad \\bigl(\\text{or } f^{-1}(8) = \\log_4 8\\bigr)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Rewrite both sides with a common base",
+              "explanation": "Express $4 = 2^2$ and $8 = 2^3$ so exponents can be equated (equivalently, use change of base $\\frac{\\log_2 8}{\\log_2 4}$).",
+              "math": "(2^2)^x = 2^3 \\implies 2^{2x} = 2^3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Equate exponents and solve for $x$",
+              "explanation": "Since $2^u$ is one-to-one, $2x = 3$.",
+              "math": "2x = 3 \\implies x = \\frac{3}{2} \\implies f^{-1}(8) = \\frac{3}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$4^x = 8$ OR $f^{-1}(x) = \\log_4 x$ OR $f^{-1}(8) = \\log_4 8$ **(A1)**",
+            "Attempt to use indices with same base OR change of base of logs: $2^{2x} = 2^3$, $4^x = 4^{3/2}$, OR $f^{-1}(8) = \\log_4 4^{3/2}$, OR $f^{-1}(8) = \\frac{\\log_2 8}{\\log_2 4}$ **(M1)**",
+            "$f^{-1}(8) = \\frac{3}{2}$ **A1**"
+          ],
+          "examinerNotes": "You do not need to find the general formula $f^{-1}(x)$ first; solving $4^x = 8$ directly is faster and reduces algebraic slips."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $g^{-1}(x)$.",
+          "context": "The function $g$ is defined by $g(x) = 1 + \\log_2 x$, where $x \\in \\mathbb{R}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Interchange $x$ and $y$",
+              "explanation": "Write $y = 1 + \\log_2 x$, then swap $x$ and $y$ to find the inverse relation.",
+              "math": "x = 1 + \\log_2 y",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Isolate the logarithm and convert to exponential form",
+              "explanation": "Subtract $1$ from both sides, then apply the Formula Booklet definition $a^u = b \\iff \\log_a b = u$.",
+              "math": "x - 1 = \\log_2 y \\implies y = 2^{x-1} \\implies g^{-1}(x) = 2^{x-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Interchanging $x$ and $y$ (seen anywhere): $x = 1 + \\log_2 y$ OR $y - 1 = \\log_2 x$ **(M1)**",
+            "$x - 1 = \\log_2 y$ OR $2^{y-1} = x$",
+            "$g^{-1}(x) = 2^{x-1}$ (or equivalent) **A1**"
+          ],
+          "examinerNotes": "Check the answer by substituting $x = 1$: $g(1) = 1 + 0 = 1$, and $g^{-1}(1) = 2^0 = 1$. Also $g(2) = 2$, $g^{-1}(2) = 2$; $g(4) = 3$, $g^{-1}(3) = 4$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Describe",
+          "prompt": "Describe a sequence of transformations that transforms the graph of $y = g^{-1}(x)$ to the graph of $y = f(x)$.",
+          "context": "Recall that $f(x) = 4^x$ and $g^{-1}(x) = 2^{x-1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $f(x)$ with base $2$",
+              "explanation": "Express both functions with the same base $2$ so the transformations can be read directly.",
+              "math": "g^{-1}(x) = 2^{x-1}, \\qquad f(x) = 4^x = (2^2)^x = 2^{2x}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Describe the sequence of transformations (Method 1)",
+              "explanation": "First replace $x$ with $x + 1$ to shift $2^{x-1}$ to $2^x$ (horizontal translation $1$ unit left). Then replace $x$ with $2x$ to get $2^{2x}$ (horizontal stretch with scale factor $\\frac{1}{2}$). Alternatively (Method 2), apply a horizontal stretch with scale factor $\\frac{1}{2}$ to get $2^{2x-1} = \\frac{1}{2} \\cdot 2^{2x}$, followed by a vertical stretch with scale factor $2$ (in either order).",
+              "math": "2^{x-1} \\xrightarrow{\\text{translate } \\binom{-1}{0}} 2^{x} \\xrightarrow{\\text{horiz. stretch s.f. } \\frac{1}{2}} 2^{2x} = 4^x",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1**: a horizontal translation/shift by $1$ unit to the left (do not accept 'move'), followed by a horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (accept horizontal compression by a factor of $2$). One correct transformation **A1**; two correct transformations in the correct order **A1**.",
+            "**Method 2**: horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (accept horizontal compression by a factor of $2$) **A1**; vertical stretch/dilation with scale factor $2$ **A1**. *(Order is not important in Method 2.)*"
+          ],
+          "examinerNotes": "Never write \"move\" for a translation—use \"translation\" or \"shift\" and state both direction and magnitude. For Method 1, the order matters: stretching horizontally by $\\frac{1}{2}$ first would give $2^{2x-1}$, not $2^{2(x+1)-1}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $(f \\circ g)(x) = 4x^2$.",
+          "context": "Recall that $f(x) = 4^x$ ($x \\in \\mathbb{R}$) and $g(x) = 1 + \\log_2 x$ ($x \\in \\mathbb{R}^+$).",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form the composite function $f(g(x))$",
+              "explanation": "Substitute $g(x) = 1 + \\log_2 x$ into $f(x) = 4^x$.",
+              "math": "(f \\circ g)(x) = f(1 + \\log_2 x) = 4^{1 + \\log_2 x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Split the exponent and rewrite base $4$ as $2^2$",
+              "explanation": "Use $a^{u+v} = a^u a^v$ and $4 = 2^2$ so the base matches $\\log_2 x$.",
+              "math": "4^{1 + \\log_2 x} = 4 \\times 4^{\\log_2 x} = 4 \\times 2^{2\\log_2 x}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the power law and inverse property of logs",
+              "explanation": "Rewrite $2\\log_2 x = \\log_2(x^2)$ and use $2^{\\log_2(x^2)} = x^2$ (valid for $x > 0$).",
+              "math": "4 \\times 2^{\\log_2(x^2)} = 4x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find composite function: $f(1 + \\log_2 x) = 4^{1 + \\log_2 x}$ **M1**",
+            "$4 \\times 4^{\\log_2 x}$ OR $4 \\times 2^{2\\log_2 x}$ OR $4^{\\log_2(2x)}$ OR $2^{2 + 2\\log_2 x}$ OR $4^{\\log_4 4 + 2\\log_4 x}$ **(A1)**",
+            "$4 \\times 2^{\\log_2(x^2)}$ OR $2^{\\log_2((2x)^2)}$ OR $4^{\\log_4(4x^2)}$ **A1**",
+            "$= 4x^2$ **AG**"
+          ],
+          "examinerNotes": "Because $4 \\times 2^{2\\log_2 x}$ is an exponent of a base-$2$ logarithm, move the coefficient $2$ into the exponent inside the log ($2\\log_2 x = \\log_2 x^2$) before cancelling $2^{\\log_2(\\cdot)}$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$.",
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1}$, $x \\ne -\\frac{1}{2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator of $2x + 1$",
+              "explanation": "Work from the left-hand side by writing $2x - 1$ as $\\frac{(2x-1)(2x+1)}{2x+1}$.",
+              "math": "2x - 1 + \\frac{1}{2x+1} = \\frac{(2x-1)(2x+1) + 1}{2x+1}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Expand the difference of two squares and simplify",
+              "explanation": "Use $(a-b)(a+b) = a^2 - b^2$ with $a = 2x$ and $b = 1$.",
+              "math": "\\frac{4x^2 - 1 + 1}{2x+1} = \\frac{4x^2}{2x+1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{(2x-1)(2x+1)+1}{2x+1}$ **(A1)**",
+            "$= \\frac{4x^2 - 1 + 1}{2x+1}$ **A1**",
+            "$2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$ **AG** *(Accept working from RHS to LHS.)*"
+          ],
+          "examinerNotes": "Working from LHS to RHS with a common denominator is cleaner and less error-prone than polynomial long division from RHS to LHS, though both receive full marks."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find the area of $R$, giving your answer in the form $p + q\\ln r$, where $p, q, r \\in \\mathbb{Q}^+$.",
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1} = 2x - 1 + \\frac{1}{2x+1}$, $x \\ne -\\frac{1}{2}$. The diagram shows part of the graph of $h$. Let $R$ be the region enclosed by the graph of $h$ and the $x$-axis, between the lines $x = 1$ and $x = 3$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-1-7-rational-exponents-log-laws/q3-region-r.svg",
+              "alt": "Graph of h(x) = 4x^2/(2x+1) with shaded region R enclosed between the curve, the x-axis, x = 1, and x = 3",
+              "caption": "Graph of $h$ showing the shaded region $R$ for $1 \\le x \\le 3$."
+            }
+          ],
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the definite integral for the area of $R$",
+              "explanation": "Since $h(x) > 0$ on $[1, 3]$, the area of $R$ is $\\int_1^3 h(x)\\,\\mathrm{d}x$. Substitute the rewritten form from part (d)(i).",
+              "math": "A = \\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate each term",
+              "explanation": "Integrate $2x - 1$ using the power rule to get $x^2 - x$, and integrate $\\frac{1}{2x+1}$ using the reverse chain rule $\\int \\frac{1}{ax+b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax+b| + C$.",
+              "math": "\\left[x^2 - x + \\frac{1}{2}\\ln|2x+1|\\right]_1^3",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Substitute the upper and lower limits",
+              "explanation": "Evaluate the antiderivative at $x = 3$ and subtract its value at $x = 1$.",
+              "math": "\\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify using the quotient law of logarithms",
+              "explanation": "Combine the logarithms using $\\ln a - \\ln b = \\ln\\!\\left(\\frac{a}{b}\\right)$ to express the answer in the required form $p + q\\ln r$.",
+              "math": "A = 6 + \\frac{1}{2}\\ln 7 - \\frac{1}{2}\\ln 3 = 6 + \\frac{1}{2}\\ln\\frac{7}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Enclosed area is $\\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\mathrm{d}x$; attempt to integrate (at least one correct term or $\\ln(2x+1)$ seen) **(M1)**",
+            "$x^2 - x + \\frac{1}{2}\\ln|2x+1| (+c)$ **A1A1** *(A1 for $x^2 - x$ and A1 for $\\frac{1}{2}\\ln|2x+1|$; accept $\\frac{1}{2}\\ln(2x+1)$.)*",
+            "Substitute correct limits into their integrated expression and subtract: $\\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)$ **(M1)**",
+            "$A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}$ **A1**"
+          ],
+          "examinerNotes": "Don't forget the factor of $\\frac{1}{2}$ from the chain rule when integrating $\\frac{1}{2x+1}$, and always combine $\\ln 7 - \\ln 3$ into a single logarithm $\\ln\\frac{7}{3}$ to match the required form $p + q\\ln r$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.7-q4",
+      "label": "Logarithms in Terms of p and q",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 1, TZ3, Q1 (No Calculator)",
+      "subtopics": [
+        "laws of logarithms",
+        "change of base",
+        "prime factorisation"
+      ],
+      "context": "Let $\\log_{10} 2 = p$ and $\\log_{10} 3 = q$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $\\log_{10} 24$ in terms of $p$ and $q$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Factorise $24$ into primes $2$ and $3$",
+              "explanation": "Write $24 = 8 \\times 3 = 2^3 \\times 3$ so the given logarithms can be applied.",
+              "math": "\\log_{10} 24 = \\log_{10}(2^3 \\times 3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the product and power laws of logarithms",
+              "explanation": "Using the Formula Booklet (SL 1.7), $\\log_a(xy) = \\log_a x + \\log_a y$ and $\\log_a(x^m) = m\\log_a x$.",
+              "math": "\\log_{10}(2^3) + \\log_{10} 3 = 3\\log_{10} 2 + \\log_{10} 3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $p$ and $q$",
+              "explanation": "Replace $\\log_{10} 2$ with $p$ and $\\log_{10} 3$ with $q$.",
+              "math": "3p + q",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct application of $\\log_a(xy) = \\log_a x + \\log_a y$ or $\\log_a(x^m) = m\\log_a x$ **(M1)**",
+            "Correct expression in terms of $\\log_{10} 2$ AND $\\log_{10} 3$: $3\\log_{10} 2 + \\log_{10} 3$ OR $\\log_{10} 2 + \\log_{10} 2 + \\log_{10} 2 + \\log_{10} 3$ **(A1)**",
+            "$3p + q$ **A1**"
+          ],
+          "examinerNotes": "Always reduce the argument to its prime factorisation ($24 = 2^3 \\cdot 3$) before applying log laws."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $\\log_3 8$ in terms of $p$ and $q$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the change of base formula to base $10$",
+              "explanation": "From the Formula Booklet (SL 1.7), $\\log_b a = \\frac{\\log_c a}{\\log_c b}$. Choose $c = 10$ to match the given values.",
+              "math": "\\log_3 8 = \\frac{\\log_{10} 8}{\\log_{10} 3} = \\frac{\\log_{10}(2^3)}{\\log_{10} 3} = \\frac{3\\log_{10} 2}{\\log_{10} 3}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $p$ and $q$",
+              "explanation": "Replace $\\log_{10} 2 = p$ and $\\log_{10} 3 = q$.",
+              "math": "\\frac{3p}{q}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(\\log_3 8 =) \\frac{\\log_{10} 8}{\\log_{10} 3}\\;\\left(= \\frac{3\\log_{10} 2}{\\log_{10} 3}\\right)$ **(A1)**",
+            "$\\frac{3p}{q}$ **A1**"
+          ],
+          "examinerNotes": "Be careful not to invert the fraction: the original base ($3$) always goes in the denominator."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.7-q5",
+      "label": "Rational Simplification and Logarithmic Equation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2025, Paper 1, TZ1, Q2 (No Calculator)",
+      "subtopics": [
+        "factorising quadratics",
+        "rational expressions",
+        "laws of logarithms",
+        "logarithmic equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Given that $x > 7$, show that $\\frac{x}{x^2 - 8x + 7} \\times \\frac{x^2 - 1}{x + 1} \\equiv \\frac{x}{x - 7}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Factorise the quadratic expressions",
+              "explanation": "Factorise $x^2 - 8x + 7 = (x - 7)(x - 1)$ and recognise the difference of two squares $x^2 - 1 = (x - 1)(x + 1)$.",
+              "math": "\\frac{x}{(x-7)(x-1)} \\times \\frac{(x-1)(x+1)}{x+1}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Cancel common non-zero factors",
+              "explanation": "Since $x > 7$, both $x - 1 \\ne 0$ and $x + 1 \\ne 0$, so they cancel cleanly.",
+              "math": "\\frac{x}{(x-7)\\cancel{(x-1)}} \\times \\frac{\\cancel{(x-1)}\\cancel{(x+1)}}{\\cancel{x+1}} \\equiv \\frac{x}{x-7}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to factorise at least one expression **(M1)**",
+            "$\\frac{x}{(x-7)(x-1)} \\times \\frac{(x-1)(x+1)}{x+1}$ OR $\\frac{x(x^2-1)}{(x-7)(x^2-1)}$ OR $\\frac{x(x^2-1)}{(x-7)(x-1)(x+1)}$ **A1**",
+            "$\\frac{x}{x-7}$ **AG**"
+          ],
+          "examinerNotes": "The condition $x > 7$ ensures that the denominator factors $(x-7)$, $(x-1)$, and $(x+1)$ are all strictly positive (and in part (b), that all logarithm arguments are strictly positive)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Hence, or otherwise, solve $\\log_2\\bigl[x(x^2 - 1)\\bigr] - 1 = \\log_2\\bigl[(x^2 - 8x + 7)(x + 1)\\bigr]$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Collect both logarithms on the same side",
+              "explanation": "Subtract $\\log_2\\bigl[(x^2 - 8x + 7)(x + 1)\\bigr]$ from both sides and add $1$ to both sides.",
+              "math": "\\log_2\\bigl[x(x^2 - 1)\\bigr] - \\log_2\\bigl[(x^2 - 8x + 7)(x + 1)\\bigr] = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine using the quotient law of logarithms",
+              "explanation": "Apply $\\log_a A - \\log_a B = \\log_a\\!\\left(\\frac{A}{B}\\right)$ and then substitute the identity from part (a).",
+              "math": "\\log_2\\!\\left(\\frac{x(x^2 - 1)}{(x^2 - 8x + 7)(x + 1)}\\right) = 1 \\implies \\log_2\\!\\left(\\frac{x}{x-7}\\right) = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert from logarithmic to exponential form",
+              "explanation": "Rewrite $\\log_2\\!\\left(\\frac{x}{x-7}\\right) = 1$ using $2^1 = 2$.",
+              "math": "\\frac{x}{x-7} = 2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve the linear equation and check the domain",
+              "explanation": "Multiply both sides by $(x - 7)$ and solve for $x$. Check that $x = 14$ makes all original logarithm arguments positive.",
+              "math": "x = 2(x - 7) = 2x - 14 \\implies x = 14",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1**: Attempt to use subtraction/quotient property of logs: $\\log_2\\!\\left(\\frac{x(x^2-1)}{(x^2-8x+7)(x+1)}\\right)$ **(M1)**; valid attempt to rewrite equation with (or without) logs on both sides **(M1)**; $2 = \\frac{x}{x-7}$ OR $\\log_2\\!\\left(\\frac{x}{x-7}\\right) = \\log_2 2$ OR $2^{\\log_2(x/(x-7))} = 2^1$ **(A1)**; $x = 14$ **A1**.",
+            "**Method 2**: Attempt to use $1 = \\log_2 2$ **(M1)**; attempt to use subtraction/quotient property of logs **(M1)**; $\\log_2\\!\\left(\\frac{x^3-x}{2}\\right) = \\log_2\\bigl((x^2-8x+7)(x+1)\\bigr)$ OR $\\frac{x(x^2-1)}{2} = (x-1)(x-7)(x+1)$ **(A1)**; $\\frac{x}{2} = x - 7 \\implies x = 14$ **A1**."
+          ],
+          "examinerNotes": "Always check that your solution lies in the domain of every logarithm in the original equation: at $x = 14$, $x(x^2-1) = 14(195) > 0$ and $(x^2-8x+7)(x+1) = 91(15) > 0$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.7-q6",
+      "label": "Logarithmic Equation with Bases 8 and 4",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "November 2025, Paper 1, TZ3, Q4 (No Calculator)",
+      "subtopics": [
+        "change of base",
+        "laws of logarithms",
+        "rational exponents",
+        "logarithmic equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the equation $3\\log_8(10x) - \\log_4 x = 1$ for $x > 0$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Change both logarithms to base $2$",
+              "explanation": "Since $8 = 2^3$ and $4 = 2^2$, use the Formula Booklet change of base rule $\\log_b a = \\frac{\\log_2 a}{\\log_2 b}$ to rewrite both terms with base $2$.",
+              "math": "3 \\cdot \\frac{\\log_2(10x)}{\\log_2 8} - \\frac{\\log_2 x}{\\log_2 4} = 1 \\implies 3 \\cdot \\frac{\\log_2(10x)}{3} - \\frac{\\log_2 x}{2} = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify using the power law of logarithms",
+              "explanation": "Cancel the factor of $3$ and write $\\frac{1}{2}\\log_2 x = \\log_2\\!\\left(x^{1/2}\\right)$.",
+              "math": "\\log_2(10x) - \\log_2\\!\\left(x^{\\frac{1}{2}}\\right) = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Combine into a single logarithm using the quotient law",
+              "explanation": "Apply $\\log_2 A - \\log_2 B = \\log_2\\!\\left(\\frac{A}{B}\\right)$ and simplify $\\frac{x}{x^{1/2}} = x^{1/2} = \\sqrt{x}$.",
+              "math": "\\log_2\\!\\left(\\frac{10x}{x^{1/2}}\\right) = 1 \\implies \\log_2\\!\\left(10\\sqrt{x}\\right) = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert to exponential form",
+              "explanation": "Exponentiate both sides with base $2$ to eliminate the logarithm.",
+              "math": "10\\sqrt{x} = 2^1 = 2 \\implies \\sqrt{x} = \\frac{1}{5}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Square both sides to find $x$",
+              "explanation": "Square both sides and verify $x > 0$.",
+              "math": "x = \\left(\\frac{1}{5}\\right)^2 = \\frac{1}{25}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to apply power rule, quotient rule, or product rule (seen anywhere) **(M1)**",
+            "Attempt to apply change of base rule (seen anywhere) **(M1)**",
+            "Correct equation with same base in all logarithms: $\\log_2(10x) - \\log_2(x^{1/2}) = 1$ OR $\\log_2 10 + \\log_2 x - \\frac{1}{2}\\log_2 x = 1$ OR $\\frac{\\log_4(10x)^3}{\\log_4 8} - \\log_4 x = 1$ **A1**",
+            "Correct equation without logarithms: $10\\sqrt{x} = 2$ OR $\\sqrt{x} = \\frac{2}{10}\\;(= \\frac{1}{5})$ **A1**",
+            "$x = \\frac{1}{25}$ **A1**"
+          ],
+          "examinerNotes": "Choosing base $2$ makes both denominators clean integers ($\\log_2 8 = 3$ and $\\log_2 4 = 2$). Notice how the $3$ in front of $\\log_8(10x)$ cancels immediately with $\\log_2 8 = 3$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.7-q7",
+      "label": "Modelling a Wolf Population: Logistic & Gompertz Models",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "November 2025, Paper 3, TZ1, Q2 (Calculator Allowed)",
+      "subtopics": [
+        "exponential equations",
+        "logistic model",
+        "logarithms",
+        "differential equations",
+        "separation of variables",
+        "Euler's method"
+      ],
+      "context": "In this question researchers are trying to find the most accurate model to use when modelling a population of wolves.\n\nHistorically, a population of wolves in an area had a stable size of $200$. After some years of disruption, the population was reduced to $40$ wolves. At this point, the area became a protected space and the population began to grow again.\n\nResearchers in the area wish to model the size of the wolf population, $x$, as a function of $t$, where $t$ is the time, in years, since the area became protected.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "State",
+          "prompt": "State the assumption being made in assuming $L = 200$.",
+          "context": "Initially, the researchers consider using the logistic model $x = \\frac{L}{1 + Ce^{-kt}}$, where $L, C, k \\in \\mathbb{R}^+$. The researchers decide to let $L = 200$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Interpret the parameter $L$ in the logistic model",
+              "explanation": "As $t \\to \\infty$, $e^{-kt} \\to 0$ (since $k > 0$), so $x \\to L$. Thus $L$ represents the long-term stable population (carrying capacity).",
+              "math": "\\lim_{t \\to \\infty} \\frac{L}{1 + Ce^{-kt}} = L = 200",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "That the stable/long-term population will be the same as before the disruption *(condone 'the maximum value / carrying capacity of the population will be 200')* **A1**"
+          ],
+          "examinerNotes": "Link your statement back to the historical context: assuming $L = 200$ assumes the environment can still support the same long-term stable population as before the disruption."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $C$.",
+          "context": "Using the logistic model $x = \\frac{200}{1 + Ce^{-kt}}$: at $t = 0$, the population of wolves is $40$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the initial condition $(t, x) = (0, 40)$",
+              "explanation": "Replace $t$ with $0$ and $x$ with $40$ in the logistic model. Recall $e^0 = 1$.",
+              "math": "40 = \\frac{200}{1 + Ce^0} = \\frac{200}{1 + C}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $C$",
+              "explanation": "Multiply both sides by $(1 + C)$ and isolate $C$.",
+              "math": "40 + 40C = 200 \\implies 40C = 160 \\implies C = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute into logistic function: $40 = \\frac{200}{1 + Ce^0}$ **(M1)**",
+            "$40 + 40C = 200 \\implies C = 4$ **A1**"
+          ],
+          "examinerNotes": "Since $200/40 = 5$, we immediately get $1 + C = 5$, giving $C = 4$."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $k$.",
+          "context": "With $L = 200$ and $C = 4$, the logistic model is $x = \\frac{200}{1 + 4e^{-kt}}$. At $t = 5$, the population of wolves is found to have increased to $70$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $(t, x) = (5, 70)$ into the logistic model",
+              "explanation": "Plug in $t = 5$ and $x = 70$.",
+              "math": "70 = \\frac{200}{1 + 4e^{-5k}}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Isolate $e^{-5k}$ and take the natural logarithm",
+              "explanation": "Solve algebraically for $e^{-5k}$, then apply $\\ln$ to both sides (or solve directly using GDC).",
+              "math": "1 + 4e^{-5k} = \\frac{200}{70} = \\frac{20}{7} \\implies 4e^{-5k} = \\frac{13}{7} \\implies e^{-5k} = \\frac{13}{28}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Calculate $k$",
+              "explanation": "Divide by $-5$ and round to three significant figures (store the full unrounded value in your GDC for later parts).",
+              "math": "k = -\\frac{1}{5}\\ln\\!\\left(\\frac{13}{28}\\right) = -\\frac{1}{5}\\ln\\!\\left(\\frac{130}{280}\\right) \\approx 0.153451\\ldots \\approx 0.153",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct substitution into their logistic function: $70 = \\frac{200}{1 + 4e^{-5k}}$ **(A1)**",
+            "$k = 0.153\\;\\left(0.153451\\ldots,\\; -\\frac{1}{5}\\ln\\!\\left(\\frac{130}{280}\\right)\\right)$ **A1**"
+          ],
+          "examinerNotes": "Store the full exact value of $k$ in your calculator memory so you do not introduce rounding error in part (a)(iv)."
+        },
+        {
+          "part": "(a)(iv)",
+          "commandTerm": "Use",
+          "prompt": "Use your model to predict the size of the wolf population in the area $10$ years after it became protected. Give your answer correct to the nearest whole number.",
+          "context": "Logistic model: $x = \\frac{200}{1 + 4e^{-kt}}$ with $k = 0.153451\\ldots$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 10$ and the unrounded value of $k$",
+              "explanation": "Evaluate $x(10)$ using the stored value of $k$ (or exact $-\\frac{1}{5}\\ln(13/28)$).",
+              "math": "x = \\frac{200}{1 + 4e^{-10 \\times 0.153451\\ldots}} = 107.397\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Since the problem asks for the nearest whole number, $107.397\\ldots$ rounds to $107$.",
+              "math": "x = 107",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct substitution into their logistic function: $x = \\frac{200}{1 + 4e^{-10 \\times 0.153451\\ldots}} = 107.397\\ldots$ **(A1)**",
+            "$x = 107$ **A1**"
+          ],
+          "examinerNotes": "Check how cleanly the exact form works without rounding: $e^{-10k} = (e^{-5k})^2 = \\left(\\frac{13}{28}\\right)^2 = \\frac{169}{784}$, so $x = \\frac{200}{1 + 4(169/784)} = \\frac{200}{1 + 169/196} = \\frac{39200}{365} \\approx 107.397$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ when $x = 200$.",
+          "context": "An alternative model for population growth is called the Gompertz model. When applied by the researchers to the wolf population, this model satisfies the differential equation $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = ax\\ln\\!\\left(\\frac{200}{x}\\right)$, $a \\in \\mathbb{R}^+$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = 200$ into the differential equation",
+              "explanation": "Since $\\frac{200}{200} = 1$ and $\\ln 1 = 0$, the derivative vanishes immediately.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = a(200)\\ln\\!\\left(\\frac{200}{200}\\right) = 200a\\ln 1 = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0$ **A1**"
+          ],
+          "examinerNotes": "Recall that \"Write down\" signals a direct one-step result requiring minimal working."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Interpret",
+          "prompt": "Interpret your answer to part (b)(i) in context.",
+          "context": "From part (b)(i), $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0$ when $x = 200$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Interpret the zero rate of change in terms of the wolf population",
+              "explanation": "When $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0$, the population is neither increasing nor decreasing, so $200$ is the equilibrium (stable) population size.",
+              "math": "\\text{The wolf population is steady/stable at } 200 \\text{ (equilibrium population).}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "The population is steady/stable (at $200$) OR this ($200$) is the equilibrium population *(accept 'the rate of change of wolf population is zero'; do not accept '200 is the maximum')* **A1**"
+          ],
+          "examinerNotes": "A zero first derivative alone does not prove a maximum—use \"equilibrium\", \"stable\", or \"zero rate of change\"."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f'(x) = \\frac{-1}{x\\ln\\!\\left(\\frac{200}{x}\\right)}$.",
+          "context": "Consider the function $f(x) = \\ln(\\ln 200 - \\ln x)$, where $0 < x < 200$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate using the chain rule",
+              "explanation": "Apply $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\bigl[\\ln(u(x))\\bigr] = \\frac{u'(x)}{u(x)}$ with $u(x) = \\ln 200 - \\ln x$. Since $\\ln 200$ is constant, $u'(x) = -\\frac{1}{x}$.",
+              "math": "f'(x) = \\frac{1}{\\ln 200 - \\ln x} \\times \\left(-\\frac{1}{x}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the quotient law of logarithms",
+              "explanation": "Rewrite $\\ln 200 - \\ln x = \\ln\\!\\left(\\frac{200}{x}\\right)$ to obtain the target expression.",
+              "math": "f'(x) = \\frac{-1}{x\\ln\\!\\left(\\frac{200}{x}\\right)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**Method 1**: $\\frac{1}{\\ln 200 - \\ln x} \\times$ an attempt to differentiate $\\ln 200 - \\ln x$ **M1**; $f'(x) = \\frac{1}{\\ln 200 - \\ln x} \\times \\left(-\\frac{1}{x}\\right)$ **A1**.",
+            "**Method 2**: $\\frac{1}{\\ln(200/x)} \\times \\frac{x}{200} \\times -\\frac{200}{x^2}$ **M1A1**.",
+            "$= \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}$ **AG**"
+          ],
+          "examinerNotes": "Keeping $\\ln 200 - \\ln x$ separate before differentiating is much simpler than differentiating $\\ln(200/x)$ using the quotient rule."
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, use separation of variables to show that the general solution of $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = ax\\ln\\!\\left(\\frac{200}{x}\\right)$, where $0 < x < 200$, can be written as $\\ln x = \\ln 200 - Ae^{-at}$, where $A$ is an arbitrary positive constant.",
+          "context": "From part (b)(iii), the derivative of $f(x) = \\ln(\\ln 200 - \\ln x)$ is $f'(x) = \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate the variables $x$ and $t$",
+              "explanation": "Divide both sides by $x\\ln\\!\\left(\\frac{200}{x}\\right)$ and multiply by $-\\mathrm{d}t$ so the LHS matches $f'(x)$ from part (b)(iii).",
+              "math": "\\int \\frac{-1}{x\\ln\\!\\left(\\frac{200}{x}\\right)}\\,\\mathrm{d}x = \\int -a\\,\\mathrm{d}t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate both sides",
+              "explanation": "Use the \"Hence\" result from part (b)(iii) on the LHS and integrate $-a$ with respect to $t$ on the RHS, including a constant of integration $c$.",
+              "math": "\\ln(\\ln 200 - \\ln x) = -at + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Exponentiate both sides and introduce $A = e^c$",
+              "explanation": "Apply $e^{(\\cdot)}$ to both sides and write $e^{-at+c} = e^c e^{-at} = Ae^{-at}$, where $A = e^c > 0$.",
+              "math": "\\ln 200 - \\ln x = e^{-at+c} = Ae^{-at}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rearrange to isolate $\\ln x$",
+              "explanation": "Add $\\ln x$ and subtract $Ae^{-at}$ from both sides.",
+              "math": "\\ln x = \\ln 200 - Ae^{-at}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to separate variables **M1**",
+            "$\\int \\frac{-1}{x\\ln(200/x)}\\,\\mathrm{d}x = \\int -a\\,\\mathrm{d}t$ *(also accept $\\int \\frac{1}{x\\ln(200/x)}\\,\\mathrm{d}x = \\int a\\,\\mathrm{d}t$)* **A1**",
+            "$\\ln(\\ln 200 - \\ln x) = -at\\;(+c)$ **A1A1** *(A1 for LHS, A1 for RHS)*",
+            "$\\ln 200 - \\ln x = e^{-at+c}$ OR $\\ln 200 - \\ln x = Ae^{-at}$ ($A = e^c$) **A1**",
+            "$\\ln x = \\ln 200 - Ae^{-at}$ **AG**"
+          ],
+          "examinerNotes": "Always check the sign of the argument of the outer logarithm: since $0 < x < 200$, $\\ln 200 - \\ln x > 0$, so absolute value bars are not needed."
+        },
+        {
+          "part": "(b)(v)",
+          "commandTerm": "Find",
+          "prompt": "Use the size of the wolf population at $t = 0$ to find the value of $A$. Give your answer in the form $A = \\ln p$, where $p \\in \\mathbb{Z}^+$.",
+          "context": "General solution of the Gompertz model: $\\ln x = \\ln 200 - Ae^{-at}$. At $t = 0$, $x = 40$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $(t, x) = (0, 40)$ into the general solution",
+              "explanation": "Recall that $e^{-a(0)} = e^0 = 1$.",
+              "math": "\\ln 40 = \\ln 200 - Ae^0 = \\ln 200 - A",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $A$ using the quotient law of logarithms",
+              "explanation": "Isolate $A$ and combine $\\ln 200 - \\ln 40$ into a single natural logarithm.",
+              "math": "A = \\ln 200 - \\ln 40 = \\ln\\!\\left(\\frac{200}{40}\\right) = \\ln 5 \\quad (p = 5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct substitution: $\\ln 40 = \\ln 200 - Ae^{-0}$ **(A1)**",
+            "$A = \\ln 5$ ($p = 5$) **A1** *(Award A1A0 for an unsupported decimal $1.61$.)*"
+          ],
+          "examinerNotes": "Keep $A$ exact as $\\ln 5$ rather than $1.61$ since the question specifies the form $A = \\ln p$ with $p \\in \\mathbb{Z}^+$."
+        },
+        {
+          "part": "(b)(vi)",
+          "commandTerm": "Show that",
+          "prompt": "Use the size of the wolf population at $t = 5$, given in part (a), to show that $a = 0.0855$, correct to three significant figures.",
+          "context": "Gompertz model with $A = \\ln 5$: $\\ln x = \\ln 200 - (\\ln 5)e^{-at}$. At $t = 5$, $x = 70$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $(t, x) = (5, 70)$ into the Gompertz model",
+              "explanation": "Replace $t$ with $5$ and $x$ with $70$.",
+              "math": "\\ln 70 = \\ln 200 - (\\ln 5)e^{-5a}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Isolate $e^{-5a}$ and solve for $a$",
+              "explanation": "Rearrange to find $e^{-5a} = \\frac{\\ln(200/70)}{\\ln 5}$, take $\\ln$ of both sides, and display at least $4$ significant figures before rounding to $3$ s.f.",
+              "math": "a = -\\frac{1}{5}\\ln\\!\\left(\\frac{\\ln(200/70)}{\\ln 5}\\right) = 0.2\\ln\\!\\left(\\frac{\\ln 5}{\\ln(200/70)}\\right) = 0.0854528\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Round to three significant figures",
+              "explanation": "Confirm that the unrounded value rounds to the given value.",
+              "math": "a = 0.0855 \\quad (\\text{to 3 s.f.})",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Correct substitution: $\\ln 70 = \\ln 200 - (\\ln 5)e^{-5a}$ **A1**",
+            "$a = 0.0854528\\ldots$ *(or exact value equivalent to $0.2\\ln\\left(\\frac{\\ln 5}{\\ln(200/70)}\\right)$)* **A1**",
+            "$a = 0.0855$ to $3$ significant figures **AG**"
+          ],
+          "examinerNotes": "On \"Show that\" questions involving rounding, always write down at least 4–6 significant figures (e.g. $0.0854528\\ldots$) before stating the rounded result $0.0855$."
+        },
+        {
+          "part": "(b)(vii)",
+          "commandTerm": "Use",
+          "prompt": "Use the Gompertz model to predict the size of the wolf population at $t = 10$. Give your answer correct to the nearest whole number.",
+          "context": "Gompertz model: $\\ln x = \\ln 200 - (\\ln 5)e^{-at}$, with $a = 0.0854528\\ldots$ (or $0.0855$ to 3 s.f.).",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $t = 10$ into the model",
+              "explanation": "Use the unrounded value $a = 0.0854528\\ldots$ (the markscheme also accepts the 3 s.f. value $0.0855$).",
+              "math": "\\ln x = \\ln 200 - (\\ln 5)e^{-10 \\times 0.0854528\\ldots}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Exponentiate to find $x$",
+              "explanation": "Compute $x = e^{\\text{RHS}}$ on your GDC.",
+              "math": "x = 200 \\cdot 5^{-e^{-10a}} = 100.839\\ldots \\quad (\\text{or } 100.871\\ldots \\text{ using } a = 0.0855)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "In both cases, $x$ rounds to $101$.",
+              "math": "x = 101",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct substitution: $\\ln x = \\ln 200 - (\\ln 5)e^{-10 \\times 0.0854528\\ldots}$ **(A1)**",
+            "$100.839\\ldots$ *(accept $100.871\\ldots$ from use of 3 s.f. $0.0855$)* **(A1)**",
+            "$101$ to the nearest whole number **A1**"
+          ],
+          "examinerNotes": "Don't forget to exponentiate $\\ln x$ at the end! A common mistake is reporting $\\ln x \\approx 4.61$ instead of $x = e^{4.6135\\ldots} \\approx 101$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Comment",
+          "prompt": "Comment on the predictions made by the two models.",
+          "context": "After $10$ years, the wolf population is measured and is found to be $85$. (Logistic prediction: $107$; Gompertz prediction: $101$.)",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare both predictions with the actual population of $85$",
+              "explanation": "Both models predict a value greater than $85$, and the Gompertz prediction ($101$) is closer to $85$ than the logistic prediction ($107$).",
+              "math": "85 < 101 < 107 \\implies \\text{Both overestimate; Gompertz is closer to the actual value.}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Both are overestimates OR the Gompertz is closer to the true value **A1**"
+          ],
+          "examinerNotes": "Keep comparisons concise and explicitly reference the actual value of $85$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Use",
+          "prompt": "Use Euler's method, with a step size of $0.5$ years and an initial value of $x_0 = 70$ when $t = 5$, to find an estimate for the size of the wolf population when $t = 10$. Give your answer correct to the nearest whole number.",
+          "context": "By tracking individual wolves, the researchers find that about $3\\%$ of the wolf population emigrate from the protected area each year. They decide to adapt the Gompertz model to satisfy the differential equation $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0.0855x\\ln\\!\\left(\\frac{200}{x}\\right) - 0.03x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write down the Euler recurrence formula",
+              "explanation": "From the Formula Booklet (AHL 5.18), $x_{n+1} = x_n + h \\cdot f(t_n, x_n)$ with step size $h = 0.5$.",
+              "math": "x_{n+1} = x_n + 0.5\\left(0.0855x_n\\ln\\!\\left(\\frac{200}{x_n}\\right) - 0.03x_n\\right)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Iterate $10$ steps from $t = 5$ to $t = 10$ on your GDC",
+              "explanation": "Starting with $t_0 = 5, x_0 = 70$, compute each step: $t_1 = 5.5, x_1 = 72.092$; $t_2 = 6.0, x_2 = 74.155$; $t_3 = 6.5, x_3 = 76.188$; $t_4 = 7.0, x_4 = 78.188$; $t_5 = 7.5, x_5 = 80.155$; $t_6 = 8.0, x_6 = 82.086$; $t_7 = 8.5, x_7 = 83.980$; $t_8 = 9.0, x_8 = 85.835$; $t_9 = 9.5, x_9 = 87.652$; $t_{10} = 10.0, x_{10} = 89.428$.",
+              "math": "t_1 = 5.5,\\; x_1 \\approx 72.09; \\quad t_2 = 6.0,\\; x_2 \\approx 74.15; \\quad \\ldots; \\quad t_{10} = 10.0,\\; x_{10} = 89.42804",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round the final estimate to the nearest whole number",
+              "explanation": "At $t = 10$, $x_{10} = 89.42803\\ldots$ rounds to $89$ wolves.",
+              "math": "x(10) \\approx 89 \\text{ wolves}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use Euler's method **(M1)**",
+            "$x_{n+1} = x_n + 0.5\\left(0.0855x_n\\ln\\left(\\frac{200}{x_n}\\right) - 0.03x_n\\right)$ **(A1)**",
+            "Evidence of correct use of Euler's method *(any correct value of $x_{n+1}$ for $n = 2, 3, \\ldots$ seen)* **(A1)**",
+            "After $10$ years the population will be $89$ wolves ($89.42803\\ldots$) **A1**"
+          ],
+          "examinerNotes": "Use your GDC's recursion/sequence mode or spreadsheet so you retain full floating-point precision through all $10$ steps from $t = 5$ to $t = 10$."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Comment",
+          "prompt": "Comment on your answer.",
+          "context": "Actual population at $t = 10$ is $85$. Predictions: Logistic $= 107$, Gompertz $= 101$, Adapted Gompertz (Euler) $= 89$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare the adapted Gompertz estimate to $85$ and the previous models",
+              "explanation": "Including the $3\\%$ annual emigration rate reduces the prediction from $101$ to $89$, which is much closer to the actual population of $85$ (though still a slight overestimate).",
+              "math": "|89 - 85| = 4 < |101 - 85| = 16 < |107 - 85| = 22",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correctly compare their result to the actual number of wolves or to the other models or both *(e.g. 'it is more accurate / realistic than the other models', 'still a slight overestimate but much closer to 85')* **A1**"
+          ],
+          "examinerNotes": "A strong Paper 3 comment mentions both the comparison to the actual data ($85$) and the improvement over the earlier models ($107$ and $101$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.7-q8",
+      "label": "Change of Base and Cube Root Log Equation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2026, Paper 1, TZA, Q4 (No Calculator)",
+      "subtopics": [
+        "change of base",
+        "laws of logarithms",
+        "rational exponents",
+        "logarithmic equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\log_{25}(81x^2) = \\log_5 9 + \\log_5 x$ for $x > 0$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the change of base formula to base $5$",
+              "explanation": "From the Formula Booklet (SL 1.7), $\\log_b a = \\frac{\\log_c a}{\\log_c b}$. Since $25 = 5^2$, choose $c = 5$.",
+              "math": "\\log_{25}(81x^2) = \\frac{\\log_5(81x^2)}{\\log_5 25} = \\frac{\\log_5(81x^2)}{2}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Express $81x^2$ as a square",
+              "explanation": "Notice that $81x^2 = (9x)^2$ (valid with positive base since $x > 0$). Alternatively, split using the product law: $\\log_5 81 + \\log_5(x^2) = 2\\log_5 9 + 2\\log_5 x$.",
+              "math": "\\frac{\\log_5\\bigl((9x)^2\\bigr)}{2} = \\frac{2\\log_5(9x)}{2} = \\log_5(9x)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the product law of logarithms",
+              "explanation": "Use $\\log_5(9x) = \\log_5 9 + \\log_5 x$ to reach the required identity.",
+              "math": "\\log_5(9x) = \\log_5 9 + \\log_5 x",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "*Note: May 2026 phone scan — no official mark scheme available; marks below are derived.*",
+            "Attempt to apply change of base formula to base $5$: $\\frac{\\log_5(81x^2)}{\\log_5 25}$ **(M1)**",
+            "Evaluating $\\log_5 25 = 2$ to get $\\frac{1}{2}\\log_5(81x^2)$ **(A1)**",
+            "Applying product/power law of logs: $\\frac{1}{2}(\\log_5 81 + \\log_5 x^2) = \\frac{1}{2}(2\\log_5 9 + 2\\log_5 x)$ OR $\\frac{1}{2}\\log_5((9x)^2) = \\log_5(9x)$ **(A1)**",
+            "Correct simplification to $\\log_5 9 + \\log_5 x$ (noting $x > 0$ so $\\log_5 x$ is defined) **A1** *(AG)*"
+          ],
+          "examinerNotes": "Make sure to show explicitly how both $\\log_5 25 = 2$ and the factor of $2$ from $(9x)^2 = 81x^2$ cancel."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Hence, solve the equation $\\log_5 \\sqrt[3]{x} = \\log_{25}(81x^2) - \\log_5 4$, where $x > 0$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute the result from part (a) and combine logarithms",
+              "explanation": "Replace $\\log_{25}(81x^2)$ with $\\log_5 9 + \\log_5 x$ and combine the RHS using the product and quotient laws.",
+              "math": "\\log_5\\!\\left(x^{\\frac{1}{3}}\\right) = \\log_5 9 + \\log_5 x - \\log_5 4 = \\log_5\\!\\left(\\frac{9x}{4}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Equate the arguments of the base-$5$ logarithms",
+              "explanation": "Since $\\log_5$ is one-to-one, drop the logarithms and isolate the power of $x$.",
+              "math": "x^{\\frac{1}{3}} = \\frac{9x}{4} \\implies \\frac{x}{x^{1/3}} = \\frac{4}{9} \\implies x^{\\frac{2}{3}} = \\frac{4}{9}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Raise both sides to the power $\\frac{3}{2}$ to solve for $x$",
+              "explanation": "Since $x > 0$, take the positive square root first and then cube.",
+              "math": "x = \\left(\\frac{4}{9}\\right)^{\\frac{3}{2}} = \\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Note: May 2026 phone scan — no official mark scheme available; marks below are derived.*",
+            "Substitute part (a) and apply log laws to combine terms: $\\log_5(x^{1/3}) = \\log_5\\!\\left(\\frac{9x}{4}\\right)$ **(M1)**",
+            "Equate arguments and simplify powers of $x$: $x^{1/3} = \\frac{9}{4}x \\implies x^{2/3} = \\frac{4}{9}$ (or cubing both sides: $x = \\frac{729}{64}x^3 \\implies x^2 = \\frac{64}{729}$) **(A1)**",
+            "$x = \\frac{8}{27}$ (since $x > 0$) **A1**"
+          ],
+          "examinerNotes": "Taking the square root before cubing keeps the arithmetic simple without a calculator: $(4/9)^{3/2} = (\\sqrt{4/9})^3 = (2/3)^3 = 8/27$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 1.6",
+  "topicTitle": "Simple deductive proof",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — SL 1.6",
+  "questions": [
+    {
+      "id": "math-t1-1.6-q1",
+      "label": "Family of Rational Curves & Homogeneous Differential Equation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ2, Q1",
+      "subtopics": [
+        "simple deductive proof",
+        "odd functions",
+        "quotient rule",
+        "oblique asymptote",
+        "partial fractions",
+        "homogeneous differential equations"
+      ],
+      "context": "The following question explores features of a family of curves. The family is then linked to a homogeneous differential equation.\n\nConsider the curve given by $y = \\dfrac{x(x^2 - 16)}{x^2 + 16}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "marks": 1,
+          "drawCanvas": {
+            "width": 440,
+            "height": 320,
+            "xMin": -10,
+            "xMax": 10,
+            "yMin": -8,
+            "yMax": 8,
+            "prompt": "Sketch the curve y = x(x² − 16)/(x² + 16) for −10 ≤ x ≤ 10."
+          },
+          "steps": [
+            {
+              "label": "Identify key features and sketch the curve",
+              "explanation": "Use your GDC on the domain $-10 \\le x \\le 10$. The curve is smooth and continuous (since $x^2 + 16 > 0$ for all $x \\in \\mathbb{R}$), passes through $(-4, 0)$, $(0, 0)$, and $(4, 0)$, rises to a local maximum near $(-1.94, 1.20)$, drops to a local minimum near $(1.94, -1.20)$, and grows almost linearly toward the endpoints $(-10, -7.24)$ and $(10, 7.24)$.",
+              "math": "y = \\frac{x(x^2 - 16)}{x^2 + 16}, \\quad -10 \\le x \\le 10",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-1-6-deductive-proof/q1-curve-sketch-solution.svg",
+                  "alt": "Sketch of y = x(x^2 - 16)/(x^2 + 16) on -10 <= x <= 10 showing intercepts (-4,0), (0,0), (4,0), local extrema (-1.94, 1.20) and (1.94, -1.20), and the oblique asymptote y = x.",
+                  "caption": "Solution sketch of $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ for $-10 \\le x \\le 10$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "General shape of curve passing through $(0, 0)$ **A1**"
+          ],
+          "examinerNotes": "Show a clear wave between $x = -4$ and $x = 4$ with the curve flattening toward a straight line of gradient $1$ as $|x|$ increases."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set $y = 0$ and solve for $x$",
+              "explanation": "A fraction equals zero when its numerator equals zero (and the denominator $x^2 + 16$ is never zero for real $x$). Factoring $x^2 - 16 = (x - 4)(x + 4)$ gives three roots.",
+              "math": "x(x^2 - 16) = 0 \\implies x(x - 4)(x + 4) = 0 \\implies x = -4, 0, 4"
+            },
+            {
+              "label": "Write the intercept coordinates",
+              "explanation": "Express all three $x$-intercepts as ordered pairs.",
+              "math": "(-4, 0), \\; (0, 0), \\; (4, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(-4, 0), (0, 0), (4, 0)$ **A1** *(Award **A0** if additional points are given.)*"
+          ],
+          "examinerNotes": "The question asks for coordinates, not just $x$-values, so give all three ordered pairs and nothing extra."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the local maximum point and the coordinates of the local minimum point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the turning points from the GDC",
+              "explanation": "Use the maximum and minimum features on your GDC for $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ (or verify analytically by solving $f'(x) = 0$, which gives $x = \\pm\\sqrt{16(\\sqrt{5} - 2)} \\approx \\pm 1.94347$).",
+              "math": "x_{\\max} \\approx -1.94347, \\quad y_{\\max} \\approx 1.20113; \\qquad x_{\\min} \\approx 1.94347, \\quad y_{\\min} \\approx -1.20113"
+            },
+            {
+              "label": "Round both points to 3 significant figures",
+              "explanation": "Give the coordinates of the local maximum and local minimum to 3 s.f.",
+              "math": "\\text{Local max: } (-1.94, 1.20), \\qquad \\text{Local min: } (1.94, -1.20)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Max $(-1.94, 1.20)$ (from $(-1.94347\\ldots, 1.20113\\ldots)$) **A1**",
+            "Min $(1.94, -1.20)$ (from $(1.94347\\ldots, -1.20113\\ldots)$) **A1**"
+          ],
+          "examinerNotes": "Notice the symmetry: because the function is odd, the local maximum and minimum are reflections of each other through the origin."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State whether the function $f(x) = \\dfrac{x(x^2 - 16)}{x^2 + 16}$ is odd, even or neither. Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $-x$ into $f(x)$",
+              "explanation": "To test parity algebraically, compute $f(-x)$ and compare it with $f(x)$ and $-f(x)$.",
+              "math": "f(-x) = \\frac{(-x)\\left((-x)^2 - 16\\right)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that $f$ is odd",
+              "explanation": "Since $f(-x) = -f(x)$ for all $x \\in \\mathbb{R}$ (equivalently, the graph has rotational symmetry of order $2$ about $(0, 0)$), the function is odd.",
+              "math": "f \\text{ is an odd function}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Odd **A1**",
+            "Since $f(-x) = \\frac{(-x)((-x)^2 - 16)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)$ (or rotational symmetry of order $2$ about $(0, 0)$, or reflection in the $x$-axis followed by the $y$-axis) **R1** *(Do not award **A1R0**.)*"
+          ],
+          "examinerNotes": "Never state 'odd' without a complete justification—the markscheme explicitly forbids awarding **A1R0**."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "context": "Now consider the general curve given by $y = \\dfrac{x(x^2 - A)}{x^2 + A}$, where $A$ is a positive constant and $x \\in \\mathbb{R}$.",
+          "prompt": "Given $f(x) = \\dfrac{x(x^2 - A)}{x^2 + A}$, prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Expand the numerator and apply the quotient rule",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 5, SL 5.6), the quotient rule gives $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{u}{v}\\right) = \\frac{vu' - uv'}{v^2}$. Set $u = x^3 - Ax$ so $u' = 3x^2 - A$, and $v = x^2 + A$ so $v' = 2x$.",
+              "math": "f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Substitute $x = \\sqrt{A}$ into $f'(x)$",
+              "explanation": "Replace $x^2$ with $A$ and $x^3 - Ax = x(x^2 - A)$ with $0$ directly before expanding.",
+              "math": "f'(\\sqrt{A}) = \\frac{(A + A)(3A - A) - 2\\sqrt{A}\\,(A - A)}{(A + A)^2} = \\frac{(2A)(2A) - 0}{(2A)^2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify and state the conclusion",
+              "explanation": "Since $A > 0$, $(2A)^2 \\neq 0$, so the factor cancels completely.",
+              "math": "f'(\\sqrt{A}) = \\frac{4A^2}{4A^2} = 1 \\quad (\\text{independent of } A)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use quotient rule or product rule **(M1)** *(Award **(M1)** only if $A = 16$ or another constant is used.)*",
+            "$f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}$ (or product rule equivalent) **A1A1** *(**A1** numerator, **A1** denominator)*",
+            "$f'(\\sqrt{A}) = \\frac{(2A)(2A) - 0}{(2A)^2} = 1$ **A1**",
+            "Hence independent of $A$ **AG**"
+          ],
+          "examinerNotes": "Keeping $A$ symbolic throughout is essential—substituting a specific value like $A = 16$ only proves the result for one curve and earns at most **(M1)**."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $x - \\dfrac{2Ax}{x^2 + A} \\equiv \\dfrac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine the left-hand side over a common denominator",
+              "explanation": "Write $x$ with denominator $x^2 + A$ so both terms can be merged.",
+              "math": "x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A} \\equiv \\frac{x^3 + Ax - 2Ax}{x^2 + A}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factor the numerator",
+              "explanation": "Combine the like terms $Ax - 2Ax = -Ax$ and factor out $x$.",
+              "math": "\\equiv \\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "**Method 1:** $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A}$ **M1**, $\\equiv \\frac{x^3 - Ax}{x^2 + A}$ **A1**, $\\equiv \\frac{x(x^2 - A)}{x^2 + A}$ **AG**",
+            "**Method 2:** Polynomial long division of $x^3 - Ax$ by $x^2 + A$ **M1**, quotient $x$ and remainder $-2Ax$ **A1**, conclusion **AG** *(No marks for numerical approaches.)*"
+          ],
+          "examinerNotes": "Working from the left-hand side to the right-hand side via a common denominator is shorter and less error-prone than polynomial long division."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, determine the equation of the oblique asymptote to the curve.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Analyze the limiting behavior as $x \\to \\pm\\infty$",
+              "explanation": "Using the identity from part (d)(i), the fractional remainder $\\frac{2Ax}{x^2 + A}$ has a lower-degree numerator than denominator, so it approaches $0$ as $x \\to \\pm\\infty$.",
+              "math": "\\lim_{x \\to \\pm\\infty} \\frac{2Ax}{x^2 + A} = 0 \\implies y = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Oblique asymptote is $y = x$ (since $\\frac{2Ax}{x^2 + A} \\to 0$ as $x \\to \\pm\\infty$) **A1** *(Award **A0** if not given as an equation.)*"
+          ],
+          "examinerNotes": "Always write the asymptote as an equation ($y = x$), never just the expression $x$."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the coordinates of a point on the curve where the oblique asymptote is parallel to the tangent to the curve at that point.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the tangent gradient to the asymptote gradient",
+              "explanation": "The oblique asymptote $y = x$ has gradient $1$. From part (c), $f'(\\sqrt{A}) = 1$, and evaluating $f(\\sqrt{A}) = \\frac{\\sqrt{A}(A - A)}{A + A} = 0$ gives the point $(\\sqrt{A}, 0)$ (by odd symmetry, $(-\\sqrt{A}, 0)$ also works).",
+              "math": "(\\sqrt{A}, 0) \\quad \\text{or} \\quad (-\\sqrt{A}, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(\\sqrt{A}, 0)$ OR $(-\\sqrt{A}, 0)$ **A1**"
+          ],
+          "examinerNotes": "This 'Write down' question connects directly back to part (c)—no further differentiation is needed."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "Now consider the differential equation $x^2 \\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = x(x + y) - y^2$, where $x \\neq 0, \\; y \\neq \\pm x$.\n\nUsing the substitution $y = vx$, the differential equation can be written as $x \\dfrac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$.",
+          "prompt": "Using partial fractions, show that $\\displaystyle\\int \\dfrac{1}{1 - v^2}\\,\\mathrm{d}v = \\dfrac{1}{2}\\ln\\left|\\dfrac{A(1 + v)}{1 - v}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the partial fraction decomposition",
+              "explanation": "Factor the denominator as $1 - v^2 = (1 + v)(1 - v)$ and decompose into partial fractions.",
+              "math": "\\frac{1}{1 - v^2} \\equiv \\frac{B}{1 + v} + \\frac{C}{1 - v}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the constants $B$ and $C$",
+              "explanation": "Multiply through by $(1 + v)(1 - v)$ to get $1 \\equiv B(1 - v) + C(1 + v)$. Substituting $v = -1$ gives $1 = 2B \\implies B = \\frac{1}{2}$; substituting $v = 1$ gives $1 = 2C \\implies C = \\frac{1}{2}$.",
+              "math": "B = \\frac{1}{2}, \\; C = \\frac{1}{2} \\implies \\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\int \\left(\\frac{\\frac{1}{2}}{1 + v} + \\frac{\\frac{1}{2}}{1 - v}\\right)\\mathrm{d}v",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate each term carefully",
+              "explanation": "Remember the chain rule minus sign when integrating $\\frac{1}{1 - v}$, and keep the absolute value bars inside both logarithms.",
+              "math": "= \\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Combine into a single logarithm",
+              "explanation": "Factor out $\\frac{1}{2}$ and apply the logarithm laws $\\ln P + \\ln Q = \\ln(PQ)$ and $\\ln P - \\ln Q = \\ln\\left(\\frac{P}{Q}\\right)$ (since $A > 0$, $|A| = A$).",
+              "math": "= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to write $\\frac{1}{1 - v^2}$ in the form $\\frac{B}{1 + v} + \\frac{C}{1 - v}$ **(M1)** *(Award no marks for attempts that do not involve partial fractions.)*",
+            "$B = \\frac{1}{2}$ and $C = \\frac{1}{2}$ **A1**",
+            "Attempt to integrate their partial fractions **(M1)**",
+            "$\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A$ **A1A1** *(**A1** for first two terms with moduli; **A1** for $\\frac{1}{2}\\ln A$, or $+ c$ rewritten via $A = e^{2c}$.)*",
+            "$= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ **AG**"
+          ],
+          "examinerNotes": "Two common pitfalls cost marks here: forgetting the minus sign from integrating $\\frac{1}{1 - v}$, and omitting the absolute value bars $|\\cdots|$ inside $\\ln$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that a solution to the original differential equation may be expressed in the form $x^2 = \\left|\\dfrac{A(x + y)}{x - y}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate variables in the transformed DE",
+              "explanation": "From $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$, separate variables and integrate both sides using the result from part (e).",
+              "math": "\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate both integrals",
+              "explanation": "The left-hand side integrates to $\\ln|x|$ (the single constant of integration is already absorbed into $A > 0$ on the right-hand side).",
+              "math": "\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the power rule of logarithms and exponentiate",
+              "explanation": "Multiply both sides by $2$ so $2\\ln|x| = \\ln|x|^2 = \\ln(x^2)$, then exponentiate both sides.",
+              "math": "\\ln(x^2) = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right| \\implies x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute back $v = \\frac{y}{x}$ and simplify",
+              "explanation": "Multiply numerator and denominator inside the modulus by $x$ to clear the nested fractions.",
+              "math": "x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| = \\left|\\frac{A(x + y)}{x - y}\\right|",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to separate variables and integrate **(M1)**",
+            "$\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ **A1**",
+            "Attempt to use power rule of logs **(M1)**",
+            "$|x| = \\left|\\frac{A(1 + v)}{1 - v}\\right|^{\\frac{1}{2}}$ OR $x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|$ **A1**",
+            "$x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right|$ **A1**, $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$ **AG** *(At most **(M1)A1(M1)A1A0** for incorrect use or omission of moduli.)*"
+          ],
+          "examinerNotes": "Because $x^2 = |x|^2$ for all real $x$, multiplying by $2$ before exponentiating cleanly removes the square root."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Now consider only the case where $\\dfrac{A(x + y)}{x - y} > 0$.",
+          "prompt": "Show that a solution to the original differential equation is $y = \\dfrac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Drop the absolute value bars",
+              "explanation": "Since $\\frac{A(x + y)}{x - y} > 0$, the absolute value bars in part (f) can be removed directly.",
+              "math": "x^2 = \\frac{A(x + y)}{x - y}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear the denominator and expand",
+              "explanation": "Multiply both sides by $x - y$ and expand both sides.",
+              "math": "x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay",
+              "markTag": "M1"
+            },
+            {
+              "label": "Collect all $y$ terms and factor out $y$",
+              "explanation": "Move terms containing $y$ to one side and terms without $y$ to the other, then factor both sides.",
+              "math": "x^3 - Ax = x^2 y + Ay \\implies x(x^2 - A) = y(x^2 + A)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide by $x^2 + A$",
+              "explanation": "Since $A > 0$, $x^2 + A > 0$ for all real $x$, so we can safely divide by $x^2 + A$.",
+              "math": "y = \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$x^2 = \\frac{A(x + y)}{x - y}$ **(A1)**",
+            "Attempt to clear denominator **M1**",
+            "Attempt to isolate $y$ **M1**",
+            "$x(x^2 - A) = y(x^2 + A)$ (or $x^3 - Ax = y(x^2 + A)$) **A1** *(The $y$ must be factored out for the final **A1**.)*",
+            "$y = \\frac{x(x^2 - A)}{x^2 + A}$ **AG**"
+          ],
+          "examinerNotes": "Show the explicit factoring step $y(x^2 + A)$ before dividing—the markscheme requires it for the final **A1**."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.6-q2",
+      "label": "Open-Topped Box Optimization & Integer Volume Proofs",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ3, Q2",
+      "subtopics": [
+        "simple deductive proof",
+        "optimization",
+        "second derivative test",
+        "quadratic formula",
+        "parity and divisibility"
+      ],
+      "context": "This question asks you to consider open-topped boxes formed by cutting square corners from an $a \\times b$ sheet of cardboard and folding the sides. In particular, you are asked to investigate conditions for which the maximum volume of a box is an integer.\n\nA rectangular sheet of cardboard measures $a\\text{ cm}$ by $b\\text{ cm}$ where $a < b$.\n\nA square of side length $x\\text{ cm}$ is cut from each corner and the resulting sheet of cardboard is then folded to form an open-topped box with a rectangular base.\n\nThis is shown in the following diagrams.\n\nThe volume, $V\\text{ cm}^3$, of a box is given by $V = x(a - 2x)(b - 2x)$ where $0 \\le x \\le \\dfrac{a}{2}$.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-1-6-deductive-proof/q2-open-box-diagram.svg",
+          "alt": "Flat rectangular cardboard sheet measuring a cm by b cm with x cm square corners cut out, next to the folded open-topped box with base (a - 2x) by (b - 2x) and height x cm.",
+          "caption": "Flat cardboard sheet ($a\\text{ cm} \\times b\\text{ cm}$) and resulting open-topped box."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $V$ when $x = 0$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = 0$",
+              "explanation": "With no corner cut out, the box height is $0$, so the volume is $0$.",
+              "math": "V(0) = 0 \\cdot a \\cdot b = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0$ **A1**"
+          ],
+          "examinerNotes": "Both boundary values give degenerate zero-volume boxes."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $V$ when $x = \\dfrac{a}{2}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{a}{2}$",
+              "explanation": "The factor $(a - 2x)$ becomes $a - a = 0$, so the box has zero width and zero volume.",
+              "math": "V\\!\\left(\\frac{a}{2}\\right) = \\frac{a}{2}(0)(b - a) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0$ **A1**"
+          ],
+          "examinerNotes": "Since $a < b$, $x = \\frac{a}{2}$ is the upper endpoint of the feasible domain."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $V = 4x^3 - 2(a + b)x^2 + abx$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand the product of the two linear factors",
+              "explanation": "Multiply $(a - 2x)(b - 2x)$ first before multiplying through by $x$.",
+              "math": "V = x\\left(ab - 2ax - 2bx + 4x^2\\right) = x\\left(4x^2 - 2(a + b)x + ab\\right)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Distribute $x$ across all terms",
+              "explanation": "Multiply each term inside the bracket by $x$ and order by descending powers of $x$.",
+              "math": "V = 4x^3 - 2(a + b)x^2 + abx",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempts to expand a product of two of the side lengths **(M1)**",
+            "$V = x(4x^2 - 2(a + b)x + ab)$ (or $4x^3 - 2ax^2 - 2bx^2 + abx$) **A1**",
+            "$V = 4x^3 - 2(a + b)x^2 + abx$ **AG**"
+          ],
+          "examinerNotes": "Keep the intermediate expanded step visible before jumping to the given result."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the only solutions of $\\dfrac{\\mathrm{d}V}{\\mathrm{d}x} = 0$ are $x = \\dfrac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate $V$ with respect to $x$",
+              "explanation": "Apply the power rule to each term of $V = 4x^3 - 2(a + b)x^2 + abx$, treating $a$ and $b$ as constants.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the quadratic formula to $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 2, SL 2.7), for $Ax^2 + Bx + C = 0$ with $A = 12$, $B = -4(a + b)$, and $C = ab$, substitute into $x = \\frac{-B \\pm \\sqrt{B^2 - 4AC}}{2A}$.",
+              "math": "x = \\frac{-(-4(a + b)) \\pm \\sqrt{\\left(-4(a + b)\\right)^2 - 4(12)(ab)}}{24}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Expand and simplify the discriminant",
+              "explanation": "Expand $(-4(a + b))^2 = 16(a^2 + 2ab + b^2)$ and subtract $48ab$, then factor out $16$.",
+              "math": "x = \\frac{4(a + b) \\pm \\sqrt{16a^2 + 32ab + 16b^2 - 48ab}}{24} = \\frac{4(a + b) \\pm 4\\sqrt{a^2 - ab + b^2}}{24}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Cancel the common factor of $4$",
+              "explanation": "Divide numerator and denominator by $4$ to reach the required formula.",
+              "math": "x = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempts to find $\\frac{\\mathrm{d}V}{\\mathrm{d}x}$ **(M1)**; $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab$ **A1**",
+            "Attempts to solve $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$ using the quadratic formula **(M1)**; $x = \\frac{-(-4(a + b)) \\pm \\sqrt{(-4(a + b))^2 - 4(12)(ab)}}{24}$ **(A1)**",
+            "Attempts to expand inside the square root / factor out $4$ **(M1)**; $x = \\frac{4(a + b) \\pm 4\\sqrt{a^2 + 2ab + b^2 - 3ab}}{24}$ **A1**",
+            "$x = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}$ **AG** *(Alternative: substituting both roots into $\\frac{\\mathrm{d}V}{\\mathrm{d}x}$ to get $0$, and stating it is a quadratic so there are no other solutions.)*"
+          ],
+          "examinerNotes": "Watch parentheses inside the square root: write $(-4(a + b))^2$, never $-4(a + b)^2$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "In parts (d) and (e), the following three results are given:\n\n- $x = \\dfrac{(a + b) + \\sqrt{a^2 - ab + b^2}}{6}$ lies outside the interval $0 \\le x \\le \\dfrac{a}{2}$.\n- $x = \\dfrac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$ lies inside the interval $0 \\le x \\le \\dfrac{a}{2}$.\n- $\\sqrt{a^2 - ab + b^2} > 0$.\n\nLet $x_m = \\dfrac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$.",
+          "prompt": "Use $\\dfrac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$ to show that there is a local maximum of $V$ at $x = x_m$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the second derivative $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$",
+              "explanation": "Differentiate $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab$ with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} = 24x - 4(a + b)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State the second derivative test condition",
+              "explanation": "A stationary point is a local maximum if the second derivative is negative there.",
+              "math": "\\text{Local maximum when } \\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Substitute $x = x_m$ into $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$",
+              "explanation": "Since $\\frac{24}{6} = 4$, the $4(a + b)$ terms cancel completely.",
+              "math": "\\left.\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}\\right|_{x = x_m} = 24\\!\\left(\\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}\\right) - 4(a + b) = -4\\sqrt{a^2 - ab + b^2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Conclude that $x_m$ gives a local maximum",
+              "explanation": "Using the given fact $\\sqrt{a^2 - ab + b^2} > 0$, we have $-4\\sqrt{a^2 - ab + b^2} < 0$.",
+              "math": "-4\\sqrt{a^2 - ab + b^2} < 0 \\implies \\text{local maximum at } x = x_m",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempts to find $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$ **(M1)**; $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} = 24x - 4(a + b)$ **A1**",
+            "$\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0$ (or equivalent in words) **R1**",
+            "Substitutes $x_m$ into $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$ **(M1)**",
+            "$= -4\\sqrt{a^2 - ab + b^2} < 0$ **A1**",
+            "So $x_m$ gives a local maximum of $V$ **AG**"
+          ],
+          "examinerNotes": "Explicitly state the condition $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0$ to earn the reasoning mark **R1**."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Explain",
+          "prompt": "Use your answers to parts (a) and (d) to explain why $x_m$ will give the maximum volume, $V_m$, of the box.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare the local maximum against the endpoints",
+              "explanation": "On the closed interval $0 \\le x \\le \\frac{a}{2}$, a continuous function attains its global maximum either at an endpoint or at a stationary point inside the interval. Since $x_m$ is the only stationary point in $\\left[0, \\frac{a}{2}\\right]$, gives a local maximum with $V_m > 0$, and $V = 0$ at both endpoints ($x = 0$ and $x = \\frac{a}{2}$), $x_m$ must give the global maximum volume $V_m$.",
+              "math": "V(0) = V\\!\\left(\\frac{a}{2}\\right) = 0 < V(x_m)",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "The maximum volume occurs either at the endpoints (where $V = 0$ for $x = 0$ and $x = \\frac{a}{2}$) or at the local maximum (where $V_m > 0$) **R1**, hence $x_m$ gives the global maximum **AG**"
+          ],
+          "examinerNotes": "A local maximum is not automatically a global maximum unless you also check the endpoints of the domain."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "context": "In parts (f) to (h), consider a method for generating sets of positive integer values for $x_m$ and hence $V_m$.\n\nConsider the case where $a = 2st - s^2$, $b = t^2 - s^2$, and $s, t \\in \\mathbb{Z}^+$.",
+          "prompt": "Given that $a < b$, show that $t > 2s$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $a$ and $b$ into the inequality $a < b$",
+              "explanation": "Replace $a$ with $2st - s^2$ and $b$ with $t^2 - s^2$.",
+              "math": "2st - s^2 < t^2 - s^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Add $s^2$ and divide by $t$",
+              "explanation": "Cancelling $-s^2$ leaves $t^2 > 2st$. Since $t \\in \\mathbb{Z}^+$, we know $t > 0$, so dividing both sides by $t$ preserves the inequality sign.",
+              "math": "t^2 > 2st \\xRightarrow{\\;t > 0\\;} t > 2s",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "$2st - s^2 < t^2 - s^2$ **A1**",
+            "$t^2 > 2st$ and since $t \\in \\mathbb{Z}^+$ (dividing both sides by $t > 0$) **R1**",
+            "$\\implies t > 2s$ **AG**"
+          ],
+          "examinerNotes": "Always justify dividing an inequality by a variable by stating $t > 0$ (since $t \\in \\mathbb{Z}^+$)."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "It is given that $\\sqrt{a^2 - ab + b^2} = s^2 - st + t^2$. You are **not** required to show this result.",
+          "prompt": "By substituting for each of $a$, $b$ and $\\sqrt{a^2 - ab + b^2}$ in terms of $s$ and $t$, show that $x_m = \\dfrac{s(t - s)}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute all three expressions into $x_m$",
+              "explanation": "Insert $a = 2st - s^2$, $b = t^2 - s^2$, and $\\sqrt{a^2 - ab + b^2} = s^2 - st + t^2$ into $x_m = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$.",
+              "math": "x_m = \\frac{(2st - s^2) + (t^2 - s^2) - (s^2 - st + t^2)}{6}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Collect like terms in the numerator",
+              "explanation": "The $t^2$ terms cancel ($t^2 - t^2 = 0$), the $s^2$ terms give $-3s^2$, and the $st$ terms give $3st$.",
+              "math": "x_m = \\frac{-3s^2 + 3st}{6} = \\frac{3s(t - s)}{6}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify the fraction",
+              "explanation": "Divide numerator and denominator by $3$.",
+              "math": "x_m = \\frac{s(t - s)}{2}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempts to substitute $a$, $b$, and $\\sqrt{a^2 - ab + b^2}$ in terms of $s$ and $t$ **(M1)**",
+            "$x_m = \\frac{(2st - s^2) + (t^2 - s^2) - (s^2 - st + t^2)}{6}$ **A1**",
+            "$= \\frac{-3s^2 + 3st}{6}$ **A1**",
+            "$x_m = \\frac{s(t - s)}{2}$ **AG**"
+          ],
+          "examinerNotes": "Use parentheses carefully around $-(s^2 - st + t^2)$ so the sign of $-st$ becomes $+st$."
+        },
+        {
+          "part": "(h)(i)",
+          "commandTerm": "Explain",
+          "prompt": "Given that $a, b \\in \\mathbb{Z}^+$, use $V_m = x_m(a - 2x_m)(b - 2x_m)$ to explain why $s$ being even implies that $V_m$ is an integer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Deduce that $x_m$ is an integer when $s$ is even",
+              "explanation": "If $s$ is even, then $s = 2k$ for some $k \\in \\mathbb{Z}^+$. Substituting into $x_m = \\frac{s(t - s)}{2}$ gives $x_m = k(t - s)$, which is an integer (since $s, t \\in \\mathbb{Z}^+$).",
+              "math": "s = 2k \\implies x_m = \\frac{2k(t - s)}{2} = k(t - s) \\in \\mathbb{Z}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Deduce that $V_m$ is a product of integers",
+              "explanation": "Since $a, b, x_m \\in \\mathbb{Z}$, each factor $x_m$, $(a - 2x_m)$, and $(b - 2x_m)$ is an integer, so their product $V_m$ is an integer.",
+              "math": "V_m = x_m(a - 2x_m)(b - 2x_m) \\in \\mathbb{Z}",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "When $s$ is even, $x_m = \\frac{s(t - s)}{2}$ is an integer **R1**",
+            "Hence $V_m = x_m(a - 2x_m)(b - 2x_m)$ is a product of integers (since $a, b \\in \\mathbb{Z}^+$) **R1**, so $V_m$ is an integer **AG**"
+          ],
+          "examinerNotes": "Both steps must be explicitly stated: first why $x_m$ is an integer, then why the product of three integer factors is an integer."
+        },
+        {
+          "part": "(h)(ii)",
+          "commandTerm": "State",
+          "prompt": "State another condition on $s$ and a corresponding condition on $t$, that implies that both $x_m$ and $V_m$ are integers.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check when $s(t - s)$ is even for odd $s$",
+              "explanation": "For $x_m = \\frac{s(t - s)}{2}$ to be an integer, $s(t - s)$ must be even. If $s$ is **odd**, then $(t - s)$ must be even, which happens if and only if $t$ is also **odd**.",
+              "math": "s \\text{ is odd AND } t \\text{ is odd} \\implies t - s \\text{ is even} \\implies x_m, V_m \\in \\mathbb{Z}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "When $s$ is odd AND $t$ is odd (so $s(t - s)$ is even), $x_m$ and $V_m$ are both integers **A1**"
+          ],
+          "examinerNotes": "You must state conditions on BOTH $s$ and $t$ together (odd + odd = even)."
+        },
+        {
+          "part": "(h)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, or otherwise, find an integer value of $x_m$ and the corresponding integer value of $V_m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose a valid pair $(s, t)$ satisfying all conditions",
+              "explanation": "We need $s, t \\in \\mathbb{Z}^+$, $t > 2s$ (from part (f)), and either $s$ even or both $s$ and $t$ odd. The smallest valid pair is $s = 1, t = 3$.",
+              "math": "s = 1, \\quad t = 3 \\qquad (3 > 2(1), \\text{ both odd})",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Calculate $a$, $b$, and $x_m$",
+              "explanation": "Substitute $s = 1$ and $t = 3$ into $a = 2st - s^2$, $b = t^2 - s^2$, and $x_m = \\frac{s(t - s)}{2}$.",
+              "math": "a = 2(1)(3) - 1^2 = 5, \\quad b = 3^2 - 1^2 = 8, \\quad x_m = \\frac{1(3 - 1)}{2} = 1",
+              "markTag": "A1(A1)"
+            },
+            {
+              "label": "Calculate the corresponding maximum volume $V_m$",
+              "explanation": "Substitute $x_m = 1$, $a = 5$, and $b = 8$ into $V_m = x_m(a - 2x_m)(b - 2x_m)$ (equivalently $V_m = \\frac{s^2 t^2 (t - s)^2}{2}$).",
+              "math": "V_m = 1(5 - 2)(8 - 2) = 1 \\cdot 3 \\cdot 6 = 18\\text{ cm}^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to use valid values of $s$ and $t$ ($s, t \\in \\mathbb{Z}^+$, $t > 2s$, and $s$ even OR both $s, t$ odd) to find $x_m$, $a, b$, or $V_m$ **(M1)**",
+            "A corresponding correct $x_m$ value **A1**",
+            "Corresponding correct $a$ and $b$ values **(A1)**",
+            "A corresponding correct $V_m$ value **A1** *(Example valid pairs: $(s, t, a, b, x_m, V_m) = (1, 3, 5, 8, 1, 18)$, $(1, 5, 9, 24, 2, 200)$, $(2, 5, 16, 21, 3, 450)$, $(2, 6, 20, 32, 4, 1152)$, $(2, 7, 24, 45, 5, 2450)$, $(2, 8, 28, 60, 6, 4608)$, $(3, 7, 33, 40, 6, 3528)$, $(4, 10, 64, 84, 12, 28800)$.)*"
+          ],
+          "examinerNotes": "Always check your chosen pair satisfies $t > 2s$; otherwise $a < b$ fails and the box optimization formulas do not apply."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.6-q3",
+      "label": "Summing Powers of Integers & Telescoping Proof",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 30,
+      "source": "May 2026, Paper 3, TZA, Q1 (unofficial worked solution — no official mark scheme)",
+      "subtopics": [
+        "simple deductive proof",
+        "sigma notation",
+        "arithmetic series",
+        "definite integration bounds",
+        "telescoping sum"
+      ],
+      "context": "This question considers different methods of summing powers of integers.\n\nThe sum of the first $n$ positive integers, each raised to the power zero, is given by\n\n$$S_0(n) = 1^0 + 2^0 + \\ldots + n^0 \\text{ where } n \\in \\mathbb{Z}^+.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $S_0(4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate each term raised to the power $0$",
+              "explanation": "For any non-zero number $k$, $k^0 = 1$. Add the first $4$ terms.",
+              "math": "S_0(4) = 1^0 + 2^0 + 3^0 + 4^0 = 1 + 1 + 1 + 1 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: $S_0(4) = 4$ **A1**"
+          ],
+          "examinerNotes": "Every positive integer raised to the power $0$ equals $1$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a simplified expression for $S_0(n)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum $n$ copies of $1$",
+              "explanation": "There are $n$ terms, each equal to $1$, so their sum is simply $n$.",
+              "math": "S_0(n) = n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: $S_0(n) = n$ **A1**"
+          ],
+          "examinerNotes": "This result will be reused in part (g)(ii)–(iii)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The sum of the first $n$ positive integers, each raised to the power $1$, is given by\n\n$$S_1(n) = 1^1 + 2^1 + \\ldots + n^1 \\text{ where } n \\in \\mathbb{Z}^+.$$",
+          "prompt": "Use the fact that $S_1(n)$ is the sum of $n$ terms of an arithmetic sequence to show that $S_1(n) = \\dfrac{n^2}{2} + \\dfrac{n}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the arithmetic sequence parameters",
+              "explanation": "The sequence $1, 2, 3, \\ldots, n$ is arithmetic with first term $u_1 = 1$, common difference $d = 1$, and last term $u_n = n$.",
+              "math": "u_1 = 1, \\quad d = 1, \\quad u_n = n",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the arithmetic series sum formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.2), $S_n = \\frac{n}{2}(u_1 + u_n) = \\frac{n}{2}\\left(2u_1 + (n - 1)d\\right)$.",
+              "math": "S_1(n) = \\frac{n}{2}(1 + n)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand into the required form",
+              "explanation": "Distribute $\\frac{n}{2}$ across $(1 + n)$.",
+              "math": "S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Identifies $u_1 = 1$, $d = 1$ (or $u_n = n$) **(M1)**; substitutes into $S_n = \\frac{n}{2}(u_1 + u_n)$ or $\\frac{n}{2}(2u_1 + (n-1)d)$ **A1**; expands cleanly to $\\frac{n^2}{2} + \\frac{n}{2}$ **A1AG**"
+          ],
+          "examinerNotes": "Using $S_n = \\frac{n}{2}(u_1 + u_n)$ is the fastest route since the last term $u_n = n$ is already given."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The sum of the first $n$ square numbers is given by\n\n$$S_2(n) = 1^2 + 2^2 + 3^2 + \\ldots + n^2 \\text{ where } n \\in \\mathbb{Z}^+.$$",
+          "prompt": "Find $S_2(5)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add the first $5$ square numbers",
+              "explanation": "Compute $1^2 + 2^2 + 3^2 + 4^2 + 5^2$.",
+              "math": "S_2(5) = 1 + 4 + 9 + 16 + 25 = 55",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: $S_2(5) = 55$ **A1**"
+          ],
+          "examinerNotes": "You can also check this against the final formula in part (g)(iii): $\\frac{125}{3} + \\frac{25}{2} + \\frac{5}{6} = \\frac{250 + 75 + 5}{6} = \\frac{330}{6} = 55$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "context": "The following graph shows three rectangles, where the heights of the rectangles are consecutive square numbers, and the width of each rectangle is $1$.\n\nThe graph may be extended in a similar way to include any number of rectangles.\n\nThe curve $y = f(x)$ passes through the top right corner of each rectangle.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-1-6-deductive-proof/q3-riemann-rectangles.svg",
+              "alt": "Three shaded rectangles of width 1 and heights 1, 4, and 9 on [0, 1], [1, 2], and [2, 3], with the increasing curve y = f(x) passing through their top-right corners (1, 1), (2, 4), and (3, 9).",
+              "caption": "Right-endpoint rectangles of width $1$ and heights $1, 4, 9$ with curve $y = f(x)$."
+            }
+          ],
+          "prompt": "Write down an expression for $f(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the curve to the top-right corners",
+              "explanation": "The curve passes through $(0, 0)$, $(1, 1)$, $(2, 4)$, and $(3, 9)$, where each $y$-coordinate is the square of its $x$-coordinate.",
+              "math": "f(x) = x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: $f(x) = x^2$ **A1**"
+          ],
+          "examinerNotes": "Read the coordinates carefully: the top-right corner of the $k$-th rectangle is $(k, k^2)$."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "By considering the total area of the first $n$ rectangles and the area under the curve, show that $S_2(n) > \\dfrac{n^3}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express the total area of the first $n$ rectangles",
+              "explanation": "Each rectangle has width $1$ and heights $1^2, 2^2, \\ldots, n^2$, so their combined area is $S_2(n)$.",
+              "math": "A_{\\text{rect}} = 1(1^2) + 1(2^2) + \\ldots + 1(n^2) = S_2(n)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare the rectangles to the area under $y = x^2$",
+              "explanation": "Because $f(x) = x^2$ is strictly increasing on $[0, n]$, each right-endpoint rectangle lies strictly above the curve on its sub-interval (except at its top-right corner). Thus the total area of the first $n$ rectangles is strictly greater than the definite integral from $0$ to $n$.",
+              "math": "S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x",
+              "markTag": "R1"
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Use the power rule for integration and evaluate at the limits $0$ and $n$.",
+              "math": "\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3} - 0 = \\frac{n^3}{3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Conclude the lower bound inequality",
+              "explanation": "Substitute the evaluated integral back into the inequality.",
+              "math": "S_2(n) > \\frac{n^3}{3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Total area of first $n$ rectangles $= S_2(n)$ **A1**; geometric justification that rectangles lie above the strictly increasing curve $y = x^2$ so $S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x$ **R1**; sets up and evaluates $\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3}$ **M1A1**; concludes $S_2(n) > \\frac{n^3}{3}$ **AG**"
+          ],
+          "examinerNotes": "Explain clearly *why* the inequality is strict: $y = x^2$ is strictly increasing for $x > 0$, so every rectangle overhangs the curve."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Use a similar method to show that $S_2(n) < \\dfrac{n^3}{3} + n^2 + n$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Shift the curve left by $1$ unit to pass through the top-left corners",
+              "explanation": "Translating $y = x^2$ left by $1$ unit gives $y = (x + 1)^2$, which passes through $(0, 1)$, $(1, 4)$, $(2, 9)$, and in general $(k - 1, k^2)$—the top-left corner of each rectangle. Because $y = (x + 1)^2$ is strictly increasing on $[0, n]$, the curve lies strictly above all $n$ rectangles on each sub-interval.",
+              "math": "S_2(n) < \\int_0^n (x + 1)^2\\,\\mathrm{d}x",
+              "markTag": "M1R1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-1-6-deductive-proof/q3-upper-bound-solution.svg",
+                  "alt": "The three shaded rectangles of width 1 and heights 1, 4, 9 lying completely below the shifted curve y = (x + 1)^2 which passes through their top-left corners (0, 1), (1, 4), and (2, 9).",
+                  "caption": "Translating $y = x^2$ left by $1$ unit gives $y = (x + 1)^2$ above all $n$ rectangles."
+                }
+              ]
+            },
+            {
+              "label": "Expand and integrate $(x + 1)^2$ from $0$ to $n$",
+              "explanation": "Expand $(x + 1)^2 = x^2 + 2x + 1$ (or integrate directly as $\\frac{(x + 1)^3}{3}$).",
+              "math": "\\int_0^n (x^2 + 2x + 1)\\,\\mathrm{d}x = \\left[\\frac{x^3}{3} + x^2 + x\\right]_0^n = \\frac{n^3}{3} + n^2 + n",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Conclude the upper bound inequality",
+              "explanation": "Combine the area inequality with the evaluated integral. *(Equivalently, shifting the rectangles right by $1$ unit puts them under $y = x^2$ on $[1, n + 1]$, giving $\\int_1^{n+1} x^2\\,\\mathrm{d}x = \\frac{(n+1)^3 - 1}{3} = \\frac{n^3}{3} + n^2 + n$.)*",
+              "math": "S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Identifies shifted curve $y = (x + 1)^2$ (or integral $\\int_1^{n+1} x^2\\,\\mathrm{d}x$) **M1**; explains why all $n$ rectangles lie strictly below the curve **R1**; evaluates integral to $\\frac{n^3}{3} + n^2 + n$ **M1A1**; concludes $S_2(n) < \\frac{n^3}{3} + n^2 + n$ **AG**"
+          ],
+          "examinerNotes": "Both equivalent viewpoints—shifting the curve left to $y = (x+1)^2$ on $[0, n]$, or shifting the rectangles right onto $[1, n+1]$ under $y = x^2$—yield the exact same upper bound."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the sequence $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$. Some of the values of $u_n$ and $\\displaystyle\\sum_{r=1}^{n} u_r$ are shown in the following table.",
+          "table": {
+            "headers": [
+              "$n$",
+              "$u_n$",
+              "$\\sum_{r=1}^{n} u_r$"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$1$",
+                "$1$"
+              ],
+              [
+                "$2$",
+                "$7$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "$4$",
+                "$37$",
+                "$64$"
+              ]
+            ]
+          },
+          "prompt": "Find the value of $a$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $u_3$",
+              "explanation": "Substitute $n = 3$ into $u_n = n^3 - (n - 1)^3$.",
+              "math": "a = u_3 = 3^3 - 2^3 = 27 - 8 = 19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: $a = 19$ **A1**"
+          ],
+          "examinerNotes": "Quick check: $27 + 37 = 64$, matching the $n = 4$ row."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add $u_3 = 19$ to the previous partial sum",
+              "explanation": "Use $\\sum_{r=1}^{3} u_r = \\sum_{r=1}^{2} u_r + u_3$.",
+              "math": "b = 8 + 19 = 27",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: $b = 27$ **A1**"
+          ],
+          "examinerNotes": "Notice the cumulative sums are $1, 8, 27, 64$—perfect cubes."
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest an expression for $\\displaystyle\\sum_{r=1}^{n} u_r$ in terms of $n$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Recognize the cube pattern in the table",
+              "explanation": "For $n = 1, 2, 3, 4$, the cumulative sums are $1 = 1^3$, $8 = 2^3$, $27 = 3^3$, and $64 = 4^3$.",
+              "math": "\\sum_{r=1}^{n} u_r = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: $\\sum_{r=1}^{n} u_r = n^3$ **A1**"
+          ],
+          "examinerNotes": "Pattern recognition from the table immediately suggests $n^3$, which we prove deductively in part (f)(ii)."
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Prove",
+          "prompt": "Use the definition of $u_n$ to prove that your suggestion is true.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write out the sum term by term using $u_r = r^3 - (r - 1)^3$",
+              "explanation": "Expand the first few terms and the last two terms of the telescoping sum explicitly.",
+              "math": "\\sum_{r=1}^{n} \\left(r^3 - (r - 1)^3\\right) = (1^3 - 0^3) + (2^3 - 1^3) + (3^3 - 2^3) + \\ldots + \\left((n-1)^3 - (n-2)^3\\right) + \\left(n^3 - (n-1)^3\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Cancel all consecutive opposite terms",
+              "explanation": "Every intermediate cube cancels in pairs: $1^3 - 1^3$, $2^3 - 2^3$, $\\ldots$, $(n-1)^3 - (n-1)^3$, leaving only the final positive term and the very first negative term.",
+              "math": "= n^3 - 0^3 = n^3",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Writes out $\\sum_{r=1}^n (r^3 - (r-1)^3)$ with first few and final terms **M1A1**; clearly shows telescoping cancellation leaving $n^3 - 0^3 = n^3$ **A1AG**"
+          ],
+          "examinerNotes": "Always write out at least the first three terms and the last two terms so the cancellation pattern is unmistakable."
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find a quadratic expression for $u_n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand $(n - 1)^3$",
+              "explanation": "Use the binomial expansion $(n - 1)^3 = n^3 - 3n^2 + 3n - 1$.",
+              "math": "u_n = n^3 - \\left(n^3 - 3n^2 + 3n - 1\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Subtract and simplify",
+              "explanation": "The $n^3$ terms cancel, leaving a quadratic in $n$.",
+              "math": "u_n = 3n^2 - 3n + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Expands $(n - 1)^3 = n^3 - 3n^2 + 3n - 1$ **(M1)**; simplifies to $u_n = 3n^2 - 3n + 1$ **A1**"
+          ],
+          "examinerNotes": "Verify with $n = 3$: $3(9) - 3(3) + 1 = 27 - 9 + 1 = 19 = a$."
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Write",
+          "prompt": "Hence, write $\\displaystyle\\sum_{r=1}^{n} u_r$ in terms of $S_2(n)$, $S_1(n)$ and $S_0(n)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply linearity of summation to $u_r = 3r^2 - 3r + 1$",
+              "explanation": "Split the sum across the three terms and factor out the constants.",
+              "math": "\\sum_{r=1}^{n} u_r = \\sum_{r=1}^{n} \\left(3r^2 - 3r + 1\\right) = 3\\sum_{r=1}^{n} r^2 - 3\\sum_{r=1}^{n} r + \\sum_{r=1}^{n} 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Rewrite using $S_2(n)$, $S_1(n)$, and $S_0(n)$",
+              "explanation": "Since $1 = r^0$, identify each sum with its definition from earlier in the question.",
+              "math": "\\sum_{r=1}^{n} u_r = 3S_2(n) - 3S_1(n) + S_0(n)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Splits sum into $3\\sum r^2 - 3\\sum r + \\sum 1$ **(M1)**; writes $3S_2(n) - 3S_1(n) + S_0(n)$ **A1**"
+          ],
+          "examinerNotes": "Notice that $\\sum_{r=1}^n 1 = \\sum_{r=1}^n r^0 = S_0(n)$, not just $1$."
+        },
+        {
+          "part": "(g)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $S_2(n) = \\dfrac{n^3}{3} + \\dfrac{n^2}{2} + \\dfrac{n}{6}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate parts (f)(ii) and (g)(ii) and substitute $S_1(n)$ and $S_0(n)$",
+              "explanation": "We proved $\\sum_{r=1}^n u_r = n^3$ in part (f)(ii), and from parts (a)(ii) and (b) we have $S_0(n) = n$ and $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$.",
+              "math": "n^3 = 3S_2(n) - 3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Isolate $3S_2(n)$",
+              "explanation": "Expand $-3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n = -\\frac{3n^2}{2} - \\frac{n}{2}$ and rearrange.",
+              "math": "3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{3n}{2} - n = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide both sides by $3$",
+              "explanation": "Divide every term by $3$ to obtain the closed-form formula for the sum of the first $n$ squares.",
+              "math": "S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Equates $n^3 = 3S_2(n) - 3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n$ **M1**; simplifies to $3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}$ **A1**; divides by $3$ to obtain $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$ **A1AG**"
+          ],
+          "examinerNotes": "Combine $-\\frac{3n}{2} + n = -\\frac{n}{2}$ carefully before moving it to the left-hand side as $+\\frac{n}{2}$."
+        },
+        {
+          "part": "(g)(iv)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the expression for $S_2(n)$ given in (g)(iii) is consistent with the inequalities in part (d).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Verify the lower bound $S_2(n) > \\frac{n^3}{3}$",
+              "explanation": "Since $n \\in \\mathbb{Z}^+$ ($n > 0$), both $\\frac{n^2}{2}$ and $\\frac{n}{6}$ are strictly positive.",
+              "math": "S_2(n) - \\frac{n^3}{3} = \\frac{n^2}{2} + \\frac{n}{6} > 0 \\implies S_2(n) > \\frac{n^3}{3}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Verify the upper bound $S_2(n) < \\frac{n^3}{3} + n^2 + n$",
+              "explanation": "Compare coefficients of $n^2$ and $n$: $\\frac{1}{2} < 1$ and $\\frac{1}{6} < 1$, and since $n > 0$, the difference is strictly positive.",
+              "math": "\\left(\\frac{n^3}{3} + n^2 + n\\right) - S_2(n) = \\frac{n^2}{2} + \\frac{5n}{6} > 0 \\implies S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme (May 2026 paper).* Suggested: Shows $\\frac{n^2}{2} + \\frac{n}{6} > 0$ for $n \\in \\mathbb{Z}^+$ so $S_2(n) > \\frac{n^3}{3}$ **R1**; shows $\\frac{n^2}{2} + \\frac{5n}{6} > 0$ (or compares $\\frac{1}{2} < 1$ and $\\frac{1}{6} < 1$ for $n > 0$) so $S_2(n) < \\frac{n^3}{3} + n^2 + n$ **R1AG**"
+          ],
+          "examinerNotes": "Always state the condition $n \\in \\mathbb{Z}^+$ ($n > 0$) when concluding that $\\frac{n^2}{2} + \\frac{n}{6}$ and $\\frac{n^2}{2} + \\frac{5n}{6}$ are strictly positive."
+        }
+      ]
+    }
+  ]
+}
