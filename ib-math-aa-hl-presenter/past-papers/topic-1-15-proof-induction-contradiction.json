@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 1.15",
+  "topicTitle": "Proof by induction, contradiction and counterexample",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — AHL 1.15",
+  "questions": [
+    {
+      "id": "math-t1-1.15-q1",
+      "label": "May 2025 · P1 TZ1 · Q8",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ1, Question 8 (No calculator)",
+      "subtopics": [
+        "mathematical induction",
+        "inequality proof",
+        "logarithms",
+        "AHL 1.15"
+      ],
+      "context": "Seema claims that $n > \\log_2 n$ for $n \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $1 + \\log_2 n \\ge \\log_2(n + 1)$ for $n \\in \\mathbb{Z}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $1 + \\log_2 n$ as a single logarithm",
+              "explanation": "Use the logarithm law $\\log_a x + \\log_a y = \\log_a(xy)$ (Formula Booklet) with $1 = \\log_2 2$.",
+              "math": "1 + \\log_2 n = \\log_2 2 + \\log_2 n = \\log_2(2n)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare arguments for $n \\in \\mathbb{Z}^+$",
+              "explanation": "Since $n \\ge 1$, adding $n$ to both sides gives $2n \\ge n + 1$. Because $\\log_2 x$ is a strictly increasing function for $x > 0$, taking $\\log_2$ preserves the inequality.",
+              "math": "2n \\ge n + 1 \\implies \\log_2(2n) \\ge \\log_2(n + 1) \\implies 1 + \\log_2 n \\ge \\log_2(n + 1)",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$1 + \\log_2 n = \\log_2 2 + \\log_2 n = \\log_2(2n)$ [A1]",
+            "$2n \\ge n + 1$ OR $\\log_2(2n) \\ge \\log_2(n+1)$ (for $n \\in \\mathbb{Z}^+$, since $\\log_2 x$ is an increasing function) [R1]",
+            "Hence $1 + \\log_2 n \\ge \\log_2(n + 1)$ for $n \\in \\mathbb{Z}^+$ [AG]"
+          ],
+          "examinerNotes": "Do not award A0R1. Explicitly justify the inequality step by noting $n \\in \\mathbb{Z}^+$ (so $n \\ge 1$) and that $\\log_2 x$ is an increasing function."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Use",
+          "prompt": "Use mathematical induction and the result from part (a) to prove that Seema's claim is valid.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Verify that $n > \\log_2 n$ holds when $n = 1$.",
+              "math": "\\text{LHS} = 1, \\quad \\text{RHS} = \\log_2 1 = 0 \\implies 1 > 0 \\text{ (true for } n = 1\\text{)}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Clearly assume the statement is true for some positive integer $n = k$.",
+              "math": "\\text{Assume true for } n = k: \\quad k > \\log_2 k \\quad (k \\in \\mathbb{Z}^+)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step: add $1$ to both sides",
+              "explanation": "To prove the claim for $n = k + 1$, start from $k + 1$ and apply the inductive hypothesis.",
+              "math": "k + 1 > 1 + \\log_2 k",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the result from part (a)",
+              "explanation": "Since $1 + \\log_2 k \\ge \\log_2(k + 1)$ by part (a), combine the inequalities transitively.",
+              "math": "k + 1 > 1 + \\log_2 k \\ge \\log_2(k + 1) \\implies k + 1 > \\log_2(k + 1)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "State the complete principle of mathematical induction conclusion.",
+              "math": "\\text{True for } n = 1, \\text{ and if true for } n = k \\text{ then true for } n = k + 1. \\\\ \\text{Therefore } n > \\log_2 n \\text{ for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "For $n = 1$: $\\log_2 1 = 0$ and $1 > 0$ (or LHS $= 1$, RHS $= \\log_2 1 = 0$, or $\\log_2 2 > \\log_2 1$), so true for $n = 1$ [R1]",
+            "Assume true for $n = k$, i.e. $k > \\log_2 k$ (assumption of truth must be clear; 'Assume $P_k$ true' accepted) [M1]",
+            "$1 + k > 1 + \\log_2 k$ (using assumption) [M1]",
+            "$\\ge \\log_2(k + 1)$ (using result from part (a)) [A1]",
+            "Hence if true for $n = k$ then true for $n = k + 1$, and as true for $n = 1$, therefore true for all $n \\in \\mathbb{Z}^+$ [R1]"
+          ],
+          "examinerNotes": "Award M0 for vague phrasing such as 'let $n = k$' or 'assume $n = k$ is true'; the assumption of truth of the statement $k > \\log_2 k$ must be explicit. The final R1 is awarded only if the first three marks have been earned."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.15-q2",
+      "label": "May 2025 · P1 TZ2 · Q9",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 1, TZ2, Question 9 (No calculator)",
+      "subtopics": [
+        "proof by contradiction",
+        "inequalities",
+        "completing the square",
+        "AHL 1.15"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Prove",
+          "prompt": "Prove by contradiction that $\\dfrac{1}{x(1-x)} \\ge 4$ for $x \\in \\mathbb{R}$, $0 < x < 1$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "State the contradictory assumption",
+              "explanation": "Assume the strict negation of the statement holds for some $x$ in the interval $0 < x < 1$.",
+              "math": "\\text{Assume that } \\dfrac{1}{x(1-x)} < 4 \\text{ for some } x \\in \\mathbb{R},\\ 0 < x < 1.",
+              "markTag": "M1"
+            },
+            {
+              "label": "Justify the sign of the denominator",
+              "explanation": "Before multiplying both sides of an inequality by $x(1-x)$, show that $x(1-x)$ is strictly positive on $(0,1)$ so the inequality sign does not reverse.",
+              "math": "0 < x < 1 \\implies x > 0 \\text{ and } 1 - x > 0 \\implies x(1 - x) > 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Rearrange into a quadratic inequality",
+              "explanation": "Multiply both sides by $x(1-x) > 0$, expand, and collect all terms on one side.",
+              "math": "1 < 4x(1 - x) \\implies 1 < 4x - 4x^2 \\implies 4x^2 - 4x + 1 < 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Factor as a perfect square",
+              "explanation": "Notice that the quadratic $4x^2 - 4x + 1$ is a perfect square trinomial.",
+              "math": "(2x - 1)^2 < 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the contradiction and conclude",
+              "explanation": "The square of any real number is non-negative, which contradicts $(2x - 1)^2 < 0$. Therefore the original statement must be true.",
+              "math": "\\text{Contradiction, since } (2x - 1)^2 \\ge 0 \\text{ for all } x \\in \\mathbb{R}. \\\\ \\text{Hence } \\dfrac{1}{x(1-x)} \\ge 4 \\text{ for } x \\in \\mathbb{R},\\ 0 < x < 1.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Assume that $\\frac{1}{x(1-x)} < 4$ (for $0 < x < 1$) [M1]",
+            "Since $0 < x < 1 \\implies x > 0$ and $1 - x > 0$, therefore $x(1-x) > 0$ (seen anywhere) [R1]",
+            "Attempt to form a quadratic inequality: $1 < 4x(1-x)$ or $\\frac{1-4x(1-x)}{x(1-x)} < 0$ [(M1)]",
+            "$4x^2 - 4x + 1 < 0$ (or equivalent) [A1]",
+            "$(2x - 1)^2 < 0$ (or graph of $y = 4x^2 - 4x + 1$ touching the $x$-axis at $x = \\frac{1}{2}$) [A1]",
+            "A contradiction, since $(2x - 1)^2 \\ge 0$ (for $0 < x < 1$), hence $\\frac{1}{x(1-x)} \\ge 4$ [R1AG]"
+          ],
+          "examinerNotes": "Do not write 'let $\\frac{1}{x(1-x)} < 4$' or use a weak inequality $\\le 4$ in the assumption (the negation of $\\ge$ is strict $<$). Alternative markscheme methods use calculus to find the minimum value $f(\\tfrac{1}{2}) = 4$ of $f(x) = \\frac{1}{x} + \\frac{1}{1-x}$ (via partial fractions) or directly via the product rule, giving the contradiction $4 < 4$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.15-q3",
+      "label": "May 2025 · P3 TZ3 · Q1",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 27,
+      "source": "May 2025, Paper 3, TZ3, Question 1 (Calculator allowed)",
+      "subtopics": [
+        "self-composite functions",
+        "geometric series",
+        "mathematical induction",
+        "limits",
+        "AHL 1.15"
+      ],
+      "context": "This question asks you to explore self-composite linear functions, of the form $f(x) = mx + c$, for varying values of $m$.\n\nA function composed with itself is called a self-composite function. For a function $f$, the function composition with itself is given by $(f \\circ f)(x) = f(f(x))$. Let $f^n$ denote the $n$th composition of $f$ with itself where $f^n(x) = (\\underbrace{f \\circ f \\circ \\cdots \\circ f}_{n\\text{ times}})(x)$.\n\nHence, for example, $f^2(x) = (f \\circ f)(x)$ and $f^3(x) = (f \\circ f \\circ f)(x) = f(f(f(x)))$.\n\nConsider the linear function $f(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f^2(x) = m^2 x + c(1 + m)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $f(x)$ into $f$",
+              "explanation": "By definition, $f^2(x) = f(f(x)) = f(mx + c)$.",
+              "math": "f^2(x) = f(mx + c)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the rule $f(u) = mu + c$",
+              "explanation": "Replace $x$ in $mx + c$ with $mx + c$ and expand.",
+              "math": "= m(mx + c) + c = m^2 x + cm + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Factor out $c$",
+              "explanation": "Group the constant terms by factoring out $c$.",
+              "math": "f^2(x) = m^2 x + c(1 + m)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempts to find an expression for $f^2(x)$, e.g. $f(mx + c)$ seen [(M1)]",
+            "$= m(mx + c) + c$ [A1]",
+            "$= m^2 x + cm + c$ [A1]",
+            "$f^2(x) = m^2 x + c(1 + m)$ [AG]"
+          ],
+          "examinerNotes": "Show both the unexpanded substitution $m(mx + c) + c$ and the expanded form $m^2 x + cm + c$ before factoring out $c$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f^3(x) = m^3 x + c(1 + m + m^2)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply $f$ to $f^2(x)$",
+              "explanation": "Use $f^3(x) = f(f^2(x))$ and substitute the result from part (a)(i).",
+              "math": "f^3(x) = f\\!\\left(m^2 x + c(1 + m)\\right) = m\\!\\left(m^2 x + c(1 + m)\\right) + c",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and factor out $c$",
+              "explanation": "Distribute $m$ and collect the constant terms.",
+              "math": "= m^3 x + mc + m^2 c + c = m^3 x + c(1 + m + m^2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to find $f^3(x)$, e.g. $f^2(mx + c)$ or $f(m^2 x + c(1 + m))$ [(M1)]",
+            "$f^3(x) = m(m^2 x + c(1 + m)) + c = m^3 x + mc + m^2 c + c$ (or $f^2(mx + c) = m^2(mx+c) + c(1+m) = m^3 x + m^2 c + c + cm$) [A1]",
+            "$f^3(x) = m^3 x + c(1 + m + m^2)$ [AG]"
+          ],
+          "examinerNotes": "Either $f(f^2(x))$ or $f^2(f(x))$ earns full marks; make sure the expanded terms are clearly shown before factoring."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an expression for $f^4(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Extend the pattern to $n = 4$",
+              "explanation": "The coefficient of $x$ is $m^4$ and the factor multiplying $c$ is the sum of powers of $m$ from $m^0$ to $m^3$.",
+              "math": "f^4(x) = m^4 x + c(1 + m + m^2 + m^3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f^4(x) = m^4 x + c(1 + m + m^2 + m^3)$ (or equivalent, e.g. $m^4 x + c\\sum_{i=0}^{3} m^i$) [A1]"
+          ],
+          "examinerNotes": "For a 1-mark 'Write down' question, no working is required."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest a similar expression for $f^n(x)$, $n \\in \\mathbb{Z}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the general $x$-term",
+              "explanation": "From $f^1, f^2, f^3, f^4$, the $x$-term is $m^n x$.",
+              "math": "m^n x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Identify the general constant term",
+              "explanation": "The factor multiplying $c$ is the sum of the first $n$ terms of a geometric series with first term $1$ and common ratio $m$.",
+              "math": "f^n(x) = m^n x + c(1 + m + m^2 + \\cdots + m^{n-1}) = m^n x + c\\sum_{i=0}^{n-1} m^i",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$m^n x$ [A1]",
+            "$c(1 + m + m^2 + \\cdots + m^{n-1})$ (or $c\\sum_{i=0}^{n-1} m^i$ or $c\\left(\\frac{1-m^n}{1-m}\\right)$) [A1]"
+          ],
+          "examinerNotes": "Both the expanded sum with ellipsis and the sigma or closed-form geometric series formula are accepted."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "By using your expression from part (b)(ii), or otherwise, find an expression in terms of $n$ for $f^n(x)$ when $m = 1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $m = 1$ into the conjectured expression",
+              "explanation": "Use $f^n(x) = m^n x + c(1 + m + m^2 + \\cdots + m^{n-1})$ and note that there are $n$ terms inside the parentheses.",
+              "math": "f^n(x) = 1^n x + c(\\underbrace{1 + 1 + 1 + \\cdots + 1}_{n\\text{ terms}})",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Adding $1$ to itself $n$ times gives $n$.",
+              "math": "f^n(x) = x + nc",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to substitute $m = 1$ into their $f^n(x)$ [(M1)]",
+            "$f^n(x) = x + c(1 + 1 + 1 + \\cdots + 1)$ [(A1)]",
+            "$f^n(x) = x + nc$ [A1]"
+          ],
+          "examinerNotes": "You can also verify with $f(x) = x + c$, giving $f^2(x) = x + 2c$, so $f^n(x) = x + nc$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Use",
+          "prompt": "For $m \\neq 1$, use mathematical induction to prove that $f^n(x) = m^n x + c\\left(\\dfrac{1 - m^n}{1 - m}\\right)$ for $n \\in \\mathbb{Z}^+$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Explicitly substitute $n = 1$ into the formula and simplify to confirm it matches $f(x) = mx + c$.",
+              "math": "f^1(x) = m^1 x + c\\left(\\dfrac{1 - m^1}{1 - m}\\right) = mx + c = f(x) \\quad (\\text{true for } n = 1)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Clearly assume the formula holds for some positive integer $n = k$.",
+              "math": "\\text{Assume true for } n = k: \\quad f^k(x) = m^k x + c\\left(\\dfrac{1 - m^k}{1 - m}\\right) \\quad (k \\in \\mathbb{Z}^+)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step: express $f^{k+1}(x)$ as $f(f^k(x))$",
+              "explanation": "Compose $f$ with the inductive hypothesis for $f^k(x)$.",
+              "math": "f^{k+1}(x) = f\\!\\left(f^k(x)\\right) = m\\!\\left[m^k x + c\\left(\\dfrac{1 - m^k}{1 - m}\\right)\\right] + c = m^{k+1} x + cm\\left(\\dfrac{1 - m^k}{1 - m}\\right) + c",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Rewrite the trailing $c$ as $\\frac{c(1-m)}{1-m}$ and combine the fractions.",
+              "math": "= m^{k+1} x + c\\left(\\dfrac{m(1 - m^k) + (1 - m)}{1 - m}\\right) = m^{k+1} x + c\\left(\\dfrac{m - m^{k+1} + 1 - m}{1 - m}\\right)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify and conclude",
+              "explanation": "Cancel $+m$ and $-m$ in the numerator, then write the full induction conclusion.",
+              "math": "= m^{k+1} x + c\\left(\\dfrac{1 - m^{k+1}}{1 - m}\\right) \\\\ \\text{Since true for } n = 1 \\text{ and true for } n = k + 1 \\text{ whenever true for } n = k, \\\\ \\text{the statement is true for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "A1R1"
+            }
+          ],
+          "markscheme": [
+            "Consider $n = 1$: $f^1(x) = m^1 x + c\\left(\\frac{1-m^1}{1-m}\\right) \\implies f(x) = mx + c$, hence true for $n = 1$ [R1]",
+            "Assume true for $n = k$: $f^k(x) = m^k x + c\\left(\\frac{1-m^k}{1-m}\\right)$ (for some $k \\in \\mathbb{Z}^+$) [M1]",
+            "Attempt to find $f(f^k(x))$ (or $f^k(f(x))$) [(M1)]",
+            "$f^{k+1}(x) = m^{k+1} x + cm\\left(\\frac{1-m^k}{1-m}\\right) + c$ (or $m^{k+1} x + cm^k + c\\left(\\frac{1-m^k}{1-m}\\right)$) [A1]",
+            "Put over common denominator $1 - m$ [(M1)]",
+            "$m^{k+1} x + c\\left(\\frac{m(1-m^k) + (1-m)}{1-m}\\right)$ (or equivalent) [A1]",
+            "$= m^{k+1} x + c\\left(\\frac{1-m^{k+1}}{1-m}\\right)$ [A1]",
+            "Since true for $n = 1$ and true for $n = k+1$ if true for $n = k$, hence true for all $n \\in \\mathbb{Z}^+$ [R1]"
+          ],
+          "examinerNotes": "The substitution $n = 1$ must be explicit for the first R1 (checking only $n = 2$ scores R0). To earn the final R1, at least four of the previous seven marks must be awarded."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "Consider $f^n(x) = m^n x + c\\left(\\dfrac{1 - m^n}{1 - m}\\right)$ where $-1 < m < 1$.",
+          "prompt": "As $n \\to \\infty$, the family of graphs $y = f^n(x)$ approaches the graph of a straight line, $L$. Determine the equation of $L$, giving your answer in terms of $c$ and $m$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use $|m| < 1$ as $n \\to \\infty$",
+              "explanation": "Since $-1 < m < 1$, raising $m$ to a large power drives $m^n$ toward $0$.",
+              "math": "\\text{As } n \\to \\infty, \\quad m^n \\to 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the limit of each term",
+              "explanation": "Apply $m^n \\to 0$ to both the $x$-term and the constant term.",
+              "math": "m^n x \\to 0, \\qquad c\\left(\\dfrac{1 - m^n}{1 - m}\\right) \\to \\dfrac{c}{1 - m}",
+              "markTag": "(A1)A1"
+            },
+            {
+              "label": "Write the equation of the line $L$",
+              "explanation": "Remember to state the full equation of the horizontal line $L$ (with $y =$).",
+              "math": "y = \\dfrac{c}{1 - m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to apply $m^n \\to 0$ (as $n \\to \\infty$) to at least one term [(M1)]",
+            "$m^n x \\to 0$ [(A1)]",
+            "$c\\left(\\frac{1-m^n}{1-m}\\right) \\to \\frac{c}{1-m}$ (as $n \\to \\infty$) [A1]",
+            "$y = \\frac{c}{1-m}$ [A1]"
+          ],
+          "examinerNotes": "Note that the question asks for the *equation* of $L$, so include '$y =$' in the final answer."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider $f^n(x) = m^n x + c\\left(\\dfrac{1 - m^n}{1 - m}\\right)$ where $m = -1$.",
+          "prompt": "Show that $f^n(x) = -x + c$ when $n$ is odd.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $m = -1$ into the formula",
+              "explanation": "Use brackets carefully around $(-1)^n$ and $(-1)$ in the denominator.",
+              "math": "f^n(x) = (-1)^n x + c\\left(\\dfrac{1 - (-1)^n}{1 - (-1)}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate for odd $n$",
+              "explanation": "When $n$ is odd, $(-1)^n = -1$. Substitute this into the expression and simplify.",
+              "math": "f^n(x) = -x + c\\left(\\dfrac{1 - (-1)}{1 - (-1)}\\right) = -x + c\\left(\\dfrac{2}{2}\\right) = -x + c",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$f^n(x) = (-1)^n x + c\\left(\\frac{1-(-1)^n}{1-(-1)}\\right)$ (brackets around $-1$ required) [A1]",
+            "$(-1)^n = -1$ (when $n$ is odd), giving $f^n(x) = -x + c\\left(\\frac{1-(-1)}{1-(-1)}\\right)$ [R1]",
+            "$f^n(x) = -x + c$ [AG]"
+          ],
+          "examinerNotes": "Missing brackets (writing $-1^n$ instead of $(-1)^n$) loses A1. Arguments based only on specific numerical examples lose R1."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $f^n(x)$ when $n$ is even.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $(-1)^n$ for even $n$",
+              "explanation": "When $n$ is even, $(-1)^n = 1$.",
+              "math": "(-1)^n = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute and simplify",
+              "explanation": "Substitute $(-1)^n = 1$ into the expression from part (e)(i).",
+              "math": "f^n(x) = 1\\cdot x + c\\left(\\dfrac{1 - 1}{2}\\right) = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Evidence that an even $n$ has been considered, e.g. $(-1)^2 = 1$ [(M1)]",
+            "$f^n(x) = x$ (answer $x$ accepted) [A1]"
+          ],
+          "examinerNotes": "Geometrically, $f(x) = -x + c$ is a reflection in the line $y = \\tfrac{c}{2}$ — composing it an even number of times returns the identity function $f^n(x) = x$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.15-q4",
+      "label": "Nov 2025 · P2 TZ3 · Q9",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "November 2025, Paper 2, TZ3, Question 9 (Calculator allowed)",
+      "subtopics": [
+        "proof by contradiction",
+        "AM-GM inequality",
+        "inequalities",
+        "AHL 1.15"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Prove",
+          "prompt": "Prove by contradiction that $\\sqrt{2xy} \\le \\dfrac{1}{2}(2x + y)$ for all $x, y \\in \\mathbb{R}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "State the contradictory assumption",
+              "explanation": "Assume there exist positive real numbers $x, y$ for which the strict reverse inequality holds.",
+              "math": "\\text{Assume that } \\sqrt{2xy} > \\dfrac{1}{2}(2x + y) \\text{ for some } x, y \\in \\mathbb{R}^+.",
+              "markTag": "M1"
+            },
+            {
+              "label": "Square both sides",
+              "explanation": "Since $x, y > 0$, both sides of the inequality are positive, so squaring preserves the inequality.",
+              "math": "2xy > \\dfrac{1}{4}(2x + y)^2 \\implies 8xy > 4x^2 + 4xy + y^2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rearrange all terms to one side",
+              "explanation": "Subtract $8xy$ from both sides.",
+              "math": "0 > 4x^2 - 4xy + y^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factor as a perfect square",
+              "explanation": "Recognise $4x^2 - 4xy + y^2$ as $(2x - y)^2$.",
+              "math": "0 > (2x - y)^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the contradiction and conclude",
+              "explanation": "A square of a real number cannot be negative, yielding a contradiction.",
+              "math": "\\text{Contradiction, since } (2x - y)^2 \\ge 0 \\text{ for all } x, y \\in \\mathbb{R}. \\\\ \\text{Therefore } \\sqrt{2xy} \\le \\dfrac{1}{2}(2x + y) \\text{ for all } x, y \\in \\mathbb{R}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Assume $\\sqrt{2xy} > \\frac{1}{2}(2x + y)$ (must clearly state assumption, e.g. 'assume', 'suppose', 'presume'; M0 for 'let' only or 'consider') [M1]",
+            "Attempt to square both sides (valid since $x, y > 0$): $2xy > \\frac{1}{4}(2x+y)^2 \\implies 8xy > 4x^2 + 4xy + y^2$ [M1]",
+            "$0 > 4x^2 - 4xy + y^2$ (or $0 > x^2 - xy + \\frac{y^2}{4}$) [A1]",
+            "$0 > (2x - y)^2$ (or $0 > \\left(x - \\frac{y}{2}\\right)^2$) [A1]",
+            "A square number can never be negative, hence contradiction [R1]",
+            "Therefore $\\sqrt{2xy} \\le \\frac{1}{2}(2x + y)$ [AG]"
+          ],
+          "examinerNotes": "Do not award A0R1. This is a direct instance of the AM-GM inequality $\\sqrt{ab} \\le \\frac{a+b}{2}$ with $a = 2x$ and $b = y$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.15-q5",
+      "label": "Nov 2025 · P3 TZ3 · Q1",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 26,
+      "source": "November 2025, Paper 3, TZ3, Question 1 (Calculator allowed)",
+      "subtopics": [
+        "composed trigonometric functions",
+        "chain rule",
+        "mathematical induction",
+        "l'Hôpital's rule",
+        "AHL 1.15"
+      ],
+      "context": "The following question explores features of composed trigonometric functions, such as $\\sin(\\sin x)$, $\\sin(\\sin(\\sin x))$.\n\nSuppose $S_n(x)$ denotes the function $\\sin x$ composed within itself $n - 1$ times, defined for $n \\ge 1$, $n \\in \\mathbb{Z}^+$, where $0 \\le x \\le 2\\pi$.\n\nFor example, $S_1(x) = \\sin x$ and $S_2(x) = \\sin(\\sin x)$ where $0 \\le x \\le 2\\pi$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "On the same axes, sketch and label the graphs of $y = S_1(x)$ and $y = S_2(x)$. On your sketch, show the values of the intercepts with the axes.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -0.5,
+            "xMax": 6.8,
+            "xStep": 1.57,
+            "yMin": -1.3,
+            "yMax": 1.3,
+            "yStep": 0.5
+          },
+          "steps": [
+            {
+              "label": "Sketch $y = S_1(x) = \\sin x$ on $[0, 2\\pi]$",
+              "explanation": "Draw the standard sine wave starting at $(0, 0)$, peaking at $\\left(\\frac{\\pi}{2}, 1\\right)$, crossing $(\\pi, 0)$, reaching a minimum at $\\left(\\frac{3\\pi}{2}, -1\\right)$, and ending at $(2\\pi, 0)$.",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Determine key points of $y = S_2(x) = \\sin(\\sin x)$",
+              "explanation": "The $x$-intercepts occur where $\\sin x = 0$, giving $x = 0, \\pi, 2\\pi$. At $x = \\frac{\\pi}{2}$, $y = \\sin(1) \\approx 0.841 < 1$; at $x = \\frac{3\\pi}{2}$, $y = \\sin(-1) \\approx -0.841 > -1$.",
+              "math": "S_2(0) = S_2(\\pi) = S_2(2\\pi) = 0, \\quad S_2\\!\\left(\\dfrac{\\pi}{2}\\right) = \\sin(1) \\approx 0.841, \\quad S_2\\!\\left(\\dfrac{3\\pi}{2}\\right) = -\\sin(1) \\approx -0.841",
+              "markTag": "A1"
+            },
+            {
+              "label": "Overlay and label both curves",
+              "explanation": "Sketch $y = \\sin(\\sin x)$ on the same axes with the same $x$-intercepts ($0, \\pi, 2\\pi$), a smaller maximum value, and a larger (less negative) minimum value than $y = \\sin x$. Clearly label both curves.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-1-15-proof-induction-contradiction/q5a-sin-comp-sol.svg",
+                  "alt": "Graphs of y = sin(x) (solid) and y = sin(sin(x)) (dashed) on [0, 2pi] showing intercepts at 0, pi, and 2pi"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct shape of $y = \\sin x$ [A1]",
+            "Correct domain $0 \\le x \\le 2\\pi$ [A1]",
+            "Intercepts on $x$-axis at $0, \\pi, 2\\pi$ [A1]",
+            "Correct shape of $y = \\sin(\\sin x)$ with a smaller maximum value and a larger minimum value than $y = \\sin x$ and the same $x$-intercepts [A1]"
+          ],
+          "examinerNotes": "Candidates who do not label their graphs with $\\sin x$ and $\\sin(\\sin x)$, or who draw them on separate axes, lose the final A1."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_1(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $S_1\\!\\left(\\frac{\\pi}{2}\\right)$",
+              "explanation": "Since $-1 \\le \\sin x \\le 1$, the maximum occurs at $x = \\frac{\\pi}{2}$.",
+              "math": "S_1\\!\\left(\\dfrac{\\pi}{2}\\right) = \\sin\\!\\left(\\dfrac{\\pi}{2}\\right) = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$1$ [A1]"
+          ],
+          "examinerNotes": "Because $\\sin u$ is strictly increasing on $[-1, 1]$, each subsequent $S_n(x)$ also attains its maximum at $x = \\frac{\\pi}{2}$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_2(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $S_2\\!\\left(\\frac{\\pi}{2}\\right)$",
+              "explanation": "Apply $\\sin$ to the maximum value of $S_1(x)$ (in radians).",
+              "math": "S_2\\!\\left(\\dfrac{\\pi}{2}\\right) = \\sin(1) = 0.841470\\ldots \\approx 0.841",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0.841$ ($0.841470\\ldots$) [A1]"
+          ],
+          "examinerNotes": "Ensure the GDC is in radian mode."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the maximum value of $S_3(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $S_3\\!\\left(\\frac{\\pi}{2}\\right)$",
+              "explanation": "Apply $\\sin$ to the maximum value of $S_2(x)$.",
+              "math": "S_3\\!\\left(\\dfrac{\\pi}{2}\\right) = \\sin(\\sin(1)) = 0.745624\\ldots \\approx 0.746",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0.746$ ($0.745624\\ldots$) [A1]"
+          ],
+          "examinerNotes": "Use the unrounded value of $\\sin(1)$ from the previous step to avoid rounding error."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the least value of $n$ for which the maximum value of $S_n(x)$ is less than $0.6$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Iterate $u_{n} = \\sin(u_{n-1})$ starting from $u_1 = 1$",
+              "explanation": "Using the GDC to evaluate successive maxima $S_n\\!\\left(\\frac{\\pi}{2}\\right)$ in radians.",
+              "math": "S_4\\!\\left(\\dfrac{\\pi}{2}\\right) = 0.678430\\ldots, \\quad S_5\\!\\left(\\dfrac{\\pi}{2}\\right) = 0.627572\\ldots, \\quad S_6\\!\\left(\\dfrac{\\pi}{2}\\right) = 0.587181\\ldots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the first $n$ below $0.6$",
+              "explanation": "Since $S_5\\!\\left(\\frac{\\pi}{2}\\right) > 0.6$ and $S_6\\!\\left(\\frac{\\pi}{2}\\right) < 0.6$, the least positive integer is $n = 6$.",
+              "math": "n = 6",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "Use of GDC e.g. tables to vary $n$: $S_4(\\frac{\\pi}{2}) = 0.678430\\ldots$, $S_5(\\frac{\\pi}{2}) = 0.627571\\ldots$, $S_6(\\frac{\\pi}{2}) = 0.587180\\ldots$ [(M1)]",
+            "$n = 6$ [A2]"
+          ],
+          "examinerNotes": "Show at least the boundary values for $n = 5$ and $n = 6$ to justify that $n = 6$ is the *least* such value."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Consider the graph of $y = S_2(x)$.",
+          "prompt": "By considering the equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, show that there are exactly two points of zero gradient, one at $x = \\dfrac{\\pi}{2}$ and one at $x = \\dfrac{3\\pi}{2}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Differentiate $y = \\sin(\\sin x)$ using the chain rule",
+              "explanation": "Apply $\\frac{\\mathrm{d}}{\\mathrm{d}x}[\\sin(u)] = \\cos(u)\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ with $u = \\sin x$.",
+              "math": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos(\\sin x)\\cos x",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Set the derivative equal to $0$ and solve the first factor",
+              "explanation": "From $\\cos(\\sin x)\\cos x = 0$, either $\\cos x = 0$ or $\\cos(\\sin x) = 0$. First solve $\\cos x = 0$ on $0 \\le x \\le 2\\pi$.",
+              "math": "\\cos x = 0 \\implies x = \\dfrac{\\pi}{2} \\text{ and } x = \\dfrac{3\\pi}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Check the second factor $\\cos(\\sin x) = 0$",
+              "explanation": "For $\\cos(\\sin x) = 0$, we need $\\sin x = \\pm\\frac{\\pi}{2} + k\\pi$, whose smallest magnitude is $\\frac{\\pi}{2} \\approx 1.57$.",
+              "math": "\\cos(\\sin x) = 0 \\implies \\sin x = \\pm\\dfrac{\\pi}{2},\\ \\pm\\dfrac{3\\pi}{2},\\ \\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Explain why no additional solutions exist",
+              "explanation": "Since $-1 \\le \\sin x \\le 1$ and $\\frac{\\pi}{2} > 1$, the equation $\\cos(\\sin x) = 0$ has no real solutions.",
+              "math": "\\left|\\pm\\dfrac{\\pi}{2}\\right| \\approx 1.57 > 1 \\ge |\\sin x| \\implies \\text{no solutions} \\\\ \\text{Hence exactly two points of zero gradient: } x = \\dfrac{\\pi}{2} \\text{ and } x = \\dfrac{3\\pi}{2}.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ using chain rule [(M1)]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos(\\sin x)\\cos x$ [A1]",
+            "Considers $\\cos x = 0$ [M1]",
+            "$x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$ [A1]",
+            "Considers $\\cos(\\sin x) = 0$ [M1]",
+            "$\\sin x = \\frac{\\pi}{2} \\implies$ no other solution for $x$ (since $|\\sin x| \\le 1 < \\frac{\\pi}{2}$) [R1]",
+            "Hence exactly two points of zero gradient at $x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$ [AG]"
+          ],
+          "examinerNotes": "To show *exactly* two points, you must explicitly rule out solutions from $\\cos(\\sin x) = 0$ by comparing $\\frac{\\pi}{2} > 1$ with the range $[-1, 1]$ of $\\sin x$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "The derivative $S_n'(x) = \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(S_n(x)\\bigr)$ can be expressed as a product of cosine functions, as follows:\n$$S_n'(x) = \\cos\\bigl(S_{n-1}(x)\\bigr)\\cos\\bigl(S_{n-2}(x)\\bigr)\\cdots\\cos\\bigl(S_1(x)\\bigr)\\cos x.$$",
+          "prompt": "Hence, show that $S_3'(x) = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 3$ into the given formula",
+              "explanation": "Set $n = 3$ and replace $S_2(x)$ and $S_1(x)$ with their definitions.",
+              "math": "S_3'(x) = \\cos(S_2(x))\\cos(S_1(x))\\cos x = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$S_3'(x) = \\cos(S_2(x))\\cos(S_1(x))\\cos x$ [A1]",
+            "$S_3'(x) = \\cos(\\sin(\\sin x))\\cos(\\sin x)\\cos x$ [AG]"
+          ],
+          "examinerNotes": "The command term 'Hence' means you must use the given general product formula rather than differentiating from scratch."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Use",
+          "prompt": "Use mathematical induction to prove that for all $n \\in \\mathbb{Z}^+$,\n$$S_n'(x) = \\cos\\bigl(S_{n-1}(x)\\bigr)\\cos\\bigl(S_{n-2}(x)\\bigr)\\cdots\\cos\\bigl(S_1(x)\\bigr)\\cos x.$$",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Verify that the derivative of $S_1(x) = \\sin x$ equals the single-factor RHS $\\cos x$.",
+              "math": "\\text{LHS} = \\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x = \\text{RHS} \\quad (\\text{true for } n = 1)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Clearly assume the derivative formula holds for some positive integer $n = k$.",
+              "math": "\\text{Assume true for } n = k: \\quad \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(S_k(x)\\bigr) = \\cos\\bigl(S_{k-1}(x)\\bigr)\\cos\\bigl(S_{k-2}(x)\\bigr)\\cdots\\cos\\bigl(S_1(x)\\bigr)\\cos x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step: write $S_{k+1}(x)$ recursively",
+              "explanation": "Recognise that composing $\\sin$ one more time gives $S_{k+1}(x) = \\sin(S_k(x))$.",
+              "math": "S_{k+1}(x) = \\sin\\bigl(S_k(x)\\bigr)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate using the chain rule",
+              "explanation": "Apply the chain rule to $\\sin(S_k(x))$ and substitute the inductive hypothesis for $\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x))$.",
+              "math": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(S_{k+1}(x)\\bigr) = \\cos\\bigl(S_k(x)\\bigr)\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(S_k(x)\\bigr) \\\\ = \\cos\\bigl(S_k(x)\\bigr)\\cos\\bigl(S_{k-1}(x)\\bigr)\\cos\\bigl(S_{k-2}(x)\\bigr)\\cdots\\cos\\bigl(S_1(x)\\bigr)\\cos x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "State the complete induction conclusion.",
+              "math": "\\text{True for } n = 1; \\text{ when assumed true for } n = k, \\text{ it is proven true for } n = k + 1. \\\\ \\text{Hence true for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Case $n = 1$: LHS $= \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x =$ RHS [A1]",
+            "Assume true for some $k$, i.e. $\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x)) = \\cos(S_{k-1}(x))\\cos(S_{k-2}(x))\\cdots\\cos(S_1(x))\\cos x$ [M1]",
+            "Recognise $S_{k+1}(x) = \\sin(S_k(x))$ (or $S_{k+1}(x) = S_k(\\sin x)$) [M1]",
+            "Differentiate: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_{k+1}(x)) = \\cos(S_k(x))\\frac{\\mathrm{d}}{\\mathrm{d}x}(S_k(x))$ [A1]",
+            "Substitute assumption to obtain $\\cos(S_k(x))\\cos(S_{k-1}(x))\\cos(S_{k-2}(x))\\cdots\\cos(S_1(x))\\cos x$ [A1]",
+            "Conclusion: true for $n = 1$, when $n = k$ assumed true then $n = k+1$ proven true, hence true for all positive integers $n$ [R1]"
+          ],
+          "examinerNotes": "Award R1 only if at least 3 of the previous 5 marks have been awarded."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Use",
+          "prompt": "Use l'Hôpital's rule to show that $\\lim_{x \\to 0} \\dfrac{S_n(x)}{x} = 1$, for $n \\in \\mathbb{Z}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Confirm the indeterminate form and apply l'Hôpital's rule",
+              "explanation": "Since $S_n(0) = 0$ and the denominator is $0$ at $x = 0$, the limit has the indeterminate form $\\frac{0}{0}$. Differentiate numerator and denominator using the result from part (f).",
+              "math": "\\lim_{x \\to 0} \\dfrac{S_n(x)}{x} = \\lim_{x \\to 0} \\dfrac{\\cos\\bigl(S_{n-1}(x)\\bigr)\\cos\\bigl(S_{n-2}(x)\\bigr)\\cdots\\cos\\bigl(S_1(x)\\bigr)\\cos x}{1}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $x = 0$ and evaluate",
+              "explanation": "Since $S_m(0) = 0$ for every $m \\in \\mathbb{Z}^+$ and $\\cos(0) = 1$, every factor in the product equals $1$.",
+              "math": "= \\dfrac{\\cos(0)\\cos(0)\\cdots\\cos(0)\\cos(0)}{1} = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to differentiate numerator and denominator [(M1)]",
+            "$\\lim_{x \\to 0} \\frac{S_n(x)}{x} = \\lim_{x \\to 0} \\frac{\\cos(S_{n-1}(x))\\cos(S_{n-2}(x))\\cdots\\cos(S_1(x))\\cos x}{1}$ [A1]",
+            "$= \\frac{\\cos(0)\\cos(0)\\cdots\\cos(0)\\cos(0)}{1} = 1$ [A1AG]"
+          ],
+          "examinerNotes": "Always keep writing $\\lim_{x \\to 0}$ until you actually substitute $x = 0$; omitting the limit notation caps the mark at (M1)A1A0."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 1.16",
+  "topicTitle": "Systems of linear equations",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — AHL 1.16",
+  "questions": [
+    {
+      "id": "math-t1-1.16-q1",
+      "label": "Plane from a Line and Point; Three Planes Intersecting in a Line",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2025, Paper 2, TZ2, Q9",
+      "subtopics": [
+        "equation of a plane",
+        "vector product",
+        "systems of linear equations",
+        "three planes intersecting in a line",
+        "row reduction"
+      ],
+      "context": "A line $L_1$ has vector equation $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} + t \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$ where $t \\in \\mathbb{R}$.\n\nThe plane $\\Pi_1$ contains the line $L_1$ and passes through the point $(2, 1, 5)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the Cartesian equation of the plane $\\Pi_1$ is $x + y - z = -2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find a second direction vector lying in the plane $\\Pi_1$",
+              "explanation": "Since $\\Pi_1$ contains $L_1$, it contains the point $(0, 0, 2)$ and is parallel to the direction vector $\\mathbf{d}_1 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$. Subtract $(0, 0, 2)$ from the given point $(2, 1, 5)$ to obtain a second non-parallel direction vector $\\mathbf{d}_2$ in the plane.",
+              "math": "\\mathbf{d}_2 = \\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix} - \\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute a normal vector using the vector (cross) product",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3, AHL 3.16), a normal vector $\\mathbf{n}$ to the plane is perpendicular to both $\\mathbf{d}_2$ and $\\mathbf{d}_1$, so set up $\\mathbf{n} = \\mathbf{d}_2 \\times \\mathbf{d}_1$.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} (1)(1) - (3)(0) \\\\ (3)(1) - (2)(1) \\\\ (2)(0) - (1)(1) \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the normal vector",
+              "explanation": "Evaluate each component to obtain the normal vector $\\mathbf{n}$.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute a point on the plane to find the Cartesian equation",
+              "explanation": "From the Formula Booklet (Topic 3, AHL 3.17), the plane has equation $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$. Using $\\mathbf{a} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix}$ (or $\\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix}$), compute the constant term $d$.",
+              "math": "\\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix} = 2 + 1 - 5 = -2 \\implies x + y - z = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct second direction vector in $\\Pi_1$, e.g. $\\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix} - \\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$ (or equivalent) **A1**",
+            "Attempt to find normal vector using vector product $\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$ **(M1)**",
+            "Correct normal vector $\\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ (or equivalent scalar multiple) **A1**",
+            "Correct substitution of a point on the plane into $\\mathbf{r} \\cdot \\mathbf{n} = d$ to obtain $d = -2$ (e.g. $\\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix} = -2$ or $\\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix} = -2$) **A1**",
+            "Hence Cartesian equation of $\\Pi_1$ is $x + y - z = -2$ **AG**",
+            "*Alternative (Method 2 — parametric form):* Form $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} + \\lambda \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} + \\mu \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$ (**M1**), write $x = \\lambda + 2\\mu$, $y = \\mu$, $z = 2 + \\lambda + 3\\mu$ (**A1**), eliminate $\\lambda = x - 2y$ and $\\mu = y$ to get $z = 2 + (x - 2y) + 3y$ (**A1A1**), hence $x + y - z = -2$ **AG**."
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, do not substitute the given equation $x + y - z = -2$ to check points as your proof. Always construct the normal vector independently and show the dot product explicitly yielding $-2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Consider the three planes\n\n$$\\Pi_1 : x + y - z = -2$$\n\n$$\\Pi_2 : 2x + by - z = 3$$\n\n$$\\Pi_3 : x - y + 2z = d$$\n\nwhere $b, d \\in \\mathbb{Q}^+$.\n\nThe three planes intersect in a line.",
+          "prompt": "Find the value of $b$ and the value of $d$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the augmented matrix for the linear system",
+              "explanation": "Write the system of three linear equations in augmented matrix form so we can apply Gaussian elimination (row reduction). A unique solution fails—and a line of intersection occurs—when the last row reduces entirely to zeros.",
+              "math": "\\begin{pmatrix} 1 & 1 & -1 & -2 \\\\ 2 & b & -1 & 3 \\\\ 1 & -1 & 2 & d \\end{pmatrix}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Eliminate $x$ from rows 2 and 3",
+              "explanation": "Perform the row operations $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 - R_1$ to eliminate the $x$-terms below the leading $1$ in row 1.",
+              "math": "\\begin{pmatrix} 1 & 1 & -1 & -2 \\\\ 0 & b - 2 & 1 & 7 \\\\ 0 & -2 & 3 & d + 2 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Eliminate $y$ from row 3 to isolate the consistency conditions",
+              "explanation": "Perform $R_3 \\leftarrow R_3 + \\frac{2}{b - 2} R_2$ (assuming $b \\neq 2$; note that if $b = 2$ then row 2 gives $z = 7$ and row 3 gives $-2y + 21 = d + 2$, yielding a unique solution for every $d$, not a line). Alternatively, equate coefficients directly by multiplying row 2 by $3$ to match the $3z$ term in row 3: $3(b-2)y + 3z = 21$ and $-2y + 3z = d + 2$.",
+              "math": "\\begin{pmatrix} 1 & 1 & -1 & -2 \\\\ 0 & b - 2 & 1 & 7 \\\\ 0 & 0 & 3 + \\frac{2}{b - 2} & d + 2 + \\frac{14}{b - 2} \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $b$ and $d$ so the system has infinitely many solutions",
+              "explanation": "For the three planes to intersect in a line, the third row must represent the identity $0 = 0$, so both the coefficient of $z$ and the right-hand side must be zero.",
+              "math": "3 + \\frac{2}{b - 2} = 0 \\implies 3b - 6 + 2 = 0 \\implies 3b = 4 \\implies b = \\frac{4}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $b = \\frac{4}{3}$ to find $d$",
+              "explanation": "Substitute $b = \\frac{4}{3}$ (so $b - 2 = -\\frac{2}{3}$) into the constant term of row 3 and set it equal to $0$.",
+              "math": "d + 2 + \\frac{14}{-2/3} = 0 \\implies d + 2 - 21 = 0 \\implies d = 19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to eliminate one variable (Method 1), apply row reduction (Method 2), or set coefficient determinant equal to zero (Method 3) **M1**",
+            "*Method 1 (Elimination):* $(b - 2)y + z = 7$ **A1** and $2y - 3z = -2 - d$ **A1** (or $x + (b - 1)y = 5$ and $3x + y = d - 4$); then $(3b - 4)y = 19 - d \\implies y = \\frac{19 - d}{3b - 4}$; $b = \\frac{4}{3}$ and $d = 19$ **A1**",
+            "*Method 2 (Row reduction):* Row-reduced matrix with $(0, b-2, 1 \\mid 7)$ and $(0, -2, 3 \\mid d+2)$ **A1**; further reduced third row $(0, 0, 3 + \\frac{2}{b-2} \\mid d + 2 + \\frac{14}{b-2})$ **(A1)**; $b = \\frac{4}{3}$ and $d = 19$ **A1**",
+            "*Method 3 (Determinants):* $\\det\\begin{pmatrix} 1 & 1 & -1 \\\\ 2 & b & -1 \\\\ 1 & -1 & 2 \\end{pmatrix} = 3b - 4 = 0 \\implies b = \\frac{4}{3}$ **A1**; $\\det\\begin{pmatrix} 1 & -1 & -2 \\\\ 2 & -1 & 3 \\\\ 1 & 2 & d \\end{pmatrix} = 0$ **(A1)**; $d = 19$ **A1**",
+            "*Note:* Award **M1A1** for $b = \\frac{4}{3}$ seen anywhere."
+          ],
+          "examinerNotes": "Watch the arithmetic sign when dividing by $b - 2 = -\\frac{2}{3}$: $\\frac{14}{-2/3} = -21$, not $+21$. Writing the two reduced equations as $3(b-2)y + 3z = 21$ and $-2y + 3z = d + 2$ avoids fraction division altogether and makes $3(b-2) = -2$ and $d + 2 = 21$ immediate."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.16-q2",
+      "label": "Parameters for Infinitely Many Solutions in a 3×3 System",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2025, Paper 1, TZ1, Q6",
+      "subtopics": [
+        "systems of linear equations",
+        "row reduction",
+        "infinite number of solutions",
+        "parameters"
+      ],
+      "context": "A linear system of equations is given by\n\n$$x - z = 4$$\n\n$$2x + 2y + z = 14$$\n\n$$x + 2y + \\alpha z = \\beta$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\alpha$ and the value of $\\beta$, where $\\alpha, \\beta \\in \\mathbb{Z}$, for which the system has an infinite number of solutions.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write the system as an augmented matrix",
+              "explanation": "Express the three linear equations in augmented matrix form so that Gaussian elimination can be applied cleanly without losing track of signs or missing variables (note the $0y$ in the first equation).",
+              "math": "\\begin{pmatrix} 1 & 0 & -1 & 4 \\\\ 2 & 2 & 1 & 14 \\\\ 1 & 2 & \\alpha & \\beta \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Eliminate $x$ from rows 2 and 3",
+              "explanation": "Apply $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 - R_1$. Be careful with the double negative in row 2: $1 - 2(-1) = 3$.",
+              "math": "\\begin{pmatrix} 1 & 0 & -1 & 4 \\\\ 0 & 2 & 3 & 6 \\\\ 0 & 2 & 1 + \\alpha & \\beta - 4 \\end{pmatrix}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Eliminate $y$ from row 3",
+              "explanation": "Apply $R_3 \\leftarrow R_3 - R_2$ to obtain the matrix in row-echelon form.",
+              "math": "\\begin{pmatrix} 1 & 0 & -1 & 4 \\\\ 0 & 2 & 3 & 6 \\\\ 0 & 0 & \\alpha - 2 & \\beta - 10 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set the entire third row equal to zero",
+              "explanation": "A system of three linear equations in three unknowns has infinitely many solutions when the third row reduces to $0x + 0y + 0z = 0$ (consistent and dependent). Set both the $z$-coefficient and the constant term equal to zero.",
+              "math": "\\alpha - 2 = 0 \\quad \\text{and} \\quad \\beta - 10 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "State the values of $\\alpha$ and $\\beta$",
+              "explanation": "Solve both linear equations directly and confirm both values are integers as required ($\\alpha, \\beta \\in \\mathbb{Z}$).",
+              "math": "\\alpha = 2 \\quad \\text{and} \\quad \\beta = 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Method 1 (Row reduction):* Attempt to reduce the augmented matrix or eliminate one variable **(M1)**; two correct rows (or equivalent equations): $(0, 2, 3 \\mid 6)$ and $(0, 2, 1 + \\alpha \\mid \\beta - 4)$ **A1A1**; correct third row $(0, 0, \\alpha - 2 \\mid \\beta - 10)$ **A1**; equating third-row coefficients to zero **(M1)**; $\\alpha = 2$ and $\\beta = 10$ **A1**.",
+            "*Method 2 (Substitution into one variable):* Eliminate $x$ or $z$ from first two equations to get $2y + 3z = 6$ or $3x + 2y = 18$ **(M1)A1**; substitute into third equation to get $(\\alpha - 2)z = \\beta - 10$ or $(\\alpha - 2)x = \\beta + 4\\alpha - 18$ **A2**; set coefficients to zero **(M1)**; $\\alpha = 2$ and $\\beta = 10$ **A1**.",
+            "*Method 3 (Subtracting and comparing):* Subtract equation 1 from equation 2 to get $x + 2y + 2z = 10$ **(M1)A2**; compare with equation 3 **(M1)**; $\\alpha = 2$ and $\\beta = 10$ **A1A1**.",
+            "*Alternative Methods 4 & 5:* Cross product of normals $\\mathbf{d} = (2, -3, 2)^T$ dotted with $(1, 2, \\alpha)^T = 0$ gives $\\alpha = 2$, then substitute a common point such as $(4, 3, 0)$ to get $\\beta = 10$."
+          ],
+          "examinerNotes": "Notice how quick Method 3 is on Paper 1: subtracting equation 1 ($x - z = 4$) from equation 2 ($2x + 2y + z = 14$) immediately produces $x + 2y + 2z = 10$, which matches the left-hand side structure of $x + 2y + \\alpha z = \\beta$. Always double-check row-reduction signs—especially $1 - 2(-1) = 3$ and $\\alpha - (-1) = \\alpha + 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.16-q3",
+      "label": "Parametric Solution of Two Planes and Adding a Third Plane",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2025, Paper 2, TZ3, Q7",
+      "subtopics": [
+        "systems of linear equations",
+        "parametric solution",
+        "unique solution",
+        "infinite number of solutions",
+        "no unique solution"
+      ],
+      "context": "Consider the following two equations.\n\n$$2x + 6y - 8z = 13$$\n\n$$3x - y + 3z = 12$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the general solution giving the answer in parametric form.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Eliminate one variable using row reduction",
+              "explanation": "Write the two equations as an augmented matrix and reduce to row-echelon form (either manually or using the GDC `rref` function). Setting $R_2 \\leftarrow 2R_2 - 3R_1$ eliminates $x$: $(6-6, -2-18, 6-(-24) \\mid 24-39) = (0, -20, 30 \\mid -15)$, which simplifies to $y - \\frac{3}{2}z = \\frac{3}{4}$.",
+              "math": "\\begin{pmatrix} 2 & 6 & -8 & 13 \\\\ 3 & -1 & 3 & 12 \\end{pmatrix} \\xrightarrow{\\text{rref}} \\begin{pmatrix} 1 & 0 & \\frac{1}{2} & \\frac{17}{4} \\\\ 0 & 1 & -\\frac{3}{2} & \\frac{3}{4} \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Introduce a parameter $t \\in \\mathbb{R}$ and write the general solution",
+              "explanation": "Let the free variable be $z = t$ ($t \\in \\mathbb{R}$), and express $x$ and $y$ in terms of $t$.",
+              "math": "x = -\\frac{1}{2}t + \\frac{17}{4}, \\quad y = \\frac{3}{2}t + \\frac{3}{4}, \\quad z = t \\quad (t \\in \\mathbb{R})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve using GDC, manual row operations, or elimination (e.g. $\\text{rref}$ matrix $\\begin{pmatrix} 1 & 0 & \\frac{1}{2} & \\frac{17}{4} \\\\ 0 & 1 & -\\frac{3}{2} & \\frac{3}{4} \\end{pmatrix}$, or equivalent elimination step such as $6x + 18y - 24z = 39$ and $6x - 2y + 6z = 24$) **(M1)**",
+            "$x = -\\frac{1}{2}t + \\frac{17}{4},\\; y = \\frac{3}{2}t + \\frac{3}{4},\\; z = t$ (or $x = -0.5t + 4.25,\\; y = 1.5t + 0.75,\\; z = t$) **A1**",
+            "*Equivalent parameterisations accepted:* $y = t,\\; z = \\frac{2}{3}t - \\frac{1}{2},\\; x = \\frac{9}{2} - \\frac{1}{3}t$; or $x = t,\\; y = \\frac{27}{2} - 3t,\\; z = \\frac{17}{2} - 2t$."
+          ],
+          "examinerNotes": "On Paper 2, the GDC `rref` command gives exact fractions immediately if you convert decimals back to fractions. Any valid choice of free variable ($x$, $y$, or $z$) is accepted, though setting $z = t$ matches the standard `rref` output."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "context": "Consider a third equation $ax + 12y - 16z = k$, where $a, k \\in \\mathbb{R}$.",
+          "prompt": "In the case where $a = 3$ and $k = -3$, determine the unique solution to the system of three equations.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the parametric solution from (a) into the third equation",
+              "explanation": "With $a = 3$ and $k = -3$, the third equation is $3x + 12y - 16z = -3$. Substitute $x = -\\frac{1}{2}t + \\frac{17}{4}$, $y = \\frac{3}{2}t + \\frac{3}{4}$, and $z = t$ (alternatively, enter the $3 \\times 3$ system directly into the GDC polynomial/simultaneous equation solver).",
+              "math": "3\\left(-\\frac{1}{2}t + \\frac{17}{4}\\right) + 12\\left(\\frac{3}{2}t + \\frac{3}{4}\\right) - 16t = -3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the parameter $t$",
+              "explanation": "Collect the $t$-terms and constant terms on the left-hand side.",
+              "math": "\\left(-\\frac{3}{2} + 18 - 16\\right)t + \\left(\\frac{51}{4} + 9\\right) = -3 \\implies \\frac{1}{2}t + \\frac{87}{4} = -\\frac{12}{4} \\implies \\frac{1}{2}t = -\\frac{99}{4} \\implies t = -\\frac{99}{2}",
+              "markTag": ""
+            },
+            {
+              "label": "Evaluate $x$, $y$, and $z$",
+              "explanation": "Substitute $t = -\\frac{99}{2}$ back into the parametric equations from part (a).",
+              "math": "x = -\\frac{1}{2}\\left(-\\frac{99}{2}\\right) + \\frac{17}{4} = \\frac{116}{4} = 29, \\quad y = \\frac{3}{2}\\left(-\\frac{99}{2}\\right) + \\frac{3}{4} = -\\frac{294}{4} = -\\frac{147}{2}\\;(-73.5), \\quad z = -\\frac{99}{2}\\;(-49.5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Method 1 (GDC / elimination):* Attempt to use GDC or manual row operations to solve the three equations **(M1)**; $x = 29,\\; y = -73.5\\;\\left(-\\frac{147}{2}\\right),\\; z = -49.5\\;\\left(-\\frac{99}{2}\\right)$ **A1**.",
+            "*Method 2 (Parametric substitution):* Attempt to substitute parametric solution from (a) into $3x + 12y - 16z = -3$ and solve for $t$ **(M1)**; $x = 29,\\; y = -73.5\\;\\left(-\\frac{147}{2}\\right),\\; z = -49.5\\;\\left(-\\frac{99}{2}\\right)$ **A1**."
+          ],
+          "examinerNotes": "Because all three decimals ($29$, $-73.5$, $-49.5$) are exact terminating decimals, both exact fractions and exact decimals receive full credit. Always check your GDC solution by substituting $(29, -73.5, -49.5)$ back into all three equations."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "Consider the same third equation $ax + 12y - 16z = k$, where $a, k \\in \\mathbb{R}$, together with $2x + 6y - 8z = 13$ and $3x - y + 3z = 12$.",
+          "prompt": "Write down the value of $a$ for which there is no unique solution to the system of three equations.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare the coefficients of $y$ and $z$ with the first equation",
+              "explanation": "Notice that the $y$- and $z$-coefficients in the third equation ($12y - 16z$) are exactly $2$ times those in the first equation ($6y - 8z$). For the third plane to be parallel to the first (so the coefficient determinant is zero and no unique solution exists), its $x$-coefficient must also be $2$ times that of the first equation.",
+              "math": "a = 2 \\times 2 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$a = 4$ **A1**"
+          ],
+          "examinerNotes": "The command term 'Write down' signals that no lengthy calculation is expected—spotting the factor of $2$ between $6y - 8z$ and $12y - 16z$ immediately gives $a = 4$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Hence, write down the corresponding value of $k$ for which there is an infinite number of solutions to the system of three equations.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Scale the constant term of the first equation by the same factor",
+              "explanation": "When $a = 4$, the left-hand side of the third equation is $4x + 12y - 16z = 2(2x + 6y - 8z)$. For the system to be consistent and have infinitely many solutions (the third plane coincides with the first), the right-hand side must also be scaled by $2$.",
+              "math": "k = 2 \\times 13 = 26",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$k = 26$ **A1**"
+          ],
+          "examinerNotes": "For any $k \\neq 26$ (with $a = 4$), the first and third planes are parallel and distinct, so the system has no solution."
+        }
+      ]
+    }
+  ]
+}
