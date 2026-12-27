@@ -1,0 +1,1866 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 2.7",
+  "topicTitle": "Solving quadratics and the discriminant",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — SL 2.7",
+  "questions": [
+    {
+      "id": "math-t2-2.7-q1",
+      "label": "Q1",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2025, Paper 1, TZ1, Question 10 (no calculator)",
+      "subtopics": [
+        "Completing the square",
+        "Quadratic graphs",
+        "Quadratic inequalities",
+        "Composite functions",
+        "Logarithmic equations and domain"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 5(x + 1)(x + 3)$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 4,
+          "prompt": "Write $f(x)$ in the form $a(x - h)^2 + k$, where $a, h, k \\in \\mathbb{Z}$.",
+          "steps": [
+            {
+              "label": "Identify the leading coefficient $a$",
+              "explanation": "Comparing $f(x) = 5(x + 1)(x + 3)$ with the vertex form $a(x - h)^2 + k$, the coefficient of $x^2$ gives $a$ immediately.",
+              "math": "a = 5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the axis of symmetry $h$",
+              "explanation": "The roots of $f(x) = 0$ are $x = -1$ and $x = -3$. By symmetry of the parabola, the vertex lies halfway between the roots (alternatively, expand to $5x^2 + 20x + 15$ and use $h = -\\frac{b}{2a}$).",
+              "math": "h = \\frac{(-1) + (-3)}{2} = -2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate $k$ and write the vertex form",
+              "explanation": "Substitute $x = h = -2$ into $f(x)$ to find the minimum value $k = f(-2)$, then write $f(x)$ in the form $a(x - h)^2 + k$.",
+              "math": "k = 5(-2 + 1)(-2 + 3) = 5(-1)(1) = -5 \\implies f(x) = 5(x - (-2))^2 - 5 = 5(x + 2)^2 - 5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1): $a = 5$.",
+            "(M1): Attempt to use roots and symmetry (or expansion/differentiation/axis of symmetry formula) to find $h$.",
+            "(A1): $h = -2$ (accept $x = -2$).",
+            "A1: $f(x) = 5(x - (-2))^2 - 5$ (or $5(x + 2)^2 - 5$)."
+          ],
+          "examinerNotes": "Watch the sign of $h$ inside $(x - h)^2$: since $f(x) = 5(x + 2)^2 - 5$, we have $h = -2$, $k = -5$, and $a = 5$."
+        },
+        {
+          "id": "(b)",
+          "marks": 4,
+          "prompt": "Sketch the graph of $y = f(x)$, showing the values of any intercepts with the axes and the coordinates of the vertex.",
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 2,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 24,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Determine the shape and key points",
+              "explanation": "Since $a = 5 > 0$, the parabola opens upwards (concave up) and is symmetric about $x = -2$. Find the $x$-intercepts from the factored form, the $y$-intercept by substituting $x = 0$, and the vertex from part (a).",
+              "math": "x\\text{-intercepts: } -3,\\; -1 \\quad | \\quad y\\text{-intercept: } f(0) = 5(1)(3) = 15 \\quad | \\quad \\text{Vertex: } (-2, -5)",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Sketch the parabola with all required labels",
+              "explanation": "Draw a smooth, roughly symmetric concave-up parabola crossing the $x$-axis at $-3$ and $-1$, crossing the $y$-axis at $15$, and turning at $(-2, -5)$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q1-b-sketch.svg",
+                  "alt": "Sketch of y = 5(x + 1)(x + 3) showing x-intercepts at -3 and -1, y-intercept at 15, and vertex at (-2, -5).",
+                  "caption": "Graph of $y = f(x)$ showing intercepts and vertex."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "M1: Roughly symmetric curve which is concave up.",
+            "A1: $x$-intercepts at $-3$ and $-1$.",
+            "A1: $y$-intercept at $15$.",
+            "A1: Vertex at $(-2, -5)$."
+          ],
+          "examinerNotes": "Always check every feature requested in a sketch question: here the vertex must be given as coordinates $(-2, -5)$ and all axis intercepts must be clearly labelled."
+        },
+        {
+          "id": "(c)",
+          "marks": 4,
+          "prompt": "Solve the inequality $f(x) \\le 40$.",
+          "steps": [
+            {
+              "label": "Substitute into the inequality and simplify",
+              "explanation": "Using the vertex form from part (a) makes solving directly very clean (alternatively, expand to $5x^2 + 20x - 25 \\le 0$ and divide by $5$ to get $x^2 + 4x - 5 \\le 0$).",
+              "math": "5(x + 2)^2 - 5 \\le 40 \\implies 5(x + 2)^2 \\le 45 \\implies (x + 2)^2 \\le 9",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the critical values",
+              "explanation": "Take the square root of both sides of the boundary equation $(x + 2)^2 = 9$ (or factor $(x + 5)(x - 1) = 0$).",
+              "math": "x + 2 = \\pm 3 \\implies x = -5 \\quad \\text{or} \\quad x = 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Select the interval satisfying the inequality",
+              "explanation": "Because $y = f(x)$ opens upwards, $f(x) \\le 40$ holds between and including the two critical values.",
+              "math": "-5 \\le x \\le 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1): Reducing to $(x + 2)^2 \\le 9$ or $5x^2 + 20x - 25 \\le 0$ or $x^2 + 4x - 5 \\le 0$.",
+            "(M1): Valid attempt to find critical values for their quadratic inequality.",
+            "(A1): $x = -5, x = 1$.",
+            "A1: $-5 \\le x \\le 1$ (accept $x \\in [-5, 1]$ or equivalent)."
+          ],
+          "examinerNotes": "Do not forget the equals sign: the prompt asks for $f(x) \\le 40$, so the endpoints $-5$ and $1$ are included."
+        },
+        {
+          "id": "(d)(i)",
+          "marks": 1,
+          "context": "The function $g$ is defined by $g(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$.",
+          "prompt": "Write down an expression for $(f \\circ g)(x)$.",
+          "steps": [
+            {
+              "label": "Substitute $g(x) = \\ln x$ into $f(x)$",
+              "explanation": "By definition, $(f \\circ g)(x) = f(g(x))$. Replace every occurrence of $x$ in $f(x)$ with $\\ln x$.",
+              "math": "(f \\circ g)(x) = 5(\\ln x + 1)(\\ln x + 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $5(\\ln x + 1)(\\ln x + 3)$ or $5(\\ln x + 2)^2 - 5$ or $5(\\ln x)^2 + 20\\ln x + 15$."
+          ],
+          "examinerNotes": "In Paper 1, any of the equivalent forms (factored, vertex, or expanded) earns full credit for this \"Write down\" mark."
+        },
+        {
+          "id": "(d)(ii)",
+          "marks": 2,
+          "context": "The function $g$ is defined by $g(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$.",
+          "prompt": "Solve the inequality $(f \\circ g)(x) \\le 40$.",
+          "steps": [
+            {
+              "label": "Replace $x$ with $\\ln x$ in the part (c) result",
+              "explanation": "Since $(f \\circ g)(x) = f(\\ln x)$, apply the inequality $-5 \\le u \\le 1$ from part (c) with $u = \\ln x$.",
+              "math": "-5 \\le \\ln x \\le 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Exponentiate all three parts",
+              "explanation": "Because $y = \\mathrm{e}^u$ is strictly increasing, raising $\\mathrm{e}$ to each side preserves the inequality direction. Both endpoints are positive, so they lie in the domain $x > 0$ of $g$.",
+              "math": "\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to replace $x$ with $\\ln x$ using their solution to part (c).",
+            "A1: $\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}$ (accept $x \\in [\\mathrm{e}^{-5}, \\mathrm{e}]$ or equivalent)."
+          ],
+          "examinerNotes": "Avoid re-expanding the quadratic in $\\ln x$; recognizing the direct substitution from part (c) saves time and prevents algebraic slips."
+        },
+        {
+          "id": "(e)",
+          "marks": 3,
+          "context": "The function $g$ is defined by $g(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$.",
+          "prompt": "Find the domain of $g \\circ f$.",
+          "steps": [
+            {
+              "label": "State the domain condition for $g \\circ f$",
+              "explanation": "For $(g \\circ f)(x) = \\ln(f(x))$ to be defined, the input to $\\ln$ must be strictly positive.",
+              "math": "f(x) > 0 \\implies 5(x + 1)(x + 3) > 0 \\implies (x + 1)(x + 3) > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Use the roots and parabola shape to write the domain",
+              "explanation": "From the sketch in part (b), the upward-opening parabola lies strictly above the $x$-axis outside its roots $x = -3$ and $x = -1$.",
+              "math": "x < -3 \\quad \\text{or} \\quad x > -1",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Recognition that the domain requires $f(x) > 0$, giving $(x + 1)(x + 3) > 0$.",
+            "A1: Critical values $-3$ and $-1$.",
+            "A1: Correct strict inequalities $x < -3,\\; x > -1$ (accept $x \\in (-\\infty, -3) \\cup (-1, \\infty)$)."
+          ],
+          "examinerNotes": "Use strict inequalities ($<$ and $>$), not $\\le$ or $\\ge$, because $\\ln(0)$ is undefined."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q2",
+      "label": "Q2",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ2, Question 5 (no calculator)",
+      "subtopics": [
+        "Discriminant",
+        "Quadratic inequalities",
+        "Product of roots"
+      ],
+      "context": "The quadratic equation $x^2 + kx + 15 - k = 0$ has two distinct real roots.",
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 5,
+          "prompt": "Find the possible values of $k$.",
+          "steps": [
+            {
+              "label": "Apply the discriminant condition for two distinct real roots",
+              "explanation": "From the Formula Booklet, the discriminant of $ax^2 + bx + c = 0$ is $\\Delta = b^2 - 4ac$. For two distinct real roots, we require $\\Delta > 0$.",
+              "math": "\\Delta > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $a = 1$, $b = k$, and $c = 15 - k$",
+              "explanation": "Substitute the coefficients carefully (keeping parentheses around $15 - k$) and simplify the quadratic expression in $k$.",
+              "math": "\\Delta = k^2 - 4(1)(15 - k) = k^2 + 4k - 60 > 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the critical values by factoring",
+              "explanation": "Factor the quadratic $k^2 + 4k - 60 = 0$ (or apply the quadratic formula) to locate the roots.",
+              "math": "(k - 6)(k + 10) = 0 \\implies k = -10,\\; k = 6",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Determine the intervals where $\\Delta > 0$",
+              "explanation": "The quadratic $k^2 + 4k - 60$ opens upwards, so it is strictly positive outside its roots.",
+              "math": "k < -10 \\quad \\text{or} \\quad k > 6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Recognising $\\Delta > 0$ (seen anywhere).",
+            "A1: $\\Delta = k^2 - 4(15 - k) = k^2 + 4k - 60$.",
+            "(M1): Valid attempt to solve quadratic inequality.",
+            "A1: Two correct values $-10$ and $6$ (seen anywhere).",
+            "A1: $k < -10,\\; k > 6$."
+          ],
+          "examinerNotes": "A common slip is dropping the negative sign when expanding $-4(15 - k)$ to get $-60 - 4k$ instead of $-60 + 4k$."
+        },
+        {
+          "id": "(b)",
+          "marks": 2,
+          "prompt": "Find the possible values of $k$ in the case where the two distinct real roots are both positive or both negative.",
+          "steps": [
+            {
+              "label": "Use the product of roots condition",
+              "explanation": "Two real roots have the same sign (both positive or both negative) if and only if their product is strictly positive. By Vieta's formula (Formula Booklet), for $ax^2 + bx + c = 0$ the product of roots is $\\frac{c}{a}$.",
+              "math": "\\frac{c}{a} = 15 - k > 0 \\implies k < 15",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Intersect with the result from part (a)",
+              "explanation": "Combine $k < 15$ with the condition $k < -10$ or $k > 6$ for two distinct real roots.",
+              "math": "k < -10 \\quad \\text{or} \\quad 6 < k < 15",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Recognising constant or product of roots is positive ($15 - k > 0 \\implies k < 15$).",
+            "A1: $k < -10,\\; 6 < k < 15$."
+          ],
+          "examinerNotes": "Remember to check both branches from part (a) when intersecting with $k < 15$: $k < -10$ already satisfies $k < 15$, while $k > 6$ is restricted to $6 < k < 15$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q3",
+      "label": "Q3",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ3, Question 4 (no calculator)",
+      "subtopics": [
+        "Intersections of lines and curves",
+        "Discriminant",
+        "Tangency condition",
+        "Quadratic formula"
+      ],
+      "context": "Consider the curve $y = x^2 - x - 1$ and the line $y = mx - 3$, where $m \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 2,
+          "prompt": "Show that the curve and the line meet when $x^2 - (m + 1)x + 2 = 0$.",
+          "steps": [
+            {
+              "label": "Equate the expressions for $y$",
+              "explanation": "At any point of intersection, the curve and the line share the same $y$-coordinate.",
+              "math": "x^2 - x - 1 = mx - 3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rearrange and factor out $x$",
+              "explanation": "Move all terms to the left-hand side and group the $x$-terms.",
+              "math": "x^2 - mx - x + 2 = 0 \\implies x^2 - (m + 1)x + 2 = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1: Equating $y = mx - 3$ and $y = x^2 - x - 1$.",
+            "A1: $x^2 - x - 1 - (mx - 3) = 0$ or $x^2 - mx - x + 2 = 0$, leading to $x^2 - (m + 1)x + 2 = 0$ (AG)."
+          ],
+          "examinerNotes": "Because this is a \"Show that\" question, show the intermediate step collecting like terms before writing the given equation."
+        },
+        {
+          "id": "(b)",
+          "marks": 5,
+          "prompt": "Hence, find the values of $m$ when the line is tangent to the curve.",
+          "steps": [
+            {
+              "label": "Set the discriminant equal to zero",
+              "explanation": "The line is tangent to the curve when there is exactly one repeated intersection, so the quadratic $x^2 - (m + 1)x + 2 = 0$ must have discriminant $\\Delta = b^2 - 4ac = 0$.",
+              "math": "\\Delta = (-(m + 1))^2 - 4(1)(2) = 0",
+              "markTag": "(A1)A1A1"
+            },
+            {
+              "label": "Simplify the equation in $m$",
+              "explanation": "Expand and isolate $(m + 1)^2$ (or expand to $m^2 + 2m - 7 = 0$ and use the quadratic formula).",
+              "math": "(m + 1)^2 - 8 = 0 \\implies (m + 1)^2 = 8",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for both exact values of $m$",
+              "explanation": "Take both positive and negative square roots and simplify $\\sqrt{8} = 2\\sqrt{2}$.",
+              "math": "m + 1 = \\pm 2\\sqrt{2} \\implies m = -1 - 2\\sqrt{2},\\; m = -1 + 2\\sqrt{2}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1): Correct substitution into discriminant (not awarded if seen only inside the quadratic formula).",
+            "A1: $(-(m + 1))^2 - 4(1)(2)$ or $(m + 1)^2 - 4(1)(2)$.",
+            "A1: Discriminant equals $0$ (seen anywhere), giving $(m + 1)^2 = 8$ or $m^2 + 2m - 7 = 0$.",
+            "A1A1: $m = -1 - 2\\sqrt{2}$ and $m = -1 + 2\\sqrt{2}$ (one mark each)."
+          ],
+          "examinerNotes": "Note that \"Hence\" encourages using part (a) via the discriminant, though the derivative method ($\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x - 1 = m$) is also accepted by the markscheme."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q4",
+      "label": "Q4",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "May 2025, Paper 2, TZ1, Question 10 (calculator allowed)",
+      "subtopics": [
+        "Arithmetic series",
+        "Quadratic inequalities",
+        "Divisibility and integer solutions",
+        "Right-angled trigonometry"
+      ],
+      "context": "Rectangular playing cards are stacked in the shape of a pyramid with $n$ rows, where $n \\ge 1$.\n\nSome cards are placed horizontally and some cards are stacked at an angle of $60^\\circ$ to the horizontal.\n\nThe following diagrams represent pyramid stacks for $n = 1$, $n = 2$ and $n = 3$.\n\nLet $t_n$ represent the number of cards used to create a pyramid stack with $n$ rows.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q4-card-pyramids.svg",
+          "alt": "Pyramid stacks of playing cards for n = 1, n = 2, and n = 3 rows."
+        }
+      ],
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 1,
+          "prompt": "Write down $t_3$.",
+          "steps": [
+            {
+              "label": "Count the cards in the $n = 3$ stack",
+              "explanation": "From top to bottom, the rows contain $2$ (top), $5$ (middle: $1$ horizontal + $4$ tilted), and $8$ (bottom: $2$ horizontal + $6$ tilted) cards.",
+              "math": "t_3 = 2 + 5 + 8 = 15",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $15$."
+          ],
+          "examinerNotes": "Count systematically row by row (or tilted cards plus horizontal cards: $12 + 3 = 15$) to avoid double-counting or missing horizontal cards."
+        },
+        {
+          "id": "(b)",
+          "marks": 2,
+          "prompt": "Find $t_4$.",
+          "steps": [
+            {
+              "label": "Find the number of cards in the 4th row",
+              "explanation": "Each new row below the previous one adds $3$ more cards than the row above it ($2, 5, 8, \\ldots$), so the 4th row requires $8 + 3 = 11$ cards ($3$ horizontal and $8$ tilted).",
+              "math": "t_4 = t_3 + 11 = 15 + 11",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the total",
+              "explanation": "Add the cards from all four rows.",
+              "math": "t_4 = 26",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to add $11$ cards onto a stack with $3$ rows, or consider all $4$ rows ($2 + 5 + 8 + 11$).",
+            "A1: $26$."
+          ],
+          "examinerNotes": "The bottom row of any stack has no horizontal cards underneath it, so row $4$ adds $3$ horizontal cards sitting on top of row $4$ plus $8$ tilted cards."
+        },
+        {
+          "id": "(c)",
+          "marks": 3,
+          "prompt": "Show that $t_n = \\dfrac{n(3n + 1)}{2}$.",
+          "steps": [
+            {
+              "label": "Recognize the arithmetic series",
+              "explanation": "The number of cards added for each row forms an arithmetic sequence with first term $u_1 = 2$ and common difference $d = 3$.",
+              "math": "t_n = 2 + 5 + 8 + 11 + \\cdots \\quad (n \\text{ terms})",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the arithmetic series sum formula",
+              "explanation": "From the Formula Booklet, $S_n = \\frac{n}{2}\\bigl(2u_1 + (n - 1)d\\bigr)$. Substitute $u_1 = 2$ and $d = 3$.",
+              "math": "t_n = \\frac{n}{2}\\bigl(2(2) + 3(n - 1)\\bigr)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify to the given result",
+              "explanation": "Expand and combine the constant terms inside the brackets.",
+              "math": "t_n = \\frac{n}{2}(4 + 3n - 3) = \\frac{n(3n + 1)}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Recognition that $t_n$ is the sum of an arithmetic sequence $2 + 5 + 8 + 11 + \\cdots$.",
+            "M1: Attempt to use formula for the sum of $n$ terms of an arithmetic sequence.",
+            "A1: $t_n = \\frac{n}{2}(2(2) + 3(n - 1))$.",
+            "AG: $t_n = \\frac{n(3n + 1)}{2}$."
+          ],
+          "examinerNotes": "Alternative valid methods include summing tilted cards ($2 + 4 + \\cdots + 2n$) and horizontal cards ($0 + 1 + \\cdots + (n - 1)$) separately."
+        },
+        {
+          "id": "(d)",
+          "marks": 3,
+          "context": "There are $52$ cards in a full pack of playing cards.",
+          "prompt": "A complete pyramid stack is created using playing cards taken from $14$ full packs. Find the maximum number of rows in this stack.",
+          "steps": [
+            {
+              "label": "Set up the inequality for the total number of cards",
+              "explanation": "With $14$ full packs of $52$ cards, there are $14 \\times 52 = 728$ cards available.",
+              "math": "\\frac{n(3n + 1)}{2} \\le 14(52) = 728 \\implies 3n^2 + n - 1456 \\le 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve using GDC or quadratic formula",
+              "explanation": "Find the positive root of $3n^2 + n - 1456 = 0$ (or check adjacent integer values: $t_{21} = 672$ and $t_{22} = 737$).",
+              "math": "n \\le \\frac{-1 + \\sqrt{1 + 4(3)(1456)}}{6} \\approx 21.8642\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round down to the largest complete row count",
+              "explanation": "Since $n$ must be a positive integer and $t_{22} = 737 > 728$, the stack can have at most $21$ complete rows.",
+              "math": "n_{\\max} = 21",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to solve $\\frac{n(3n + 1)}{2} \\le 14(52) (= 728)$ (accept equation).",
+            "(A1): $21.8642\\ldots$ OR $n = 21, t_{21} = 672$ and $n = 22, t_{22} = 737$.",
+            "A1: Maximum number of rows is $21$."
+          ],
+          "examinerNotes": "Always check the direction of rounding in discrete context problems: $21.86$ rounds down to $21$, not up to $22$."
+        },
+        {
+          "id": "(e)",
+          "marks": 2,
+          "context": "There are $52$ cards in a full pack of playing cards.",
+          "prompt": "A complete pyramid stack is created using playing cards taken from full packs with no cards left over. Find the minimum number of rows in this stack.",
+          "steps": [
+            {
+              "label": "Express the divisibility condition",
+              "explanation": "With no cards left over, $t_n$ must be an exact positive multiple of $52$.",
+              "math": "\\frac{n(3n + 1)}{2} = 52k \\implies n(3n + 1) = 104k, \\quad k \\in \\mathbb{Z}^+",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the smallest positive integer $n$",
+              "explanation": "Use a GDC table (or test factors of $104 = 8 \\times 13$) to find the first $n$ where $t_n$ is divisible by $52$. At $n = 13$, $t_{13} = \\frac{13 \\times 40}{2} = 260 = 5 \\times 52$.",
+              "math": "n = 13 \\quad (t_{13} = 260 = 5 \\times 52)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Listing at least six values of $t_n$ ($2, 7, 15, 26, 40, 57, \\ldots$) OR recognising $\\frac{n(3n+1)}{2} = 52k$ for integer $k$.",
+            "A1: Minimum number of rows is $13$."
+          ],
+          "examinerNotes": "Read carefully: the question asks for the minimum number of *rows* ($13$), not the number of packs ($5$)."
+        },
+        {
+          "id": "(f)",
+          "marks": 5,
+          "context": "The long edge of each playing card measures $88\\text{ mm}$ as illustrated in the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q4-card-height.svg",
+              "alt": "A single pair of tilted playing cards with long edge labelled 88 mm."
+            }
+          ],
+          "prompt": "Find the minimum number of cards needed to create a complete pyramid stack with a vertical height of more than $2$ metres. The thickness of the cards may be ignored.",
+          "steps": [
+            {
+              "label": "Find the vertical height of one row",
+              "explanation": "Each tilted card is at $60^\\circ$ to the horizontal with hypotenuse $88\\text{ mm}$.",
+              "math": "h = 88\\sin 60^\\circ = 44\\sqrt{3} \\approx 76.2102\\text{ mm}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find the minimum number of rows for height $> 2000\\text{ mm}$",
+              "explanation": "Convert $2\\text{ m} = 2000\\text{ mm}$ and solve $nh > 2000$.",
+              "math": "44\\sqrt{3}\\,n > 2000 \\implies n > 26.2431\\ldots \\implies n = 27",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Calculate the minimum number of cards $t_{27}$",
+              "explanation": "Substitute $n = 27$ into the formula from part (c).",
+              "math": "t_{27} = \\frac{27(3(27) + 1)}{2} = \\frac{27 \\times 82}{2} = 1107",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to use Pythagoras or trigonometry to find height of one row.",
+            "(A1): $44\\sqrt{3}$ ($= 76.2102\\ldots\\text{ mm}$).",
+            "(M1): Attempt to solve $44\\sqrt{3}\\,n > 2000$ (or equivalent).",
+            "(A1): $n > 26.2431\\ldots$ so minimum number of rows is $27$.",
+            "A1: $t_{27} = 1107$."
+          ],
+          "examinerNotes": "Watch the unit conversion ($2\\text{ m} = 2000\\text{ mm}$) and remember to round *up* to $n = 27$ so the height exceeds $2\\text{ m}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q5",
+      "label": "Q5",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "May 2025, Paper 2, TZ2, Question 12 (calculator allowed)",
+      "subtopics": [
+        "Implicit differentiation",
+        "Domain of implicit curves",
+        "Discriminant and tangency",
+        "Volume of revolution about y-axis"
+      ],
+      "context": "The curve $C$ has equation $4x^2 + y^2 - 24x + 4y + 20 = 0$.\n\nThe following diagram shows $C$ with a maximum point at $A$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q5-ellipse.svg",
+          "alt": "Ellipse C in the Cartesian plane with its maximum point labelled A."
+        }
+      ],
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 4,
+          "prompt": "Use implicit differentiation to show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{4(3 - x)}{y + 2}$.",
+          "steps": [
+            {
+              "label": "Differentiate each term with respect to $x$",
+              "explanation": "Apply the power rule and chain rule to differentiate $4x^2 + y^2 - 24x + 4y + 20 = 0$ implicitly with respect to $x$.",
+              "math": "8x + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} - 24 + 4\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Isolate $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ and simplify",
+              "explanation": "Factor out $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ on the left-hand side, divide, and factor the numerator and denominator.",
+              "math": "(2y + 4)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 24 - 8x \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{12 - 4x}{y + 2} = \\frac{4(3 - x)}{y + 2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to differentiate implicitly.",
+            "A1: $8x - 24$.",
+            "A1: $2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 4\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+            "A1: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{24 - 8x}{2y + 4} = \\frac{12 - 4x}{y + 2}$, leading to $\\frac{4(3 - x)}{y + 2}$ (AG)."
+          ],
+          "examinerNotes": "Do not forget the derivative of the constant $20$ is $0$."
+        },
+        {
+          "id": "(b)",
+          "marks": 4,
+          "prompt": "Hence, determine the domain of $C$. Give your answer in the form $3 - \\sqrt{a} \\le x \\le 3 + \\sqrt{a}$, where $a \\in \\mathbb{Z}^+$.",
+          "steps": [
+            {
+              "label": "Locate the vertical tangents",
+              "explanation": "The leftmost and rightmost points of the closed curve $C$ occur where the tangent is vertical, i.e. where $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is undefined.",
+              "math": "y + 2 = 0 \\implies y = -2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute $y = -2$ into the curve equation",
+              "explanation": "Replace $y$ with $-2$ in $4x^2 + y^2 - 24x + 4y + 20 = 0$ and simplify.",
+              "math": "4x^2 + 4 - 24x - 8 + 20 = 0 \\implies 4x^2 - 24x + 16 = 0 \\implies x^2 - 6x + 4 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $x$ and state the domain",
+              "explanation": "Use the quadratic formula or complete the square: $(x - 3)^2 = 5$.",
+              "math": "x = 3 \\pm \\sqrt{5} \\implies 3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Recognising boundaries of domain occur when $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is undefined.",
+            "(A1): $y = -2$.",
+            "(M1): Substituting $y = -2$ into curve equation and attempting to solve for $x$.",
+            "A1: $3 - \\sqrt{5} \\le x \\le 3 + \\sqrt{5}$ (accept $a = 5$)."
+          ],
+          "examinerNotes": "An exact answer is required; decimal approximations such as $0.764 \\le x \\le 5.24$ earn at most M1A1M1A0."
+        },
+        {
+          "id": "(c)",
+          "marks": 3,
+          "prompt": "Find $(x_A, y_A)$, the coordinates of $A$.",
+          "steps": [
+            {
+              "label": "Set $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ to find $x_A$",
+              "explanation": "At the maximum point $A$, the tangent is horizontal, so the numerator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is zero.",
+              "math": "4(3 - x) = 0 \\implies x_A = 3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = 3$ into the curve equation",
+              "explanation": "Solve the resulting quadratic equation for $y$ and choose the larger root for the maximum point $A$.",
+              "math": "4(9) + y^2 - 24(3) + 4y + 20 = 0 \\implies y^2 + 4y - 16 = 0 \\implies (y + 2)^2 = 20",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the coordinates of $A$",
+              "explanation": "Select the positive square root so $y_A$ is the maximum.",
+              "math": "y_A = -2 + 2\\sqrt{5} \\approx 2.47 \\implies A(3,\\, -2 + 2\\sqrt{5}) \\;\\text{or}\\; A(3,\\, 2.47)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $x_A = 3$.",
+            "(M1): Substituting their $x$ value into the curve equation.",
+            "A1: $A(3, -2 + 2\\sqrt{5})$ or $A(3, 2.47)$ ($2.472135\\ldots$)."
+          ],
+          "examinerNotes": "Verify $y_A > 0$ from the given diagram so you do not accidentally choose $-2 - 2\\sqrt{5}$."
+        },
+        {
+          "id": "(d)",
+          "marks": 4,
+          "context": "A line $y = mx$ is a tangent to $C$, where $m \\in \\mathbb{Z}$.",
+          "prompt": "Find the possible values of $m$.",
+          "steps": [
+            {
+              "label": "Substitute $y = mx$ into the equation of $C$",
+              "explanation": "Collect terms in descending powers of $x$ to form a quadratic equation in $x$.",
+              "math": "4x^2 + (mx)^2 - 24x + 4(mx) + 20 = 0 \\implies (4 + m^2)x^2 + (4m - 24)x + 20 = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set the discriminant equal to zero",
+              "explanation": "For the line to be tangent to the ellipse, there must be exactly one repeated intersection, so $\\Delta = b^2 - 4ac = 0$.",
+              "math": "(4m - 24)^2 - 4(4 + m^2)(20) = 0",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Expand and solve the quadratic in $m$",
+              "explanation": "Expand both terms, simplify, divide by $-64$, and factor.",
+              "math": "16m^2 - 192m + 576 - 320 - 80m^2 = 0 \\implies -64m^2 - 192m + 256 = 0 \\implies m^2 + 3m - 4 = 0 \\implies (m + 4)(m - 1) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "State both integer values of $m$",
+              "explanation": "Both solutions lie in $\\mathbb{Z}$.",
+              "math": "m = -4 \\quad \\text{or} \\quad m = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1): $(4 + m^2)x^2 + (4m - 24)x + 20 = 0$.",
+            "A1: $(4m - 24)^2 - 4(4 + m^2)(20)$.",
+            "M1: Recognising discriminant $= 0$ (seen anywhere).",
+            "A1: Both $m = -4$ and $m = 1$."
+          ],
+          "examinerNotes": "On a calculator paper you can verify $m = -4$ and $m = 1$ quickly by graphing the simplified quadratic in $m$ or checking intersections with the ellipse."
+        },
+        {
+          "id": "(e)",
+          "marks": 3,
+          "context": "The line $y = -4x$ touches $C$ at point $B$.",
+          "prompt": "Find $y_B$, the $y$-coordinate of $B$.",
+          "steps": [
+            {
+              "label": "Substitute $y = -4x$ into $C$",
+              "explanation": "Use the quadratic from part (d) with $m = -4$ (alternatively substitute $x = -\\frac{1}{4}y$ directly).",
+              "math": "(4 + 16)x^2 + (4(-4) - 24)x + 20 = 0 \\implies 20x^2 - 40x + 20 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $x$ and then find $y_B$",
+              "explanation": "Divide by $20$ to get a repeated root $x = 1$, then substitute into $y = -4x$.",
+              "math": "(x - 1)^2 = 0 \\implies x = 1 \\implies y_B = -4(1) = -4",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to form equation in $x$ (by substituting $y = -4x$) or in $y$ (by substituting $x = -\\frac{1}{4}y$).",
+            "(A1): $x = 1$ (or correct equation in $y$).",
+            "A1: $y_B = -4$."
+          ],
+          "examinerNotes": "Do not give any extra value for $y_B$; the repeated root gives a single unique point of tangency $B(1, -4)$."
+        },
+        {
+          "id": "(f)",
+          "marks": 4,
+          "context": "The region bounded by the curve $C$, the $y$-axis and the lines $y = y_A$ and $y = y_B$, is rotated $360^\\circ$ about the $y$-axis to form a solid of revolution.",
+          "prompt": "Find the volume of the solid formed.",
+          "steps": [
+            {
+              "label": "Express $x$ in terms of $y$ for the left branch",
+              "explanation": "Solve $4x^2 - 24x + (y^2 + 4y + 20) = 0$ for $x$ by completing the square or using the quadratic formula. Since the region is bounded by the $y$-axis ($x = 0$), use the **left** branch (the minus sign).",
+              "math": "4(x - 3)^2 = 16 - 4y - y^2 \\implies x = 3 - \\frac{\\sqrt{16 - 4y - y^2}}{2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Set up the volume integral about the $y$-axis",
+              "explanation": "From the Formula Booklet, $V = \\pi \\int_{a}^{b} x^2\\,\\mathrm{d}y$ with limits $a = y_B = -4$ and $b = y_A = -2 + 2\\sqrt{5}$.",
+              "math": "V = \\pi \\int_{-4}^{-2 + 2\\sqrt{5}} \\left(3 - \\frac{\\sqrt{16 - 4y - y^2}}{2}\\right)^2 \\mathrm{d}y",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the definite integral on GDC",
+              "explanation": "Use numerical integration on the GDC and round to 3 significant figures.",
+              "math": "V = 29.708027\\ldots \\approx 29.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to solve for $x$ by quadratic formula or completing the square.",
+            "A1: $x = 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}$ or $\\frac{24 - \\sqrt{256 - 64y - 16y^2}}{8}$ (condone $\\pm$ at this stage).",
+            "A1: Correct integral with limits $-4$ and $-2 + 2\\sqrt{5}$ (or $2.47\\ldots$).",
+            "A1: Volume $= 29.7$."
+          ],
+          "examinerNotes": "Always check the sign of $\\pm$: the region between the $y$-axis and $C$ uses the nearer (left) arc $x = 3 - \\sqrt{\\frac{16 - 4y - y^2}{4}}$, not the right arc."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q6",
+      "label": "Q6",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ3, Question 2 (calculator allowed)",
+      "subtopics": [
+        "Optimization",
+        "Quadratic formula",
+        "Second derivative test",
+        "Algebraic proof",
+        "Number theory and parity"
+      ],
+      "context": "**This question asks you to consider open-topped boxes formed by cutting square corners from an $a \\times b$ sheet of cardboard and folding the sides. In particular, you are asked to investigate conditions for which the maximum volume of a box is an integer.**\n\nA rectangular sheet of cardboard measures $a\\text{ cm}$ by $b\\text{ cm}$ where $a < b$.\n\nA square of side length $x\\text{ cm}$ is cut from each corner and the resulting sheet of cardboard is then folded to form an open-topped box with a rectangular base.\n\nThis is shown in the following diagrams.\n\nThe volume, $V\\text{ cm}^3$, of a box is given by $V = x(a - 2x)(b - 2x)$ where $0 \\le x \\le \\dfrac{a}{2}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q6-box-net-and-3d.svg",
+          "alt": "Rectangular sheet a cm by b cm with x cm square corners cut out, next to the folded open-topped box of dimensions (a - 2x) by (b - 2x) by x cm."
+        }
+      ],
+      "parts": [
+        {
+          "id": "(a)(i)",
+          "marks": 1,
+          "prompt": "Write down the value of $V$ when $x = 0$.",
+          "steps": [
+            {
+              "label": "Substitute $x = 0$ into $V$",
+              "explanation": "A zero height gives a box of zero volume.",
+              "math": "V = 0(a)(b) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $0$."
+          ],
+          "examinerNotes": "At $x = 0$ nothing is cut, so no sides are folded up."
+        },
+        {
+          "id": "(a)(ii)",
+          "marks": 1,
+          "prompt": "Write down the value of $V$ when $x = \\dfrac{a}{2}$.",
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{a}{2}$ into $V$",
+              "explanation": "The factor $(a - 2x)$ becomes zero when $x = \\frac{a}{2}$.",
+              "math": "V = \\frac{a}{2}(a - a)(b - a) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $0$."
+          ],
+          "examinerNotes": "At $x = \\frac{a}{2}$ the entire shorter side is cut away."
+        },
+        {
+          "id": "(b)",
+          "marks": 2,
+          "prompt": "Show that $V = 4x^3 - 2(a + b)x^2 + abx$.",
+          "steps": [
+            {
+              "label": "Expand the product of two factors",
+              "explanation": "Expand $(a - 2x)(b - 2x)$ first.",
+              "math": "V = x(4x^2 - 2ax - 2bx + ab) = x\\bigl(4x^2 - 2(a + b)x + ab\\bigr)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Multiply through by $x$",
+              "explanation": "Distribute $x$ to every term inside the parentheses.",
+              "math": "V = 4x^3 - 2(a + b)x^2 + abx",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempts to expand a product of two of the side lengths.",
+            "A1: Correct intermediate expansion.",
+            "AG: $V = 4x^3 - 2(a + b)x^2 + abx$."
+          ],
+          "examinerNotes": "Keep the grouping $-2(a + b)x^2$ visible as you expand so the final step matches the given form directly."
+        },
+        {
+          "id": "(c)",
+          "marks": 6,
+          "prompt": "Show that the only solutions of $\\dfrac{\\mathrm{d}V}{\\mathrm{d}x} = 0$ are $x = \\dfrac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}$.",
+          "steps": [
+            {
+              "label": "Differentiate $V$ with respect to $x$",
+              "explanation": "Treat $a$ and $b$ as constants and apply the power rule to each term of $V = 4x^3 - 2(a + b)x^2 + abx$.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the quadratic formula to $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$",
+              "explanation": "With coefficients $A = 12$, $B = -4(a + b)$, and $C = ab$, substitute into $x = \\frac{-B \\pm \\sqrt{B^2 - 4AC}}{2A}$.",
+              "math": "x = \\frac{4(a + b) \\pm \\sqrt{\\bigl(-4(a + b)\\bigr)^2 - 4(12)(ab)}}{24}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Expand and simplify the discriminant",
+              "explanation": "Factor out $16$ from under the square root sign and simplify $2ab - 3ab = -ab$.",
+              "math": "\\sqrt{16(a^2 + 2ab + b^2) - 48ab} = \\sqrt{16(a^2 - ab + b^2)} = 4\\sqrt{a^2 - ab + b^2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Divide numerator and denominator by $4$",
+              "explanation": "Cancel the common factor of $4$ from every term.",
+              "math": "x = \\frac{4(a + b) \\pm 4\\sqrt{a^2 - ab + b^2}}{24} = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1)A1: $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab$.",
+            "(M1)(A1): Applying quadratic formula correctly with $(-4(a + b))^2$ in the discriminant.",
+            "(M1)A1: Expanding inside the root and factoring out $4$ to reach $\\frac{4(a+b) \\pm 4\\sqrt{a^2 - ab + b^2}}{24}$.",
+            "AG: $x = \\frac{(a + b) \\pm \\sqrt{a^2 - ab + b^2}}{6}$."
+          ],
+          "examinerNotes": "Always enclose $-4(a + b)$ in outer parentheses before squaring so the negative sign is clearly squared."
+        },
+        {
+          "id": "(d)",
+          "marks": 5,
+          "context": "In parts (d) and (e), the following three results are given:\n\n- $x = \\dfrac{(a + b) + \\sqrt{a^2 - ab + b^2}}{6}$ lies outside the interval $0 \\le x \\le \\dfrac{a}{2}$.\n- $x = \\dfrac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$ lies inside the interval $0 \\le x \\le \\dfrac{a}{2}$.\n- $\\sqrt{a^2 - ab + b^2} > 0$.\n\nLet $x_m = \\dfrac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$.",
+          "prompt": "Use $\\dfrac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$ to show that there is a local maximum of $V$ at $x = x_m$.",
+          "steps": [
+            {
+              "label": "Find the second derivative",
+              "explanation": "Differentiate $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 4(a + b)x + ab$ with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} = 24x - 4(a + b)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $x = x_m$",
+              "explanation": "Note that $\\frac{24}{6} = 4$, so the $4(a + b)$ terms cancel completely.",
+              "math": "\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}\\bigg|_{x = x_m} = 24\\left(\\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}\\right) - 4(a + b) = -4\\sqrt{a^2 - ab + b^2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Conclude using the given inequality",
+              "explanation": "Since $\\sqrt{a^2 - ab + b^2} > 0$, the second derivative is strictly negative at $x = x_m$, confirming a local maximum.",
+              "math": "-4\\sqrt{a^2 - ab + b^2} < 0 \\implies \\text{local maximum at } x = x_m",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "(M1)A1: $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} = 24x - 4(a + b)$.",
+            "R1: States $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0$ for a local maximum.",
+            "(M1): Substitutes $x_m$ into $\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2}$.",
+            "A1: Simplifies to $-4\\sqrt{a^2 - ab + b^2} (< 0)$, concluding local maximum at $x = x_m$ (AG)."
+          ],
+          "examinerNotes": "Always state the second-derivative test condition ($\\frac{\\mathrm{d}^2 V}{\\mathrm{d}x^2} < 0$) explicitly to secure the reasoning mark R1."
+        },
+        {
+          "id": "(e)",
+          "marks": 1,
+          "context": "Let $x_m = \\dfrac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$, which lies inside $0 \\le x \\le \\dfrac{a}{2}$ and is the only stationary point in this interval.",
+          "prompt": "Use your answers to parts (a) and (d) to explain why $x_m$ will give the maximum volume, $V_m$, of the box.",
+          "steps": [
+            {
+              "label": "Compare the local maximum to the endpoints",
+              "explanation": "A continuous function on a closed interval achieves its global maximum at either a local maximum or an endpoint. At both endpoints $x = 0$ and $x = \\frac{a}{2}$, part (a) gives $V = 0$. Since $V(x_m) > 0$ (all three dimensions $x_m, a - 2x_m, b - 2x_m$ are positive) and $x_m$ is the only local maximum in the interval, $V_m = V(x_m)$ is the global maximum.",
+              "math": "V(0) = V\\!\\left(\\frac{a}{2}\\right) = 0 < V(x_m)",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1: Maximum volume occurs at either endpoints or local maximum; since $V = 0$ at both endpoints ($x = 0$ and $x = \\frac{a}{2}$) and $V(x_m) > 0$, $x_m$ gives the global maximum (AG)."
+          ],
+          "examinerNotes": "Mention both the endpoints being zero and $V(x_m)$ being positive."
+        },
+        {
+          "id": "(f)",
+          "marks": 2,
+          "context": "In parts (f) to (h), consider a method for generating sets of positive integer values for $x_m$ and hence $V_m$.\n\nConsider the case where $a = 2st - s^2$, $b = t^2 - s^2$, and $s, t \\in \\mathbb{Z}^+$.",
+          "prompt": "Given that $a < b$, show that $t > 2s$.",
+          "steps": [
+            {
+              "label": "Substitute $a$ and $b$ into $a < b$",
+              "explanation": "Add $s^2$ to both sides to cancel the $-s^2$ terms.",
+              "math": "2st - s^2 < t^2 - s^2 \\implies 2st < t^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide by $t$",
+              "explanation": "Because $t \\in \\mathbb{Z}^+$, we know $t > 0$, so dividing both sides by $t$ preserves the inequality direction.",
+              "math": "t^2 > 2st \\implies t > 2s",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1: $2st - s^2 < t^2 - s^2$.",
+            "R1: $t^2 > 2st$ and dividing by $t$ is valid since $t \\in \\mathbb{Z}^+$ ($t > 0$), giving $t > 2s$ (AG)."
+          ],
+          "examinerNotes": "In Paper 3 proofs, always justify dividing an inequality by a variable by stating it is positive ($t > 0$)."
+        },
+        {
+          "id": "(g)",
+          "marks": 3,
+          "context": "It is given that $\\sqrt{a^2 - ab + b^2} = s^2 - st + t^2$. You are **not** required to show this result.\n\nHere $a = 2st - s^2$ and $b = t^2 - s^2$.",
+          "prompt": "By substituting for each of $a$, $b$ and $\\sqrt{a^2 - ab + b^2}$ in terms of $s$ and $t$, show that $x_m = \\dfrac{s(t - s)}{2}$.",
+          "steps": [
+            {
+              "label": "Substitute into the formula for $x_m$",
+              "explanation": "Replace $a$, $b$, and $\\sqrt{a^2 - ab + b^2}$ inside $x_m = \\frac{(a + b) - \\sqrt{a^2 - ab + b^2}}{6}$.",
+              "math": "x_m = \\frac{(2st - s^2) + (t^2 - s^2) - (s^2 - st + t^2)}{6}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Collect like terms and factor",
+              "explanation": "The $t^2$ terms cancel, leaving $3st - 3s^2$ in the numerator.",
+              "math": "x_m = \\frac{-3s^2 + 3st}{6} = \\frac{3s(t - s)}{6} = \\frac{s(t - s)}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to substitute for $a$, $b$, and $\\sqrt{a^2 - ab + b^2}$ in terms of $s$ and $t$.",
+            "A1: $\\frac{(2st - s^2) + (t^2 - s^2) - (s^2 - st + t^2)}{6}$.",
+            "A1: $\\frac{-3s^2 + 3st}{6}$, leading to $x_m = \\frac{s(t - s)}{2}$ (AG)."
+          ],
+          "examinerNotes": "Be careful with the minus sign in front of $(s^2 - st + t^2)$: it gives $-s^2 + st - t^2$."
+        },
+        {
+          "id": "(h)(i)",
+          "marks": 2,
+          "context": "We have $a = 2st - s^2$, $b = t^2 - s^2$, and $x_m = \\dfrac{s(t - s)}{2}$, where $s, t \\in \\mathbb{Z}^+$ and $t > 2s$.",
+          "prompt": "Given that $a, b \\in \\mathbb{Z}^+$, use $V_m = x_m(a - 2x_m)(b - 2x_m)$ to explain why $s$ being even implies that $V_m$ is an integer.",
+          "steps": [
+            {
+              "label": "Show $x_m$ is an integer when $s$ is even",
+              "explanation": "If $s$ is even, then $\\frac{s}{2}$ is an integer. Since $t - s$ is also an integer, $x_m = \\frac{s}{2}(t - s)$ is an integer.",
+              "math": "s \\text{ even} \\implies x_m = \\frac{s(t - s)}{2} \\in \\mathbb{Z}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude $V_m$ is a product of integers",
+              "explanation": "Because $a, b, x_m \\in \\mathbb{Z}$, each of the three factors $x_m$, $(a - 2x_m)$, and $(b - 2x_m)$ is an integer, so their product $V_m$ is an integer.",
+              "math": "V_m = x_m(a - 2x_m)(b - 2x_m) \\in \\mathbb{Z}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1: When $s$ is even, $x_m$ is an integer.",
+            "R1: Hence $V_m$ is a product of integers (since $a, b \\in \\mathbb{Z}^+$), so $V_m$ is an integer (AG)."
+          ],
+          "examinerNotes": "Always mention explicitly that $a, b \\in \\mathbb{Z}^+$ ensures $(a - 2x_m)$ and $(b - 2x_m)$ are integers."
+        },
+        {
+          "id": "(h)(ii)",
+          "marks": 1,
+          "prompt": "State another condition on $s$ and a corresponding condition on $t$, that implies that both $x_m$ and $V_m$ are integers.",
+          "steps": [
+            {
+              "label": "Require $t - s$ to be even",
+              "explanation": "For $x_m = \\frac{s(t - s)}{2}$ to be an integer when $s$ is odd, the factor $(t - s)$ must be even. That happens when $t$ is also odd.",
+              "math": "s \\text{ is odd AND } t \\text{ is odd}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: When $s$ is odd AND $t$ is odd (so $s(t - s)$ is even), both $x_m$ and $V_m$ are integers (AG)."
+          ],
+          "examinerNotes": "You must state conditions on *both* $s$ and $t$ (\"$s$ odd and $t$ odd\")."
+        },
+        {
+          "id": "(h)(iii)",
+          "marks": 4,
+          "prompt": "Hence, or otherwise, find an integer value of $x_m$ and the corresponding integer value of $V_m$.",
+          "steps": [
+            {
+              "label": "Choose valid $s, t \\in \\mathbb{Z}^+$ with $t > 2s$",
+              "explanation": "Pick the smallest valid odd pair: $s = 1$ and $t = 3$ (check: $t = 3 > 2(1) = 2$).",
+              "math": "s = 1,\\; t = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute $a$, $b$, and $x_m$",
+              "explanation": "Substitute $s = 1, t = 3$ into the formulas for $a$, $b$, and $x_m$.",
+              "math": "a = 2(1)(3) - 1^2 = 5, \\quad b = 3^2 - 1^2 = 8, \\quad x_m = \\frac{1(3 - 1)}{2} = 1",
+              "markTag": "A1(A1)"
+            },
+            {
+              "label": "Compute $V_m$",
+              "explanation": "Substitute $x_m = 1, a = 5, b = 8$ into $V_m = x_m(a - 2x_m)(b - 2x_m)$.",
+              "math": "V_m = 1(5 - 2)(8 - 2) = 1 \\times 3 \\times 6 = 18",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to use valid $s, t$ to find $x_m$, $a$ and $b$, or $V_m$.",
+            "A1: Corresponding correct $x_m$ value (e.g. $x_m = 1$ for $s = 1, t = 3$).",
+            "(A1): Corresponding correct $a$ and $b$ values (e.g. $a = 5, b = 8$).",
+            "A1: Corresponding correct $V_m$ value (e.g. $V_m = 18$). Note: Other valid examples include $(s,t) = (1,5) \\implies x_m = 2, V_m = 200$; $(2,5) \\implies x_m = 3, V_m = 450$; $(2,6) \\implies x_m = 4, V_m = 1152$; $(3,7) \\implies x_m = 6, V_m = 3528$."
+          ],
+          "examinerNotes": "Double-check all three conditions on your chosen $(s, t)$: positive integers, $t > 2s$, and either $s$ even or both $s, t$ odd."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q7",
+      "label": "Q7",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 15,
+      "source": "November 2025, Paper 1, TZ3, Question 9 (no calculator)",
+      "subtopics": [
+        "Discriminant",
+        "Axis of symmetry and vertex",
+        "Normal lines",
+        "Area between curves"
+      ],
+      "context": "Consider the function defined by $f(x) = \\dfrac{1}{2}x^2 + kx + 13$, where $x \\in \\mathbb{R}$ and $k \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 2,
+          "prompt": "Given that the equation $f(x) = 0$ has no real roots, show that the greatest possible value of $k$ is $5$.",
+          "steps": [
+            {
+              "label": "Set up the discriminant condition for no real roots",
+              "explanation": "From the Formula Booklet, $ax^2 + bx + c = 0$ has no real roots when $\\Delta = b^2 - 4ac < 0$.",
+              "math": "\\Delta = k^2 - 4\\!\\left(\\frac{1}{2}\\right)(13) = k^2 - 26 < 0",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Deduce the greatest positive integer $k$",
+              "explanation": "Solve $k^2 < 26$. Since $5^2 = 25 < 26$ and $6^2 = 36 > 26$, the greatest $k \\in \\mathbb{Z}^+$ is $5$.",
+              "math": "k^2 < 26 \\implies k = 5 \\quad (\\text{since } k \\in \\mathbb{Z}^+)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: Finding correct discriminant $k^2 - 26$.",
+            "M1: Recognising discriminant $b^2 - 4ac < 0$.",
+            "AG: Since $k \\in \\mathbb{Z}^+$, greatest possible value is $k = 5$."
+          ],
+          "examinerNotes": "Marks for finding $k^2 - 26$ and setting $\\Delta < 0$ are independent and may be awarded in either order."
+        },
+        {
+          "id": "(b)(i)",
+          "marks": 1,
+          "context": "For the remainder of this question, consider the case $k = 5$, so $f(x) = \\dfrac{1}{2}x^2 + 5x + 13$.",
+          "prompt": "Write down the equation of the axis of symmetry of the graph of $f$.",
+          "steps": [
+            {
+              "label": "Apply the axis of symmetry formula",
+              "explanation": "From the Formula Booklet, the axis of symmetry of $y = ax^2 + bx + c$ is $x = -\\frac{b}{2a}$.",
+              "math": "x = -\\frac{5}{2\\left(\\frac{1}{2}\\right)} = -5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $x = -5$ (must be written as an equation)."
+          ],
+          "examinerNotes": "Always write an equation ($x = -5$), not just the number $-5$."
+        },
+        {
+          "id": "(b)(ii)",
+          "marks": 2,
+          "context": "For the remainder of this question, consider the case $k = 5$, so $f(x) = \\dfrac{1}{2}x^2 + 5x + 13$.",
+          "prompt": "Hence, or otherwise, determine the coordinates of the minimum point on the graph of $f$.",
+          "steps": [
+            {
+              "label": "Evaluate $f(-5)$",
+              "explanation": "Substitute $x = -5$ into $f(x) = \\frac{1}{2}x^2 + 5x + 13$ (alternatively complete the square to $\\frac{1}{2}(x + 5)^2 + \\frac{1}{2}$).",
+              "math": "f(-5) = \\frac{1}{2}(-5)^2 + 5(-5) + 13 = \\frac{25}{2} - 25 + 13 = \\frac{1}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the minimum point as coordinates",
+              "explanation": "Combine $x = -5$ and $y = \\frac{1}{2}$.",
+              "math": "\\left(-5,\\; \\frac{1}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to substitute $x$ from axis of symmetry into $\\frac{1}{2}x^2 + 5x + 13$, or attempt to complete the square.",
+            "A1: $\\left(-5, \\frac{1}{2}\\right)$."
+          ],
+          "examinerNotes": "Check consistency with part (a): because $f(x) = 0$ has no real roots and $a > 0$, the minimum $y$-value must be strictly positive."
+        },
+        {
+          "id": "(c)",
+          "marks": 5,
+          "context": "The following diagram shows the graph of $f$ (with $k = 5$) and a line $L$ which is normal to the curve at $x = -3$. The shaded area shown is bounded by the curve, the line $L$ and the $y$-axis.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q7-curve-normal-shaded.svg",
+              "alt": "Graph of f(x) = 0.5x^2 + 5x + 13 with normal line L at x = -3 and shaded region bounded by f, L, and the y-axis."
+            }
+          ],
+          "prompt": "Show that the equation of $L$ is given by $y = -\\dfrac{1}{2}x + 1$.",
+          "steps": [
+            {
+              "label": "Find the $y$-coordinate at $x = -3$",
+              "explanation": "Substitute $x = -3$ into $f(x) = \\frac{1}{2}x^2 + 5x + 13$.",
+              "math": "f(-3) = \\frac{1}{2}(-3)^2 + 5(-3) + 13 = \\frac{9}{2} - 15 + 13 = \\frac{5}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the gradient of the tangent at $x = -3$",
+              "explanation": "Differentiate $f(x)$ and substitute $x = -3$.",
+              "math": "f'(x) = x + 5 \\implies f'(-3) = -3 + 5 = 2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the gradient of the normal and its equation",
+              "explanation": "The normal gradient is the negative reciprocal of the tangent gradient. Substitute $\\left(-3, \\frac{5}{2}\\right)$ into the point-gradient form.",
+              "math": "m_L = -\\frac{1}{2} \\implies y - \\frac{5}{2} = -\\frac{1}{2}(x + 3) \\implies y = -\\frac{1}{2}x + 1",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "A1: At $x = -3$, $y = \\frac{5}{2}$ (seen anywhere).",
+            "A1: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x + 5$.",
+            "A1: At $x = -3$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2$.",
+            "(M1): Normal gradient is negative reciprocal of their tangent gradient ($m_L = -\\frac{1}{2}$).",
+            "A1: $y - \\frac{5}{2} = -\\frac{1}{2}(x + 3)$ (or $c = 1$), leading to $y = -\\frac{1}{2}x + 1$ (AG)."
+          ],
+          "examinerNotes": "Quick check on the diagram: $L$ crosses the $y$-axis at $(0, 1)$, matching the equation."
+        },
+        {
+          "id": "(d)",
+          "marks": 5,
+          "context": "Use the shaded region bounded by the curve $f(x) = \\dfrac{1}{2}x^2 + 5x + 13$, the normal line $L: y = -\\dfrac{1}{2}x + 1$ (meeting $f$ at $x = -3$), and the $y$-axis ($x = 0$).",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q7-curve-normal-shaded.svg",
+              "alt": "Shaded region between curve f, normal line L, and the y-axis from x = -3 to x = 0."
+            }
+          ],
+          "prompt": "Hence, find the shaded area.",
+          "steps": [
+            {
+              "label": "Set up the definite integral for the area",
+              "explanation": "From $x = -3$ to $x = 0$, the curve $f(x)$ lies above the line $L$, so integrate $f(x) - L(x)$.",
+              "math": "A = \\int_{-3}^{0} \\left[\\left(\\frac{1}{2}x^2 + 5x + 13\\right) - \\left(-\\frac{1}{2}x + 1\\right)\\right] \\mathrm{d}x = \\int_{-3}^{0} \\left(\\frac{1}{2}x^2 + \\frac{11}{2}x + 12\\right) \\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule to each term.",
+              "math": "A = \\left[\\frac{x^3}{6} + \\frac{11x^2}{4} + 12x\\right]_{-3}^{0}",
+              "markTag": "A2"
+            },
+            {
+              "label": "Evaluate at the limits $0$ and $-3$",
+              "explanation": "Substitute the upper and lower limits and simplify using a common denominator of $4$.",
+              "math": "A = 0 - \\left(\\frac{-27}{6} + \\frac{99}{4} - 36\\right) = -\\left(-\\frac{9}{2} + \\frac{99}{4} - 36\\right) = -\\left(-\\frac{63}{4}\\right) = \\frac{63}{4}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Shaded area as difference of two integrals, combined integral $\\int_{-3}^0 (\\frac{1}{2}x^2 + \\frac{11}{2}x + 12)\\,\\mathrm{d}x$, or integral minus trapezium area $\\frac{21}{4}$.",
+            "A2: Correct integration (A1 for at least two terms correctly integrated).",
+            "(M1): Substituting $0$ and $-3$ and subtracting.",
+            "A1: $\\frac{63}{4}$ (accept $15.75$)."
+          ],
+          "examinerNotes": "Watch the negative signs when subtracting the lower limit $x = -3$: $(-3)^3 = -27$ and $-\\left(-\\frac{63}{4}\\right) = +\\frac{63}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q8",
+      "label": "Q8",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 26,
+      "source": "November 2025, Paper 3, TZ1, Question 1 (calculator allowed)",
+      "subtopics": [
+        "Normal lines to hyperbolas",
+        "Biquadratic / parametric equations",
+        "Vieta's formulas (sum and product of roots)",
+        "Perpendicularity proof"
+      ],
+      "context": "**This question asks you to investigate lines normal to curves of the form $y = \\dfrac{k^2}{x}$.**\n\nThe curve $H$ has equation $y = \\dfrac{1}{x}$ where $x \\in \\mathbb{R}$, $x \\neq 0$.",
+      "parts": [
+        {
+          "id": "(a)(i)",
+          "marks": 2,
+          "prompt": "A line $N$ is normal to $H$ at $x = t$. Show that the gradient of $N$ is $t^2$.",
+          "steps": [
+            {
+              "label": "Differentiate $y = x^{-1}$",
+              "explanation": "Find the tangent gradient to $H$ at $x = t$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{1}{x^2} \\implies m_{\\text{tan}} = -\\frac{1}{t^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Take the negative reciprocal for the normal",
+              "explanation": "Since $m_{\\text{tan}} m_N = -1$, invert and negate.",
+              "math": "m_N = \\frac{-1}{-1/t^2} = t^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+            "A1: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{1}{t^2}$ AND $m_N = \\frac{-1}{-1/t^2}$ (or $m_1 m_2 = -1$), leading to $m_N = t^2$ (AG)."
+          ],
+          "examinerNotes": "Note that $t \\neq 0$ because $x = 0$ is not in the domain of $H$."
+        },
+        {
+          "id": "(a)(ii)",
+          "marks": 1,
+          "prompt": "Hence, show that the equation of $N$ is $y = t^2 x + \\dfrac{1}{t} - t^3$.",
+          "steps": [
+            {
+              "label": "Use the point-gradient form",
+              "explanation": "The normal passes through $\\left(t, \\frac{1}{t}\\right)$ with gradient $t^2$.",
+              "math": "y - \\frac{1}{t} = t^2(x - t) \\implies y = t^2 x - t^3 + \\frac{1}{t} = t^2 x + \\frac{1}{t} - t^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $y - \\frac{1}{t} = t^2(x - t)$ (or equivalent), leading to $y = t^2 x + \\frac{1}{t} - t^3$ (AG)."
+          ],
+          "examinerNotes": "Direct substitution into $y - y_1 = m(x - x_1)$ gives the exact required expression in one line."
+        },
+        {
+          "id": "(b)(i)",
+          "marks": 4,
+          "context": "The equation for $N$ given in part (a)(ii) is of the form $y = mx + c$.",
+          "prompt": "Show that either $c = \\dfrac{1}{\\sqrt{m}}(1 - m^2)$ or $c = \\dfrac{1}{\\sqrt{m}}(m^2 - 1)$.",
+          "steps": [
+            {
+              "label": "Match gradient and intercept with $y = mx + c$",
+              "explanation": "Comparing coefficients in $y = t^2 x + \\frac{1}{t} - t^3$ gives $m$ and $c$ in terms of $t$.",
+              "math": "m = t^2, \\qquad c = \\frac{1}{t} - t^3 = \\frac{1}{t}(1 - t^4)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for both values of $t$",
+              "explanation": "Since $t^2 = m$, $t$ can be either positive or negative.",
+              "math": "t = \\pm \\sqrt{m}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute both values of $t$ into $c$",
+              "explanation": "Replace $t^4 = m^2$ and evaluate for $t = +\\sqrt{m}$ and $t = -\\sqrt{m}$.",
+              "math": "c = \\pm \\frac{1}{\\sqrt{m}}(1 - m^2) \\implies c = \\frac{1}{\\sqrt{m}}(1 - m^2) \\;\\text{or}\\; c = \\frac{1}{\\sqrt{m}}(m^2 - 1)",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1): $m = t^2$ (or $m^2 = t^4$) OR $c = \\frac{1}{t} - t^3 = \\frac{1}{t}(1 - t^4)$.",
+            "A1: $t = \\pm \\sqrt{m}$ (seen anywhere).",
+            "M1: Substitutes $t = \\sqrt{m}$ or $t = -\\sqrt{m}$ into $c$.",
+            "A1: $c = \\pm\\frac{1}{\\sqrt{m}}(1 - m^2)$, giving the two required forms (AG)."
+          ],
+          "examinerNotes": "Do not forget the negative root $t = -\\sqrt{m}$; that is what produces the second expression $\\frac{1}{\\sqrt{m}}(m^2 - 1)$."
+        },
+        {
+          "id": "(b)(ii)",
+          "marks": 1,
+          "prompt": "Determine the set of values of $m$ for which there exists at least one line normal to $H$.",
+          "steps": [
+            {
+              "label": "Check the domain of $c(m)$",
+              "explanation": "Since $m = t^2$ with $t \\in \\mathbb{R}, t \\neq 0$ (equivalently $\\sqrt{m}$ is in the denominator of $c$), $m$ must be strictly positive.",
+              "math": "m > 0 \\quad (m \\in \\mathbb{R}^+)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $m \\in \\mathbb{R}^+$ (or $m > 0$)."
+          ],
+          "examinerNotes": "Reject $m = 0$ because $t = 0$ is not on $H$ and $\\frac{1}{\\sqrt{m}}$ is undefined at $m = 0$."
+        },
+        {
+          "id": "(c)(i)",
+          "marks": 1,
+          "prompt": "Hence, or otherwise, determine the set of values of $m$ for which there exists **exactly one** line normal to $H$.",
+          "steps": [
+            {
+              "label": "Set the two expressions for $c$ equal",
+              "explanation": "For a single normal line, both roots $t = \\pm\\sqrt{m}$ must give the same $y$-intercept $c$.",
+              "math": "\\frac{1}{\\sqrt{m}}(1 - m^2) = \\frac{1}{\\sqrt{m}}(m^2 - 1) \\implies 1 - m^2 = 0 \\implies m = 1 \\quad (m > 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $m = 1$."
+          ],
+          "examinerNotes": "Geometrically, $y = x$ is the unique normal line that meets both branches of $y = 1/x$ perpendicularly, at $(1, 1)$ and $(-1, -1)$."
+        },
+        {
+          "id": "(c)(ii)",
+          "marks": 2,
+          "prompt": "Hence, or otherwise, determine the set of values of $m$ for which there exists **exactly two** lines normal to $H$.",
+          "steps": [
+            {
+              "label": "Exclude $m = 1$ from $m > 0$",
+              "explanation": "For every $m > 0$ with $m \\neq 1$, the two values $c = \\pm\\frac{1}{\\sqrt{m}}(1 - m^2)$ are distinct, giving two distinct parallel normal lines.",
+              "math": "m \\in \\mathbb{R}^+,\\; m \\neq 1 \\quad (0 < m < 1 \\text{ or } m > 1)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $0 < m < 1$.",
+            "A1: $m > 1$ (combined: $m \\in \\mathbb{R}^+, m \\neq 1$)."
+          ],
+          "examinerNotes": "Be careful not to accidentally include $m = 0$ or $m = 1$."
+        },
+        {
+          "id": "(d)(i)",
+          "marks": 1,
+          "prompt": "On the same set of axes, sketch the curve $H$.",
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Sketch both branches of $y = \\frac{1}{x}$",
+              "explanation": "Draw the rectangular hyperbola in Quadrants I and III, asymptotic to both coordinate axes.",
+              "math": "y = \\frac{1}{x}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: Correct sketch of $y = \\frac{1}{x}$ in Quadrants I and III."
+          ],
+          "examinerNotes": "Keep the branches symmetric about $y = x$ and approaching the axes without touching them."
+        },
+        {
+          "id": "(d)(ii)",
+          "marks": 2,
+          "context": "You are **not** required to state the equations of these lines nor determine where they intersect $H$ or the coordinate axes.",
+          "prompt": "For an appropriate value of $m$, sketch two lines that satisfy the result found in part (c)(ii). Clearly indicate the point at which each line is normal to $H$.",
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Choose a convenient gradient $m \\neq 1$ (e.g. $m = 2$)",
+              "explanation": "Draw two **parallel** lines with positive gradient $m > 1$ (or both $0 < m < 1$) that cross the $y$-axis at equidistant points above and below the origin, meeting the two branches of $H$ perpendicularly (dashed tangents help verify the $90^\\circ$ angle).",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q8-d-sketch.svg",
+                  "alt": "Sketch of y = 1/x with two parallel normal lines (m = 2), dashed tangents showing perpendicularity, and marked normal points.",
+                  "caption": "Answer key for (d)(i) and (d)(ii): $H$ with two parallel normal lines ($m = 2$, $c = \\pm\\frac{3}{\\sqrt{2}}$)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1: A line normal to $H$ such that $c \\neq 0$.",
+            "A1: A second parallel line which is normal to $H$ such that $c \\neq 0$ (with $y$-intercepts approximately equidistant from $O$). Max A1A0 if one line has $0 < m < 1$ and the other has $m > 1$."
+          ],
+          "examinerNotes": "Because both lines correspond to the same value of $m$, they must be parallel and symmetrically placed relative to the origin."
+        },
+        {
+          "id": "(e)(i)",
+          "marks": 3,
+          "context": "The curve $F$ has equation $y = \\dfrac{k^2}{x}$ where $x \\in \\mathbb{R}$, $x \\neq 0$ and $k \\in \\mathbb{R}$, $k \\neq 0$.\n\nThe point $A\\left(kt, \\dfrac{k}{t}\\right)$, where $t \\in \\mathbb{R}$, $t \\neq \\pm 1$, lies on $F$.\n\nThe line normal to $F$ at $A$ intersects $F$ again at point $B$.\n\nThe equation of the line normal to $F$ at $A$ is given by $y = t^2 x - kt^3 + \\dfrac{k}{t}$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q8-e-normal-ab.svg",
+              "alt": "Hyperbola F with point A(kt, k/t) in Quadrant I and normal segment [AB] meeting F again at B in Quadrant III."
+            }
+          ],
+          "prompt": "Show that the $x$-coordinates of $A$ and $B$ satisfy the quadratic equation $x^2 - k\\left(t - \\dfrac{1}{t^3}\\right)x - \\dfrac{k^2}{t^2} = 0$.",
+          "steps": [
+            {
+              "label": "Equate the normal line and the curve $F$",
+              "explanation": "At the intersection points $A$ and $B$, both equations give the same $y$-coordinate.",
+              "math": "\\frac{k^2}{x} = t^2 x - kt^3 + \\frac{k}{t}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear the fraction in $x$",
+              "explanation": "Multiply every term by $x$ and move all terms to one side.",
+              "math": "t^2 x^2 - \\left(kt^3 - \\frac{k}{t}\\right)x - k^2 = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide by $t^2$ and factor out $k$",
+              "explanation": "Since $t \\neq 0$, divide through by $t^2$ to obtain a monic quadratic in $x$.",
+              "math": "x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1): $\\frac{k^2}{x} = t^2 x - kt^3 + \\frac{k}{t}$.",
+            "M1: Attempt to form a quadratic equation in $x$.",
+            "A1: Correct intermediate quadratic before final division/factoring.",
+            "AG: $x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0$."
+          ],
+          "examinerNotes": "Do not merely verify that $x = kt$ is a root; you must derive the quadratic from the intersection of the normal and the curve."
+        },
+        {
+          "id": "(e)(ii)",
+          "marks": 3,
+          "prompt": "Hence, by considering either the sum or product of the roots of this quadratic equation, or otherwise, determine the coordinates of $B$.",
+          "steps": [
+            {
+              "label": "Use the product of roots (Vieta's formula)",
+              "explanation": "Let $\\alpha = kt$ be the $x$-coordinate of $A$ and $\\beta$ be the $x$-coordinate of $B$. From the Formula Booklet, for $ax^2 + bx + c = 0$, the product of roots is $\\frac{c}{a}$.",
+              "math": "\\alpha\\beta = (kt)\\beta = -\\frac{k^2}{t^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\beta$ and find the $y$-coordinate",
+              "explanation": "Divide by $kt$ to get $\\beta$, then substitute into $y = \\frac{k^2}{x}$.",
+              "math": "\\beta = -\\frac{k}{t^3}, \\qquad y_B = \\frac{k^2}{-k/t^3} = -kt^3",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "State the coordinates of $B$",
+              "explanation": "Combine the exact $x$- and $y$-coordinates.",
+              "math": "B\\!\\left(-\\frac{k}{t^3},\\; -kt^3\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Sum of roots is $k(t - \\frac{1}{t^3})$ OR product of roots is $-\\frac{k^2}{t^2}$.",
+            "A1: $x_B = -\\frac{k}{t^3}$.",
+            "A1: $y_B = -kt^3$, giving $B\\left(-\\frac{k}{t^3}, -kt^3\\right)$."
+          ],
+          "examinerNotes": "The product of roots is much faster than the sum here because $(kt)\\beta = -\\frac{k^2}{t^2}$ immediately cancels $k$."
+        },
+        {
+          "id": "(f)",
+          "marks": 6,
+          "context": "From $A$, the line passing through the origin $O$ intersects $F$ again at point $C$.\n\nPoints $A$, $B$ and $C$ form triangle $ABC$ as shown in the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q8-f-triangle-abc.svg",
+              "alt": "Hyperbola F with points A, B, C forming triangle ABC where line AC passes through the origin O."
+            }
+          ],
+          "prompt": "Prove that $\\widehat{BCA}$ is a right angle.",
+          "steps": [
+            {
+              "label": "Find the coordinates of $C$",
+              "explanation": "Because $F: y = \\frac{k^2}{x}$ is an odd function (symmetric about the origin $O$), the line through $A$ and $O$ meets $F$ again at the reflection of $A$ through the origin.",
+              "math": "C\\!\\left(-kt,\\; -\\frac{k}{t}\\right)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the gradient of $[AC]$",
+              "explanation": "Since $A, O, C$ are collinear, $m_{AC} = m_{OA}$.",
+              "math": "m_{AC} = \\frac{k/t}{kt} = \\frac{1}{t^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the gradient of $[BC]$",
+              "explanation": "Compute $\\frac{y_C - y_B}{x_C - x_B}$ and simplify using the common factor $(kt^4 - k)$ (valid since $t \\neq \\pm 1$).",
+              "math": "m_{BC} = \\frac{-\\frac{k}{t} - (-kt^3)}{-kt - \\left(-\\frac{k}{t^3}\\right)} = \\frac{\\frac{kt^4 - k}{t}}{\\frac{k - kt^4}{t^3}} = -\\frac{t^3}{t} = -t^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Multiply the gradients to conclude perpendicularity",
+              "explanation": "Two non-vertical lines are perpendicular if and only if the product of their gradients is $-1$.",
+              "math": "m_{AC} \\times m_{BC} = \\frac{1}{t^2} \\times (-t^2) = -1 \\implies [BC] \\perp [CA] \\implies \\widehat{BCA} = 90^\\circ",
+              "markTag": "(M1)A1R1"
+            }
+          ],
+          "markscheme": [
+            "(A1): $C\\left(-kt, -\\frac{k}{t}\\right)$.",
+            "(M1): Attempt to find $m_{AC}$ or $m_{BC}$.",
+            "A1: $m_{AC} = \\frac{1}{t^2}$ AND $m_{BC} = -t^2$ (using $t \\neq \\pm 1$).",
+            "(M1): Attempt to compute $m_{AC} \\times m_{BC}$ (or negative reciprocal check).",
+            "A1: Product equals $-1$.",
+            "R1: Hence $[BC] \\perp [CA]$, so $\\widehat{BCA}$ is a right angle (AG)."
+          ],
+          "examinerNotes": "Alternative valid methods include using the scalar product $\\overrightarrow{CA} \\cdot \\overrightarrow{CB} = 0$ or the converse of Pythagoras's theorem."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q9",
+      "label": "Q9",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "May 2026, Paper 1, TZA, Question 5 (no calculator; no official mark scheme)",
+      "subtopics": [
+        "Probability and Venn diagrams",
+        "Independent events",
+        "Quadratic equations"
+      ],
+      "context": "Consider two events, $A$ and $B$.\n\nIt is given that $\\mathrm{P}(A \\cap B') = \\dfrac{5 + x}{24}$, $\\mathrm{P}(A \\cap B) = \\dfrac{7 - x}{12}$ and $\\mathrm{P}(A' \\cap B) = \\dfrac{1}{6}$, where $0 \\le x \\le 7$.",
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 3,
+          "prompt": "Show that $\\mathrm{P}(A) = \\dfrac{19 - x}{24}$.",
+          "steps": [
+            {
+              "label": "Partition event $A$ into disjoint regions",
+              "explanation": "Since $B$ and $B'$ are mutually exclusive and exhaustive, $\\mathrm{P}(A) = \\mathrm{P}(A \\cap B') + \\mathrm{P}(A \\cap B)$.",
+              "math": "\\mathrm{P}(A) = \\frac{5 + x}{24} + \\frac{7 - x}{12}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine over the common denominator $24$",
+              "explanation": "Rewrite $\\frac{7 - x}{12} = \\frac{14 - 2x}{24}$ and add the numerators.",
+              "math": "\\mathrm{P}(A) = \\frac{(5 + x) + (14 - 2x)}{24} = \\frac{19 - x}{24}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: (M1) using $\\mathrm{P}(A) = \\mathrm{P}(A \\cap B') + \\mathrm{P}(A \\cap B)$; A1 converting to denominator $24$ as $\\frac{14 - 2x}{24}$; A1 simplifying to $\\frac{19 - x}{24}$ (AG)."
+          ],
+          "examinerNotes": "Drawing a quick two-circle Venn diagram makes the disjoint partition $A = (A \\cap B') \\cup (A \\cap B)$ immediately visible."
+        },
+        {
+          "id": "(b)",
+          "marks": 6,
+          "context": "It is given that $A$ and $B$ are independent.",
+          "prompt": "Find the possible values of $x$.",
+          "steps": [
+            {
+              "label": "Find an expression for $\\mathrm{P}(B)$",
+              "explanation": "Partition event $B$ into $(A \\cap B)$ and $(A' \\cap B)$ and add over denominator $12$.",
+              "math": "\\mathrm{P}(B) = \\mathrm{P}(A \\cap B) + \\mathrm{P}(A' \\cap B) = \\frac{7 - x}{12} + \\frac{1}{6} = \\frac{7 - x + 2}{12} = \\frac{9 - x}{12}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the independence formula",
+              "explanation": "From the Formula Booklet, events $A$ and $B$ are independent if and only if $\\mathrm{P}(A \\cap B) = \\mathrm{P}(A)\\,\\mathrm{P}(B)$.",
+              "math": "\\frac{7 - x}{12} = \\left(\\frac{19 - x}{24}\\right)\\left(\\frac{9 - x}{12}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Clear denominators and expand to a quadratic",
+              "explanation": "Multiply both sides by $24 \\times 12$ (cancel the common factor of $12$) and rearrange to standard form.",
+              "math": "24(7 - x) = (19 - x)(9 - x) \\implies 168 - 24x = 171 - 28x + x^2 \\implies x^2 - 4x + 3 = 0",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Factor and verify both roots satisfy all probability bounds",
+              "explanation": "Factor $(x - 1)(x - 3) = 0$. Both $x = 1$ and $x = 3$ lie in $0 \\le x \\le 7$: for $x = 1$, $\\mathrm{P}(A) = \\frac{3}{4}, \\mathrm{P}(B) = \\frac{2}{3}, \\mathrm{P}(A \\cup B) = \\frac{11}{12} \\le 1$; for $x = 3$, $\\mathrm{P}(A) = \\frac{2}{3}, \\mathrm{P}(B) = \\frac{1}{2}, \\mathrm{P}(A \\cup B) = \\frac{5}{6} \\le 1$.",
+              "math": "(x - 1)(x - 3) = 0 \\implies x = 1 \\quad \\text{or} \\quad x = 3",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: (A1) $\\mathrm{P}(B) = \\frac{9 - x}{12}$; (M1) setting $\\mathrm{P}(A \\cap B) = \\mathrm{P}(A)\\mathrm{P}(B)$; A1 simplifying to $24(7 - x) = (19 - x)(9 - x)$; A1 reducing to $x^2 - 4x + 3 = 0$; A1A1 solving and accepting both $x = 1$ and $x = 3$ (both valid in $0 \\le x \\le 7$ with $\\mathrm{P}(A \\cup B) \\le 1$)."
+          ],
+          "examinerNotes": "Always check that every root keeps all individual probabilities in $[0, 1]$ AND the union probability $\\mathrm{P}(A \\cup B) \\le 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.7-q10",
+      "label": "Q10",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2026, Paper 2, TZA, Question 12 (calculator allowed; no official mark scheme)",
+      "subtopics": [
+        "Rational functions and limits",
+        "Vertical and oblique asymptotes",
+        "Quotient rule and discriminant",
+        "Transformations y = f(|x|)",
+        "Rational inequalities"
+      ],
+      "context": "The function $f$ is defined as $f(x) = \\dfrac{x^2 + ax + b}{x + 1}$, where $x \\neq -1$ and $a, b \\in \\mathbb{Z}$.",
+      "parts": [
+        {
+          "id": "(a)(i)",
+          "marks": 2,
+          "context": "First consider the case where $\\lim\\limits_{x \\to -1} f(x)$ is finite.",
+          "prompt": "Show that $b = a - 1$.",
+          "steps": [
+            {
+              "label": "Set the numerator equal to zero at $x = -1$",
+              "explanation": "As $x \\to -1$, the denominator $x + 1 \\to 0$. For the limit to be finite, the numerator must also vanish at $x = -1$ (so $(x + 1)$ is a factor).",
+              "math": "(-1)^2 + a(-1) + b = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Rearrange for $b$",
+              "explanation": "Simplify $(-1)^2 = 1$ and solve for $b$.",
+              "math": "1 - a + b = 0 \\implies b = a - 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: (M1) recognising the numerator must equal $0$ at $x = -1$; A1 $1 - a + b = 0 \\implies b = a - 1$ (AG)."
+          ],
+          "examinerNotes": "Without a factor of $(x + 1)$ in the numerator, the function would have a vertical asymptote at $x = -1$ instead of a finite limit."
+        },
+        {
+          "id": "(a)(ii)",
+          "marks": 2,
+          "context": "First consider the case where $\\lim\\limits_{x \\to -1} f(x)$ is finite (so $b = a - 1$).",
+          "prompt": "Find $\\lim\\limits_{x \\to -1} f(x)$ in terms of $a$.",
+          "steps": [
+            {
+              "label": "Factor the numerator and cancel $(x + 1)$",
+              "explanation": "Substitute $b = a - 1$ into the numerator and factor out $(x + 1)$ (for $x \\neq -1$).",
+              "math": "f(x) = \\frac{x^2 + ax + (a - 1)}{x + 1} = \\frac{(x + 1)(x + a - 1)}{x + 1} = x + a - 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the limit as $x \\to -1$",
+              "explanation": "Substitute $x = -1$ into the simplified linear expression.",
+              "math": "\\lim_{x \\to -1} f(x) = -1 + a - 1 = a - 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: (M1) factoring out $(x + 1)$ or applying L'Hôpital's rule ($2x + a$ at $x = -1$); A1 $a - 2$."
+          ],
+          "examinerNotes": "Quick check using L'Hôpital's rule: $\\lim_{x \\to -1} \\frac{2x + a}{1} = a - 2$."
+        },
+        {
+          "id": "(b)",
+          "marks": 1,
+          "context": "Now consider the case where the graph of $f$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "prompt": "Write down the equation of the vertical asymptote.",
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "Since $f$ has a vertical asymptote, it must occur at the excluded value $x + 1 = 0$.",
+              "math": "x = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: A1 $x = -1$ (must be an equation)."
+          ],
+          "examinerNotes": "Always write the vertical asymptote as an equation: $x = -1$."
+        },
+        {
+          "id": "(c)",
+          "marks": 3,
+          "prompt": "Show that $a = -3$.",
+          "steps": [
+            {
+              "label": "Express $f(x)$ using the oblique asymptote",
+              "explanation": "If $y = x - 4$ is the oblique asymptote of $f(x) = \\frac{x^2 + ax + b}{x + 1}$, then polynomial division yields quotient $x - 4$ and some nonzero constant remainder $r$.",
+              "math": "f(x) = x - 4 + \\frac{r}{x + 1} = \\frac{(x - 4)(x + 1) + r}{x + 1}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and compare coefficients of $x$",
+              "explanation": "Expand $(x - 4)(x + 1) = x^2 - 3x - 4$ and match the coefficient of $x$ with $x^2 + ax + b$.",
+              "math": "x^2 - 3x + (r - 4) = x^2 + ax + b \\implies a = -3",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: (M1) writing $f(x) = x - 4 + \\frac{r}{x + 1}$ or performing polynomial division; A1 expanding $(x - 4)(x + 1) = x^2 - 3x - 4$; A1 equating $x$-coefficients to get $a = -3$ (AG)."
+          ],
+          "examinerNotes": "Note that the remainder is $r = b + 4$, which must be nonzero ($b \\neq -4$) so that $x = -1$ is indeed a vertical asymptote."
+        },
+        {
+          "id": "(d)",
+          "marks": 6,
+          "prompt": "Show that $b \\ge -3$.",
+          "steps": [
+            {
+              "label": "Differentiate $f(x) = \\frac{x^2 - 3x + b}{x + 1}$",
+              "explanation": "Apply the quotient rule (Formula Booklet) with $u = x^2 - 3x + b$ and $v = x + 1$.",
+              "math": "f'(x) = \\frac{(2x - 3)(x + 1) - (x^2 - 3x + b)}{(x + 1)^2} = \\frac{x^2 + 2x - 3 - b}{(x + 1)^2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the discriminant condition for zero gradient",
+              "explanation": "For at least one point with $f'(x) = 0$, the numerator quadratic $x^2 + 2x - (3 + b) = 0$ must have real roots, so $\\Delta \\ge 0$.",
+              "math": "\\Delta = 2^2 - 4(1)(-3 - b) \\ge 0 \\implies 4 + 12 + 4b \\ge 0 \\implies 4b \\ge -16 \\implies b \\ge -4",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Eliminate $b = -4$ using the vertical asymptote condition",
+              "explanation": "If $b = -4$, then $f(x) = \\frac{x^2 - 3x - 4}{x + 1} = \\frac{(x + 1)(x - 4)}{x + 1} = x - 4$, which has a removable discontinuity (hole) at $x = -1$ and **no** vertical asymptote (and no zero gradient). Hence $b > -4$.",
+              "math": "b \\neq -4 \\implies b > -4",
+              "markTag": "R1"
+            },
+            {
+              "label": "Use the integer constraint $b \\in \\mathbb{Z}$",
+              "explanation": "Since $b$ is an integer strictly greater than $-4$, its smallest possible value is $-3$.",
+              "math": "b \\in \\mathbb{Z},\\; b > -4 \\implies b \\ge -3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: (M1)A1 quotient rule giving $f'(x) = \\frac{x^2 + 2x - 3 - b}{(x + 1)^2}$; (M1) setting discriminant $\\Delta \\ge 0$; A1 obtaining $b \\ge -4$; R1 ruling out $b = -4$ (no vertical asymptote / removable discontinuity, or from part (a)(i) $b = a - 1 = -4$ gives finite limit); A1 concluding $b \\ge -3$ since $b \\in \\mathbb{Z}$ (AG)."
+          ],
+          "examinerNotes": "What a classic HL subtlety! Stopping at $b \\ge -4$ loses the final reasoning marks—always check the given conditions ($b \\in \\mathbb{Z}$ and the existence of the vertical asymptote)."
+        },
+        {
+          "id": "(e)(i)",
+          "marks": 4,
+          "context": "In the case where $a = -3$ and $b = 1$, so $f(x) = \\dfrac{x^2 - 3x + 1}{x + 1} = x - 4 + \\dfrac{5}{x + 1}$.",
+          "prompt": "Sketch the graph of $y = f(|x|)$, showing any asymptotes with their equations, the value of the intercept with the $y$-axis, and the coordinates of any local maximum or minimum points.",
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -7,
+            "xMax": 7,
+            "xStep": 1,
+            "yMin": -5,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Keep the $x \\ge 0$ branch and reflect it across the $y$-axis",
+              "explanation": "To sketch $y = f(|x|)$, keep the graph of $y = f(x)$ for $x \\ge 0$ (which has **no** vertical asymptote since $x = -1$ is removed!) and reflect it in the $y$-axis. Thus the oblique asymptote $y = x - 4$ (for $x > 0$) reflects to $y = -x - 4$ (for $x < 0$).",
+              "math": "\\text{Asymptotes: } y = x - 4 \\;(x > 0), \\quad y = -x - 4 \\;(x < 0)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the $y$-intercept and extrema",
+              "explanation": "The $y$-intercept is $f(0) = \\frac{1}{1} = 1$, which forms a sharp local maximum (cusp). For $x > 0$, $f'(x) = \\frac{x^2 + 2x - 4}{(x + 1)^2} = 0$ gives $x = -1 + \\sqrt{5} \\approx 1.24$ and $y = 2\\sqrt{5} - 5 \\approx -0.528$. By symmetry, there is a second local minimum at $(-1.24, -0.528)$.",
+              "math": "(0, 1), \\quad (-1 + \\sqrt{5},\\; 2\\sqrt{5} - 5) \\approx (1.24, -0.528), \\quad (1 - \\sqrt{5},\\; 2\\sqrt{5} - 5) \\approx (-1.24, -0.528)",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-7-quadratics-discriminant/q10-e-i-sketch.svg",
+                  "alt": "Sketch of y = f(|x|) showing oblique asymptotes y = x - 4 and y = -x - 4, y-intercept (0, 1), and local minima at (-1.24, -0.528) and (1.24, -0.528).",
+                  "caption": "Graph of $y = f(|x|)$ for $a = -3$, $b = 1$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: M1 symmetric even graph with cusp at $y$-axis and no vertical asymptote; A1 oblique asymptotes labelled $y = x - 4$ and $y = -x - 4$; A1 $y$-intercept $(0, 1)$ (local max); A1 both local minima $(-1.24, -0.528)$ and $(1.24, -0.528)$ (exact: $(\\pm(\\sqrt{5} - 1), 2\\sqrt{5} - 5)$)."
+          ],
+          "examinerNotes": "Do not draw the vertical asymptote $x = -1$: replacing $x$ with $|x|$ keeps only the $x \\ge 0$ domain and reflects it, so $|x| + 1 \\ge 1 > 0$ everywhere."
+        },
+        {
+          "id": "(e)(ii)",
+          "marks": 3,
+          "context": "Still with $a = -3$ and $b = 1$, where $f(x) = \\dfrac{x^2 - 3x + 1}{x + 1}$.",
+          "prompt": "Solve $f(|x|) < f(x)$.",
+          "steps": [
+            {
+              "label": "Compare $f(|x|)$ and $f(x)$ by cases",
+              "explanation": "For $x \\ge 0$, $f(|x|) = f(x)$, so the strict inequality cannot hold. Thus we only need to consider $x < 0$, where $f(|x|) = f(-x)$.",
+              "math": "f(-x) - f(x) < 0 \\quad (x < 0,\\; x \\neq -1)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify $f(-x) - f(x)$",
+              "explanation": "Combine over the common denominator $(1 - x)(1 + x)$.",
+              "math": "\\frac{x^2 + 3x + 1}{1 - x} - \\frac{x^2 - 3x + 1}{1 + x} = \\frac{2x(x^2 + 4)}{(1 - x)(1 + x)} < 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Perform a sign analysis for $x < 0$",
+              "explanation": "For all $x < 0$, we have $2x(x^2 + 4) < 0$ and $1 - x > 0$. Therefore the quotient is strictly negative if and only if $1 + x > 0$, i.e. $x > -1$.",
+              "math": "-1 < x < 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme released (May 2026 phone scan). Worked marking guide: (M1) comparing $f(-x)$ and $f(x)$ for $x < 0$ (algebraically or via GDC intersection/asymptote analysis); A1 identifying critical values $x = -1$ and $x = 0$; A1 $-1 < x < 0$."
+          ],
+          "examinerNotes": "On the graph, for $x < -1$, $f(x)$ plunges to $-\\infty$ below $f(|x|)$, whereas for $-1 < x < 0$, $f(x)$ rises to $+\\infty$ above $f(|x|)$ (which stays bounded near $(0, 1)$)."
+        }
+      ]
+    }
+  ]
+}

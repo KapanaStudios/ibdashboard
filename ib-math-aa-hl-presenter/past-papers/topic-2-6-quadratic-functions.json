@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 2.6",
+  "topicTitle": "Quadratic functions",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — SL 2.6",
+  "questions": [
+    {
+      "id": "math-t2-2.6-q1",
+      "label": "May 2025 P1 TZ1 Q10",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2025, Paper 1, TZ1, Question 10 (no calculator)",
+      "subtopics": [
+        "quadratic functions",
+        "completing the square",
+        "vertex form",
+        "sketching quadratics",
+        "quadratic inequalities",
+        "composite functions",
+        "natural logarithm",
+        "domain"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 5(x + 1)(x + 3)$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write",
+          "prompt": "Write $f(x)$ in the form $a(x - h)^2 + k$, where $a, h, k \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify the leading coefficient $a$",
+              "explanation": "Expanding $f(x) = 5(x+1)(x+3)$ preserves the coefficient of $x^2$, which is $5$.",
+              "math": "a = 5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the axis of symmetry $x = h$ using the roots",
+              "explanation": "Since $f(x) = 5(x+1)(x+3)$ has $x$-intercepts (roots) at $x = -1$ and $x = -3$, by symmetry the vertex lies halfway between them.",
+              "math": "h = \\frac{(-1) + (-3)}{2} = -2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate $k = f(h)$ and write $f(x)$ in vertex form",
+              "explanation": "Substitute $x = -2$ into $f(x)$ to find the minimum value $k$. Then substitute $a = 5$, $h = -2$, and $k = -5$ into $a(x - h)^2 + k$.",
+              "math": "k = f(-2) = 5(-2 + 1)(-2 + 3) = 5(-1)(1) = -5 \\implies f(x) = 5(x + 2)^2 - 5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $a = 5$.",
+            "(M1) Attempt to use roots and symmetry to find $h$, e.g. $h = \\dfrac{(-1) + (-3)}{2}$, OR expand $(x+1)(x+3) = x^2 + 4x + 3$ and complete the square / differentiate / use $h = -\\dfrac{b}{2a}$.",
+            "(A1) $h = -2$ (accept $x = -2$).",
+            "A1 $f(x) = 5(x - (-2))^2 - 5 = 5(x + 2)^2 - 5$ (so $a = 5, h = -2, k = -5$)."
+          ],
+          "examinerNotes": "Method 2 is equally valid: expand $f(x) = 5x^2 + 20x + 15$, then complete the square as $5[(x+2)^2 - 4 + 3] = 5(x+2)^2 - 5$, or use $h = -\\dfrac{b}{2a} = -\\dfrac{20}{10} = -2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$, showing the values of any intercepts with the axes and the coordinates of the vertex.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 1,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 20,
+            "yStep": 5
+          },
+          "steps": [
+            {
+              "label": "Determine the intercepts and vertex",
+              "explanation": "Because $a = 5 > 0$, the parabola opens upwards (concave up). From the factored form, the $x$-intercepts are at $x = -3$ and $x = -1$. Setting $x = 0$ gives the $y$-intercept $f(0) = 5(1)(3) = 15$. From part (a), the vertex is $(-2, -5)$.",
+              "math": "x\\text{-intercepts: } -3,\\; -1; \\quad y\\text{-intercept: } 15; \\quad \\text{vertex: } (-2, -5)",
+              "markTag": "M1A1A1A1"
+            },
+            {
+              "label": "Sketch the parabola and label all key features",
+              "explanation": "Draw a smooth, symmetric concave-up parabola passing through $(-3, 0)$, $(-2, -5)$, $(-1, 0)$, and $(0, 15)$, and label the intercepts and vertex clearly.",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-6-quadratic-functions/q1-part-b-answer-sketch.svg",
+                  "alt": "Sketch of y = 5(x+1)(x+3) showing x-intercepts at -3 and -1, y-intercept at 15, and vertex at (-2, -5)",
+                  "caption": "Answer sketch of $y = f(x)$ showing intercepts at $-3$, $-1$, and $15$, and vertex at $(-2, -5)$."
+                }
+              ],
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 A roughly symmetric curve which is concave up.",
+            "A1 $x$-intercepts at $-3$ and $-1$.",
+            "A1 $y$-intercept at $15$.",
+            "A1 Vertex at $(-2, -5)$."
+          ],
+          "examinerNotes": "Note that the question asks for the *values* of the intercepts and the *coordinates* of the vertex; labelling $(-2, -5)$ explicitly as an ordered pair ensures full credit."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the inequality $f(x) \\le 40$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute the vertex form of $f(x)$ into the inequality",
+              "explanation": "Using $f(x) = 5(x + 2)^2 - 5$ from part (a) makes isolating $x$ fast without expanding.",
+              "math": "5(x + 2)^2 - 5 \\le 40 \\implies 5(x + 2)^2 \\le 45 \\implies (x + 2)^2 \\le 9",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the critical values",
+              "explanation": "Take the square root of both sides of the boundary equation $(x + 2)^2 = 9$ (equivalently, solve $x^2 + 4x - 5 = (x + 5)(x - 1) = 0$).",
+              "math": "x + 2 = \\pm 3 \\implies x = -5,\\; x = 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "State the solution interval",
+              "explanation": "Since $y = f(x)$ is a concave-up parabola, $f(x) \\le 40$ holds between (and including) the two critical values.",
+              "math": "-5 \\le x \\le 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $5(x + 2)^2 - 5 \\le 40$ OR $5(x + 1)(x + 3) \\le 40$ leading to $(x + 2)^2 \\le 9$ OR $5x^2 + 20x - 25 \\le 0$ OR $x^2 + 4x - 5 \\le 0$.",
+            "(M1) Valid attempt to find the critical values for their quadratic inequality, e.g. $x + 2 = \\pm 3$ OR $(x + 5)(x - 1) = 0$.",
+            "(A1) $x = -5,\\; x = 1$.",
+            "A1 $-5 \\le x \\le 1$ (accept $x \\in [-5, 1]$ or equivalent)."
+          ],
+          "examinerNotes": "Watch the inequality direction: because the original inequality is non-strict ($\\le$), the endpoints $-5$ and $1$ must be included."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an expression for $(f \\circ g)(x)$.",
+          "marks": 1,
+          "context": "The function $g$ is defined by $g(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$.",
+          "steps": [
+            {
+              "label": "Substitute $g(x) = \\ln x$ into $f(x)$",
+              "explanation": "By definition, $(f \\circ g)(x) = f(g(x)) = f(\\ln x)$. Any equivalent form of $f$ (factored, vertex, or expanded) is accepted.",
+              "math": "(f \\circ g)(x) = 5(\\ln x + 1)(\\ln x + 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $(f \\circ g)(x) = 5(\\ln x + 1)(\\ln x + 3)$ OR $5(\\ln x + 2)^2 - 5$ OR $5(\\ln x)^2 + 20\\ln x + 15$."
+          ],
+          "examinerNotes": "Because the command term is *Write down*, no working is required; any of the three equivalent forms earns the mark."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the inequality $(f \\circ g)(x) \\le 40$.",
+          "marks": 2,
+          "context": "Here $g(x) = \\ln x$, where $x \\in \\mathbb{R}$, $x > 0$.",
+          "steps": [
+            {
+              "label": "Reuse the solution from part (c) with $\\ln x$",
+              "explanation": "Since $(f \\circ g)(x) = f(\\ln x)$, replace $x$ in the inequality $-5 \\le x \\le 1$ from part (c) with $\\ln x$.",
+              "math": "-5 \\le \\ln x \\le 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Exponentiate to isolate $x$",
+              "explanation": "Since $u \\mapsto \\mathrm{e}^u$ is strictly increasing on $\\mathbb{R}$, applying it preserves both inequalities. Note that $\\mathrm{e}^{-5} > 0$, so the domain restriction $x > 0$ is automatically satisfied.",
+              "math": "\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to replace $x$ with $\\ln x$ using their solution to part (c): $-5 \\le \\ln x \\le 1$.",
+            "A1 $\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}$ (accept $x \\in [\\mathrm{e}^{-5}, \\mathrm{e}]$ or equivalent)."
+          ],
+          "examinerNotes": "Recognising the link to part (c) avoids re-solving a quadratic in $\\ln x$ from scratch."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the domain of $g \\circ f$.",
+          "marks": 3,
+          "context": "Here $f(x) = 5(x + 1)(x + 3)$ ($x \\in \\mathbb{R}$) and $g(x) = \\ln x$ ($x > 0$).",
+          "steps": [
+            {
+              "label": "State the domain condition for $(g \\circ f)(x) = \\ln(f(x))$",
+              "explanation": "The natural logarithm is only defined for strictly positive arguments, so we require $f(x) > 0$.",
+              "math": "5(x + 1)(x + 3) > 0 \\implies (x + 1)(x + 3) > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve the quadratic inequality using the roots or graph",
+              "explanation": "From part (b), the concave-up parabola $y = f(x)$ has $x$-intercepts at $-3$ and $-1$, so it lies strictly above the $x$-axis outside the interval between the roots.",
+              "math": "x < -3 \\quad \\text{or} \\quad x > -1",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognition that the domain requires $f(x) > 0$, i.e. $(x + 1)(x + 3) > 0$.",
+            "A1 Critical values $-3$ and $-1$.",
+            "A1 Correct strict inequalities: $x < -3,\\; x > -1$ (accept $x \\in (-\\infty, -3) \\cup (-1, \\infty)$ or equivalent)."
+          ],
+          "examinerNotes": "Do not include the roots $-3$ and $-1$, since $\\ln 0$ is undefined."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.6-q2",
+      "label": "Nov 2025 P1 TZ1 Q3",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 1, TZ1, Question 3 (no calculator)",
+      "subtopics": [
+        "quadratic functions",
+        "straight lines",
+        "y-intercept",
+        "area between curves",
+        "definite integration"
+      ],
+      "context": "A line with equation $y = -3x + 9$ intersects the axes at the points $\\text{P}(0, 9)$ and $\\text{Q}(3, 0)$.\n\nA parabola of the form $y = ax^2 + c$, where $a, c \\in \\mathbb{Z}$, also passes through the points $\\text{P}$ and $\\text{Q}$.\n\nThis is shown in the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-6-quadratic-functions/q2-line-parabola.svg",
+          "alt": "Line y = -3x + 9 and parabola y = ax^2 + c intersecting at P(0, 9) and Q(3, 0)",
+          "caption": "Diagram of the line $y = -3x + 9$ and parabola $y = ax^2 + c$ passing through $\\text{P}(0, 9)$ and $\\text{Q}(3, 0)$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $c$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read off the $y$-intercept from point $\\text{P}(0, 9)$",
+              "explanation": "Since the parabola $y = ax^2 + c$ passes through $\\text{P}(0, 9)$, substituting $x = 0$ gives $c = 9$.",
+              "math": "c = 9",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $c = 9$."
+          ],
+          "examinerNotes": "Because the command term is *Write down*, no working is required."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $\\text{Q}(3, 0)$ and $c = 9$ into $y = ax^2 + c$",
+              "explanation": "The parabola also passes through $\\text{Q}(3, 0)$, so setting $x = 3$ and $y = 0$ yields an equation for $a$.",
+              "math": "0 = a(3)^2 + 9 \\implies 9a + 9 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $a$",
+              "explanation": "Subtract $9$ and divide by $9$. This is consistent with the concave-down shape shown in the diagram.",
+              "math": "a = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to substitute $(3, 0)$ into $y = ax^2 + c$ with their $c$, giving $9a + 9 = 0$.",
+            "A1 $a = -1$."
+          ],
+          "examinerNotes": "A quick visual check confirms $a < 0$ because the parabola opens downwards."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the shaded region.",
+          "marks": 4,
+          "context": "The region enclosed by the line and the parabola is shaded in the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-6-quadratic-functions/q2-part-b-shaded.svg",
+              "alt": "Line y = -3x + 9 and parabola y = -x^2 + 9 with the enclosed region between P(0, 9) and Q(3, 0) shaded",
+              "caption": "Shaded region bounded above by $y = 9 - x^2$ and below by $y = 9 - 3x$ for $0 \\le x \\le 3$."
+            }
+          ],
+          "steps": [
+            {
+              "label": "Set up the definite integral for the enclosed area",
+              "explanation": "Using the area-between-curves formula $A = \\int_a^b (y_{\\text{upper}} - y_{\\text{lower}})\\,\\mathrm{d}x$, the parabola $y = 9 - x^2$ lies above the line $y = 9 - 3x$ on $[0, 3]$.",
+              "math": "A = \\int_0^3 \\bigl((9 - x^2) - (9 - 3x)\\bigr)\\,\\mathrm{d}x = \\int_0^3 (3x - x^2)\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule $\\int x^n\\,\\mathrm{d}x = \\dfrac{x^{n+1}}{n+1}$.",
+              "math": "A = \\left[\\frac{3}{2}x^2 - \\frac{1}{3}x^3\\right]_0^3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate at the limits $x = 3$ and $x = 0$",
+              "explanation": "Substitute the upper and lower limits and subtract.",
+              "math": "A = \\left(\\frac{3}{2}(3)^2 - \\frac{1}{3}(3)^3\\right) - \\left(\\frac{3}{2}(0)^2 - \\frac{1}{3}(0)^3\\right) = \\frac{27}{2} - 9",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify to obtain the exact area",
+              "explanation": "Write $9 = \\dfrac{18}{2}$ and subtract.",
+              "math": "A = \\frac{9}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to subtract areas: $\\int_0^3 (9 - x^2) - (9 - 3x)\\,\\mathrm{d}x$ OR $\\int_0^3 (9 - x^2)\\,\\mathrm{d}x - \\text{triangle area}$.",
+            "(A1) Correct integration: $\\left[\\dfrac{3}{2}x^2 - \\dfrac{1}{3}x^3\\right]_0^3$ OR $\\left[9x - \\dfrac{1}{3}x^3\\right]_0^3$.",
+            "(M1) Attempt to substitute limits into their integrated expression (condone absence of the $0$ substitution): $\\dfrac{27}{2} - 9$ OR $18 - \\dfrac{27}{2}$.",
+            "A1 $\\text{Area} = \\dfrac{9}{2}$ (square units)."
+          ],
+          "examinerNotes": "As an alternative check, the area under the parabola is $\\int_0^3 (9 - x^2)\\,\\mathrm{d}x = 18$, and the right triangle $\\text{OPQ}$ has area $\\dfrac{1}{2}(3)(9) = \\dfrac{27}{2}$, giving $18 - \\dfrac{27}{2} = \\dfrac{9}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.6-q3",
+      "label": "Nov 2025 P1 TZ1 Q4",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "November 2025, Paper 1, TZ1, Question 4 (no calculator)",
+      "subtopics": [
+        "quadratic functions",
+        "axis of symmetry",
+        "vertex",
+        "completing the square",
+        "straight lines"
+      ],
+      "context": "For $x \\in \\mathbb{R}$, the functions $f$ and $g$ are defined by\n$$f(x) = -x^2 + 4x + p$$\nand\n$$g(x) = x^2 + qx - 1,$$\nwhere $p$ and $q$ are non-zero constants.\n\nThe graph of $y = f(x)$ has a vertex at $\\text{A}$ and the graph of $y = g(x)$ has a vertex at $\\text{B}$.\n\nPoints $\\text{A}$ and $\\text{B}$ both lie on the line $y = 2x - 1$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $p = -1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the $x$-coordinate of vertex $\\text{A}$",
+              "explanation": "Use the axis of symmetry formula $x = -\\dfrac{b}{2a}$ from the Formula Booklet for $f(x) = -x^2 + 4x + p$ ($a = -1, b = 4$). Equivalently, complete the square: $f(x) = -(x - 2)^2 + p + 4$.",
+              "math": "x_{\\text{A}} = -\\frac{4}{2(-1)} = 2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the $y$-coordinate of $\\text{A}$ from the line",
+              "explanation": "Since vertex $\\text{A}$ lies on the line $y = 2x - 1$, substitute $x = 2$ into the equation of the line.",
+              "math": "y_{\\text{A}} = 2(2) - 1 = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $\\text{A}(2, 3)$ into $f(x)$ to show $p = -1$",
+              "explanation": "Because $\\text{A}$ also lies on $y = f(x)$, substitute $(2, 3)$ into $f(x) = -x^2 + 4x + p$.",
+              "math": "3 = -(2)^2 + 4(2) + p \\implies 3 = -4 + 8 + p \\implies p = -1",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $x$-coordinate of the vertex at $\\text{A}$ is $2$ (or completing the square to get $-(x-2)^2 + p + 4$ giving $x_{\\text{A}} = 2$ or $y_{\\text{A}} = p + 4$).",
+            "(M1) Attempt to substitute their $x$-coordinate into $y = 2x - 1$ (giving $3$) or into $f(x)$ (giving $f(2) = p + 4$).",
+            "A1 $3 = -(2)^2 + 4(2) + p$ (or $p + 4 = 2(2) - 1$).",
+            "AG $p = -1$."
+          ],
+          "examinerNotes": "Award no marks if $x = 0$ is substituted into $-x^2 + 4x + p = 2x - 1$ to show $p = -1$; the question specifies that the *vertex* $\\text{A}$ lies on the line."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $q$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the $x$-coordinate of vertex $\\text{B}$",
+              "explanation": "Apply the axis of symmetry formula $x = -\\dfrac{b}{2a}$ to $g(x) = x^2 + qx - 1$ ($a = 1, b = q$).",
+              "math": "x_{\\text{B}} = -\\frac{q}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the $y$-coordinate of $\\text{B}$ from the line",
+              "explanation": "Substitute $x_{\\text{B}} = -\\dfrac{q}{2}$ into $y = 2x - 1$.",
+              "math": "y_{\\text{B}} = 2\\left(-\\frac{q}{2}\\right) - 1 = -q - 1 \\implies \\text{B}\\left(-\\frac{q}{2},\\, -q - 1\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $\\text{B}$ into $y = g(x)$",
+              "explanation": "Since $\\text{B}$ lies on $y = g(x)$, substitute its coordinates into $g(x) = x^2 + qx - 1$.",
+              "math": "-q - 1 = \\left(-\\frac{q}{2}\\right)^2 + q\\left(-\\frac{q}{2}\\right) - 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify to obtain a quadratic equation in $q$",
+              "explanation": "Expand the right-hand side, cancel $-1$ from both sides, and collect terms.",
+              "math": "-q = \\frac{q^2}{4} - \\frac{q^2}{2} = -\\frac{q^2}{4} \\implies q^2 - 4q = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $q$ and reject $q = 0$",
+              "explanation": "Factorize $q(q - 4) = 0$. Because $q$ is stated to be a non-zero constant, discard $q = 0$.",
+              "math": "q(q - 4) = 0,\\; q \\neq 0 \\implies q = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $x$-coordinate of $\\text{B}$ is $-\\dfrac{q}{2}$ (seen anywhere).",
+            "(M1) Attempt to substitute their $x$-coordinate into $y = 2x - 1$ or $g(x)$, or to equate $g(x) = 2x - 1$.",
+            "(M1) Attempt to substitute their coordinates of $\\text{B}$ into the other equation (or substitute $x = -\\dfrac{q}{2}$ into $x^2 + qx - 1 = 2x - 1$).",
+            "(A1) $q^2 - 4q = 0$.",
+            "A1 $q = 4$ (since $q \\neq 0$)."
+          ],
+          "examinerNotes": "Completing the square on $g(x)$ gives $\\left(x + \\dfrac{q}{2}\\right)^2 - \\dfrac{q^2}{4} - 1$, yielding $\\text{B}\\left(-\\dfrac{q}{2}, -\\dfrac{q^2}{4} - 1\\right)$, which can then be substituted directly into $y = 2x - 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.6-q4",
+      "label": "Nov 2025 P1 TZ3 Q9",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 15,
+      "source": "November 2025, Paper 1, TZ3, Question 9 (no calculator)",
+      "subtopics": [
+        "quadratic functions",
+        "discriminant",
+        "axis of symmetry",
+        "minimum point",
+        "normal line",
+        "differentiation",
+        "area between curves"
+      ],
+      "context": "Consider the function defined by $f(x) = \\dfrac{1}{2}x^2 + kx + 13$, where $x \\in \\mathbb{R}$ and $k \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Given that the equation $f(x) = 0$ has no real roots, show that the greatest possible value of $k$ is $5$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the discriminant $\\Delta = b^2 - 4ac$",
+              "explanation": "From the Formula Booklet, the discriminant of $ax^2 + bx + c = 0$ is $\\Delta = b^2 - 4ac$. Here $a = \\dfrac{1}{2}$, $b = k$, and $c = 13$.",
+              "math": "\\Delta = k^2 - 4\\left(\\frac{1}{2}\\right)(13) = k^2 - 26",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the no-real-roots condition $\\Delta < 0$",
+              "explanation": "For $f(x) = 0$ to have no real roots, the discriminant must be strictly negative. Since $k \\in \\mathbb{Z}^+$, compare consecutive squares around $26$.",
+              "math": "k^2 - 26 < 0 \\implies k^2 < 26 \\implies k = 5 \\quad (\\text{since } 5^2 = 25 < 26 < 36 = 6^2,\\; k \\in \\mathbb{Z}^+)",
+              "markTag": "M1 AG"
+            }
+          ],
+          "markscheme": [
+            "A1 Finding correct discriminant $k^2 - 26$.",
+            "M1 Recognition that discriminant $b^2 - 4ac < 0$, i.e. $k^2 - 26 < 0$ or $k^2 < 26$.",
+            "AG (Since $k \\in \\mathbb{Z}^+$) $k = 5$."
+          ],
+          "examinerNotes": "The two marks are independent and may be earned in either order. Be sure to justify why $k = 5$ is the *greatest* positive integer satisfying $k^2 < 26$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the equation of the axis of symmetry of the graph of $f$.",
+          "marks": 1,
+          "context": "For the remainder of this question, consider the case $k = 5$, so $f(x) = \\dfrac{1}{2}x^2 + 5x + 13$.",
+          "steps": [
+            {
+              "label": "Use the axis of symmetry formula $x = -\\dfrac{b}{2a}$",
+              "explanation": "With $a = \\dfrac{1}{2}$ and $b = 5$, substitute into the Formula Booklet formula $x = -\\dfrac{b}{2a}$.",
+              "math": "x = -\\frac{5}{2 \\cdot \\frac{1}{2}} = -5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x = -5$ (must be written as an equation)."
+          ],
+          "examinerNotes": "Writing only $-5$ without `$x =$` loses the mark because the question asks for the *equation* of the axis of symmetry."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, or otherwise, determine the coordinates of the minimum point on the graph of $f$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = -5$ into $f(x)$",
+              "explanation": "Because $a = \\dfrac{1}{2} > 0$, the vertex on the axis of symmetry $x = -5$ is the global minimum point.",
+              "math": "f(-5) = \\frac{1}{2}(-5)^2 + 5(-5) + 13 = \\frac{25}{2} - 25 + 13 = \\frac{25}{2} - 12 = \\frac{1}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "State the minimum point as coordinates",
+              "explanation": "Combine the $x$- and $y$-coordinates of the vertex.",
+              "math": "\\left(-5,\\, \\frac{1}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to substitute their $x$-value from the axis of symmetry into $\\dfrac{1}{2}x^2 + 5x + 13$ (OR complete the square to $\\dfrac{1}{2}(x + 5)^2 + \\dfrac{1}{2}$).",
+            "A1 $\\left(-5,\\, \\dfrac{1}{2}\\right)$."
+          ],
+          "examinerNotes": "Both fractions $\\dfrac{1}{2}$ and decimal $0.5$ are exact and equivalent."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the equation of $L$ is given by $y = -\\dfrac{1}{2}x + 1$.",
+          "marks": 5,
+          "context": "The following diagram shows the graph of $f$ (with $k = 5$) and a line $L$ which is normal to the curve at $x = -3$. The shaded area shown is bounded by the curve, the line $L$ and the $y$-axis.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-6-quadratic-functions/q4-normal-shaded.svg",
+              "alt": "Graph of y = 0.5x^2 + 5x + 13 and normal line L at x = -3, with shaded region bounded by the curve, L, and the y-axis",
+              "caption": "Graph of $y = f(x)$ and normal line $L$ at $x = -3$, with the region bounded by the curve, $L$, and the $y$-axis shaded."
+            }
+          ],
+          "steps": [
+            {
+              "label": "Find the $y$-coordinate of the point of contact at $x = -3$",
+              "explanation": "Substitute $x = -3$ into $f(x) = \\dfrac{1}{2}x^2 + 5x + 13$.",
+              "math": "y = \\frac{1}{2}(-3)^2 + 5(-3) + 13 = \\frac{9}{2} - 15 + 13 = \\frac{9}{2} - 2 = \\frac{5}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate $f(x)$ and evaluate the tangent gradient at $x = -3$",
+              "explanation": "Differentiate term by term using the power rule, then substitute $x = -3$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x + 5 \\implies \\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=-3} = -3 + 5 = 2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the gradient of the normal line $L$",
+              "explanation": "The normal is perpendicular to the tangent, so its gradient is the negative reciprocal of the tangent gradient: $m_L = -\\dfrac{1}{m_{\\text{tangent}}}$.",
+              "math": "m_L = -\\frac{1}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the equation of $L$ using point-slope form",
+              "explanation": "Substitute point $\\left(-3, \\dfrac{5}{2}\\right)$ and gradient $m_L = -\\dfrac{1}{2}$ into $y - y_1 = m(x - x_1)$ and rearrange.",
+              "math": "y - \\frac{5}{2} = -\\frac{1}{2}(x + 3) \\implies y = -\\frac{1}{2}x - \\frac{3}{2} + \\frac{5}{2} \\implies y = -\\frac{1}{2}x + 1",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "A1 At $x = -3$, $y = \\dfrac{5}{2}$ (seen anywhere).",
+            "A1 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = x + 5$.",
+            "A1 At $x = -3$, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 2$.",
+            "(M1) Normal gradient is the negative reciprocal of their $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ at $x = -3$ (giving $-\\dfrac{1}{2}$).",
+            "A1 $y - \\dfrac{5}{2} = -\\dfrac{1}{2}(x + 3)$ OR $\\dfrac{5}{2} = -\\dfrac{1}{2}(-3) + c \\implies c = 1$.",
+            "AG $y = -\\dfrac{1}{2}x + 1$."
+          ],
+          "examinerNotes": "Always check your final line against the given equation $y = -\\dfrac{1}{2}x + 1$, showing every algebraic simplification clearly since this is a *Show that* question."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the shaded area.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the definite integral for the shaded region",
+              "explanation": "Between $x = -3$ and the $y$-axis ($x = 0$), the curve $y = \\dfrac{1}{2}x^2 + 5x + 13$ lies above the line $L: y = -\\dfrac{1}{2}x + 1$. Subtract the lower function from the upper function.",
+              "math": "A = \\int_{-3}^{0} \\left[\\left(\\frac{1}{2}x^2 + 5x + 13\\right) - \\left(-\\frac{1}{2}x + 1\\right)\\right] \\mathrm{d}x = \\int_{-3}^{0} \\left(\\frac{1}{2}x^2 + \\frac{11}{2}x + 12\\right) \\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule to each term of the simplified integrand.",
+              "math": "A = \\left[\\frac{x^3}{6} + \\frac{11x^2}{4} + 12x\\right]_{-3}^{0}",
+              "markTag": "A2"
+            },
+            {
+              "label": "Substitute the limits $x = 0$ and $x = -3$",
+              "explanation": "At $x = 0$ every term vanishes. Carefully evaluate each term at $x = -3$ keeping track of negative signs.",
+              "math": "A = 0 - \\left(\\frac{(-3)^3}{6} + \\frac{11(-3)^2}{4} + 12(-3)\\right) = -\\left(-\\frac{9}{2} + \\frac{99}{4} - 36\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine fractions to find the exact area",
+              "explanation": "Convert to denominator $4$: $-\\dfrac{9}{2} = -\\dfrac{18}{4}$ and $-36 = -\\dfrac{144}{4}$.",
+              "math": "A = -\\left(\\frac{-18 + 99 - 144}{4}\\right) = -\\left(-\\frac{63}{4}\\right) = \\frac{63}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to describe the shaded area as the difference of two integrals, a single combined integral $\\int_{-3}^0 \\left(\\dfrac{1}{2}x^2 + \\dfrac{11}{2}x + 12\\right)\\mathrm{d}x$, or $\\int_{-3}^0 f(x)\\,\\mathrm{d}x - \\dfrac{1}{2}\\left(\\dfrac{5}{2} + 1\\right)(3)$.",
+            "A2 Correct integration: $\\left[\\dfrac{x^3}{6} + \\dfrac{11x^2}{4} + 12x\\right]_{-3}^0$ (or equivalent). Award A1 if not completely correct but at least two terms are correctly integrated.",
+            "(M1) Substituting $(0\\text{ and}) -3$ into their integrated expression and subtracting.",
+            "A1 $\\dfrac{63}{4}$ (or $15.75$)."
+          ],
+          "examinerNotes": "Alternative geometric check: the region under $L$ from $x = -3$ to $x = 0$ is a trapezium with parallel sides $\\dfrac{5}{2}$ and $1$ and width $3$, giving area $\\dfrac{1}{2}\\left(\\dfrac{5}{2} + 1\\right)(3) = \\dfrac{21}{4}$. Subtracting from $\\int_{-3}^0 f(x)\\,\\mathrm{d}x = 21$ gives $21 - \\dfrac{21}{4} = \\dfrac{63}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.6-q5",
+      "label": "May 2026 P1 TZA Q1",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2026, Paper 1, TZA, Question 1 (no calculator; phone scan, no official mark scheme)",
+      "subtopics": [
+        "quadratic functions",
+        "factored form",
+        "axis of symmetry",
+        "vertex",
+        "range"
+      ],
+      "context": "Consider the function $f(x) = 3(x - 2)(x - q)$, where $x \\in \\mathbb{R}$ and $q$ is a real constant.\n\nThe axis of symmetry of the graph of $f$ has equation $x = 4$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $q = 6$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the symmetry equation from the two roots",
+              "explanation": "The roots of $f(x) = 3(x - 2)(x - q)$ are $x = 2$ and $x = q$. By symmetry, the axis of symmetry $x = 4$ is the midpoint of the two roots.",
+              "math": "\\frac{2 + q}{2} = 4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $q$",
+              "explanation": "Multiply both sides by $2$ and subtract $2$.",
+              "math": "2 + q = 8 \\implies q = 6",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Valid attempt to use symmetry of the roots $2$ and $q$, e.g. $\\dfrac{2 + q}{2} = 4$ OR $4 - 2 = q - 4$.",
+            "A1 $2 + q = 8$ leading to $q = 6$.",
+            "AG $q = 6$."
+          ],
+          "examinerNotes": "Author-written IB-style mark scheme (no official mark scheme was available for the May 2026 phone scan). Equivalently, candidates may expand $f(x) = 3x^2 - 3(2+q)x + 6q$ and apply $x = -\\dfrac{b}{2a} = \\dfrac{2+q}{2} = 4$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of the vertex of the graph of $f$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $f(4)$ using the axis of symmetry",
+              "explanation": "The vertex lies on the axis of symmetry $x = 4$. Substitute $x = 4$ and $q = 6$ into $f(x) = 3(x - 2)(x - 6)$.",
+              "math": "f(4) = 3(4 - 2)(4 - 6) = 3(2)(-2) = -12",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the vertex as an ordered pair",
+              "explanation": "Combine the $x$-coordinate $4$ with the $y$-coordinate $-12$.",
+              "math": "(4,\\, -12)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to substitute $x = 4$ into $f(x) = 3(x - 2)(x - 6)$ (giving $3(2)(-2)$).",
+            "A1 $(4,\\, -12)$."
+          ],
+          "examinerNotes": "Author-written IB-style mark scheme (no official mark scheme available for May 2026)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Write down",
+          "prompt": "Hence, write down the range of $f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State the range from the minimum value",
+              "explanation": "Since the leading coefficient $a = 3 > 0$, the parabola opens upwards and attains its global minimum at the vertex $(4, -12)$. Therefore all output values satisfy $y \\ge -12$.",
+              "math": "y \\ge -12 \\quad (\\text{or } f(x) \\ge -12,\\; [-12, \\infty))",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $y \\ge -12$ (accept $f(x) \\ge -12$ or $[-12, \\infty)$)."
+          ],
+          "examinerNotes": "Author-written IB-style mark scheme (no official mark scheme available for May 2026)."
+        }
+      ]
+    }
+  ]
+}
