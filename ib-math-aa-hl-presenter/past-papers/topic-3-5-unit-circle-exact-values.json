@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 3.5",
+  "topicTitle": "Unit circle and exact values",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — SL 3.5",
+  "questions": [
+    {
+      "id": "math-t3-3.5-q1",
+      "label": "Binomial Expansions and Approximating π",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "November 2025, Paper 1, TZ1, Q10",
+      "subtopics": [
+        "generalised binomial expansion",
+        "term-by-term integration",
+        "inverse trigonometric integrals",
+        "exact values of arcsin",
+        "rational approximation of pi"
+      ],
+      "context": "Consider the expression $\\dfrac{1}{1+x^{2}}$, where $|x| < 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the first four terms in the binomial expansion of $\\dfrac{1}{1+x^{2}}$ are $1 - x^{2} + x^{4} - x^{6}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite with a negative exponent and apply the binomial theorem",
+              "explanation": "Write $\\dfrac{1}{1+x^{2}} = (1 + x^{2})^{-1}$. From the IB Math AA HL Formula Booklet (AHL 1.10), for $n \\in \\mathbb{Q}$ and $|u| < 1$, $(1+u)^{n} = 1 + nu + \\dfrac{n(n-1)}{2!}u^{2} + \\dfrac{n(n-1)(n-2)}{3!}u^{3} + \\cdots$. Substitute $n = -1$ and $u = x^{2}$.",
+              "math": "(1 + x^{2})^{-1} = 1 + (-1)(x^{2}) + \\frac{(-1)(-2)}{2!}(x^{2})^{2} + \\frac{(-1)(-2)(-3)}{3!}(x^{2})^{3} + \\cdots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the third and fourth terms",
+              "explanation": "Evaluate each binomial coefficient carefully: $\\dfrac{(-1)(-2)}{2} = 1$ and $\\dfrac{(-1)(-2)(-3)}{6} = -1$.",
+              "math": "= 1 - x^{2} + \\frac{2}{2}x^{4} + \\frac{-6}{6}x^{6} + \\cdots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "State the required result",
+              "explanation": "Combining the simplified terms gives the first four terms of the expansion.",
+              "math": "= 1 - x^{2} + x^{4} - x^{6} \\quad \\text{(shown)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to create binomial expansion to four terms with $n = -1$: $1 + \\binom{-1}{1}x^{2} + \\binom{-1}{2}(x^{2})^{2} + \\binom{-1}{3}(x^{2})^{3} + \\cdots$",
+            "A1A1 $1 - x^{2} + \\frac{(-1)(-2)}{2}(x^{2})^{2} + \\frac{(-1)(-2)(-3)}{6}(x^{2})^{3}$ (Note: Award A1 for the third term and A1 for the fourth term.)",
+            "AG $1 - x^{2} + x^{4} - x^{6}$"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question (AG), every intermediate coefficient factor such as $\\frac{(-1)(-2)}{2}$ and $\\frac{(-1)(-2)(-3)}{6}$ must be written clearly before simplifying. Notice the expansion is valid since $|x| < 1 \\implies |x^{2}| < 1$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find an approximation for $\\displaystyle\\int \\frac{1}{1+x^{2}}\\,\\mathrm{d}x$ up to and including the term in $x^{7}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Replace the integrand with its four-term expansion",
+              "explanation": "Substitute the result from part (a)(i) into the indefinite integral.",
+              "math": "\\int \\frac{1}{1+x^{2}}\\,\\mathrm{d}x \\approx \\int \\left(1 - x^{2} + x^{4} - x^{6}\\right)\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule $\\int x^{n}\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1} + C$ (SL 5.5) to each term.",
+              "math": "\\int \\frac{1}{1+x^{2}}\\,\\mathrm{d}x \\approx x - \\frac{1}{3}x^{3} + \\frac{1}{5}x^{5} - \\frac{1}{7}x^{7} \\; (+C)",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $x - \\frac{1}{3}x^{3} + \\frac{1}{5}x^{5} - \\frac{1}{7}x^{7} \\; (+C)$",
+            "Note: Award A1A0 for any three correct terms."
+          ],
+          "examinerNotes": "The constant of integration $+C$ is condoned if omitted on this markscheme, though including it is best practice for indefinite integrals."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Expand",
+          "context": "Now consider the expression $\\dfrac{1}{\\sqrt{1-x^{2}}}$, where $|x| < 1$.",
+          "prompt": "Expand $\\dfrac{1}{\\sqrt{1-x^{2}}}$ up to and including the term in $x^{4}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite with a fractional negative exponent and set up the binomial expansion",
+              "explanation": "Express $\\dfrac{1}{\\sqrt{1-x^{2}}} = (1 - x^{2})^{-\\frac{1}{2}}$. Using the generalised binomial theorem (AHL 1.10) with $n = -\\frac{1}{2}$ and $u = -x^{2}$, write terms up to $u^{2}$ (which gives $x^{4}$).",
+              "math": "(1 - x^{2})^{-\\frac{1}{2}} = 1 + \\binom{-\\frac{1}{2}}{1}(-x^{2}) + \\binom{-\\frac{1}{2}}{2}(-x^{2})^{2} + \\cdots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute the fractional binomial coefficients",
+              "explanation": "Expand $\\binom{-\\frac{1}{2}}{1} = -\\frac{1}{2}$ and $\\binom{-\\frac{1}{2}}{2} = \\frac{(-\\frac{1}{2})(-\\frac{3}{2})}{2!}$, keeping careful track of the minus signs in $(-x^{2})$ and $(-x^{2})^{2} = x^{4}$.",
+              "math": "= 1 - \\frac{1}{2}(-x^{2}) + \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}(-x^{2})^{2} + \\cdots",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Simplify each term",
+              "explanation": "Evaluate $\\left(-\\frac{1}{2}\\right)(-1) = +\\frac{1}{2}$ and $\\frac{3/4}{2} = \\frac{3}{8}$.",
+              "math": "= 1 + \\frac{1}{2}x^{2} + \\frac{3}{8}x^{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) attempt to create binomial expansion up to the term in $x^{4}$ with $n = -\\frac{1}{2}$",
+            "(A1)(A1) $1 - \\frac{1}{2}(-x^{2}) + \\frac{(-\\frac{1}{2})(-\\frac{3}{2})}{2!}(-x^{2})^{2}$ (Note: Award (A1) for the first two terms and (A1) for the third term.)",
+            "A1 $1 + \\frac{1}{2}x^{2} + \\frac{3}{8}x^{4}$"
+          ],
+          "examinerNotes": "Parts (b)(i) and (b)(ii) carry 5 marks combined on the exam paper (4 marks for (b)(i) and 1 mark for (b)(ii)). A frequent sign error is dropping the negative sign in $u = -x^{2}$, which turns $+\\frac{1}{2}x^{2}$ into $-\\frac{1}{2}x^{2}$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find a polynomial expression for $\\displaystyle\\int \\frac{1}{\\sqrt{1-x^{2}}}\\,\\mathrm{d}x$ up to and including the term in $x^{5}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Replace the integrand with the expansion from (b)(i)",
+              "explanation": "Substitute $1 + \\frac{1}{2}x^{2} + \\frac{3}{8}x^{4}$ into the integral.",
+              "math": "\\int \\frac{1}{\\sqrt{1-x^{2}}}\\,\\mathrm{d}x \\approx \\int \\left(1 + \\frac{1}{2}x^{2} + \\frac{3}{8}x^{4}\\right)\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule to each term: $\\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{6}$ and $\\frac{3}{8} \\cdot \\frac{1}{5} = \\frac{3}{40}$.",
+              "math": "x + \\frac{1}{6}x^{3} + \\frac{3}{40}x^{5} \\; (+C)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x + \\frac{1}{6}x^{3} + \\frac{3}{40}x^{5} \\; (+C)$"
+          ],
+          "examinerNotes": "Double-check the fractional arithmetic: $\\frac{3}{8} \\div 5 = \\frac{3}{40}$, not $\\frac{15}{8}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Use",
+          "context": "The expression $\\dfrac{25}{48} + \\dfrac{k}{1280}$, where $k \\in \\mathbb{Z}^{+}$, can be used to approximate $\\arcsin \\dfrac{1}{2}$.",
+          "prompt": "Use the result from part (b)(ii) to find the value of $k$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify the standard inverse sine integral",
+              "explanation": "From the IB Math AA HL Formula Booklet (AHL 5.15), $\\displaystyle\\int \\frac{\\mathrm{d}x}{\\sqrt{1-x^{2}}} = \\arcsin x + C$. Since $\\arcsin 0 = 0$, the constant of integration is $C = 0$.",
+              "math": "\\arcsin x = \\int \\frac{\\mathrm{d}x}{\\sqrt{1-x^{2}}} \\approx x + \\frac{1}{6}x^{3} + \\frac{3}{40}x^{5}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $x = \\frac{1}{2}$",
+              "explanation": "Since $\\left|\\frac{1}{2}\\right| < 1$, substitute $x = \\frac{1}{2}$ into the polynomial approximation from part (b)(ii).",
+              "math": "\\arcsin\\left(\\frac{1}{2}\\right) \\approx \\frac{1}{2} + \\frac{1}{6}\\left(\\frac{1}{2}\\right)^{3} + \\frac{3}{40}\\left(\\frac{1}{2}\\right)^{5}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate each term as a fraction",
+              "explanation": "Compute the powers of $\\frac{1}{2}$: $\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{8}$ and $\\left(\\frac{1}{2}\\right)^{5} = \\frac{1}{32}$. Then multiply denominators: $6 \\times 8 = 48$ and $40 \\times 32 = 1280$.",
+              "math": "= \\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280} = \\frac{24}{48} + \\frac{1}{48} + \\frac{3}{1280} = \\frac{25}{48} + \\frac{3}{1280}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Read off the value of $k$",
+              "explanation": "Compare $\\dfrac{25}{48} + \\dfrac{3}{1280}$ directly with $\\dfrac{25}{48} + \\dfrac{k}{1280}$.",
+              "math": "k = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\arcsin x = \\int \\frac{\\mathrm{d}x}{\\sqrt{1-x^{2}}}$ (seen anywhere)",
+            "(M1) attempt to substitute $x = \\frac{1}{2}$ into their antiderivative",
+            "A1 $\\left(\\arcsin\\frac{1}{2} \\approx\\right) \\frac{1}{2} + \\frac{1}{6}\\left(\\frac{1}{2}\\right)^{3} + \\frac{3}{40}\\left(\\frac{1}{2}\\right)^{5}$, $\\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280}$",
+            "A1 $k = 3$ (accept $\\frac{25}{48} + \\frac{3}{1280}$)"
+          ],
+          "examinerNotes": "Always check the value of the constant of integration when using an indefinite integral as an approximation: here $\\arcsin 0 = 0$, matching $0 + 0 + 0 = 0$, so $C = 0$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find an approximation for $\\pi$ in the form $\\dfrac{p}{640}$ where $p \\in \\mathbb{Z}^{+}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "State the exact value of $\\arcsin\\left(\\frac{1}{2}\\right)$",
+              "explanation": "From exact unit circle values (SL 3.5), $\\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2}$, and since $\\frac{\\pi}{6}$ lies in the principal range $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ of $\\arcsin$:",
+              "math": "\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Equate to the approximation from part (c)",
+              "explanation": "Set $\\dfrac{\\pi}{6}$ approximately equal to $\\dfrac{25}{48} + \\dfrac{3}{1280}$ and multiply both sides by $6$.",
+              "math": "\\frac{\\pi}{6} \\approx \\frac{25}{48} + \\frac{3}{1280} \\implies \\pi \\approx 6\\left(\\frac{25}{48} + \\frac{3}{1280}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Distribute the $6$: $\\frac{6 \\times 25}{48} = \\frac{25}{8}$ and $\\frac{6 \\times 3}{1280} = \\frac{18}{1280}$. Convert $\\frac{25}{8}$ to denominator $1280$ (since $1280 \\div 8 = 160$, and $25 \\times 160 = 4000$).",
+              "math": "\\pi \\approx \\frac{25}{8} + \\frac{18}{1280} = \\frac{4000}{1280} + \\frac{18}{1280} = \\frac{4018}{1280}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify to denominator $640$",
+              "explanation": "Divide numerator and denominator by $2$ to write the fraction in the requested form $\\dfrac{p}{640}$.",
+              "math": "\\pi \\approx \\frac{2009}{640} \\quad (p = 2009)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$ (seen anywhere)",
+            "(M1) equating their value of $\\arcsin\\left(\\frac{1}{2}\\right)$ to their expression from (c)",
+            "(A1) $\\pi \\approx \\frac{25}{8} + \\frac{18}{1280}$ or $\\frac{4000}{1280} + \\frac{18}{1280}$",
+            "A1 $\\pi \\approx \\frac{2009}{640}$ (accept $p = 2009$)"
+          ],
+          "examinerNotes": "Condone use of '$=$' instead of '$\\approx$'. As a quick Paper 1 sanity check, $\\frac{2009}{640} = 3.1390625$, which is remarkably close to $\\pi \\approx 3.14159$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.5-q2",
+      "label": "Polar Curves in the Complex Plane",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 25,
+      "source": "May 2026, Paper 3, TZA, Q2",
+      "subtopics": [
+        "modulus and argument of complex numbers",
+        "Argand diagrams",
+        "exact trigonometric values on the unit circle",
+        "polar to Cartesian conversion",
+        "implicit differentiation",
+        "parametric differentiation of a cardioid",
+        "horizontal tangents"
+      ],
+      "context": "This question asks you to explore curves in the complex plane defined by $r = a + b\\sin\\theta$, where $a$ and $b$ are real constants.\n\nA complex number $z$ can be represented by a point in the complex plane whose position is determined by the modulus, $r$, and the argument, $\\theta$, of $z$.\n\nThe set of points which satisfy a given relationship between $r$ and $\\theta$ form a curve in the complex plane.\n\nConsider a family of curves defined by $r = a + b\\sin\\theta$, where $a$ and $b$ are real constants.\n\nFirst consider the case where $a = 4$ and $b = 0$ so that $r = 4$.\n\nThe curve defined by $r = 4$ is the set of points in the complex plane which represent complex numbers with a modulus of $4$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "Suppose that $z$ is a complex number such that $r = 4$. Find all possible values of $z$ such that:",
+          "prompt": "$z$ is purely real;",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the purely real condition",
+              "explanation": "A purely real complex number has imaginary part $0$, so $z = x$ with $x \\in \\mathbb{R}$. Its modulus is $|z| = |x| = 4$.",
+              "math": "|x| = 4 \\implies x = 4 \\text{ or } x = -4",
+              "markTag": "M1"
+            },
+            {
+              "label": "State both values",
+              "explanation": "List both possible values of $z$ on the real axis at distance $4$ from the origin.",
+              "math": "z = 4, \\; z = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $z = 4, -4$ (both values required)"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026; solutions and mark allocations are verified independently. Both positive and negative solutions must be given."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "$z$ is purely imaginary;",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the purely imaginary condition",
+              "explanation": "A purely imaginary complex number has real part $0$, so $z = y\\mathrm{i}$ with $y \\in \\mathbb{R}$. Its modulus is $|z| = |y| = 4$.",
+              "math": "|y| = 4 \\implies y = 4 \\text{ or } y = -4",
+              "markTag": "M1"
+            },
+            {
+              "label": "State both values",
+              "explanation": "List both possible values of $z$ on the imaginary axis at distance $4$ from the origin.",
+              "math": "z = 4\\mathrm{i}, \\; z = -4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $z = 4\\mathrm{i}, -4\\mathrm{i}$ (both values required)"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Ensure the imaginary unit $\\mathrm{i}$ is included in both answers."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "the argument of $z$ is $\\dfrac{\\pi}{4}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Write $z$ in modulus-argument form",
+              "explanation": "From the IB Math AA HL Formula Booklet (AHL 1.13), $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$. Substitute $r = 4$ and $\\theta = \\frac{\\pi}{4}$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{4} + \\mathrm{i}\\sin\\frac{\\pi}{4}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute exact unit circle values",
+              "explanation": "From exact unit circle values (SL 3.5), $\\cos\\frac{\\pi}{4} = \\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$.",
+              "math": "z = 4\\left(\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\mathrm{i}\\right) = 2\\sqrt{2} + 2\\sqrt{2}\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $z = 2\\sqrt{2} + 2\\sqrt{2}\\mathrm{i}$ (also accept $\\frac{4}{\\sqrt{2}} + \\frac{4}{\\sqrt{2}}\\mathrm{i}$ or $4\\operatorname{cis}\\frac{\\pi}{4}$ if equivalent form accepted, though Cartesian exact form $2\\sqrt{2} + 2\\sqrt{2}\\mathrm{i}$ is preferred)"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Remember that unlike (a)(i) and (a)(ii), fixing both $r = 4$ and $\\arg(z) = \\frac{\\pi}{4}$ specifies a unique complex number."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve defined by $r = 4$ on an Argand diagram, showing clearly the values of the intercepts with the real and imaginary axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph"
+          },
+          "steps": [
+            {
+              "label": "Identify the geometric locus",
+              "explanation": "The condition $r = |z| = 4$ describes all points in the complex plane at a constant distance of $4$ from the origin — a circle centred at $0$ with radius $4$.",
+              "math": "x^{2} + y^{2} = 16",
+              "markTag": "A1"
+            },
+            {
+              "label": "Plot the circle and label all four axis intercepts",
+              "explanation": "Using parts (a)(i) and (a)(ii), mark the intercepts at $4$ and $-4$ on the real axis ($\\operatorname{Re}$) and at $4\\mathrm{i}$ and $-4\\mathrm{i}$ (or $4$ and $-4$) on the imaginary axis ($\\operatorname{Im}$).",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-3-5-unit-circle-exact-values/q2-b-circle-r4-sol.svg",
+                  "alt": "Argand diagram showing the circle r = 4 centred at the origin with axis intercepts at 4, -4, 4i, and -4i.",
+                  "caption": "Answer key: Circle $r = 4$ on the Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 circle centred at the origin $(0, 0)$",
+            "A1 all four intercepts clearly labelled: $4, -4$ on the $\\mathrm{Re}$ axis and $4\\mathrm{i}, -4\\mathrm{i}$ (or $4, -4$) on the $\\mathrm{Im}$ axis"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Make sure both axes are labelled $\\mathrm{Re}$ and $\\mathrm{Im}$ and the sketch appears reasonably circular."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where $a = 0$ and $b = 4$ so that $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$.\n\nSuppose that $z$ is a complex number such that $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$.",
+          "prompt": "Write down the greatest possible value of $r$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Find the maximum of $\\sin\\theta$ on $[0, \\pi]$",
+              "explanation": "On the interval $0 \\le \\theta \\le \\pi$, $0 \\le \\sin\\theta \\le 1$, achieving its maximum value of $1$ at $\\theta = \\frac{\\pi}{2}$.",
+              "math": "r_{\\max} = 4(1) = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $r = 4$"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "For this value of $r$, find $z$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve for $\\theta$",
+              "explanation": "Set $4\\sin\\theta = 4$ and solve on the restricted domain $0 \\le \\theta \\le \\pi$.",
+              "math": "\\sin\\theta = 1 \\implies \\theta = \\frac{\\pi}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compute $z$ from $r$ and $\\theta$",
+              "explanation": "Substitute $r = 4$ and $\\theta = \\frac{\\pi}{2}$ into $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{2} + \\mathrm{i}\\sin\\frac{\\pi}{2}\\right) = 4(0 + \\mathrm{i}) = 4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $\\sin\\theta = 1 \\implies \\theta = \\frac{\\pi}{2}$",
+            "A1 $z = 4\\mathrm{i}$"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. The domain restriction $0 \\le \\theta \\le \\pi$ ensures $r \\ge 0$ and gives a unique angle $\\theta = \\frac{\\pi}{2}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the points on the curve defined by $r = 4\\sin\\theta$ lie on the curve $x^{2} + (y - 2)^{2} = 4$, where $x = \\operatorname{Re}(z)$ and $y = \\operatorname{Im}(z)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $x^{2} + y^{2}$ in terms of $r$",
+              "explanation": "Square and add the given identities, then apply the Pythagorean identity $\\cos^{2}\\theta + \\sin^{2}\\theta \\equiv 1$ (SL 3.6).",
+              "math": "x^{2} + y^{2} = r^{2}\\cos^{2}\\theta + r^{2}\\sin^{2}\\theta = r^{2}(\\cos^{2}\\theta + \\sin^{2}\\theta) = r^{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Multiply $r = 4\\sin\\theta$ by $r$",
+              "explanation": "Multiply both sides of the polar equation by $r$ so that $r\\sin\\theta$ can be replaced directly by $y$.",
+              "math": "r^{2} = 4r\\sin\\theta \\implies x^{2} + y^{2} = 4y",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rearrange and complete the square in $y$",
+              "explanation": "Move $4y$ to the left-hand side and add $2^{2} = 4$ to both sides to form a perfect square.",
+              "math": "x^{2} + y^{2} - 4y = 0 \\implies x^{2} + (y - 2)^{2} - 4 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude the required equation",
+              "explanation": "Add $4$ to both sides to obtain the standard circle equation.",
+              "math": "x^{2} + (y - 2)^{2} = 4 \\quad \\text{(shown)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 using $x^{2} + y^{2} = r^{2}$",
+            "M1 multiplying $r = 4\\sin\\theta$ by $r$ (or substituting $r = 4\\sin\\theta$ into $x = r\\cos\\theta, y = r\\sin\\theta$ and showing LHS $=$ RHS)",
+            "A1 $x^{2} + y^{2} - 4y = 0$ and completing the square",
+            "AG $x^{2} + (y - 2)^{2} = 4$"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Equivalently, you may substitute $x = 4\\sin\\theta\\cos\\theta$ and $y = 4\\sin^{2}\\theta$ directly into the LHS: $x^{2} + (y-2)^{2} = 16\\sin^{2}\\theta\\cos^{2}\\theta + 16\\sin^{4}\\theta - 16\\sin^{2}\\theta + 4 = 16\\sin^{2}\\theta(\\cos^{2}\\theta + \\sin^{2}\\theta - 1) + 4 = 4$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the curve $x^{2} + (y - 2)^{2} = 4$.",
+          "prompt": "Find an expression for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $x$ and $y$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate implicitly with respect to $x$",
+              "explanation": "Differentiate both sides of $x^{2} + (y - 2)^{2} = 4$ with respect to $x$, applying the chain rule (AHL 5.14) to $(y - 2)^{2}$.",
+              "math": "2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Isolate $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Subtract $2x$ from both sides and divide by $2(y - 2)$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2} = \\frac{x}{2 - y}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 implicit differentiation attempt with chain rule on $(y - 2)^{2}$",
+            "A1 $2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2}$ (or $\\frac{x}{2 - y}$)"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Remember that the derivative of the constant $4$ is $0$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Hence or otherwise, find",
+          "prompt": "Hence or otherwise, find the values of $x$ for which the gradient of the curve is undefined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "From part (e)(i), $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = -\\dfrac{x}{y - 2}$ is undefined when the denominator is zero (a vertical tangent).",
+              "math": "y - 2 = 0 \\implies y = 2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $y = 2$ into the curve equation and solve for $x$",
+              "explanation": "Substitute $y = 2$ into $x^{2} + (y - 2)^{2} = 4$ to find the corresponding $x$-coordinates.",
+              "math": "x^{2} + (2 - 2)^{2} = 4 \\implies x^{2} = 4 \\implies x = 2, \\; x = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) setting $y - 2 = 0 \\implies y = 2$ (or noting vertical tangents of circle centred at $(0, 2)$ with radius $2$)",
+            "A1 $x = -2, \\; x = 2$"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Geometrically, the circle has centre $(0, 2)$ and radius $2$, so its leftmost and rightmost points (where the tangent is vertical) are at $x = -2$ and $x = 2$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Sketch",
+          "prompt": "The curve defined by $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$, is a circle. Sketch this curve on an Argand diagram, showing clearly the values of any intercepts with the real and imaginary axes.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph"
+          },
+          "steps": [
+            {
+              "label": "Identify centre, radius, and axis intercepts",
+              "explanation": "From part (d), $x^{2} + (y - 2)^{2} = 4$ is a circle with centre $2\\mathrm{i}$ (i.e. $(0, 2)$) and radius $2$. It is tangent to the real axis at the origin $0$ and crosses the imaginary axis at $0$ and $4\\mathrm{i}$ (consistent with part (c)(ii)).",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-3-5-unit-circle-exact-values/q2-f-circle-4sintheta-sol.svg",
+                  "alt": "Argand diagram showing the circle r = 4 sin theta centred at 2i with radius 2, touching the real axis at 0 and crossing the imaginary axis at 4i.",
+                  "caption": "Answer key: Circle $r = 4\\sin\\theta$ ($0 \\le \\theta \\le \\pi$) on the Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 circle centred at $2\\mathrm{i}$ (on the positive $\\mathrm{Im}$ axis), tangent to the $\\mathrm{Re}$ axis at $0$, with intercepts clearly labelled at $0$ and $4\\mathrm{i}$ (or $4$)"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Finally, consider the case where $a = 4$ and $b = 4$.\n\nThe curve defined by $r = 4 + 4\\sin\\theta$, where $0 \\le \\theta \\le 2\\pi$, is shown on the following Argand diagram. The curve has a horizontal tangent at point $\\mathrm{A}$, point $\\mathrm{B}$ and point $\\mathrm{C}$. The real parts of the numbers represented by $\\mathrm{A}$, $\\mathrm{B}$ and $\\mathrm{C}$ are negative, positive and zero, respectively.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-5-unit-circle-exact-values/q2-g-cardioid.svg",
+              "alt": "Argand diagram showing the cardioid r = 4 + 4 sin theta with intercepts at -4, 4, 0, and 8, and horizontal tangent points A (negative real part), B (positive real part), and C at (0, 8).",
+              "caption": "The curve $r = 4 + 4\\sin\\theta$ for $0 \\le \\theta \\le 2\\pi$."
+            }
+          ],
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the gradient of the curve at the point $(r\\cos\\theta, r\\sin\\theta)$ is given by $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^{2}\\theta}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write parametric equations for $x$ and $y$ in terms of $\\theta$",
+              "explanation": "Substitute $r = 4 + 4\\sin\\theta$ into $x = r\\cos\\theta$ and $y = r\\sin\\theta$.",
+              "math": "x = 4\\cos\\theta + 4\\sin\\theta\\cos\\theta, \\qquad y = 4\\sin\\theta + 4\\sin^{2}\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate $y$ with respect to $\\theta$",
+              "explanation": "Use standard trigonometric derivatives and the chain rule on $\\sin^{2}\\theta$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta + 8\\sin\\theta\\cos\\theta = 4\\cos\\theta(1 + 2\\sin\\theta)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate $x$ with respect to $\\theta$ and express in terms of $\\sin\\theta$",
+              "explanation": "Apply the product rule to $4\\sin\\theta\\cos\\theta$, then replace $\\cos^{2}\\theta$ using $\\cos^{2}\\theta \\equiv 1 - \\sin^{2}\\theta$ (SL 3.6).",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = -4\\sin\\theta + 4\\left(\\cos^{2}\\theta - \\sin^{2}\\theta\\right) = -4\\sin\\theta + 4\\left(1 - 2\\sin^{2}\\theta\\right) = 4\\left(1 - \\sin\\theta - 2\\sin^{2}\\theta\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Form the chain rule ratio $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "From the IB Math AA HL Formula Booklet, apply the parametric chain rule $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$ and cancel the common factor of $4$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4\\cos\\theta(1 + 2\\sin\\theta)}{4(1 - \\sin\\theta - 2\\sin^{2}\\theta)} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^{2}\\theta} \\quad \\text{(shown)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 writing $x = 4\\cos\\theta + 4\\sin\\theta\\cos\\theta$ and $y = 4\\sin\\theta + 4\\sin^{2}\\theta$ (or using double-angle $\\sin 2\\theta$)",
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta + 8\\sin\\theta\\cos\\theta = 4\\cos\\theta(1 + 2\\sin\\theta)$",
+            "M1 product rule (or double-angle derivative) for $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta}$ and substituting $\\cos^{2}\\theta = 1 - \\sin^{2}\\theta$",
+            "A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = 4(1 - \\sin\\theta - 2\\sin^{2}\\theta)$",
+            "A1 applying $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$ and simplifying to the given expression (AG)"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Alternatively, write $4\\sin\\theta\\cos\\theta = 2\\sin 2\\theta$, differentiate to $4\\cos 2\\theta$, and apply the double-angle identity $\\cos 2\\theta = 1 - 2\\sin^{2}\\theta$ (SL 3.6)."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find the value of $\\theta$ which corresponds to the point $\\mathrm{A}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the numerator of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "At a horizontal tangent, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ (provided the denominator is non-zero). Use the result from part (g).",
+              "math": "\\cos\\theta(1 + 2\\sin\\theta) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find all candidate angles on $0 \\le \\theta \\le 2\\pi$",
+              "explanation": "Solve both factors using exact unit circle values (SL 3.5): $\\cos\\theta = 0$ gives $\\theta = \\frac{\\pi}{2}$ (point $\\mathrm{C}$ at $8\\mathrm{i}$) and $\\theta = \\frac{3\\pi}{2}$ (the cusp at the origin where the denominator is also $0$). Meanwhile, $1 + 2\\sin\\theta = 0 \\implies \\sin\\theta = -\\frac{1}{2}$ gives $\\theta = \\frac{7\\pi}{6}$ and $\\theta = \\frac{11\\pi}{6}$.",
+              "math": "\\sin\\theta = -\\frac{1}{2} \\implies \\theta = \\frac{7\\pi}{6} \\text{ or } \\theta = \\frac{11\\pi}{6}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Select the angle corresponding to point $\\mathrm{A}$",
+              "explanation": "Point $\\mathrm{A}$ has a negative real part ($x = r\\cos\\theta < 0$). At $\\theta = \\frac{7\\pi}{6}$ (third quadrant), $r = 4 + 4\\left(-\\frac{1}{2}\\right) = 2$ and $\\cos\\frac{7\\pi}{6} = -\\frac{\\sqrt{3}}{2} < 0$, giving $x = -\\sqrt{3} < 0$ and $y = -1$. (By contrast, $\\theta = \\frac{11\\pi}{6}$ gives $x = +\\sqrt{3} > 0$, which is point $\\mathrm{B}$.)",
+              "math": "\\theta = \\frac{7\\pi}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) setting $\\cos\\theta(1 + 2\\sin\\theta) = 0 \\implies \\sin\\theta = -\\frac{1}{2}$",
+            "A1 $\\theta = \\frac{7\\pi}{6}$"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026. Check that the denominator $1 - \\sin\\theta - 2\\sin^{2}\\theta = 1 - (-\\frac{1}{2}) - 2(\\frac{1}{4}) = 1 \\ne 0$ at $\\theta = \\frac{7\\pi}{6}$, confirming a genuine horizontal tangent."
+        }
+      ]
+    }
+  ]
+}
