@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 3.15",
+  "topicTitle": "Relative positions of lines",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — AHL 3.15",
+  "questions": [
+    {
+      "id": "math-t3-3.15-q1",
+      "label": "Perpendicular Intersecting Lines in 3D",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 1, TZ1, Q6 (no calculator)",
+      "subtopics": [
+        "vector equation of a line",
+        "direction vectors",
+        "perpendicular lines",
+        "scalar product",
+        "intersecting lines in 3D"
+      ],
+      "context": "The line $L_1$ has vector equation $\\mathbf{r} = 4\\mathbf{i} - \\mathbf{k} + \\lambda(a\\mathbf{j} + \\mathbf{k})$, where $a, \\lambda \\in \\mathbb{R}$.\n\nThe line $L_2$ has vector equation $\\mathbf{r} = \\mathbf{i} - b\\mathbf{k} + \\mu(\\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k})$, where $b, \\mu \\in \\mathbb{R}$.\n\nThe lines $L_1$ and $L_2$ are perpendicular and intersect at a unique point.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Identify the direction vectors of $L_1$ and $L_2$",
+              "explanation": "From the vector equation of a line $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$ (IB Math AA HL Formula Booklet, Topic 3), read off the coefficient vector of each parameter in component form.",
+              "math": "\\mathbf{d}_1 = a\\mathbf{j} + \\mathbf{k} = \\begin{pmatrix} 0 \\\\ a \\\\ 1 \\end{pmatrix}, \\quad \\mathbf{d}_2 = \\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the perpendicularity condition to find $a$",
+              "explanation": "Two lines are perpendicular when the scalar product of their direction vectors is zero. From the IB Math AA HL Formula Booklet (Topic 3), $\\mathbf{v} \\cdot \\mathbf{w} = v_1 w_1 + v_2 w_2 + v_3 w_3$.",
+              "math": "\\begin{pmatrix} 0 \\\\ a \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} = 0(1) + a(2) + 1(3) = 2a + 3 = 0 \\implies a = -\\frac{3}{2}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Set up the component equations for the intersection point",
+              "explanation": "At the unique point of intersection, the position vectors from $L_1$ and $L_2$ are equal for some values of $\\lambda$ and $\\mu$. Substitute $a = -\\frac{3}{2}$ and equate the $\\mathbf{i}$, $\\mathbf{j}$, and $\\mathbf{k}$ components.",
+              "math": "\\begin{cases} 4 = 1 + \\mu \\\\ -\\frac{3}{2}\\lambda = 2\\mu \\\\ -1 + \\lambda = -b + 3\\mu \\end{cases}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve the simultaneous equations for $\\mu$, $\\lambda$, and $b$",
+              "explanation": "Solve the first equation for $\\mu$, substitute into the second equation to obtain $\\lambda$, and finally substitute both into the third equation to find $b$.",
+              "math": "\\mu = 3, \\quad -\\frac{3}{2}\\lambda = 6 \\implies \\lambda = -4, \\quad -1 + (-4) = -b + 3(3) \\implies -5 = -b + 9 \\implies b = 14",
+              "markTag": "(M1) A1"
+            }
+          ],
+          "markscheme": [
+            "Direction vectors are $a\\mathbf{j} + \\mathbf{k} = \\begin{pmatrix} 0 \\\\ a \\\\ 1 \\end{pmatrix}$ and $\\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}$ **(A1)**",
+            "Recognition that the scalar product of the direction vectors is $0$ **(M1)**",
+            "$\\begin{pmatrix} 0 \\\\ a \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} = 2a + 3 = 0 \\implies a = -\\frac{3}{2}$ **A1**",
+            "At point of intersection: $4 = 1 + \\mu$, $-\\frac{3}{2}\\lambda = 2\\mu$, and $-1 + \\lambda = -b + 3\\mu$ **(A1)**",
+            "Attempt to solve 3 equations in $\\mu$, $\\lambda$, and $b$ **(M1)**",
+            "$\\mu = 3$, $\\lambda = -4$, and $b = 14$ **A1**"
+          ],
+          "examinerNotes": "Always check that a missing unit vector component ($\\mathbf{i}$ in $\\mathbf{d}_1$, or $\\mathbf{j}$ in both position vectors) becomes $0$ when converting to column vector form. You can verify the intersection point is $(4, 6, -5)$ on both lines."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q2",
+      "label": "Cartesian-to-Vector Conversion and Line Intersection",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 1, TZ2, Q2 (no calculator)",
+      "subtopics": [
+        "Cartesian equation of a line",
+        "vector equation of a line",
+        "parametric form",
+        "intersecting lines in 3D"
+      ],
+      "context": "The line $L_1$ is defined by the Cartesian equation $\\dfrac{x - 1}{2} = \\dfrac{y + 2}{3} = z$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector equation of $L_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Introduce a parameter $\\lambda$ for the Cartesian equation",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the Cartesian form $\\frac{x - x_0}{l} = \\frac{y - y_0}{m} = \\frac{z - z_0}{n}$ corresponds to the vector equation $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$, where $\\mathbf{a} = \\begin{pmatrix} x_0 \\\\ y_0 \\\\ z_0 \\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix} l \\\\ m \\\\ n \\end{pmatrix}$. Set each ratio equal to $\\lambda$ and solve for $x$, $y$, and $z$.",
+              "math": "\\frac{x - 1}{2} = \\frac{y + 2}{3} = \\frac{z - 0}{1} = \\lambda \\implies x = 1 + 2\\lambda, \\quad y = -2 + 3\\lambda, \\quad z = 0 + \\lambda",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the vector equation of $L_1$",
+              "explanation": "Collect the constant terms into the position vector and the coefficients of $\\lambda$ into the direction vector. Be sure to include $\\mathbf{r} =$ (or $\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} =$).",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 1 \\\\ -2 \\\\ 0 \\end{pmatrix} + \\lambda\\begin{pmatrix} 2 \\\\ 3 \\\\ 1 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to set equal to a parameter ($\\frac{x-1}{2} = \\frac{y+2}{3} = z = \\lambda \\implies x = 2\\lambda + 1, y = 3\\lambda - 2, z = \\lambda$) **OR** to rewrite as $\\frac{x-1}{2} = \\frac{y-(-2)}{3} = \\frac{z-0}{1}$ **(M1)**",
+            "$\\mathbf{r} = \\begin{pmatrix} 1 \\\\ -2 \\\\ 0 \\end{pmatrix} + \\lambda\\begin{pmatrix} 2 \\\\ 3 \\\\ 1 \\end{pmatrix}$ **OR** $\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ -2 \\\\ 0 \\end{pmatrix} + \\lambda\\begin{pmatrix} 2 \\\\ 3 \\\\ 1 \\end{pmatrix}$ (or equivalent) **A1**"
+          ],
+          "examinerNotes": "Do not omit $\\mathbf{r} =$ or $\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} =$; an expression alone is not an equation and loses the final A1 mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "A second line $L_2$ is defined by the vector equation $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ 4 \\\\ -8 \\end{pmatrix} + t\\begin{pmatrix} 1 \\\\ 0 \\\\ 2 \\end{pmatrix}$, where $t \\in \\mathbb{R}$.",
+          "prompt": "Find the coordinates of the point where $L_1$ and $L_2$ intersect.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate the corresponding components of $L_1$ and $L_2$",
+              "explanation": "Set the vector equations equal using distinct parameters ($\\lambda$ for $L_1$ and $t$ for $L_2$) and write the three component equations.",
+              "math": "\\begin{cases} 1 + 2\\lambda = t \\\\ -2 + 3\\lambda = 4 \\\\ \\lambda = -8 + 2t \\end{cases}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the parameters $\\lambda$ and $t$",
+              "explanation": "The $y$-component equation directly determines $\\lambda$. Substitute $\\lambda$ into the $x$-component equation to find $t$, and check consistency with the $z$-component equation.",
+              "math": "-2 + 3\\lambda = 4 \\implies \\lambda = 2 \\implies t = 1 + 2(2) = 5 \\quad (\\text{check } z: -8 + 2(5) = 2 = \\lambda)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute back to find the intersection coordinates",
+              "explanation": "Substitute $\\lambda = 2$ into $L_1$ (or $t = 5$ into $L_2$) and write the final answer as coordinates.",
+              "math": "\\begin{pmatrix} 1 \\\\ -2 \\\\ 0 \\end{pmatrix} + 2\\begin{pmatrix} 2 \\\\ 3 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} \\implies (5, 4, 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to equate at least one component: $1 + 2\\lambda = t$ **OR** $-2 + 3\\lambda = 4$ **OR** $\\lambda = -8 + 2t$ **(M1)**",
+            "$\\lambda = 2$ **OR** $t = 5$ **(A1)**",
+            "Intersection point $= (5, 4, 2)$ (condone vector form) **A1**"
+          ],
+          "examinerNotes": "Always check the third component equation to confirm the lines genuinely intersect (and are not skew), even when the question states that they intersect."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q3",
+      "label": "Skew Lines, Closest Point, and Plane Equation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "November 2025, Paper 1, TZ3, Q10 (no calculator)",
+      "subtopics": [
+        "vector equation of a line",
+        "skew lines",
+        "scalar product",
+        "closest point on a line",
+        "cross product",
+        "Cartesian equation of a plane"
+      ],
+      "context": "The point $P(-1, 1, -13)$ lies on the line $L_1$. The line $L_1$ has a direction vector $\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a vector equation for $L_1$ in the form $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Combine the position vector of $P$ and the direction vector",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the vector equation of a line through point $P$ with position vector $\\mathbf{a}$ and direction vector $\\mathbf{b}$ is $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$.",
+              "math": "L_1 : \\mathbf{r} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} + \\lambda\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$L_1 : \\mathbf{r} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} + \\lambda\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}$ **A1** *(Note: $\\mathbf{r} =$ must be seen.)*"
+          ],
+          "examinerNotes": "Always write the full equation including $\\mathbf{r} =$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector equation for line $L_2$ in the form $\\mathbf{s} = \\mathbf{c} + \\mu\\mathbf{d}$, given that $L_2$ passes through the points $A(2, -4, 2)$ and $B(7, -6, 1)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the direction vector $\\overrightarrow{AB}$",
+              "explanation": "The direction vector of the line passing through $A$ and $B$ is $\\mathbf{d} = \\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$.",
+              "math": "\\mathbf{d} = \\begin{pmatrix} 7 \\\\ -6 \\\\ 1 \\end{pmatrix} - \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the vector equation of $L_2$",
+              "explanation": "Use either $\\overrightarrow{OA}$ or $\\overrightarrow{OB}$ as the position vector $\\mathbf{c}$ along with direction vector $\\mathbf{d}$.",
+              "math": "L_2 : \\mathbf{s} = \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} + \\mu\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$L_2 : \\mathbf{s} = \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} + \\mu\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}$ **OR** $\\mathbf{s} = \\begin{pmatrix} 7 \\\\ -6 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}$ (or equivalent) **A1A1** *(Note: $\\mathbf{s} =$ must be seen, though allow $\\mathbf{r} =$ and do not penalise if the same omission occurred in part (a).)*"
+          ],
+          "examinerNotes": "Using $A(2, -4, 2)$ as $\\mathbf{c}$ makes parts (d) and (e) align directly with the markscheme's expression for $\\overrightarrow{PN} \\cdot \\overrightarrow{AB}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $L_1$ and $L_2$ are skew.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Show the direction vectors are not parallel",
+              "explanation": "Two lines are skew if and only if they are **not parallel** and **do not intersect**. Check whether one direction vector is a scalar multiple of the other: comparing the $x$-components gives $k = \\frac{5}{7}$, while the $y$-components give $k = -2$.",
+              "math": "\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} \\neq k\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix} \\quad \\text{so } L_1 \\text{ and } L_2 \\text{ are not parallel}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Equate the three components of $L_1$ and $L_2$",
+              "explanation": "Assume for contradiction that the lines intersect, so $\\mathbf{r} = \\mathbf{s}$ for some $\\lambda, \\mu \\in \\mathbb{R}$.",
+              "math": "\\begin{cases} -1 + 7\\lambda = 2 + 5\\mu &\\implies 7\\lambda - 5\\mu = 3 \\\\ 1 + \\lambda = -4 - 2\\mu &\\implies \\lambda + 2\\mu = -5 \\\\ -13 + 2\\lambda = 2 - \\mu &\\implies 2\\lambda + \\mu = 15 \\end{cases}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve two of the equations simultaneously",
+              "explanation": "Using the first and second equations, substitute $\\lambda = -5 - 2\\mu$ into $7\\lambda - 5\\mu = 3$.",
+              "math": "7(-5 - 2\\mu) - 5\\mu = 3 \\implies -35 - 19\\mu = 3 \\implies \\mu = -2, \\quad \\lambda = -5 - 2(-2) = -1",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Check the remaining component and conclude",
+              "explanation": "Substitute $\\lambda = -1$ and $\\mu = -2$ into the third ($z$-component) equation.",
+              "math": "\\text{LHS} = -13 + 2(-1) = -15, \\quad \\text{RHS} = 2 - (-2) = 4 \\implies -15 \\neq 4",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Since the system is inconsistent, the lines do not intersect. Combined with the fact that they are not parallel, the lines must be skew.",
+              "math": "L_1 \\text{ and } L_2 \\text{ are not parallel and do not intersect, so they are skew.}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} \\neq k\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}$ so $L_1, L_2$ are not parallel (may be seen anywhere; cross product also accepted) **R1**",
+            "Equating any two components from each line: $7\\lambda - 5\\mu = 3$, $\\lambda + 2\\mu = -5$, $2\\lambda + \\mu = 15$ **M1**",
+            "Solve simultaneously (any pair of equations) **M1**",
+            "$\\lambda = -1, \\mu = -2$ (1st/2nd) **OR** $\\lambda = \\frac{78}{17}, \\mu = \\frac{99}{17}$ (1st/3rd) **OR** $\\lambda = \\frac{35}{3}, \\mu = -\\frac{25}{3}$ (2nd/3rd) **A1**",
+            "Check remaining component, e.g. $-13 + 2(-1) \\neq 2 - (-2)$ ($-15 \\neq 4$) **R1**",
+            "Hence lines are not parallel and do not intersect, so are skew. **AG**"
+          ],
+          "examinerNotes": "Never forget the non-parallel check (R1)! Proving two lines do not intersect only rules out intersection; without proving they are not parallel, they could still be parallel and distinct rather than skew."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The point $N$ lies on $L_2$.",
+          "prompt": "Find $\\overrightarrow{PN} \\cdot \\overrightarrow{AB}$ in terms of $\\mu$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $\\overrightarrow{PN}$ in terms of $\\mu$",
+              "explanation": "Since $N$ lies on $L_2$, its position vector is $\\overrightarrow{ON} = \\begin{pmatrix} 2 + 5\\mu \\\\ -4 - 2\\mu \\\\ 2 - \\mu \\end{pmatrix}$. Compute $\\overrightarrow{PN} = \\overrightarrow{ON} - \\overrightarrow{OP}$.",
+              "math": "\\overrightarrow{PN} = \\begin{pmatrix} 2 + 5\\mu \\\\ -4 - 2\\mu \\\\ 2 - \\mu \\end{pmatrix} - \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} = \\begin{pmatrix} 3 + 5\\mu \\\\ -5 - 2\\mu \\\\ 15 - \\mu \\end{pmatrix}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Compute the scalar product $\\overrightarrow{PN} \\cdot \\overrightarrow{AB}$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\mathbf{v} \\cdot \\mathbf{w} = v_1 w_1 + v_2 w_2 + v_3 w_3$. Use $\\overrightarrow{AB} = \\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}$ from part (b).",
+              "math": "\\overrightarrow{PN} \\cdot \\overrightarrow{AB} = \\begin{pmatrix} 3 + 5\\mu \\\\ -5 - 2\\mu \\\\ 15 - \\mu \\end{pmatrix} \\cdot \\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} = 5(3 + 5\\mu) - 2(-5 - 2\\mu) - 1(15 - \\mu)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and simplify",
+              "explanation": "Collect the constant terms and the $\\mu$ terms carefully.",
+              "math": "= (15 + 10 - 15) + (25 + 4 + 1)\\mu = 10 + 30\\mu",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to calculate $\\overrightarrow{PN} = \\overrightarrow{ON} - \\overrightarrow{OP}$ **(M1)**",
+            "$\\overrightarrow{PN} = \\begin{pmatrix} 3 + 5\\mu \\\\ -5 - 2\\mu \\\\ 15 - \\mu \\end{pmatrix}$ **A1**",
+            "Attempt to calculate $\\overrightarrow{PN} \\cdot \\overrightarrow{AB} = \\begin{pmatrix} 3 + 5\\mu \\\\ -5 - 2\\mu \\\\ 15 - \\mu \\end{pmatrix} \\cdot \\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}$ **(M1)**",
+            "$10 + 30\\mu$ **A1**"
+          ],
+          "examinerNotes": "Watch the subtraction signs carefully when computing $\\overrightarrow{ON} - \\overrightarrow{OP}$, especially $2 - (-13) = 15$ and $-4 - 1 = -5$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Given that $N$ is the point on $L_2$ that lies closest to $P$, find the coordinates of $N$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set $\\overrightarrow{PN} \\cdot \\overrightarrow{AB} = 0$ and solve for $\\mu$",
+              "explanation": "The point $N$ on $L_2$ closest to $P$ satisfies $\\overrightarrow{PN} \\perp \\overrightarrow{AB}$, so their scalar product must be zero.",
+              "math": "10 + 30\\mu = 0 \\implies \\mu = -\\frac{1}{3}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Substitute $\\mu = -\\frac{1}{3}$ into $L_2$ to find $N$",
+              "explanation": "Evaluate the position vector $\\overrightarrow{ON}$ and write the answer as exact coordinates.",
+              "math": "\\overrightarrow{ON} = \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} - \\frac{1}{3}\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} \\frac{1}{3} \\\\ -\\frac{10}{3} \\\\ \\frac{7}{3} \\end{pmatrix} \\implies N\\left(\\frac{1}{3}, -\\frac{10}{3}, \\frac{7}{3}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Setting and solving $10 + 30\\mu = 0$ **(M1)**",
+            "$\\mu = -\\frac{1}{3}$ **A1**",
+            "$N\\left(\\frac{1}{3}, -\\frac{10}{3}, \\frac{7}{3}\\right)$ **A1**"
+          ],
+          "examinerNotes": "Leave the coordinates as exact fractions since this is Paper 1 (no calculator)."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "Point $O$ denotes the origin $(0, 0, 0)$.",
+          "prompt": "Find the equation of the plane containing points $O$, $P$ and $N$, giving your answer in the form $\\alpha x + \\beta y + \\gamma z = \\delta$, where $\\alpha, \\beta, \\gamma, \\delta \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose two non-parallel vectors parallel to the plane",
+              "explanation": "Since $O(0,0,0)$ lies in the plane, $\\overrightarrow{OP}$ and $\\overrightarrow{ON}$ lie in the plane. Any non-zero scalar multiple of these vectors is also parallel to the plane, so scaling $\\overrightarrow{ON}$ by $3$ eliminates fractions.",
+              "math": "\\mathbf{u} = \\overrightarrow{OP} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix}, \\quad \\mathbf{v} = 3\\overrightarrow{ON} = \\begin{pmatrix} 1 \\\\ -10 \\\\ 7 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find a normal vector using the cross product",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\mathbf{u} \\times \\mathbf{v} = \\begin{pmatrix} u_2 v_3 - u_3 v_2 \\\\ u_3 v_1 - u_1 v_3 \\\\ u_1 v_2 - u_2 v_1 \\end{pmatrix}$ is perpendicular to both $\\mathbf{u}$ and $\\mathbf{v}$, and hence normal to the plane.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -10 \\\\ 7 \\end{pmatrix} = \\begin{pmatrix} (1)(7) - (-13)(-10) \\\\ (-13)(1) - (-1)(7) \\\\ (-1)(-10) - (1)(1) \\end{pmatrix} = \\begin{pmatrix} -123 \\\\ -6 \\\\ 9 \\end{pmatrix}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Write the Cartesian equation of the plane",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the equation of a plane is $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$. Since $O(0,0,0)$ lies on the plane, $\\delta = \\mathbf{0} \\cdot \\mathbf{n} = 0$. Dividing by $-3$ gives the simplified integer form $41x + 2y - 3z = 0$ (both $-123x - 6y + 9z = 0$ and $41x + 2y - 3z = 0$ are valid).",
+              "math": "-123x - 6y + 9z = 0 \\quad \\text{(or equivalently } 41x + 2y - 3z = 0\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Considers the vectors $k\\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix}$ and $s\\begin{pmatrix} 1 \\\\ -10 \\\\ 7 \\end{pmatrix}$ or equivalent **(A1)**",
+            "Attempt to find cross product in either order **(M1)**",
+            "$\\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -10 \\\\ 7 \\end{pmatrix} = \\begin{pmatrix} -123 \\\\ -6 \\\\ 9 \\end{pmatrix}$ **A1**",
+            "Equation of plane is $-123x - 6y + 9z = 0$ (or equivalent, e.g. $41x + 2y - 3z = 0$) **A1**"
+          ],
+          "examinerNotes": "Quick check: substitute $P(-1, 1, -13)$ into $41x + 2y - 3z$: $41(-1) + 2(1) - 3(-13) = -41 + 2 + 39 = 0$; substitute $3N(1, -10, 7)$: $41(1) + 2(-10) - 3(7) = 41 - 20 - 21 = 0$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q4",
+      "label": "Intersecting Lines, Plane, Triangle Area, and Pyramid Volume",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "November 2025, Paper 2, TZ1, Q12 (calculator allowed)",
+      "subtopics": [
+        "intersecting lines in 3D",
+        "Cartesian and vector equations of a line",
+        "vector and Cartesian equations of a plane",
+        "cross product",
+        "area of a triangle",
+        "normal line to a plane",
+        "volume of a pyramid"
+      ],
+      "context": "The equations of two lines, $L_1$ and $L_2$, are given by:\n\n$$L_1 : \\mathbf{r}_1 = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} + s\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} \\quad \\text{where } s \\in \\mathbb{R}$$\n\n$$L_2 : \\frac{x + 1}{2} = y - 7 = \\frac{z + 5}{3}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the position vector of the point of intersection of $L_1$ and $L_2$ is $\\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Convert $L_2$ to parametric form and equate components",
+              "explanation": "Set the Cartesian equation of $L_2$ equal to a parameter $t$: $x = -1 + 2t$, $y = 7 + t$, $z = -5 + 3t$. Equate the three components with $L_1$.",
+              "math": "\\begin{cases} 5 + s = -1 + 2t \\\\ 4 - s = 7 + t \\\\ 2 + s = -5 + 3t \\end{cases}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $s$ and $t$",
+              "explanation": "Add the first two equations to eliminate $s$ and find $t$, then substitute back to find $s$.",
+              "math": "9 = 6 + 3t \\implies t = 1, \\quad s = 4 - (7 + 1) = -4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into both lines to verify the intersection",
+              "explanation": "Substitute $s = -4$ into $L_1$ (and check $t = 1$ in $L_2$) to confirm all three components match.",
+              "math": "\\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} - 4\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} \\quad \\text{and} \\quad \\begin{pmatrix} -1 \\\\ 7 \\\\ -5 \\end{pmatrix} + 1\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to set up a system of equations with at least one correct equation: $5 + s = -1 + 2t$, $4 - s = 7 + t$, $2 + s = -5 + 3t$ **M1**",
+            "$t = 1$ **OR** $s = -4$ **A1**",
+            "$\\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} - 4\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix}$ **OR** $\\begin{pmatrix} -1 \\\\ 7 \\\\ -5 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$ **A1**",
+            "Point of intersection $\\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}$ **AG**"
+          ],
+          "examinerNotes": "On a 'Show that' question, never start by substituting $(1, 8, -2)$ directly unless you verify consistency across both lines and all three coordinates—solving the system of equations explicitly is the safest route."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "context": "The plane $\\Pi$ contains the lines $L_1$ and $L_2$.",
+          "prompt": "Write down the equation of $\\Pi$, giving your answer in the form $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b} + \\mu\\mathbf{c}$ where $\\lambda, \\mu \\in \\mathbb{R}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use a point on $\\Pi$ and the direction vectors of $L_1$ and $L_2$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the vector equation of a plane is $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b} + \\mu\\mathbf{c}$. Here $\\mathbf{a}$ can be any point on $L_1$ or $L_2$, and $\\mathbf{b}, \\mathbf{c}$ are the two non-parallel direction vectors.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathbf{r} = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$ **OR** $\\mathbf{r} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$ **OR** $\\mathbf{r} = \\begin{pmatrix} -1 \\\\ 7 \\\\ -5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$ **A1** *(Note: $\\mathbf{r} =$ must be seen.)*"
+          ],
+          "examinerNotes": "Make sure to include $\\mathbf{r} =$ and use the parameters $\\lambda$ and $\\mu$ as requested."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Given that $\\mathbf{b} \\times \\mathbf{c} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$, show that the Cartesian equation of $\\Pi$ is $4x + y - 3z = 18$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the normal vector $\\mathbf{n} = \\mathbf{b} \\times \\mathbf{c}$ in $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$",
+              "explanation": "Since $\\mathbf{b}$ and $\\mathbf{c}$ lie in the plane, $\\mathbf{n} = \\mathbf{b} \\times \\mathbf{c}$ is normal to $\\Pi$. From the IB Math AA HL Formula Booklet (Topic 3), $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$.",
+              "math": "\\mathbf{r} \\cdot \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} \\cdot \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix} = -20 - 4 + 6 = -18",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand and multiply through by $-1$",
+              "explanation": "Write out the dot product on the left-hand side and negate both sides to obtain the given equation.",
+              "math": "-4x - y + 3z = -18 \\implies 4x + y - 3z = 18",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**Method 1:** Attempt to write equation of plane in the form $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$: $\\mathbf{r} \\cdot \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} \\cdot \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix} (= -18)$ **M1**, $-4x - y + 3z = -18$ **A1**, $4x + y - 3z = 18$ **AG** *(Accept using $(1,8,-2)$ or $(-1,7,-5)$ or any other point on $L_1, L_2$.)*",
+            "**Method 2:** Recognizing $\\mathbf{b} \\times \\mathbf{c}$ is normal to the plane: $-4x - y + 3z = k$ **M1**, substituting a point to get $k = -18$ (or $4x + y - 3z = k \\implies k = 18$) **A1**, $4x + y - 3z = 18$ **AG**"
+          ],
+          "examinerNotes": "Always display the intermediate line $-4x - y + 3z = -18$ before simplifying to $4x + y - 3z = 18$ so the final step is completely transparent."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "The plane intersects the coordinate axes at $P(4.5, 0, 0)$, $Q(0, q, 0)$, and $R(0, 0, r)$.",
+          "prompt": "Write down the value of $q$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $Q(0, q, 0)$ into the plane equation",
+              "explanation": "Set $x = 0$ and $z = 0$ in $4x + y - 3z = 18$.",
+              "math": "4(0) + q - 3(0) = 18 \\implies q = 18",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$q = 18$ **A1**"
+          ],
+          "examinerNotes": "Because $Q$ lies on the $y$-axis, its $x$- and $z$-coordinates are both zero."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $r$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $R(0, 0, r)$ into the plane equation",
+              "explanation": "Set $x = 0$ and $y = 0$ in $4x + y - 3z = 18$.",
+              "math": "4(0) + 0 - 3r = 18 \\implies r = -6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$r = -6$ **A1**"
+          ],
+          "examinerNotes": "Do not miss the negative sign when dividing $18$ by $-3$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Use a vector method to find the area of the triangle $PQR$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find two adjacent edge vectors $\\overrightarrow{PQ}$ and $\\overrightarrow{PR}$",
+              "explanation": "Using $P(4.5, 0, 0)$, $Q(0, 18, 0)$, and $R(0, 0, -6)$, compute the vectors from $P$ to $Q$ and $P$ to $R$.",
+              "math": "\\overrightarrow{PQ} = \\begin{pmatrix} -4.5 \\\\ 18 \\\\ 0 \\end{pmatrix}, \\quad \\overrightarrow{PR} = \\begin{pmatrix} -4.5 \\\\ 0 \\\\ -6 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the cross product $\\overrightarrow{PQ} \\times \\overrightarrow{PR}$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\mathbf{v} \\times \\mathbf{w} = \\begin{pmatrix} v_2 w_3 - v_3 w_2 \\\\ v_3 w_1 - v_1 w_3 \\\\ v_1 w_2 - v_2 w_1 \\end{pmatrix}$.",
+              "math": "\\overrightarrow{PQ} \\times \\overrightarrow{PR} = \\begin{pmatrix} (18)(-6) - (0)(0) \\\\ (0)(-4.5) - (-4.5)(-6) \\\\ (-4.5)(0) - (18)(-4.5) \\end{pmatrix} = \\begin{pmatrix} -108 \\\\ -27 \\\\ 81 \\end{pmatrix}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Compute the area using $\\frac{1}{2}|\\overrightarrow{PQ} \\times \\overrightarrow{PR}|$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the area of a triangle with adjacent edge vectors $\\mathbf{v}$ and $\\mathbf{w}$ is $\\frac{1}{2}|\\mathbf{v} \\times \\mathbf{w}|$.",
+              "math": "|\\overrightarrow{PQ} \\times \\overrightarrow{PR}| = \\sqrt{(-108)^2 + (-27)^2 + 81^2} = \\sqrt{18954} = 27\\sqrt{26} \\approx 137.673",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Divide by $2$ to obtain the triangle area",
+              "explanation": "Give the exact value or round to 3 significant figures.",
+              "math": "\\text{Area} = \\frac{1}{2}\\sqrt{18954} = \\frac{27\\sqrt{26}}{2} \\approx 68.8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{PQ} = \\begin{pmatrix} -4.5 \\\\ 18 \\\\ 0 \\end{pmatrix}$ **OR** $\\overrightarrow{PR} = \\begin{pmatrix} -4.5 \\\\ 0 \\\\ -6 \\end{pmatrix}$ seen anywhere **(A1)**",
+            "Attempt to find a vector product $\\overrightarrow{PQ} \\times \\overrightarrow{PR}$ **(M1)**",
+            "$\\overrightarrow{PQ} \\times \\overrightarrow{PR} = \\begin{pmatrix} -108 \\\\ -27 \\\\ 81 \\end{pmatrix}$ **A1**",
+            "Attempt to find magnitude: $\\sqrt{(-108)^2 + (-27)^2 + 81^2} = \\sqrt{18954} \\approx 137.673$ **(M1)**",
+            "$\\text{Area} = 68.8$ $\\left(= \\frac{1}{2}\\sqrt{18954} = \\frac{27\\sqrt{26}}{2}\\right)$ **A1**"
+          ],
+          "examinerNotes": "Notice that $\\begin{pmatrix} -108 \\\\ -27 \\\\ 81 \\end{pmatrix} = 27\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$, a scalar multiple of the plane's normal vector—a great built-in sanity check on your cross product!"
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Write down",
+          "context": "Another line, $L_3$, is normal to $\\Pi$ and passes through the point of intersection of $L_1$ and $L_2$.",
+          "prompt": "Write down an equation for $L_3$ in the form $\\mathbf{r}_3 = \\mathbf{m} + \\gamma\\mathbf{n}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify a point on $L_3$ and its direction vector",
+              "explanation": "From part (a), $L_3$ passes through the intersection point of $L_1$ and $L_2$, so $\\mathbf{m} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}$. Since $L_3$ is normal to $\\Pi$, its direction vector is the normal vector $\\mathbf{n} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$ (or any non-zero scalar multiple such as $\\begin{pmatrix} 4 \\\\ 1 \\\\ -3 \\end{pmatrix}$).",
+              "math": "\\mathbf{m} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}, \\quad \\mathbf{n} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Write the vector equation of $L_3$",
+              "explanation": "Substitute $\\mathbf{m}$ and $\\mathbf{n}$ into $\\mathbf{r}_3 = \\mathbf{m} + \\gamma\\mathbf{n}$, making sure to include $\\mathbf{r}_3 =$.",
+              "math": "\\mathbf{r}_3 = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} + \\gamma\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathbf{r}_3 = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} + \\gamma\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$ **A2** *(Accept any multiple of the direction vector; award A1A0 if $\\mathbf{r}_3 =$ is omitted; accept $\\mathbf{r} =$.)*"
+          ],
+          "examinerNotes": "Always write $\\mathbf{r}_3 =$ explicitly; leaving it off drops one mark."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Given that the point $S(-11, 5, 7)$ lies on the line $L_3$, find $\\gamma$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $\\mathbf{r}_3$ equal to the position vector of $S$",
+              "explanation": "Substitute $S(-11, 5, 7)$ into $\\mathbf{r}_3 = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} + \\gamma\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$ and equate components.",
+              "math": "\\begin{cases} -11 = 1 - 4\\gamma \\\\ 5 = 8 - \\gamma \\\\ 7 = -2 + 3\\gamma \\end{cases}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\gamma$",
+              "explanation": "Each component equation gives the same value of $\\gamma$.",
+              "math": "\\gamma = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to set their $\\mathbf{r}_3$ equal to $\\begin{pmatrix} -11 \\\\ 5 \\\\ 7 \\end{pmatrix}$: $-11 = 1 - 4\\gamma$, $5 = 8 - \\gamma$, $7 = -2 + 3\\gamma$ **(M1)**",
+            "$\\gamma = 3$ **A1** *(Accept the corresponding value for their chosen direction vector, e.g. $\\gamma = -3$ for $\\begin{pmatrix} 4 \\\\ 1 \\\\ -3 \\end{pmatrix}$.)*"
+          ],
+          "examinerNotes": "Check all three components with $\\gamma = 3$: $1 - 12 = -11$, $8 - 3 = 5$, $-2 + 9 = 7$."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find the volume of pyramid $PQRS$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the perpendicular height of the pyramid",
+              "explanation": "Because $L_3$ is normal to $\\Pi$ and passes through both $M(1, 8, -2) \\in \\Pi$ and the apex $S(-11, 5, 7)$, the perpendicular height $h$ of pyramid $PQRS$ above base $\\triangle PQR$ is the distance $MS = |\\overrightarrow{MS}| = |3\\mathbf{n}|$.",
+              "math": "\\overrightarrow{MS} = \\begin{pmatrix} -11 \\\\ 5 \\\\ 7 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -12 \\\\ -3 \\\\ 9 \\end{pmatrix} \\implies h = \\sqrt{(-12)^2 + (-3)^2 + 9^2} = \\sqrt{234} = 3\\sqrt{26} \\approx 15.297",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Apply the volume of a pyramid formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the volume of a right pyramid is $V = \\frac{1}{3}Ah$, where $A$ is the area of base $\\triangle PQR$ from part (d).",
+              "math": "V = \\frac{1}{3} \\times \\left(\\frac{1}{2}\\sqrt{18954}\\right) \\times \\sqrt{234} = \\frac{1}{3} \\times \\frac{27\\sqrt{26}}{2} \\times 3\\sqrt{26} = \\frac{27 \\times 26}{2} = 351",
+              "markTag": "(M1) A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to subtract appropriate vectors (in any order) **OR** consider $3\\mathbf{n}$: $\\begin{pmatrix} -11 \\\\ 5 \\\\ 7 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -12 \\\\ -3 \\\\ 9 \\end{pmatrix}$ **(M1)**",
+            "Height $= \\sqrt{(-12)^2 + (-3)^2 + 9^2} = \\sqrt{234} = 3\\sqrt{26} \\approx 15.2970\\dots$ **A1**",
+            "Attempt to substitute values into $V = \\frac{1}{3}Ah$: $\\frac{1}{3} \\times \\frac{1}{2}\\sqrt{18954} \\times \\sqrt{234}$ **(M1)**",
+            "$V = 351$ (exact) (cubic units) **A1**"
+          ],
+          "examinerNotes": "Keeping exact surd forms ($\\frac{27\\sqrt{26}}{2}$ and $3\\sqrt{26}$) lets $\\sqrt{26} \\cdot \\sqrt{26} = 26$ cancel cleanly to give the exact integer volume $351$ without rounding error."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 3.16",
+  "topicTitle": "Vector product",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — AHL 3.16",
+  "questions": [
+    {
+      "id": "math-t3-3.16-q1",
+      "label": "May 2025 · P1 TZ1 · Q11",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ1, Question 11 (No calculator)",
+      "subtopics": [
+        "Vector product",
+        "Cartesian equation of a plane",
+        "Angle between two planes",
+        "Scalar product",
+        "Compound angle identities",
+        "Sine rule"
+      ],
+      "context": "The plane $\\Pi_1$ has equation $x + 2y + z = 0$ and the plane $\\Pi_2$ has equation $x - y - 2z = 0$.",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 6,
+          "context": "The acute angle between the planes $\\Pi_1$ and $\\Pi_2$ is $\\theta$.",
+          "prompt": "Show that $\\theta = 60^\\circ$.",
+          "steps": [
+            {
+              "label": "Identify normal vectors of both planes",
+              "explanation": "From the Cartesian equation of a plane $\\mathbf{r} \\cdot \\mathbf{n} = d$ (IB Math AA HL Formula Booklet, AHL 3.17), the normal vector $\\mathbf{n}$ consists of the coefficients of $x$, $y$, and $z$.",
+              "math": "\\mathbf{n}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}, \\quad \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the scalar product angle formula",
+              "explanation": "The angle between two planes equals the acute angle between their normal vectors. From the Formula Booklet (AHL 3.13), $\\mathbf{n}_1 \\cdot \\mathbf{n}_2 = |\\mathbf{n}_1||\\mathbf{n}_2|\\cos\\phi$.",
+              "math": "\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\left|\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}\\right| \\left|\\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}\\right| \\cos\\phi",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the scalar product and magnitudes",
+              "explanation": "Compute the dot product $\\mathbf{n}_1 \\cdot \\mathbf{n}_2$ and the magnitudes $|\\mathbf{n}_1|$ and $|\\mathbf{n}_2|$.",
+              "math": "\\mathbf{n}_1 \\cdot \\mathbf{n}_2 = 1(1) + 2(-1) + 1(-2) = -3 \\\\ |\\mathbf{n}_1| = \\sqrt{1^2 + 2^2 + 1^2} = \\sqrt{6}, \\quad |\\mathbf{n}_2| = \\sqrt{1^2 + (-1)^2 + (-2)^2} = \\sqrt{6} \\\\ -3 = \\sqrt{6}\\sqrt{6}\\cos\\phi = 6\\cos\\phi",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Solve for the obtuse angle and deduce the acute angle",
+              "explanation": "Solve for $\\cos\\phi$, find the obtuse angle between $\\mathbf{n}_1$ and $\\mathbf{n}_2$, and subtract from $180^\\circ$ to obtain the acute angle $\\theta$.",
+              "math": "\\cos\\phi = -\\frac{1}{2} \\implies \\phi = 120^\\circ \\\\ \\theta = 180^\\circ - 120^\\circ = 60^\\circ",
+              "markTag": "A1A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Normals of $\\Pi_1$ and $\\Pi_2$ are $\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}$ and $\\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}$.",
+            "M1 Attempt to use the scalar product for the angle between two vectors.",
+            "A1A1 $-3 = \\sqrt{6}\\sqrt{6}\\cos\\phi$ (so $-3 = 6\\cos\\phi$): A1 for correct scalar product, A1 for correct magnitudes and $\\cos\\phi$.",
+            "A1 $\\cos\\phi = -\\frac{1}{2}$.",
+            "A1 $\\phi = 120^\\circ$ OR $\\cos(180^\\circ - \\theta) = \\frac{1}{2}$.",
+            "AG Acute angle is $60^\\circ$."
+          ],
+          "examinerNotes": "In a 'Show that' question, always state explicitly why a negative cosine gives the obtuse angle $120^\\circ$ before concluding that the acute angle between the planes is $60^\\circ$."
+        },
+        {
+          "id": "b",
+          "label": "(b)",
+          "marks": 4,
+          "context": "A third plane $\\Pi_3$ is perpendicular to both $\\Pi_1$ and $\\Pi_2$. The unique point of intersection of all three planes is the point $\\text{R}(5, -5, 5)$.",
+          "prompt": "Find the Cartesian equation of $\\Pi_3$.",
+          "steps": [
+            {
+              "label": "Use the vector product to find the normal to $\\Pi_3$",
+              "explanation": "Since $\\Pi_3$ is perpendicular to both $\\Pi_1$ and $\\Pi_2$, its normal vector $\\mathbf{n}_3$ is perpendicular to both $\\mathbf{n}_1$ and $\\mathbf{n}_2$. From the Formula Booklet (AHL 3.16), the vector product $\\mathbf{v} \\times \\mathbf{w} = \\begin{pmatrix} v_2 w_3 - v_3 w_2 \\\\ v_3 w_1 - v_1 w_3 \\\\ v_1 w_2 - v_2 w_1 \\end{pmatrix}$ is perpendicular to both vectors.",
+              "math": "\\mathbf{n}_3 = \\mathbf{n}_1 \\times \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} 2(-2) - 1(-1) \\\\ 1(1) - 1(-2) \\\\ 1(-1) - 2(1) \\end{pmatrix}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the normal vector",
+              "explanation": "Compute each component and optionally divide by the common factor $3$.",
+              "math": "\\mathbf{n}_3 = \\begin{pmatrix} -4 + 1 \\\\ 1 + 2 \\\\ -1 - 2 \\end{pmatrix} = \\begin{pmatrix} -3 \\\\ 3 \\\\ -3 \\end{pmatrix} = 3\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $\text{R}(5, -5, 5)$ to find the Cartesian equation",
+              "explanation": "Using $\\mathbf{r} \\cdot \\mathbf{n}_3 = \\mathbf{a} \\cdot \\mathbf{n}_3$ with $\\mathbf{a} = \\begin{pmatrix} 5 \\\\ -5 \\\\ 5 \\end{pmatrix}$, substitute the coordinates of $\\text{R}$.",
+              "math": "-3x + 3y - 3z = d \\implies d = -3(5) + 3(-5) - 3(5) = -45 \\\\ -3x + 3y - 3z = -45 \\quad \\text{or} \\quad x - y + z = 15",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to find vector product of their normal vectors.",
+            "(A1) $\\mathbf{n}_1 \\times \\mathbf{n}_2 = \\begin{pmatrix} -3 \\\\ 3 \\\\ -3 \\end{pmatrix}$ (or $3\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$).",
+            "(M1) Equation $-3x + 3y - 3z = d$ (or $-x + y - z = d$) with attempt to substitute $x = 5$, $y = -5$, $z = 5$.",
+            "A1 $-3x + 3y - 3z = -45$ (equivalent: $-x + y - z = -15$ or $x - y + z = 15$)."
+          ],
+          "examinerNotes": "Be careful with the sign of the middle ($\\mathbf{j}$) component in the cross product: $v_3 w_1 - v_1 w_3 = 1 - (-2) = +3$, not $-3$."
+        },
+        {
+          "id": "c-i",
+          "label": "(c)(i)",
+          "marks": 3,
+          "context": "Each of the planes $\\Pi_1$ and $\\Pi_2$ contains a mirror. A ray of light is directed towards the mirror in $\\Pi_1$. The ray of light forms an angle of $45^\\circ$ with $\\Pi_1$ and meets it at the point $\\text{P}$. The ray of light is then reflected towards the mirror in $\\Pi_2$, and meets $\\Pi_2$ at the point $\\text{Q}$. The points $\\text{P}$ and $\\text{Q}$ are contained in $\\Pi_3$. It is given that $\\text{PR} = 5\\text{ cm}$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-16-vector-product/q1-mirror-planes.svg",
+              "alt": "Two intersecting mirror planes Π₁ and Π₂ meeting at angle 60° at R, with light ray hitting P at 45° and reflecting at 45° to Q, and PR = 5 cm.",
+              "caption": "Cross-sectional view of the mirrors $\\Pi_1$ and $\\Pi_2$ and the light ray in plane $\\Pi_3$"
+            }
+          ],
+          "prompt": "Using an appropriate compound angle identity, show that $\\sin 75^\\circ = \\frac{\\sqrt{2} + \\sqrt{6}}{4}$.",
+          "steps": [
+            {
+              "label": "Choose the compound angle identity",
+              "explanation": "Split $75^\\circ$ as $30^\\circ + 45^\\circ$ and apply the sine compound angle identity $\\sin(A + B) = \\sin A \\cos B + \\cos A \\sin B$ (IB Math AA HL Formula Booklet, AHL 3.10).",
+              "math": "\\sin 75^\\circ = \\sin(30^\\circ + 45^\\circ) = \\sin 30^\\circ \\cos 45^\\circ + \\cos 30^\\circ \\sin 45^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute exact trigonometric values",
+              "explanation": "Use the exact standard values $\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, and $\\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$.",
+              "math": "= \\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right) + \\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Multiply the fractions and combine over the denominator $4$.",
+              "math": "= \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4} = \\frac{\\sqrt{2} + \\sqrt{6}}{4}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use the identity for $\\sin(30^\\circ + 45^\\circ)$.",
+            "A1A1 $\\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right) + \\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)$ (A1 for each term; award A1A0 if denominators are left unrationalized such as $\\frac{1}{2\\sqrt{2}} + \\frac{\\sqrt{3}}{2\\sqrt{2}}$).",
+            "AG $\\frac{\\sqrt{2} + \\sqrt{6}}{4}$."
+          ],
+          "examinerNotes": "Write $\\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$ (with rationalized denominators) directly to secure both A1 marks cleanly."
+        },
+        {
+          "id": "c-ii",
+          "label": "(c)(ii)",
+          "marks": 4,
+          "prompt": "Find $\\text{QR}$, giving your answer in the form $p\\left(\\sqrt{q} - 1\\right)\\text{ cm}$ where $p, q \\in \\mathbb{Z}$.",
+          "steps": [
+            {
+              "label": "Find the interior angles of triangle $\text{PQR}$",
+              "explanation": "In triangle $\\text{PQR}$ (lying in plane $\\Pi_3$), $\\angle \\text{PRQ} = 60^\\circ$ and $\\angle \\text{RPQ} = 45^\\circ$. Therefore $\\angle \\text{PQR} = 180^\\circ - 60^\\circ - 45^\\circ = 75^\\circ$.",
+              "math": "\\angle \\text{PQR} = 180^\\circ - 60^\\circ - 45^\\circ = 75^\\circ",
+              "markTag": ""
+            },
+            {
+              "label": "Apply the sine rule",
+              "explanation": "Let $x = \\text{QR}$. Using the sine rule $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$ (Formula Booklet, SL 3.2) with $\\text{PR} = 5\\text{ cm}$ opposite $75^\\circ$ and $\\text{QR}$ opposite $45^\\circ$:",
+              "math": "\\frac{5}{\\sin 75^\\circ} = \\frac{x}{\\sin 45^\\circ} \\implies x = \\frac{5\\sin 45^\\circ}{\\sin 75^\\circ}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute exact values",
+              "explanation": "Substitute $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$ and $\\sin 75^\\circ = \\frac{\\sqrt{2} + \\sqrt{6}}{4}$ from part (c)(i).",
+              "math": "x = \\frac{5 \\cdot \\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{2} + \\sqrt{6}}{4}} = \\frac{10\\sqrt{2}}{\\sqrt{2}(1 + \\sqrt{3})} = \\frac{10}{1 + \\sqrt{3}} \\quad \\left(= \\frac{20}{\\sqrt{2}(\\sqrt{2}+\\sqrt{6})}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rationalize the denominator",
+              "explanation": "Multiply numerator and denominator by the conjugate $1 - \\sqrt{3}$ (or $\\sqrt{2} - \\sqrt{6}$) and simplify.",
+              "math": "x = \\frac{10(1 - \\sqrt{3})}{(1 + \\sqrt{3})(1 - \\sqrt{3})} = \\frac{10(1 - \\sqrt{3})}{1 - 3} = \\frac{10(1 - \\sqrt{3})}{-2} = 5(\\sqrt{3} - 1)\\text{ cm}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use the sine rule with angles $75^\\circ$ and $45^\\circ$: $\\frac{5}{\\sin 75^\\circ} = \\frac{x}{\\sin 45^\\circ}$.",
+            "A1 $x = \\frac{20}{\\sqrt{2}(\\sqrt{2} + \\sqrt{6})}$ or $\\frac{20}{2(1 + \\sqrt{3})}$ (equivalent).",
+            "(M1) Attempt to rationalize a denominator of the form $\\sqrt{a} + \\sqrt{b}$ by multiplying numerator and denominator by $\\pm(\\sqrt{a} - \\sqrt{b})$.",
+            "A1 $x = 5(\\sqrt{3} - 1)\\text{ cm}$ ($p = 5$, $q = 3$)."
+          ],
+          "examinerNotes": "Factoring $\\sqrt{2}$ out of $\\sqrt{2} + \\sqrt{6} = \\sqrt{2}(1 + \\sqrt{3})$ cancels the $\\sqrt{2}$ from $\\sin 45^\\circ$ immediately and makes rationalizing much simpler."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q2",
+      "label": "May 2025 · P1 TZ3 · Q11",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2025, Paper 1, TZ3, Question 11 (No calculator)",
+      "subtopics": [
+        "Vector product",
+        "Area of a parallelogram",
+        "Cartesian equation of a plane",
+        "Angle between two planes",
+        "Intersection of a line and a plane"
+      ],
+      "context": "The points $\\text{A}(1, -4, 0)$, $\\text{B}(-3, -6, 2)$, $\\text{C}(-1, -2, 4)$ and $\\text{D}$ form a parallelogram, $\\text{ABCD}$, where $\\text{D}$ is diagonally opposite $\\text{B}$.",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 2,
+          "prompt": "Find the coordinates of $\\text{D}$.",
+          "steps": [
+            {
+              "label": "Use equal opposite side vectors",
+              "explanation": "In parallelogram $\\text{ABCD}$, opposite sides are parallel and equal in length, so $\\vec{\\text{AD}} = \\vec{\\text{BC}}$.",
+              "math": "\\vec{\\text{BC}} = \\begin{pmatrix} -1 - (-3) \\\\ -2 - (-6) \\\\ 4 - 2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the position vector of $\text{D}$",
+              "explanation": "Add $\\vec{\\text{BC}}$ to the position vector $\\vec{\\text{OA}}$.",
+              "math": "\\vec{\\text{OD}} = \\vec{\\text{OA}} + \\vec{\\text{BC}} = \\begin{pmatrix} 1 \\\\ -4 \\\\ 0 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 0 \\\\ 2 \\end{pmatrix} \\implies \\text{D}(3, 0, 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\vec{\\text{BC}} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}$ OR $\\vec{\\text{BA}} = \\begin{pmatrix} 4 \\\\ 2 \\\\ -2 \\end{pmatrix}$.",
+            "A1 $\\text{D}(3, 0, 2)$."
+          ],
+          "examinerNotes": "Write the final answer as coordinates $(3, 0, 2)$, not as a column vector."
+        },
+        {
+          "id": "b",
+          "label": "(b)",
+          "marks": 2,
+          "context": "The diagonals of the parallelogram, $[\\text{AC}]$ and $[\\text{BD}]$, intersect at point $\\text{E}$.",
+          "prompt": "Find the coordinates of $\\text{E}$.",
+          "steps": [
+            {
+              "label": "Use the midpoint of a diagonal",
+              "explanation": "The diagonals of a parallelogram bisect each other, so $\\text{E}$ is the midpoint of $[\\text{AC}]$ (and of $[\\text{BD}]$). From the Formula Booklet (SL 3.1), $M = \\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}, \\frac{z_1+z_2}{2}\\right)$.",
+              "math": "\\text{E} = \\left(\\frac{1 + (-1)}{2},\\; \\frac{-4 + (-2)}{2},\\; \\frac{0 + 4}{2}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify coordinates",
+              "explanation": "Evaluate each coordinate (and optionally verify using $[\\text{BD}]$: $\\left(\\frac{-3+3}{2}, \\frac{-6+0}{2}, \\frac{2+2}{2}\\right) = (0, -3, 2)$).",
+              "math": "\\text{E}(0, -3, 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognizing $\\text{E}$ is the midpoint of $[\\text{AC}]$ or $[\\text{BD}]$ (or using $\\vec{\\text{AE}} = \\vec{\\text{EC}}$ / $\\vec{\\text{AE}} = \\frac{1}{2}\\vec{\\text{AC}}$).",
+            "A1 $(0, -3, 2)$."
+          ],
+          "examinerNotes": "Using the given points $\\text{A}$ and $\\text{C}$ avoids carrying forward any error from part (a), and checking with $\\text{B}$ and $\\text{D}$ confirms both answers."
+        },
+        {
+          "id": "c-i",
+          "label": "(c)(i)",
+          "marks": 2,
+          "prompt": "Given that $\\vec{\\text{AB}} \\times \\vec{\\text{AD}} = m\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$, where $m \\in \\mathbb{Z}^+$, find the value of $m$.",
+          "steps": [
+            {
+              "label": "Write the vectors $\\vec{\text{AB}}$ and $\\vec{\text{AD}}$",
+              "explanation": "Compute $\\vec{\\text{AB}} = \\vec{\\text{OB}} - \\vec{\\text{OA}}$ and $\\vec{\\text{AD}} = \\vec{\\text{OD}} - \\vec{\\text{OA}}$.",
+              "math": "\\vec{\\text{AB}} = \\begin{pmatrix} -3 - 1 \\\\ -6 - (-4) \\\\ 2 - 0 \\end{pmatrix} = \\begin{pmatrix} -4 \\\\ -2 \\\\ 2 \\end{pmatrix}, \\quad \\vec{\\text{AD}} = \\begin{pmatrix} 3 - 1 \\\\ 0 - (-4) \\\\ 2 - 0 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute the vector product and read off $m$",
+              "explanation": "Apply $\\mathbf{v} \\times \\mathbf{w} = \\begin{pmatrix} v_2 w_3 - v_3 w_2 \\\\ v_3 w_1 - v_1 w_3 \\\\ v_1 w_2 - v_2 w_1 \\end{pmatrix}$ (Formula Booklet, AHL 3.16).",
+              "math": "\\vec{\\text{AB}} \\times \\vec{\\text{AD}} = \\begin{pmatrix} (-2)(2) - (2)(4) \\\\ (2)(2) - (-4)(2) \\\\ (-4)(4) - (-2)(2) \\end{pmatrix} = \\begin{pmatrix} -12 \\\\ 12 \\\\ -12 \\end{pmatrix} = 12\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix} \\\\ \\therefore m = 12",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\vec{\\text{AB}} = \\begin{pmatrix} -4 \\\\ -2 \\\\ 2 \\end{pmatrix}$ AND $\\vec{\\text{AD}} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}$ (one may have been seen in (a)).",
+            "A1 $\\vec{\\text{AB}} \\times \\vec{\\text{AD}} = \\begin{pmatrix} -12 \\\\ 12 \\\\ -12 \\end{pmatrix}$, so $m = 12$."
+          ],
+          "examinerNotes": "The fact that the cross product must be a positive integer multiple of $\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ gives an instant built-in check on your arithmetic in both (a) and (c)(i)."
+        },
+        {
+          "id": "c-ii",
+          "label": "(c)(ii)",
+          "marks": 2,
+          "prompt": "Hence, find the area of parallelogram $\\text{ABCD}$.",
+          "steps": [
+            {
+              "label": "Relate area to the magnitude of the vector product",
+              "explanation": "From the Formula Booklet (AHL 3.16), the area of a parallelogram with adjacent side vectors $\\mathbf{v}$ and $\\mathbf{w}$ is $|\\mathbf{v} \\times \\mathbf{w}|$.",
+              "math": "\\text{Area} = \\left|\\vec{\\text{AB}} \\times \\vec{\\text{AD}}\\right| = 12\\left|\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}\\right| = 12\\sqrt{(-1)^2 + 1^2 + (-1)^2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify the exact area",
+              "explanation": "Evaluate the square root in simplest radical form.",
+              "math": "\\text{Area} = 12\\sqrt{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\sqrt{(-12)^2 + 12^2 + (-12)^2}$ OR $12\\sqrt{(-1)^2 + 1^2 + (-1)^2}$.",
+            "A1 $12\\sqrt{3}$."
+          ],
+          "examinerNotes": "Do not confuse the area of a parallelogram $|\\mathbf{v} \\times \\mathbf{w}|$ with the area of a triangle $\\frac{1}{2}|\\mathbf{v} \\times \\mathbf{w}|$."
+        },
+        {
+          "id": "d",
+          "label": "(d)",
+          "marks": 2,
+          "context": "The plane $\\Pi_1$ contains the parallelogram $\\text{ABCD}$.",
+          "prompt": "Find the Cartesian equation of $\\Pi_1$.",
+          "steps": [
+            {
+              "label": "Select a normal vector and a point in $\\Pi_1$",
+              "explanation": "The cross product $\\vec{\\text{AB}} \\times \\vec{\\text{AD}}$ is normal to $\\Pi_1$, so we can use the simplified normal $\\mathbf{n}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ and point $\\text{A}(1, -4, 0)$ (Formula Booklet, AHL 3.17: $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$).",
+              "math": "\\mathbf{r} \\cdot \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ -4 \\\\ 0 \\end{pmatrix} \\cdot \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix} = -1 - 4 + 0 = -5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the Cartesian equation",
+              "explanation": "Expand the scalar product into Cartesian form (and verify with $\\text{B}, \\text{C}, \\text{D}, \\text{E}$).",
+              "math": "-x + y - z = -5 \\quad \\text{(or } x - y + z = 5\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Substituting the normal (cross product) and a point in $\\Pi_1$ into the equation of a plane.",
+            "A1 $-x + y - z = -5$ (or equivalent such as $x - y + z = 5$)."
+          ],
+          "examinerNotes": "Dividing the normal by $12$ keeps the arithmetic clean and matches the form given in part (c)(i)."
+        },
+        {
+          "id": "e",
+          "label": "(e)",
+          "marks": 3,
+          "context": "A second plane $\\Pi_2$ has Cartesian equation $5x + y - 7z = 1$. The acute angle between $\\Pi_1$ and $\\Pi_2$ is $\\theta$.",
+          "prompt": "Show that $\\cos\\theta = \\frac{1}{5}$.",
+          "steps": [
+            {
+              "label": "Identify both normal vectors and their magnitudes",
+              "explanation": "Use $\\mathbf{n}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ and $\\mathbf{n}_2 = \\begin{pmatrix} 5 \\\\ 1 \\\\ -7 \\end{pmatrix}$.",
+              "math": "|\\mathbf{n}_1| = \\sqrt{(-1)^2 + 1^2 + (-1)^2} = \\sqrt{3} \\\\ |\\mathbf{n}_2| = \\sqrt{5^2 + 1^2 + (-7)^2} = \\sqrt{25 + 1 + 49} = \\sqrt{75} = 5\\sqrt{3}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compute the scalar product and apply the acute-angle formula",
+              "explanation": "For the acute angle between two planes, $\\cos\\theta = \\frac{|\\mathbf{n}_1 \\cdot \\mathbf{n}_2|}{|\\mathbf{n}_1||\\mathbf{n}_2|}$ (derived from Formula Booklet, AHL 3.13).",
+              "math": "\\mathbf{n}_1 \\cdot \\mathbf{n}_2 = (-1)(5) + (1)(1) + (-1)(-7) = -5 + 1 + 7 = 3 \\\\ \\cos\\theta = \\frac{3}{\\sqrt{3}\\sqrt{75}} = \\frac{3}{\\sqrt{225}} = \\frac{3}{15} = \\frac{1}{5}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognizing the angle between $\\mathbf{n}_1$ and $\\mathbf{n}_2$ is required.",
+            "A1 $|\\mathbf{n}_2| = \\sqrt{75}$ (or $5\\sqrt{3}$).",
+            "A1 $\\cos\\theta = \\frac{-1 \\times 5 + 1 \\times 1 + (-1) \\times (-7)}{\\sqrt{3} \\times \\sqrt{75}} \\left(= \\frac{3}{\\sqrt{3} \\times \\sqrt{75}}\\right)$.",
+            "AG $\\cos\\theta = \\frac{1}{5}$ (note: if the negative normal is used, must state that dropping the minus sign gives the acute angle)."
+          ],
+          "examinerNotes": "Notice how cleanly $\\sqrt{3} \\times \\sqrt{75} = \\sqrt{225} = 15$ simplifies without a calculator."
+        },
+        {
+          "id": "f",
+          "label": "(f)",
+          "marks": 5,
+          "context": "The line $L$ passes through $\\text{E}$ and is perpendicular to $\\Pi_1$. The line $L$ intersects the plane $\\Pi_2$ at point $\\text{F}$.",
+          "prompt": "Find the coordinates of $\\text{F}$.",
+          "steps": [
+            {
+              "label": "Write the vector equation of line $L$",
+              "explanation": "Since $L$ is perpendicular to $\\Pi_1$, its direction vector is the normal $\\mathbf{n}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$. It passes through $\\text{E}(0, -3, 2)$.",
+              "math": "L: \\mathbf{r} = \\begin{pmatrix} 0 \\\\ -3 \\\\ 2 \\end{pmatrix} + \\lambda\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute parametric coordinates into $\\Pi_2$",
+              "explanation": "Write $x = -\\lambda$, $y = -3 + \\lambda$, $z = 2 - \\lambda$ and substitute into $5x + y - 7z = 1$.",
+              "math": "5(-\\lambda) + (-3 + \\lambda) - 7(2 - \\lambda) = 1 \\\\ -5\\lambda - 3 + \\lambda - 14 + 7\\lambda = 1 \\\\ 3\\lambda - 17 = 1 \\implies 3\\lambda = 18",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\lambda$ and find the coordinates of $\text{F}$",
+              "explanation": "Substitute $\\lambda = 6$ back into the equation of line $L$.",
+              "math": "\\lambda = 6 \\\\ \\vec{\\text{OF}} = \\begin{pmatrix} 0 \\\\ -3 \\\\ 2 \\end{pmatrix} + 6\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} -6 \\\\ 3 \\\\ -4 \\end{pmatrix} \\implies \\text{F}(-6, 3, -4)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to substitute normal to $\\Pi_1$ and their $\\text{E}$ into vector equation of line.",
+            "A1 $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ -3 \\\\ 2 \\end{pmatrix} + \\lambda\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$.",
+            "(M1) Substitutes parametric form into $\\Pi_2$: $5(-\\lambda) + (-3 + \\lambda) - 7(2 - \\lambda) = 1$.",
+            "A1 $\\lambda = 6$.",
+            "A1 $(-6, 3, -4)$."
+          ],
+          "examinerNotes": "Always substitute $\\text{F}(-6, 3, -4)$ back into $\\Pi_2$ as a quick check: $5(-6) + 3 - 7(-4) = -30 + 3 + 28 = 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q3",
+      "label": "May 2025 · P2 TZ2 · Q9",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2025, Paper 2, TZ2, Question 9 (Calculator allowed)",
+      "subtopics": [
+        "Vector product",
+        "Cartesian equation of a plane",
+        "Intersection of three planes",
+        "Systems of linear equations"
+      ],
+      "context": "A line $L_1$ has vector equation $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} + t\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$ where $t \\in \\mathbb{R}$. The plane $\\Pi_1$ contains the line $L_1$ and passes through the point $(2, 1, 5)$.",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 4,
+          "prompt": "Show that the Cartesian equation of the plane $\\Pi_1$ is $x + y - z = -2$.",
+          "steps": [
+            {
+              "label": "Find a second direction vector in the plane",
+              "explanation": "Since both $(0, 0, 2)$ (on $L_1$) and $(2, 1, 5)$ lie in $\\Pi_1$, the vector joining them lies in $\\Pi_1$, alongside the direction vector $\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$ of $L_1$.",
+              "math": "\\mathbf{d}_2 = \\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix} - \\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute a normal vector using the vector product",
+              "explanation": "Using the vector product (IB Math AA HL Formula Booklet, AHL 3.16), the normal vector $\\mathbf{n} = \\mathbf{d}_2 \\times \\mathbf{d}_1$ is perpendicular to both direction vectors.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1(1) - 3(0) \\\\ 3(1) - 2(1) \\\\ 2(0) - 1(1) \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute a point in the plane to find $d$",
+              "explanation": "Using $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ (Formula Booklet, AHL 3.17) with $\\mathbf{a} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix}$ (or $\\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix}$):",
+              "math": "\\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix} = 2 + 1 - 5 = -2 \\\\ \\therefore x + y - z = -2",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "A1 Correct second direction vector, e.g. $\\begin{pmatrix} 2 \\\\ 1 \\\\ 5 \\end{pmatrix} - \\begin{pmatrix} 0 \\\\ 0 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$.",
+            "(M1) Attempt to find normal using vector product (or parametric form elimination).",
+            "A1 Normal $\\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ (or equivalent multiple).",
+            "A1 Correct substitution of a point on the plane to obtain $d = -2$ (e.g. $0 + 0 - 2 = -2$ or $2 + 1 - 5 = -2$).",
+            "AG $x + y - z = -2$."
+          ],
+          "examinerNotes": "Method 2 (forming parametric equations $x = \\lambda + 2\\mu$, $y = \\mu$, $z = 2 + \\lambda + 3\\mu$ and eliminating $\\lambda$ and $\\mu$) is also accepted for full marks."
+        },
+        {
+          "id": "b",
+          "label": "(b)",
+          "marks": 4,
+          "context": "Consider the three planes $\\Pi_1 : x + y - z = -2$, $\\Pi_2 : 2x + by - z = 3$, and $\\Pi_3 : x - y + 2z = d$, where $b, d \\in \\mathbb{Q}^+$. The three planes intersect in a line.",
+          "prompt": "Find the value of $b$ and the value of $d$.",
+          "steps": [
+            {
+              "label": "Eliminate $x$ using $\\Pi_1$",
+              "explanation": "For three planes to intersect in a line, the system of equations must be consistent with infinitely many solutions (one free parameter). Eliminate $x$ by computing $\\Pi_2 - 2\\Pi_1$ and $\\Pi_3 - \\Pi_1$.",
+              "math": "\\Pi_2 - 2\\Pi_1: (b - 2)y + z = 3 - 2(-2) = 7 \\\\ \\Pi_3 - \\Pi_1: -2y + 3z = d - (-2) = d + 2 \\quad \\text{(or } 2y - 3z = -2 - d\\text{)}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Eliminate $z$ to find the condition for infinitely many solutions",
+              "explanation": "Multiply the first reduced equation by $3$ and subtract the second (or add $2y - 3z = -2 - d$).",
+              "math": "3(b - 2)y + 3z = 21 \\\\ + \\quad 2y - 3z = -2 - d \\\\ \\hline (3b - 4)y = 19 - d",
+              "markTag": ""
+            },
+            {
+              "label": "Set both coefficients to zero",
+              "explanation": "For the system to have infinitely many solutions (a line of intersection), we require $0 \\cdot y = 0$.",
+              "math": "3b - 4 = 0 \\implies b = \\frac{4}{3} \\\\ 19 - d = 0 \\implies d = 19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to eliminate one variable (or use row reduction / determinant $= 0$).",
+            "A1 $(b - 2)y + z = 7$ (or $x + (b - 1)y = 5$).",
+            "A1 $2y - 3z = -2 - d$ (or $3x + y = d - 4$).",
+            "A1 $b = \\frac{4}{3}$ and $d = 19$ (note: award M1A1 for $b = \\frac{4}{3}$ seen anywhere)."
+          ],
+          "examinerNotes": "Setting the coefficient matrix determinant to zero gives $b = \\frac{4}{3}$ directly, and substituting into a second augmented determinant (or checking consistency of the reduced equations) gives $d = 19$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q4",
+      "label": "May 2025 · P3 TZ2 · Q2",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 27,
+      "source": "May 2025, Paper 3, TZ2, Question 2 (Calculator allowed)",
+      "subtopics": [
+        "Vector product",
+        "Scalar product",
+        "Angle between vectors",
+        "Arc length",
+        "Bearings",
+        "Spherical geometry"
+      ],
+      "context": "The following question compares the distance and direction between cities on a flat surface to the distance and direction between cities on a sphere.",
+      "parts": [
+        {
+          "id": "a-i",
+          "label": "(a)(i)",
+          "marks": 2,
+          "context": "Consider a model where the cities of Bogotá, Moscow, and Nairobi lie on a flat surface. In this model, Nairobi is $6000\\text{ km}$ due south of Moscow and Bogotá is $12\\,500\\text{ km}$ due west of Nairobi, as shown in the following diagram.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-16-vector-product/q4a-flat-cities.svg",
+              "alt": "Right-angled triangle with Bogotá due west of Nairobi (12 500 km) and Moscow due north of Nairobi (6000 km), with a north arrow at Bogotá.",
+              "caption": "Flat-surface model of Bogotá, Nairobi, and Moscow"
+            }
+          ],
+          "prompt": "Find the distance from Bogotá to Moscow.",
+          "steps": [
+            {
+              "label": "Apply Pythagoras' theorem",
+              "explanation": "Since the triangle is right-angled at Nairobi, the distance $d$ from Bogotá to Moscow is the hypotenuse.",
+              "math": "d = \\sqrt{12\\,500^2 + 6000^2} = \\sqrt{192\\,250\\,000}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate to three significant figures",
+              "explanation": "Compute the numerical value and round to 3 significant figures.",
+              "math": "d = 13\\,865.4\\ldots \\approx 13\\,900\\text{ km}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use Pythagoras' theorem: $\\sqrt{12\\,500^2 + 6000^2}$.",
+            "A1 $13\\,900\\text{ km}$ ($13\\,865.4\\ldots$)."
+          ],
+          "examinerNotes": "Remember to give non-exact IB answers to 3 significant figures."
+        },
+        {
+          "id": "a-ii",
+          "label": "(a)(ii)",
+          "marks": 3,
+          "prompt": "Find the bearing of Moscow from Bogotá. Give your answer in degrees.",
+          "steps": [
+            {
+              "label": "Find the acute angle at Bogotá inside the triangle",
+              "explanation": "Use the tangent ratio opposite/adjacent relative to the horizontal line Bogotá–Nairobi.",
+              "math": "\\alpha = \\arctan\\left(\\frac{6000}{12\\,500}\\right) = 25.6410\\ldots^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert to a bearing measured clockwise from north",
+              "explanation": "The bearing is measured clockwise from the north direction at Bogotá, so it is the complement $90^\\circ - \\alpha$ (or directly $\\arctan\\left(\\frac{12\\,500}{6000}\\right)$).",
+              "math": "\\text{bearing} = 90^\\circ - 25.6410\\ldots^\\circ = 64.3589\\ldots^\\circ \\approx 064.4^\\circ \\text{ (or } 064^\\circ\\text{)}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use an appropriate inverse trig ratio, e.g. $\\arctan\\left(\\frac{12\\,500}{6000}\\right)$ or $\\arctan\\left(\\frac{6000}{12\\,500}\\right)$.",
+            "(M1) Identifying the correct angle as the bearing clockwise from north.",
+            "A1 $(0)64.4^\\circ$ or $064^\\circ$ ($64.3589\\ldots^\\circ$)."
+          ],
+          "examinerNotes": "Bearings are measured clockwise from true north; giving $25.6^\\circ$ is a common error."
+        },
+        {
+          "id": "b-i",
+          "label": "(b)(i)",
+          "marks": 2,
+          "context": "In reality, these three cities lie on the curved surface of the Earth which will change the distances and directions found in part (a). Now consider a curved model using a coordinate system $(x, y, z)$ with its origin, $\\text{O}$, at the centre of the Earth. The units of this system are thousands of kilometres and the Earth is modelled as a sphere with radius $6000\\text{ km}$. The North Pole, $\\text{P}$, lies on the $z$-axis, and Nairobi, $\\text{N}$, is modelled as being on the equator and lying on the $y$-axis. $\\text{P}$ has position vector $\\vec{\\text{OP}} = \\mathbf{p} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 6 \\end{pmatrix}$ and $\\text{N}$ has position vector $\\vec{\\text{ON}} = \\mathbf{n} = \\begin{pmatrix} 0 \\\\ 6 \\\\ 0 \\end{pmatrix}$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-16-vector-product/q4b-sphere-pn.svg",
+              "alt": "Sphere centred at origin O with x, y, z axes; P on positive z-axis and N on positive y-axis along the equator.",
+              "caption": "Curved-Earth coordinate model with North Pole $\\text{P}$ and Nairobi $\\text{N}$"
+            }
+          ],
+          "prompt": "Use the scalar product to find the angle between $\\mathbf{p}$ and $\\mathbf{n}$.",
+          "steps": [
+            {
+              "label": "Compute the scalar product $\\mathbf{p} \\cdot \\mathbf{n}$",
+              "explanation": "From the Formula Booklet (AHL 3.13), $\\mathbf{v} \\cdot \\mathbf{w} = v_1 w_1 + v_2 w_2 + v_3 w_3$.",
+              "math": "\\mathbf{p} \\cdot \\mathbf{n} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 6 \\end{pmatrix} \\cdot \\begin{pmatrix} 0 \\\\ 6 \\\\ 0 \\end{pmatrix} = 0(0) + 0(6) + 6(0) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the angle",
+              "explanation": "Two non-zero vectors whose scalar product is zero are perpendicular.",
+              "math": "\\text{angle} = 90^\\circ \\quad \\left(\\text{or } \\frac{\\pi}{2}\\text{ rad}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 $\\mathbf{p} \\cdot \\mathbf{n} = 0$.",
+            "A1 So the angle is $90^\\circ$ OR $\\frac{\\pi}{2}\\text{ rad}$.",
+            "Note: Award M0A0 for stating $90^\\circ$ without showing that the scalar product is zero."
+          ],
+          "examinerNotes": "Because the question says 'Use the scalar product', you must explicitly write $\\mathbf{p} \\cdot \\mathbf{n} = 0$."
+        },
+        {
+          "id": "b-ii",
+          "label": "(b)(ii)",
+          "marks": 2,
+          "prompt": "Show that the distance between $\\text{P}$ and $\\text{N}$ along the arc from $\\text{P}$ to $\\text{N}$ is $3000\\pi\\text{ km}$.",
+          "steps": [
+            {
+              "label": "Apply the arc length formula",
+              "explanation": "From the Formula Booklet (SL 3.4), the length of an arc of radius $r$ subtending central angle $\\theta$ radians is $l = r\\theta$. Here $r = 6000\\text{ km}$ and $\\theta = \\frac{\\pi}{2}$.",
+              "math": "l = r\\theta = 6000\\left(\\frac{\\pi}{2}\\right) = 3000\\pi\\text{ km}",
+              "markTag": "(M1)A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use $s = r\\theta$ OR $\\frac{90^\\circ}{360^\\circ} \\times 2\\pi r$.",
+            "A1 $6000\\left(\\frac{\\pi}{2}\\right)$ OR $\\frac{1}{4} \\times 2\\pi \\times 6000$.",
+            "AG $3\\pi\\text{ thousand km}$ OR $3000\\pi\\text{ km}$."
+          ],
+          "examinerNotes": "Be careful with units: $r = 6$ gives $3\\pi$ thousand km, which equals $3000\\pi\\text{ km}$."
+        },
+        {
+          "id": "c-i",
+          "label": "(c)(i)",
+          "marks": 2,
+          "context": "Point $\\text{A}$, which is also on the equator, has position vector $\\mathbf{a} = \\begin{pmatrix} 6 \\\\ 0 \\\\ 0 \\end{pmatrix}$ as shown in the following diagram. $\\text{P}$, $\\text{N}$ and $\\text{A}$, and the arcs connecting them, form a spherical triangle. The angle at vertex $\\text{A}$ is defined as the angle between the vectors $\\mathbf{a} \\times \\mathbf{p}$ and $\\mathbf{a} \\times \\mathbf{n}$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-16-vector-product/q4c-spherical-triangle.svg",
+              "alt": "Sphere showing spherical triangle PAN formed by great-circle arcs connecting North Pole P and equatorial points A and N.",
+              "caption": "Spherical triangle $\\text{PAN}$ on the surface of the Earth"
+            }
+          ],
+          "prompt": "Find the vector $\\mathbf{a} \\times \\mathbf{p}$.",
+          "steps": [
+            {
+              "label": "Compute the vector product $\\mathbf{a} \\times \\mathbf{p}$",
+              "explanation": "From the Formula Booklet (AHL 3.16), $\\mathbf{v} \\times \\mathbf{w} = \\begin{pmatrix} v_2 w_3 - v_3 w_2 \\\\ v_3 w_1 - v_1 w_3 \\\\ v_1 w_2 - v_2 w_1 \\end{pmatrix}$.",
+              "math": "\\mathbf{a} \\times \\mathbf{p} = \\begin{pmatrix} 6 \\\\ 0 \\\\ 0 \\end{pmatrix} \\times \\begin{pmatrix} 0 \\\\ 0 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} 0(6) - 0(0) \\\\ 0(0) - 6(6) \\\\ 6(0) - 0(0) \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -36 \\\\ 0 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to find cross product (e.g. correct except for sign error).",
+            "A1 $\\mathbf{a} \\times \\mathbf{p} = \\begin{pmatrix} 0 \\\\ -36 \\\\ 0 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Remember $\\mathbf{i} \\times \\mathbf{k} = -\\mathbf{j}$, so $(6\\mathbf{i}) \\times (6\\mathbf{k}) = -36\\mathbf{j}$."
+        },
+        {
+          "id": "c-ii",
+          "label": "(c)(ii)",
+          "marks": 3,
+          "prompt": "Show that the angle at vertex $\\text{A}$ in the spherical triangle is $90^\\circ$.",
+          "steps": [
+            {
+              "label": "Find the vector $\\mathbf{a} \\times \\mathbf{n}$",
+              "explanation": "Apply the vector product formula to $\\mathbf{a}$ and $\\mathbf{n}$.",
+              "math": "\\mathbf{a} \\times \\mathbf{n} = \\begin{pmatrix} 6 \\\\ 0 \\\\ 0 \\end{pmatrix} \\times \\begin{pmatrix} 0 \\\\ 6 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 36 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute the scalar product $(\\mathbf{a} \\times \\mathbf{p}) \\cdot (\\mathbf{a} \\times \\mathbf{n})$",
+              "explanation": "Use the scalar product to find the angle between $\\mathbf{a} \\times \\mathbf{p}$ and $\\mathbf{a} \\times \\mathbf{n}$.",
+              "math": "(\\mathbf{a} \\times \\mathbf{p}) \\cdot (\\mathbf{a} \\times \\mathbf{n}) = \\begin{pmatrix} 0 \\\\ -36 \\\\ 0 \\end{pmatrix} \\cdot \\begin{pmatrix} 0 \\\\ 0 \\\\ 36 \\end{pmatrix} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Conclude the angle at vertex $\text{A}$",
+              "explanation": "Since the dot product of the two non-zero vectors is $0$, they are perpendicular.",
+              "math": "\\text{angle at A} = 90^\\circ",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\mathbf{a} \\times \\mathbf{n} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 36 \\end{pmatrix}$.",
+            "M1 Choosing to use the scalar product for their $\\mathbf{a} \\times \\mathbf{p}$ and $\\mathbf{a} \\times \\mathbf{n}$ (or cross product with $\\sin\\theta = \\frac{|\\mathbf{x} \\times \\mathbf{y}|}{|\\mathbf{x}||\\mathbf{y}|}$).",
+            "A1 $(\\mathbf{a} \\times \\mathbf{p}) \\cdot (\\mathbf{a} \\times \\mathbf{n}) = 0$.",
+            "AG So the angle is $90^\\circ$."
+          ],
+          "examinerNotes": "Geometrically, $\\mathbf{a} \\times \\mathbf{p}$ is normal to the meridian plane containing $\\text{O}, \\text{A}, \\text{P}$, and $\\mathbf{a} \\times \\mathbf{n}$ is normal to the equatorial plane containing $\\text{O}, \\text{A}, \\text{N}$, so the angle between them is the dihedral angle at edge $\\text{OA}$."
+        },
+        {
+          "id": "d",
+          "label": "(d)",
+          "marks": 2,
+          "context": "Moscow, $\\text{M}$, has position vector $\\vec{\\text{OM}} = \\mathbf{m} = \\begin{pmatrix} 0 \\\\ 6\\cos\\theta \\\\ 6\\sin\\theta \\end{pmatrix}$, as shown in the following diagram. The shortest distance between two points on the sphere lies along an arc of a circle on the sphere with centre $\\text{O}$. In this model the shortest distance from Moscow to Nairobi is $6000\\text{ km}$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-16-vector-product/q4d-sphere-moscow.svg",
+              "alt": "Sphere centred at O with x, y, z axes, Nairobi N on the equator, Moscow M at latitude angle theta above N, and arc length 6 between M and N.",
+              "caption": "Position of Moscow $\\text{M}$ relative to Nairobi $\\text{N}$ on the sphere"
+            }
+          ],
+          "prompt": "Show that $\\theta = 57.3^\\circ$, correct to three significant figures.",
+          "steps": [
+            {
+              "label": "Use the arc length formula",
+              "explanation": "With $r = 6$ (thousand km) and arc length $s = 6$ (thousand km), apply $s = r\\theta$ (Formula Booklet, SL 3.4) or $\\frac{\\theta}{360^\\circ} \\times 2\\pi r = 6$.",
+              "math": "6 = 6\\theta \\implies \\theta = 1\\text{ rad}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert radians to degrees",
+              "explanation": "Show at least four significant figures before rounding to three significant figures.",
+              "math": "\\theta = 1 \\times \\frac{180^\\circ}{\\pi} = 57.2957\\ldots^\\circ \\approx 57.3^\\circ \\text{ (3 s.f.)}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use $\\frac{\\theta}{360} \\times 2\\pi r = 6$ OR $s = r\\theta$.",
+            "A1 $\\theta = 57.2957\\ldots^\\circ$ (the fourth significant figure must be seen).",
+            "AG $\\theta = 57.3^\\circ$ to 3 significant figures."
+          ],
+          "examinerNotes": "Always display the unrounded value ($57.2957\\ldots^\\circ$) before stating the rounded 'Show that' result ($57.3^\\circ$)."
+        },
+        {
+          "id": "e",
+          "label": "(e)",
+          "marks": 5,
+          "context": "Bogotá, $\\text{B}$, is west of Nairobi and has position vector $\\vec{\\text{OB}} = \\mathbf{b} = \\begin{pmatrix} 6\\sin 120^\\circ \\\\ 6\\cos 120^\\circ \\\\ 0 \\end{pmatrix}$.",
+          "prompt": "Find the shortest distance from Bogotá to Moscow on the sphere.",
+          "steps": [
+            {
+              "label": "Use the scalar product to find $\u0007ngle \text{BOM}$",
+              "explanation": "From the Formula Booklet (AHL 3.13), $\\cos(\\angle \\text{BOM}) = \\frac{\\mathbf{b} \\cdot \\mathbf{m}}{|\\mathbf{b}||\\mathbf{m}|}$, where $|\\mathbf{b}| = |\\mathbf{m}| = 6$.",
+              "math": "\\mathbf{b} \\cdot \\mathbf{m} = (6\\cos 120^\\circ)(6\\cos 57.3^\\circ) \\\\ \\cos(\\angle \\text{BOM}) = \\frac{(6\\cos 120^\\circ)(6\\cos 57.3^\\circ)}{6^2} = \\cos 120^\\circ \\cos 57.3^\\circ",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Calculate the central angle",
+              "explanation": "Use the GDC in degree mode (or radian mode).",
+              "math": "\\angle \\text{BOM} = \\arccos(-0.5 \\cos 57.3^\\circ) = 105.671\\ldots^\\circ \\quad (= 1.8443\\ldots\\text{ rad})",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the great-circle arc length",
+              "explanation": "Apply $s = r\\phi$ (with $\\phi$ in radians) or $\\frac{\\phi}{360^\\circ} \\times 2\\pi r$ with $r = 6$ thousand km.",
+              "math": "s = \\frac{105.671\\ldots^\\circ}{360^\\circ} \\times 2\\pi \\times 6 = 11.066\\ldots\\text{ thousand km} \\approx 11.1\\text{ thousand km } (11\\,100\\text{ km})",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use scalar product to find $\\widehat{\\text{BOM}} = \\arccos\\left(\\frac{\\mathbf{b}\\cdot\\mathbf{m}}{|\\mathbf{b}||\\mathbf{m}|}\\right)$ (or cosine rule / cross product).",
+            "(A1) $\\arccos\\left(\\frac{(6\\cos 120^\\circ)(6\\cos 57.3^\\circ)}{6^2}\\right)$.",
+            "(A1) $106^\\circ$ ($105.673\\ldots^\\circ$ or $1.84434\\ldots\\text{ rad}$).",
+            "(M1) Attempt to use $\\frac{\\theta}{360} \\times 2\\pi r$ OR $s = r\\theta$.",
+            "A1 $11.1\\text{ thousand km}$ ($11.0660\\ldots$); accept $11\\,100$ or $11\\,066.0\\ldots$ km."
+          ],
+          "examinerNotes": "Using the cross product method gives $\\arcsin(0.9628\\ldots) = 74.3^\\circ$, which is acute; because $\\mathbf{b} \\cdot \\mathbf{m} < 0$, the angle is obtuse ($180^\\circ - 74.3^\\circ = 105.7^\\circ$)."
+        },
+        {
+          "id": "f",
+          "label": "(f)",
+          "marks": 6,
+          "context": "The bearing from $\\text{B}$ to $\\text{M}$ is defined as the angle at vertex $\\text{B}$ in the spherical triangle containing $\\text{B}$, $\\text{M}$ and $\\text{P}$. It is given that $\\mathbf{b} \\times \\mathbf{p} = \\begin{pmatrix} 36\\cos 120^\\circ \\\\ -36\\sin 120^\\circ \\\\ 0 \\end{pmatrix}$.",
+          "prompt": "Using the method from part (c), find the bearing from Bogotá to Moscow.",
+          "steps": [
+            {
+              "label": "Calculate the vector product $\\mathbf{b} \\times \\mathbf{m}$",
+              "explanation": "Keep the order $\\mathbf{b} \\times \\mathbf{m}$ (matching $\\mathbf{b} \\times \\mathbf{p}$) so the angle between the two normals gives the correct acute interior angle at $\\text{B}$.",
+              "math": "\\mathbf{b} \\times \\mathbf{m} = \\begin{pmatrix} 6\\sin 120^\\circ \\\\ 6\\cos 120^\\circ \\\\ 0 \\end{pmatrix} \\times \\begin{pmatrix} 0 \\\\ 6\\cos\\theta \\\\ 6\\sin\\theta \\end{pmatrix} = \\begin{pmatrix} 36\\cos 120^\\circ \\sin\\theta \\\\ -36\\sin 120^\\circ \\sin\\theta \\\\ 36\\sin 120^\\circ \\cos\\theta \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $\\mathbf{b} \\times \\mathbf{m}$ at $\theta = 57.3^\\circ$",
+              "explanation": "Substitute $\\theta = 57.3^\\circ$ (or exact $1\\text{ rad}$) and evaluate each component on your GDC.",
+              "math": "\\mathbf{b} \\times \\mathbf{m} = \\begin{pmatrix} -15.147\\ldots \\\\ -26.236\\ldots \\\\ 16.843\\ldots \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the scalar product angle formula",
+              "explanation": "Compute the scalar product $(\\mathbf{b} \\times \\mathbf{m}) \\cdot (\\mathbf{b} \\times \\mathbf{p})$ and the magnitudes $|\\mathbf{b} \\times \\mathbf{m}|$ and $|\\mathbf{b} \\times \\mathbf{p}| = 36$.",
+              "math": "\\cos\\beta = \\frac{(\\mathbf{b} \\times \\mathbf{m}) \\cdot (\\mathbf{b} \\times \\mathbf{p})}{|\\mathbf{b} \\times \\mathbf{m}||\\mathbf{b} \\times \\mathbf{p}|} = \\frac{1090.59\\ldots}{34.662\\ldots \\times 36}",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Solve for the bearing",
+              "explanation": "Take the inverse cosine to find the bearing from Bogotá to Moscow.",
+              "math": "\\beta = 29.073\\ldots^\\circ \\approx 029.1^\\circ \\quad \\text{(accept } 029^\\circ \\text{ or } 0.507\\text{ rad)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to calculate $\\mathbf{b} \\times \\mathbf{m}$.",
+            "(A1) $\\mathbf{b} \\times \\mathbf{m} = \\begin{pmatrix} -15.1464\\ldots \\\\ -26.2344\\ldots \\\\ 16.8449\\ldots \\end{pmatrix}$ (using $1\\text{ rad}$; $-15.147\\ldots, -26.236\\ldots, 16.843\\ldots$ using $57.3^\\circ$).",
+            "(M1) Attempt to use scalar product to find the angle between $\\mathbf{b} \\times \\mathbf{m}$ and $\\mathbf{b} \\times \\mathbf{p}$.",
+            "(A1)(A1) $\\cos\\beta = \\frac{1090.54\\ldots}{34.6614\\ldots \\times 36}$ (A1 for numerator, A1 for denominator).",
+            "A1 Bearing is $(0)29.1^\\circ$ ($29.0770\\ldots^\\circ$; accept $029^\\circ$ or $0.507\\text{ rad}$)."
+          ],
+          "examinerNotes": "Order matters in the vector product! Computing $\\mathbf{m} \\times \\mathbf{b}$ instead of $\\mathbf{b} \\times \\mathbf{m}$ reverses the sign of the dot product and produces the supplementary angle $150.9^\\circ$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q5",
+      "label": "Nov 2025 · P1 TZ3 · Q10",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "November 2025, Paper 1, TZ3, Question 10 (No calculator)",
+      "subtopics": [
+        "Vector product",
+        "Vector equations of lines",
+        "Skew lines",
+        "Scalar product",
+        "Closest point on a line",
+        "Cartesian equation of a plane"
+      ],
+      "context": "The point $\\text{P}(-1, 1, -13)$ lies on the line $L_1$. The line $L_1$ has a direction vector $\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}$.",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 1,
+          "prompt": "Write down a vector equation for $L_1$ in the form $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$.",
+          "steps": [
+            {
+              "label": "Substitute the position and direction vectors",
+              "explanation": "From the Formula Booklet (AHL 3.14), the vector equation of a line through point with position vector $\\mathbf{a}$ and direction vector $\\mathbf{b}$ is $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$.",
+              "math": "L_1 : \\mathbf{r} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} + \\lambda\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $L_1 : \\mathbf{r} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} + \\lambda\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}$ (note: $\\mathbf{r} =$ must be seen)."
+          ],
+          "examinerNotes": "Always include $\\mathbf{r} =$ on the left-hand side of a vector equation of a line."
+        },
+        {
+          "id": "b",
+          "label": "(b)",
+          "marks": 2,
+          "prompt": "Find a vector equation for line $L_2$ in the form $\\mathbf{s} = \\mathbf{c} + \\mu\\mathbf{d}$, given that $L_2$ passes through the points $\\text{A}(2, -4, 2)$ and $\\text{B}(7, -6, 1)$.",
+          "steps": [
+            {
+              "label": "Find the direction vector $\\vec{\text{AB}}$",
+              "explanation": "Subtract the position vector of $\\text{A}$ from the position vector of $\\text{B}$.",
+              "math": "\\mathbf{d} = \\vec{\\text{AB}} = \\begin{pmatrix} 7 \\\\ -6 \\\\ 1 \\end{pmatrix} - \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the vector equation of $L_2$",
+              "explanation": "Use point $\\text{A}$ (or $\\text{B}$) as the position vector $\\mathbf{c}$.",
+              "math": "L_2 : \\mathbf{s} = \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} + \\mu\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1A1 $L_2 : \\mathbf{s} = \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} + \\mu\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}$ OR $\\mathbf{s} = \\begin{pmatrix} 7 \\\\ -6 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}$ (or equivalent)."
+          ],
+          "examinerNotes": "Be sure to write $\\mathbf{s} =$ (matching the prompt)."
+        },
+        {
+          "id": "c",
+          "label": "(c)",
+          "marks": 5,
+          "prompt": "Show that $L_1$ and $L_2$ are skew.",
+          "steps": [
+            {
+              "label": "Show the lines are not parallel",
+              "explanation": "Two lines are parallel only if their direction vectors are scalar multiples of each other.",
+              "math": "\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} \\neq k\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix} \\quad \\text{(e.g. } \\frac{5}{7} \\neq \\frac{-2}{1}\\text{)}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Equate corresponding components",
+              "explanation": "Assume for contradiction that $L_1$ and $L_2$ intersect, so all three components agree for some $\\lambda, \\mu \\in \\mathbb{R}$.",
+              "math": "\\begin{cases} -1 + 7\\lambda = 2 + 5\\mu & \\implies 7\\lambda - 5\\mu = 3 \\\\ 1 + \\lambda = -4 - 2\\mu & \\implies \\lambda + 2\\mu = -5 \\\\ -13 + 2\\lambda = 2 - \\mu & \\implies 2\\lambda + \\mu = 15 \\end{cases}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve the first two equations simultaneously",
+              "explanation": "From the second equation, $\\lambda = -5 - 2\\mu$. Substitute into the first equation.",
+              "math": "7(-5 - 2\\mu) - 5\\mu = 3 \\implies -35 - 19\\mu = 3 \\implies -19\\mu = 38 \\implies \\mu = -2 \\\\ \\lambda = -5 - 2(-2) = -1",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Check consistency in the third equation",
+              "explanation": "Substitute $\\lambda = -1$ and $\\mu = -2$ into the $z$-component equation.",
+              "math": "\\text{LHS} = -13 + 2(-1) = -15, \\quad \\text{RHS} = 2 - (-2) = 4 \\\\ -15 \\neq 4",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "R1 $\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} \\neq k\\begin{pmatrix} 7 \\\\ 1 \\\\ 2 \\end{pmatrix}$ so $L_1, L_2$ are not parallel.",
+            "M1 Equating any two components from each line.",
+            "M1 Solve simultaneously (1st/2nd, 1st/3rd, or 2nd/3rd components).",
+            "A1 $\\lambda = -1, \\mu = -2$ (or $\\frac{78}{17}, \\frac{99}{17}$ or $\\frac{35}{3}, -\\frac{25}{3}$).",
+            "R1 Check remaining component (e.g. $-15 \\neq 4$).",
+            "AG Hence lines are not parallel and do not intersect, so they are skew."
+          ],
+          "examinerNotes": "To prove lines are skew, you must establish BOTH conditions: (1) they are not parallel, and (2) they do not intersect."
+        },
+        {
+          "id": "d",
+          "label": "(d)",
+          "marks": 4,
+          "context": "The point $\\text{N}$ lies on $L_2$.",
+          "prompt": "Find $\\vec{\\text{PN}} \\cdot \\vec{\\text{AB}}$ in terms of $\\mu$.",
+          "steps": [
+            {
+              "label": "Express $\\vec{\text{PN}}$ in terms of $\\mu$",
+              "explanation": "Since $\\text{N}$ lies on $L_2$, $\\vec{\\text{ON}} = \\begin{pmatrix} 2 + 5\\mu \\\\ -4 - 2\\mu \\\\ 2 - \\mu \\end{pmatrix}$. Subtract $\\vec{\\text{OP}} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix}$.",
+              "math": "\\vec{\\text{PN}} = \\vec{\\text{ON}} - \\vec{\\text{OP}} = \\begin{pmatrix} 2 + 5\\mu \\\\ -4 - 2\\mu \\\\ 2 - \\mu \\end{pmatrix} - \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} = \\begin{pmatrix} 3 + 5\\mu \\\\ -5 - 2\\mu \\\\ 15 - \\mu \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compute the scalar product $\\vec{\text{PN}} \\cdot \\vec{\text{AB}}$",
+              "explanation": "Use the scalar product formula (Formula Booklet, AHL 3.13) with $\\vec{\\text{AB}} = \\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix}$.",
+              "math": "\\vec{\\text{PN}} \\cdot \\vec{\\text{AB}} = \\begin{pmatrix} 3 + 5\\mu \\\\ -5 - 2\\mu \\\\ 15 - \\mu \\end{pmatrix} \\cdot \\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} = 5(3 + 5\\mu) - 2(-5 - 2\\mu) - 1(15 - \\mu) \\\\ = (15 + 25\\mu) + (10 + 4\\mu) + (-15 + \\mu) = 10 + 30\\mu",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to calculate $\\vec{\\text{PN}} = \\vec{\\text{ON}} - \\vec{\\text{OP}}$.",
+            "A1 $\\vec{\\text{PN}} = \\begin{pmatrix} 3 + 5\\mu \\\\ -5 - 2\\mu \\\\ 15 - \\mu \\end{pmatrix}$.",
+            "(M1) Attempt to calculate $\\vec{\\text{PN}} \\cdot \\vec{\\text{AB}}$.",
+            "A1 $10 + 30\\mu$."
+          ],
+          "examinerNotes": "Notice the coefficient of $\\mu$ equals $|\\vec{\\text{AB}}|^2 = 5^2 + (-2)^2 + (-1)^2 = 30$, which is a useful sanity check."
+        },
+        {
+          "id": "e",
+          "label": "(e)",
+          "marks": 3,
+          "context": "Given that $\\text{N}$ is the point on $L_2$ that lies closest to $\\text{P}$,",
+          "prompt": "find the coordinates of $\\text{N}$.",
+          "steps": [
+            {
+              "label": "Use perpendicularity to solve for $\\mu$",
+              "explanation": "The closest point $\\text{N}$ on $L_2$ to $\\text{P}$ occurs when $\\vec{\\text{PN}}$ is perpendicular to the direction vector $\\vec{\\text{AB}}$, so $\\vec{\\text{PN}} \\cdot \\vec{\\text{AB}} = 0$.",
+              "math": "10 + 30\\mu = 0 \\implies \\mu = -\\frac{1}{3}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $\\mu = -\\frac{1}{3}$ into $L_2$",
+              "explanation": "Compute the exact coordinates of $\\text{N}$.",
+              "math": "\\vec{\\text{ON}} = \\begin{pmatrix} 2 \\\\ -4 \\\\ 2 \\end{pmatrix} - \\frac{1}{3}\\begin{pmatrix} 5 \\\\ -2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} \\frac{1}{3} \\\\ -\\frac{10}{3} \\\\ \\frac{7}{3} \\end{pmatrix} \\implies \\text{N}\\left(\\frac{1}{3}, -\\frac{10}{3}, \\frac{7}{3}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Setting and solving $10 + 30\\mu = 0$.",
+            "A1 $\\mu = -\\frac{1}{3}$.",
+            "A1 $\\text{N}\\left(\\frac{1}{3}, -\\frac{10}{3}, \\frac{7}{3}\\right)$."
+          ],
+          "examinerNotes": "Give exact fractions rather than rounded decimals on Paper 1."
+        },
+        {
+          "id": "f",
+          "label": "(f)",
+          "marks": 4,
+          "context": "Point $\\text{O}$ denotes the origin $(0, 0, 0)$.",
+          "prompt": "Find the equation of the plane containing points $\\text{O}$, $\\text{P}$ and $\\text{N}$, giving your answer in the form $\\alpha x + \\beta y + \\gamma z = \\delta$, where $\\alpha, \\beta, \\gamma, \\delta \\in \\mathbb{Z}$.",
+          "steps": [
+            {
+              "label": "Select two direction vectors lying in the plane",
+              "explanation": "Since the plane passes through the origin $\\text{O}$, we can use $\\vec{\\text{OP}}$ and a convenient integer multiple $3\\vec{\\text{ON}}$ to avoid fractions.",
+              "math": "\\mathbf{u} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix}, \\quad \\mathbf{v} = 3\\vec{\\text{ON}} = \\begin{pmatrix} 1 \\\\ -10 \\\\ 7 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find a normal vector via the vector product",
+              "explanation": "Using the vector product (Formula Booklet, AHL 3.16), $\\mathbf{n} = \\mathbf{u} \\times \\mathbf{v}$ is normal to the plane.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -10 \\\\ 7 \\end{pmatrix} = \\begin{pmatrix} (1)(7) - (-13)(-10) \\\\ (-13)(1) - (-1)(7) \\\\ (-1)(-10) - (1)(1) \\end{pmatrix} = \\begin{pmatrix} -123 \\\\ -6 \\\\ 9 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Write the Cartesian equation",
+              "explanation": "Since the plane contains the origin $\\text{O}(0, 0, 0)$, $\\delta = \\mathbf{n} \\cdot \\mathbf{0} = 0$. Dividing by $-3$ gives the simplest integer form.",
+              "math": "-123x - 6y + 9z = 0 \\quad \\text{(or } 41x + 2y - 3z = 0\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) Considers the vectors $k\\begin{pmatrix} -1 \\\\ 1 \\\\ -13 \\end{pmatrix}$ and $s\\begin{pmatrix} 1 \\\\ -10 \\\\ 7 \\end{pmatrix}$ (or equivalent).",
+            "(M1) Attempt to find cross product in either order.",
+            "A1 $\\begin{pmatrix} -123 \\\\ -6 \\\\ 9 \\end{pmatrix}$ (or equivalent multiple such as $\\begin{pmatrix} 41 \\\\ 2 \\\\ -3 \\end{pmatrix}$).",
+            "A1 $-123x - 6y + 9z = 0$ (or equivalent, e.g. $41x + 2y - 3z = 0$)."
+          ],
+          "examinerNotes": "Scaling $\\vec{\\text{ON}}$ by $3$ before taking the cross product dramatically reduces the chance of fraction arithmetic errors."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q6",
+      "label": "Nov 2025 · P2 TZ1 · Q12",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "November 2025, Paper 2, TZ1, Question 12 (Calculator allowed)",
+      "subtopics": [
+        "Vector product",
+        "Area of a triangle",
+        "Intersection of lines",
+        "Vector and Cartesian equations of a plane",
+        "Volume of a pyramid"
+      ],
+      "context": "The equations of two lines, $L_1$ and $L_2$, are given by:$$L_1 : \\mathbf{r}_1 = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} + s\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} \\text{ where } s \\in \\mathbb{R}$$$$L_2 : \\frac{x + 1}{2} = y - 7 = \\frac{z + 5}{3}$$",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 3,
+          "prompt": "Show that the position vector of the point of intersection of $L_1$ and $L_2$ is $\\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}$.",
+          "steps": [
+            {
+              "label": "Convert $L_2$ to vector form and equate components",
+              "explanation": "Set each fraction in $L_2$ equal to a parameter $t \\in \\mathbb{R}$ to get $\\mathbf{r}_2 = \\begin{pmatrix} -1 \\\\ 7 \\\\ -5 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$. Equate components with $L_1$.",
+              "math": "\\begin{cases} 5 + s = -1 + 2t \\\\ 4 - s = 7 + t \\\\ 2 + s = -5 + 3t \\end{cases}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $s$ and $t$",
+              "explanation": "Add the first two equations to eliminate $s$.",
+              "math": "9 = 6 + 3t \\implies t = 1 \\\\ s = -1 + 2(1) - 5 = -4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute back to verify all three components",
+              "explanation": "Substitute $s = -4$ into $L_1$ (and check $t = 1$ in $L_2$).",
+              "math": "\\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} - 4\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 7 \\\\ -5 \\end{pmatrix} + 1\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to set up a system of equations with at least one correct equation.",
+            "A1 $t = 1$ OR $s = -4$.",
+            "A1 Substituting $s = -4$ into $L_1$ or $t = 1$ into $L_2$.",
+            "AG Point of intersection $\\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Showing the substitution into both lines (or verifying the third component equation $2 + (-4) = -5 + 3(1) = -2$) is essential in a 'Show that' question."
+        },
+        {
+          "id": "b-i",
+          "label": "(b)(i)",
+          "marks": 1,
+          "context": "The plane $\\Pi$ contains the lines $L_1$ and $L_2$.",
+          "prompt": "Write down the equation of $\\Pi$, giving your answer in the form $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b} + \\mu\\mathbf{c}$ where $\\lambda, \\mu \\in \\mathbb{R}$.",
+          "steps": [
+            {
+              "label": "Form the vector equation of the plane",
+              "explanation": "From the Formula Booklet (AHL 3.17), use any point on $L_1$ or $L_2$ (such as the intersection $(1, 8, -2)$) and the direction vectors of $L_1$ and $L_2$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\mathbf{r} = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix}$ OR using $\\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix}$ or $\\begin{pmatrix} -1 \\\\ 7 \\\\ -5 \\end{pmatrix}$ (note: $\\mathbf{r} =$ must be seen)."
+          ],
+          "examinerNotes": "Be sure to include $\\mathbf{r} =$."
+        },
+        {
+          "id": "b-ii",
+          "label": "(b)(ii)",
+          "marks": 2,
+          "prompt": "Given that $\\mathbf{b} \\times \\mathbf{c} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$, show that the Cartesian equation of $\\Pi$ is $4x + y - 3z = 18$.",
+          "steps": [
+            {
+              "label": "Apply the normal form of a plane equation",
+              "explanation": "Since $\\mathbf{n} = \\mathbf{b} \\times \\mathbf{c}$ is normal to $\\Pi$, use $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ (Formula Booklet, AHL 3.17).",
+              "math": "\\mathbf{r} \\cdot \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 4 \\\\ 2 \\end{pmatrix} \\cdot \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix} = -20 - 4 + 6 = -18",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through by $-1$",
+              "explanation": "Rearrange into the required form.",
+              "math": "-4x - y + 3z = -18 \\implies 4x + y - 3z = 18",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 Writing $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ with $\\mathbf{n} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$.",
+            "A1 $-4x - y + 3z = -18$ (or finding $k = 18$ for $-4x - y + 3z = k$ / equivalent).",
+            "AG $4x + y - 3z = 18$."
+          ],
+          "examinerNotes": "Any known point on $\\Pi$ (such as $(5, 4, 2)$, $(1, 8, -2)$, or $(-1, 7, -5)$) can be substituted."
+        },
+        {
+          "id": "c-i",
+          "label": "(c)(i)",
+          "marks": 1,
+          "context": "The plane intersects the coordinate axes at $\\text{P}(4.5, 0, 0)$, $\\text{Q}(0, q, 0)$, and $\\text{R}(0, 0, r)$.",
+          "prompt": "Write down the value of $q$.",
+          "steps": [
+            {
+              "label": "Substitute $x = 0, z = 0$ into $\\Pi$",
+              "explanation": "The $y$-intercept occurs when $x = z = 0$ in $4x + y - 3z = 18$.",
+              "math": "4(0) + q - 3(0) = 18 \\implies q = 18",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $q = 18$."
+          ],
+          "examinerNotes": "Quick mental substitution gives both intercepts immediately."
+        },
+        {
+          "id": "c-ii",
+          "label": "(c)(ii)",
+          "marks": 1,
+          "prompt": "Write down the value of $r$.",
+          "steps": [
+            {
+              "label": "Substitute $x = 0, y = 0$ into $\\Pi$",
+              "explanation": "The $z$-intercept occurs when $x = y = 0$ in $4x + y - 3z = 18$.",
+              "math": "4(0) + 0 - 3r = 18 \\implies r = -6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $r = -6$."
+          ],
+          "examinerNotes": "Watch the negative sign on $-3z$."
+        },
+        {
+          "id": "d",
+          "label": "(d)",
+          "marks": 5,
+          "prompt": "Use a vector method to find the area of the triangle $\\text{PQR}$.",
+          "steps": [
+            {
+              "label": "Find two adjacent edge vectors of $\triangle\text{PQR}$",
+              "explanation": "With $\\text{P}(4.5, 0, 0)$, $\\text{Q}(0, 18, 0)$, and $\\text{R}(0, 0, -6)$, compute $\\vec{\\text{PQ}}$ and $\\vec{\\text{PR}}$.",
+              "math": "\\vec{\\text{PQ}} = \\begin{pmatrix} -4.5 \\\\ 18 \\\\ 0 \\end{pmatrix}, \\quad \\vec{\\text{PR}} = \\begin{pmatrix} -4.5 \\\\ 0 \\\\ -6 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the vector product $\\vec{\text{PQ}} \\times \\vec{\text{PR}}$",
+              "explanation": "From the Formula Booklet (AHL 3.16), calculate the cross product.",
+              "math": "\\vec{\\text{PQ}} \\times \\vec{\\text{PR}} = \\begin{pmatrix} (18)(-6) - (0)(0) \\\\ (0)(-4.5) - (-4.5)(-6) \\\\ (-4.5)(0) - (18)(-4.5) \\end{pmatrix} = \\begin{pmatrix} -108 \\\\ -27 \\\\ 81 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Calculate half the magnitude of the vector product",
+              "explanation": "The area of a triangle with adjacent side vectors $\\mathbf{v}, \\mathbf{w}$ is $\\frac{1}{2}|\\mathbf{v} \\times \\mathbf{w}|$ (Formula Booklet, AHL 3.16).",
+              "math": "\\left|\\vec{\\text{PQ}} \\times \\vec{\\text{PR}}\\right| = \\sqrt{(-108)^2 + (-27)^2 + 81^2} = \\sqrt{18\\,954} = 27\\sqrt{26} \\\\ \\text{Area} = \\frac{1}{2}\\sqrt{18\\,954} = \\frac{27\\sqrt{26}}{2} = 68.8367\\ldots \\approx 68.8",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\vec{\\text{PQ}} = \\begin{pmatrix} -4.5 \\\\ 18 \\\\ 0 \\end{pmatrix}$ OR $\\vec{\\text{PR}} = \\begin{pmatrix} -4.5 \\\\ 0 \\\\ -6 \\end{pmatrix}$ seen anywhere.",
+            "(M1) Attempt to find $\\vec{\\text{PQ}} \\times \\vec{\\text{PR}}$.",
+            "A1 $\\vec{\\text{PQ}} \\times \\vec{\\text{PR}} = \\begin{pmatrix} -108 \\\\ -27 \\\\ 81 \\end{pmatrix}$.",
+            "(M1) Attempt to find magnitude of their cross product.",
+            "A1 $\\text{Area} = 68.8$ (exact: $\\frac{1}{2}\\sqrt{18\\,954} = \\frac{27\\sqrt{26}}{2}$)."
+          ],
+          "examinerNotes": "Notice that $\\begin{pmatrix} -108 \\\\ -27 \\\\ 81 \\end{pmatrix} = 27\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$, which is parallel to the normal vector of $\\Pi$ — a great built-in check!"
+        },
+        {
+          "id": "e",
+          "label": "(e)",
+          "marks": 2,
+          "context": "Another line, $L_3$, is normal to $\\Pi$ and passes through the point of intersection of $L_1$ and $L_2$.",
+          "prompt": "Write down an equation for $L_3$ in the form $\\mathbf{r}_3 = \\mathbf{m} + \\gamma\\mathbf{n}$.",
+          "steps": [
+            {
+              "label": "Combine the intersection point and normal vector",
+              "explanation": "Use the intersection point $(1, 8, -2)$ from part (a) and the normal $\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$ (or $\\begin{pmatrix} 4 \\\\ 1 \\\\ -3 \\end{pmatrix}$).",
+              "math": "\\mathbf{r}_3 = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} + \\gamma\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "A2 $\\mathbf{r}_3 = \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} + \\gamma\\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$ (accept any non-zero multiple of the direction vector; award A1A0 if $\\mathbf{r}_3 =$ is not seen)."
+          ],
+          "examinerNotes": "Include $\\mathbf{r}_3 =$ to avoid losing a mark."
+        },
+        {
+          "id": "f",
+          "label": "(f)",
+          "marks": 2,
+          "context": "Given that the point $\\text{S}(-11, 5, 7)$ lies on the line $L_3$,",
+          "prompt": "find $\\gamma$.",
+          "steps": [
+            {
+              "label": "Equate $\\mathbf{r}_3$ to the position vector of $\text{S}$",
+              "explanation": "Set each component of $\\mathbf{r}_3$ equal to $(-11, 5, 7)$ and solve for $\\gamma$.",
+              "math": "\\begin{cases} 1 - 4\\gamma = -11 \\\\ 8 - \\gamma = 5 \\\\ -2 + 3\\gamma = 7 \\end{cases} \\implies \\gamma = 3",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to set $\\mathbf{r}_3$ equal to $\\begin{pmatrix} -11 \\\\ 5 \\\\ 7 \\end{pmatrix}$.",
+            "A1 $\\gamma = 3$ (or $\\gamma = -3$ if using direction vector $\\begin{pmatrix} 4 \\\\ 1 \\\\ -3 \\end{pmatrix}$)."
+          ],
+          "examinerNotes": "All three equations must yield the same value of $\\gamma$."
+        },
+        {
+          "id": "g",
+          "label": "(g)",
+          "marks": 4,
+          "prompt": "Hence, find the volume of pyramid $\\text{PQRS}$.",
+          "steps": [
+            {
+              "label": "Find the perpendicular height of the pyramid",
+              "explanation": "Since $L_3$ is normal to $\\Pi$ and passes through the base at $(1, 8, -2)$, the perpendicular height $h$ from apex $\\text{S}$ to base $\\triangle\\text{PQR}$ is the magnitude of the displacement vector from $(1, 8, -2)$ to $\\text{S}(-11, 5, 7)$ (i.e. $|3\\mathbf{n}|$).",
+              "math": "\\mathbf{h} = \\begin{pmatrix} -11 \\\\ 5 \\\\ 7 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 8 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -12 \\\\ -3 \\\\ 9 \\end{pmatrix} \\\\ h = \\sqrt{(-12)^2 + (-3)^2 + 9^2} = \\sqrt{234} = 3\\sqrt{26} = 15.2970\\ldots",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the pyramid volume formula",
+              "explanation": "From the Formula Booklet (SL 3.1), $V = \\frac{1}{3}Ah$, using the exact area $A = \\frac{27\\sqrt{26}}{2}$ from part (d).",
+              "math": "V = \\frac{1}{3} \\times \\frac{27\\sqrt{26}}{2} \\times 3\\sqrt{26} = \\frac{27 \\times 26}{2} = 27 \\times 13 = 351\\text{ (cubic units)}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to subtract position vectors (or consider $3\\mathbf{n}$).",
+            "A1 Height $= \\sqrt{234} = 3\\sqrt{26} = 15.2970\\ldots$.",
+            "(M1) Attempt to substitute values into $V = \\frac{1}{3}Ah$: $\\frac{1}{3} \\times \\frac{1}{2}\\sqrt{18\\,954} \\times \\sqrt{234}$.",
+            "A1 $V = 351$ (exact cubic units)."
+          ],
+          "examinerNotes": "Using exact surd values gives the clean exact answer $351$ without any rounding error."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q7",
+      "label": "May 2026 · P1 TZA · Q9",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2026, Paper 1, TZA, Question 9 (No calculator — no official markscheme)",
+      "subtopics": [
+        "Vector product",
+        "Scalar product",
+        "Perpendicular and parallel vectors",
+        "Vector triple product"
+      ],
+      "context": "Consider non-zero vectors $\\mathbf{a}$, $\\mathbf{b}$ and $\\mathbf{c}$ in three-dimensional space. The non-zero vector $\\mathbf{v}$ is defined as $\\mathbf{v} = (\\mathbf{a} \\cdot \\mathbf{c})\\mathbf{b} - (\\mathbf{a} \\cdot \\mathbf{b})\\mathbf{c}$.",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 2,
+          "prompt": "Show that $\\mathbf{v} \\cdot \\mathbf{a} = 0$.",
+          "steps": [
+            {
+              "label": "Take the scalar product of $\\mathbf{v}$ with $\\mathbf{a}$",
+              "explanation": "Use the distributive property of the scalar product (IB Math AA HL Formula Booklet, AHL 3.13): $(\\mathbf{x} - \\mathbf{y}) \\cdot \\mathbf{a} = \\mathbf{x} \\cdot \\mathbf{a} - \\mathbf{y} \\cdot \\mathbf{a}$, and note that $\\mathbf{a} \\cdot \\mathbf{c}$ and $\\mathbf{a} \\cdot \\mathbf{b}$ are scalars.",
+              "math": "\\mathbf{v} \\cdot \\mathbf{a} = \\big((\\mathbf{a} \\cdot \\mathbf{c})\\mathbf{b} - (\\mathbf{a} \\cdot \\mathbf{b})\\mathbf{c}\\big) \\cdot \\mathbf{a} = (\\mathbf{a} \\cdot \\mathbf{c})(\\mathbf{b} \\cdot \\mathbf{a}) - (\\mathbf{a} \\cdot \\mathbf{b})(\\mathbf{c} \\cdot \\mathbf{a})",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply commutativity of the scalar product",
+              "explanation": "Since the scalar product is commutative ($\\mathbf{b} \\cdot \\mathbf{a} = \\mathbf{a} \\cdot \\mathbf{b}$ and $\\mathbf{c} \\cdot \\mathbf{a} = \\mathbf{a} \\cdot \\mathbf{c}$), the two terms are equal and cancel.",
+              "math": "= (\\mathbf{a} \\cdot \\mathbf{c})(\\mathbf{a} \\cdot \\mathbf{b}) - (\\mathbf{a} \\cdot \\mathbf{b})(\\mathbf{a} \\cdot \\mathbf{c}) = 0",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "M1 Expanding $\\mathbf{v} \\cdot \\mathbf{a} = (\\mathbf{a} \\cdot \\mathbf{c})(\\mathbf{b} \\cdot \\mathbf{a}) - (\\mathbf{a} \\cdot \\mathbf{b})(\\mathbf{c} \\cdot \\mathbf{a})$.",
+            "A1 Using commutativity of the scalar product ($\\mathbf{b} \\cdot \\mathbf{a} = \\mathbf{a} \\cdot \\mathbf{b}$ and $\\mathbf{c} \\cdot \\mathbf{a} = \\mathbf{a} \\cdot \\mathbf{c}$) to conclude $\\mathbf{v} \\cdot \\mathbf{a} = 0$.",
+            "AG $\\mathbf{v} \\cdot \\mathbf{a} = 0$."
+          ],
+          "examinerNotes": "Be careful not to treat $\\mathbf{a} \\cdot \\mathbf{b}$ as a vector — it is a scalar, so ordinary multiplication commutes with vectors."
+        },
+        {
+          "id": "b-i",
+          "label": "(b)(i)",
+          "marks": 1,
+          "context": "It is given that $\\mathbf{b} \\times \\mathbf{c}$ and $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c})$ are non-zero vectors.",
+          "prompt": "Justify why $\\mathbf{b} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$.",
+          "steps": [
+            {
+              "label": "Use the geometric property of the vector product",
+              "explanation": "From the definition of the vector product (IB Math AA HL Formula Booklet, AHL 3.16), the vector $\\mathbf{b} \\times \\mathbf{c}$ is perpendicular to both $\\mathbf{b}$ and $\\mathbf{c}$. Since the scalar product of two perpendicular vectors is $0$, $\\mathbf{b} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$.",
+              "math": "\\mathbf{b} \\perp (\\mathbf{b} \\times \\mathbf{c}) \\implies \\mathbf{b} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "R1 Clear statement that $\\mathbf{b} \\times \\mathbf{c}$ is perpendicular to $\\mathbf{b}$, so their scalar product is zero."
+          ],
+          "examinerNotes": "By the same reasoning, $\\mathbf{c} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$, which you will use immediately in part (b)(ii)."
+        },
+        {
+          "id": "b-ii",
+          "label": "(b)(ii)",
+          "marks": 3,
+          "prompt": "Show that $\\mathbf{v} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$.",
+          "steps": [
+            {
+              "label": "Expand $\\mathbf{v} \\cdot (\\mathbf{b} \\times \\mathbf{c})$",
+              "explanation": "Substitute $\\mathbf{v} = (\\mathbf{a} \\cdot \\mathbf{c})\\mathbf{b} - (\\mathbf{a} \\cdot \\mathbf{b})\\mathbf{c}$ and distribute the scalar product.",
+              "math": "\\mathbf{v} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = (\\mathbf{a} \\cdot \\mathbf{c})\\big(\\mathbf{b} \\cdot (\\mathbf{b} \\times \\mathbf{c})\\big) - (\\mathbf{a} \\cdot \\mathbf{b})\\big(\\mathbf{c} \\cdot (\\mathbf{b} \\times \\mathbf{c})\\big)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Use perpendicularity of $\\mathbf{b} \\times \\mathbf{c}$ to both $\\mathbf{b}$ and $\\mathbf{c}$",
+              "explanation": "From part (b)(i), $\\mathbf{b} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$. Similarly, $\\mathbf{b} \\times \\mathbf{c}$ is perpendicular to $\\mathbf{c}$, so $\\mathbf{c} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$.",
+              "math": "= (\\mathbf{a} \\cdot \\mathbf{c})(0) - (\\mathbf{a} \\cdot \\mathbf{b})(0) = 0",
+              "markTag": "A1A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "M1 Distributing $\\mathbf{v} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = (\\mathbf{a} \\cdot \\mathbf{c})\\big(\\mathbf{b} \\cdot (\\mathbf{b} \\times \\mathbf{c})\\big) - (\\mathbf{a} \\cdot \\mathbf{b})\\big(\\mathbf{c} \\cdot (\\mathbf{b} \\times \\mathbf{c})\\big)$.",
+            "A1 Explaining that $\\mathbf{c} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$ because $\\mathbf{b} \\times \\mathbf{c}$ is perpendicular to $\\mathbf{c}$.",
+            "A1 Substituting both zero scalar products to conclude $\\mathbf{v} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$.",
+            "AG $\\mathbf{v} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = 0$."
+          ],
+          "examinerNotes": "This proves $\\mathbf{v}$ lies in the plane spanned by $\\mathbf{b}$ and $\\mathbf{c}$ (which is also directly visible from the definition of $\\mathbf{v}$)."
+        },
+        {
+          "id": "c",
+          "label": "(c)",
+          "marks": 2,
+          "prompt": "Hence, state the geometrical relationship between $\\mathbf{v}$ and $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c})$, briefly justifying your answer.",
+          "steps": [
+            {
+              "label": "Identify that both vectors are perpendicular to both $\\mathbf{a}$ and $\\mathbf{b} \\times \\mathbf{c}$",
+              "explanation": "From parts (a) and (b)(ii), the non-zero vector $\\mathbf{v}$ is perpendicular to both $\\mathbf{a}$ and $\\mathbf{b} \\times \\mathbf{c}$. By definition of the vector product, the non-zero vector $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c})$ is also perpendicular to both $\\mathbf{a}$ and $\\mathbf{b} \\times \\mathbf{c}$.",
+              "math": "\\mathbf{v} \\perp \\mathbf{a},\\; \\mathbf{v} \\perp (\\mathbf{b} \\times \\mathbf{c}) \\\\ \\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c}) \\perp \\mathbf{a},\\; \\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c}) \\perp (\\mathbf{b} \\times \\mathbf{c})",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that the two vectors are parallel",
+              "explanation": "Since $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c}) \\neq \\mathbf{0}$, the vectors $\\mathbf{a}$ and $\\mathbf{b} \\times \\mathbf{c}$ are non-parallel. In three-dimensional space, the direction perpendicular to two non-parallel vectors is unique (up to a scalar multiple), so $\\mathbf{v}$ and $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c})$ are parallel.",
+              "math": "\\mathbf{v} \\parallel \\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "A1 $\\mathbf{v}$ and $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c})$ are parallel.",
+            "R1 Justification: both non-zero vectors are perpendicular to both $\\mathbf{a}$ and $\\mathbf{b} \\times \\mathbf{c}$ (and since $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c}) \\neq \\mathbf{0}$, $\\mathbf{a}$ and $\\mathbf{b} \\times \\mathbf{c}$ are not parallel, so their common perpendicular direction is unique in 3D space)."
+          ],
+          "examinerNotes": "This question is a guided proof of the direction of the vector triple product (BAC-CAB) identity: $\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c}) = (\\mathbf{a} \\cdot \\mathbf{c})\\mathbf{b} - (\\mathbf{a} \\cdot \\mathbf{b})\\mathbf{c}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q8",
+      "label": "May 2026 · P2 TZA · Q11",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2026, Paper 2, TZA, Question 11 (Calculator allowed — no official markscheme)",
+      "subtopics": [
+        "Vector product",
+        "Vector equation of a line",
+        "Intersection of a line and a plane",
+        "Surface area of cone and hemisphere",
+        "Scalar product",
+        "Cartesian equation of a plane"
+      ],
+      "context": "A child's toy is made from a solid right cone and a solid hemisphere of equal radius. The circular faces of each solid are joined to form a single circle $\\text{C}$. The point $\\text{P}$ lies on the circumference of $\\text{C}$, and the point $\\text{V}$ is the vertex of the cone as shown in the following diagram. In this question, all units are given in $\\text{cm}$. The toy is positioned so that the circle $\\text{C}$ lies completely within the plane defined by $x + 2y - z = 5$. The point $\\text{P}$ has coordinates $(-3, 6, 4)$ and the point $\\text{V}$ has coordinates $(4, 16, -5)$.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-3-16-vector-product/q8-cone-hemisphere.svg",
+          "alt": "Solid right cone joined to a solid hemisphere along circular face C, with right-angle mark at centre of C, point P on circumference of C, and cone vertex V.",
+          "caption": "Composite toy made of a right cone and hemisphere sharing circle $\\text{C}$"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 3,
+          "prompt": "Find a vector equation for the line passing through $\\text{V}$ and the centre of $\\text{C}$.",
+          "steps": [
+            {
+              "label": "Identify the direction vector from the plane normal",
+              "explanation": "Since the toy has a right cone whose base $\\text{C}$ lies in the plane $x + 2y - z = 5$, the axis through $\\text{V}$ and the centre of $\\text{C}$ is perpendicular to that plane. From the Formula Booklet (AHL 3.17), its normal vector is $\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the vector equation of the line through $\text{V}$",
+              "explanation": "From the Formula Booklet (AHL 3.14), $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$ with $\\mathbf{a} = \\vec{\\text{OV}} = \\begin{pmatrix} 4 \\\\ 16 \\\\ -5 \\end{pmatrix}$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 16 \\\\ -5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "(M1) Recognizing the line through $\\text{V}$ and the centre of $\\text{C}$ is perpendicular to the plane $x + 2y - z = 5$.",
+            "(A1) Direction vector $\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ (or non-zero multiple).",
+            "A1 $\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 16 \\\\ -5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ (must include $\\mathbf{r} =$)."
+          ],
+          "examinerNotes": "Remember to include $\\mathbf{r} =$ on the left-hand side of a vector equation of a line."
+        },
+        {
+          "id": "b",
+          "label": "(b)",
+          "marks": 3,
+          "prompt": "Find the coordinates of the centre of $\\text{C}$.",
+          "steps": [
+            {
+              "label": "Substitute parametric coordinates into the plane equation",
+              "explanation": "The centre $\\text{M}$ of circle $\\text{C}$ is the intersection of the line from part (a) with the plane $x + 2y - z = 5$. Write $x = 4 + \\lambda$, $y = 16 + 2\\lambda$, $z = -5 - \\lambda$.",
+              "math": "(4 + \\lambda) + 2(16 + 2\\lambda) - (-5 - \\lambda) = 5 \\\\ 4 + \\lambda + 32 + 4\\lambda + 5 + \\lambda = 5 \\\\ 6\\lambda + 41 = 5 \\implies 6\\lambda = -36 \\implies \\lambda = -6",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the coordinates of the centre",
+              "explanation": "Substitute $\\lambda = -6$ into the vector equation of the line.",
+              "math": "\\vec{\\text{OM}} = \\begin{pmatrix} 4 \\\\ 16 \\\\ -5 \\end{pmatrix} - 6\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} -2 \\\\ 4 \\\\ 1 \\end{pmatrix} \\implies (-2, 4, 1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "(M1) Substituting $x = 4 + \\lambda$, $y = 16 + 2\\lambda$, $z = -5 - \\lambda$ into $x + 2y - z = 5$.",
+            "A1 $\\lambda = -6$.",
+            "A1 $(-2, 4, 1)$."
+          ],
+          "examinerNotes": "Verify $(-2, 4, 1)$ lies on the plane: $-2 + 2(4) - 1 = 5$."
+        },
+        {
+          "id": "c-i",
+          "label": "(c)(i)",
+          "marks": 2,
+          "prompt": "Show that the radius of $\\text{C}$ is $\\sqrt{14}\\text{ cm}$.",
+          "steps": [
+            {
+              "label": "Compute the distance from centre $(-2, 4, 1)$ to $\text{P}(-3, 6, 4)$",
+              "explanation": "Since $\\text{P}$ lies on the circumference of $\\text{C}$, the radius is the distance $r = |\\vec{\\text{MP}}|$ (IB Math AA HL Formula Booklet, SL 3.1).",
+              "math": "\\vec{\\text{MP}} = \\begin{pmatrix} -3 - (-2) \\\\ 6 - 4 \\\\ 4 - 1 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 2 \\\\ 3 \\end{pmatrix} \\\\ r = \\sqrt{(-1)^2 + 2^2 + 3^2} = \\sqrt{1 + 4 + 9} = \\sqrt{14}\\text{ cm}",
+              "markTag": "(M1)A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "(M1) Attempt to find distance between $(-2, 4, 1)$ and $(-3, 6, 4)$.",
+            "A1 $\\sqrt{(-1)^2 + 2^2 + 3^2} = \\sqrt{14}\\text{ cm}$.",
+            "AG $r = \\sqrt{14}\\text{ cm}$."
+          ],
+          "examinerNotes": "Getting $\\sqrt{14}$ confirms your coordinates of the centre from part (b) are exact."
+        },
+        {
+          "id": "c-ii",
+          "label": "(c)(ii)",
+          "marks": 4,
+          "prompt": "Find the total surface area of the toy.",
+          "steps": [
+            {
+              "label": "Find the slant height $l$ of the cone",
+              "explanation": "The slant height $l$ is the distance from vertex $\\text{V}(4, 16, -5)$ to point $\\text{P}(-3, 6, 4)$ on the circumference.",
+              "math": "\\vec{\\text{VP}} = \\begin{pmatrix} -3 - 4 \\\\ 6 - 16 \\\\ 4 - (-5) \\end{pmatrix} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix} \\\\ l = |\\vec{\\text{VP}}| = \\sqrt{(-7)^2 + (-10)^2 + 9^2} = \\sqrt{49 + 100 + 81} = \\sqrt{230}\\text{ cm}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Sum the curved surface areas of the hemisphere and cone",
+              "explanation": "The shared circular face $\\text{C}$ is internal, so the total surface area is the curved surface of the hemisphere ($2\\pi r^2$, half of $4\\pi r^2$) plus the curved surface of the cone ($\\pi r l$) (Formula Booklet, SL 3.1).",
+              "math": "A = 2\\pi r^2 + \\pi r l = 2\\pi(\\sqrt{14})^2 + \\pi\\sqrt{14}\\sqrt{230} \\\\ = 28\\pi + 2\\pi\\sqrt{805} = 266.234\\ldots \\approx 266\\text{ cm}^2",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "(M1) Attempt to find slant height $l = |\\vec{\\text{VP}}|$ (or cone height $h = \\sqrt{216}$ and Pythagoras $l = \\sqrt{r^2 + h^2}$).",
+            "A1 $l = \\sqrt{230}\\text{ cm}$ ($15.1657\\ldots\\text{ cm}$).",
+            "(M1) Adding curved surface area of cone $\\pi r l$ and curved surface area of hemisphere $2\\pi r^2$.",
+            "A1 $266\\text{ cm}^2$ ($266.234\\ldots$; exact: $(28 + 2\\sqrt{805})\\pi\\text{ cm}^2$)."
+          ],
+          "examinerNotes": "Do not add the base area $\\pi r^2$ — the circular base joins the cone to the hemisphere and is inside the solid toy."
+        },
+        {
+          "id": "d",
+          "label": "(d)",
+          "marks": 3,
+          "context": "The toy is rotated so that the position of the vertex is fixed at $\\text{V}$ and the image $\\text{P}'$ of the point $\\text{P}$ has coordinates $(-9, 11, 1)$.",
+          "prompt": "Find angle $\\text{P}\\widehat{\\text{V}}\\text{P}'$, giving your answer in degrees.",
+          "steps": [
+            {
+              "label": "Compute the vectors $\\vec{\text{VP}}$ and $\\vec{\text{VP}'}$",
+              "explanation": "Both vectors originate at vertex $\\text{V}(4, 16, -5)$.",
+              "math": "\\vec{\\text{VP}} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix}, \\quad \\vec{\\text{VP}'} = \\begin{pmatrix} -9 - 4 \\\\ 11 - 16 \\\\ 1 - (-5) \\end{pmatrix} = \\begin{pmatrix} -13 \\\\ -5 \\\\ 6 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the scalar product angle formula",
+              "explanation": "From the Formula Booklet (AHL 3.13), $\\cos\\theta = \\frac{\\vec{\\text{VP}} \\cdot \\vec{\\text{VP}'}}{|\\vec{\\text{VP}}||\\vec{\\text{VP}'}|}$. Note that $|\\vec{\\text{VP}'}| = \\sqrt{169 + 25 + 36} = \\sqrt{230} = |\\vec{\\text{VP}}|$.",
+              "math": "\\vec{\\text{VP}} \\cdot \\vec{\\text{VP}'} = (-7)(-13) + (-10)(-5) + (9)(6) = 91 + 50 + 54 = 195 \\\\ \\cos(\\text{P}\\widehat{\\text{V}}\\text{P}') = \\frac{195}{\\sqrt{230}\\sqrt{230}} = \\frac{195}{230} = \\frac{39}{46}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the angle in degrees",
+              "explanation": "Take the inverse cosine in degree mode and round to 3 significant figures.",
+              "math": "\\text{P}\\widehat{\\text{V}}\\text{P}' = \\arccos\\left(\\frac{39}{46}\\right) = 32.0239\\ldots^\\circ \\approx 32.0^\\circ",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "(A1) $\\vec{\\text{VP}} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix}$ and $\\vec{\\text{VP}'} = \\begin{pmatrix} -13 \\\\ -5 \\\\ 6 \\end{pmatrix}$.",
+            "(M1) Applying $\\cos\\theta = \\frac{\\vec{\\text{VP}} \\cdot \\vec{\\text{VP}'}}{|\\vec{\\text{VP}}||\\vec{\\text{VP}'}|}$ (yielding $\\frac{195}{230} = \\frac{39}{46}$).",
+            "A1 $32.0^\\circ$ ($32.0239\\ldots^\\circ$)."
+          ],
+          "examinerNotes": "Because the toy is rotated about $\\text{V}$, $|\\vec{\\text{VP}'}|$ must equal $|\\vec{\\text{VP}}| = \\sqrt{230}$, which provides an instant check."
+        },
+        {
+          "id": "e",
+          "label": "(e)",
+          "marks": 4,
+          "prompt": "Find an equation of the plane containing the points $\\text{P}$, $\\text{V}$ and $\\text{P}'$, giving your answer in the form $ax + by + cz = d$, where $a, b, c, d \\in \\mathbb{Z}$.",
+          "steps": [
+            {
+              "label": "Compute a normal vector using the vector product",
+              "explanation": "The vector product $\\vec{\\text{VP}} \\times \\vec{\\text{VP}'}$ (Formula Booklet, AHL 3.16) is perpendicular to the plane containing $\\text{P}$, $\\text{V}$, and $\\text{P}'$.",
+              "math": "\\vec{\\text{VP}} \\times \\vec{\\text{VP}'} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix} \\times \\begin{pmatrix} -13 \\\\ -5 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} (-10)(6) - (9)(-5) \\\\ (9)(-13) - (-7)(6) \\\\ (-7)(-5) - (-10)(-13) \\end{pmatrix} = \\begin{pmatrix} -15 \\\\ -75 \\\\ -95 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify the normal vector",
+              "explanation": "Factor out $-5$ to obtain the simplest positive integer normal vector.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 3 \\\\ 15 \\\\ 19 \\end{pmatrix}",
+              "markTag": ""
+            },
+            {
+              "label": "Substitute a point to find $d$ and write the Cartesian equation",
+              "explanation": "Using $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ (Formula Booklet, AHL 3.17) with $\\text{V}(4, 16, -5)$:",
+              "math": "d = 3(4) + 15(16) + 19(-5) = 12 + 240 - 95 = 157 \\\\ 3x + 15y + 19z = 157",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Note: No official markscheme available for May 2026; allocation is derived from standard IB criteria.",
+            "(M1) Attempt to find normal vector via cross product of two vectors in the plane (e.g. $\\vec{\\text{VP}} \\times \\vec{\\text{VP}'}$).",
+            "A1 $\\begin{pmatrix} -15 \\\\ -75 \\\\ -95 \\end{pmatrix}$ or $\\begin{pmatrix} 3 \\\\ 15 \\\\ 19 \\end{pmatrix}$ (or any non-zero integer multiple).",
+            "(M1) Substituting $\\text{V}$, $\\text{P}$, or $\\text{P}'$ into $ax + by + cz = d$.",
+            "A1 $3x + 15y + 19z = 157$ (or equivalent integer multiple such as $-15x - 75y - 95z = -785$)."
+          ],
+          "examinerNotes": "Always verify all three points satisfy your plane equation: $\\text{P}(-3, 6, 4)$ gives $-9 + 90 + 76 = 157$ and $\\text{P}'(-9, 11, 1)$ gives $-27 + 165 + 19 = 157$."
+        }
+      ]
+    }
+  ]
+}
