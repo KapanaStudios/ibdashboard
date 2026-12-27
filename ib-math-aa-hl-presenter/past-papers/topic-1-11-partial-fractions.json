@@ -1,0 +1,1010 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 1.11",
+  "topicTitle": "Partial fractions",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — AHL 1.11",
+  "questions": [
+    {
+      "id": "math-t1-1.11-q1",
+      "label": "Inverse Functions, Composites & Partial Fraction Integration",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ2, Q10 (No Calculator)",
+      "subtopics": [
+        "partial fractions",
+        "algebraic fraction decomposition",
+        "inverse functions",
+        "composite functions",
+        "graph transformations",
+        "definite integration"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 4^x$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $f^{-1}(8)$. Express your answer in the form $\\frac{p}{q}$ where $p, q \\in \\mathbb{Z}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inverse equation",
+              "explanation": "Evaluating $f^{-1}(8)$ means finding the input $x$ such that $f(x) = 8$. Equivalently, $f^{-1}(x) = \\log_4 x$ so $f^{-1}(8) = \\log_4 8$.",
+              "math": "4^x = 8",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Rewrite using a common base",
+              "explanation": "Express both $4$ and $8$ as powers of $2$ (or apply the change-of-base formula $\\log_4 8 = \\frac{\\log_2 8}{\\log_2 4}$).",
+              "math": "(2^2)^x = 2^3 \\implies 2^{2x} = 2^3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Equate exponents and solve",
+              "explanation": "Since the bases are equal, equate the exponents and divide by $2$.",
+              "math": "2x = 3 \\implies f^{-1}(8) = \\frac{3}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$4^x = 8$ OR $f^{-1}(x) = \\log_4 x$ OR $f^{-1}(8) = \\log_4 8$ **(A1)**",
+            "Attempt to use indices with the same base ($2^{2x} = 2^3$, $4^x = 4^{\\frac{3}{2}}$) OR change of base of logs $\\left(\\frac{\\log_2 8}{\\log_2 4}\\right)$ **(M1)**",
+            "$f^{-1}(8) = \\frac{3}{2}$ **A1**"
+          ],
+          "examinerNotes": "Quick check: $4^{\\frac{3}{2}} = (\\sqrt{4})^3 = 2^3 = 8$. Both the index-equation method and change-of-base method are fully credited."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "The function $g$ is defined by $g(x) = 1 + \\log_2 x$, where $x \\in \\mathbb{R}^+$.",
+          "prompt": "Find an expression for $g^{-1}(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Interchange $x$ and $y$",
+              "explanation": "Write $y = 1 + \\log_2 x$, then swap $x$ and $y$ to begin finding the inverse function.",
+              "math": "x = 1 + \\log_2 y",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Isolate the logarithm and convert to exponential form",
+              "explanation": "Subtract $1$ from both sides to get $\\log_2 y = x - 1$, then rewrite using $b^{\\log_b y} = y$.",
+              "math": "x - 1 = \\log_2 y \\implies y = 2^{x-1} \\implies g^{-1}(x) = 2^{x-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Interchanging $x$ and $y$ (seen anywhere): $x = 1 + \\log_2 y$ OR $y - 1 = \\log_2 x$ **(M1)**",
+            "$g^{-1}(x) = 2^{x-1}$ (or equivalent) **A1**"
+          ],
+          "examinerNotes": "Equivalently, $g^{-1}(x) = \\frac{1}{2}\\cdot 2^x$. Note that the domain of $g^{-1}$ is $\\mathbb{R}$ (the range of $g$)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Describe",
+          "prompt": "Describe a sequence of transformations that transforms the graph of $y = g^{-1}(x)$ to the graph of $y = f(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $f(x)$ with base $2$",
+              "explanation": "Express both $g^{-1}(x) = 2^{x-1}$ and $f(x) = 4^x = 2^{2x}$ with base $2$ so the input transformations can be read directly.",
+              "math": "g^{-1}(x) = 2^{x-1} \\quad \\longrightarrow \\quad f(x) = 4^x = 2^{2x}",
+              "markTag": ""
+            },
+            {
+              "label": "State the first transformation",
+              "explanation": "Replace $x$ with $x + 1$ to shift the exponent from $x - 1$ to $x$.",
+              "math": "y = 2^{(x+1)-1} = 2^x \\quad \\text{(horizontal translation by } 1 \\text{ unit to the left)}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the second transformation in the correct order",
+              "explanation": "Now replace $x$ with $2x$ to obtain $y = 2^{2x} = 4^x = f(x)$.",
+              "math": "y = 2^{2x} = 4^x \\quad \\text{(horizontal stretch with scale factor } \\tfrac{1}{2}\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**METHOD 1:** Horizontal translation/shift by $1$ unit to the left (do not accept \"move\") followed by a horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (accept horizontal compression by a factor of $2$): one correct transformation **A1**, two correct transformations in the correct order **A1**",
+            "**METHOD 2:** Horizontal stretch/dilation with scale factor $\\frac{1}{2}$ **A1**, and vertical stretch/dilation with scale factor $2$ **A1** (order is not important for Method 2)"
+          ],
+          "examinerNotes": "Order matters in Method 1: translating left by $1$ first gives $2^x$, then horizontally stretching by scale factor $\\frac{1}{2}$ replaces $x$ by $2x$ to give $2^{2x} = 4^x$. In Method 2, stretching horizontally by $\\frac{1}{2}$ first gives $2^{2x-1} = \\frac{1}{2}\\cdot 4^x$, and vertically stretching by $2$ gives $4^x$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $(f \\circ g)(x) = 4x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form the composite function",
+              "explanation": "Substitute $g(x) = 1 + \\log_2 x$ into $f(x) = 4^x$.",
+              "math": "(f \\circ g)(x) = f(g(x)) = f(1 + \\log_2 x) = 4^{1 + \\log_2 x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply index laws and change base",
+              "explanation": "Split the sum in the exponent using $a^{m+n} = a^m \\cdot a^n$, then rewrite $4$ as $2^2$.",
+              "math": "4^{1 + \\log_2 x} = 4 \\times 4^{\\log_2 x} = 4 \\times 2^{2\\log_2 x}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Use logarithm power law and inverse property",
+              "explanation": "Apply $2\\log_2 x = \\log_2(x^2)$ and then $2^{\\log_2(x^2)} = x^2$ (valid since $x > 0$).",
+              "math": "= 4 \\times 2^{\\log_2(x^2)} = 4x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find composite function: $f(1 + \\log_2 x) = 4^{1 + \\log_2 x}$ **M1**",
+            "$4 \\times 4^{\\log_2 x}$ OR $4 \\times 2^{2\\log_2 x}$ OR $4^{\\log_2 2x}$ OR $2^{2 + 2\\log_2 x}$ OR $4^{\\log_4 4 + 2\\log_4 x}$ **(A1)**",
+            "$= 4 \\times 2^{\\log_2(x^2)}$ OR $2^{\\log_2(2x)^2}$ OR $4^{\\log_4(4x^2)}$ **A1**",
+            "$= 4x^2$ **AG**"
+          ],
+          "examinerNotes": "This is a 'Show that' (AG) question, so every algebraic step connecting $4^{1+\\log_2 x}$ to $4x^2$ must be clearly displayed."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1}$, $x \\neq -\\frac{1}{2}$.\n\nThe following diagram shows part of the graph of $h$. Let $R$ be the region enclosed by the graph of $h$ and the $x$-axis, between the lines $x = 1$ and $x = 3$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-1-11-partial-fractions/q1-region-r.svg",
+              "alt": "Graph of h(x) = 4x^2/(2x+1) with shaded region R enclosed between the curve, the x-axis, and lines x = 1 and x = 3",
+              "caption": "Graph of $h$ showing the shaded region $R$ for $1 \\le x \\le 3$."
+            }
+          ],
+          "prompt": "Show that $2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Rewrite $2x - 1$ as a fraction with denominator $2x + 1$ and combine with $\\frac{1}{2x+1}$.",
+              "math": "2x - 1 + \\frac{1}{2x+1} = \\frac{(2x - 1)(2x + 1) + 1}{2x + 1}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Expand using difference of squares and simplify",
+              "explanation": "Use $(a - b)(a + b) = a^2 - b^2$ on the numerator, then cancel $-1 + 1$.",
+              "math": "= \\frac{4x^2 - 1 + 1}{2x + 1} = \\frac{4x^2}{2x + 1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Common denominator: $\\frac{(2x - 1)(2x + 1) + 1}{2x + 1}$ **(A1)**",
+            "Correct expansion: $\\frac{4x^2 - 1 + 1}{2x + 1}$ **A1**",
+            "$2x - 1 + \\frac{1}{2x + 1} = \\frac{4x^2}{2x + 1}$ **AG** (accept working from RHS to LHS via polynomial division)"
+          ],
+          "examinerNotes": "Working from LHS to RHS via a common denominator is usually faster and less error-prone than polynomial long division."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Hence or otherwise, find",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-1-11-partial-fractions/q1-region-r.svg",
+              "alt": "Graph of h(x) = 4x^2/(2x+1) with shaded region R enclosed between the curve, the x-axis, and lines x = 1 and x = 3",
+              "caption": "Region $R$ enclosed by $y = h(x)$, the $x$-axis, $x = 1$, and $x = 3$."
+            }
+          ],
+          "prompt": "Hence or otherwise, find the area of $R$, giving your answer in the form $p + q\\ln r$, where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the definite integral for area $R$",
+              "explanation": "Since $h(x) > 0$ on $[1, 3]$, replace $\\frac{4x^2}{2x+1}$ using the identity from part (d)(i).",
+              "math": "\\text{Area}(R) = \\int_{1}^{3} \\left(2x - 1 + \\frac{1}{2x+1}\\right) \\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Use the power rule on $2x - 1$ and the Formula Booklet rule $\\int \\frac{1}{ax+b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax+b| + C$ with $a = 2, b = 1$.",
+              "math": "= \\left[x^2 - x + \\frac{1}{2}\\ln|2x+1|\\right]_{1}^{3}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Substitute the upper and lower limits",
+              "explanation": "Evaluate the antiderivative at $x = 3$ and $x = 1$ and subtract. Notice $2x + 1 > 0$ for both limits.",
+              "math": "= \\left(3^2 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1^2 - 1 + \\frac{1}{2}\\ln 3\\right) = \\left(6 + \\frac{1}{2}\\ln 7\\right) - \\left(\\frac{1}{2}\\ln 3\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine the logarithms",
+              "explanation": "Apply the log subtraction rule $\\ln a - \\ln b = \\ln\\left(\\frac{a}{b}\\right)$ to express the answer in the form $p + q\\ln r$.",
+              "math": "\\text{Area}(R) = 6 + \\frac{1}{2}\\ln\\frac{7}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Area is $\\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\mathrm{d}x$ and attempt to integrate (at least one correct term or $\\ln(2x+1)$ seen) **(M1)**",
+            "Correct antiderivative: $x^2 - x + \\frac{1}{2}\\ln|2x+1| (+c)$ **A1A1** (**A1** for $x^2 - x$, **A1** for $\\frac{1}{2}\\ln|2x+1|$; accept $\\frac{1}{2}\\ln(2x+1)$)",
+            "Substitute correct limits into their integrated expression and subtract: $\\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)$ **(M1)**",
+            "$A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}$ **A1**"
+          ],
+          "examinerNotes": "Watch the chain rule factor $\\frac{1}{2}$ when integrating $\\frac{1}{2x+1}$. Also, a common slip is forgetting to combine $\\frac{1}{2}\\ln 7 - \\frac{1}{2}\\ln 3$ into $\\frac{1}{2}\\ln\\frac{7}{3}$ as required by $p + q\\ln r$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.11-q2",
+      "label": "Rational Curve Family, Oblique Asymptote & Homogeneous DE",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ2, Q1 (Calculator Allowed)",
+      "subtopics": [
+        "partial fractions",
+        "homogeneous differential equations",
+        "rational functions",
+        "oblique asymptotes",
+        "odd and even functions",
+        "quotient rule"
+      ],
+      "context": "The following question explores features of a family of curves. The family is then linked to a homogeneous differential equation.\n\nConsider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -8,
+            "yMax": 8,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Plot key features from GDC",
+              "explanation": "Graph $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ for $-10 \\le x \\le 10$. The curve passes through $(-4, 0)$, $(0, 0)$, and $(4, 0)$, rises to a local maximum near $(-1.94, 1.20)$, dips to a local minimum near $(1.94, -1.20)$, and approaches the oblique line $y = x$ as $|x|$ grows.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-1-11-partial-fractions/q2a-curve-sketch.svg",
+                  "alt": "Sketch of y = x(x^2 - 16)/(x^2 + 16) for -10 <= x <= 10 showing intercepts, local extrema, and oblique asymptote y = x",
+                  "caption": "Answer-key sketch of $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ on $[-10, 10]$ (oblique asymptote $y = x$ shown dashed)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "General shape of curve passing through $(0, 0)$ with local max in Q2, local min in Q4, and extending linearly toward Q1 and Q3 **A1**"
+          ],
+          "examinerNotes": "Always check symmetry and end behaviour when sketching on a specified domain $-10 \\le x \\le 10$. The curve is odd (rotational symmetry of order $2$ about the origin) and has no vertical asymptotes since $x^2 + 16 > 0$ for all $x \\in \\mathbb{R}$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $y = 0$",
+              "explanation": "Set the numerator $x(x^2 - 16) = x(x - 4)(x + 4) = 0$. Since the denominator $x^2 + 16$ is never zero, all three solutions give $x$-intercepts.",
+              "math": "x = -4, \\; 0, \\; 4 \\implies (-4, 0), \\; (0, 0), \\; (4, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(-4, 0), (0, 0), (4, 0)$ **A1** (award **A0** if additional points are given)"
+          ],
+          "examinerNotes": "Read the command word carefully: state the *coordinates* $(x, y)$, not just the $x$-values."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the local maximum point and the coordinates of the local minimum point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the local maximum from GDC",
+              "explanation": "Use the maximum feature on your GDC for $-4 < x < 0$ (or solve $f'(x) = 0$ analytically: $x^2 = 16(\\sqrt{5} - 2)$).",
+              "math": "\\text{Local maximum: } (-1.94, 1.20) \\quad (-1.94347\\ldots, 1.20113\\ldots)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the local minimum from GDC",
+              "explanation": "Use the minimum feature on your GDC for $0 < x < 4$ (or use odd symmetry about the origin).",
+              "math": "\\text{Local minimum: } (1.94, -1.20) \\quad (1.94347\\ldots, -1.20113\\ldots)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Max $(-1.94, 1.20)$ (or $(-1.94347\\ldots, 1.20113\\ldots)$) **A1**",
+            "Min $(1.94, -1.20)$ (or $(1.94347\\ldots, -1.20113\\ldots)$) **A1**"
+          ],
+          "examinerNotes": "Give coordinates to at least 3 significant figures. Note the exact odd symmetry: $(x, y) \\mapsto (-x, -y)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State whether the function $f(x) = \\frac{x(x^2 - 16)}{x^2 + 16}$ is odd, even or neither. Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $f(-x)$",
+              "explanation": "Substitute $-x$ for every $x$ in $f(x)$ and simplify the powers.",
+              "math": "f(-x) = \\frac{(-x)\\left((-x)^2 - 16\\right)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16}",
+              "markTag": ""
+            },
+            {
+              "label": "Compare with $-f(x)$ and conclude",
+              "explanation": "Recognize that $f(-x) = -f(x)$ for all $x \\in \\mathbb{R}$, which is the definition of an odd function.",
+              "math": "f(-x) = -f(x) \\implies f \\text{ is odd}",
+              "markTag": "A1R1"
+            }
+          ],
+          "markscheme": [
+            "Odd **A1**",
+            "Since $f(-x) = \\frac{(-x)((-x)^2 - 16)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)$ (or equivalent) **R1** (also accept rotational symmetry of order $2$ about $(0, 0)$ or reflection in $x$-axis followed by reflection in $y$-axis)",
+            "Do not award **A1R0**"
+          ],
+          "examinerNotes": "Remember: stating 'odd' without a valid algebraic or geometric justification scores zero (**A1R0** is not awarded)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove that",
+          "context": "Now consider the general curve given by $y = \\frac{x(x^2 - A)}{x^2 + A}$, where $A$ is a positive constant and $x \\in \\mathbb{R}$.",
+          "prompt": "Given $f(x) = \\frac{x(x^2 - A)}{x^2 + A}$, prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Expand the numerator and set up the quotient rule",
+              "explanation": "Write $f(x) = \\frac{x^3 - Ax}{x^2 + A}$ with $u = x^3 - Ax$, $u' = 3x^2 - A$, $v = x^2 + A$, and $v' = 2x$. Recall from the Formula Booklet: $\\left(\\frac{u}{v}\\right)' = \\frac{vu' - uv'}{v^2}$.",
+              "math": "f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Substitute $x = \\sqrt{A}$ into $f'(x)$",
+              "explanation": "Note that $(\\sqrt{A})^2 = A$, so $x^2 - A = 0$ and the second term in the numerator vanishes completely.",
+              "math": "f'(\\sqrt{A}) = \\frac{(A + A)(3A - A) - 2\\sqrt{A}(A\\sqrt{A} - A\\sqrt{A})}{(A + A)^2} = \\frac{(2A)(2A) - 0}{(2A)^2}",
+              "markTag": ""
+            },
+            {
+              "label": "Simplify and conclude",
+              "explanation": "Since $A > 0$, $(2A)^2 \\neq 0$, so the factor $(2A)^2$ cancels cleanly to give $1$.",
+              "math": "f'(\\sqrt{A}) = \\frac{4A^2}{4A^2} = 1 \\quad (\\text{independent of } A)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use quotient rule or product rule **(M1)**",
+            "$f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}$ (or equivalent) **A1A1** (**A1** numerator, **A1** denominator)",
+            "$f'(\\sqrt{A}) = \\frac{(2A)(2A) - 0}{(2A)^2} = 1$ **A1**",
+            "Hence independent of $A$ **AG**"
+          ],
+          "examinerNotes": "Using a specific number such as $A = 16$ only earns the first **(M1)** and no further marks. Keep $A$ general throughout."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write over a common denominator",
+              "explanation": "Express $x$ with denominator $x^2 + A$ and combine the fractions.",
+              "math": "x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A} \\equiv \\frac{x^3 + Ax - 2Ax}{x^2 + A}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factor out $x$",
+              "explanation": "Combine the like terms $Ax - 2Ax = -Ax$ and factor the numerator.",
+              "math": "\\equiv \\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Common denominator: $\\frac{x(x^2 + A) - 2Ax}{x^2 + A}$ (or long division attempt on $\\frac{x^3 - Ax}{x^2 + A}$) **M1**",
+            "Correct simplification to $\\frac{x^3 - Ax}{x^2 + A}$ (or quotient $x$ and remainder $-2Ax$) **A1**",
+            "$x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$ **AG** (no marks for numerical approaches)"
+          ],
+          "examinerNotes": "The identity sign $\\equiv$ indicates the equality holds for all $x \\in \\mathbb{R}$; verify algebraically, never by plugging in test values."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Hence, determine",
+          "prompt": "Hence, determine the equation of the oblique asymptote to the curve.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the limit as $x \\to \\pm\\infty$",
+              "explanation": "From part (d)(i), $y = x - \\frac{2Ax}{x^2 + A}$. Since the denominator grows faster than the numerator, $\\frac{2Ax}{x^2 + A} \\to 0$ as $x \\to \\pm\\infty$.",
+              "math": "\\lim_{x \\to \\pm\\infty} \\frac{2Ax}{x^2 + A} = 0 \\implies y = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Oblique asymptote is $y = x$ (since $\\frac{2Ax}{x^2 + A} \\to 0$ as $x \\to \\pm\\infty$) **A1** (award **A0** if not given as an equation)"
+          ],
+          "examinerNotes": "Always write an asymptote as an equation ($y = x$), never just '$x$'."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the coordinates of a point on the curve where the oblique asymptote is parallel to the tangent to the curve at that point.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the tangent gradient to the asymptote gradient",
+              "explanation": "The oblique asymptote $y = x$ has gradient $1$. From part (c), $f'(\\sqrt{A}) = 1$, and at $x = \\sqrt{A}$ we have $f(\\sqrt{A}) = \\frac{\\sqrt{A}(A - A)}{A + A} = 0$.",
+              "math": "(\\sqrt{A}, 0) \\quad \\text{(or } (-\\sqrt{A}, 0)\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(\\sqrt{A}, 0)$ OR $(-\\sqrt{A}, 0)$ **A1**"
+          ],
+          "examinerNotes": "Notice how neatly part (c) connects to part (d)(ii)! Since $f'(\\sqrt{A}) = 1$ matches the slope of $y = x$, the tangent at $(\\sqrt{A}, 0)$ is parallel to the oblique asymptote. By odd symmetry, $(-\\sqrt{A}, 0)$ also works."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "Now consider the differential equation $x^2 \\frac{\\mathrm{d}y}{\\mathrm{d}x} = x(x + y) - y^2$, where $x \\neq 0$, $y \\neq \\pm x$.\n\nUsing the substitution $y = vx$, the differential equation can be written as $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$.",
+          "prompt": "Using partial fractions, show that $\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the partial fraction decomposition",
+              "explanation": "Factor the denominator as a difference of squares: $1 - v^2 = (1 + v)(1 - v)$.",
+              "math": "\\frac{1}{1 - v^2} \\equiv \\frac{B}{1 + v} + \\frac{C}{1 - v}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $B$ and $C$",
+              "explanation": "Multiply through by $(1 + v)(1 - v)$ to get $1 = B(1 - v) + C(1 + v)$. Substitute $v = -1$ and $v = 1$.",
+              "math": "v = -1 \\implies 1 = 2B \\implies B = \\frac{1}{2}; \\quad v = 1 \\implies 1 = 2C \\implies C = \\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate each partial fraction",
+              "explanation": "Substitute $B = C = \\frac{1}{2}$ into the integral and integrate using $\\int \\frac{1}{a + bv}\\,\\mathrm{d}v = \\frac{1}{b}\\ln|a + bv|$. Watch the minus sign on $\\int \\frac{1}{1 - v}\\,\\mathrm{d}v = -\\ln|1 - v|$.",
+              "math": "\\int \\left(\\frac{\\frac{1}{2}}{1 + v} + \\frac{\\frac{1}{2}}{1 - v}\\right)\\mathrm{d}v = \\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Combine into a single logarithm",
+              "explanation": "Factor out $\\frac{1}{2}$ and apply $\\ln p - \\ln q + \\ln r = \\ln\\left|\\frac{pr}{q}\\right|$ (with $A > 0$, or equivalently write the constant as $c$ with $A = \\mathrm{e}^{2c}$).",
+              "math": "= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to write $\\frac{1}{1 - v^2}$ in the form $\\frac{B}{1 + v} + \\frac{C}{1 - v}$ **(M1)** (no marks if partial fractions are not used)",
+            "$B = \\frac{1}{2}$ and $C = \\frac{1}{2}$ **A1**",
+            "Attempt to integrate their partial fractions **(M1)**",
+            "$\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A$ **A1A1** (**A1** for first two terms with moduli, **A1** for $\\frac{1}{2}\\ln A$; OR $\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| (+c)$ **A1**, $= \\frac{1}{2}\\ln\\left|\\frac{\\mathrm{e}^{2c}(1+v)}{1-v}\\right|$ where $\\mathrm{e}^{2c} = A$ **A1**)",
+            "$= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ **AG**"
+          ],
+          "examinerNotes": "Modulus bars are strictly required for full marks here because $v$ can lie outside $(-1, 1)$. Choosing the constant of integration as $\\frac{1}{2}\\ln A$ ($A > 0$) streamlines combining the logs."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Hence, show that",
+          "prompt": "Hence, show that a solution to the original differential equation may be expressed in the form $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate variables",
+              "explanation": "From $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$, separate the $x$ and $v$ terms and integrate both sides.",
+              "math": "\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute the result from part (e)",
+              "explanation": "Integrate the left-hand side to $\\ln|x|$ and apply part (e) to the right-hand side (the integration constant is already absorbed into $A$).",
+              "math": "\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "A1"
+            },
+            {
+              "label": "Multiply by $2$ and exponentiate",
+              "explanation": "Use the power rule of logarithms $2\\ln|x| = \\ln|x|^2 = \\ln(x^2)$ and remove the natural logarithms.",
+              "math": "\\ln|x|^2 = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right| \\implies x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute back $v = \\frac{y}{x}$ and simplify",
+              "explanation": "Replace $v$ with $\\frac{y}{x}$ and multiply numerator and denominator by $x$ inside the modulus.",
+              "math": "x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| = \\left|\\frac{A(x + y)}{x - y}\\right|",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to separate variables and integrate: $\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}$ **(M1)**",
+            "$\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ **A1**",
+            "Attempt to use power rule of logs: $\\ln|x| = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|^{\\frac{1}{2}}$ OR $\\ln|x|^2 = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ **(M1)**",
+            "$|x| = \\left|\\frac{A(1 + v)}{1 - v}\\right|^{\\frac{1}{2}}$ OR $x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|$ **A1**",
+            "$x^2 = \\left|\\frac{A(1 + y/x)}{1 - y/x}\\right|$ **A1**",
+            "$x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$ **AG** (at most **(M1)A1(M1)A1A0** for incorrect use or omission of moduli)"
+          ],
+          "examinerNotes": "Keep the modulus bars throughout! Note that $|x|^2 = x^2$ because $x^2 \\ge 0$ for all real $x$."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Now consider only the case where $\\frac{A(x + y)}{x - y} > 0$.",
+          "prompt": "Show that a solution to the original differential equation is $y = \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Drop the modulus bars",
+              "explanation": "Since $\\frac{A(x + y)}{x - y} > 0$, the absolute value equals the expression itself.",
+              "math": "x^2 = \\frac{A(x + y)}{x - y}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear the denominator and expand",
+              "explanation": "Multiply both sides by $x - y$ and expand both sides.",
+              "math": "x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay",
+              "markTag": "M1"
+            },
+            {
+              "label": "Collect $y$ terms and factor",
+              "explanation": "Move all terms containing $y$ to one side and all remaining terms to the other side, then factor out $y$.",
+              "math": "x^3 - Ax = x^2 y + Ay \\implies x(x^2 - A) = y(x^2 + A)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $y$",
+              "explanation": "Divide both sides by $x^2 + A$ (always positive since $A > 0$).",
+              "math": "y = \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$x^2 = \\frac{A(x + y)}{x - y}$ **(A1)**",
+            "Attempt to clear denominator: $x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay$ **M1**",
+            "Attempt to isolate $y$: $x^3 - Ax = x^2 y + Ay$ **M1**",
+            "$x(x^2 - A) = y(x^2 + A)$ (or $x^3 - Ax = y(x^2 + A)$) **A1** ($y$ must be factored out for final **A1**)",
+            "$y = \\frac{x(x^2 - A)}{x^2 + A}$ **AG**"
+          ],
+          "examinerNotes": "This completes the circle back to the family of curves introduced in part (a): every curve $y = \\frac{x(x^2-A)}{x^2+A}$ is a solution to the homogeneous DE!"
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.11-q3",
+      "label": "Homogeneous DE, Euler's Method, Concavity & Partial Fractions",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "November 2025, Paper 2, TZ3, Q12 (Calculator Allowed)",
+      "subtopics": [
+        "partial fractions",
+        "homogeneous differential equations",
+        "Euler's method",
+        "concavity",
+        "implicit differentiation",
+        "second derivative"
+      ],
+      "context": "Consider the following homogeneous differential equation\n\n$$(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2 \\quad \\text{where } x > 0 \\text{ and } y > \\frac{x}{2}.$$\n\nIt is given that $y = \\frac{3}{2}$ when $x = 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ when $x = 1$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $(x, y) = \\left(1, \\frac{3}{2}\\right)$ into the DE",
+              "explanation": "Evaluate both sides of $(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2$ at $x = 1, y = \\frac{3}{2}$.",
+              "math": "\\left(1 + \\frac{3}{2}\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 + \\frac{3}{2} - 3\\left(\\frac{9}{4}\\right) \\implies \\frac{5}{2}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{17}{4}",
+              "markTag": ""
+            },
+            {
+              "label": "Solve for $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Multiply both sides by $\\frac{2}{5}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{17}{4} \\times \\frac{2}{5} = -\\frac{17}{10} = -1.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1.7$ (or $-\\frac{17}{10}$) **A1**"
+          ],
+          "examinerNotes": "Double-check the arithmetic: $3y^2 = 3(2.25) = 6.75$, and $2.5 - 6.75 = -4.25$, so $-4.25 / 2.5 = -1.7$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Use",
+          "prompt": "Use Euler's method with two equal steps to estimate the value of $y$ when $x = 1.4$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Determine step size and apply Euler's formula",
+              "explanation": "Going from $x = 1$ to $x = 1.4$ in two equal steps gives $h = \\frac{1.4 - 1}{2} = 0.2$. Recall the Formula Booklet rule: $y_{n+1} = y_n + h \\times f(x_n, y_n)$.",
+              "math": "x_0 = 1, \\; y_0 = 1.5, \\; h = 0.2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute Step 1 ($x_1 = 1.2$)",
+              "explanation": "Use $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1.7$ from part (a)(i) to find $y_1$.",
+              "math": "y_1 = 1.5 + 0.2(-1.7) = 1.16",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute Step 2 ($x_2 = 1.4$)",
+              "explanation": "Evaluate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ at $(1.2, 1.16)$: $x^2+xy = 1.44+1.392 = 2.832$ and $x^2+xy-3y^2 = 2.832 - 4.0368 = -1.2048$, so $y'(1.2, 1.16) \\approx -0.42542373$.",
+              "math": "y_2 = 1.16 + 0.2(-0.42542373) \\approx 1.07491524 \\approx 1.07",
+              "markTag": "A1"
+            }
+          ],
+          "table": {
+            "headers": [
+              "Step $n$",
+              "$x_n$",
+              "$y_n$",
+              "$\\frac{\\mathrm{d}y}{\\mathrm{d}x}$"
+            ],
+            "rows": [
+              [
+                "$0$",
+                "$1.0$",
+                "$1.5$",
+                "$-1.7$"
+              ],
+              [
+                "$1$",
+                "$1.2$",
+                "$1.16$",
+                "$-0.425423\\ldots$"
+              ],
+              [
+                "$2$",
+                "$1.4$",
+                "$1.074915\\ldots$",
+                "—"
+              ]
+            ]
+          },
+          "markscheme": [
+            "Attempt to use Euler's formula with step length $h = 0.2$ **(M1)**",
+            "$1.5 + 0.2 \\times (-1.7)$ or $1.16$ **(A1)**",
+            "$y(1.4) \\approx 1.07$ (accept $1.075$) **A1**"
+          ],
+          "examinerNotes": "Always keep full GDC precision during intermediate steps; rounding $y'(1.2, 1.16)$ early can shift the final answer."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Hence, state",
+          "prompt": "Hence, state the concavity of the solution curve for $1 \\le x \\le 1.4$. You may assume that the concavity does not change in this interval. Give a reason for your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare the gradients across the interval",
+              "explanation": "Notice how the gradient changes from $x = 1$ to $x = 1.2$ (equivalently, how the decrease in $y$ shrinks from $-0.34$ to $-0.0851$).",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=1} = -1.7 < -0.425423\\ldots = \\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=1.2}",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the concavity",
+              "explanation": "Because the gradient $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is increasing over the interval, the curve is concave up.",
+              "math": "\\text{The solution curve is concave up on } 1 \\le x \\le 1.4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Change (decrease) in the $y$ values is decreasing OR the gradient is increasing as the gradient at $1.2$ is $-0.425423\\ldots$ **R1**",
+            "Concave up **A1**",
+            "Do not award **R0A1**. Do not award **FT** from either part (i) or part (ii)."
+          ],
+          "examinerNotes": "Because the question says 'Hence', refer directly to your Euler's method values (increasing gradient / smaller drop in $y$) rather than using the second derivative from part (b)."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that\n\n$$(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}.$$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $xy$ using the product rule",
+              "explanation": "Compute the derivative of $xy$ with respect to $x$ first, since it appears on both sides of the DE.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(xy) = x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate both sides of the DE implicitly",
+              "explanation": "Apply the product rule to $(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ on the LHS and differentiate $x^2 + xy - 3y^2$ on the RHS (using the chain rule on $-3y^2$).",
+              "math": "(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} + \\left(2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y - 6y\\frac{\\mathrm{d}y}{\\mathrm{d}x}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Expand and isolate $(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$",
+              "explanation": "Subtract $\\left(2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ from both sides and collect like powers of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 + (x - 6y - 2x - y)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}}{\\mathrm{d}x}(xy) = x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y$ (seen anywhere) **A1**",
+            "Attempt to differentiate either the LHS or the RHS implicitly using the product rule **M1**",
+            "$(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} + \\left(2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y - 6y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ **A1A1** (**A1** for LHS, **A1** for RHS)",
+            "$(x^2 + xy)\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + y - x\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2 - (x + 7y)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ **AG**"
+          ],
+          "examinerNotes": "Watch the coefficient of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$: $(x - 6y) - (2x + y) = -x - 7y = -(x + 7y)$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ when $x = 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute known values into the equation from (b)(i)",
+              "explanation": "Substitute $x = 1$, $y = \\frac{3}{2}$, and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1.7$.",
+              "math": "\\frac{5}{2}\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{7}{2} - (-1.7)^2 - \\frac{23}{2}(-1.7)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify and divide by $\\frac{5}{2}$",
+              "explanation": "Evaluate $3.5 - 2.89 + 19.55 = 20.16$, then divide by $2.5$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{20.16}{2.5} = 8.064 = \\frac{1008}{125} \\approx 8.06",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute their $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $x = 1, y = \\frac{3}{2}$: $\\frac{5}{2}\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{7}{2} - (-1.7)^2 - \\frac{23}{2}(-1.7)$ **(M1)**",
+            "$8.064$ $\\left(\\frac{1008}{125}\\right)$ OR $8.06$ **A1** (award **(M1)A0** for $8.1$ with no working)"
+          ],
+          "examinerNotes": "Confirming consistency: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 8.064 > 0$ agrees with our conclusion in (a)(iii) that the curve is concave up at $x = 1$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Determine constants $A, B \\in \\mathbb{R}$ such that $\\frac{1 + v}{1 - 4v^2} \\equiv \\frac{A}{1 - 2v} + \\frac{B}{1 + 2v}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Clear the denominator",
+              "explanation": "Since $1 - 4v^2 = (1 - 2v)(1 + 2v)$, multiply both sides of the identity by $(1 - 2v)(1 + 2v)$.",
+              "math": "1 + v \\equiv A(1 + 2v) + B(1 - 2v)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute convenient values of $v$ to find $A$ and $B$",
+              "explanation": "Set $v = \\frac{1}{2}$ to eliminate $B$, and set $v = -\\frac{1}{2}$ to eliminate $A$.",
+              "math": "v = \\frac{1}{2}: \\; \\frac{3}{2} = 2A \\implies A = \\frac{3}{4}; \\qquad v = -\\frac{1}{2}: \\; \\frac{1}{2} = 2B \\implies B = \\frac{1}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to make the numerators of common denominator equivalent: $1 + v = A(1 + 2v) + B(1 - 2v)$ **(M1)**",
+            "$A = \\frac{3}{4}$ ($0.75$), $B = \\frac{1}{4}$ ($0.25$) **A1**"
+          ],
+          "examinerNotes": "Quick check at $v = 0$: $\\frac{1}{1} = 1$, and $\\frac{3}{4} + \\frac{1}{4} = 1$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "By solving the differential equation $(x^2 + xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 + xy - 3y^2$ where $x > 0$, $y > \\frac{x}{2}$ and $y = \\frac{3}{2}$ when $x = 1$, show that $x^6(2y - x)^3 = 2(x + 2y)$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Apply the homogeneous substitution $y = vx$",
+              "explanation": "Let $y = vx$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$. Substitute into the DE and divide through by $x^2$ (since $x > 0$).",
+              "math": "(x^2 + x^2 v)\\left(v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\right) = x^2 + vx^2 - 3x^2 v^2 \\implies (1 + v)\\left(v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\right) = 1 + v - 3v^2",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify and separate variables",
+              "explanation": "Expand $(1 + v)v = v + v^2$ and subtract from the RHS to get $(1 + v)x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - 4v^2$. Separate variables.",
+              "math": "\\int \\frac{1 + v}{1 - 4v^2}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate using partial fractions from part (c)",
+              "explanation": "Replace $\\frac{1+v}{1-4v^2}$ by $\\frac{3/4}{1-2v} + \\frac{1/4}{1+2v}$. Remember the chain-rule factors $-\\frac{1}{2}$ and $+\\frac{1}{2}$. Since $v = \\frac{y}{x} > \\frac{1}{2}$, $|1 - 2v| = 2v - 1$ and $x > 0$.",
+              "math": "\\ln x = -\\frac{3}{8}\\ln|1 - 2v| + \\frac{1}{8}\\ln|1 + 2v| + c = -\\frac{3}{8}\\ln(2v - 1) + \\frac{1}{8}\\ln(2v + 1) + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the constant of integration $c$",
+              "explanation": "Substitute $x = 1$ and $v = \\frac{y}{x} = \\frac{3}{2}$ (so $2v - 1 = 2$ and $2v + 1 = 4$).",
+              "math": "0 = -\\frac{3}{8}\\ln 2 + \\frac{1}{8}\\ln 4 + c = -\\frac{3}{8}\\ln 2 + \\frac{2}{8}\\ln 2 + c \\implies c = \\frac{1}{8}\\ln 2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Eliminate logarithms and substitute back $v = \\frac{y}{x}$",
+              "explanation": "Multiply through by $8$, rearrange, apply log laws, and exponentiate.",
+              "math": "8\\ln x + 3\\ln\\left(\\frac{2y}{x} - 1\\right) = \\ln\\left(1 + \\frac{2y}{x}\\right) + \\ln 2 \\implies x^8\\left(\\frac{2y - x}{x}\\right)^3 = 2\\left(\\frac{x + 2y}{x}\\right) \\implies x^6(2y - x)^3 = 2(x + 2y)",
+              "markTag": "A1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute $y = vx$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ **(M1)**",
+            "$(1 + v)\\left(v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\right) = 1 + v - 3v^2$ (or $v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - \\frac{3v^2}{1+v}$) **A1**",
+            "Separate variables: $\\int \\frac{1+v}{1-4v^2}\\mathrm{d}v = \\int \\frac{1}{x}\\mathrm{d}x$ **A1**",
+            "Integrate: $\\ln x = -\\frac{3}{8}\\ln|1 - 2v| + \\frac{1}{8}\\ln|1 + 2v| (+c)$ (or with $(2v - 1)$ and $(2v + 1)$) **A1A1**",
+            "Substitute $x = 1, v = 1.5$ (or $x = 1, y = 1.5$) to find $c = \\frac{1}{8}\\ln 2$ **(M1)**",
+            "$8\\ln x + 3\\ln\\left(\\frac{2y}{x} - 1\\right) = \\ln\\left(1 + \\frac{2y}{x}\\right) + \\ln 2$ (or equivalent) **A1**",
+            "$x^8\\left(\\frac{2y}{x} - 1\\right)^3 = 2\\left(1 + \\frac{2y}{x}\\right)$ **A1**",
+            "$x^6(2y - x)^3 = 2(x + 2y)$ **AG**"
+          ],
+          "examinerNotes": "Check the powers of $x$ at the end carefully: $\\frac{x^8}{x^3} = x^5$ on the LHS and $\\frac{1}{x}$ on the RHS, so multiplying both sides by $x$ yields $x^6(2y - x)^3 = 2(x + 2y)$. Also notice that $|1 - 2v| = 2v - 1$ precisely because $y > \\frac{x}{2} \\iff v > \\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.11-q4",
+      "label": "Rabbit Infection Logistic Model via Partial Fractions",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2026, Paper 1, TZA, Q12 (No Calculator — Phone scan; no official mark scheme)",
+      "subtopics": [
+        "partial fractions",
+        "separable differential equations",
+        "logistic growth model",
+        "logarithm laws",
+        "long-term limit"
+      ],
+      "context": "Rowan is investigating the spread of an infection through a population of rabbits.\n\nHe models $N$, the number (in thousands) of infected rabbits in the population, at time $t$ days.\n\nRowan models the spread of the infection by the differential equation\n\n$$\\frac{\\mathrm{d}N}{\\mathrm{d}t} = k(-3 + 4N - N^2), \\quad \\text{where } t \\ge 0 \\text{ and } k \\in \\mathbb{R}^+.$$\n\nInitially, $1500$ rabbits are infected.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Express",
+          "prompt": "Express $\\frac{1}{-3 + 4x - x^2}$ in the form $\\frac{A}{x - 1} + \\frac{B}{3 - x}$, where $A, B \\in \\mathbb{R}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Factor the quadratic denominator",
+              "explanation": "Factor out $-1$ and factor the quadratic into linear terms, matching the required denominators $(x - 1)$ and $(3 - x)$.",
+              "math": "-3 + 4x - x^2 = -(x^2 - 4x + 3) = -(x - 1)(x - 3) = (x - 1)(3 - x)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Equate numerators over the common denominator",
+              "explanation": "Multiply both sides of $\\frac{1}{(x-1)(3-x)} \\equiv \\frac{A}{x-1} + \\frac{B}{3-x}$ by $(x - 1)(3 - x)$.",
+              "math": "1 \\equiv A(3 - x) + B(x - 1)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $A$ and $B$",
+              "explanation": "Substitute $x = 1$ and $x = 3$ to isolate each constant, then write the final partial fraction expression.",
+              "math": "x = 1 \\implies 1 = 2A \\implies A = \\frac{1}{2}; \\quad x = 3 \\implies 1 = 2B \\implies B = \\frac{1}{2} \\implies \\frac{\\frac{1}{2}}{x - 1} + \\frac{\\frac{1}{2}}{3 - x}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*(Derived — no official May 2026 mark scheme available)* Factor denominator: $-3 + 4x - x^2 = (x - 1)(3 - x)$ **(M1)**",
+            "Equate numerators: $1 = A(3 - x) + B(x - 1)$ **(A1)**",
+            "$A = \\frac{1}{2}$, $B = \\frac{1}{2}$, giving $\\frac{1}{2(x - 1)} + \\frac{1}{2(3 - x)}$ (or $\\frac{\\frac{1}{2}}{x - 1} + \\frac{\\frac{1}{2}}{3 - x}$) **A1**"
+          ],
+          "examinerNotes": "Quick check: $\\frac{1}{2(x-1)} + \\frac{1}{2(3-x)} = \\frac{(3-x) + (x-1)}{2(x-1)(3-x)} = \\frac{2}{2(x-1)(3-x)} = \\frac{1}{-3+4x-x^2}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence, show that",
+          "prompt": "Hence, show that $\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln p$, where $p \\in \\mathbb{R}^+$ is a constant to be determined.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Separate variables",
+              "explanation": "Divide both sides of $\\frac{\\mathrm{d}N}{\\mathrm{d}t} = k(-3 + 4N - N^2)$ by $-3 + 4N - N^2$ and integrate with respect to $t$.",
+              "math": "\\int \\frac{1}{-3 + 4N - N^2}\\,\\mathrm{d}N = \\int k\\,\\mathrm{d}t",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute the partial fractions from part (a)",
+              "explanation": "Replace $x$ with $N$ in the identity from part (a).",
+              "math": "\\int \\left(\\frac{1}{2(N - 1)} + \\frac{1}{2(3 - N)}\\right)\\mathrm{d}N = \\int k\\,\\mathrm{d}t",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate both sides",
+              "explanation": "Apply $\\int \\frac{1}{aN + b}\\,\\mathrm{d}N = \\frac{1}{a}\\ln|aN + b|$. Notice the negative sign from integrating $\\frac{1}{3 - N}$ gives $-\\frac{1}{2}\\ln|3 - N|$.",
+              "math": "\\frac{1}{2}\\ln|N - 1| - \\frac{1}{2}\\ln|3 - N| = kt + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Combine logarithms and multiply by $2$",
+              "explanation": "Since initially $N = 1.5$ (between $1$ and $3$), we have $N - 1 > 0$ and $3 - N > 0$, so the modulus bars can be dropped. Multiply through by $2$ and set $C = 2c$.",
+              "math": "\\frac{1}{2}\\ln\\left(\\frac{N - 1}{3 - N}\\right) = kt + c \\implies \\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt + C",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Use the initial condition to determine $p$",
+              "explanation": "Since $N$ is in **thousands**, $1500$ rabbits corresponds to $N = 1.5$ at $t = 0$. Substitute $t = 0, N = 1.5$.",
+              "math": "C = \\ln\\left(\\frac{1.5 - 1}{3 - 1.5}\\right) = \\ln\\left(\\frac{0.5}{1.5}\\right) = \\ln\\left(\\frac{1}{3}\\right) = -\\ln 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the final equation",
+              "explanation": "Substitute $C = -\\ln 3$ back into the equation; thus $p = 3$.",
+              "math": "\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln 3 \\quad (p = 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*(Derived — no official May 2026 mark scheme available)* Separate variables: $\\int \\frac{1}{-3 + 4N - N^2}\\mathrm{d}N = \\int k\\,\\mathrm{d}t$ **(M1)**",
+            "Apply part (a): $\\int \\left(\\frac{1}{2(N-1)} + \\frac{1}{2(3-N)}\\right)\\mathrm{d}N = \\int k\\,\\mathrm{d}t$ **A1**",
+            "Integrate correctly: $\\frac{1}{2}\\ln|N - 1| - \\frac{1}{2}\\ln|3 - N| = kt + c$ **A1A1**",
+            "Combine logs and double: $\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt + 2c$ (noting $1 < N < 3$ so $\\frac{N-1}{3-N} > 0$) **(M1)A1**",
+            "Substitute $t = 0, N = 1.5$ (not $1500$): $2c = \\ln\\left(\\frac{0.5}{1.5}\\right) = -\\ln 3$ **(M1)**",
+            "$\\ln\\left(\\frac{N - 1}{3 - N}\\right) = 2kt - \\ln 3$, so $p = 3$ **A1**"
+          ],
+          "examinerNotes": "Trap alert: $N$ is measured in **thousands**, so the initial condition '1500 rabbits' is $N(0) = 1.5$, not $1500$. Using $\\ln\\left(\\frac{1}{3}\\right) = -\\ln 3$ directly reveals $p = 3$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $N$ in the form $N = \\frac{a + b\\mathrm{e}^{-2kt}}{1 + c\\mathrm{e}^{-2kt}}$, where $a, b, c \\in \\mathbb{Z}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Combine logarithms and exponentiate",
+              "explanation": "From part (b), rewrite $2kt - \\ln 3$ or exponentiate directly using $\\mathrm{e}^{2kt - \\ln 3} = \\frac{1}{3}\\mathrm{e}^{2kt}$.",
+              "math": "\\frac{N - 1}{3 - N} = \\mathrm{e}^{2kt - \\ln 3} = \\frac{1}{3}\\mathrm{e}^{2kt}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Clear denominators and expand",
+              "explanation": "Multiply both sides by $3(3 - N)$ and expand.",
+              "math": "3(N - 1) = (3 - N)\\mathrm{e}^{2kt} \\implies 3N - 3 = 3\\mathrm{e}^{2kt} - N\\mathrm{e}^{2kt}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Isolate $N$",
+              "explanation": "Collect all $N$ terms on the left and factor out $N$.",
+              "math": "N\\left(\\mathrm{e}^{2kt} + 3\\right) = 3\\mathrm{e}^{2kt} + 3 \\implies N = \\frac{3\\mathrm{e}^{2kt} + 3}{\\mathrm{e}^{2kt} + 3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rewrite with $\\mathrm{e}^{-2kt}$",
+              "explanation": "Divide numerator and denominator by $\\mathrm{e}^{2kt}$ to match the required form $\\frac{a + b\\mathrm{e}^{-2kt}}{1 + c\\mathrm{e}^{-2kt}}$.",
+              "math": "N = \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}} \\quad (a = 3, \\; b = 3, \\; c = 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*(Derived — no official May 2026 mark scheme available)* Exponentiate: $\\frac{N - 1}{3 - N} = \\frac{1}{3}\\mathrm{e}^{2kt}$ **(M1)A1**",
+            "Clear denominators and rearrange for $N$: $N(\\mathrm{e}^{2kt} + 3) = 3\\mathrm{e}^{2kt} + 3$ **(M1)A1**",
+            "Divide numerator and denominator by $\\mathrm{e}^{2kt}$: $N = \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}}$ **A1**"
+          ],
+          "examinerNotes": "Always check at $t = 0$: $N(0) = \\frac{3 + 3(1)}{1 + 3(1)} = \\frac{6}{4} = 1.5$ thousand $= 1500$ rabbits. Matches the initial condition!"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "According to Rowan's model, the number of infected rabbits approaches a limit, $L$, over the long term.\n\nFind the value of $L$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Take the limit as $t \\to \\infty$",
+              "explanation": "Since $k > 0$, we have $\\mathrm{e}^{-2kt} \\to 0$ as $t \\to \\infty$.",
+              "math": "\\lim_{t \\to \\infty} N = \\lim_{t \\to \\infty} \\frac{3 + 3\\mathrm{e}^{-2kt}}{1 + 3\\mathrm{e}^{-2kt}} = \\frac{3 + 0}{1 + 0} = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert from thousands to the number of rabbits",
+              "explanation": "Because $N$ is the number of infected rabbits **in thousands**, multiply $3$ by $1000$.",
+              "math": "L = 3 \\times 1000 = 3000 \\text{ infected rabbits}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*(Derived — no official May 2026 mark scheme available)* Since $k > 0$, $\\mathrm{e}^{-2kt} \\to 0$ as $t \\to \\infty$, so $N \\to 3$ **(M1)**",
+            "Since $N$ is in thousands, $L = 3000$ **A1**"
+          ],
+          "examinerNotes": "Check the wording carefully: the prompt defines $L$ as the limit of *the number of infected rabbits*, not the limit of $N$. Writing $L = 3000$ (rather than $3$) ensures you don't drop the final unit-conversion mark!"
+        }
+      ]
+    }
+  ]
+}

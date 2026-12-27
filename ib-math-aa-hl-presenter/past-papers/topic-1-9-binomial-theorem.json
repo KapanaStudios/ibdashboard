@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 1.9",
+  "topicTitle": "The binomial theorem",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — SL 1.9",
+  "questions": [
+    {
+      "id": "math-t1-1.9-q1",
+      "label": "Quarterly Compound Interest via Binomial Expansion",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ1, Q2",
+      "subtopics": [
+        "binomial theorem",
+        "binomial expansion",
+        "Pascal's triangle",
+        "compound interest",
+        "approximation"
+      ],
+      "context": "Bob invests $1000$ dinar in an account which pays a nominal annual interest rate of $4\\%$ compounded **quarterly**.\n\nThe amount of money in the account after one complete year can be written as $1000(1 + k)^4$ where $k \\in \\mathbb{Q}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $k$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Divide the nominal annual rate by the number of compounding periods",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.4), compound interest is given by $FV = PV\\left(1 + \\frac{r}{100k}\\right)^{kn}$, where $r = 4$ is the nominal annual rate and there are $4$ compounding periods per year (quarterly). The quarterly decimal interest rate is therefore $\\frac{4\\%}{4} = 1\\%$.",
+              "math": "k = \\frac{4}{100 \\times 4} = \\frac{4}{400} = \\frac{1}{100} = 0.01",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$k = \\frac{4}{400} \\left(= \\frac{1}{100} = 0.01\\right)$ **A1**"
+          ],
+          "examinerNotes": "Accept any equivalent exact rational or decimal form ($\\frac{4}{400}$, $\\frac{1}{100}$, or $0.01$). Do not leave the answer as a percentage ($1\\%$) because the formula already uses $(1 + k)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Expand",
+          "prompt": "Expand and simplify $(1 + x)^4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the binomial theorem",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.9), the binomial theorem states that $(a + b)^n = a^n + \\binom{n}{1}a^{n-1}b + \\binom{n}{2}a^{n-2}b^2 + \\cdots + b^n$. Set $a = 1$, $b = x$, and $n = 4$ (or read row $4$ of Pascal's triangle: $1, 4, 6, 4, 1$, or expand $(1 + 2x + x^2)^2$).",
+              "math": "(1 + x)^4 = \\binom{4}{0} + \\binom{4}{1}x + \\binom{4}{2}x^2 + \\binom{4}{3}x^3 + \\binom{4}{4}x^4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the binomial coefficients",
+              "explanation": "Compute $\\binom{4}{0} = 1$, $\\binom{4}{1} = 4$, $\\binom{4}{2} = \\frac{4 \\times 3}{2} = 6$, $\\binom{4}{3} = 4$, and $\\binom{4}{4} = 1$ to obtain the fully simplified polynomial.",
+              "math": "(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find binomial coefficients (e.g. Pascal's triangle down to row $4$, expanding $(1 + 2x + x^2)^2$, or substituting into the binomial expansion) **(M1)**",
+            "$(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$ **A1**"
+          ],
+          "examinerNotes": "Terms may be written in ascending or descending powers of $x$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find the amount of money in the account after one complete year, giving your answer correct to the nearest dinar.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $x = k$ into the binomial expansion",
+              "explanation": "Recognize that the result from part (b) applies directly by replacing $x$ with $k = \\frac{1}{100} = 0.01$.",
+              "math": "\\left(1 + \\frac{1}{100}\\right)^4 = 1 + 4\\left(\\frac{1}{100}\\right) + 6\\left(\\frac{1}{100}\\right)^2 + 4\\left(\\frac{1}{100}\\right)^3 + \\left(\\frac{1}{100}\\right)^4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the terms in decimal form",
+              "explanation": "Convert the leading terms to decimals; the remaining terms ($0.000004$ and $0.00000001$) are far too small to affect rounding to the nearest dinar after multiplying by $1000$.",
+              "math": "1 + \\frac{4}{100} + \\frac{6}{100^2} + \\cdots = 1 + 0.04 + 0.0006 + 0.000004 + 0.00000001 = 1.04060401",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Multiply by the principal amount of $1000$ dinar",
+              "explanation": "Scale the expansion by the initial investment of $1000$ dinar.",
+              "math": "1000\\left(1 + \\frac{1}{100}\\right)^4 = 1000 + 40 + 0.6 + 0.004 + 0.00001 = 1040.60401",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to the nearest dinar",
+              "explanation": "Because the fractional part is $0.60401 \\ge 0.5$, round up to the nearest whole dinar. (Note: multiplying $(1.01)^4 = (1.0201)^2 = (1.030301)(1.01) = 1.04060401$ directly gives the same result.)",
+              "math": "1041 \\text{ dinar}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1 (Using the binomial expansion):** Recognition that the expansion can be used with $x$ replaced by $k$: $\\left(1 + \\frac{1}{100}\\right)^4$ **(M1)**",
+            "$1 + \\frac{4}{100} + \\frac{6}{100^2} + \\cdots \\;(= 1 + 0.04 + 0.0006 + \\cdots)$ **(A1)**",
+            "Multiplies by $1000$ (seen anywhere): $1000\\left(1 + \\frac{1}{100}\\right)^4 = 1000 + 40 + 0.6 + \\cdots \\;(= 1040.6\\ldots)$ **(M1)**",
+            "$1041$ (dinar) **A1**",
+            "**Method 2 (Direct multiplication):** Attempt to find $(1+k)^4$ by hand: $(1.01)^4 = (1.0201)(1.01)^2 = (1.030301)(1.01)$ **(M1)**, $= 1.0406\\ldots$ **(A1)**, multiplies by $1000$ **(M1)**, $= 1041$ (dinar) **A1**"
+          ],
+          "examinerNotes": "On a Paper 1 (no-calculator) exam, the 'Hence' binomial approach avoids tedious decimal multiplication and makes clear immediately why the $x^3$ and $x^4$ terms do not change the rounded integer value."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.9-q2",
+      "label": "De Moivre's Theorem, Roots, and Exact Value of tan(π/8)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "November 2025, Paper 1, TZ3, Q11",
+      "subtopics": [
+        "binomial theorem",
+        "binomial expansion",
+        "complex numbers",
+        "De Moivre's theorem",
+        "Euler form",
+        "polynomial roots",
+        "exact trigonometric values"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Express",
+          "context": "It is given that $w = 1 + \\mathrm{i}\\sqrt{3}$.",
+          "prompt": "Express $w$ in the form $w = r e^{\\mathrm{i}\\alpha}$, where $r > 0$ and $-\\pi < \\alpha \\le \\pi$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the modulus $r$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, AHL 1.12), for $z = a + b\\mathrm{i}$ the modulus is $r = |z| = \\sqrt{a^2 + b^2}$.",
+              "math": "r = \\sqrt{1^2 + (\\sqrt{3})^2} = \\sqrt{1 + 3} = \\sqrt{4} = 2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the principal argument $\\alpha$ and write Euler form",
+              "explanation": "Since $w = 1 + \\mathrm{i}\\sqrt{3}$ lies in the first quadrant ($a > 0, b > 0$), $\\tan\\alpha = \\frac{\\sqrt{3}}{1} = \\sqrt{3}$ gives $\\alpha = \\frac{\\pi}{3}$, which satisfies $-\\pi < \\alpha \\le \\pi$. Combine $r$ and $\\alpha$ in Euler form $w = r e^{\\mathrm{i}\\alpha}$.",
+              "math": "\\alpha = \\arctan(\\sqrt{3}) = \\frac{\\pi}{3} \\implies w = 2 e^{\\mathrm{i}\\frac{\\pi}{3}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$w = 2 e^{\\mathrm{i}\\frac{\\pi}{3}}$ **A1A1**",
+            "*Note:* Award **A1** for $r = 2$ and **A1** for $\\alpha = \\frac{\\pi}{3}$."
+          ],
+          "examinerNotes": "Note that in the original exam paper, parts (a)(i) and (a)(ii) share a combined maximum mark of $[6]$ ($2 + 4$). Double-check that the argument is in radians and in $(-\\pi, \\pi]$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $(1 + \\mathrm{i}\\sqrt{3})^8 + (1 - \\mathrm{i}\\sqrt{3})^8 = -256$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply De Moivre's theorem to $(1 + \\mathrm{i}\\sqrt{3})^8$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, AHL 1.13), De Moivre's theorem gives $(r e^{\\mathrm{i}\\theta})^n = r^n e^{\\mathrm{i}n\\theta}$. Using $w = 2 e^{\\mathrm{i}\\frac{\\pi}{3}}$ from part (a)(i), raise both sides to the $8$th power.",
+              "math": "(1 + \\mathrm{i}\\sqrt{3})^8 = \\left(2 e^{\\mathrm{i}\\frac{\\pi}{3}}\\right)^8 = 2^8 e^{\\frac{8\\pi\\mathrm{i}}{3}} = 2^8 \\operatorname{cis}\\left(\\frac{8\\pi}{3}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply De Moivre's theorem to the conjugate $(1 - \\mathrm{i}\\sqrt{3})^8$",
+              "explanation": "The complex conjugate $w^* = 1 - \\mathrm{i}\\sqrt{3} = 2 e^{-\\mathrm{i}\\frac{\\pi}{3}}$ has the same modulus and negated argument.",
+              "math": "(1 - \\mathrm{i}\\sqrt{3})^8 = \\left(2 e^{-\\mathrm{i}\\frac{\\pi}{3}}\\right)^8 = 2^8 e^{-\\frac{8\\pi\\mathrm{i}}{3}} = 2^8 \\operatorname{cis}\\left(-\\frac{8\\pi}{3}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Reduce the angle modulo $2\\pi$ and add the two terms",
+              "explanation": "Since $\\frac{8\\pi}{3} = 2\\pi + \\frac{2\\pi}{3}$, both trigonometric terms reduce to angles $\\pm \\frac{2\\pi}{3}$. The imaginary parts cancel, and $\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$.",
+              "math": "(1 + \\mathrm{i}\\sqrt{3})^8 + (1 - \\mathrm{i}\\sqrt{3})^8 = 256\\left(-\\frac{1}{2} + \\frac{\\mathrm{i}\\sqrt{3}}{2}\\right) + 256\\left(-\\frac{1}{2} - \\frac{\\mathrm{i}\\sqrt{3}}{2}\\right) = 256(-1) = -256",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to apply De Moivre's theorem **M1**",
+            "$(1 + \\mathrm{i}\\sqrt{3})^8 = 2^8 e^{\\frac{8\\pi\\mathrm{i}}{3}}$ or $2^8 \\operatorname{cis}\\left(\\frac{8\\pi}{3}\\right)$ (or equivalent) **A1**",
+            "$(1 - \\mathrm{i}\\sqrt{3})^8 = 2^8 e^{-\\frac{8\\pi\\mathrm{i}}{3}}$ or $2^8 \\operatorname{cis}\\left(-\\frac{8\\pi}{3}\\right)$ (or equivalent) **A1**",
+            "$256\\left(-\\frac{1}{2} + \\frac{\\mathrm{i}\\sqrt{3}}{2}\\right) + 256\\left(-\\frac{1}{2} - \\frac{\\mathrm{i}\\sqrt{3}}{2}\\right)$ or $2^8\\left(\\cos\\left(\\frac{2\\pi}{3}\\right) + \\cos\\left(-\\frac{2\\pi}{3}\\right)\\right)$ **A1**",
+            "$= -256$ **AG**"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, explicitly show the evaluation of $2^8 = 256$ and the exact cosine values (or cancellation of the imaginary parts) before stating $-256$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "It is given that $(1 + \\mathrm{i}\\tan\\theta)^n \\equiv \\dfrac{\\cos n\\theta + \\mathrm{i}\\sin n\\theta}{\\cos^n \\theta}$ for $\\cos\\theta \\neq 0$, $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Show that $(1 + \\mathrm{i}\\tan\\theta)^4 + (1 - \\mathrm{i}\\tan\\theta)^4 \\equiv \\dfrac{2\\cos 4\\theta}{\\cos^4 \\theta}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite $1 - \\mathrm{i}\\tan\\theta$ using the odd symmetry of tangent",
+              "explanation": "Since $\\tan(-\\theta) = -\\tan\\theta$, we can write $1 - \\mathrm{i}\\tan\\theta$ in the exact form of the given identity with $\\theta$ replaced by $-\\theta$.",
+              "math": "(1 + \\mathrm{i}\\tan\\theta)^4 + (1 - \\mathrm{i}\\tan\\theta)^4 \\equiv (1 + \\mathrm{i}\\tan\\theta)^4 + (1 + \\mathrm{i}\\tan(-\\theta))^4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the given identity with $n = 4$ to both terms",
+              "explanation": "Substitute $n = 4$ with $\\theta$ for the first term and with $-\\theta$ for the second term.",
+              "math": "\\equiv \\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4 \\theta} + \\frac{\\cos(-4\\theta) + \\mathrm{i}\\sin(-4\\theta)}{\\cos^4(-\\theta)}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Use even/odd trigonometric identities and combine",
+              "explanation": "Apply $\\cos(-x) = \\cos x$ and $\\sin(-x) = -\\sin x$ so both denominators equal $\\cos^4\\theta$ and the imaginary parts cancel.",
+              "math": "\\equiv \\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4 \\theta} + \\frac{\\cos 4\\theta - \\mathrm{i}\\sin 4\\theta}{\\cos^4 \\theta} \\equiv \\frac{2\\cos 4\\theta}{\\cos^4 \\theta}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $1 - \\mathrm{i}\\tan\\theta = 1 + \\mathrm{i}\\tan(-\\theta)$ **(M1)**",
+            "$\\equiv \\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4 \\theta} + \\frac{\\cos(-4\\theta) + \\mathrm{i}\\sin(-4\\theta)}{\\cos^4(-\\theta)}$ **(A1)**",
+            "$\\equiv \\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4 \\theta} + \\frac{\\cos 4\\theta - \\mathrm{i}\\sin 4\\theta}{\\cos^4 \\theta}$ **A1**",
+            "$\\equiv \\frac{2\\cos 4\\theta}{\\cos^4 \\theta}$ **AG**"
+          ],
+          "examinerNotes": "Using the even/odd identities $\\cos(-\\theta) = \\cos\\theta$ and $\\sin(-\\theta) = -\\sin\\theta$ is essential to justify turning the second fraction into $\\frac{\\cos 4\\theta - \\mathrm{i}\\sin 4\\theta}{\\cos^4 \\theta}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, determine the four roots of the equation $(1 + z)^4 + (1 - z)^4 = 0$, giving your answers in the form $z = \\mathrm{i}\\tan\\left(\\dfrac{k\\pi}{8}\\right)$, where $k \\in \\mathbb{Z}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $z = \\mathrm{i}\\tan\\theta$ and use part (b)",
+              "explanation": "Replacing $z$ with $\\mathrm{i}\\tan\\theta$ transforms the equation into $(1 + \\mathrm{i}\\tan\\theta)^4 + (1 - \\mathrm{i}\\tan\\theta)^4 = 0$. By part (b), this is equivalent to $\\frac{2\\cos 4\\theta}{\\cos^4\\theta} = 0$, which vanishes precisely when the numerator is zero.",
+              "math": "\\cos 4\\theta = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find four consecutive positive solutions for $4\\theta$",
+              "explanation": "Since the required form has $k \\in \\mathbb{Z}^+$, take the first four positive angles where cosine is zero (note that $\\cos\\theta \\neq 0$ is automatically satisfied for all four resulting $\\theta$ values).",
+              "math": "4\\theta = \\frac{\\pi}{2},\\; \\frac{3\\pi}{2},\\; \\frac{5\\pi}{2},\\; \\frac{7\\pi}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $\\theta$",
+              "explanation": "Divide each value of $4\\theta$ by $4$. These four angles lie in $(0, \\pi)$ and yield four distinct values of $\\tan\\theta$ because $\\tan\\theta$ has period $\\pi$.",
+              "math": "\\theta = \\frac{\\pi}{8},\\; \\frac{3\\pi}{8},\\; \\frac{5\\pi}{8},\\; \\frac{7\\pi}{8}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the four distinct roots",
+              "explanation": "Substitute each $\\theta$ back into $z = \\mathrm{i}\\tan\\theta$.",
+              "math": "z = \\mathrm{i}\\tan\\left(\\frac{k\\pi}{8}\\right), \\quad k = 1, 3, 5, 7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Considering $\\cos 4\\theta = 0$ **(M1)**",
+            "$4\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\frac{5\\pi}{2}, \\frac{7\\pi}{2}$ or equivalent **(A1)**",
+            "$\\theta = \\frac{\\pi}{8}, \\frac{3\\pi}{8}, \\frac{5\\pi}{8}, \\frac{7\\pi}{8}$ or equivalent **A1**",
+            "Hence roots are $z = \\mathrm{i}\\tan\\left(\\frac{k\\pi}{8}\\right)$ where $k = 1, 3, 5, 7$ (or equivalent) **A1**",
+            "*Note:* For the final mark award **A0** for more than four solutions. For candidates who use $4\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}, -\\frac{\\pi}{2}, -\\frac{3\\pi}{2}$, award **M1A1A0A0** because the question requires $k \\in \\mathbb{Z}^+$."
+          ],
+          "examinerNotes": "Watch the domain restriction $k \\in \\mathbb{Z}^+$. Negative values of $k$ lose the last two marks even though they represent the same complex numbers (since $\\tan$ has period $\\pi$)."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "By considering the binomial expansion of $(1 + z)^4 + (1 - z)^4$, show that $\\tan\\dfrac{\\pi}{8} = \\sqrt{3 - 2\\sqrt{2}}$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Expand $(1 + z)^4$ and $(1 - z)^4$ using the binomial theorem",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.9), apply the binomial theorem with $n = 4$ (coefficients $1, 4, 6, 4, 1$) to both $(1 + z)^4$ and $(1 - z)^4$.",
+              "math": "(1 + z)^4 + (1 - z)^4 = (1 + 4z + 6z^2 + 4z^3 + z^4) + (1 - 4z + 6z^2 - 4z^3 + z^4)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the sum",
+              "explanation": "The odd powers of $z$ cancel completely, leaving an even quartic polynomial (a quadratic in $z^2$).",
+              "math": "(1 + z)^4 + (1 - z)^4 = 2 + 12z^2 + 2z^4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Set the expression equal to $0$ and solve for $z^2$",
+              "explanation": "Dividing $2z^4 + 12z^2 + 2 = 0$ by $2$ gives $z^4 + 6z^2 + 1 = 0$. Complete the square or apply the quadratic formula in $z^2$.",
+              "math": "z^4 + 6z^2 + 1 = 0 \\implies z^2 = \\frac{-6 \\pm \\sqrt{36 - 4}}{2} = \\frac{-6 \\pm 4\\sqrt{2}}{2} = -3 \\pm 2\\sqrt{2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $z = \\mathrm{i}\\tan\\left(\\frac{\\pi}{8}\\right)$ and take the square root",
+              "explanation": "From part (c), $z = \\mathrm{i}\\tan\\left(\\frac{\\pi}{8}\\right)$ is a root of the equation. Since $\\mathrm{i}^2 = -1$, we obtain $z^2 = -\\tan^2\\left(\\frac{\\pi}{8}\\right)$.",
+              "math": "-\\tan^2\\left(\\frac{\\pi}{8}\\right) = -3 \\pm 2\\sqrt{2} \\implies \\tan^2\\left(\\frac{\\pi}{8}\\right) = 3 \\pm 2\\sqrt{2} \\implies \\tan\\left(\\frac{\\pi}{8}\\right) = \\pm\\sqrt{3 \\pm 2\\sqrt{2}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Select the correct sign combination and conclude",
+              "explanation": "The four roots of the equation correspond to $\\tan\\left(\\frac{k\\pi}{8}\\right)$ for $k = 1, 3, 5, 7$. In the first quadrant, $0 < \\tan\\left(\\frac{\\pi}{8}\\right) < \\tan\\left(\\frac{3\\pi}{8}\\right)$, while for $k = 5, 7$ tangent is negative. Hence $\\tan\\left(\\frac{\\pi}{8}\\right)$ is the smallest positive root, requiring the $+$ sign outside and the $-$ sign inside the square root.",
+              "math": "\\tan\\frac{\\pi}{8} = \\sqrt{3 - 2\\sqrt{2}}",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use binomial expansion: $(1 + z)^4 + (1 - z)^4 = (1 + 4z + 6z^2 + 4z^3 + z^4) + (1 - 4z + 6z^2 - 4z^3 + z^4)$ **(M1)**",
+            "$= 2 + 12z^2 + 2z^4$ **A1**",
+            "Attempt to solve (for $z^2$) $z^4 + 6z^2 + 1 = 0$ using formula or completing the square **(M1)**",
+            "$z^2 = -3 \\pm 2\\sqrt{2}$ or equivalent **A1**",
+            "Substituting $z = \\mathrm{i}\\tan\\left(\\frac{\\pi}{8}\\right)$: $-\\tan^2\\left(\\frac{\\pi}{8}\\right) = -3 \\pm 2\\sqrt{2}$ or $\\tan^2\\left(\\frac{\\pi}{8}\\right) = 3 \\pm 2\\sqrt{2}$ **M1**",
+            "$\\tan\\left(\\frac{\\pi}{8}\\right) = \\pm\\sqrt{3 \\pm 2\\sqrt{2}}$ **A1**",
+            "**Either** $\\tan\\left(\\frac{\\pi}{8}\\right)$ is the smallest positive root (hence take positive square root and negative sign inside) **R1**, **or** $0 < \\tan\\frac{\\pi}{8} < \\tan\\frac{3\\pi}{8}$ **R1**",
+            "Then $\\tan\\left(\\frac{\\pi}{8}\\right) = \\sqrt{3 - 2\\sqrt{2}}$ **AG**"
+          ],
+          "examinerNotes": "Do not forget the justification (**R1**) for choosing **both** the positive outer square root and the negative inner sign. Simply writing $\\tan\\frac{\\pi}{8} > 0$ does not eliminate $\\sqrt{3 + 2\\sqrt{2}} = \\tan\\frac{3\\pi}{8}$."
+        }
+      ]
+    }
+  ]
+}

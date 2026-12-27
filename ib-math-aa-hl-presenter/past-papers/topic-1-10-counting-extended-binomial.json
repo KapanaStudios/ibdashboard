@@ -1,0 +1,960 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 1.10",
+  "topicTitle": "Counting principles and extended binomial theorem",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — AHL 1.10",
+  "questions": [
+    {
+      "id": "math-t1-1.10-q1",
+      "label": "Extended Binomial Expansion & Rational Approximation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ2, Q11 (No Calculator)",
+      "subtopics": [
+        "extended binomial theorem",
+        "rational exponent",
+        "binomial expansion",
+        "rational approximation",
+        "comparing coefficients",
+        "domain of convergence"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the first four terms in the binomial expansion of $\\sqrt{1+5x}$ in ascending powers of $x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite as a fractional power and apply the extended binomial theorem",
+              "explanation": "Write $\\sqrt{1+5x} = (1+5x)^{\\frac{1}{2}}$ and apply the Formula Booklet expansion $(1+u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\frac{n(n-1)(n-2)}{3!}u^3 + \\dots$ with $n = \\frac{1}{2}$ and $u = 5x$.",
+              "math": "(1+5x)^{\\frac{1}{2}} = 1 + \\left(\\frac{1}{2}\\right)(5x) + \\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into the first four terms",
+              "explanation": "Write out the $x^2$ and $x^3$ terms carefully using $n - 1 = -\\frac{1}{2}$ and $n - 2 = -\\frac{3}{2}$.",
+              "math": "= 1 + \\left(\\frac{1}{2}\\right)(5x) + \\frac{\\left(\\frac{1}{2}\\right)\\left(-\\frac{1}{2}\\right)}{2!}(5x)^2 + \\frac{\\left(\\frac{1}{2}\\right)\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{3!}(5x)^3 + \\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify the first three terms",
+              "explanation": "Compute the coefficients of $x$ and $x^2$: $\\frac{1}{2}\\cdot 5 = \\frac{5}{2}$, and $\\frac{-\\frac{1}{4}}{2}\\cdot 25 = -\\frac{25}{8}$.",
+              "math": "1 + \\frac{5}{2}x - \\frac{25}{8}x^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify the $x^3$ term and state the result",
+              "explanation": "Compute the coefficient of $x^3$: $\\frac{\\left(\\frac{1}{2}\\right)\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{6} \\cdot 125 = \\frac{3}{48} \\cdot 125 = \\frac{1}{16} \\cdot 125 = \\frac{125}{16}$.",
+              "math": "\\sqrt{1+5x} = 1 + \\frac{5}{2}x - \\frac{25}{8}x^2 + \\frac{125}{16}x^3 + \\dots",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use the binomial expansion with $n = \\frac{1}{2}$: $1 + \\left(\\frac{1}{2}\\right)(5x) + \\dots$ **(M1)**",
+            "Correct substitution into at least three terms **(A1)**",
+            "$1 + \\frac{5}{2}x - \\frac{25}{8}x^2$ **A1**",
+            "$+ \\frac{125}{16}x^3$ **A1**"
+          ],
+          "examinerNotes": "Watch the signs carefully: the $x^2$ term has one negative factor (negative), while the $x^3$ term has two negative factors (positive). Remember to raise the entire $5x$ to each power, not just $x$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Consider the expression $(1+px)(1+qx)^{-1}$, where $p, q \\in \\mathbb{Q}$.",
+          "prompt": "Find the expansion of $(1+px)(1+qx)^{-1}$ in ascending powers of $x$, up to and including the term in $x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Expand $(1+qx)^{-1}$ using the extended binomial theorem",
+              "explanation": "Apply $(1+u)^n$ with $n = -1$ and $u = qx$ up to the term in $x^2$.",
+              "math": "(1+qx)^{-1} = 1 + (-1)(qx) + \\frac{(-1)(-2)}{2!}(qx)^2 + \\dots = 1 - qx + q^2x^2 + \\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Multiply by $(1+px)$",
+              "explanation": "Distribute each term of $(1+px)$ across $(1 - qx + q^2x^2 + \\dots)$, keeping terms up to $x^2$.",
+              "math": "(1+px)(1 - qx + q^2x^2 + \\dots) = 1 - qx + q^2x^2 + px - pqx^2 + \\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Collect like terms in ascending powers of $x$",
+              "explanation": "Group the $x$ and $x^2$ coefficients in ascending order of powers of $x$.",
+              "math": "= 1 + (p - q)x + (q^2 - pq)x^2 + \\dots",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "At least 3 correct terms in expansion of $(1+qx)^{-1}$: $1 - qx + q^2x^2 + \\dots$ **A1**",
+            "Attempt to find product $(1+px)(1 - qx + q^2x^2 + \\dots)$ **(M1)**",
+            "$1 + (p - q)x + (q^2 - pq)x^2$ (or $1 + px - qx + q^2x^2 - pqx^2$) in ascending order **A1**"
+          ],
+          "examinerNotes": "The markscheme explicitly awards A0 for the final mark if the expansion is not written in ascending powers of $x$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "The expansions found in parts (a) and (b) are identical up to the first three terms, for a value of $p$ and a value of $q$.",
+          "prompt": "Show that $q = \\frac{5}{4}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Equate coefficients of $x$ and $x^2$",
+              "explanation": "Compare the matching terms from part (a), $1 + \\frac{5}{2}x - \\frac{25}{8}x^2$, and part (b), $1 + (p-q)x + (q^2-pq)x^2$.",
+              "math": "p - q = \\frac{5}{2} \\quad \\text{and} \\quad q^2 - pq = -\\frac{25}{8}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Factorise or substitute to eliminate $p$",
+              "explanation": "Notice that $q^2 - pq = -q(p - q)$. Substitute $p - q = \\frac{5}{2}$ directly into the second equation (or substitute $p = q + \\frac{5}{2}$).",
+              "math": "-q\\left(\\frac{5}{2}\\right) = -\\frac{25}{8}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $q$",
+              "explanation": "Divide both sides by $-\\frac{5}{2}$ (multiply by $-\\frac{2}{5}$) to obtain the required result.",
+              "math": "q = \\left(-\\frac{25}{8}\\right)\\left(-\\frac{2}{5}\\right) = \\frac{50}{40} = \\frac{5}{4}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Equating their coefficients of either $x$ or $x^2$ **(M1)**",
+            "One correct equation: $p - q = \\frac{5}{2}$ OR $q^2 - pq = -\\frac{25}{8}$ **A1**",
+            "Valid attempt to solve for $q$ or $p$ **(M1)**",
+            "$-\\frac{5}{2}q = -\\frac{25}{8}$ OR $q^2 - q\\left(q + \\frac{5}{2}\\right) = -\\frac{25}{8}$ **A1**",
+            "$q = \\frac{5}{4}$ **AG**"
+          ],
+          "examinerNotes": "Never borrow $p = \\frac{15}{4}$ from part (d) to show $q = \\frac{5}{4}$; you must derive the result independently from parts (a) and (b). (As a check, $p = q + \\frac{5}{2} = \\frac{5}{4} + \\frac{10}{4} = \\frac{15}{4}$.)"
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Hence, find",
+          "context": "The expression $\\frac{1+px}{1+qx}$, with $p = \\frac{15}{4}$ and $q = \\frac{5}{4}$, can be used as an approximation for $\\sqrt{1+5x}$ where $|x| < \\frac{1}{5}$.",
+          "prompt": "Hence, by finding a suitable value for $x$, find the approximation for $\\sqrt{1.2}$ in the form $\\frac{m}{n}$, where $m, n \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set the radicand equal to $1.2$",
+              "explanation": "To approximate $\\sqrt{1.2}$ using $\\sqrt{1+5x}$, solve $1 + 5x = 1.2$.",
+              "math": "1 + 5x = 1.2 \\implies 5x = 0.2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the value of $x$",
+              "explanation": "Solve for $x$ and confirm it satisfies $|x| < \\frac{1}{5} = 0.2$.",
+              "math": "x = \\frac{0.2}{5} = 0.04 = \\frac{1}{25}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = \\frac{1}{25}$, $p = \\frac{15}{4}$, and $q = \\frac{5}{4}$ into $\\frac{1+px}{1+qx}$",
+              "explanation": "Compute the numerator and denominator separately as fractions.",
+              "math": "\\sqrt{1.2} \\approx \\frac{1 + \\frac{15}{4}\\left(\\frac{1}{25}\\right)}{1 + \\frac{5}{4}\\left(\\frac{1}{25}\\right)} = \\frac{1 + \\frac{3}{20}}{1 + \\frac{1}{20}}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify to a fraction $\\frac{m}{n}$",
+              "explanation": "Combine numerator and denominator over $20$, then cancel the common factor $20$ and reduce.",
+              "math": "= \\frac{\\frac{23}{20}}{\\frac{21}{20}} = \\frac{23}{21} \\quad \\left(= \\frac{115}{105}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $x$: $1 + 5x = 1.2$ **(M1)**",
+            "$x = \\frac{1}{25}$ (or $0.04$) **A1**",
+            "Substituting their value of $x$ with $p = \\frac{15}{4}$ and $q = \\frac{5}{4}$ into $\\frac{1+px}{1+qx}$ **(M1)**",
+            "$\\frac{115}{105}$ $\\left(= \\frac{23}{21}\\right)$ **A1**"
+          ],
+          "examinerNotes": "Note that the markscheme also awards full marks for $\\frac{219}{200}$ or $\\frac{2191}{2000}$ if substituting $x = \\frac{1}{25}$ into the polynomial expansions from part (b) or (a), though the rational approximation $\\frac{23}{21}$ is the intended 'hence' expression."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Explain",
+          "prompt": "Now consider the approximation for $\\frac{\\sqrt{5}}{2}$. Explain why the approximation for $\\frac{\\sqrt{5}}{2}$ is not as accurate as the approximation for $\\sqrt{1.2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $\\frac{\\sqrt{5}}{2}$ in the form $\\sqrt{1+5x}$",
+              "explanation": "Bring the denominator $2$ inside the square root as $4$, and find the corresponding value of $x$.",
+              "math": "\\frac{\\sqrt{5}}{2} = \\sqrt{\\frac{5}{4}} = \\sqrt{1.25} \\implies 1 + 5x = 1.25 \\implies x = \\frac{1}{20} \\; (= 0.05)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare the magnitudes of $x$",
+              "explanation": "The approximation comes from truncating a power series in $x$ centred at $x = 0$, so smaller $|x|$ gives smaller omitted higher-order terms ($x^3, x^4, \\dots$).",
+              "math": "\\frac{1}{20} > \\frac{1}{25} \\quad (0.05 > 0.04)",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\sqrt{5}}{2} = \\sqrt{\\frac{5}{4}} = \\sqrt{1.25} \\implies x = \\frac{1}{20}$ **A1**",
+            "Recognising $\\frac{1}{20} > \\frac{1}{25}$, therefore the approximation for $\\frac{\\sqrt{5}}{2}$ is not as accurate as the approximation for $\\sqrt{1.2}$ **R1 AG**"
+          ],
+          "examinerNotes": "Because both approximations use terms up to $x^2$ centred at $x = 0$, the error is dominated by higher powers of $x$. A value of $x$ closer to $0$ yields a more accurate approximation."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.10-q2",
+      "label": "Team Counting, Improper Integral & Median Spinning Time",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 14,
+      "source": "May 2025, Paper 2, TZ2, Q11 (Calculator Allowed)",
+      "subtopics": [
+        "combinations",
+        "unordered groups",
+        "integration by parts",
+        "l'Hôpital's rule",
+        "probability density function",
+        "median"
+      ],
+      "context": "A mathematics class of $15$ students plays a game which requires three equal size teams.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the total number of ways that the three teams can be chosen.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Choose 5 students for each team sequentially",
+              "explanation": "Select $5$ students from $15$ for the first team, $5$ from the remaining $10$ for the second team, and the remaining $5$ form the third team.",
+              "math": "\\binom{15}{5} \\times \\binom{10}{5} \\times \\binom{5}{5} = 3003 \\times 252 \\times 1 = 756756",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Account for indistinguishable teams",
+              "explanation": "Because the three teams are equal in size and unlabelled, the same partition of students is counted $3! = 6$ times. Divide by $3!$.",
+              "math": "\\frac{\\binom{15}{5} \\times \\binom{10}{5} \\times \\binom{5}{5}}{3!} = \\frac{15!}{5!\\,5!\\,5!\\,3!}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate the result",
+              "explanation": "Divide $756756$ by $6$ to find the total number of ways.",
+              "math": "\\frac{756756}{6} = 126126",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1: $\\binom{15}{5}\\times\\binom{10}{5}$ ($= 756756$) OR $\\frac{15!}{5!\\times 5!\\times 5!}$ **(A1)**",
+            "Dividing by $3!\\,(=6)$ **(A1)**",
+            "$126126$ **A1**",
+            "Method 2 (anchor one student): $\\binom{14}{4}$ **(A1)**, $\\times\\binom{9}{4}$ **(A1)**, $= 126126$ **A1**"
+          ],
+          "examinerNotes": "A very common mistake is forgetting to divide by $3!$. Always check whether teams are distinct/labelled (e.g. Red, Blue, Green) or unlabelled equal-size groups."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The game involves the spinning of a top. The time, $T$, in minutes that the spinning top is in motion can be modelled by the probability density function $f$ where\n\n$$f(t) = \\begin{cases} kt\\mathrm{e}^{-3t}, & t \\ge 0 \\\\ 0, & \\text{otherwise} \\end{cases}$$\n\nand $k \\in \\mathbb{Z}^+$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-1-10-counting-extended-binomial/q2-spinning-top.svg",
+              "alt": "Diagram of a spinning top",
+              "caption": "Spinning top used in the game"
+            }
+          ],
+          "prompt": "Show that $\\displaystyle\\int_0^a f(t)\\,\\mathrm{d}t = \\frac{k}{9}\\left[1 - (3a+1)\\mathrm{e}^{-3a}\\right]$, where $a \\in \\mathbb{R}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up integration by parts",
+              "explanation": "Use the Formula Booklet rule $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\mathrm{d}t = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}t}\\,\\mathrm{d}t$ with $u = t$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t}$.",
+              "math": "u = t \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}t} = 1, \\qquad \\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t} \\implies v = -\\frac{1}{3}\\mathrm{e}^{-3t}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the formula and integrate the remaining term",
+              "explanation": "Factor out $k$ and evaluate both parts between $0$ and $a$.",
+              "math": "\\int_0^a f(t)\\,\\mathrm{d}t = k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\left[-\\frac{1}{3}\\mathrm{e}^{-3t}\\right]_0^a\\right\\}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute the limits $t = a$ and $t = 0$",
+              "explanation": "Recall that $\\mathrm{e}^0 = 1$ and carefully track the signs at the lower limit.",
+              "math": "= k\\left\\{\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - 0\\right) + \\frac{1}{3}\\left(-\\frac{1}{3}\\mathrm{e}^{-3a} + \\frac{1}{3}\\right)\\right\\} = k\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - \\frac{1}{9}\\mathrm{e}^{-3a} + \\frac{1}{9}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factorise to reach the target form",
+              "explanation": "Factor out $\\frac{1}{9}$ and group the exponential terms.",
+              "math": "= \\frac{k}{9}\\left[1 - (3a+1)\\mathrm{e}^{-3a}\\right]",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use integration by parts with $u = t$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\mathrm{e}^{-3t}$ **(M1)**",
+            "$\\int \\mathrm{e}^{-3t}\\,\\mathrm{d}t = -\\frac{1}{3}\\mathrm{e}^{-3t}$ (seen anywhere) **A1**",
+            "Correct integrated form $k\\left\\{\\left[-\\frac{1}{3}t\\mathrm{e}^{-3t}\\right]_0^a + \\frac{1}{3}\\left[-\\frac{1}{3}\\mathrm{e}^{-3t}\\right]_0^a\\right\\}$ **A1**",
+            "$k\\left(-\\frac{1}{3}a\\mathrm{e}^{-3a} - \\frac{1}{9}\\mathrm{e}^{-3a} + \\frac{1}{9}\\right) = \\frac{k}{9}\\left[1 - (3a+1)\\mathrm{e}^{-3a}\\right]$ **A1 AG**"
+          ],
+          "examinerNotes": "Condone the absence of $k$ and limits during the integration-by-parts setup, but make sure both are clearly re-introduced when evaluating the definite integral."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Use l'Hôpital's rule to find $\\displaystyle\\lim_{x \\to \\infty} (3x+1)\\mathrm{e}^{-3x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite as a $\\frac{\\infty}{\\infty}$ quotient and differentiate numerator and denominator",
+              "explanation": "Write $(3x+1)\\mathrm{e}^{-3x} = \\frac{3x+1}{\\mathrm{e}^{3x}}$, which has the indeterminate form $\\frac{\\infty}{\\infty}$ as $x \\to \\infty$. Apply l'Hôpital's rule.",
+              "math": "\\lim_{x \\to \\infty} \\frac{3x+1}{\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{3}{3\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{1}{\\mathrm{e}^{3x}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "As $x \\to \\infty$, $\\mathrm{e}^{3x} \\to \\infty$, so the reciprocal tends to $0$.",
+              "math": "= 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\lim_{x \\to \\infty} \\frac{3x+1}{\\mathrm{e}^{3x}} = \\lim_{x \\to \\infty} \\frac{3}{3\\mathrm{e}^{3x}}$ (must be seen) **A1**",
+            "$= 0$ **A1**"
+          ],
+          "examinerNotes": "You must explicitly show the quotient after differentiating numerator and denominator to earn the first A1 mark."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, by considering $\\displaystyle\\lim_{a \\to \\infty} \\int_0^a f(t)\\,\\mathrm{d}t$, find the value of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Take the limit as $a \\to \\infty$",
+              "explanation": "Use parts (b) and (c)(i) to evaluate the improper integral.",
+              "math": "\\lim_{a \\to \\infty} \\frac{k}{9}\\left[1 - (3a+1)\\mathrm{e}^{-3a}\\right] = \\frac{k}{9}\\left(1 - \\lim_{a \\to \\infty}\\frac{3a+1}{\\mathrm{e}^{3a}}\\right) = \\frac{k}{9}(1 - 0) = \\frac{k}{9}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Use the total probability condition",
+              "explanation": "For a valid probability density function, the total area under $f(t)$ must equal $1$.",
+              "math": "\\frac{k}{9} = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $k$",
+              "explanation": "Multiply both sides by $9$.",
+              "math": "k = 9",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{k}{9}(1 - 0)$ **(A1)**",
+            "Recognising area of probability density function $= 1$: $\\frac{k}{9} = 1$ **(M1)**",
+            "$k = 9$ **A1**"
+          ],
+          "examinerNotes": "Confirm that $k = 9$ satisfies the constraint $k \\in \\mathbb{Z}^+$ stated in the question."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the median length of time that a spinning top is in motion.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the cumulative distribution function equal to $0.5$",
+              "explanation": "Let $m$ be the median time. Substitute $k = 9$ and $a = m$ into the result from part (b) and set equal to $0.5$.",
+              "math": "\\int_0^m f(t)\\,\\mathrm{d}t = 0.5 \\implies 1 - (3m+1)\\mathrm{e}^{-3m} = 0.5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve numerically using a GDC",
+              "explanation": "Use your graphing display calculator to solve $(3m+1)\\mathrm{e}^{-3m} = 0.5$ for $m > 0$.",
+              "math": "m = 0.559448\\ldots \\approx 0.559\\text{ min} \\quad (\\text{or } 33.6\\text{ s})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $\\int_0^m f(t)\\,\\mathrm{d}t = 0.5$ OR $1 - (3m+1)\\mathrm{e}^{-3m} = 0.5$ **(M1)**",
+            "$\\text{median} = 0.559$ (min) OR $33.6$ (sec) **A1**"
+          ],
+          "examinerNotes": "Give the final answer to 3 significant figures with units if stated. Both $0.559$ min and $33.6$ s receive full credit."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.10-q3",
+      "label": "Extended Binomial Coefficient with Unknown Constant",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ3, Q7 (Calculator Allowed)",
+      "subtopics": [
+        "extended binomial theorem",
+        "rational exponent",
+        "general term",
+        "finding coefficient"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "In the expansion of $\\dfrac{1}{\\sqrt{q - x^2}}$, where $q \\in \\mathbb{Q}^+$, the coefficient of $x^6$ is $5120$.\n\nFind the value of $q$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Factor out $q$ to obtain the $(1+u)^n$ form",
+              "explanation": "Rewrite the radical as a power $-\\frac{1}{2}$ and factor out $q$ so that the first term inside the bracket is $1$.",
+              "math": "\\frac{1}{\\sqrt{q - x^2}} = (q - x^2)^{-\\frac{1}{2}} = q^{-\\frac{1}{2}}\\left(1 - \\frac{x^2}{q}\\right)^{-\\frac{1}{2}}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Identify the $x^6$ term in the extended binomial expansion",
+              "explanation": "Since the variable term is $-\\frac{x^2}{q}$, the $x^6$ term occurs at $r = 3$, because $(x^2)^3 = x^6$. Apply the general term with $n = -\\frac{1}{2}$ and $u = -\\frac{x^2}{q}$.",
+              "math": "q^{-\\frac{1}{2}} \\cdot \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{1}{2}-1\\right)\\left(-\\frac{1}{2}-2\\right)}{3!}\\left(-\\frac{x^2}{q}\\right)^3",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Simplify the coefficient of $x^6$",
+              "explanation": "Compute $\\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)\\left(-\\frac{5}{2}\\right)}{6} = -\\frac{15}{48} = -\\frac{5}{16}$, and combine with $(-1)^3 q^{-3}$ and $q^{-\\frac{1}{2}}$.",
+              "math": "q^{-\\frac{1}{2}} \\left(-\\frac{5}{16}\\right)\\left(-\\frac{1}{q^3}\\right)x^6 = \\frac{5}{16}q^{-\\frac{7}{2}}x^6",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Equate to $5120$ and solve for $q$",
+              "explanation": "Set the coefficient of $x^6$ equal to $5120$, isolate $q^{-\\frac{7}{2}}$, and raise both sides to the power $-\\frac{2}{7}$.",
+              "math": "\\frac{5}{16}q^{-\\frac{7}{2}} = 5120 \\implies q^{-\\frac{7}{2}} = 16384 = 2^{14} \\implies q = 2^{-4} = \\frac{1}{16} \\; (= 0.0625)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{\\sqrt{q-x^2}} = q^{-\\frac{1}{2}}\\left(1 - \\frac{x^2}{q}\\right)^{-\\frac{1}{2}}$ OR $(q - x^2)^{-\\frac{1}{2}}$ **(A1)**",
+            "Substituting into extension of binomial theorem formula to find term in $x^6$ **(M1)**",
+            "$\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)\\left(-\\frac{5}{2}\\right)\\frac{1}{3!}\\left(-\\frac{x^2}{q}\\right)^3 = \\left(-\\frac{5}{16}\\right)\\left(-\\frac{x^2}{q}\\right)^3$ **(A1)**",
+            "Correct term $\\frac{5}{16}q^{-\\frac{7}{2}}x^6$ (or coefficient $\\frac{5}{16}q^{-\\frac{7}{2}}$) **(A1)**",
+            "Equating their coefficient to $5120$: $\\frac{5}{16}q^{-\\frac{7}{2}} = 5120$ **(M1)**",
+            "$q = \\frac{1}{16}$ (or $0.0625$) **A1**"
+          ],
+          "examinerNotes": "Watch the exponent of $q$: students often forget the outer $q^{-\\frac{1}{2}}$ factor and mistakenly write $q^{-3}$ instead of $q^{-\\frac{7}{2}}$. Notice also that two minus signs cancel: $\\left(-\\frac{5}{16}\\right)(-1)^3 = +\\frac{5}{16}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.10-q4",
+      "label": "Counting Games in a Modified Round-Robin Tournament",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 2, TZ3, Q8 (Calculator Allowed)",
+      "subtopics": [
+        "combinations",
+        "counting principles",
+        "quadratic equation",
+        "modelling"
+      ],
+      "context": "A class of students plays a tic-tac-toe competition among themselves. Each individual game in the competition involves only two students.\n\nEvery student in the class is to play every other student twice. However, Stephen left the class after he had played only seven games. All other games, not involving Stephen, were played.\n\nBy the end of the competition a total of $513$ games had been played.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-1-10-counting-extended-binomial/q4-tic-tac-toe.svg",
+          "alt": "Tic-tac-toe game on a notepad with a pencil",
+          "caption": "Tic-tac-toe competition"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the number of students that were originally in the class.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Count the games played without Stephen",
+              "explanation": "Let $n$ be the original number of students in the class. Excluding Stephen, there are $n - 1$ students, and each pair plays twice. The number of pairs is $\\binom{n-1}{2}$.",
+              "math": "2 \\times \\binom{n-1}{2} = 2 \\times \\frac{(n-1)(n-2)}{2} = (n-1)(n-2)",
+              "markTag": "(A2)"
+            },
+            {
+              "label": "Add Stephen's seven games",
+              "explanation": "Include the $7$ games Stephen played before leaving to get the total number of games played.",
+              "math": "\\text{Total games} = (n-1)(n-2) + 7",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Equate to $513$ and solve for $n$",
+              "explanation": "Set the expression equal to $513$ and solve the resulting quadratic equation (since $n > 0$).",
+              "math": "(n-1)(n-2) + 7 = 513 \\implies (n-1)(n-2) = 506",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the positive integer solution",
+              "explanation": "Recognise that $23 \\times 22 = 506$ (or solve $n^2 - 3n - 504 = 0 \\implies (n-24)(n+21) = 0$ on a GDC).",
+              "math": "n - 1 = 23 \\implies n = 24",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Games played by $n - 1$ players: $\\binom{n-1}{2} \\times 2$ OR $(n-1)(n-2)$ **(A2)**",
+            "Total games: $\\binom{n-1}{2} \\times 2 + 7$ OR $(n-1)(n-2) + 7$ **(A1)**",
+            "(Alt: total scheduled $n(n-1)$ **(A1)**, Stephen missed $2(n-1) - 7$ **(A1)**, total $n(n-1) - (2(n-1)-7)$ **(A1)**)",
+            "Equating their total number of games to $513$ **(M1)**",
+            "$n = 24$ **A1**"
+          ],
+          "examinerNotes": "If you let $N = n - 1$ be the number of students other than Stephen, the equation $N(N-1) + 7 = 513$ gives $N = 23$—don't forget to add Stephen back to get $n = 24$!"
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.10-q5",
+      "label": "Negative Binomial Expansion & Depreciation Estimate",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 1, TZ1, Q5 (No Calculator)",
+      "subtopics": [
+        "extended binomial theorem",
+        "Maclaurin series",
+        "linear approximation",
+        "depreciation"
+      ],
+      "context": "The first four terms of the Maclaurin series expansion of $(1-x)^{-4}$ are\n\n$$1 + ax + bx^2 + 20x^3, \\quad a, b \\in \\mathbb{Z}^+.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = 4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the extended binomial expansion with $n = -4$ and $u = -x$",
+              "explanation": "Write out the first two terms of $(1 + (-x))^{-4}$ using the Formula Booklet.",
+              "math": "(1 - x)^{-4} = 1 + (-4)(-x) + \\frac{(-4)(-5)}{2!}(-x)^2 + \\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the coefficient of $x$",
+              "explanation": "Compute $(-4)(-1) = 4$ and compare with $1 + ax + \\dots$ to conclude $a = 4$.",
+              "math": "1 + 4x + \\dots \\implies a = 4",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (Maclaurin): $f'(x) = 4(1-x)^{-5}$ **A1**, substitute $x = 0$ to get $f'(0) = 4$ **M1**, $a = 4$ **AG**",
+            "Method 2 (Binomial): attempt binomial expansion to at least two terms **M1**, $1 + (-4)(-x) + \\frac{(-4)(-5)}{2}(-x)^2 + \\dots$ **A1**, $a = 4$ **AG**"
+          ],
+          "examinerNotes": "Simply writing $1 + 4x$ without showing the substitution into either the binomial formula or $f'(0)$ earns zero marks."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Extract the $x^2$ term from the expansion",
+              "explanation": "Use $n = -4$ and $u = -x$ in the third term of the extended binomial expansion (or compute $\\frac{f''(0)}{2!}$).",
+              "math": "\\frac{(-4)(-5)}{2!}(-x)^2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify the fraction",
+              "explanation": "Note that $(-4)(-5) = 20$ and $(-x)^2 = +x^2$.",
+              "math": "\\frac{20}{2}x^2 = 10x^2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "State the value of $b$",
+              "explanation": "Compare with $bx^2$.",
+              "math": "b = 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (Maclaurin): $f''(x) = (-5)(4)(1-x)^{-6}(-1) = 20(1-x)^{-6}$ **(A1)**, $f''(0) = 20$ **(A1)**, $\\frac{20}{2!} \\implies b = 10$ **A1**",
+            "Method 2 (Binomial): $\\frac{(-4)(-5)}{2!}(-x)^2$ **(A1)**, $\\frac{20}{2}$ **(A1)**, $b = 10$ **A1**"
+          ],
+          "examinerNotes": "Double-check the sign of $(-x)^2 = +x^2$ and remember to divide by $2! = 2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Estimate",
+          "context": "A car was purchased four years ago. The car depreciated in value by $10\\%$ each year. The value of the car today is $\\$1000$.",
+          "prompt": "Using the results of part (a), estimate the value of the car four years ago.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the depreciation equation",
+              "explanation": "Let $V_0$ be the value of the car four years ago. A $10\\%$ annual depreciation multiplies the value by $1 - 0.1 = 0.9$ each year.",
+              "math": "V_0(1 - 0.1)^4 = 1000 \\implies V_0 = 1000(1 - 0.1)^{-4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $x = 0.1$ into the expansion from part (a)",
+              "explanation": "Use $(1 - x)^{-4} \\approx 1 + 4x + 10x^2 + 20x^3$ with $x = 0.1$.",
+              "math": "(1 - 0.1)^{-4} \\approx 1 + 4(0.1) + 10(0.1)^2 + 20(0.1)^3 = 1 + 0.4 + 0.1 + 0.02 = 1.52",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Multiply by $1000$",
+              "explanation": "Scale by the current value of the car.",
+              "math": "V_0 \\approx 1000 \\times 1.52 = \\$1520",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute $x = 0.1$ into the expansion: $1 + 4(0.1) + 10(0.1)^2 + 20(0.1)^3 = 1.52$ **(M1)**",
+            "$1520$ (dollars) **A1**"
+          ],
+          "examinerNotes": "As a sanity check, the exact value is $\\frac{1000}{0.9^4} \\approx \\$1524.16$, so $\\$1520$ is an excellent four-term approximation!"
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.10-q6",
+      "label": "Extended Binomial Series, Term-by-Term Integration & Approximating π",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "November 2025, Paper 1, TZ1, Q10 (No Calculator)",
+      "subtopics": [
+        "extended binomial theorem",
+        "term-by-term integration",
+        "arcsin integral",
+        "approximating pi",
+        "rational exponent"
+      ],
+      "context": "Consider the expression $\\dfrac{1}{1+x^2}$, where $|x| < 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the first four terms in the binomial expansion of $\\dfrac{1}{1+x^2}$ are $1 - x^2 + x^4 - x^6$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write in $(1+u)^n$ form and apply the extended binomial theorem",
+              "explanation": "Set $n = -1$ and $u = x^2$ in the Formula Booklet expansion.",
+              "math": "(1 + x^2)^{-1} = 1 + (-1)(x^2) + \\frac{(-1)(-2)}{2!}(x^2)^2 + \\frac{(-1)(-2)(-3)}{3!}(x^2)^3 + \\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the third and fourth terms",
+              "explanation": "Evaluate $\\frac{(-1)(-2)}{2} = 1$ for the $x^4$ term and $\\frac{(-1)(-2)(-3)}{6} = -1$ for the $x^6$ term.",
+              "math": "= 1 - x^2 + 1\\cdot x^4 - 1\\cdot x^6 + \\dots",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Conclude the given expression",
+              "explanation": "State the first four terms clearly.",
+              "math": "1 - x^2 + x^4 - x^6",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to create binomial expansion to four terms with $n = -1$ **(M1)**",
+            "Correct unsimplified third term $\\frac{(-1)(-2)}{2}(x^2)^2$ **A1**",
+            "Correct unsimplified fourth term $\\frac{(-1)(-2)(-3)}{6}(x^2)^3$ **A1**",
+            "$1 - x^2 + x^4 - x^6$ **AG**"
+          ],
+          "examinerNotes": "Although this is also a geometric series with $r = -x^2$, the prompt specifically asks for the binomial expansion—showing the binomial coefficients secures full marks."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find an approximation for $\\displaystyle\\int \\frac{1}{1+x^2}\\,\\mathrm{d}x$ up to and including the term in $x^7$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate term by term using the power rule",
+              "explanation": "Replace $\\frac{1}{1+x^2}$ with its four-term expansion from part (a)(i) and integrate each term with respect to $x$.",
+              "math": "\\int (1 - x^2 + x^4 - x^6)\\,\\mathrm{d}x = x - \\frac{1}{3}x^3 + \\frac{1}{5}x^5 - \\frac{1}{7}x^7 + C",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "$x - \\frac{1}{3}x^3 + \\frac{1}{5}x^5 - \\frac{1}{7}x^7\\;(+C)$ **A2**",
+            "Award A1A0 for any three correct terms."
+          ],
+          "examinerNotes": "Remember to include the constant of integration $+C$ for an indefinite integral (condoned on the markscheme here, but good exam practice)."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Expand",
+          "context": "Now consider the expression $\\dfrac{1}{\\sqrt{1-x^2}}$, where $|x| < 1$.",
+          "prompt": "Expand $\\dfrac{1}{\\sqrt{1-x^2}}$ up to and including the term in $x^4$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite with a negative fractional exponent",
+              "explanation": "Write $\\frac{1}{\\sqrt{1-x^2}} = (1 - x^2)^{-\\frac{1}{2}}$ and apply the extended binomial theorem with $n = -\\frac{1}{2}$ and $u = -x^2$.",
+              "math": "1 + \\left(-\\frac{1}{2}\\right)(-x^2) + \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}(-x^2)^2 + \\dots",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Simplify each term",
+              "explanation": "Evaluate $\\left(-\\frac{1}{2}\\right)(-1) = +\\frac{1}{2}$ and $\\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2}(-1)^2 = +\\frac{3}{8}$.",
+              "math": "1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to create binomial expansion up to $x^4$ with $n = -\\frac{1}{2}$ **(M1)**",
+            "Correct first two terms $1 - \\frac{1}{2}(-x^2)$ **(A1)**",
+            "Correct third term $\\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}(-x^2)^2$ **(A1)**",
+            "$1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4$ **A1**"
+          ],
+          "examinerNotes": "Watch the double negatives carefully: both the $x^2$ and $x^4$ terms are positive."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find a polynomial expression for $\\displaystyle\\int \\frac{1}{\\sqrt{1-x^2}}\\,\\mathrm{d}x$ up to and including the term in $x^5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Integrate term by term",
+              "explanation": "Apply the power rule to each term of $1 + \\frac{1}{2}x^2 + \\frac{3}{8}x^4$: divide $\\frac{1}{2}$ by $3$ and $\\frac{3}{8}$ by $5$.",
+              "math": "x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5 + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5\\;(+C)$ **A1**"
+          ],
+          "examinerNotes": "Notice how part (a)(ii) approximates $\\arctan x$, while part (b)(ii) approximates $\\arcsin x$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The expression $\\dfrac{25}{48} + \\dfrac{k}{1280}$, where $k \\in \\mathbb{Z}^+$, can be used to approximate $\\arcsin\\dfrac{1}{2}$.",
+          "prompt": "Use the result from part (b)(ii) to find the value of $k$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Connect the integral to $\\arcsin x$",
+              "explanation": "From the Formula Booklet, $\\int \\frac{\\mathrm{d}x}{\\sqrt{1-x^2}} = \\arcsin x$ (with $C = 0$ since $\\arcsin 0 = 0$).",
+              "math": "\\arcsin x \\approx x + \\frac{1}{6}x^3 + \\frac{3}{40}x^5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $x = \\frac{1}{2}$",
+              "explanation": "Evaluate each term separately using $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$ and $\\left(\\frac{1}{2}\\right)^5 = \\frac{1}{32}$.",
+              "math": "\\arcsin\\frac{1}{2} \\approx \\frac{1}{2} + \\frac{1}{6}\\left(\\frac{1}{8}\\right) + \\frac{3}{40}\\left(\\frac{1}{32}\\right) = \\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Combine the first two fractions and identify $k$",
+              "explanation": "Write $\\frac{1}{2} = \\frac{24}{48}$, so $\\frac{24}{48} + \\frac{1}{48} = \\frac{25}{48}$. Comparing with $\\frac{25}{48} + \\frac{k}{1280}$ gives $k$.",
+              "math": "\\arcsin\\frac{1}{2} \\approx \\frac{25}{48} + \\frac{3}{1280} \\implies k = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\arcsin x = \\int \\frac{\\mathrm{d}x}{\\sqrt{1-x^2}}$ (seen anywhere) **(A1)**",
+            "Attempt to substitute $x = \\frac{1}{2}$ into their antiderivative **(M1)**",
+            "$\\frac{1}{2} + \\frac{1}{6}\\left(\\frac{1}{2}\\right)^3 + \\frac{3}{40}\\left(\\frac{1}{2}\\right)^5 = \\frac{1}{2} + \\frac{1}{48} + \\frac{3}{1280}$ **A1**",
+            "$k = 3$ (accept $\\frac{25}{48} + \\frac{3}{1280}$) **A1**"
+          ],
+          "examinerNotes": "Confirm $C = 0$ mentally: at $x = 0$, $\\arcsin 0 = 0$ and the polynomial also equals $0$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find an approximation for $\\pi$ in the form $\\dfrac{p}{640}$ where $p \\in \\mathbb{Z}^+$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the exact value of $\\arcsin\\left(\\frac{1}{2}\\right)$",
+              "explanation": "Recall from the unit circle that $\\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2}$.",
+              "math": "\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Equate to part (c) and multiply by $6$",
+              "explanation": "Substitute $k = 3$ and isolate $\\pi$.",
+              "math": "\\frac{\\pi}{6} \\approx \\frac{25}{48} + \\frac{3}{1280} \\implies \\pi \\approx 6\\left(\\frac{25}{48} + \\frac{3}{1280}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Simplify $6 \\times \\frac{25}{48} = \\frac{25}{8}$ and $6 \\times \\frac{3}{1280} = \\frac{18}{1280} = \\frac{9}{640}$. Note that $\\frac{25}{8} = \\frac{25 \\times 80}{640} = \\frac{2000}{640}$.",
+              "math": "\\pi \\approx \\frac{25}{8} + \\frac{9}{640} = \\frac{2000}{640} + \\frac{9}{640}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "State the final fraction",
+              "explanation": "Add the numerators to obtain the required form $\\frac{p}{640}$.",
+              "math": "\\pi \\approx \\frac{2009}{640}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\arcsin\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$ (seen anywhere) **(A1)**",
+            "Equating their value of $\\arcsin\\left(\\frac{1}{2}\\right)$ to their expression from (c) **(M1)**",
+            "$\\frac{25}{8} + \\frac{18}{1280}$ OR $\\frac{4000}{1280} + \\frac{18}{1280}$ **(A1)**",
+            "$\\pi \\approx \\frac{2009}{640}$ (accept $p = 2009$) **A1**"
+          ],
+          "examinerNotes": "As a sanity check on a non-calculator paper, $\\frac{2009}{640} = 3.1390625$, which is remarkably close to $\\pi \\approx 3.14159$ using only three terms!"
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.10-q7",
+      "label": "Committee Selection with Distinct Roles",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "November 2025, Paper 2, TZ1, Q2 (Calculator Allowed)",
+      "subtopics": [
+        "permutations",
+        "combinations",
+        "multiplication principle"
+      ],
+      "context": "A particular service group at a school has ten members.\n\nThe group intends to select a committee of seven by first choosing a chairperson, a vice-chairperson and a treasurer, then selecting four additional members to complete the committee.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the number of ways in which this committee can be chosen.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose the three distinct executive roles",
+              "explanation": "Since the chairperson, vice-chairperson, and treasurer are distinct roles, order matters. Use a permutation of $3$ from $10$.",
+              "math": "{}^{10}P_3 = 10 \\times 9 \\times 8 = 720",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Choose the four additional members",
+              "explanation": "From the remaining $7$ members, choose $4$ where order does not matter.",
+              "math": "{}^{7}C_4 = \\binom{7}{4} = \\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the multiplication principle",
+              "explanation": "Multiply the number of ways for the two stages together.",
+              "math": "720 \\times 35 = 25200",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "${}^{10}P_3$ OR $10 \\times 9 \\times 8$ OR ${}^{10}C_3 \\times 3!$ OR ${}^{10}C_7 \\times 3!$ ($= 720$) **(A1)**",
+            "${}^{7}C_4$ OR $35$ **(A1)**",
+            "Attempt to use the multiplication principle with their values: $720 \\times 35$ **(M1)**",
+            "$25200$ **A1**"
+          ],
+          "examinerNotes": "Note that the two alternative orders give the same answer: choosing the 7 committee members first and then assigning the 3 roles gives $\\binom{10}{7} \\times \\frac{7!}{4!} = 120 \\times 210 = 25200$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.10-q8",
+      "label": "Permutations & Combinations of Recipe Books",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 2, TZ3, Q8 (Calculator Allowed)",
+      "subtopics": [
+        "permutations",
+        "grouping constraint",
+        "combinations",
+        "addition principle"
+      ],
+      "context": "Malik owns $15$ recipe books which he bought while travelling.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the number of different ways of arranging the books in a line on a shelf.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Arrange $15$ distinct objects in a line",
+              "explanation": "There are $15$ choices for the first book, $14$ for the second, and so on down to $1$.",
+              "math": "15! = 1307674368000 \\approx 1.31 \\times 10^{12}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$15!$ OR $1.31 \\times 10^{12}$ ($1.30767\\ldots \\times 10^{12}$) **A1**"
+          ],
+          "examinerNotes": "Giving the exact factorial form $15!$ is clean and avoids rounding errors."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "context": "Malik's books were bought in three continents. Six books are from Asia, five from Europe and four from Africa.\n\nMalik decides to arrange the books on the shelf so that the books from each of the continents are grouped together.",
+          "prompt": "Determine the number of different ways that Malik can do this.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Arrange the books within each continent group",
+              "explanation": "Within their own blocks, the $6$ Asian books can be arranged in $6!$ ways, the $5$ European books in $5!$ ways, and the $4$ African books in $4!$ ways.",
+              "math": "6! = 720, \\qquad 5! = 120, \\qquad 4! = 24",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Arrange the three continent groups themselves",
+              "explanation": "Treat each continent as a single block. The $3$ blocks can be ordered on the shelf in $3!$ ways.",
+              "math": "3! = 6",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Multiply all counts together",
+              "explanation": "Apply the multiplication principle across all four independent choices.",
+              "math": "6! \\times 5! \\times 4! \\times 3! = 720 \\times 120 \\times 24 \\times 6 = 12441600",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognise that the books need to be arranged in separate groups ($6!$, $5!$, or $4!$ seen) **(M1)**",
+            "Recognise that the three groups can be placed in any order ($3!$ seen) **(M1)**",
+            "$6! \\times 5! \\times 4! \\times 3! = 12441600$ (accept $12400000$ or $6!\\times 5!\\times 4!\\times 3!$) **A1**"
+          ],
+          "examinerNotes": "A common mistake is omitting the $3!$ factor for ordering the three blocks."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "context": "Malik chooses four books, all from the same continent.",
+          "prompt": "Determine the number of different choices Malik could make.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Count the combinations for each continent separately",
+              "explanation": "Since order does not matter when choosing books, use combinations for each of the three mutually exclusive cases (all Asia, all Europe, or all Africa).",
+              "math": "{}^{6}C_4 = 15, \\qquad {}^{5}C_4 = 5, \\qquad {}^{4}C_4 = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Add the three mutually exclusive cases",
+              "explanation": "Apply the addition principle to find the total number of choices.",
+              "math": "{}^{6}C_4 + {}^{5}C_4 + {}^{4}C_4 = 15 + 5 + 1 = 21",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition of combinations required: ${}^{6}C_4\\,(=15)$ OR ${}^{5}C_4\\,(=5)$ OR ${}^{4}C_4\\,(=1)$ seen **(M1)**",
+            "Recognition that the sum of 3 different cases is required: ${}^{6}C_4 + {}^{5}C_4 + {}^{4}C_4 = 15 + 5 + 1$ **(M1)**",
+            "$21$ **A1**"
+          ],
+          "examinerNotes": "Do not multiply the three cases—Malik chooses 4 books total (all from one continent), so the cases are mutually exclusive and must be added."
+        }
+      ]
+    }
+  ]
+}

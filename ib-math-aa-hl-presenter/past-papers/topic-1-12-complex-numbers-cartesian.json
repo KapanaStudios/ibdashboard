@@ -1,0 +1,1252 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 1.12",
+  "topicTitle": "Complex numbers in Cartesian form",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — AHL 1.12",
+  "questions": [
+    {
+      "id": "math-t1-1.12-q1",
+      "label": "Complex Square Roots, Reciprocal Polynomials & Argand Polygons",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 1, TZ2, Q12 (No Calculator)",
+      "subtopics": [
+        "Cartesian form",
+        "modulus-argument form",
+        "De Moivre's theorem",
+        "Argand diagram",
+        "complex conjugates",
+        "reciprocal roots",
+        "area of polygon"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Solve",
+          "context": "",
+          "prompt": "Solve $z^2 = -1 - \\sqrt{3}\\,\\mathrm{i}$, giving your answers in the form $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the modulus of the right-hand side",
+              "explanation": "Write $-1 - \\sqrt{3}\\,\\mathrm{i}$ in modulus-argument form $r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$. The modulus is $r = \\sqrt{a^2 + b^2}$.",
+              "math": "|-1 - \\sqrt{3}\\,\\mathrm{i}| = \\sqrt{(-1)^2 + (-\\sqrt{3})^2} = \\sqrt{1 + 3} = 2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the argument in the third quadrant",
+              "explanation": "Since both the real part ($-1$) and imaginary part ($-\\sqrt{3}$) are negative, $-1 - \\sqrt{3}\\,\\mathrm{i}$ lies in the third quadrant. The reference angle is $\\arctan(\\sqrt{3}) = \\frac{\\pi}{3}$, so the principal argument is $-\\frac{2\\pi}{3}$ (or equivalently $\\frac{4\\pi}{3}$).",
+              "math": "z^2 = 2\\left(\\cos\\left(-\\frac{2\\pi}{3} + 2k\\pi\\right) + \\mathrm{i}\\sin\\left(-\\frac{2\\pi}{3} + 2k\\pi\\right)\\right), \\quad k \\in \\mathbb{Z}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply De Moivre's theorem",
+              "explanation": "Take the square root using De Moivre's theorem: $(r\\operatorname{cis}\\phi)^{1/2} = r^{1/2}\\operatorname{cis}\\left(\\frac{\\phi}{2}\\right)$.",
+              "math": "z = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{3} + k\\pi\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{3} + k\\pi\\right)\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate for $k = 0$ and $k = 1$",
+              "explanation": "Setting $k = 0$ and $k = 1$ gives the two distinct square roots. (Equivalently, $\\frac{5\\pi}{3}$ may be used in place of $-\\frac{\\pi}{3}$.)",
+              "math": "z = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{3}\\right)\\right), \\quad z = \\sqrt{2}\\left(\\cos\\left(\\frac{2\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(\\frac{2\\pi}{3}\\right)\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$z^2 = 2\\left(\\cos\\left(-\\frac{2\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{2\\pi}{3}\\right)\\right)$ OR $z^2 = 2\\left(\\cos\\left(\\frac{4\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(\\frac{4\\pi}{3}\\right)\\right)$ (A2; award A1 for correct modulus or argument seen)",
+            "Attempt to use De Moivre's theorem with $+2k\\pi$ (M1)",
+            "$z = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{3}\\right)\\right)$ and $z = \\sqrt{2}\\left(\\cos\\left(\\frac{2\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(\\frac{2\\pi}{3}\\right)\\right)$ (A1)"
+          ],
+          "examinerNotes": "Accept $r\\operatorname{cis}\\theta$ notation throughout, and accept $\\theta = \\frac{5\\pi}{3}$ instead of $-\\frac{\\pi}{3}$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Let $z_1$ and $z_2$ be the square roots of $-1 - \\sqrt{3}\\,\\mathrm{i}$, where $\\operatorname{Re}(z_1) > 0$. Let $z_3$ and $z_4$ be the square roots of $-1 + \\sqrt{3}\\,\\mathrm{i}$, where $\\operatorname{Re}(z_3) > 0$.",
+          "prompt": "Expressing your answers in the form $z = a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$, find $z_1$ and $z_2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Convert the root with positive real part ($z_1$)",
+              "explanation": "Use the exact values $\\cos\\left(-\\frac{\\pi}{3}\\right) = \\frac{1}{2}$ and $\\sin\\left(-\\frac{\\pi}{3}\\right) = -\\frac{\\sqrt{3}}{2}$. Since $\\operatorname{Re}(z_1) > 0$, this gives $z_1$.",
+              "math": "z_1 = \\sqrt{2}\\left(\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\,\\mathrm{i}\\right) = \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Convert the second root ($z_2$)",
+              "explanation": "Use $\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$ and $\\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$ (or simply note $z_2 = -z_1$).",
+              "math": "z_2 = \\sqrt{2}\\left(-\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\,\\mathrm{i}\\right) = -\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$z_1 = \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}$ (A1)",
+            "$z_2 = -\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}$ (A1)"
+          ],
+          "examinerNotes": "Award A1A0 if $z_1$ and $z_2$ are interchanged. Factorised forms such as $\\sqrt{2}\\left(\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\,\\mathrm{i}\\right)$ are accepted."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Deduce",
+          "context": "",
+          "prompt": "Hence, deduce $z_3$ and $z_4$ in the form $z = a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the conjugate property",
+              "explanation": "Notice that $-1 + \\sqrt{3}\\,\\mathrm{i}$ is the complex conjugate of $-1 - \\sqrt{3}\\,\\mathrm{i}$. Since $(z^*)^2 = (z^2)^*$, the square roots $z_3$ and $z_4$ are the conjugates of $z_1$ and $z_2$.",
+              "math": "z_3 = z_1^* = \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write down $z_4$",
+              "explanation": "Taking the conjugate of $z_2$ (or negating $z_3$) gives $z_4$. Check that $\\operatorname{Re}(z_3) = \\frac{\\sqrt{2}}{2} > 0$.",
+              "math": "z_4 = z_2^* = -\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$z_3 = \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}$ (A1)",
+            "$z_4 = -\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\,\\mathrm{i}$ (A1)"
+          ],
+          "examinerNotes": "Award A1A0 if $z_3$ and $z_4$ are interchanged. Follow-through applies for $z_3 = z_1^*$ (with $\\operatorname{Re}(z_3) > 0$) and $z_4 = z_2^*$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Plot",
+          "context": "The four roots $z_1$, $z_2$, $z_3$ and $z_4$ are represented by the points $A$, $B$, $C$ and $D$ respectively on an Argand diagram.",
+          "prompt": "Plot the points $A$, $B$, $C$ and $D$ on an Argand diagram.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph"
+          },
+          "steps": [
+            {
+              "label": "Identify the coordinates of all four points",
+              "explanation": "Each complex number $a + b\\mathrm{i}$ maps to the Cartesian point $(a, b)$ on the Argand diagram.",
+              "math": "A\\left(\\frac{\\sqrt{2}}{2}, -\\frac{\\sqrt{6}}{2}\\right), \\; B\\left(-\\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{6}}{2}\\right), \\; C\\left(\\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{6}}{2}\\right), \\; D\\left(-\\frac{\\sqrt{2}}{2}, -\\frac{\\sqrt{6}}{2}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Plot the points accurately as a rectangle",
+              "explanation": "Since $\\frac{\\sqrt{6}}{2} \\approx 1.22 > 0.71 \\approx \\frac{\\sqrt{2}}{2}$, the rectangle is taller than it is wide, with all four vertices equidistant ($r = \\sqrt{2}$) from the origin.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-1-12-complex-numbers-cartesian/q1-c-argand-sol.svg",
+                  "alt": "Argand diagram showing the four roots A, B, C, and D plotted symmetrically in the four quadrants forming a vertical rectangle.",
+                  "caption": "Answer key: Rectangle $ABCD$ on the Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Argand diagram with all four points plotted in approximately correct positions forming a rectangle (A2)",
+            "Award A1 for any two points plotted correctly; award A1A0 if the four points form a square."
+          ],
+          "examinerNotes": "Absence of labels/coordinates is condoned if the points are in approximately correct positions and at the same distance from the origin. Dashed rectangle lines are not required."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the area of the polygon formed by these four points.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the width and height of the rectangle",
+              "explanation": "The rectangle is symmetric about both the real and imaginary axes, so its width and height are twice the magnitudes of the real and imaginary parts.",
+              "math": "\\text{width} = 2 \\times \\frac{\\sqrt{2}}{2} = \\sqrt{2}, \\qquad \\text{height} = 2 \\times \\frac{\\sqrt{6}}{2} = \\sqrt{6}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Calculate the area",
+              "explanation": "Multiply width by height and simplify the surd. (Alternatively, sum the areas of four triangles: $4 \\times \\frac{1}{2}(\\sqrt{2})(\\sqrt{2})\\sin\\frac{\\pi}{3} = 2\\sqrt{3}$.)",
+              "math": "\\text{Area} = \\sqrt{2} \\times \\sqrt{6} = \\sqrt{12} = 2\\sqrt{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the length OR width of the rectangle, e.g. $2 \\times \\frac{\\sqrt{2}}{2}$ or $2 \\times \\frac{\\sqrt{6}}{2}$, OR area of constituent triangle $\\frac{1}{2}(\\sqrt{2})(\\sqrt{2})\\sin\\frac{\\pi}{3}$ (M1)",
+            "Area $= \\sqrt{12} = 2\\sqrt{3}$ (A1)"
+          ],
+          "examinerNotes": "Both Method 1 (rectangle dimensions) and Method 2 (four triangles around the origin) earn full credit."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The four roots $z_1$, $z_2$, $z_3$ and $z_4$ satisfy the equation $z^4 + 2z^2 + 4 = 0$. The four roots $\\frac{1}{z_1}$, $\\frac{1}{z_2}$, $\\frac{1}{z_3}$ and $\\frac{1}{z_4}$ satisfy the equation $pw^4 + qw^2 + r = 0$, where $p, q, r \\in \\mathbb{Z}$.",
+          "prompt": "Find the value of $p$, $q$ and $r$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate $w$ and $z$",
+              "explanation": "Let $w = \\frac{1}{z}$, so that $z = \\frac{1}{w}$.",
+              "math": "z = \\frac{1}{w}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into the original quartic equation",
+              "explanation": "Replace $z$ by $\\frac{1}{w}$ in $z^4 + 2z^2 + 4 = 0$.",
+              "math": "\\left(\\frac{1}{w}\\right)^4 + 2\\left(\\frac{1}{w}\\right)^2 + 4 = 0 \\implies \\frac{1 + 2w^2 + 4w^4}{w^4} = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear the denominator and read off $p, q, r$",
+              "explanation": "Multiply through by $w^4$ (since $w \\neq 0$) to obtain a polynomial with integer coefficients.",
+              "math": "4w^4 + 2w^2 + 1 = 0 \\implies p = 4, \\; q = 2, \\; r = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $z = \\frac{1}{w}$ (M1)",
+            "$\\left(\\frac{1}{w}\\right)^4 + 2\\left(\\frac{1}{w}\\right)^2 + 4 = 0$ OR $\\frac{1 + 2w^2 + 4w^4}{w^4} = 0$ (A1)",
+            "$p = 4, \\; q = 2, \\; r = 1$ (A1)"
+          ],
+          "examinerNotes": "Note that the coefficients of the reciprocal polynomial are simply the original coefficients reversed."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "The four roots $\\frac{1}{z_1}$, $\\frac{1}{z_2}$, $\\frac{1}{z_3}$ and $\\frac{1}{z_4}$ are represented by the points $E$, $F$, $G$ and $H$ respectively on an Argand diagram.",
+          "prompt": "Find $\\frac{1}{z_1}$ in the form $z = a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply numerator and denominator by the conjugate",
+              "explanation": "Given $z_1 = \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\,\\mathrm{i} = \\frac{\\sqrt{2} - \\sqrt{6}\\,\\mathrm{i}}{2}$, multiply numerator and denominator by the complex conjugate $\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i}$.",
+              "math": "\\frac{1}{z_1} = \\frac{2}{\\sqrt{2} - \\sqrt{6}\\,\\mathrm{i}} \\times \\frac{\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i}}{\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify to Cartesian form",
+              "explanation": "Use $(\\sqrt{2})^2 + (\\sqrt{6})^2 = 2 + 6 = 8$ in the denominator.",
+              "math": "\\frac{1}{z_1} = \\frac{2(\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i})}{8} = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\,\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to multiply by conjugate OR use De Moivre's theorem $\\frac{1}{\\sqrt{2}}\\left(\\cos\\frac{\\pi}{3} + \\mathrm{i}\\sin\\frac{\\pi}{3}\\right)$ (M1)",
+            "$\\frac{1}{z_1} = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\,\\mathrm{i}$ (or equivalent) (A1)"
+          ],
+          "examinerNotes": "Equivalently, since $|z_1|^2 = z_1 z_1^* = 2$, we have $\\frac{1}{z_1} = \\frac{z_1^*}{|z_1|^2} = \\frac{z_3}{2}$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Deduce",
+          "context": "",
+          "prompt": "Hence, deduce the area of the polygon formed by these four points.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Recognise the geometric scaling",
+              "explanation": "Since $\\frac{1}{z_1} = \\frac{1}{2} z_1^*$, and similarly for the other three roots, each side length of the rectangle $EFGH$ is scaled by a factor of $\\frac{1}{2}$ relative to $ABCD$.",
+              "math": "\\text{length scale factor} = \\frac{1}{2} \\implies \\text{area scale factor} = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Deduce the area of $EFGH$",
+              "explanation": "Divide the area of rectangle $ABCD$ from part (c)(ii) by $4$.",
+              "math": "\\text{Area}(EFGH) = \\frac{2\\sqrt{3}}{4} = \\frac{\\sqrt{3}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition of dilation/stretch by a scale factor of $\\frac{1}{2}$ for both dimensions (M1)",
+            "Area $= \\frac{\\sqrt{12}}{4} = \\frac{\\sqrt{3}}{2}$ (A1)"
+          ],
+          "examinerNotes": "Follow-through applies from the student's area found in part (c)(ii)."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.12-q2",
+      "label": "Loci in the Complex Plane, Argument Equations & Vieta's Formulas",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2025, Paper 1, TZ3, Q12 (No Calculator)",
+      "subtopics": [
+        "Cartesian form",
+        "modulus locus",
+        "argument of quotient",
+        "compound angle identity",
+        "simultaneous equations",
+        "conjugate root theorem",
+        "Vieta's formulas"
+      ],
+      "context": "Consider the complex number $z = x + y\\mathrm{i}$, where $x, y \\in \\mathbb{R}$, such that $|z - (2 + \\mathrm{i})| = 3$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "",
+          "prompt": "Show that $x^2 + y^2 - 4x - 2y - 4 = 0$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $z = x + y\\mathrm{i}$ and group real/imaginary parts",
+              "explanation": "Rewrite $z - (2 + \\mathrm{i})$ in Cartesian form $(x - 2) + (y - 1)\\mathrm{i}$ and apply the modulus formula $|a + b\\mathrm{i}| = \\sqrt{a^2 + b^2}$.",
+              "math": "\\sqrt{(x - 2)^2 + (y - 1)^2} = 3",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Square both sides and expand",
+              "explanation": "Square both sides to remove the square root and expand the brackets.",
+              "math": "x^2 - 4x + 4 + y^2 - 2y + 1 = 9",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rearrange to the required form",
+              "explanation": "Collect all terms on the left-hand side.",
+              "math": "x^2 + y^2 - 4x - 2y - 4 = 0 \\quad \\text{(AG)}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "Substituting into modulus formula with either correct real or imaginary part (M1)",
+            "$\\sqrt{(x - 2)^2 + (y - 1)^2} = 3$ (A1)",
+            "$x^2 - 4x + 4 + y^2 - 2y + 1 = 9$ leading to $x^2 + y^2 - 4x - 2y - 4 = 0$ (A1, AG)"
+          ],
+          "examinerNotes": "Because the result is given (AG), every intermediate algebraic step including the expansion must be shown clearly."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The argument of $\\frac{z + p}{z - 1}$ is $\\frac{\\pi}{4}$, where $p \\in \\mathbb{R}$.",
+          "prompt": "Show that $x^2 + y^2 + (p - 1)x + (p + 1)y - p = 0$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Write the quotient in Cartesian form",
+              "explanation": "Substitute $z = x + y\\mathrm{i}$ and multiply numerator and denominator by the complex conjugate of the denominator, $(x - 1) - y\\mathrm{i}$.",
+              "math": "\\frac{z + p}{z - 1} = \\frac{(x + p) + y\\mathrm{i}}{(x - 1) + y\\mathrm{i}} \\times \\frac{(x - 1) - y\\mathrm{i}}{(x - 1) - y\\mathrm{i}}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Expand numerator and denominator",
+              "explanation": "Expand carefully, collecting real and imaginary parts in the numerator.",
+              "math": "\\frac{(x + p)(x - 1) + y^2 + \\bigl((x - 1)y - (x + p)y\\bigr)\\mathrm{i}}{(x - 1)^2 + y^2} = \\frac{x^2 + y^2 + (p - 1)x - p - (p + 1)y\\mathrm{i}}{x^2 + y^2 - 2x + 1}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Set the argument equal to $\\frac{\\pi}{4}$",
+              "explanation": "Since $\\arg(a + b\\mathrm{i}) = \\frac{\\pi}{4}$ implies $\\tan\\left(\\frac{\\pi}{4}\\right) = \\frac{b}{a} = 1$, the imaginary part equals the real part.",
+              "math": "\\arctan\\left(\\frac{-(p + 1)y}{x^2 + y^2 + (p - 1)x - p}\\right) = \\frac{\\pi}{4} \\implies \\frac{-(p + 1)y}{x^2 + y^2 + (p - 1)x - p} = 1",
+              "markTag": "(A1)(M1)"
+            },
+            {
+              "label": "Rearrange to the required equation",
+              "explanation": "Multiply through by the denominator and collect all terms on one side.",
+              "math": "-(p + 1)y = x^2 + y^2 + (p - 1)x - p \\implies x^2 + y^2 + (p - 1)x + (p + 1)y - p = 0 \\quad \\text{(AG)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1: multiply by conjugate $(x - 1) - y\\mathrm{i}$ (M1, A1); expand to get $\\frac{x^2 + y^2 + (p - 1)x - p - (p + 1)y\\mathrm{i}}{x^2 + y^2 - 2x + 1}$ (M1, A1)",
+            "Set $\\arg = \\frac{\\pi}{4}$ so $\\operatorname{Re} = \\operatorname{Im}$ (A1, M1)",
+            "$-(p + 1)y = x^2 + y^2 + (p - 1)x - p$ giving the required AG equation (A1)",
+            "Method 2: use $\\arg(z + p) - \\arg(z - 1) = \\frac{\\pi}{4}$ and the compound angle formula for $\\tan(A - B)$ for full credit."
+          ],
+          "examinerNotes": "Equating real and imaginary parts directly is valid because the denominators are identical and strictly positive (for $z \\neq 1$)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "Two roots of the equation $z^4 + az^3 + bz^2 + cz + d = 0$ are $z_1$ and $z_2$, where $z \\in \\mathbb{C}$ and $a, b, c, d \\in \\mathbb{R}$. Both $z_1$ and $z_2$ satisfy the conditions $|z - (2 + \\mathrm{i})| = 3$ and $\\operatorname{Re}\\left(\\frac{z + 4}{z - 1}\\right) = \\operatorname{Im}\\left(\\frac{z + 4}{z - 1}\\right)$.",
+          "prompt": "Use the results from parts (a) and (b) to find $z_1$ and $z_2$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Substitute $p = 4$ into the result from part (b)",
+              "explanation": "The condition $\\operatorname{Re}\\left(\\frac{z + 4}{z - 1}\\right) = \\operatorname{Im}\\left(\\frac{z + 4}{z - 1}\\right)$ leads to the exact same algebraic relation as part (b) with $p = 4$.",
+              "math": "x^2 + y^2 + 3x + 5y - 4 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Subtract the equation from part (a)",
+              "explanation": "Eliminate the $x^2$ and $y^2$ terms by subtracting $x^2 + y^2 - 4x - 2y - 4 = 0$ from $x^2 + y^2 + 3x + 5y - 4 = 0$.",
+              "math": "7x + 7y = 0 \\implies y = -x",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $y = -x$ back into part (a)",
+              "explanation": "Substitute $y = -x$ into $x^2 + y^2 - 4x - 2y - 4 = 0$ to obtain a quadratic in $x$.",
+              "math": "x^2 + x^2 - 4x + 2x - 4 = 0 \\implies 2x^2 - 2x - 4 = 0 \\implies x^2 - x - 2 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Factorise and solve for $x$ and $y$",
+              "explanation": "Factorise the quadratic and compute the corresponding $y = -x$ values.",
+              "math": "(x + 1)(x - 2) = 0 \\implies x = -1, \\; y = 1 \\quad \\text{or} \\quad x = 2, \\; y = -2",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State the two complex roots",
+              "explanation": "Write $z_1$ and $z_2$ in Cartesian form.",
+              "math": "z_1 = -1 + \\mathrm{i} \\quad \\text{and} \\quad z_2 = 2 - 2\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x^2 + y^2 + 3x + 5y - 4 = 0$ seen anywhere (A1)",
+            "Solving simultaneously to obtain $7x + 7y = 0$ or $x = -y$ (M1, A1)",
+            "Substituting to get $x^2 - x - 2 = 0$ or $y^2 + y - 2 = 0$ (M1)",
+            "Solving to get $x = -1, 2$ or $y = 1, -2$ (M1, A1)",
+            "$z_1 = -1 + \\mathrm{i}$ and $z_2 = 2 - 2\\mathrm{i}$ (A1)"
+          ],
+          "examinerNotes": "Note that for $z_2 = 2 - 2\\mathrm{i}$, $\\frac{z_2 + 4}{z_2 - 1} = 2 + 2\\mathrm{i}$ (argument $\\frac{\\pi}{4}$), whereas for $z_1 = -1 + \\mathrm{i}$, $\\frac{z_1 + 4}{z_1 - 1} = -1 - \\mathrm{i}$ (argument $-\\frac{3\\pi}{4}$). Both satisfy $\\operatorname{Re} = \\operatorname{Im}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the value of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the complex conjugate root theorem",
+              "explanation": "Because the quartic $z^4 + az^3 + bz^2 + cz + d = 0$ has real coefficients ($a, b, c, d \\in \\mathbb{R}$), complex roots occur in conjugate pairs.",
+              "math": "z_3 = z_1^* = -1 - \\mathrm{i}, \\qquad z_4 = z_2^* = 2 + 2\\mathrm{i}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Relate $a$ to the sum of the roots (Vieta's formula)",
+              "explanation": "For a monic polynomial $z^4 + az^3 + bz^2 + cz + d = 0$, the sum of the roots is $-\\frac{a}{1} = -a$.",
+              "math": "a = -(z_1 + z_2 + z_3 + z_4)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Calculate $a$",
+              "explanation": "Add all four roots; the imaginary parts cancel cleanly in each conjugate pair.",
+              "math": "a = -\\bigl((-1 + \\mathrm{i}) + (-1 - \\mathrm{i}) + (2 - 2\\mathrm{i}) + (2 + 2\\mathrm{i})\\bigr) = -(-2 + 4) = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$a = -(z_1 + z_2 + z_3 + z_4)$ OR expanding $(z - z_1)(z - z_2)(z - z_3)(z - z_4)$ to get the $z^3$ term (A1)",
+            "Recognising $z_3$ and $z_4$ are conjugates of $z_1$ and $z_2$ (M1)",
+            "All four roots stated: $-1 + \\mathrm{i}, -1 - \\mathrm{i}, 2 - 2\\mathrm{i}, 2 + 2\\mathrm{i}$ (A1)",
+            "$a = -2$ (A1)"
+          ],
+          "examinerNotes": "Always check the sign in Vieta's formula: sum of roots $= -a_{n-1}/a_n$, so here $a = -(\\text{sum of roots})$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.12-q3",
+      "label": "Division of Complex Numbers, De Moivre Square Roots & Exact tan(pi/12)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 22,
+      "source": "November 2025, Paper 1, TZ1, Q11 (No Calculator)",
+      "subtopics": [
+        "Cartesian form",
+        "complex division",
+        "modulus and argument",
+        "De Moivre's theorem",
+        "exponential form",
+        "square roots of complex numbers",
+        "exact trigonometric values"
+      ],
+      "context": "Consider the complex number $w = \\frac{4\\mathrm{i}}{1 + \\mathrm{i}\\sqrt{3}}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "",
+          "prompt": "Show that $w = \\sqrt{3} + \\mathrm{i}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply numerator and denominator by the conjugate",
+              "explanation": "The complex conjugate of $1 + \\mathrm{i}\\sqrt{3}$ is $1 - \\mathrm{i}\\sqrt{3}$.",
+              "math": "w = \\frac{4\\mathrm{i}}{1 + \\mathrm{i}\\sqrt{3}} \\times \\frac{1 - \\mathrm{i}\\sqrt{3}}{1 - \\mathrm{i}\\sqrt{3}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify using $\\mathrm{i}^2 = -1$",
+              "explanation": "Compute the denominator $1^2 + (\\sqrt{3})^2 = 4$ and expand the numerator $4\\mathrm{i}(1 - \\mathrm{i}\\sqrt{3}) = 4\\mathrm{i} + 4\\sqrt{3}$.",
+              "math": "w = \\frac{4\\sqrt{3} + 4\\mathrm{i}}{4} = \\sqrt{3} + \\mathrm{i} \\quad \\text{(AG)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to multiply by conjugate $1 - \\mathrm{i}\\sqrt{3}$ (M1)",
+            "$\\frac{4\\sqrt{3} + 4\\mathrm{i}}{4}$ or $\\mathrm{i}(1 - \\mathrm{i}\\sqrt{3})$ leading to $w = \\sqrt{3} + \\mathrm{i}$ (A1, AG)"
+          ],
+          "examinerNotes": "Show the intermediate fraction clearly before cancelling the factor of $4$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find $|w|$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the modulus formula",
+              "explanation": "For $w = \\sqrt{3} + \\mathrm{i}$, use $|w| = \\sqrt{(\\operatorname{Re} w)^2 + (\\operatorname{Im} w)^2}$.",
+              "math": "|w| = \\sqrt{(\\sqrt{3})^2 + 1^2} = \\sqrt{3 + 1}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate",
+              "explanation": "Take the positive square root.",
+              "math": "|w| = 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$|w| = \\sqrt{1^2 + 3}$ (or labelled Argand diagram) (M1)",
+            "$|w| = 2$ (A1)"
+          ],
+          "examinerNotes": "The method mark may also be awarded for $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right)$ seen in part (b)(ii)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find $\\arg w$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compute the argument in the first quadrant",
+              "explanation": "Since $\\operatorname{Re}(w) = \\sqrt{3} > 0$ and $\\operatorname{Im}(w) = 1 > 0$, $w$ lies in the first quadrant.",
+              "math": "\\arg w = \\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\arg w = \\frac{\\pi}{6}$ (accept $30^{\\circ}$) (A1)"
+          ],
+          "examinerNotes": "Since part (c) requires exponential form $r\\mathrm{e}^{\\mathrm{i}\\theta}$, radians ($\\frac{\\pi}{6}$) are preferred."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Use De Moivre's theorem to find the two square roots of $w$. Give your answers in the form $r\\mathrm{e}^{\\mathrm{i}\\theta}$, where $r > 0$ and $-\\pi < \\theta \\le \\pi$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write $w$ in general exponential form",
+              "explanation": "Express $w$ using modulus $2$ and argument $\\frac{\\pi}{6} + 2k\\pi$.",
+              "math": "w = 2\\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi}{6} + 2k\\pi\\right)}, \\quad k \\in \\mathbb{Z}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the first square root ($k = 0$)",
+              "explanation": "Apply De Moivre's theorem with $n = \\frac{1}{2}$: $\\sqrt{2}$ for the modulus and half the argument.",
+              "math": "w^{1/2} = \\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{12}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Add/subtract $\\pi$ to obtain the second root in $(-\\pi, \\pi]$",
+              "explanation": "Adding $\\pi$ gives $\\frac{13\\pi}{12} > \\pi$, so subtract $2\\pi$ (equivalently subtract $\\pi$ from $\\frac{\\pi}{12}$) to stay in $(-\\pi, \\pi]$.",
+              "math": "w^{1/2} = \\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi}{12} - \\pi\\right)} = \\sqrt{2}\\,\\mathrm{e}^{-\\frac{11\\pi\\mathrm{i}}{12}}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find a root using De Moivre's theorem with $n = \\frac{1}{2}$ (M1)",
+            "$\\sqrt{2}\\,\\mathrm{e}^{\\frac{\\mathrm{i}\\pi}{12}}$ (A1)",
+            "Attempt to find second root by adding or subtracting $\\pi$ from their argument (M1)",
+            "$\\sqrt{2}\\,\\mathrm{e}^{-\\frac{11\\pi\\mathrm{i}}{12}}$ (A1)"
+          ],
+          "examinerNotes": "Always check the domain restriction $-\\pi < \\theta \\le \\pi$; leaving $\\frac{13\\pi}{12}$ loses the final A1."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "The complex number $w$ can be expressed in the form $(a + b\\mathrm{i})^2$, where $a, b \\in \\mathbb{R}^+$.",
+          "prompt": "Show that $a^2 = \\frac{\\sqrt{3}}{2} + 1$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Expand $(a + b\\mathrm{i})^2$ and equate real and imaginary parts",
+              "explanation": "Set $(a + b\\mathrm{i})^2 = \\sqrt{3} + \\mathrm{i}$. Equating real parts and imaginary parts gives two simultaneous equations.",
+              "math": "(a^2 - b^2) + 2ab\\,\\mathrm{i} = \\sqrt{3} + \\mathrm{i} \\implies a^2 - b^2 = \\sqrt{3} \\quad \\text{and} \\quad 2ab = 1",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Eliminate $b$",
+              "explanation": "From $2ab = 1$, express $b = \\frac{1}{2a}$ and substitute into the real-part equation.",
+              "math": "a^2 - \\left(\\frac{1}{2a}\\right)^2 = \\sqrt{3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Form a quadratic equation in $a^2$",
+              "explanation": "Multiply through by $4a^2$ to clear the fraction.",
+              "math": "4a^4 - 4\\sqrt{3}\\,a^2 - 1 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve using the quadratic formula",
+              "explanation": "Apply the quadratic formula to $a^2$ and simplify the discriminant $\\sqrt{48 + 16} = \\sqrt{64} = 8$.",
+              "math": "a^2 = \\frac{4\\sqrt{3} \\pm \\sqrt{48 + 16}}{8} = \\frac{4\\sqrt{3} \\pm 8}{8} = \\frac{\\sqrt{3}}{2} \\pm 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reject the negative root",
+              "explanation": "Since $a \\in \\mathbb{R}^+$, we must have $a^2 > 0$. Because $\\frac{\\sqrt{3}}{2} - 1 < 0$, only the positive root is valid.",
+              "math": "a^2 = \\frac{\\sqrt{3}}{2} + 1 \\quad \\text{(AG)}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Method 1: expand to $a^2 - b^2 + 2ab\\mathrm{i} = \\sqrt{3} + \\mathrm{i}$ (M1); at least one correct equation $a^2 - b^2 = \\sqrt{3}$ or $2ab = 1$ (A1); substitute $b = \\frac{1}{2a}$ (M1); $4a^4 - 4\\sqrt{3}a^2 - 1 = 0$ (A1); solve quadratic in $a^2$ (M1); state $a^2 > 0$ (R1, AG).",
+            "Method 2: equate $\\operatorname{Re}(\\sqrt{w})$ to get $a = \\sqrt{2}\\cos\\frac{\\pi}{12}$, square, and apply $\\cos 2\\alpha = 2\\cos^2\\alpha - 1$ for full credit."
+          ],
+          "examinerNotes": "The explicit reasoning $a^2 > 0$ (or $a > 0$) to reject $\\frac{\\sqrt{3}}{2} - 1$ is required for the R1 mark."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the value of $b^2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $a^2$ into $a^2 - b^2 = \\sqrt{3}$",
+              "explanation": "Rearrange $a^2 - b^2 = \\sqrt{3}$ to $b^2 = a^2 - \\sqrt{3}$ and substitute $a^2 = \\frac{\\sqrt{3}}{2} + 1$.",
+              "math": "b^2 = \\left(\\frac{\\sqrt{3}}{2} + 1\\right) - \\sqrt{3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Combine the $\\sqrt{3}$ terms.",
+              "math": "b^2 = 1 - \\frac{\\sqrt{3}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute $a^2$ into $b^2 = a^2 - \\sqrt{3}$ OR $b^2 = \\frac{1}{4a^2}$ (M1)",
+            "$b^2 = 1 - \\frac{\\sqrt{3}}{2}$ (accept unrationalised $\\frac{1}{2\\sqrt{3} + 4}$) (A1)"
+          ],
+          "examinerNotes": "Using $b^2 = a^2 - \\sqrt{3}$ is much faster than rationalising $\\frac{1}{4a^2}$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Hence",
+          "context": "",
+          "prompt": "Hence, express $\\tan\\frac{\\pi}{12}$ in the form $p + q\\sqrt{3}$, where $p, q \\in \\mathbb{Z}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Link the two forms of $\\sqrt{w}$",
+              "explanation": "Since $a, b \\in \\mathbb{R}^+$, the root $a + b\\mathrm{i}$ lies in the first quadrant and therefore corresponds to $\\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{12}}$. Thus $\\arg(a + b\\mathrm{i}) = \\frac{\\pi}{12}$.",
+              "math": "\\tan\\left(\\frac{\\pi}{12}\\right) = \\frac{b}{a} = \\sqrt{\\frac{b^2}{a^2}}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute $a^2$ and $b^2$",
+              "explanation": "Insert the exact values from part (d) and multiply top and bottom inside the radical by $2$.",
+              "math": "\\tan\\left(\\frac{\\pi}{12}\\right) = \\sqrt{\\frac{1 - \\frac{\\sqrt{3}}{2}}{1 + \\frac{\\sqrt{3}}{2}}} = \\sqrt{\\frac{2 - \\sqrt{3}}{2 + \\sqrt{3}}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Rationalise the denominator inside the square root",
+              "explanation": "Multiply numerator and denominator by $(2 - \\sqrt{3})$ and use $(2 + \\sqrt{3})(2 - \\sqrt{3}) = 4 - 3 = 1$. Since $2 - \\sqrt{3} > 0$, taking the positive square root is immediate.",
+              "math": "\\tan\\left(\\frac{\\pi}{12}\\right) = \\sqrt{\\frac{(2 - \\sqrt{3})^2}{4 - 3}} = 2 - \\sqrt{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to set up an equation using argument $\\frac{\\pi}{12}$ (M1)",
+            "$\\tan\\left(\\frac{\\pi}{12}\\right) = \\frac{b}{a} = \\sqrt{\\frac{b^2}{a^2}}$ (A1)",
+            "Substitution of $a^2$ and $b^2$ (M1) yielding $\\sqrt{\\frac{2 - \\sqrt{3}}{2 + \\sqrt{3}}}$ (A1)",
+            "$\\tan\\left(\\frac{\\pi}{12}\\right) = 2 - \\sqrt{3}$ (accept $p = 2, q = -1$) (A1)"
+          ],
+          "examinerNotes": "Check that $2 - \\sqrt{3} \\approx 0.268 > 0$, which matches $\\tan(15^{\\circ}) \\approx 0.268$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.12-q4",
+      "label": "Quintic Polynomial Roots, Conjugate Pairs & Real Quadratic Factorisation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2026, Paper 1, TZA, Q8 (No Calculator — no official mark scheme)",
+      "subtopics": [
+        "complex conjugate roots",
+        "polynomial roots",
+        "Vieta's formulas",
+        "real quadratic factors",
+        "Cartesian form"
+      ],
+      "context": "Consider the polynomial $p(z) = 3z^5 - 7z^4 + cz^3 + dz^2 + ez - 26$, where $z \\in \\mathbb{C}$ and $c, d, e \\in \\mathbb{R}$. Three of the roots of $p(z)$ are $\\frac{1}{3}$, $a - \\mathrm{i}$, and $2 + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$ and $b > 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "",
+          "prompt": "By considering the sum and the product of the roots of $p(z)$, show that $a = -1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "List all five roots using the conjugate root theorem",
+              "explanation": "Since all coefficients of $p(z)$ are real, complex roots occur in conjugate pairs. A quintic has $5$ roots in total.",
+              "math": "\\frac{1}{3}, \\quad a - \\mathrm{i}, \\quad a + \\mathrm{i}, \\quad 2 + b\\mathrm{i}, \\quad 2 - b\\mathrm{i}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Equate the sum of the roots to $-\\frac{-7}{3}$",
+              "explanation": "By Vieta's formula for $a_5 z^5 + a_4 z^4 + \\dots + a_0 = 0$, the sum of the roots is $-\\frac{a_4}{a_5} = \\frac{7}{3}$.",
+              "math": "\\frac{1}{3} + (a - \\mathrm{i}) + (a + \\mathrm{i}) + (2 + b\\mathrm{i}) + (2 - b\\mathrm{i}) = \\frac{7}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $a$",
+              "explanation": "Simplify the left-hand side and solve.",
+              "math": "\\frac{1}{3} + 2a + 4 = \\frac{7}{3} \\implies 2a + 4 = 2 \\implies 2a = -2 \\implies a = -1 \\quad \\text{(AG)}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: identify all 5 roots using conjugate pairs (M1); apply sum of roots $= \\frac{7}{3}$ to deduce $a = -1$ (A1, AG)."
+          ],
+          "examinerNotes": "No official IB mark scheme is available for this May 2026 paper; solution and mark breakdown verified algebraically."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply Vieta's formula for the product of the roots",
+              "explanation": "For an odd-degree polynomial ($n = 5$), the product of the roots is $(-1)^5 \\frac{a_0}{a_5} = -\\frac{-26}{3} = \\frac{26}{3}$.",
+              "math": "\\frac{1}{3}(a - \\mathrm{i})(a + \\mathrm{i})(2 + b\\mathrm{i})(2 - b\\mathrm{i}) = \\frac{26}{3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $a = -1$ and expand each conjugate pair",
+              "explanation": "Use $(u - v\\mathrm{i})(u + v\\mathrm{i}) = u^2 + v^2$. With $a = -1$, $(-1)^2 + 1^2 = 2$.",
+              "math": "\\frac{1}{3}(2)(4 + b^2) = \\frac{26}{3} \\implies 2(4 + b^2) = 26 \\implies 4 + b^2 = 13",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $b$ using $b > 1$",
+              "explanation": "Reject $b = -3$ because the problem specifies $b > 1$.",
+              "math": "b^2 = 9 \\implies b = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: product of roots $= \\frac{26}{3}$ (M1); substitute $a = -1$ to obtain $4 + b^2 = 13$ (A1); select $b = 3$ since $b > 1$ (A1)."
+          ],
+          "examinerNotes": "Watch the sign of the product of roots for odd degree polynomials: $(-1)^5 \\frac{-26}{3} = +\\frac{26}{3}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "",
+          "prompt": "Show that $p(z) = (Az + B)(z^2 + Cz + D)(z^2 + Ez + F)$, where $A, B, C, D, E, F$ are integers to be determined.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form the real linear factor from the rational root",
+              "explanation": "The root $z = \\frac{1}{3}$ gives the factor $(3z - 1)$, matching the leading coefficient $3$ of $p(z)$.",
+              "math": "A = 3, \\quad B = -1 \\implies (3z - 1)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Form the quadratic factor for $-1 \\pm \\mathrm{i}$",
+              "explanation": "Multiply $(z - (-1 - \\mathrm{i}))(z - (-1 + \\mathrm{i})) = ((z + 1) + \\mathrm{i})((z + 1) - \\mathrm{i})$.",
+              "math": "(z + 1)^2 - \\mathrm{i}^2 = z^2 + 2z + 1 + 1 = z^2 + 2z + 2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Form the quadratic factor for $2 \\pm 3\\mathrm{i}$ and assemble $p(z)$",
+              "explanation": "Multiply $(z - (2 + 3\\mathrm{i}))(z - (2 - 3\\mathrm{i})) = ((z - 2) - 3\\mathrm{i})((z - 2) + 3\\mathrm{i})$ and check the leading term ($3z^5$) and constant term ($-1 \\times 2 \\times 13 = -26$).",
+              "math": "(z - 2)^2 - (3\\mathrm{i})^2 = z^2 - 4z + 13 \\implies p(z) = (3z - 1)(z^2 + 2z + 2)(z^2 - 4z + 13)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: $(3z - 1)$ (A1); $(z^2 + 2z + 2)$ (A1); $(z^2 - 4z + 13)$ with leading coefficient verified (A1). So $A = 3, B = -1, C = 2, D = 2, E = -4, F = 13$."
+          ],
+          "examinerNotes": "Quick verification: the product of the $z^5$ terms is $3z^5$, the $z^4$ coefficient is $3(2 - 4) - 1 = -7$, and the constant term is $(-1)(2)(13) = -26$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.12-q5",
+      "label": "Cube Roots of a Real Constant & Rotated Triangle on Argand Diagram",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2026, Paper 2, TZA, Q8 (Calculator Allowed — no official mark scheme)",
+      "subtopics": [
+        "Cartesian form",
+        "cube roots of complex numbers",
+        "rotation by i",
+        "Argand diagram",
+        "area of equilateral triangle"
+      ],
+      "context": "Consider the equation $z^3 = c$, where $z \\in \\mathbb{C}$ and $c$ is a positive constant. One of the solutions of the equation is $z = -2 + 2\\mathrm{i}\\sqrt{3}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the value of $c$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Cube the given root",
+              "explanation": "Substitute $z = -2 + 2\\mathrm{i}\\sqrt{3}$ directly into $c = z^3$. (Equivalently, convert to polar form: $r = \\sqrt{4 + 12} = 4$, $\\theta = \\frac{2\\pi}{3}$, so $c = 4^3 \\mathrm{e}^{2\\pi\\mathrm{i}} = 64$.)",
+              "math": "c = (-2 + 2\\mathrm{i}\\sqrt{3})^3 = (-2)^3 + 3(-2)^2(2\\mathrm{i}\\sqrt{3}) + 3(-2)(2\\mathrm{i}\\sqrt{3})^2 + (2\\mathrm{i}\\sqrt{3})^3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Evaluate each term: $-8 + 24\\mathrm{i}\\sqrt{3} + 72 - 24\\mathrm{i}\\sqrt{3}$. The imaginary parts cancel.",
+              "math": "c = 64",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: substitute $z$ into $z^3$ or use polar form $r = 4, \\theta = \\frac{2\\pi}{3}$ (M1); $c = 64$ (A1)."
+          ],
+          "examinerNotes": "No official IB mark scheme is available for this May 2026 paper; result verified numerically and algebraically."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "",
+          "prompt": "Write down the other two solutions of $z^3 = c$ giving your answers in the form $a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write down the real cube root",
+              "explanation": "Since $c = 64$ is real and positive, one root is the real cube root $\\sqrt[3]{64}$.",
+              "math": "z = 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write down the complex conjugate root",
+              "explanation": "Since $z^3 - 64 = 0$ has real coefficients, the complex conjugate of $-2 + 2\\mathrm{i}\\sqrt{3}$ is also a root.",
+              "math": "z = -2 - 2\\mathrm{i}\\sqrt{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: $z = 4$ (A1); $z = -2 - 2\\mathrm{i}\\sqrt{3}$ (A1)."
+          ],
+          "examinerNotes": "Both answers can also be read off by rotating $4$ through $\\pm \\frac{2\\pi}{3}$ on the circle $|z| = 4$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the solutions of $(\\mathrm{i}z)^3 = c$ giving your answers in the form $a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Let $w = \\mathrm{i}z$ and solve for $z$",
+              "explanation": "Since $w = \\mathrm{i}z$ satisfies $w^3 = c$, each root $z$ is obtained by dividing $w$ by $\\mathrm{i}$, which equals multiplying by $-\\mathrm{i}$.",
+              "math": "z = \\frac{w}{\\mathrm{i}} = -\\mathrm{i}w",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply $z = -\\mathrm{i}w$ to all three roots",
+              "explanation": "Multiply each of $4$, $-2 + 2\\mathrm{i}\\sqrt{3}$, and $-2 - 2\\mathrm{i}\\sqrt{3}$ by $-\\mathrm{i}$.",
+              "math": "z = -4\\mathrm{i}, \\qquad z = 2\\sqrt{3} + 2\\mathrm{i}, \\qquad z = -2\\sqrt{3} + 2\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: recognise $z = -\\mathrm{i}w$ (clockwise rotation by $\\frac{\\pi}{2}$) (M1); all three Cartesian solutions $-4\\mathrm{i}$, $2\\sqrt{3} + 2\\mathrm{i}$, $-2\\sqrt{3} + 2\\mathrm{i}$ (A1)."
+          ],
+          "examinerNotes": "Geometrically, multiplying by $-\\mathrm{i}$ rotates the equilateral triangle of roots clockwise by $\\frac{\\pi}{2}$ about the origin."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The solutions of $(\\mathrm{i}z)^3 = c$ can be represented on an Argand diagram by three points $A$, $B$ and $C$.",
+          "prompt": "Find the area of the triangle $ABC$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Decompose the equilateral triangle into three congruent isosceles triangles",
+              "explanation": "Points $A$, $B$, and $C$ lie on the circle $|z| = 4$, equally spaced by an angle of $\\frac{2\\pi}{3}$ ($120^{\\circ}$) at the origin.",
+              "math": "\\text{Area}_{\\text{tri}} = 3 \\times \\frac{1}{2}(4)(4)\\sin\\left(\\frac{2\\pi}{3}\\right)",
+              "markTag": "M1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-1-12-complex-numbers-cartesian/q5-d-triangle-sol.svg",
+                  "alt": "Argand diagram showing the equilateral triangle ABC inscribed in the circle of radius 4 with vertices at (2 sqrt(3), 2), (-2 sqrt(3), 2), and (0, -4).",
+                  "caption": "Answer key: Equilateral triangle $ABC$ inscribed in $|z| = 4$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate the exact area",
+              "explanation": "Use $\\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$.",
+              "math": "\\text{Area}_{\\text{tri}} = 24 \\times \\frac{\\sqrt{3}}{2} = 12\\sqrt{3} \\; (\\approx 20.8)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: $3 \\times \\frac{1}{2} \\cdot 4^2 \\sin\\frac{2\\pi}{3}$ (or $\\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2}(4\\sqrt{3})(6)$) (M1); $12\\sqrt{3}$ (A1)."
+          ],
+          "examinerNotes": "Using base $AB = 4\\sqrt{3}$ and height $2 - (-4) = 6$ gives the same answer: $\\frac{1}{2}(4\\sqrt{3})(6) = 12\\sqrt{3}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.12-q6",
+      "label": "Polar Curves in the Complex Plane: Circles & Cardioid",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 25,
+      "source": "May 2026, Paper 3, TZA, Q2 (Calculator Allowed — no official mark scheme)",
+      "subtopics": [
+        "Cartesian form",
+        "modulus and argument",
+        "Argand diagram",
+        "polar curves",
+        "implicit differentiation",
+        "parametric differentiation",
+        "cardioid"
+      ],
+      "context": "This question asks you to explore curves in the complex plane defined by $r = a + b\\sin\\theta$, where $a$ and $b$ are real constants.\n\nA complex number $z$ can be represented by a point in the complex plane whose position is determined by the modulus, $r$, and the argument, $\\theta$, of $z$.\n\nThe set of points which satisfy a given relationship between $r$ and $\\theta$ form a curve in the complex plane.\n\nConsider a family of curves defined by $r = a + b\\sin\\theta$, where $a$ and $b$ are real constants.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "First consider the case where $a = 4$ and $b = 0$ so that $r = 4$. The curve defined by $r = 4$ is the set of points in the complex plane which represent complex numbers with a modulus of $4$. Suppose that $z$ is a complex number such that $r = 4$.",
+          "prompt": "Find all possible values of $z$ such that $z$ is purely real.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the imaginary part to zero",
+              "explanation": "If $z = x$ is purely real and $|z| = 4$, then $|x| = 4$.",
+              "math": "z = 4, \\quad z = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). $z = 4$ and $z = -4$ (A1)."
+          ],
+          "examinerNotes": "Do not forget the negative real value $z = -4$; both have modulus $4$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find all possible values of $z$ such that $z$ is purely imaginary.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the real part to zero",
+              "explanation": "If $z = y\\mathrm{i}$ is purely imaginary and $|z| = 4$, then $|y| = 4$.",
+              "math": "z = 4\\mathrm{i}, \\quad z = -4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). $z = 4\\mathrm{i}$ and $z = -4\\mathrm{i}$ (A1)."
+          ],
+          "examinerNotes": "Both $4\\mathrm{i}$ and $-4\\mathrm{i}$ have modulus $4$."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find all possible values of $z$ such that the argument of $z$ is $\\frac{\\pi}{4}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert from modulus-argument to Cartesian form",
+              "explanation": "Use $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$ with $r = 4$ and $\\theta = \\frac{\\pi}{4}$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{4} + \\mathrm{i}\\sin\\frac{\\pi}{4}\\right) = 4\\left(\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\mathrm{i}\\right) = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). $z = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}$ (accept $4\\mathrm{e}^{\\mathrm{i}\\pi/4}$) (A1)."
+          ],
+          "examinerNotes": "Exact Cartesian form is $2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "context": "",
+          "prompt": "Sketch the curve defined by $r = 4$ on an Argand diagram, showing clearly the values of the intercepts with the real and imaginary axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph"
+          },
+          "steps": [
+            {
+              "label": "Identify the shape and centre",
+              "explanation": "The locus $|z| = 4$ is a circle centred at the origin $0$ with radius $4$.",
+              "markTag": "A1"
+            },
+            {
+              "label": "Label all four axis intercepts",
+              "explanation": "Mark $4$ and $-4$ on the real axis, and $4\\mathrm{i}$ and $-4\\mathrm{i}$ on the imaginary axis.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-1-12-complex-numbers-cartesian/q6-b-circle-r4-sol.svg",
+                  "alt": "Argand diagram showing the circle r = 4 centred at the origin with axis intercepts at 4, -4, 4i, and -4i.",
+                  "caption": "Answer key: Circle $r = 4$ on the Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Circle centred at the origin (A1); intercepts $4, -4, 4\\mathrm{i}, -4\\mathrm{i}$ clearly labelled (A1)."
+          ],
+          "examinerNotes": "Keep the circle symmetric about both axes."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where $a = 0$ and $b = 4$ so that $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$.",
+          "prompt": "Write down the greatest possible value of $r$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the maximum of $\\sin\\theta$",
+              "explanation": "For $0 \\le \\theta \\le \\pi$, the maximum value of $\\sin\\theta$ is $1$ (at $\\theta = \\frac{\\pi}{2}$).",
+              "math": "r_{\\max} = 4 \\times 1 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). $r = 4$ (A1)."
+          ],
+          "examinerNotes": "A 'Write down' question requires no extensive working."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "For this value of $r$, find $z$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the corresponding value of $\\theta$",
+              "explanation": "Solve $4\\sin\\theta = 4$ on $0 \\le \\theta \\le \\pi$.",
+              "math": "\\sin\\theta = 1 \\implies \\theta = \\frac{\\pi}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Express $z$ in Cartesian form",
+              "explanation": "Substitute $r = 4$ and $\\theta = \\frac{\\pi}{2}$ into $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{2} + \\mathrm{i}\\sin\\frac{\\pi}{2}\\right) = 4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). $\\theta = \\frac{\\pi}{2}$ (A1); $z = 4\\mathrm{i}$ (A1)."
+          ],
+          "examinerNotes": "Equivalently $z = 4\\mathrm{e}^{\\mathrm{i}\\pi/2} = 4\\mathrm{i}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "",
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the points on the curve defined by $r = 4\\sin\\theta$ lie on the curve $x^2 + (y - 2)^2 = 4$, where $x = \\operatorname{Re}(z)$ and $y = \\operatorname{Im}(z)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Multiply the polar equation by $r$",
+              "explanation": "Multiplying $r = 4\\sin\\theta$ by $r$ lets us substitute $r^2 = x^2 + y^2$ and $r\\sin\\theta = y$.",
+              "math": "r^2 = 4r\\sin\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Convert to Cartesian coordinates",
+              "explanation": "Since $x^2 + y^2 = r^2(\\cos^2\\theta + \\sin^2\\theta) = r^2$ and $y = r\\sin\\theta$, substitute directly.",
+              "math": "x^2 + y^2 = 4y \\implies x^2 + y^2 - 4y = 0",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Complete the square in $y$",
+              "explanation": "Add $4$ to both sides to express the circle in centre-radius form.",
+              "math": "x^2 + (y - 2)^2 = 4 \\quad \\text{(AG)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Multiply by $r$ or substitute $r = \\sqrt{x^2 + y^2}$ (M1); $x^2 + y^2 = 4y$ (A1A1); complete the square to obtain $x^2 + (y - 2)^2 = 4$ (A1, AG)."
+          ],
+          "examinerNotes": "This is a circle centred at $(0, 2)$ (i.e. $2\\mathrm{i}$) with radius $2$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the curve $x^2 + (y - 2)^2 = 4$.",
+          "prompt": "Find an expression for $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $x$ and $y$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate implicitly with respect to $x$",
+              "explanation": "Apply the chain rule to $(y - 2)^2$ and note the derivative of the constant $4$ is $0$.",
+              "math": "2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Rearrange and cancel the factor of $2$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Implicit differentiation (M1); $2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ (A1); $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2}$ (A1)."
+          ],
+          "examinerNotes": "Equivalently written as $\\frac{x}{2 - y}$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Hence or otherwise, find the values of $x$ for which the gradient of the curve is undefined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "The gradient $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2}$ is undefined when $y - 2 = 0$ (vertical tangents).",
+              "math": "y = 2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $y = 2$ into the circle equation",
+              "explanation": "Solve for $x$.",
+              "math": "x^2 + (2 - 2)^2 = 4 \\implies x^2 = 4 \\implies x = -2, \\; x = 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Set $y = 2$ (M1); $x = \\pm 2$ (A1)."
+          ],
+          "examinerNotes": "Geometrically, these are the leftmost and rightmost points of the circle centred at $(0, 2)$ with radius $2$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Sketch",
+          "context": "The curve defined by $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$, is a circle.",
+          "prompt": "Sketch this curve on an Argand diagram, showing clearly the values of any intercepts with the real and imaginary axes.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph"
+          },
+          "steps": [
+            {
+              "label": "Draw the circle tangent to the real axis at $0$",
+              "explanation": "The circle $x^2 + (y - 2)^2 = 4$ has centre $2\\mathrm{i}$ and radius $2$, touching the real axis at $0$ and crossing the imaginary axis at $4\\mathrm{i}$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-1-12-complex-numbers-cartesian/q6-f-circle-4sintheta-sol.svg",
+                  "alt": "Argand diagram showing the circle r = 4 sin theta centred at 2i with radius 2, touching the real axis at 0 and crossing the imaginary axis at 4i.",
+                  "caption": "Answer key: Circle $r = 4\\sin\\theta$ ($0 \\le \\theta \\le \\pi$)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Circle centred at $2\\mathrm{i}$ touching the origin and intercepting the imaginary axis at $4\\mathrm{i}$ (A1)."
+          ],
+          "examinerNotes": "Make sure the circle sits entirely in the upper half-plane (tangent to the real axis at $0$)."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Finally, consider the case where $a = 4$ and $b = 4$. The curve defined by $r = 4 + 4\\sin\\theta$, where $0 \\le \\theta \\le 2\\pi$, is shown on the following Argand diagram. The curve has a horizontal tangent at point $A$, point $B$ and point $C$. The real parts of the numbers represented by $A$, $B$ and $C$ are negative, positive and zero, respectively.",
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the gradient of the curve at the point $(r\\cos\\theta, r\\sin\\theta)$ is given by $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}$.",
+          "marks": 5,
+          "media": [
+            {
+              "src": "past-papers/assets/topic-1-12-complex-numbers-cartesian/q6-g-cardioid.svg",
+              "alt": "Argand diagram showing the cardioid r = 4 + 4 sin theta with intercepts at -4, 4, 0, and 8, and horizontal tangent points A (negative real part), B (positive real part), and C at (0, 8).",
+              "caption": "The curve $r = 4 + 4\\sin\\theta$ for $0 \\le \\theta \\le 2\\pi$."
+            }
+          ],
+          "steps": [
+            {
+              "label": "Write parametric equations for $x$ and $y$",
+              "explanation": "Substitute $r = 4 + 4\\sin\\theta$ into $x = r\\cos\\theta$ and $y = r\\sin\\theta$.",
+              "math": "x = 4\\cos\\theta + 4\\sin\\theta\\cos\\theta, \\qquad y = 4\\sin\\theta + 4\\sin^2\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate $y$ with respect to $\\theta$",
+              "explanation": "Use the chain rule on $4\\sin^2\\theta$ and factorise.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta + 8\\sin\\theta\\cos\\theta = 4\\cos\\theta(1 + 2\\sin\\theta)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate $x$ with respect to $\\theta$",
+              "explanation": "Use the product rule on $4\\sin\\theta\\cos\\theta$, then replace $\\cos^2\\theta = 1 - \\sin^2\\theta$.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = -4\\sin\\theta + 4(\\cos^2\\theta - \\sin^2\\theta) = 4(1 - \\sin\\theta - 2\\sin^2\\theta)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Apply the parametric chain rule $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$",
+              "explanation": "Divide and cancel the common factor of $4$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4\\cos\\theta(1 + 2\\sin\\theta)}{4(1 - \\sin\\theta - 2\\sin^2\\theta)} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta} \\quad \\text{(AG)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Write parametric forms (M1); $\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta(1 + 2\\sin\\theta)$ (A1); $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = 4(1 - \\sin\\theta - 2\\sin^2\\theta)$ (A1A1); take quotient to obtain required AG expression (A1)."
+          ],
+          "examinerNotes": "Using $\\cos^2\\theta = 1 - \\sin^2\\theta$ is the key step to match the denominator in the target formula."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Hence",
+          "context": "",
+          "prompt": "Hence, find the value of $\\theta$ which corresponds to the point $A$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the numerator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "Horizontal tangents occur where $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ (provided the denominator is non-zero). Note that $\\cos\\theta = 0$ gives $\\theta = \\frac{\\pi}{2}$ (point $C$) and $\\theta = \\frac{3\\pi}{2}$ (cusp at origin, where the denominator is also $0$).",
+              "math": "1 + 2\\sin\\theta = 0 \\implies \\sin\\theta = -\\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Choose the angle in the third quadrant",
+              "explanation": "For $0 \\le \\theta \\le 2\\pi$, $\\sin\\theta = -\\frac{1}{2}$ gives $\\theta = \\frac{7\\pi}{6}$ (third quadrant, $\\operatorname{Re}(z) < 0$) and $\\theta = \\frac{11\\pi}{6}$ (fourth quadrant, $\\operatorname{Re}(z) > 0$, point $B$). Since point $A$ has negative real part, select $\\frac{7\\pi}{6}$.",
+              "math": "\\theta = \\frac{7\\pi}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Set $1 + 2\\sin\\theta = 0 \\implies \\sin\\theta = -\\frac{1}{2}$ (M1); select $\\theta = \\frac{7\\pi}{6}$ since $\\operatorname{Re}(A) < 0$ (A1)."
+          ],
+          "examinerNotes": "Quick check: at $\\theta = \\frac{7\\pi}{6}$, $r = 4 + 4(-\\frac{1}{2}) = 2$, so $A$ is at $(-\\sqrt{3}, -1) \\approx (-1.73, -1)$, matching the diagram."
+        }
+      ]
+    }
+  ]
+}
