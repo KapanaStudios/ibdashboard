@@ -1101,6 +1101,1128 @@
           "examinerNotes": "Verify all three points satisfy $3x + 15y + 19z = 157$: $\\text{P}(-3, 6, 4)$ gives $-9 + 90 + 76 = 157$, and $\\text{P}'(-9, 11, 1)$ gives $-27 + 165 + 19 = 157$."
         }
       ]
+    },
+    {
+      "id": "math-t3-3.14-q8",
+      "label": "Ship and Speedboat Latest Departure Time",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "IB Math AA HL — Vectors Practice (Q4)",
+      "subtopics": [
+        "vector equations of lines",
+        "kinematics",
+        "shortest distance",
+        "perpendicular vector"
+      ],
+      "context": "Port $\\text{A}$ is defined to be the origin of a set of coordinate axes and port $\\text{B}$ is located at the point $(70, 30)$, where distances are measured in kilometres. A ship $S_1$ sails from port $\\text{A}$ at 10:00 in a straight line such that its position $t$ hours after 10:00 is given by $\\mathbf{r} = t\\begin{pmatrix} 10 \\\\ 20 \\end{pmatrix}$. A speedboat $S_2$ is capable of three times the speed of $S_1$ and is to meet $S_1$ by travelling the shortest possible distance.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "What is the latest time that $S_2$ can leave port $\\text{B}$?",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Form the displacement vector from B to S1",
+              "explanation": "Let $\\text{P}$ be the point on $S_1$'s path at time $t$ hours after 10:00.",
+              "math": "\\overrightarrow{\\text{BP}} = \\begin{pmatrix} 10t - 70 \\\\ 20t - 30 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Use perpendicularity for shortest distance",
+              "explanation": "For the shortest possible distance, $\\overrightarrow{\\text{BP}}$ is perpendicular to the direction vector $\\mathbf{d}_1 = \\begin{pmatrix} 10 \\\\ 20 \\end{pmatrix}$ of $S_1$.",
+              "math": "\\begin{pmatrix} 10t - 70 \\\\ 20t - 30 \\end{pmatrix} \\cdot \\begin{pmatrix} 10 \\\\ 20 \\end{pmatrix} = 0 \\implies 500t - 1300 = 0 \\implies t = 2.6\\text{ h}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Calculate the shortest distance",
+              "explanation": "At $t = 2.6\\text{ h}$, $\\text{P} = (26, 52)$ so $\\overrightarrow{\\text{BP}} = \\begin{pmatrix} -44 \\\\ 22 \\end{pmatrix}$.",
+              "math": "d = \\sqrt{(-44)^2 + 22^2} = \\sqrt{2420} = 22\\sqrt{5} \\approx 49.19\\text{ km}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Calculate travel time for S2 and latest departure",
+              "explanation": "The speed of $S_1$ is $\\sqrt{10^2 + 20^2} = 10\\sqrt{5}\\text{ km h}^{-1}$, so the speed of $S_2$ is $30\\sqrt{5}\\text{ km h}^{-1}$.",
+              "math": "t_{S_2} = \\frac{22\\sqrt{5}}{30\\sqrt{5}} = \\frac{11}{15}\\text{ h} = 44\\text{ min}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Convert to clock time",
+              "explanation": "The ship $S_1$ arrives at $\\text{P}$ at $10{:}00 + 2\\text{ h }36\\text{ min} = 12{:}36$. Subtract $44\\text{ min}$.",
+              "math": "12{:}36 - 44\\text{ min} = 11{:}52",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Forming $\\overrightarrow{\\text{BP}} = \\begin{pmatrix} 10t-70 \\\\ 20t-30 \\end{pmatrix}$.",
+            "[M1] Setting $\\overrightarrow{\\text{BP}}\\cdot\\begin{pmatrix} 10 \\\\ 20 \\end{pmatrix} = 0$ (or minimizing distance squared).",
+            "[A1] $t = 2.6\\text{ h}$ (meeting time $12{:}36$, point $(26,52)$).",
+            "[M1] Finding shortest distance $|\\overrightarrow{\\text{BP}}|$.",
+            "[A1] $d = 22\\sqrt{5} \\approx 49.2\\text{ km}$.",
+            "[M1] Finding $S_2$'s travel time $\\frac{d}{3\\times 10\\sqrt{5}} = \\frac{11}{15}\\text{ h} = 44\\text{ min}$.",
+            "[A1] Latest departure time is $11{:}52$."
+          ],
+          "examinerNotes": "Keeping radicals exact makes $\\sqrt{5}$ cancel cleanly, giving an exact $44\\text{ min}$ travel time."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q9",
+      "label": "Kinematics Along a Line and Curve",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 23,
+      "source": "Vectors 2nd part (P2), Q22",
+      "subtopics": [
+        "vector kinematics",
+        "Cartesian equation of a line",
+        "line-plane intersection",
+        "minimum distance",
+        "collinearity"
+      ],
+      "context": "The position vector at time $t$ of a point $P$ is given by $\\overrightarrow{OP} = (1+t)\\mathbf{i} + (2-2t)\\mathbf{j} + (3t-1)\\mathbf{k}$, $t \\ge 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of $P$ when $t = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 0$",
+              "explanation": "Evaluate $\\overrightarrow{OP}$ at $t = 0$.",
+              "math": "\\overrightarrow{OP}(0) = \\mathbf{i} + 2\\mathbf{j} - \\mathbf{k}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write as coordinates",
+              "explanation": "Convert the position vector into coordinate form.",
+              "math": "P(1, 2, -1)",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Substituting $t = 0$ into $\\overrightarrow{OP}$ [M1]",
+            "$(1, 2, -1)$ [A1]"
+          ],
+          "examinerNotes": "Coordinates must be written as an ordered triple $(1, 2, -1)$, not as a column vector."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $P$ moves along the line $L$ with Cartesian equations $x - 1 = \\frac{y - 2}{-2} = \\frac{z + 1}{3}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write parametric equations and isolate $t$",
+              "explanation": "Write $x$, $y$, and $z$ in terms of $t$, then solve each equation for $t$.",
+              "math": "x = 1 + t \\implies t = x - 1, \\quad y = 2 - 2t \\implies t = \\frac{y-2}{-2}, \\quad z = 3t - 1 \\implies t = \\frac{z+1}{3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Equate the expressions for $t$",
+              "explanation": "Since all three expressions equal $t$, they are equal to one another.",
+              "math": "x - 1 = \\frac{y-2}{-2} = \\frac{z+1}{3}",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Isolating $t$ from each parametric equation [M1]",
+            "Equating all three expressions to obtain the given Cartesian equation [A1]"
+          ],
+          "examinerNotes": "A clean 'show that' requires showing each component isolated for $t$ before equating them."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $t$ when $P$ lies on the plane with equation $2x + y + z = 6$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute parametric coordinates into the plane",
+              "explanation": "Substitute $x = 1+t$, $y = 2-2t$, and $z = 3t-1$ into $2x + y + z = 6$.",
+              "math": "2(1+t) + (2-2t) + (3t-1) = 6",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify and solve for $t$",
+              "explanation": "Combine like terms.",
+              "math": "3 + 3t = 6 \\implies t = 1",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Substituting parametric equations of $P$ into the plane equation [M1]",
+            "$t = 1$ [A1]"
+          ],
+          "examinerNotes": "Always check that $t \\ge 0$ satisfies the domain restriction."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of $P$ at this time.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 1$ into $\\overrightarrow{OP}$",
+              "explanation": "Evaluate the position vector at $t = 1$.",
+              "math": "P(1+1,\\, 2-2(1),\\, 3(1)-1) = (2, 0, 2)",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "$(2, 0, 2)$ [A1]"
+          ],
+          "examinerNotes": "Verify $(2,0,2)$ satisfies the plane: $2(2) + 0 + 2 = 6$."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the total distance travelled by $P$ before it meets the plane.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the displacement vector from $t=0$ to $t=1$",
+              "explanation": "Subtract the initial position from the position at $t = 1$.",
+              "math": "\\overrightarrow{P(0)P(1)} = \\begin{pmatrix} 2 \\\\ 0 \\\\ 2 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ -2 \\\\ 3 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the magnitude of the displacement",
+              "explanation": "Since $P$ moves in a straight line at constant velocity, total distance equals the magnitude of the displacement.",
+              "math": "d = \\sqrt{1^2 + (-2)^2 + 3^2} = \\sqrt{14} \\approx 3.74",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Finding displacement vector $\\begin{pmatrix} 1 \\\\ -2 \\\\ 3 \\end{pmatrix}$ [M1]",
+            "Applying distance/magnitude formula [M1]",
+            "$\\sqrt{14}$ (or $3.74$) [A1]"
+          ],
+          "examinerNotes": "Leaving the exact value $\\sqrt{14}$ is always safe and accepted."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Find",
+          "context": "The position vector at time $t$ of another point, $Q$, is given by $\\overrightarrow{OQ} = \\begin{pmatrix} t^2 \\\\ 1 - t \\\\ 1 - t^2 \\end{pmatrix}$, $t \\ge 0$.",
+          "prompt": "Find the value of $t$ for which the distance from $Q$ to the origin is minimum.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $|\\overrightarrow{OQ}|^2$ as a function of $t$",
+              "explanation": "Minimizing distance $d$ is equivalent to minimizing $d^2 = |\\overrightarrow{OQ}|^2$.",
+              "math": "|\\overrightarrow{OQ}|^2 = (t^2)^2 + (1-t)^2 + (1-t^2)^2 = 2t^4 - t^2 - 2t + 2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Differentiate and set equal to zero",
+              "explanation": "Find the stationary point for $t \\ge 0$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(|\\overrightarrow{OQ}|^2\\right) = 8t^3 - 2t - 2 = 0 \\implies 4t^3 - t - 1 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve using GDC",
+              "explanation": "Solve the cubic equation numerically for $t \\ge 0$.",
+              "math": "t \\approx 0.761 \\quad (0.76069\\ldots)",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Setting up $d = \\sqrt{2t^4 - t^2 - 2t + 2}$ or $d^2 = 2t^4 - t^2 - 2t + 2$ [M1]",
+            "Correct expanded expression [A1]",
+            "Finding the minimum via GDC or setting derivative $8t^3 - 2t - 2 = 0$ [M1]",
+            "$t \\approx 0.761$ [A1]"
+          ],
+          "examinerNotes": "Minimizing $d^2$ avoids chain-rule errors with the square root; confirm with a sign check or second derivative ($24t^2 - 2 > 0$ at $t=0.761$) that it is a minimum."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of $Q$ at this time.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t \\approx 0.76069$ into $\\overrightarrow{OQ}$",
+              "explanation": "Keep full calculator precision for $t$ when substituting.",
+              "math": "x = (0.76069)^2 \\approx 0.579, \\quad y = 1 - 0.76069 \\approx 0.239, \\quad z = 1 - (0.76069)^2 \\approx 0.421",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Substituting full-precision value of $t$ into $\\overrightarrow{OQ}$ [M1]",
+            "$(0.579, 0.239, 0.421)$ [A1]"
+          ],
+          "examinerNotes": "Never round $t$ to 3 s.f. before substituting, as premature rounding can shift the third significant figure."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Let $\\mathbf{a}$, $\\mathbf{b}$ and $\\mathbf{c}$ be the position vectors of $Q$ at times $t = 0$, $t = 1$ and $t = 2$ respectively. Show that the equation $\\mathbf{a} - \\mathbf{b} = k(\\mathbf{b} - \\mathbf{c})$ has no solution for $k$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find position vectors $\\mathbf{a}$, $\\mathbf{b}$, $\\mathbf{c}$",
+              "explanation": "Substitute $t = 0, 1, 2$ into $\\overrightarrow{OQ}$.",
+              "math": "\\mathbf{a} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix}, \\qquad \\mathbf{b} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}, \\qquad \\mathbf{c} = \\begin{pmatrix} 4 \\\\ -1 \\\\ -3 \\end{pmatrix}",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Compute $\\mathbf{a} - \\mathbf{b}$ and $\\mathbf{b} - \\mathbf{c}$",
+              "explanation": "Subtract component-wise.",
+              "math": "\\mathbf{a} - \\mathbf{b} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}, \\qquad \\mathbf{b} - \\mathbf{c} = \\begin{pmatrix} -3 \\\\ 1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Show the system for $k$ is inconsistent",
+              "explanation": "Equate components of $\\mathbf{a} - \\mathbf{b} = k(\\mathbf{b} - \\mathbf{c})$.",
+              "math": "\\begin{cases} -1 = -3k \\implies k = \\frac{1}{3} \\\\ 1 = k \\implies k = 1 \\\\ 1 = 3k \\implies k = \\frac{1}{3} \\end{cases}",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Finding $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}$ correctly [A1][A1]",
+            "Attempting to compute $\\mathbf{a} - \\mathbf{b}$ and $\\mathbf{b} - \\mathbf{c}$ [M1]",
+            "Correct vectors $\\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}$ and $\\begin{pmatrix} -3 \\\\ 1 \\\\ 3 \\end{pmatrix}$ [A1]",
+            "Showing inconsistent values of $k$ ($\\frac{1}{3} \\ne 1$), hence no solution [A1]"
+          ],
+          "examinerNotes": "Comparing just two components with different $k$ values suffices to prove inconsistency."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence show that the path of $Q$ is not a straight line.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Interpret the vector equation geometrically",
+              "explanation": "Note that $\\mathbf{a} - \\mathbf{b} = \\overrightarrow{BA}$ and $\\mathbf{b} - \\mathbf{c} = \\overrightarrow{CB}$. If the path were a straight line, these three points would be collinear, meaning $\\overrightarrow{BA}$ would be a scalar multiple of $\\overrightarrow{CB}$.",
+              "math": "\\mathbf{a} - \\mathbf{b} \\ne k(\\mathbf{b} - \\mathbf{c}) \\implies \\text{points are not collinear}",
+              "markTag": "(R1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Recognizing that if $Q$ moved on a straight line, the three points would be collinear so $\\mathbf{a}-\\mathbf{b}$ and $\\mathbf{b}-\\mathbf{c}$ would be parallel [R1]",
+            "Concluding from (e)(i) that no such $k$ exists, so the path of $Q$ is not a straight line [A1]"
+          ],
+          "examinerNotes": "Connect the algebraic result explicitly to collinearity of the three positions."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q10",
+      "label": "Point on Line Nearest the Origin",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "Vectors 2nd part (P1), Q35",
+      "subtopics": [
+        "parametric equations of a line",
+        "closest point to origin",
+        "scalar product"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "The line $L$ is given by the parametric equations $x = 1 - \\lambda$, $y = 2 - 3\\lambda$, $z = 2$. Find the coordinates of the point on $L$ that is nearest to the origin.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Identify a general point $P$ and direction vector $\\mathbf{d}$",
+              "explanation": "Write $L$ in vector form to read off $\\mathbf{d}$.",
+              "math": "\\overrightarrow{OP} = \\begin{pmatrix} 1 - \\lambda \\\\ 2 - 3\\lambda \\\\ 2 \\end{pmatrix}, \\qquad \\mathbf{d} = \\begin{pmatrix} -1 \\\\ -3 \\\\ 0 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the perpendicularity condition $\\overrightarrow{OP} \\cdot \\mathbf{d} = 0$",
+              "explanation": "The point nearest to the origin makes $\\overrightarrow{OP}$ perpendicular to the direction vector $\\mathbf{d}$.",
+              "math": "-(1 - \\lambda) - 3(2 - 3\\lambda) + 0(2) = 0 \\implies 10\\lambda - 7 = 0 \\implies \\lambda = \\frac{7}{10}",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Substitute $\\lambda = \\frac{7}{10}$ back into $L$",
+              "explanation": "Compute the coordinates of $P$.",
+              "math": "P\\left(1 - \\frac{7}{10},\\, 2 - \\frac{21}{10},\\, 2\\right) = \\left(\\frac{3}{10}, -\\frac{1}{10}, 2\\right)",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Identifying direction vector $\\mathbf{d} = \\begin{pmatrix} -1 \\\\ -3 \\\\ 0 \\end{pmatrix}$ [A1]",
+            "Using $\\overrightarrow{OP} \\cdot \\mathbf{d} = 0$ (or minimizing $|\\overrightarrow{OP}|^2$) [M1]",
+            "Correct equation $10\\lambda - 7 = 0$ [A1]",
+            "$\\lambda = \\frac{7}{10}$ [A1]",
+            "Substituting $\\lambda$ into parametric equations [M1]",
+            "$\\left(\\frac{3}{10}, -\\frac{1}{10}, 2\\right)$ (or $(0.3, -0.1, 2)$) [A1]"
+          ],
+          "examinerNotes": "You can also minimize $f(\\lambda) = (1-\\lambda)^2 + (2-3\\lambda)^2 + 4 = 10\\lambda^2 - 14\\lambda + 9$ by completing the square or differentiating."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q11",
+      "label": "Line Through Two Points and Perpendicularity",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "Vectors Questionbank (Q4)",
+      "subtopics": [
+        "vector equation of a line",
+        "direction vector",
+        "perpendicular vectors",
+        "scalar product"
+      ],
+      "context": "The position vectors of points $A$ and $B$ are $\\mathbf{i} + 3\\mathbf{j} - 2\\mathbf{k}$ and $8\\mathbf{i} + 4\\mathbf{j} - 6\\mathbf{k}$ respectively.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector equation of the line that passes through $A$ and $B$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the direction vector AB",
+              "explanation": "Subtract the position vector of $A$ from the position vector of $B$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 8 \\\\ 4 \\\\ -6 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 3 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ 1 \\\\ -4 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Write the vector equation",
+              "explanation": "Use the formula booklet form $\\mathbf{r} = \\mathbf{a} + \\lambda \\mathbf{b}$ with $\\mathbf{a} = \\overrightarrow{OA}$ and $\\mathbf{b} = \\overrightarrow{AB}$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 1 \\\\ 3 \\\\ -2 \\end{pmatrix} + \\lambda \\begin{pmatrix} 7 \\\\ 1 \\\\ -4 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "Attempt $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$ [M1]",
+            "$\\overrightarrow{AB} = \\begin{pmatrix}7\\\\1\\\\-4\\end{pmatrix}$ (or $7\\mathbf{i} + \\mathbf{j} - 4\\mathbf{k}$) [A1]",
+            "Correct form $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$ [M1]",
+            "$\\mathbf{r} = \\begin{pmatrix}1\\\\3\\\\-2\\end{pmatrix} + \\lambda\\begin{pmatrix}7\\\\1\\\\-4\\end{pmatrix}$ (or using point $B$) [A1]"
+          ],
+          "examinerNotes": "Always write $\\mathbf{r} =$ (not just the right-hand side) and include the parameter $\\lambda \\in \\mathbb{R}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $n$.",
+          "context": "The line through $A$ and $B$ is perpendicular to the vector $3\\mathbf{i} - \\mathbf{j} + n\\mathbf{k}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set the scalar product to zero",
+              "explanation": "A line is perpendicular to a vector when its direction vector has zero dot product with that vector.",
+              "math": "\\begin{pmatrix} 7 \\\\ 1 \\\\ -4 \\end{pmatrix} \\cdot \\begin{pmatrix} 3 \\\\ -1 \\\\ n \\end{pmatrix} = 0",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Expand the scalar product",
+              "explanation": "Multiply corresponding components and sum.",
+              "math": "21 - 1 - 4n = 0 \\implies 20 - 4n = 0",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for n",
+              "explanation": "Isolate $n$.",
+              "math": "n = 5",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Setting $\\overrightarrow{AB} \\cdot \\begin{pmatrix}3\\\\-1\\\\n\\end{pmatrix} = 0$ [M1]",
+            "$21 - 1 - 4n = 0$ [M1]",
+            "$n = 5$ [A1]"
+          ],
+          "examinerNotes": "Use the direction vector $\\overrightarrow{AB}$, not a position vector $\\overrightarrow{OA}$, when testing perpendicularity of a line."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q12",
+      "label": "Perpendicular Lines and Parallelogram Vertex",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 11,
+      "source": "Vectors Questionbank (Q13)",
+      "subtopics": [
+        "vector equation of a line",
+        "perpendicular lines",
+        "point on a line",
+        "parallelogram"
+      ],
+      "context": "A line $L_1$ passes through the points $A(-2, 0, 1)$ and $B(1, 4, 1)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\overrightarrow{AB} = \\begin{pmatrix} 3 \\\\ 4 \\\\ 0 \\end{pmatrix}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Use $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 1 \\\\ 4 \\\\ 1 \\end{pmatrix} - \\begin{pmatrix} -2 \\\\ 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 4 \\\\ 0 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Showing $\\begin{pmatrix}1\\\\4\\\\1\\end{pmatrix} - \\begin{pmatrix}-2\\\\0\\\\1\\end{pmatrix} = \\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Show the explicit subtraction for a 'Show that' mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "prompt": "Hence write down: (i) a direction vector for $L_1$; (ii) a vector equation for $L_1$ in the form $\\mathbf{r} = \\mathbf{a} + t\\mathbf{b}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Direction vector for L₁",
+              "explanation": "Since $L_1$ passes through $A$ and $B$, $\\overrightarrow{AB}$ is a direction vector.",
+              "math": "\\mathbf{b} = \\begin{pmatrix} 3 \\\\ 4 \\\\ 0 \\end{pmatrix}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Vector equation for L₁",
+              "explanation": "Combine the position vector of $A$ (or $B$) with the direction vector $\\mathbf{b}$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} -2 \\\\ 0 \\\\ 1 \\end{pmatrix} + t \\begin{pmatrix} 3 \\\\ 4 \\\\ 0 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "[A2]"
+            }
+          ],
+          "markscheme": [
+            "Direction vector $\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}$ (or non-zero scalar multiple) [A1]",
+            "Correct $\\mathbf{r} = \\mathbf{a} + t\\mathbf{b}$ form with valid point and direction vector [A2]"
+          ],
+          "examinerNotes": "Make sure to include $\\mathbf{r} =$ and the parameter $t$ as requested."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $k$.",
+          "context": "Another line $L_2$ is perpendicular to $L_1$ and has vector equation $\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 2 \\\\ -3 \\end{pmatrix} + s \\begin{pmatrix} k \\\\ -3 \\\\ 1 \\end{pmatrix}, \\; s \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set dot product of direction vectors to zero",
+              "explanation": "Perpendicular lines have perpendicular direction vectors.",
+              "math": "\\begin{pmatrix} 3 \\\\ 4 \\\\ 0 \\end{pmatrix} \\cdot \\begin{pmatrix} k \\\\ -3 \\\\ 1 \\end{pmatrix} = 0",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for k",
+              "explanation": "Expand and isolate $k$.",
+              "math": "3k - 12 + 0 = 0 \\implies 3k = 12 \\implies k = 4",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "$3k + 4(-3) + 0(1) = 0$ [M1]",
+            "$k = 4$ [A1]"
+          ],
+          "examinerNotes": "Notice how the $0$ in the $z$-component eliminates the third term immediately."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the point $C(-4, 8, -5)$ lies on $L_2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate position vector of C to L₂",
+              "explanation": "Substitute $k = 4$ into $L_2$ and solve for $s$ in each component.",
+              "math": "\\begin{pmatrix} 4 + 4s \\\\ 2 - 3s \\\\ -3 + s \\end{pmatrix} = \\begin{pmatrix} -4 \\\\ 8 \\\\ -5 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Check all three components give the same s",
+              "explanation": "$4+4s=-4 \\Rightarrow s=-2$; $2-3s=8 \\Rightarrow s=-2$; $-3+s=-5 \\Rightarrow s=-2$. Since all three components yield the same value $s = -2$, $C$ lies on $L_2$.",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Finding $s = -2$ from at least one equation [M1]",
+            "Verifying $s = -2$ satisfies all three component equations, concluding $C$ lies on $L_2$ [A1]"
+          ],
+          "examinerNotes": "To prove a point lies on a 3D line, you MUST verify that the same parameter value satisfies all three coordinates ($x, y, z$)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Let $D$ be the point such that $ABCD$ is a parallelogram. Find $\\overrightarrow{OD}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use equal opposite side vectors",
+              "explanation": "In parallelogram $ABCD$ (vertices in cyclic order), $\\overrightarrow{AD} = \\overrightarrow{BC}$ (equivalently $\\overrightarrow{DC} = \\overrightarrow{AB}$).",
+              "math": "\\overrightarrow{OD} - \\overrightarrow{OA} = \\overrightarrow{OC} - \\overrightarrow{OB} \\implies \\overrightarrow{OD} = \\overrightarrow{OA} + \\overrightarrow{OC} - \\overrightarrow{OB}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Substitute coordinates",
+              "explanation": "Compute component by component.",
+              "math": "\\overrightarrow{OD} = \\begin{pmatrix} -2 \\\\ 0 \\\\ 1 \\end{pmatrix} + \\begin{pmatrix} -4 \\\\ 8 \\\\ -5 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 4 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Evaluate the result.",
+              "math": "\\overrightarrow{OD} = \\begin{pmatrix} -7 \\\\ 4 \\\\ -5 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Using $\\overrightarrow{AD} = \\overrightarrow{BC}$ or $\\overrightarrow{DC} = \\overrightarrow{AB}$ [M1]",
+            "Correct substitution $\\begin{pmatrix}-2\\\\0\\\\1\\end{pmatrix} + \\begin{pmatrix}-4\\\\8\\\\-5\\end{pmatrix} - \\begin{pmatrix}1\\\\4\\\\1\\end{pmatrix}$ [M1]",
+            "$\\overrightarrow{OD} = \\begin{pmatrix} -7 \\\\ 4 \\\\ -5 \\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Quick check: $\\overrightarrow{DC} = (-4-(-7),\\; 8-4,\\; -5-(-5)) = (3, 4, 0) = \\overrightarrow{AB}$. Correct!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q13",
+      "label": "Airplane Vector Paths and Intersection",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 13,
+      "source": "IB Math AA HL — Vectors Question Bank (Q28)",
+      "subtopics": [
+        "vector equations of lines",
+        "kinematics",
+        "speed",
+        "intersecting lines"
+      ],
+      "context": "In this question, distance is in metres.\n\nJack and John are flying airplanes in a straight line at a constant speed.\n\nJack's airplane passes through a point $P$. Its position, $t$ seconds after it passes through $P$, is given by $\\mathbf{r}_1 = \\begin{pmatrix} 5 \\\\ 8 \\\\ 2 \\end{pmatrix} + t\\begin{pmatrix} -1 \\\\ 2 \\\\ 3 \\end{pmatrix}$, $t \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the coordinates of $P$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate position at $t = 0$",
+              "explanation": "At $t = 0$, Jack's airplane is at point $P$:",
+              "math": "P(5, 8, 2)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Writes $P(5, 8, 2)$ as coordinates."
+          ],
+          "examinerNotes": "Write coordinates $(5, 8, 2)$, not a column vector."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the speed of Jack's airplane in $\\text{ms}^{-1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Take the magnitude of the velocity vector",
+              "explanation": "The velocity vector is $\\mathbf{v}_1 = \\begin{pmatrix} -1 \\\\ 2 \\\\ 3 \\end{pmatrix}$, so the speed is $|\\mathbf{v}_1|$:",
+              "math": "|\\mathbf{v}_1| = \\sqrt{(-1)^2 + 2^2 + 3^2} = \\sqrt{1 + 4 + 9} = \\sqrt{14} \\approx 3.74\\text{ ms}^{-1}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Computes the magnitude of the velocity vector $\\begin{pmatrix} -1 \\\\ 2 \\\\ 3 \\end{pmatrix}$.",
+            "[A1] Obtains $\\sqrt{14}\\text{ ms}^{-1}$ (or $3.74\\text{ ms}^{-1}$)."
+          ],
+          "examinerNotes": "Speed is the scalar magnitude of velocity, always non-negative."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "After six seconds, Jack's airplane passes through a point $Q$.",
+          "prompt": "Find the coordinates of $Q$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 6$ into $\\mathbf{r}_1$",
+              "explanation": "Compute the position vector after $6$ seconds:",
+              "math": "\\overrightarrow{OQ} = \\begin{pmatrix} 5 \\\\ 8 \\\\ 2 \\end{pmatrix} + 6\\begin{pmatrix} -1 \\\\ 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 20 \\\\ 20 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Write as coordinates",
+              "explanation": "State the coordinates of $Q$:",
+              "math": "Q(-1, 20, 20)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Substitutes $t = 6$ into $\\mathbf{r}_1$.",
+            "[A1] Writes $Q(-1, 20, 20)$."
+          ],
+          "examinerNotes": "Double-check each coordinate: $5 - 6 = -1$, $8 + 12 = 20$, $2 + 18 = 20$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance the airplane has travelled during the six seconds.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply constant speed by time",
+              "explanation": "Since the speed is constant, $\\text{distance} = \\text{speed} \\times \\text{time}$:",
+              "math": "d = 6\\sqrt{14} \\approx 22.4\\text{ m}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses $d = \\text{speed} \\times 6$ (or computes $|\\overrightarrow{PQ}|$).",
+            "[A1] Obtains $6\\sqrt{14}\\text{ m}$ (or $22.4\\text{ m}$)."
+          ],
+          "examinerNotes": "Using $|\\overrightarrow{PQ}| = \\sqrt{(-6)^2 + 12^2 + 18^2} = \\sqrt{504} = 6\\sqrt{14}$ gives the exact same result."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "John's airplane passes through a point $R$. Its position, $s$ seconds after it passes through $R$, is given by $\\mathbf{r}_2 = \\begin{pmatrix} 4 \\\\ 4 \\\\ 5 \\end{pmatrix} + s\\begin{pmatrix} -1 \\\\ 5 \\\\ 3 \\end{pmatrix}$, $s \\in \\mathbb{R}$.",
+          "prompt": "Find the coordinates where the two airplanes intersect.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Equate the vector equations",
+              "explanation": "Set the $x, y, z$ components of $\\mathbf{r}_1$ and $\\mathbf{r}_2$ equal:",
+              "math": "\\begin{cases} 5 - t = 4 - s \\\\ 8 + 2t = 4 + 5s \\\\ 2 + 3t = 5 + 3s \\end{cases}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for $t$ and $s$",
+              "explanation": "From the first equation, $s = t - 1$. Substitute into the second equation:",
+              "math": "8 + 2t = 4 + 5(t - 1) \\implies 8 + 2t = 5t - 1 \\implies 3t = 9 \\implies t = 3, \\; s = 2",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Check consistency and find the point",
+              "explanation": "In the third equation: $2 + 3(3) = 11$ and $5 + 3(2) = 11$ (consistent). Thus the intersection point is:",
+              "math": "(2, 14, 11)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Sets up the system of equations by equating components of $\\mathbf{r}_1$ and $\\mathbf{r}_2$.",
+            "[M1] Solves two equations simultaneously for $t$ and $s$.",
+            "[A1] Obtains $t = 3$ and $s = 2$ (and checks third equation).",
+            "[A1] Gives intersection coordinates $(2, 14, 11)$."
+          ],
+          "examinerNotes": "Note that the question asks for where the *paths* intersect (different parameter values $t = 3$ and $s = 2$), not whether the airplanes collide."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Justify",
+          "prompt": "Is Jack or John flying faster? Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute John's speed",
+              "explanation": "Find the magnitude of John's velocity vector $\\mathbf{v}_2 = \\begin{pmatrix} -1 \\\\ 5 \\\\ 3 \\end{pmatrix}$:",
+              "math": "|\\mathbf{v}_2| = \\sqrt{(-1)^2 + 5^2 + 3^2} = \\sqrt{35} \\approx 5.92\\text{ ms}^{-1}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Compare speeds and conclude",
+              "explanation": "Compare John's speed with Jack's speed ($\\sqrt{14} \\approx 3.74\\text{ ms}^{-1}$). Since $\\sqrt{35} > \\sqrt{14}$, **John** is flying faster.",
+              "markTag": "[R1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Finds John's speed as $\\sqrt{35}\\text{ ms}^{-1}$ (or $5.92\\text{ ms}^{-1}$).",
+            "[R1] Compares $\\sqrt{35} > \\sqrt{14}$ and concludes John is flying faster."
+          ],
+          "examinerNotes": "Always state the numerical comparison explicitly to earn the justification mark."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q14",
+      "label": "Minimum Distance Between Two Boats",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "IB Math AA HL — Vectors Question Bank (Q30)",
+      "subtopics": [
+        "kinematics",
+        "relative position",
+        "minimum distance",
+        "vector equations of lines"
+      ],
+      "context": "In this question, distances are measured in kilometres.\n\nTwo boats, $A$ and $B$, are observed from an origin $O$. Relative to $O$, their position vectors at time $t$ hours after midday are given by\n\n$$\\mathbf{r}_A = \\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix} + t\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$$\n\n$$\\mathbf{r}_B = \\begin{pmatrix} -2 \\\\ 9 \\end{pmatrix} + t\\begin{pmatrix} 5 \\\\ 0 \\end{pmatrix}$$",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the minimum distance between the two boats.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the relative position vector $\\overrightarrow{AB}$",
+              "explanation": "Subtract $\\mathbf{r}_A$ from $\\mathbf{r}_B$:",
+              "math": "\\overrightarrow{AB} = \\mathbf{r}_B - \\mathbf{r}_A = \\begin{pmatrix} -2 - (-4) \\\\ 9 - 3 \\end{pmatrix} + t\\begin{pmatrix} 5 - 4 \\\\ 0 - 3 \\end{pmatrix} = \\begin{pmatrix} 2 + t \\\\ 6 - 3t \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Express the squared distance $D^2$ as a quadratic",
+              "explanation": "Minimizing $D = |\\overrightarrow{AB}|$ is equivalent to minimizing $D^2$:",
+              "math": "D^2 = (2 + t)^2 + (6 - 3t)^2 = (4 + 4t + t^2) + (36 - 36t + 9t^2) = 10t^2 - 32t + 40",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Find the time of minimum distance",
+              "explanation": "Use the vertex formula $t = -\\frac{b}{2a}$ (or set $\\frac{\\mathrm{d}(D^2)}{\\mathrm{d}t} = 0$):",
+              "math": "20t - 32 = 0 \\implies t = \\frac{32}{20} = \\frac{8}{5} = 1.6\\text{ hours}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Substitute back to find $D_{\\min}$",
+              "explanation": "Evaluate $D$ at $t = 1.6$:",
+              "math": "D_{\\min}^2 = 10(1.6)^2 - 32(1.6) + 40 = 14.4 = \\frac{72}{5} \\implies D_{\\min} = \\sqrt{14.4} = \\frac{6\\sqrt{10}}{5} \\approx 3.79\\text{ km}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Forms the relative displacement vector $\\overrightarrow{AB} = \\mathbf{r}_B - \\mathbf{r}_A$.",
+            "[A1] Obtains $\\overrightarrow{AB} = \\begin{pmatrix} 2 + t \\\\ 6 - 3t \\end{pmatrix}$.",
+            "[M1] Writes distance squared $D^2 = 10t^2 - 32t + 40$ (or sets $\\overrightarrow{AB} \\cdot \\mathbf{v}_{AB} = 0$).",
+            "[A1] Finds $t = 1.6$ hours.",
+            "[A1] Finds $D_{\\min} = \\frac{6\\sqrt{10}}{5}\\text{ km}$ (or $\\sqrt{14.4}\\text{ km} \\approx 3.79\\text{ km}$)."
+          ],
+          "examinerNotes": "Minimizing $D^2$ avoids messy chain rule derivatives with square roots. Alternatively, at closest approach, relative position $\\overrightarrow{AB}$ is perpendicular to relative velocity $\\begin{pmatrix} 1 \\\\ -3 \\end{pmatrix}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q15",
+      "label": "Collinear Point and Perpendicular Vector",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "IB Math AA HL — Vectors Question Bank (Q34)",
+      "subtopics": [
+        "vector equations of lines",
+        "collinearity",
+        "perpendicular vectors",
+        "quadratic equation"
+      ],
+      "context": "A line $L$ passes through the points $A(6, 5, 0)$ and $B(8, 6, 1)$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\overrightarrow{AB} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Use $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$:",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 8 \\\\ 6 \\\\ 1 \\end{pmatrix} - \\begin{pmatrix} 6 \\\\ 5 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Shows $\\overrightarrow{AB} = \\begin{pmatrix} 8 - 6 \\\\ 6 - 5 \\\\ 1 - 0 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Show the subtraction clearly in a 'Show that' question."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a vector equation of $L$ in the form $\\mathbf{r} = \\mathbf{p} + t\\mathbf{d}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Write the vector equation",
+              "explanation": "Use point $A(6, 5, 0)$ and direction $\\overrightarrow{AB}$:",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 6 \\\\ 5 \\\\ 0 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Writes $\\mathbf{r} = \\begin{pmatrix} 6 \\\\ 5 \\\\ 0 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}$ (or equivalent)."
+          ],
+          "examinerNotes": "Remember to include $\\mathbf{r} =$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The line $L$ also passes through the point $C(2, b, -2)$.",
+          "prompt": "Find the value of $b$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find parameter $t$ using $x$ or $z$",
+              "explanation": "Substitute $C(2, b, -2)$ into $L$:",
+              "math": "6 + 2t = 2 \\implies t = -2",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Verify $z$ and compute $b$",
+              "explanation": "Check $z$: $0 + (-2) = -2$ (matches). Substitute $t = -2$ into the $y$-component:",
+              "math": "b = 5 + (-2)(1) = 3",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Substitutes $C(2, b, -2)$ into $L$ and finds $t = -2$.",
+            "[A1] Finds $b = 3$."
+          ],
+          "examinerNotes": "Verifying the $z$-coordinate confirms your value of $t$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The point $D$ has coordinates $(p^2, 2, 5p)$.",
+          "prompt": "Given that $\\overrightarrow{CD}$ is perpendicular to $L$, find the possible values of $p$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find $\\overrightarrow{CD}$",
+              "explanation": "Using $C(2, 3, -2)$ and $D(p^2, 2, 5p)$:",
+              "math": "\\overrightarrow{CD} = \\begin{pmatrix} p^2 - 2 \\\\ 2 - 3 \\\\ 5p - (-2) \\end{pmatrix} = \\begin{pmatrix} p^2 - 2 \\\\ -1 \\\\ 5p + 2 \\end{pmatrix}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Apply perpendicularity $\\overrightarrow{CD} \\cdot \\mathbf{d} = 0$",
+              "explanation": "Take the dot product with the direction vector $\\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}$:",
+              "math": "2(p^2 - 2) + 1(-1) + 1(5p + 2) = 0",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Simplify and solve the quadratic",
+              "explanation": "Expand and factor:",
+              "math": "2p^2 + 5p - 3 = 0 \\implies (2p - 1)(p + 3) = 0 \\implies p = \\frac{1}{2} \\text{ or } p = -3",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Finds $\\overrightarrow{CD} = \\begin{pmatrix} p^2 - 2 \\\\ -1 \\\\ 5p + 2 \\end{pmatrix}$.",
+            "[M1] Sets $\\overrightarrow{CD} \\cdot \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix} = 0$.",
+            "[M1] Simplifies to $2p^2 + 5p - 3 = 0$ and attempts to solve.",
+            "[A1] Obtains $p = \\frac{1}{2}$ and $p = -3$."
+          ],
+          "examinerNotes": "Watch the sign of the $z$-component: $5p - (-2) = 5p + 2$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q16",
+      "label": "Parallel Line and Equal Segment Lengths",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 12,
+      "source": "IB Math AA HL — Vectors Question Bank (Q35)",
+      "subtopics": [
+        "vector equations of lines",
+        "parallel lines",
+        "magnitude",
+        "position vectors"
+      ],
+      "context": "Consider the points $A(3, 2, -5)$ and $B(-3, 6, -5)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\overrightarrow{AB}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Compute $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$:",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} -3 \\\\ 6 \\\\ -5 \\end{pmatrix} - \\begin{pmatrix} 3 \\\\ 2 \\\\ -5 \\end{pmatrix} = \\begin{pmatrix} -6 \\\\ 4 \\\\ 0 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses $\\overrightarrow{OB} - \\overrightarrow{OA}$.",
+            "[A1] Obtains $\\overrightarrow{AB} = \\begin{pmatrix} -6 \\\\ 4 \\\\ 0 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Keep the zero $z$-component explicitly in the column vector."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Let $C$ be a point such that $\\overrightarrow{AC} = \\begin{pmatrix} 3 \\\\ 0 \\\\ 2 \\end{pmatrix}$.",
+          "prompt": "Find the coordinates of $C$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Add $\\overrightarrow{AC}$ to $\\overrightarrow{OA}$",
+              "explanation": "Use $\\overrightarrow{OC} = \\overrightarrow{OA} + \\overrightarrow{AC}$:",
+              "math": "\\overrightarrow{OC} = \\begin{pmatrix} 3 \\\\ 2 \\\\ -5 \\end{pmatrix} + \\begin{pmatrix} 3 \\\\ 0 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ 2 \\\\ -3 \\end{pmatrix} \\implies C(6, 2, -3)",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Writes $\\overrightarrow{OC} = \\overrightarrow{OA} + \\overrightarrow{AC}$.",
+            "[A1] Gives coordinates $C(6, 2, -3)$."
+          ],
+          "examinerNotes": "The question asks for coordinates, so write $(6, 2, -3)$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Write down",
+          "context": "The line $L$ passes through $B$ and is parallel to $\\overrightarrow{AC}$.",
+          "prompt": "Write down a vector equation of $L$ in the form $\\mathbf{r} = \\mathbf{p} + t\\mathbf{d}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Form the vector equation",
+              "explanation": "Use $B(-3, 6, -5)$ as the position vector and $\\overrightarrow{AC}$ as the direction vector:",
+              "math": "\\mathbf{r} = \\begin{pmatrix} -3 \\\\ 6 \\\\ -5 \\end{pmatrix} + t\\begin{pmatrix} 3 \\\\ 0 \\\\ 2 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Writes $\\mathbf{r} = \\begin{pmatrix} -3 \\\\ 6 \\\\ -5 \\end{pmatrix} + t\\begin{pmatrix} 3 \\\\ 0 \\\\ 2 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Do not confuse point $B$ with point $A$ or $C$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Given that $|\\overrightarrow{AB}| = k|\\overrightarrow{AC}|$, find $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute both magnitudes",
+              "explanation": "Calculate $|\\overrightarrow{AB}|$ and $|\\overrightarrow{AC}|$:",
+              "math": "|\\overrightarrow{AB}| = \\sqrt{(-6)^2 + 4^2 + 0^2} = \\sqrt{52} = 2\\sqrt{13}, \\qquad |\\overrightarrow{AC}| = \\sqrt{3^2 + 0^2 + 2^2} = \\sqrt{13}",
+              "markTag": "[A1][A1]"
+            },
+            {
+              "label": "Solve for $k$",
+              "explanation": "Divide $|\\overrightarrow{AB}|$ by $|\\overrightarrow{AC}|$:",
+              "math": "k = \\frac{2\\sqrt{13}}{\\sqrt{13}} = 2",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Finds $|\\overrightarrow{AB}| = \\sqrt{52}$ ($= 2\\sqrt{13}$).",
+            "[A1] Finds $|\\overrightarrow{AC}| = \\sqrt{13}$.",
+            "[A1] Obtains $k = 2$."
+          ],
+          "examinerNotes": "Notice how cleanly $\\sqrt{52}/\\sqrt{13} = \\sqrt{4} = 2$ simplifies."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "The point $D$ lies on $L$ such that $|\\overrightarrow{AB}| = |\\overrightarrow{BD}|$.",
+          "prompt": "Find the possible coordinates of $D$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $\\overrightarrow{BD}$ in terms of $t$",
+              "explanation": "Since $D$ lies on $L$, $\\overrightarrow{BD} = t\\overrightarrow{AC}$:",
+              "math": "|\\overrightarrow{BD}| = |t|\\,|\\overrightarrow{AC}|",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Find the two possible values of $t$",
+              "explanation": "Equate $|\\overrightarrow{BD}| = |\\overrightarrow{AB}| = 2|\\overrightarrow{AC}|$:",
+              "math": "|t|\\,|\\overrightarrow{AC}| = 2|\\overrightarrow{AC}| \\implies |t| = 2 \\implies t = \\pm 2",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Substitute $t = 2$ and $t = -2$ into $L$",
+              "explanation": "Find both possible points $D$:",
+              "math": "t = 2: \\; \\begin{pmatrix} -3 + 6 \\\\ 6 + 0 \\\\ -5 + 4 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 6 \\\\ -1 \\end{pmatrix} \\implies (3, 6, -1)",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Compute the second point",
+              "explanation": "For $t = -2$:",
+              "math": "t = -2: \\; \\begin{pmatrix} -3 - 6 \\\\ 6 + 0 \\\\ -5 - 4 \\end{pmatrix} = \\begin{pmatrix} -9 \\\\ 6 \\\\ -9 \\end{pmatrix} \\implies (-9, 6, -9)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses $|\\overrightarrow{BD}| = |t|\\,|\\overrightarrow{AC}|$.",
+            "[M1] Sets $|t|\\,|\\overrightarrow{AC}| = |\\overrightarrow{AB}|$ using part (d).",
+            "[A1] Obtains $t = 2$ and $t = -2$.",
+            "[A1] Finds both coordinates $(3, 6, -1)$ and $(-9, 6, -9)$."
+          ],
+          "examinerNotes": "There are two points on line $L$ at a given distance from $B$—one in each direction along the line."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.14-q17",
+      "label": "Time of Minimum Distance Between Tankers",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "IB Math AA HL — Vectors Question Bank (Q37)",
+      "subtopics": [
+        "kinematics",
+        "relative position",
+        "minimum distance",
+        "vector equations of lines"
+      ],
+      "context": "In this question, distances are measured in kilometres.\n\nTwo tankers, $A$ and $B$, are observed from an origin $O$. Relative to $O$, their position vectors at time $t$ hours after 6:00pm are given by\n\n$$\\mathbf{r}_A = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} + t\\begin{pmatrix} 7 \\\\ 4 \\end{pmatrix}$$\n\n$$\\mathbf{r}_B = \\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix} + t\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$$",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the time when the distance between the two tankers is at a minimum.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the relative position vector $\\overrightarrow{AB}$",
+              "explanation": "Subtract $\\mathbf{r}_A$ from $\\mathbf{r}_B$:",
+              "math": "\\overrightarrow{AB} = \\mathbf{r}_B - \\mathbf{r}_A = \\begin{pmatrix} 6 - 1 \\\\ 9 - 1 \\end{pmatrix} + t\\begin{pmatrix} 5 - 7 \\\\ 3 - 4 \\end{pmatrix} = \\begin{pmatrix} 5 - 2t \\\\ 8 - t \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Minimize the squared distance $D^2$",
+              "explanation": "Expand $D^2 = |\\overrightarrow{AB}|^2$ as a quadratic in $t$:",
+              "math": "D^2 = (5 - 2t)^2 + (8 - t)^2 = (25 - 20t + 4t^2) + (64 - 16t + t^2) = 5t^2 - 36t + 89",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for $t$",
+              "explanation": "Set the derivative $\\frac{\\mathrm{d}(D^2)}{\\mathrm{d}t} = 0$ (or use $t = -\\frac{b}{2a}$):",
+              "math": "10t - 36 = 0 \\implies t = 3.6\\text{ hours}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Convert to clock time",
+              "explanation": "$3.6\\text{ hours} = 3\\text{ hours } 36\\text{ minutes}$. Adding this to 6:00pm gives:",
+              "math": "\\text{9:36 pm}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Forms the relative position vector $\\overrightarrow{AB} = \\mathbf{r}_B - \\mathbf{r}_A$.",
+            "[A1] Obtains $\\overrightarrow{AB} = \\begin{pmatrix} 5 - 2t \\\\ 8 - t \\end{pmatrix}$.",
+            "[M1] Writes $D^2 = 5t^2 - 36t + 89$ (or uses $\\overrightarrow{AB} \\cdot \\mathbf{v}_{AB} = 0$).",
+            "[A1] Solves for $t = 3.6$ hours ($3\\text{ hr } 36\\text{ min}$).",
+            "[A1] Gives the clock time as 9:36 pm."
+          ],
+          "examinerNotes": "Convert the decimal part carefully: $0.6 \\times 60 = 36$ minutes, not $60$ or $6$ minutes!"
+        }
+      ]
     }
   ]
 }

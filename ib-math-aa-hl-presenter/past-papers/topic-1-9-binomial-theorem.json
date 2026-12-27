@@ -315,6 +315,117 @@
           "examinerNotes": "Do not forget the justification (**R1**) for choosing **both** the positive outer square root and the negative inner sign. Simply writing $\\tan\\frac{\\pi}{8} > 0$ does not eliminate $\\sqrt{3 + 2\\sqrt{2}} = \\tan\\frac{3\\pi}{8}$."
         }
       ]
+    },
+    {
+      "id": "math-t1-1.9-q3",
+      "label": "Binomial Coefficient of x^6",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "AAHL June 26 Mock Paper 2 (2224-7107), Q2",
+      "subtopics": [
+        "binomial theorem",
+        "general term",
+        "binomial coefficient"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the coefficient of $x^6$ in the expansion of $(2x - 5)^9$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the general term of the binomial expansion",
+              "explanation": "From the IB Math AA HL Formula Booklet, the general term of $(a + b)^n$ is $\\binom{n}{r} a^{n-r} b^r$. Here $n = 9$, $a = 2x$, and $b = -5$.",
+              "math": "T_{r+1} = \\binom{9}{r}(2x)^{9-r}(-5)^r",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the value of $r$ for the $x^6$ term",
+              "explanation": "Match the power of $x$ to $6$.",
+              "math": "9 - r = 6 \\implies r = 3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $r = 3$ and evaluate",
+              "explanation": "Evaluate $\\binom{9}{3} = 84$, $2^6 = 64$, and $(-5)^3 = -125$, then multiply.",
+              "math": "\\binom{9}{3}(2)^6(-5)^3 = 84 \\times 64 \\times (-125) = -672\\,000",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Attempt to use the binomial expansion general term $\\binom{9}{r}(2x)^{9-r}(-5)^r$.",
+            "**(A1)** Identify $r = 3$ (or equivalent $9 - r = 6$).",
+            "**(A1)** Correct components: $\\binom{9}{3} = 84$, $(2x)^6 = 64x^6$, and $(-5)^3 = -125$.",
+            "**A1** $-672\\,000$."
+          ],
+          "examinerNotes": "Watch the negative sign on $(-5)^3 = -125$, and remember that the coefficient is the numerical factor $-672\\,000$ without $x^6$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.9-q4",
+      "label": "Unknown Exponent and Coefficient in Binomial",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2023 Paper 1 TZ2 (8823-7111), Q5",
+      "subtopics": [
+        "binomial theorem",
+        "binomial coefficient",
+        "quadratic equations",
+        "no calculator"
+      ],
+      "context": "The binomial expansion of $(1 + kx)^n$ is given by $1 + 12x + 28k^2x^2 + \\dots + k^nx^n$ where $n \\in \\mathbb{Z}^+$ and $k \\in \\mathbb{Q}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $n$ and the value of $k$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Expand the first three terms of $(1 + kx)^n$",
+              "explanation": "From the IB Math AA HL Formula Booklet, apply the binomial theorem to $(1 + kx)^n$.",
+              "math": "(1 + kx)^n = 1 + \\binom{n}{1}(kx) + \\binom{n}{2}(kx)^2 + \\dots = 1 + nkx + \\frac{n(n - 1)}{2}k^2x^2 + \\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Equate coefficients of $x^2$ to solve for $n$",
+              "explanation": "Since $k \\neq 0$ (as the $x$-coefficient is $12$), cancel $k^2$ directly.",
+              "math": "\\frac{n(n - 1)}{2}k^2 = 28k^2 \\implies n(n - 1) = 56 \\implies n^2 - n - 56 = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Factorise and select the positive integer $n$",
+              "explanation": "Since $n \\in \\mathbb{Z}^+$, reject the negative solution.",
+              "math": "(n - 8)(n + 7) = 0 \\implies n = 8 \\quad (\\text{reject } n = -7)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate coefficients of $x$ to find $k$",
+              "explanation": "Substitute $n = 8$ into $nk = 12$.",
+              "math": "8k = 12 \\implies k = \\frac{12}{8} = \\frac{3}{2}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Write first terms of $(1 + kx)^n = 1 + nkx + \\binom{n}{2}k^2x^2 + \\dots$.",
+            "**M1** Equate coefficient of $x^2$: $\\frac{n(n-1)}{2} = 28$.",
+            "**A1** Quadratic $n^2 - n - 56 = 0$ (or $n(n-1) = 56$).",
+            "**A1** $n = 8$ (rejecting $n = -7$ since $n \\in \\mathbb{Z}^+$).",
+            "**(M1)** Substitute $n = 8$ into $nk = 12$.",
+            "**A1** $k = \\frac{3}{2}$ (or $1.5$)."
+          ],
+          "examinerNotes": "Always check the restriction $n \\in \\mathbb{Z}^+$ and explicitly reject $n = -7$."
+        }
+      ]
     }
   ]
 }

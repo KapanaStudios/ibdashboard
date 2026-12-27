@@ -398,6 +398,100 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math-t4-4.8-q4",
+      "label": "Binomial & Geometric Rain Probabilities",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "Probability & Statistics Practice Unit Test (Q6)",
+      "subtopics": [
+        "binomial distribution",
+        "cumulative probability",
+        "independent events",
+        "geometric distribution"
+      ],
+      "context": "In Happyland, the weather on any given day is independent of the weather on any other day. On any day in May, the probability of rain is $0.2$. May has $31$ days.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that it rains on exactly $10$ days in May.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Define the binomial distribution",
+              "explanation": "Let $X$ be the number of rainy days in May. Since each day is independent with constant probability of rain $p = 0.2$ across $n = 31$ trials, $X \\sim \\text{B}(31, 0.2)$.",
+              "math": "X \\sim \\text{B}(31,\\, 0.2)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute P(X = 10)",
+              "explanation": "Using the binomial probability formula $\\text{P}(X = r) = \\binom{n}{r} p^r (1 - p)^{n-r}$ (or `binompdf(31, 0.2, 10)` on GDC):",
+              "math": "\\text{P}(X = 10) = \\binom{31}{10}(0.2)^{10}(0.8)^{21} = 0.041889\\ldots \\approx 0.0419",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Recognizing $X \\sim \\text{B}(31, 0.2)$ or writing $\\binom{31}{10}(0.2)^{10}(0.8)^{21}$",
+            "[A1] $0.0419$ (accept $0.041889\\ldots$)"
+          ],
+          "examinerNotes": "Always explicitly define the distribution parameters $X \\sim \\text{B}(31, 0.2)$ before stating a calculator output so you secure the method mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that it rains on at least $10$ days in May.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write the complement statement",
+              "explanation": "'At least $10$ days' means $X \\ge 10$. Use the complement rule $\\text{P}(X \\ge 10) = 1 - \\text{P}(X \\le 9)$.",
+              "math": "\\text{P}(X \\ge 10) = 1 - \\text{P}(X \\le 9)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "Use `1 - binomcdf(31, 0.2, 9)` (or `binomcdf(31, 0.2, 10, 31)`) on your GDC.",
+              "math": "\\text{P}(X \\ge 10) = 0.074600\\ldots \\approx 0.0746",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Recognizing $\\text{P}(X \\ge 10) = 1 - \\text{P}(X \\le 9)$",
+            "[A1] $0.0746$ (accept $0.074600\\ldots$)"
+          ],
+          "examinerNotes": "A classic error is subtracting $\\text{P}(X \\le 10)$ instead of $\\text{P}(X \\le 9)$. Remember that 'at least $10$' includes $10$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that the first day that it rains in May is on the $10$th day.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the sequence of independent events",
+              "explanation": "For the first rainy day to be the $10$th day, the first $9$ days must all be dry (probability $1 - 0.2 = 0.8$ each), followed by rain on the $10$th day (probability $0.2$).",
+              "math": "\\text{P}(\\text{first rain on day } 10) = (0.8)^9 \\times 0.2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate",
+              "explanation": "Compute the product to $3$ significant figures.",
+              "math": "(0.8)^9 \\times 0.2 = 0.0268435\\ldots \\approx 0.0268",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Recognizing $(0.8)^9 \\times 0.2$",
+            "[A1] $0.0268$ (accept $0.0268435\\ldots$)"
+          ],
+          "examinerNotes": "Do not multiply by $\\binom{10}{1}$ here—the order is fixed because the rain must occur specifically on the $10$th day."
+        }
+      ]
     }
   ]
 }

@@ -1215,6 +1215,142 @@
           "examinerNotes": "Quick sanity check: multiplying the constant terms gives $(-1)(2)(13) = -26$, and multiplying the leading terms gives $(3z)(z^2)(z^2) = 3z^5$ — both match $p(z)$!"
         }
       ]
+    },
+    {
+      "id": "math-t2-2.12-q9",
+      "label": "Quintic Roots with Logs and Geometric Sequence",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "May 2023 Paper 2 TZ1 (2223-7107), Q11 (printed header says 17 marks; parts sum to 4 + 3 + 9 = 16)",
+      "subtopics": [
+        "Vieta's formulas",
+        "sum and product of roots",
+        "complex conjugate root theorem",
+        "logarithm laws",
+        "geometric sequences"
+      ],
+      "context": "Consider the equation $x^5 - 3x^4 + mx^3 + nx^2 + px + q = 0$, where $m, n, p, q \\in \\mathbb{R}$.\n\nThe equation has three distinct real roots which can be written as $\\log_2 a$, $\\log_2 b$ and $\\log_2 c$.\n\nThe equation also has two imaginary roots, one of which is $d\\mathrm{i}$ where $d \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Given that the sum of the roots is $3$, show that $abc = 8$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify the second imaginary root using the Conjugate Root Theorem",
+              "explanation": "Since all coefficients $m, n, p, q$ are real, the imaginary roots occur in a complex conjugate pair. Given one root is $d\\mathrm{i}$, the other must be $-d\\mathrm{i}$.",
+              "math": "\\text{Imaginary roots: } d\\mathrm{i} \\text{ and } -d\\mathrm{i}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Write the sum of all five roots",
+              "explanation": "The conjugate roots cancel when added: $d\\mathrm{i} + (-d\\mathrm{i}) = 0$.",
+              "math": "\\log_2 a + \\log_2 b + \\log_2 c + d\\mathrm{i} + (-d\\mathrm{i}) = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine logarithms and convert to exponential form",
+              "explanation": "Use the product law $\\log_2 a + \\log_2 b + \\log_2 c = \\log_2(abc)$.",
+              "math": "\\log_2(abc) = 3 \\implies abc = 2^3 = 8",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** Recognise the conjugate root is $-d\\mathrm{i}$.",
+            "**(M1)** Sum all five roots and equate to $3$: $\\log_2 a + \\log_2 b + \\log_2 c + d\\mathrm{i} - d\\mathrm{i} = 3$.",
+            "**A1** Combine logarithms: $\\log_2(abc) = 3$.",
+            "**A1 (AG)** $abc = 2^3 = 8$."
+          ],
+          "examinerNotes": "Always mention the conjugate root $-d\\mathrm{i}$ explicitly — simply dropping it without justification loses the reasoning mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The values $a$, $b$, and $c$ are consecutive terms in a geometric sequence.",
+          "prompt": "Show that one of the real roots is equal to $1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $a$, $b$, and $c$ using a common ratio $r$",
+              "explanation": "Since $a, b, c$ are consecutive terms in a geometric sequence, write $a = \\frac{b}{r}$ and $c = br$ (with $b > 0$ since $\\log_2 b$ is real).",
+              "math": "a = \\frac{b}{r}, \\quad b = b, \\quad c = br",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into $abc = 8$",
+              "explanation": "The common ratio cancels out.",
+              "math": "\\left(\\frac{b}{r}\\right)(b)(br) = b^3 = 8 \\implies b = 2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the corresponding real root",
+              "explanation": "Substitute $b = 2$ into $\\log_2 b$.",
+              "math": "\\log_2 b = \\log_2 2 = 1",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Use geometric sequence property $b^2 = ac$ (or $a = b/r$, $c = br$).",
+            "**A1** Obtain $b^3 = 8 \\implies b = 2$.",
+            "**A1 (AG)** Therefore $\\log_2 b = \\log_2 2 = 1$."
+          ],
+          "examinerNotes": "Alternatively, noting that $\\log_2 a, \\log_2 b, \\log_2 c$ form an arithmetic sequence with sum $3$ gives middle term $\\frac{3}{3} = 1$ directly."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Given that $q = 8d^2$, find the other two real roots.",
+          "marks": 9,
+          "steps": [
+            {
+              "label": "Apply Vieta's formula for the product of roots",
+              "explanation": "For a monic degree-$5$ polynomial $x^5 - 3x^4 + mx^3 + nx^2 + px + q = 0$, the product of all five roots is $(-1)^5 q = -q$.",
+              "math": "(\\log_2 a)(\\log_2 b)(\\log_2 c)(d\\mathrm{i})(-d\\mathrm{i}) = -q",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify using $\\log_2 b = 1$, $(d\\mathrm{i})(-d\\mathrm{i}) = d^2$, and $q = 8d^2$",
+              "explanation": "Since $d\\mathrm{i}$ is an imaginary root, $d \\neq 0$, so we may divide both sides by $d^2$.",
+              "math": "(\\log_2 a)(1)(\\log_2 c)(d^2) = -8d^2 \\implies (\\log_2 a)(\\log_2 c) = -8",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use the sum of the remaining two real roots",
+              "explanation": "From part (a), $\\log_2 a + 1 + \\log_2 c = 3$, so $\\log_2 a + \\log_2 c = 2$. Let $x_1 = \\log_2 a$ and $x_3 = \\log_2 c$.",
+              "math": "x_1 + x_3 = 2 \\quad \\text{and} \\quad x_1 x_3 = -8",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the quadratic equation for the two roots",
+              "explanation": "Substitute $x_3 = 2 - x_1$ into $x_1 x_3 = -8$ and factorise.",
+              "math": "x_1(2 - x_1) = -8 \\implies x_1^2 - 2x_1 - 8 = 0 \\implies (x_1 - 4)(x_1 + 2) = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State the other two real roots",
+              "explanation": "Both solutions are distinct real numbers and satisfy $(-2) + 1 + 4 = 3$ and $(-2)(1)(4) = -8$.",
+              "math": "x = -2 \\quad \\text{and} \\quad x = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**M1** Attempt to use the product of roots of a degree-5 polynomial $= -q$.",
+            "**A1** $(\\log_2 a)(\\log_2 b)(\\log_2 c)(d\\mathrm{i})(-d\\mathrm{i}) = -q$.",
+            "**M1** Simplify $(d\\mathrm{i})(-d\\mathrm{i}) = d^2$ and substitute $q = 8d^2$.",
+            "**A1** $(\\log_2 a)(\\log_2 c) = -8$ (using $d \\neq 0$ and $\\log_2 b = 1$).",
+            "**M1** Form second equation using $\\log_2 a + \\log_2 c = 2$ (or $a = 2/r, c = 2r \\implies (1 - \\log_2 r)(1 + \\log_2 r) = -8$).",
+            "**A1** Correct quadratic: $x^2 - 2x - 8 = 0$ (or $(\\log_2 r)^2 = 9$).",
+            "**(M1)** Valid attempt to solve the quadratic.",
+            "**A1** Obtain $\\log_2 r = \\pm 3$ or factorisation $(x - 4)(x + 2) = 0$.",
+            "**A1** The other two real roots are $-2$ and $4$."
+          ],
+          "examinerNotes": "Header discrepancy note: the original exam PDF (2223-7107, Q11) prints [Maximum mark: 17] in the header while the part marks on the page sum to 4 + 3 + 9 = 16. The sign of $(-1)^5 q = -q$ is crucial; forgetting the negative sign gives non-integer roots."
+        }
+      ]
     }
   ]
 }

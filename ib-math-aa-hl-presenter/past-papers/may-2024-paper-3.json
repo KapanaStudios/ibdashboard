@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Investigation)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics: Analysis & Approaches HL — May 2024 Paper 3 (TZ2)",
+  "questions": [
+    {
+      "id": "math-may24-p3-tz2-q1",
+      "label": "Product Rule Equality Differential Equation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 24,
+      "source": "IB Math AA HL Paper 3 — May 2024 TZ2 (Q1)",
+      "subtopics": [
+        "Product rule",
+        "Chain rule",
+        "Differential equations",
+        "Separation of variables",
+        "Integrating factor",
+        "Integration of trigonometric functions",
+        "Exponential and logarithmic functions"
+      ],
+      "context": "If two functions $f(x)$ and $g(x)$ are differentiable, then their product is differentiable and the two functions satisfy the product rule:\n\n$$(f(x)g(x))' = f(x)g'(x) + g(x)f'(x)$$\n\nIn this question, you will meet examples of pairs of differentiable functions, $f(x)$ and $g(x)$, that also satisfy $(f(x)g(x))' = f'(x)g'(x)$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "Consider $f(x) = \\dfrac{1}{(2-x)^2}$, where $x \\in \\mathbb{R},\\ x \\ne 2$, and $g(x) = x^2$, where $x \\in \\mathbb{R}$.",
+          "prompt": "Find an expression for $f'(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite using a negative exponent",
+              "explanation": "Express $f(x)$ as a power of $(2-x)$ so the chain rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}[u^n] = n u^{n-1} u'$ can be applied directly.",
+              "math": "f(x) = (2 - x)^{-2}"
+            },
+            {
+              "label": "Apply the chain rule",
+              "explanation": "Differentiate the outer power function and multiply by the derivative of the inner function, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(2 - x) = -1$.",
+              "math": "f'(x) = (-2)(2 - x)^{-3}(-1)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the derivative",
+              "explanation": "Multiply the constant factors and write the result as a single positive-exponent fraction.",
+              "math": "f'(x) = \\frac{2}{(2 - x)^3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts chain rule differentiation on $(2-x)^{-2}$ (or $(4-4x+x^2)^{-1}$), or quotient rule on $\\frac{1}{(2-x)^2}$.",
+            "A1 $f'(x) = \\frac{2}{(2-x)^3}$ (equivalent: $(-1)(-2)(2-x)^{-3}$)."
+          ],
+          "examinerNotes": "Watch the negative sign from differentiating the inner expression $2 - x$. A common error is writing $-\\frac{2}{(2-x)^3}$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "context": "With $f(x) = \\dfrac{1}{(2-x)^2}$ ($x \\ne 2$) and $g(x) = x^2$ ($x \\in \\mathbb{R}$), and $f'(x) = \\dfrac{2}{(2-x)^3}$ from part (a)(i):",
+          "prompt": "Show that $f'(x)g'(x) = \\dfrac{4x}{(2-x)^3}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $g(x)$",
+              "explanation": "Use the power rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ on $g(x) = x^2$.",
+              "math": "g'(x) = 2x",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Multiply $f'(x)$ and $g'(x)$",
+              "explanation": "Substitute $f'(x) = \\frac{2}{(2-x)^3}$ from part (a)(i) and $g'(x) = 2x$ into the product.",
+              "math": "f'(x)g'(x) = \\left(\\frac{2}{(2-x)^3}\\right)(2x)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to the given result",
+              "explanation": "Combine the numerator factors to obtain the required expression.",
+              "math": "f'(x)g'(x) = \\frac{4x}{(2-x)^3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = 2x$.",
+            "A1 $f'(x)g'(x) = (2(2-x)^{-3})(2x)$ (or $\\frac{2(2x)}{(2-x)^3}$ or equivalent).",
+            "AG $= \\frac{4x}{(2-x)^3}$."
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, always display the unsimplified substitution before stating the given answer."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Show that",
+          "context": "Continuing with $f(x) = \\dfrac{1}{(2-x)^2}$ ($x \\ne 2$) and $g(x) = x^2$ ($x \\in \\mathbb{R}$):",
+          "prompt": "Show that $f(x)g'(x) + g(x)f'(x) = \\dfrac{4x}{(2-x)^3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute all four expressions",
+              "explanation": "Substitute $f(x)$, $g(x)$, $f'(x) = \\frac{2}{(2-x)^3}$, and $g'(x) = 2x$ into the product rule expression $f(x)g'(x) + g(x)f'(x)$.",
+              "math": "f(x)g'(x) + g(x)f'(x) = \\frac{1}{(2-x)^2}(2x) + x^2\\left(\\frac{2}{(2-x)^3}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify each term",
+              "explanation": "Write the two products cleanly as algebraic fractions.",
+              "math": "= \\frac{2x}{(2-x)^2} + \\frac{2x^2}{(2-x)^3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Multiply the numerator and denominator of the first fraction by $(2-x)$ to obtain the common denominator $(2-x)^3$.",
+              "math": "= \\frac{2x(2-x)}{(2-x)^3} + \\frac{2x^2}{(2-x)^3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and simplify",
+              "explanation": "Expand the numerator and cancel the $-2x^2$ and $+2x^2$ terms to reach the required expression.",
+              "math": "= \\frac{4x - 2x^2 + 2x^2}{(2-x)^3} = \\frac{4x}{(2-x)^3}",
+              "markTag": "A1 / AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Substitutes $f(x)$, $g(x)$, and their $g'(x)$, $f'(x)$ into $f(x)g'(x) + g(x)f'(x)$.",
+            "A1 Obtains $\\frac{2x}{(2-x)^2} + \\frac{2x^2}{(2-x)^3}$ (or $2x(2-x)^{-2} + 2x^2(2-x)^{-3}$, or states both terms separately).",
+            "(M1) Attempts to form a common denominator (or factorise out $2x(2-x)^{-3}$).",
+            "A1 Obtains $\\frac{2x(2-x)}{(2-x)^3} + \\frac{2x^2}{(2-x)^3} = \\frac{4x-2x^2+2x^2}{(2-x)^3}$ (or $2x(2-x)^{-3}((2-x)+x)$).",
+            "AG $= \\frac{4x}{(2-x)^3}$."
+          ],
+          "examinerNotes": "Note that using the quotient rule directly on $f(x)g(x) = \\frac{x^2}{(2-x)^2}$ also receives credit, though following the product rule structure is faster and less error-prone. Notice the markscheme caps follow-through from parts (a)(i)–(ii) at (M1)A1(M1)A0FT."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "Consider two non-constant differentiable functions, $f(x)$ and $g(x)$, where $f(x) > 0$ and $g(x) \\ne g'(x)$.",
+          "prompt": "By rearranging the equation $f(x)g'(x) + g(x)f'(x) = f'(x)g'(x)$, show that $\\dfrac{f'(x)}{f(x)} = \\dfrac{g'(x)}{g'(x) - g(x)}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Collect terms containing $f'(x)$",
+              "explanation": "Subtract $g(x)f'(x)$ from both sides so that all terms involving $f'(x)$ are grouped together.",
+              "math": "f'(x)g'(x) - g(x)f'(x) = f(x)g'(x)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Factorise out $f'(x)$",
+              "explanation": "Factorise the left-hand side to isolate $f'(x)$.",
+              "math": "f'(x)\\big(g'(x) - g(x)\\big) = f(x)g'(x)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide to isolate $\\frac{f'(x)}{f(x)}$",
+              "explanation": "Since $f(x) > 0$ and $g(x) \\ne g'(x)$, both $f(x)$ and $g'(x) - g(x)$ are non-zero, so we can safely divide both sides by $f(x)\\big(g'(x) - g(x)\\big)$.",
+              "math": "\\frac{f'(x)}{f(x)} = \\frac{g'(x)}{g'(x) - g(x)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Correctly rearranges terms, e.g. $f'(x)g'(x) - g(x)f'(x) = f(x)g'(x)$ (or equivalent isolation method).",
+            "A1 Factorises to obtain $f'(x)(g'(x) - g(x)) = f(x)g'(x)$.",
+            "AG $\\frac{f'(x)}{f(x)} = \\frac{g'(x)}{g'(x) - g(x)}$ (Award (A0)A0 if specific functions from part (a) are used)."
+          ],
+          "examinerNotes": "Never substitute the specific functions from part (a) into a general proof—the markscheme awards 0 marks for doing so."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Continuing with two non-constant differentiable functions $f(x)$ and $g(x)$, where $f(x) > 0$ and $g(x) \\ne g'(x)$:",
+          "prompt": "Hence, by integrating both sides of $\\dfrac{f'(x)}{f(x)} = \\dfrac{g'(x)}{g'(x) - g(x)}$, show that $f(x) = A\\mathrm{e}^{\\left(\\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x\\right)}$, where $A$ is an arbitrary positive constant.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate both sides with respect to $x$",
+              "explanation": "Use the standard formula booklet result $\\int \\frac{f'(x)}{f(x)}\\,\\mathrm{d}x = \\ln|f(x)| + C$. Since $f(x) > 0$, we can drop the modulus signs: $\\ln|f(x)| = \\ln f(x)$.",
+              "math": "\\ln f(x) = \\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x + C",
+              "markTag": "A1"
+            },
+            {
+              "label": "Exponentiate both sides",
+              "explanation": "Raise $\\mathrm{e}$ to the power of each side and apply the exponent law $\\mathrm{e}^{u+v} = \\mathrm{e}^u \\mathrm{e}^v$.",
+              "math": "f(x) = \\mathrm{e}^{\\left(\\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x + C\\right)} = \\mathrm{e}^{C}\\,\\mathrm{e}^{\\left(\\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x\\right)}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Define the positive constant $A$",
+              "explanation": "Let $A = \\mathrm{e}^C$. Since $\\mathrm{e}^C > 0$ for all real $C$, $A$ is an arbitrary positive constant.",
+              "math": "f(x) = A\\mathrm{e}^{\\left(\\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x\\right)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\ln f(x) = \\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x\\ (+C)$ (condone absence of '$+C$', '$\\mathrm{d}x$', and modulus sign).",
+            "A1 $f(x) = \\mathrm{e}^{\\left(\\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x\\right)}\\mathrm{e}^C$ (or writes $A = \\mathrm{e}^C$; must handle constant of integration correctly).",
+            "AG $f(x) = A\\mathrm{e}^{\\left(\\int \\frac{g'(x)}{g'(x) - g(x)}\\,\\mathrm{d}x\\right)}$."
+          ],
+          "examinerNotes": "You must explicitly show the constant of integration becoming a multiplicative factor $A = \\mathrm{e}^C$ (not an additive $+C$ outside the exponential) to earn the second A1 mark."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The result from part (c) can be used to find pairs of functions, $f(x)$ and $g(x)$, which satisfy both $(f(x)g(x))' = f(x)g'(x) + g(x)f'(x)$ and $(f(x)g(x))' = f'(x)g'(x)$. Use the result in part (c) with $A = 1$, and consider $g(x) = x\\mathrm{e}^x$.",
+          "prompt": "Find $f(x)$ such that $f(x)$ and $g(x)$ satisfy the above two equations.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate $g(x) = x\\mathrm{e}^x$",
+              "explanation": "Apply the product rule $(uv)' = u'v + uv'$ with $u = x$ and $v = \\mathrm{e}^x$.",
+              "math": "g'(x) = (1)\\mathrm{e}^x + x\\mathrm{e}^x = (x + 1)\\mathrm{e}^x",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Form and simplify the integrand",
+              "explanation": "Compute the denominator $g'(x) - g(x)$ and form the ratio $\\frac{g'(x)}{g'(x) - g(x)}$. Since $\\mathrm{e}^x \\ne 0$ for all $x \\in \\mathbb{R}$, cancel the common factor $\\mathrm{e}^x$.",
+              "math": "\\frac{g'(x)}{g'(x) - g(x)} = \\frac{x\\mathrm{e}^x + \\mathrm{e}^x}{(x\\mathrm{e}^x + \\mathrm{e}^x) - x\\mathrm{e}^x} = \\frac{\\mathrm{e}^x(x + 1)}{\\mathrm{e}^x} = x + 1",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Integrate the simplified expression",
+              "explanation": "Integrate term-by-term with respect to $x$.",
+              "math": "\\int (x + 1)\\,\\mathrm{d}x = \\frac{1}{2}x^2 + x\\ (+C)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into part (c) with $A = 1$",
+              "explanation": "Using $A = 1$ means choosing the constant of integration $C = 0$, giving the required function $f(x)$.",
+              "math": "f(x) = \\mathrm{e}^{\\frac{1}{2}x^2 + x}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = x\\mathrm{e}^x + \\mathrm{e}^x$ (seen anywhere).",
+            "(M1) Attempts to find an expression for $\\frac{g'(x)}{g'(x) - g(x)}$.",
+            "A1 Simplifies to $x + 1$ (since $\\mathrm{e}^x \\ne 0$).",
+            "(M1) Attempts to integrate their $\\frac{g'(x)}{g'(x) - g(x)}$ to obtain $\\frac{1}{2}x^2 + x\\ (+C)$.",
+            "A1 $f(x) = \\mathrm{e}^{\\left(\\frac{1}{2}x^2 + x\\right)}$ (Award A0 if an arbitrary constant $+C$ is left in the exponent)."
+          ],
+          "examinerNotes": "Because the question specifies 'use the result in part (c) with $A = 1$', do not leave an arbitrary constant $+C$ in your final answer—doing so loses the final A1 mark."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "Use the result from part (c) with $A = 1$, and consider $g(x) = \\sin x + \\cos x$ over the domain $0 < x < \\pi$.",
+          "prompt": "Find $f(x)$ such that $f(x)$ and $g(x)$ satisfy both $(f(x)g(x))' = f(x)g'(x) + g(x)f'(x)$ and $(f(x)g(x))' = f'(x)g'(x)$ over the domain $0 < x < \\pi$. Give your answer in the form $f(x) = \\sqrt{\\mathrm{e}^x h(x)}$, where $h(x)$ is a function to be determined.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Differentiate $g(x) = \\sin x + \\cos x$",
+              "explanation": "Use standard trigonometric derivatives $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x) = -\\sin x$.",
+              "math": "g'(x) = \\cos x - \\sin x",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Form and simplify $\\frac{g'(x)}{g'(x) - g(x)}$",
+              "explanation": "Compute the denominator: $g'(x) - g(x) = (\\cos x - \\sin x) - (\\sin x + \\cos x) = -2\\sin x$. Since $0 < x < \\pi$, $\\sin x > 0$ so division is valid.",
+              "math": "\\frac{g'(x)}{g'(x) - g(x)} = \\frac{\\cos x - \\sin x}{-2\\sin x} = \\frac{\\sin x - \\cos x}{2\\sin x} = \\frac{1}{2} - \\frac{1}{2}\\cot x",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Integrate with respect to $x$",
+              "explanation": "Recall that $\\int \\cot x\\,\\mathrm{d}x = \\int \\frac{\\cos x}{\\sin x}\\,\\mathrm{d}x = \\ln|\\sin x| + C$. On the domain $0 < x < \\pi$, $\\sin x > 0$, so $|\\sin x| = \\sin x$.",
+              "math": "\\int \\left(\\frac{1}{2} - \\frac{1}{2}\\cot x\\right)\\mathrm{d}x = \\frac{x}{2} - \\frac{1}{2}\\ln(\\sin x)",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Exponentiate and apply logarithm laws",
+              "explanation": "Substitute into $f(x) = \\mathrm{e}^{\\int \\dots \\mathrm{d}x}$ with $A = 1$ (so $C = 0$). Rewrite $-\\frac{1}{2}\\ln(\\sin x) = \\ln\\left((\\sin x)^{-1/2}\\right) = \\ln\\left(\\frac{1}{\\sqrt{\\sin x}}\\right)$.",
+              "math": "f(x) = \\mathrm{e}^{\\frac{x}{2}} \\cdot \\mathrm{e}^{-\\frac{1}{2}\\ln(\\sin x)} = \\mathrm{e}^{\\frac{x}{2}} \\cdot \\mathrm{e}^{\\ln\\left(\\frac{1}{\\sqrt{\\sin x}}\\right)} = \\mathrm{e}^{\\frac{x}{2}} \\cdot \\frac{1}{\\sqrt{\\sin x}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Express in the required form $\\sqrt{\\mathrm{e}^x h(x)}$",
+              "explanation": "Since $\\mathrm{e}^{\\frac{x}{2}} = \\sqrt{\\mathrm{e}^x}$, combine both factors under a single square root sign.",
+              "math": "f(x) = \\sqrt{\\frac{\\mathrm{e}^x}{\\sin x}} = \\sqrt{\\mathrm{e}^x \\operatorname{cosec} x} \\quad \\left(\\text{where } h(x) = \\frac{1}{\\sin x} = \\operatorname{cosec} x\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $g'(x) = \\cos x - \\sin x$ (seen anywhere).",
+            "(M1) Attempts to find an expression for $\\frac{g'(x)}{g'(x) - g(x)}$.",
+            "A1 Simplifies to $\\frac{1}{2} - \\frac{1}{2}\\cot x$ or $\\frac{1}{2} - \\frac{\\cos x}{2\\sin x}$ (since $\\sin x \\ne 0$).",
+            "(M1) Attempts to find the indefinite integral of $(\\pm k)\\cot x$ or $(\\pm k)\\frac{\\cos x}{\\sin x}$.",
+            "A1 $\\int\\left(\\frac{1}{2} - \\frac{1}{2}\\cot x\\right)\\mathrm{d}x = \\frac{x}{2} - \\frac{1}{2}\\ln|\\sin x|\\ (+C)$ (condone absence of modulus since $\\sin x > 0$ on $0 < x < \\pi$).",
+            "A1 Uses exponent/log laws correctly: $f(x) = \\mathrm{e}^{\\frac{x}{2}}\\mathrm{e}^{\\ln\\frac{1}{\\sqrt{\\sin x}}}$ or $\\sqrt{\\mathrm{e}^{x - \\ln(\\sin x)}}$.",
+            "A1 $f(x) = \\sqrt{\\mathrm{e}^x \\operatorname{cosec} x}$ (or $\\sqrt{\\frac{\\mathrm{e}^x}{\\sin x}}$), with $A = 1$ (no arbitrary constant)."
+          ],
+          "examinerNotes": "Because $0 < x < \\pi$, $\\sin x > 0$ everywhere on the domain, which guarantees both that $\\cot x$ is defined (no division by zero) and that $\\sqrt{\\frac{\\mathrm{e}^x}{\\sin x}}$ is real and positive."
+        }
+      ]
+    },
+    {
+      "id": "math-may24-p3-tz2-q2",
+      "label": "Random Quadratics and x-Intercept Probability",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 31,
+      "source": "IB Math AA HL Paper 3 — May 2024 TZ2 (Q2)",
+      "subtopics": [
+        "Discriminant of a quadratic",
+        "Counting principles",
+        "Discrete probability",
+        "Normal distribution",
+        "Conditional probability",
+        "Solving inequalities"
+      ],
+      "context": "This question asks you to find the probability of graphs of randomly generated quadratic functions having a specified number of $x$-intercepts.\n\nIn parts (a)–(f), consider quadratic functions, $f(x) = ax^2 + bx + c$, whose coefficients, $a$, $b$ and $c$, are randomly generated in turn by rolling an unbiased six-sided die three times and reading off the value shown on the uppermost face of the die.\n\nFor example, rolling a $2$, $3$ and $5$ in turn generates the quadratic function $f(x) = 2x^2 + 3x + 5$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why there are $216$ possible quadratic functions that can be generated using this method.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the multiplication principle",
+              "explanation": "Each of the three independent die rolls ($a$, $b$, and $c$) has $6$ equally likely outcomes from $\\{1, 2, 3, 4, 5, 6\\}$, and each ordered triple $(a, b, c)$ produces a distinct quadratic function.",
+              "math": "6 \\times 6 \\times 6 = 6^3 = 216",
+              "markTag": "A1 / AG"
+            }
+          ],
+          "markscheme": [
+            "A1 States $6^3$ or $6 \\times 6 \\times 6$ (or presents a labelled diagram clearly illustrating the multiplication principle).",
+            "AG $= 216$."
+          ],
+          "examinerNotes": "Briefly state that there are $6$ choices for each coefficient, leading to $6 \\times 6 \\times 6 = 216$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Verify",
+          "context": "The set of coefficients, $a = 1$, $b = 4$ and $c = 4$, is randomly generated to form the quadratic function $f(x) = x^2 + 4x + 4$.",
+          "prompt": "Verify that this graph of $f$ has only one $x$-intercept.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute into the discriminant formula",
+              "explanation": "From the formula booklet, the discriminant of $ax^2 + bx + c$ is $\\Delta = b^2 - 4ac$. Substitute $a = 1$, $b = 4$, and $c = 4$.",
+              "math": "\\Delta = 4^2 - 4(1)(4) = 16 - 16 = 0",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Conclude the number of $x$-intercepts",
+              "explanation": "Since $\\Delta = 0$, the equation $f(x) = 0$ has exactly one repeated real root, so the graph of $f$ has only one $x$-intercept.",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to find $\\Delta = b^2 - 4ac$ (or attempts to solve $x^2 + 4x + 4 = 0$, or factorise as $(x+2)^2$).",
+            "A1 $\\Delta = 4^2 - 4(1)(4) = 0$ (or $(x+2)^2 = 0 \\Rightarrow x = -2$, or a valid graph touching the $x$-axis at $x = -2$ for A2).",
+            "AG Graph of $f$ has only one $x$-intercept."
+          ],
+          "examinerNotes": "Using the discriminant $\\Delta = 0$ sets up the exact method needed for parts (c)–(f)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "By considering the discriminant, or otherwise, show that the probability of the graph of such a randomly generated quadratic function having only one $x$-intercept is $\\dfrac{5}{216}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Set the discriminant equal to zero",
+              "explanation": "A quadratic function has exactly one $x$-intercept when $\\Delta = 0$, so $b^2 - 4ac = 0$, i.e., $b^2 = 4ac$.",
+              "math": "b^2 = 4ac \\iff \\frac{b^2}{4} = ac",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Identify valid values of $b$",
+              "explanation": "Since $ac$ is a positive integer, $b^2$ must be a multiple of $4$, which means $b$ must be even: $b \\in \\{2, 4, 6\\}$.",
+              "math": "b = 2 \\Rightarrow ac = 1, \\quad b = 4 \\Rightarrow ac = 4, \\quad b = 6 \\Rightarrow ac = 9",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Count ordered triples $(a, b, c)$ for each case",
+              "explanation": "Remember $a, c \\in \\{1, 2, 3, 4, 5, 6\\}$:\n- $b = 2,\\ ac = 1$: $(1, 2, 1)$ — $1$ way.\n- $b = 4,\\ ac = 4$: $(1, 4, 4),\\ (4, 4, 1),\\ (2, 4, 2)$ — $3$ ways.\n- $b = 6,\\ ac = 9$: $(3, 6, 3)$ — $1$ way (since $a = 1, c = 9$ and $a = 9, c = 1$ are impossible on a six-sided die).",
+              "math": "\\text{Total outcomes} = 1 + 3 + 1 = 5",
+              "markTag": "A1 A1 A1"
+            },
+            {
+              "label": "Compute the probability",
+              "explanation": "Divide the number of favourable outcomes by the $216$ equally likely outcomes.",
+              "math": "\\mathrm{P}(\\text{one } x\\text{-intercept}) = \\frac{1}{216} + \\frac{3}{216} + \\frac{1}{216} = \\frac{5}{216}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognizes that $b^2 - 4ac = 0$ (or equivalent).",
+            "(M1) Uses $\\frac{b^2}{4} = ac$, tests values of $b$, recognizes $b$ must be even, or tests values of $ac$.",
+            "(A1) Determines at least one valid value of $b \\in \\{2, 4, 6\\}$ or $ac \\in \\{1, 4, 9\\}$.",
+            "A1 Case $b = 2, ac = 1$: $(1, 2, 1)$ (or $1$ way, or $\\frac{1}{216}$).",
+            "A1 Case $b = 4, ac = 4$: $(1, 4, 4), (4, 4, 1), (2, 4, 2)$ (or $3$ ways, or $\\frac{3}{216}$).",
+            "A1 Case $b = 6, ac = 9$: $(3, 6, 3)$ (or $1$ way, or $\\frac{1}{216}$).",
+            "AG $\\frac{1}{216} + \\frac{3}{216} + \\frac{1}{216} = \\frac{5}{216}$."
+          ],
+          "examinerNotes": "Do not forget that $(1, 4, 4)$ and $(4, 4, 1)$ are distinct ordered triples, and do not mistakenly include $(1, 6, 9)$ or $(9, 6, 1)$ since $9$ cannot be rolled on a six-sided die."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "Now consider randomly generated quadratic functions ($a, b, c \\in \\{1, 2, 3, 4, 5, 6\\}$) whose corresponding graphs have two distinct $x$-intercepts.",
+          "prompt": "By considering the discriminant, determine the set of possible values of $ac$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the discriminant inequality",
+              "explanation": "Two distinct real $x$-intercepts occur when $\\Delta > 0$.",
+              "math": "b^2 - 4ac > 0 \\iff ac < \\frac{b^2}{4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the upper bound for $ac$",
+              "explanation": "The maximum possible value of $b$ is $6$, so the maximum value of $b^2$ is $36$. Thus $ac < \\frac{36}{4} = 9$, meaning $ac \\le 8$.",
+              "math": "ac < \\frac{36}{4} = 9 \\implies ac \\le 8",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Eliminate impossible products of two die rolls",
+              "explanation": "Check each integer from $1$ to $8$ to see whether it can be written as a product $ac$ with $a, c \\in \\{1, 2, 3, 4, 5, 6\\}$. Every integer works except $7$, because $7$ is prime and greater than $6$.",
+              "math": "ac \\in \\{1, 2, 3, 4, 5, 6, 8\\}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognizes that $b^2 - 4ac > 0$ (or equivalent, e.g. $\\frac{b^2}{4} > ac$).",
+            "(A1) States maximum value of $b^2$ is $36$ OR maximum value of $ac$ is $8$ (independent of M1).",
+            "A1 $ac = 1, 2, 3, 4, 5, 6, 8$ (must exclude $7$)."
+          ],
+          "examinerNotes": "The classic Paper 3 trap here is forgetting to exclude $7$: since $7$ is prime and larger than $6$, no pair $(a, c)$ from a six-sided die multiplies to $7$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "prompt": "For the case where $ac = 1$, show that there are four quadratic functions whose corresponding graphs have two distinct $x$-intercepts.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve the inequality for $b$",
+              "explanation": "With $ac = 1$, the condition $b^2 - 4ac > 0$ becomes $b^2 > 4$, so $b > 2$.",
+              "math": "b \\in \\{3, 4, 5, 6\\}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Count the valid quadratic functions",
+              "explanation": "Since $ac = 1$ has only one pair $(a, c) = (1, 1)$, there are $1 \\times 4 = 4$ valid ordered triples $(1, 3, 1), (1, 4, 1), (1, 5, 1), (1, 6, 1)$.",
+              "math": "1 \\times 4 = 4 \\text{ quadratic functions}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 Identifies $b = 3, 4, 5, 6$ (or $1 \\times 4$ or $6 - 2$ quadratics).",
+            "AG There are four quadratic functions."
+          ],
+          "examinerNotes": "Always remember to state the single $(a, c)$ pair or valid values of $b$ clearly for a 1-mark 'Show that'."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "For the case where $ac = 2$, show that there are eight quadratic functions whose corresponding graphs have two distinct $x$-intercepts.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve the inequality for $b$",
+              "explanation": "With $ac = 2$, the condition $b^2 - 4ac > 0$ becomes $b^2 > 8$. Since $2^2 = 4 < 8$ and $3^2 = 9 > 8$, the valid values of $b$ are still $3, 4, 5, 6$.",
+              "math": "b^2 > 8 \\implies b \\in \\{3, 4, 5, 6\\}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Count all $(a, c)$ pairs",
+              "explanation": "There are two ways to obtain $ac = 2$: $(a, c) = (1, 2)$ and $(a, c) = (2, 1)$. Multiplying by the $4$ choices for $b$ (or listing all $8$ ordered triples) gives $8$ quadratic functions.",
+              "math": "2 \\times 4 = 8 \\text{ quadratic functions}",
+              "markTag": "A1 / AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $b = 3, 4, 5, 6$ (or references the result from part (e)(i)).",
+            "A1 Writes $2 \\times 4$ OR lists all eight triples: $(1,3,2),(1,4,2),(1,5,2),(1,6,2),(2,3,1),(2,4,1),(2,5,1),(2,6,1)$.",
+            "AG There are eight quadratic functions."
+          ],
+          "examinerNotes": "This symmetry principle—multiplying (number of valid $b$ values) by (number of ordered $(a, c)$ factor pairs)—makes part (f) very quick and systematic."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "Let $p$ be the probability of the graph of such a randomly generated quadratic function ($a, b, c \\in \\{1, 2, 3, 4, 5, 6\\}$) having two distinct $x$-intercepts.",
+          "prompt": "Using the approach started in part (e), or otherwise, find the value of $p$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "List the remaining cases $ac \\in \\{3, 4, 5, 6, 8\\}$",
+              "explanation": "From part (e), $ac = 1$ gives $4$ quadratics and $ac = 2$ gives $8$ quadratics. For each remaining value of $ac$, find the number of ordered pairs $(a, c)$ with $a, c \\in \\{1..6\\}$ and the valid values of $b$ satisfying $b^2 > 4ac$.",
+              "math": "\\begin{aligned} ac=3\\ (b^2>12):\\ & (a,c)\\in\\{(1,3),(3,1)\\},\\ b\\in\\{4,5,6\\} \\Rightarrow 2\\times 3 = 6 \\\\ ac=4\\ (b^2>16):\\ & (a,c)\\in\\{(1,4),(2,2),(4,1)\\},\\ b\\in\\{5,6\\} \\Rightarrow 3\\times 2 = 6 \\end{aligned}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Count the cases $ac = 5, 6, 8$",
+              "explanation": "Continue applying the same multiplication rule for $ac = 5, 6$, and $8$.",
+              "math": "\\begin{aligned} ac=5\\ (b^2>20):\\ & (a,c)\\in\\{(1,5),(5,1)\\},\\ b\\in\\{5,6\\} \\Rightarrow 2\\times 2 = 4 \\\\ ac=6\\ (b^2>24):\\ & (a,c)\\in\\{(1,6),(2,3),(3,2),(6,1)\\},\\ b\\in\\{5,6\\} \\Rightarrow 4\\times 2 = 8 \\\\ ac=8\\ (b^2>32):\\ & (a,c)\\in\\{(2,4),(4,2)\\},\\ b\\in\\{6\\} \\Rightarrow 2\\times 1 = 2 \\end{aligned}",
+              "markTag": "A1 A1"
+            },
+            {
+              "label": "Sum all favourable outcomes and compute $p$",
+              "explanation": "Add the counts from all seven cases ($ac = 1, 2, 3, 4, 5, 6, 8$) and divide by $216$.",
+              "math": "p = \\frac{4 + 8 + 6 + 6 + 4 + 8 + 2}{216} = \\frac{38}{216} = \\frac{19}{108} \\approx 0.176",
+              "markTag": "(M1) A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Varies $ac$ ($ac \\ne 1, 2$) and determines possible values of $b$ such that $\\Delta > 0$ (alternative methods varying $b$ for $\\Delta > 0$ or $\\Delta < 0$ are also accepted).",
+            "A1 Correctly determines one of the five remaining cases ($ac = 3$: $6$; $ac = 4$: $6$; $ac = 5$: $4$; $ac = 6$: $8$; $ac = 8$: $2$).",
+            "A1 Correctly determines a further two of the five cases.",
+            "A1 Correctly determines the remaining two cases.",
+            "(M1) Adds at least 3 of their probabilities with denominator $216$.",
+            "A1 $p = \\frac{38}{216}$ (equivalent: $\\frac{19}{108}$ or $0.176$)."
+          ],
+          "examinerNotes": "Double-check $ac = 6$: many students miss one of the four ordered factor pairs $(1,6), (2,3), (3,2), (6,1)$. As a sanity check, you can also count by $b$: $b=3 \\to 3$, $b=4 \\to 5$, $b=5 \\to 14$, $b=6 \\to 16$, giving $3+5+14+16 = 38$."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "context": "In parts (g) and (h), consider a randomly generated quadratic function, $f(x) = x^2 + 2Zx + 1$, where the continuous random variable $Z \\sim \\mathrm{N}(0, 1)$.",
+          "prompt": "Find the probability that the graph of $f$ has two $x$-intercepts.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the discriminant condition",
+              "explanation": "With $a = 1$, $b = 2Z$, and $c = 1$, the graph has two distinct $x$-intercepts when $\\Delta > 0$.",
+              "math": "\\Delta = (2Z)^2 - 4(1)(1) = 4Z^2 - 4 > 0 \\iff Z^2 > 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Rewrite as a standard normal probability",
+              "explanation": "The inequality $Z^2 > 1$ is equivalent to $|Z| > 1$, i.e., $Z < -1$ or $Z > 1$. Because $Z$ is continuous, $\\mathrm{P}(Z \\le -1) = \\mathrm{P}(Z < -1)$, and by symmetry the two tails have equal area.",
+              "math": "\\mathrm{P}(|Z| > 1) = \\mathrm{P}(Z < -1) + \\mathrm{P}(Z > 1) = 1 - \\mathrm{P}(-1 \\le Z \\le 1)",
+              "markTag": "(A1)",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2024-paper-3/q2g_normal_tails.svg",
+                  "alt": "Standard normal curve showing the two shaded outer tails Z < -1 and Z > 1",
+                  "caption": "Standard normal distribution $Z \\sim \\mathrm{N}(0, 1)$ with the two shaded tails $|Z| > 1$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate using your GDC",
+              "explanation": "Using the normal CDF function on a graphic display calculator with $\\mu = 0, \\sigma = 1$: $\\mathrm{P}(Z > 1) = 0.158655\\ldots$, and $\\mathrm{P}(-1 \\le Z \\le 1) = 0.682689\\ldots$.",
+              "math": "\\mathrm{P}(|Z| > 1) = 1 - 0.682689\\ldots = 0.317310\\ldots \\approx 0.317",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognizes that $4Z^2 - 4 > 0$ (or $Z^2 > 1$).",
+            "(A1) Writes $\\mathrm{P}(|Z| > 1)$, OR $\\mathrm{P}(Z < -1)$ or $\\mathrm{P}(Z > 1)$, OR $1 - \\mathrm{P}(-1 \\le Z \\le 1)$ (may be shown on a labelled diagram).",
+            "A1 $0.317$ (accept $0.317310\\ldots$)."
+          ],
+          "examinerNotes": "Note that for a continuous random variable, $\\mathrm{P}(Z^2 \\ge 1) = \\mathrm{P}(Z^2 > 1)$ because $\\mathrm{P}(Z = \\pm 1) = 0$. Remember to retain full GDC precision for use in part (h)."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "context": "Continuing with $f(x) = x^2 + 2Zx + 1$ where $Z \\sim \\mathrm{N}(0, 1)$, the continuous random variables $X_1$ and $X_2$ represent the $x$-intercepts of the graph of $f$, where $X_1 = -Z - \\sqrt{Z^2 - 1}$ and $X_2 = -Z + \\sqrt{Z^2 - 1}$.",
+          "prompt": "Given that the graph of $f$ has two $x$-intercepts, $X_1$ and $X_2$, find the probability that both $X_1$ and $X_2$ are greater than $0.5$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Simplify the condition to the smaller root $X_1$",
+              "explanation": "Since $\\sqrt{Z^2 - 1} \\ge 0$, we always have $X_1 \\le X_2$. Therefore, both $X_1 > 0.5$ and $X_2 > 0.5$ hold if and only if the smaller root satisfies $X_1 > 0.5$. Also, for two distinct real $x$-intercepts we need $|Z| > 1$.",
+              "math": "-Z - \\sqrt{Z^2 - 1} > 0.5 \\iff -\\sqrt{Z^2 - 1} > Z + 0.5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve the boundary equation $X_1 = 0.5$",
+              "explanation": "Isolate the square root and square both sides. Notice that for $-\\sqrt{Z^2 - 1} > Z + 0.5$ to be possible, we must have $Z + 0.5 < 0$, i.e. $Z < -0.5$. Combined with $|Z| > 1$, we must be in the region $Z < -1$.",
+              "math": "\\begin{aligned} Z^2 - 1 &= (Z + 0.5)^2 \\\\ Z^2 - 1 &= Z^2 + Z + 0.25 \\\\ Z &= -1.25 \\end{aligned}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Determine the exact inequality for $Z$",
+              "explanation": "Verify a test point between $-1.25$ and $-1$, say $Z = -1.1$: $X_1 = 1.1 - \\sqrt{0.21} \\approx 0.642 > 0.5$. For $Z < -1.25$ (e.g., $Z = -2$), $X_1 = 2 - \\sqrt{3} \\approx 0.268 < 0.5$. For $Z > 1$, both roots are negative. Hence both roots exceed $0.5$ precisely when:",
+              "math": "-1.25 < Z \\le -1 \\quad (\\text{or } -1.25 < Z < -1)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the numerator probability",
+              "explanation": "Use a GDC with $Z \\sim \\mathrm{N}(0, 1)$ to calculate $\\mathrm{P}(-1.25 < Z \\le -1)$.",
+              "math": "\\mathrm{P}(X_1, X_2 \\text{ both} > 0.5) = \\mathrm{P}(-1.25 < Z \\le -1) = 0.053005\\ldots",
+              "markTag": "(M1) (A1)",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2024-paper-3/q2h_normal_band.svg",
+                  "alt": "Standard normal curve highlighting the strip -1.25 < Z <= -1 inside the tail region |Z| > 1",
+                  "caption": "The red band $-1.25 < Z \\le -1$ (area $\\approx 0.0530$) lies entirely inside the conditioning event $|Z| > 1$ (blue area $\\approx 0.3173$)."
+                }
+              ]
+            },
+            {
+              "label": "Apply the conditional probability formula",
+              "explanation": "From the formula booklet, $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. Since the event $\\{-1.25 < Z \\le -1\\}$ is a subset of $\\{|Z| > 1\\}$, divide by $\\mathrm{P}(|Z| > 1) = 0.317310\\ldots$ from part (g).",
+              "math": "\\mathrm{P}(X_1, X_2 > 0.5 \\mid \\text{two } x\\text{-intercepts}) = \\frac{0.053005\\ldots}{0.317310\\ldots} = 0.167046\\ldots \\approx 0.167",
+              "markTag": "(M1) A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to solve $X_1 > 0.5$ for $Z$ (e.g. rearranging to $-\\sqrt{Z^2 - 1} = Z + 0.5$ and squaring both sides).",
+            "(A1) Obtains $Z = -1.25$ from solving $X_1 = 0.5$.",
+            "(A1) States the correct inequality $-1.25 < Z \\le -1$ (or $-1.25 < Z < -1$; award A0 for $-1.25 < Z$ alone).",
+            "(M1) Attempts to calculate their $\\mathrm{P}(X_1, X_2 \\text{ both} > 0.5)$.",
+            "(A1) $\\mathrm{P}(-1.25 < Z \\le -1) = 0.053005\\ldots$.",
+            "(M1) Attempts to calculate conditional probability $\\frac{\\mathrm{P}(X_1, X_2 \\text{ both} > 0.5)}{\\mathrm{P}(\\text{two } x\\text{-intercepts})}$.",
+            "A1 $0.167$."
+          ],
+          "examinerNotes": "Always check the sign of the roots and the existence condition $|Z| > 1$! Writing $-1.25 < Z$ without the upper bound $Z < -1$ drops a mark because for $-1 < Z < 1$ the discriminant is negative and real $x$-intercepts do not exist."
+        }
+      ]
+    }
+  ]
+}

@@ -955,6 +955,82 @@
           "examinerNotes": "Do not multiply the three cases—Malik chooses 4 books total (all from one continent), so the cases are mutually exclusive and must be added."
         }
       ]
+    },
+    {
+      "id": "math-t1-1.10-q9",
+      "label": "Race Finishing Orders with Constraints",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "AAHL June 26 Mock Paper 2 (2224-7107), Q5",
+      "subtopics": [
+        "permutations",
+        "counting principles",
+        "block method",
+        "symmetry in arrangements"
+      ],
+      "context": "Eight runners compete in a race where there are no tied finishes. Andrea and Jack are two of the eight competitors in this race.\n\nFind the total number of possible ways in which the eight runners can finish if Jack finishes",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "in the position immediately after Andrea;",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Treat Andrea and Jack as a single ordered block",
+              "explanation": "Since Jack must finish immediately after Andrea, group them as one fixed pair $[\\text{A}, \\text{J}]$. Together with the other $6$ runners, there are $7$ objects to arrange.",
+              "math": "\\text{Number of objects} = 6 + 1 = 7 \\implies 7!",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $7!$",
+              "explanation": "The pair $[\\text{A}, \\text{J}]$ can only be ordered in $1$ way (Andrea before Jack).",
+              "math": "7! = 5040",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Recognise that Andrea and Jack form a single ordered unit, giving $7!$ arrangements.",
+            "**A1** $5040$."
+          ],
+          "examinerNotes": "Do not multiply by $2!$ here: the question specifies that Jack finishes immediately *after* Andrea, so their relative order inside the block is fixed."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "in any position after Andrea.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the total number of unconstrained finishes",
+              "explanation": "All $8$ distinct runners can finish in $8!$ different orders.",
+              "math": "\\text{Total arrangements} = 8! = 40\\,320",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Use symmetry between Andrea and Jack",
+              "explanation": "Since there are no ties, in every finish either Jack finishes after Andrea or Andrea finishes after Jack. By symmetry, exactly half of all finishes satisfy the condition.",
+              "math": "\\frac{8!}{2} = \\frac{40\\,320}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the final count",
+              "explanation": "Divide $40\\,320$ by $2$.",
+              "math": "= 20\\,160",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** Total number of finishes is $8! = 40\\,320$.",
+            "**(M1)** Valid method, e.g. divide by $2$ by symmetry, or sum over Andrea's position $\\sum_{k=1}^{7} (8 - k) \\cdot 6!$.",
+            "**A1** $20\\,160$."
+          ],
+          "examinerNotes": "Alternative check by choosing two positions for Andrea and Jack: $\\binom{8}{2} \\times 1 \\times 6! = 28 \\times 720 = 20\\,160$."
+        }
+      ]
     }
   ]
 }

@@ -737,6 +737,230 @@
           "examinerNotes": "This is very quick on a GDC! For $x < -1$, $f(x)$ lies far below $-9$ while $f(|x|) > -0.53$; for $-1 < x < 0$, $f(x)$ shoots up from $1$ to $+\\infty$ while $f(|x|)$ drops from $1$ to $-0.5$, so $f(|x|) < f(x)$ holds on $(-1, 0)$."
         }
       ]
+    },
+    {
+      "id": "math-t2-2.13-q4",
+      "label": "Rational Function Asymptotes and Sketch",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "AAHL June 26 Mock Paper 2 (2224-7107), Q7",
+      "subtopics": [
+        "rational functions",
+        "quotient rule",
+        "discriminant",
+        "vertical asymptotes",
+        "oblique asymptotes",
+        "polynomial division",
+        "graph sketching"
+      ],
+      "context": "A curve $C$ has equation $y = \\frac{2x^2 + 6x - 3}{x + k}$, $x \\in \\mathbb{R}$, $x \\neq -k$, where $k$ is a real positive constant.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2x^2 + 4kx + 6k + 3}{(x + k)^2}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the quotient rule",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{u}{v}\\right) = \\frac{v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}$. Let $u = 2x^2 + 6x - 3$ and $v = x + k$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(x + k)(4x + 6) - (2x^2 + 6x - 3)(1)}{(x + k)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Expand the numerator",
+              "explanation": "Expand both products carefully, keeping track of the minus sign on the second bracket.",
+              "math": "= \\frac{4x^2 + 6x + 4kx + 6k - 2x^2 - 6x + 3}{(x + k)^2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Collect like terms",
+              "explanation": "Cancel $+6x$ and $-6x$, and combine $4x^2 - 2x^2 = 2x^2$.",
+              "math": "= \\frac{2x^2 + 4kx + 6k + 3}{(x + k)^2}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** Attempt to apply the quotient rule.",
+            "**A1** Correct derivatives: $u' = 4x + 6$ and $v' = 1$, substituted correctly.",
+            "**A1** Correct expansion of numerator: $4x^2 + 6x + 4kx + 6k - 2x^2 - 6x + 3$.",
+            "**A1 (AG)** Simplifies to $\\frac{2x^2 + 4kx + 6k + 3}{(x + k)^2}$."
+          ],
+          "examinerNotes": "Because this is a \"Show that\" question, show every term of the expanded numerator before cancelling $+6x$ and $-6x$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the range of values of $k$ for which a local minimum or maximum point exists.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set the numerator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "A stationary point occurs where $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, i.e. where $2x^2 + 4kx + (6k + 3) = 0$.",
+              "math": "2x^2 + 4kx + (6k + 3) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Use the discriminant condition $\\Delta > 0$",
+              "explanation": "For a local maximum or minimum to exist (not a horizontal point of inflection), the quadratic must have two distinct real roots, so $\\Delta = b^2 - 4ac > 0$.",
+              "math": "(4k)^2 - 4(2)(6k + 3) > 0 \\implies 16k^2 - 48k - 24 > 0 \\implies 2k^2 - 6k - 3 > 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the roots of $2k^2 - 6k - 3 = 0$",
+              "explanation": "Use the quadratic formula.",
+              "math": "k = \\frac{6 \\pm \\sqrt{36 + 24}}{4} = \\frac{6 \\pm 2\\sqrt{15}}{4} = \\frac{3 \\pm \\sqrt{15}}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the constraint $k > 0$",
+              "explanation": "Since $\\frac{3 - \\sqrt{15}}{2} \\approx -0.436 < 0$ and the problem states $k$ is a real *positive* constant, only the upper interval satisfies $k > 0$.",
+              "math": "k > \\frac{3 + \\sqrt{15}}{2} \\quad (\\approx 3.44)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Set $2x^2 + 4kx + 6k + 3 = 0$.",
+            "**M1** Use $\\Delta > 0$: $16k^2 - 8(6k + 3) > 0$ (condone $\\ge$ initially).",
+            "**A1** Critical values $k = \\frac{3 \\pm \\sqrt{15}}{2}$ (or $-0.436$, $3.44$ to 3 s.f.).",
+            "**A1** $k > \\frac{3 + \\sqrt{15}}{2}$ (accept $k > 3.44$), rejecting the negative branch since $k > 0$."
+          ],
+          "examinerNotes": "Note that $\\Delta = 0$ would give a repeated root (a horizontal point of inflection), not a local minimum or maximum, so the inequality is strictly $>$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Write down",
+          "context": "Consider the curve $C$, when $k = 2$.",
+          "prompt": "Write down the equation of the vertical asymptote.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator to zero",
+              "explanation": "When $k = 2$, the denominator is $x + 2$.",
+              "math": "x + 2 = 0 \\implies x = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** $x = -2$."
+          ],
+          "examinerNotes": "Always write the full equation $x = -2$, not just $-2$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the equation of the oblique asymptote.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Perform polynomial long division on $\\frac{2x^2 + 6x - 3}{x + 2}$",
+              "explanation": "Divide the numerator $2x^2 + 6x - 3$ by $x + 2$.",
+              "math": "2x^2 + 6x - 3 = 2x(x + 2) + 2x - 3 = 2x(x + 2) + 2(x + 2) - 7",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Rewrite $y$ in quotient-remainder form",
+              "explanation": "Separate the linear quotient from the proper fraction remainder.",
+              "math": "y = 2x + 2 - \\frac{7}{x + 2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Take the limit as $x \\to \\pm\\infty$",
+              "explanation": "As $x \\to \\pm\\infty$, $\\frac{7}{x + 2} \\to 0$, so the curve approaches the line $y = 2x + 2$.",
+              "math": "\\text{Oblique asymptote: } y = 2x + 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**M1** Attempt polynomial division (or equate coefficients $2x^2 + 6x - 3 \\equiv (ax + b)(x + 2) + c$).",
+            "**A1** Quotient $2x + 2$.",
+            "**A1** Remainder $-7$, giving $y = 2x + 2 - \\frac{7}{x + 2}$.",
+            "**A1** Equation of oblique asymptote is $y = 2x + 2$."
+          ],
+          "examinerNotes": "Include \"$y =$\" in your final answer: an asymptote is a line equation, not just an expression."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} > 2$, for $x \\in \\mathbb{R}$, $x \\neq -2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate the quotient-remainder form",
+              "explanation": "Differentiating $y = 2x + 2 - \\frac{7}{x + 2}$ gives the result immediately (or substitute $k = 2$ into part (a)).",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2 + \\frac{7}{(x + 2)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Justify the strict inequality",
+              "explanation": "For all $x \\in \\mathbb{R}$ with $x \\neq -2$, the denominator $(x + 2)^2$ is strictly positive, so $\\frac{7}{(x + 2)^2} > 0$.",
+              "math": "(x + 2)^2 > 0 \\implies \\frac{7}{(x + 2)^2} > 0 \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2 + \\frac{7}{(x + 2)^2} > 2",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** Differentiate $y = 2x + 2 - \\frac{7}{x+2}$ (or substitute $k = 2$ into part (a) to get $\\frac{2x^2 + 8x + 15}{(x+2)^2}$ and rewrite as $2 + \\frac{7}{(x+2)^2}$).",
+            "**A1** $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2 + \\frac{7}{(x + 2)^2}$.",
+            "**R1** Since $(x + 2)^2 > 0$ for all $x \\neq -2$, $\\frac{7}{(x + 2)^2} > 0$.",
+            "**A1 (AG)** Therefore $\\frac{\\mathrm{d}y}{\\mathrm{d}x} > 2$ for all $x \\in \\mathbb{R}$, $x \\neq -2$."
+          ],
+          "examinerNotes": "Alternative from part (a): $\\frac{\\mathrm{d}y}{\\mathrm{d}x} - 2 = \\frac{2x^2 + 8x + 15 - 2(x^2 + 4x + 4)}{(x+2)^2} = \\frac{7}{(x+2)^2} > 0$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve $C$, showing clearly both asymptotes and the general behaviour of $C$ as it approaches each asymptote. [You are not required to find any axes intercepts.]",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -8,
+            "xMax": 5,
+            "xStep": 2,
+            "yMin": -16,
+            "yMax": 14,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Draw both dashed asymptotes",
+              "explanation": "Plot the vertical asymptote $x = -2$ and the oblique asymptote $y = 2x + 2$ (passing through $(0, 2)$ and $(-1, 0)$).",
+              "math": "\\text{VA: } x = -2, \\qquad \\text{OA: } y = 2x + 2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Determine which side of each asymptote the curve approaches",
+              "explanation": "Use $y = 2x + 2 - \\frac{7}{x + 2}$. For $x < -2$, $-\\frac{7}{x+2} > 0$, so $y > 2x + 2$ and $y \\to +\\infty$ as $x \\to -2^-$. For $x > -2$, $-\\frac{7}{x+2} < 0$, so $y < 2x + 2$ and $y \\to -\\infty$ as $x \\to -2^+$.",
+              "math": "x < -2 \\implies y \\to +\\infty \\text{ as } x \\to -2^-; \\qquad x > -2 \\implies y \\to -\\infty \\text{ as } x \\to -2^+",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch both strictly increasing branches",
+              "explanation": "Because $\\frac{\\mathrm{d}y}{\\mathrm{d}x} > 2$ everywhere, both branches are strictly increasing with no turning points, approaching both asymptotes smoothly.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-13-rational-functions/june26-p2-q7f-sol.svg",
+                  "alt": "Sketch of y = (2x^2 + 6x - 3)/(x + 2) with dashed vertical asymptote x = -2, dashed oblique asymptote y = 2x + 2, and two strictly increasing branches.",
+                  "caption": "Complete sketch of curve $C$ with asymptotes $x = -2$ and $y = 2x + 2$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "**A1** Vertical asymptote drawn and labelled $x = -2$.",
+            "**A1** Oblique asymptote drawn and labelled $y = 2x + 2$ (with positive gradient and positive $y$-intercept).",
+            "**A1** Left branch ($x < -2$) strictly increasing, above $y = 2x + 2$ and approaching $x = -2$ from above ($+\\infty$).",
+            "**A1** Right branch ($x > -2$) strictly increasing, below $y = 2x + 2$ and approaching $x = -2$ from below ($-\\infty$)."
+          ],
+          "examinerNotes": "Always check the sign of the remainder $-\\frac{7}{x+2}$ so your branches sit in the right sectors formed by the two asymptotes."
+        }
+      ]
     }
   ]
 }

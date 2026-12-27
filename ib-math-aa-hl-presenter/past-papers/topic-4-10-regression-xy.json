@@ -166,6 +166,156 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math-t4-4.10-q2",
+      "label": "Regression Lines & Correlation (Test A/B)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "Probability & Statistics Practice Unit Test (Q5)",
+      "subtopics": [
+        "Pearson correlation coefficient",
+        "linear regression",
+        "extrapolation",
+        "regression of x on y"
+      ],
+      "context": "A class is given two tests, Test A and Test B. Each test is scored out of a total of $100$ marks. The scores of the students are shown in the following table.\n\nLet $x$ be the score on Test A and $y$ be the score on Test B.\n\nThe teacher finds that the equation of the regression line of $y$ on $x$ for these scores is $y = 0.822x + 18.4$.",
+      "table": {
+        "headers": [
+          "Student",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "rows": [
+          [
+            "Test A ($x$)",
+            "$52$",
+            "$71$",
+            "$100$",
+            "$93$",
+            "$81$",
+            "$80$",
+            "$88$",
+            "$100$",
+            "$70$",
+            "$61$"
+          ],
+          [
+            "Test B ($y$)",
+            "$58$",
+            "$80$",
+            "$92$",
+            "$98$",
+            "$90$",
+            "$82$",
+            "$100$",
+            "$100$",
+            "$65$",
+            "$74$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of Pearson's product-moment correlation coefficient, $r$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Enter the bivariate data into GDC",
+              "explanation": "Enter the $10$ Test A scores in list $L_1$ ($x$) and the corresponding $10$ Test B scores in list $L_2$ ($y$), then run linear regression ($\\text{LinReg}(ax+b)$).",
+              "math": "n = 10, \\quad \\sum x = 796, \\quad \\sum y = 839",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Read off the correlation coefficient",
+              "explanation": "From the GDC output, state $r$ to $3$ significant figures.",
+              "math": "r = 0.901017\\ldots \\approx 0.901",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Attempting linear regression using the paired data from the table",
+            "[A1] $r = 0.901$ (accept $0.901017\\ldots$)"
+          ],
+          "examinerNotes": "Double-check all $10$ pairs after typing them into your GDC; a single typo will change both $r$ and the regression equations. You can verify your input by checking that the calculator returns $y = 0.822x + 18.4$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Give a reason",
+          "context": "Giovanni was absent for Test A and Paulo was absent for Test B. The teacher uses the regression line of $y$ on $x$ to estimate the missing scores.\n\nPaulo scored $10$ on Test A. The teacher estimated his score on Test B to be $27$ to the nearest integer using the following calculation:\n$$y = 0.822(10) + 18.4 \\approx 27$$",
+          "prompt": "Give a reason why this method is not appropriate for Paulo.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare Paulo's score to the data range",
+              "explanation": "The observed Test A scores range from $52$ to $100$. Paulo's score of $10$ lies well outside this interval, so substituting $x = 10$ into the regression line is extrapolation.",
+              "math": "x = 10 \\notin [52,\\, 100]",
+              "markTag": "(R1)"
+            }
+          ],
+          "markscheme": [
+            "[R1] It involves extrapolation since $10$ is outside (well below) the range of the Test A data ($52 \\le x \\le 100$)"
+          ],
+          "examinerNotes": "For full credit, explicitly mention extrapolation (or that $10$ is outside the range of the observed $x$-values $[52, 100]$)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Give a reason",
+          "context": "Giovanni scored $90$ on Test B. The teacher estimated his score on Test A to be $87$ to the nearest integer using the following calculation:\n$$90 = 0.822x + 18.4, \\text{ so } x = \\frac{90 - 18.4}{0.822} \\approx 87$$",
+          "prompt": "Give a reason why this method is not appropriate for Giovanni.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify the wrong regression line",
+              "explanation": "The equation $y = 0.822x + 18.4$ is the regression line of $y$ on $x$, which minimizes vertical residuals in $y$ and should only be used to predict $y$ from $x$. To predict $x$ (Test A) from a known value of $y$ (Test B), the regression line of $x$ on $y$ must be used.",
+              "markTag": "(R1)"
+            }
+          ],
+          "markscheme": [
+            "[R1] The regression line of $y$ on $x$ should not be rearranged/used to estimate $x$ given $y$; the regression line of $x$ on $y$ should be used instead"
+          ],
+          "examinerNotes": "The regression line of $y$ on $x$ and the regression line of $x$ on $y$ are only identical when $|r| = 1$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Use an appropriate method to show that the estimated Test A score for Giovanni is $86$ to the nearest integer.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the regression line of x on y",
+              "explanation": "Swap the lists on your GDC (put Test B scores $y$ as the explanatory variable and Test A scores $x$ as the response variable) and perform linear regression to find the regression line of $x$ on $y$.",
+              "math": "x = 0.987124y - 3.219706 \\quad (\\text{or } x = 0.987y - 3.22)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute y = 90 and round",
+              "explanation": "Substitute Giovanni's Test B score $y = 90$ into the regression line of $x$ on $y$ and round to the nearest integer.",
+              "math": "x = 0.987124(90) - 3.219706 = 85.621\\ldots \\approx 86",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Attempting to find the regression line of $x$ on $y$ (swapping $x$ and $y$ variables)",
+            "[A1] Correct regression line $x = 0.987y - 3.22$ (accept $x = 0.987124\\ldots y - 3.219706\\ldots$)",
+            "[A1] Substituting $y = 90$ to obtain $85.621\\ldots$, which rounds to $86$"
+          ],
+          "examinerNotes": "Keep full calculator precision when substituting $y = 90$ before rounding to the nearest integer. Showing $85.621\\ldots$ explicitly is essential in a 'Show that' question."
+        }
+      ]
     }
   ]
 }

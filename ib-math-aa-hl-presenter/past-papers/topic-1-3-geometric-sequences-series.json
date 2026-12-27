@@ -1048,6 +1048,65 @@
           "examinerNotes": "Note: May 2026 scan has no official markscheme. The final mark requires writing the answer in the requested scientific notation form $5 \\times 10^3$, not $5000$."
         }
       ]
+    },
+    {
+      "id": "math-t1-1.3-q8",
+      "label": "Smallest n for Geometric Series Sum",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "November 2022 Paper 2 (8822-7102), Q3",
+      "subtopics": [
+        "geometric sequences",
+        "common ratio",
+        "geometric series sum",
+        "logarithmic inequalities"
+      ],
+      "context": "A geometric sequence has a first term of $50$ and a fourth term of $86.4$.\n\nThe sum of the first $n$ terms of the sequence is $S_n$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the smallest value of $n$ such that $S_n > 33\\,500$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the common ratio $r$",
+              "explanation": "From the Formula Booklet, $u_n = u_1 r^{n-1}$. Using $u_1 = 50$ and $u_4 = 86.4$:",
+              "math": "50r^3 = 86.4 \\implies r^3 = \\frac{86.4}{50} = 1.728 \\implies r = 1.2",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Set up the inequality for $S_n$",
+              "explanation": "From the Formula Booklet, $S_n = \\frac{u_1(r^n - 1)}{r - 1}$ (for $r \\neq 1$). Substitute $u_1 = 50$ and $r = 1.2$.",
+              "math": "\\frac{50(1.2^n - 1)}{1.2 - 1} > 33\\,500",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $n$ using logarithms (or GDC)",
+              "explanation": "Simplify the left-hand side to $250(1.2^n - 1) > 33\\,500$, divide by $250$, and take logarithms.",
+              "math": "1.2^n > 135 \\implies n > \\frac{\\ln 135}{\\ln 1.2} \\approx 26.90",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round up to the smallest integer",
+              "explanation": "Check with GDC: $S_{26} \\approx 28\\,368.86 < 33\\,500$ and $S_{27} \\approx 34\\,092.64 > 33\\,500$.",
+              "math": "n = 27",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Set up $50r^3 = 86.4$.",
+            "**A1** $r = 1.2$.",
+            "**(M1)** Set up $\\frac{50(1.2^n - 1)}{1.2 - 1} > 33\\,500$ (or equation $= 33\\,500$).",
+            "**(A1)** $n > 26.9045\\dots$ (or GDC table showing $S_{26} \\approx 28\\,369$ and $S_{27} \\approx 34\\,093$).",
+            "**A1** $n = 27$."
+          ],
+          "examinerNotes": "Because $n$ must be a positive integer and $n > 26.90$, always round *up* to $n = 27$."
+        }
+      ]
     }
   ]
 }

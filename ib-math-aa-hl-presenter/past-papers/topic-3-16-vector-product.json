@@ -1531,6 +1531,1106 @@
           "examinerNotes": "Always verify all three points satisfy your plane equation: $\\text{P}(-3, 6, 4)$ gives $-9 + 90 + 76 = 157$ and $\\text{P}'(-9, 11, 1)$ gives $-27 + 165 + 19 = 157$."
         }
       ]
+    },
+    {
+      "id": "math-t3-3.16-q9",
+      "label": "Vector Product, Plane Area and Triangle Inequality",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "IB Math AA HL — Vectors Practice (Q11)",
+      "subtopics": [
+        "scalar product",
+        "vector product",
+        "equations of planes",
+        "area of triangle",
+        "triangle inequality proof"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the vectors $\\mathbf{a} = 6\\mathbf{i} + 3\\mathbf{j} + 2\\mathbf{k}$ and $\\mathbf{b} = -3\\mathbf{j} + 4\\mathbf{k}$.",
+          "prompt": "Find the cosine of the angle between vectors $\\mathbf{a}$ and $\\mathbf{b}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute dot product and magnitudes",
+              "explanation": "Write $\\mathbf{a} = \\begin{pmatrix} 6 \\\\ 3 \\\\ 2 \\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix} 0 \\\\ -3 \\\\ 4 \\end{pmatrix}$.",
+              "math": "\\mathbf{a}\\cdot\\mathbf{b} = 0 - 9 + 8 = -1, \\quad |\\mathbf{a}| = \\sqrt{36+9+4} = 7, \\quad |\\mathbf{b}| = \\sqrt{9+16} = 5",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Apply cosine formula",
+              "explanation": "Use $\\cos\\theta = \\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|\\,|\\mathbf{b}|}$.",
+              "math": "\\cos\\theta = -\\frac{1}{35}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Attempting $\\cos\\theta = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}$.",
+            "[A1] $\\mathbf{a}\\cdot\\mathbf{b} = -1$, $|\\mathbf{a}| = 7$, $|\\mathbf{b}| = 5$.",
+            "[A1] $\\cos\\theta = -\\frac{1}{35}$."
+          ],
+          "examinerNotes": "Read carefully: the question asks for $\\cos\\theta$, not $\\theta$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathbf{a} \\times \\mathbf{b}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the determinant",
+              "explanation": "Compute the cross product component by component.",
+              "math": "\\mathbf{a} \\times \\mathbf{b} = \\begin{pmatrix} 6 \\\\ 3 \\\\ 2 \\end{pmatrix} \\times \\begin{pmatrix} 0 \\\\ -3 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 12 - (-6) \\\\ 0 - 24 \\\\ -18 - 0 \\end{pmatrix} = \\begin{pmatrix} 18 \\\\ -24 \\\\ -18 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Valid cross-product setup.",
+            "[A1] $18\\mathbf{i} - 24\\mathbf{j} - 18\\mathbf{k}$ or $\\begin{pmatrix} 18 \\\\ -24 \\\\ -18 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Do not simplify the vector in part (a)(ii), as $\\mathbf{a}\\times\\mathbf{b}$ has a unique magnitude and direction."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the Cartesian equation of the plane $\\Pi$ containing the vectors $\\mathbf{a}$ and $\\mathbf{b}$ and passing through the point $(1, 1, -1)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use a simplified normal",
+              "explanation": "Divide $\\mathbf{a} \\times \\mathbf{b}$ by $6$ to obtain the normal $\\mathbf{n} = \\begin{pmatrix} 3 \\\\ -4 \\\\ -3 \\end{pmatrix}$.",
+              "math": "3x - 4y - 3z = d",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Substitute (1, 1, -1)",
+              "explanation": "Find the constant $d$.",
+              "math": "3(1) - 4(1) - 3(-1) = 3 - 4 + 3 = 2 \\implies 3x - 4y - 3z = 2",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $\\mathbf{a}\\times\\mathbf{b}$ (or $\\begin{pmatrix} 3 \\\\ -4 \\\\ -3 \\end{pmatrix}$) as normal.",
+            "[M1] Substituting $(1, 1, -1)$.",
+            "[A1] $3x - 4y - 3z = 2$ (or $18x - 24y - 18z = 12$)."
+          ],
+          "examinerNotes": "Scaling the normal vector is valid for a plane equation (and makes arithmetic simpler)."
+        },
+        {
+          "part": "(a)(iv)",
+          "commandTerm": "Find",
+          "prompt": "The plane $\\Pi$ intersects the $x$-$y$ plane in the line $l$. Find the area of the finite triangular region enclosed by $l$, the $x$-axis and the $y$-axis.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the equation of line l",
+              "explanation": "The $x$-$y$ plane has equation $z = 0$. Substitute $z = 0$ into $\\Pi$.",
+              "math": "3x - 4y = 2",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Find the intercepts and area",
+              "explanation": "The $x$-intercept is $\\left(\\frac{2}{3}, 0\\right)$ and the $y$-intercept is $\\left(0, -\\frac{1}{2}\\right)$.",
+              "math": "\\text{Area} = \\frac{1}{2} \\times \\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{6}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Setting $z = 0$ to obtain $3x - 4y = 2$.",
+            "[M1] Finding intercepts $\\frac{2}{3}$ and $-\\frac{1}{2}$ and using $\\frac{1}{2}\\times b\\times h$ with positive lengths.",
+            "[A1] $\\text{Area} = \\frac{1}{6}$."
+          ],
+          "examinerNotes": "Always take absolute values of axis intercepts when calculating area."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "Given two vectors $\\mathbf{p}$ and $\\mathbf{q}$:",
+          "prompt": "Show that $\\mathbf{p} \\cdot \\mathbf{p} = |\\mathbf{p}|^2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the geometric dot product formula",
+              "explanation": "The angle between $\\mathbf{p}$ and itself is $0$, and $\\cos 0 = 1$.",
+              "math": "\\mathbf{p} \\cdot \\mathbf{p} = |\\mathbf{p}|\\,|\\mathbf{p}|\\cos 0 = |\\mathbf{p}|^2",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $\\mathbf{p}\\cdot\\mathbf{p} = |\\mathbf{p}||\\mathbf{p}|\\cos 0$ (or component expansion $p_1^2 + p_2^2 + p_3^2$).",
+            "[A1] Correctly concluding $\\mathbf{p}\\cdot\\mathbf{p} = |\\mathbf{p}|^2$."
+          ],
+          "examinerNotes": "Both the geometric definition and component expansion are fully accepted."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, or otherwise, show that $|\\mathbf{p} + \\mathbf{q}|^2 = |\\mathbf{p}|^2 + 2\\mathbf{p} \\cdot \\mathbf{q} + |\\mathbf{q}|^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply (b)(i) to p + q",
+              "explanation": "Write $|\\mathbf{p} + \\mathbf{q}|^2$ as a dot product with itself and expand.",
+              "math": "|\\mathbf{p} + \\mathbf{q}|^2 = (\\mathbf{p} + \\mathbf{q})\\cdot(\\mathbf{p} + \\mathbf{q}) = \\mathbf{p}\\cdot\\mathbf{p} + \\mathbf{p}\\cdot\\mathbf{q} + \\mathbf{q}\\cdot\\mathbf{p} + \\mathbf{q}\\cdot\\mathbf{q}",
+              "markTag": "[M1][M1]"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Apply (b)(i) and commutativity $\\mathbf{q}\\cdot\\mathbf{p} = \\mathbf{p}\\cdot\\mathbf{q}$.",
+              "math": "|\\mathbf{p} + \\mathbf{q}|^2 = |\\mathbf{p}|^2 + 2\\mathbf{p}\\cdot\\mathbf{q} + |\\mathbf{q}|^2",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Writing $|\\mathbf{p}+\\mathbf{q}|^2 = (\\mathbf{p}+\\mathbf{q})\\cdot(\\mathbf{p}+\\mathbf{q})$.",
+            "[M1] Expanding using distributivity.",
+            "[A1] Using $\\mathbf{p}\\cdot\\mathbf{p}=|\\mathbf{p}|^2$ and $\\mathbf{p}\\cdot\\mathbf{q}=\\mathbf{q}\\cdot\\mathbf{p}$ to reach the given identity."
+          ],
+          "examinerNotes": "Never skip showing why $\\mathbf{p}\\cdot\\mathbf{q} + \\mathbf{q}\\cdot\\mathbf{p} = 2\\mathbf{p}\\cdot\\mathbf{q}$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Deduce",
+          "prompt": "Deduce that $|\\mathbf{p} + \\mathbf{q}| \\le |\\mathbf{p}| + |\\mathbf{q}|$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Bound p · q above",
+              "explanation": "Since $\\cos\\theta \\le 1$, we have $\\mathbf{p}\\cdot\\mathbf{q} = |\\mathbf{p}|\\,|\\mathbf{q}|\\cos\\theta \\le |\\mathbf{p}|\\,|\\mathbf{q}|$.",
+              "math": "|\\mathbf{p} + \\mathbf{q}|^2 = |\\mathbf{p}|^2 + 2\\mathbf{p}\\cdot\\mathbf{q} + |\\mathbf{q}|^2 \\le |\\mathbf{p}|^2 + 2|\\mathbf{p}|\\,|\\mathbf{q}| + |\\mathbf{q}|^2",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Factor and take square roots",
+              "explanation": "The right-hand side is $(|\\mathbf{p}| + |\\mathbf{q}|)^2$. Because magnitudes are non-negative, take the positive square root of both sides.",
+              "math": "|\\mathbf{p} + \\mathbf{q}|^2 \\le (|\\mathbf{p}| + |\\mathbf{q}|)^2 \\implies |\\mathbf{p} + \\mathbf{q}| \\le |\\mathbf{p}| + |\\mathbf{q}|",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $\\cos\\theta \\le 1$ so $\\mathbf{p}\\cdot\\mathbf{q} \\le |\\mathbf{p}||\\mathbf{q}|$.",
+            "[A1] Writing $|\\mathbf{p}+\\mathbf{q}|^2 \\le (|\\mathbf{p}|+|\\mathbf{q}|)^2$.",
+            "[A1] Taking positive square roots (noting magnitudes $\\ge 0$) to conclude $|\\mathbf{p}+\\mathbf{q}| \\le |\\mathbf{p}|+|\\mathbf{q}|$."
+          ],
+          "examinerNotes": "Mentioning non-negativity when taking square roots secures full proof marks."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q10",
+      "label": "Area of a Triangle via Cross Product",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "IB Math AA HL — Vectors Practice (Q18)",
+      "subtopics": [
+        "vector product",
+        "area of triangle",
+        "magnitude of a vector"
+      ],
+      "context": "A triangle has vertices $\\text{A}(1, -1, 1)$, $\\text{B}(1, 1, 0)$ and $\\text{C}(-1, 1, -1)$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Show that",
+          "prompt": "Show that the area of the triangle is $\\sqrt{6}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find two side vectors from A",
+              "explanation": "Compute $\\overrightarrow{\\text{AB}}$ and $\\overrightarrow{\\text{AC}}$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 0 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\qquad \\overrightarrow{\\text{AC}} = \\begin{pmatrix} -2 \\\\ 2 \\\\ -2 \\end{pmatrix}",
+              "markTag": "[A1][A1]"
+            },
+            {
+              "label": "Compute the cross product",
+              "explanation": "Evaluate $\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}}$.",
+              "math": "\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}} = \\begin{pmatrix} -4 - (-2) \\\\ 2 - 0 \\\\ 0 - (-4) \\end{pmatrix} = \\begin{pmatrix} -2 \\\\ 2 \\\\ 4 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Calculate the triangle area",
+              "explanation": "Use $\\text{Area} = \\frac{1}{2}|\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}}|$.",
+              "math": "\\text{Area} = \\frac{1}{2}\\sqrt{(-2)^2 + 2^2 + 4^2} = \\frac{1}{2}\\sqrt{24} = \\frac{2\\sqrt{6}}{2} = \\sqrt{6}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\overrightarrow{\\text{AB}} = (0, 2, -1)$.",
+            "[A1] $\\overrightarrow{\\text{AC}} = (-2, 2, -2)$.",
+            "[M1] Attempt to compute $\\overrightarrow{\\text{AB}}\\times\\overrightarrow{\\text{AC}}$.",
+            "[A1] $(-2, 2, 4)$.",
+            "[M1] Applying $\\frac{1}{2}|\\overrightarrow{\\text{AB}}\\times\\overrightarrow{\\text{AC}}|$.",
+            "[A1] Obtaining $\\frac{1}{2}\\sqrt{24} = \\sqrt{6}$."
+          ],
+          "examinerNotes": "Show the intermediate step $\\frac{1}{2}\\sqrt{24} = \\frac{2\\sqrt{6}}{2}$ clearly in a 'Show that' question."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q11",
+      "label": "Triangle Area, Distance and Normal Projection",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "Vectors 2nd part (P1), Q26",
+      "subtopics": [
+        "cross product",
+        "area of a triangle",
+        "shortest distance point to line",
+        "Cartesian equation of a plane",
+        "distance origin to plane"
+      ],
+      "context": "The points $A$, $B$, $C$ have position vectors $\\mathbf{i} + \\mathbf{j} + 2\\mathbf{k}$, $\\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k}$ and $3\\mathbf{i} + \\mathbf{k}$ respectively, and lie in the plane $\\pi$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the triangle $ABC$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find two side vectors from $A$",
+              "explanation": "Compute $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix}, \\qquad \\overrightarrow{AC} = \\begin{pmatrix} 2 \\\\ -1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Compute the cross product $\\overrightarrow{AB} \\times \\overrightarrow{AC}$",
+              "explanation": "Use the determinant formula for the vector product.",
+              "math": "\\overrightarrow{AB} \\times \\overrightarrow{AC} = \\begin{pmatrix} -1 + 1 \\\\ 2 - 0 \\\\ 0 - 2 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 2 \\\\ -2 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Calculate the triangle area",
+              "explanation": "From the IB Formula Booklet, $\\text{Area} = \\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}|$.",
+              "math": "\\text{Area} = \\frac{1}{2}\\sqrt{0^2 + 2^2 + (-2)^2} = \\frac{1}{2}\\sqrt{8} = \\sqrt{2}",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Finding $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ [M1]",
+            "Correct vectors $\\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix}$ and $\\begin{pmatrix} 2 \\\\ -1 \\\\ -1 \\end{pmatrix}$ [A1]",
+            "Attempting cross product $\\overrightarrow{AB} \\times \\overrightarrow{AC}$ [M1]",
+            "Correct cross product $\\begin{pmatrix} 0 \\\\ 2 \\\\ -2 \\end{pmatrix}$ [A1]",
+            "Applying $\\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}|$ [M1]",
+            "$\\sqrt{2}$ [A1]"
+          ],
+          "examinerNotes": "Never forget the factor of $\\frac{1}{2}$ when finding the area of a triangle (as opposed to a parallelogram)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the shortest distance from $C$ to the line $AB$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the triangle area formula",
+              "explanation": "The shortest distance $h$ from $C$ to line $AB$ is the altitude with base $|\\overrightarrow{AB}|$.",
+              "math": "\\text{Area} = \\frac{1}{2}|\\overrightarrow{AB}|\\,h \\implies \\sqrt{2} = \\frac{1}{2}\\sqrt{2}\\,h",
+              "markTag": "(M1)(M1)(A1)"
+            },
+            {
+              "label": "Solve for $h$",
+              "explanation": "Cancel $\\sqrt{2}$ from both sides.",
+              "math": "h = 2",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Recognizing $h = \\frac{2 \\times \\text{Area}}{|\\overrightarrow{AB}|}$ (or using $\\frac{|\\overrightarrow{AB}\\times\\overrightarrow{AC}|}{|\\overrightarrow{AB}|}$) [M1]",
+            "Computing $|\\overrightarrow{AB}| = \\sqrt{0^2 + 1^2 + 1^2} = \\sqrt{2}$ [A1]",
+            "Setting up $\\sqrt{2} = \\frac{1}{2}\\sqrt{2}\\,h$ [M1]",
+            "$h = 2$ [A1]"
+          ],
+          "examinerNotes": "Using the area from part (i) is much faster than projecting $\\overrightarrow{AC}$ onto $\\overrightarrow{AB}$."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane $\\pi$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use a simplified normal vector",
+              "explanation": "From (a)(i), $\\overrightarrow{AB} \\times \\overrightarrow{AC} = \\begin{pmatrix} 0 \\\\ 2 \\\\ -2 \\end{pmatrix}$, so we can take $\\mathbf{n} = \\begin{pmatrix} 0 \\\\ 1 \\\\ -1 \\end{pmatrix}$.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 0 \\\\ 1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute point $A(1, 1, 2)$",
+              "explanation": "Compute $\\mathbf{a} \\cdot \\mathbf{n}$.",
+              "math": "0(1) + 1(1) - 1(2) = -1 \\implies y - z = -1 \\quad (\\text{or } z - y = 1)",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Using normal parallel to $\\begin{pmatrix} 0 \\\\ 2 \\\\ -2 \\end{pmatrix}$ [M1]",
+            "Correct normal $\\begin{pmatrix} 0 \\\\ 1 \\\\ -1 \\end{pmatrix}$ [A1]",
+            "Substituting a point on $\\pi$ [M1]",
+            "$y - z = -1$ (or $z - y = 1$) [A1]"
+          ],
+          "examinerNotes": "Verify $B(1,2,3)$ and $C(3,0,1)$: $2-3=-1$ and $0-1=-1$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "The line $L$ passes through the origin and is normal to the plane $\\pi$; it intersects $\\pi$ at the point $D$.",
+          "prompt": "Find the coordinates of the point $D$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the equation of the normal line $L$",
+              "explanation": "$L$ passes through $(0,0,0)$ with direction $\\mathbf{n} = \\begin{pmatrix} 0 \\\\ 1 \\\\ -1 \\end{pmatrix}$.",
+              "math": "L: \\mathbf{r} = \\lambda \\begin{pmatrix} 0 \\\\ 1 \\\\ -1 \\end{pmatrix} \\implies (x, y, z) = (0, \\lambda, -\\lambda)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Intersect $L$ with the plane $y - z = -1$",
+              "explanation": "Substitute into the Cartesian equation of $\\pi$.",
+              "math": "\\lambda - (-\\lambda) = -1 \\implies 2\\lambda = -1 \\implies \\lambda = -\\frac{1}{2}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the coordinates of $D$",
+              "explanation": "Substitute $\\lambda = -\\frac{1}{2}$ into $L$.",
+              "math": "D\\left(0, -\\frac{1}{2}, \\frac{1}{2}\\right)",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Equation of normal line $L$: $(x, y, z) = (0, \\lambda, -\\lambda)$ [M1]",
+            "Substituting into $y - z = -1$ [M1]",
+            "$\\lambda = -\\frac{1}{2}$ [A1]",
+            "$D\\left(0, -\\frac{1}{2}, \\frac{1}{2}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Note that $L$ is completely contained in the $yz$-plane ($x = 0$)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance of $\\pi$ from the origin.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $|\\overrightarrow{OD}|$",
+              "explanation": "Since $D$ is the foot of the perpendicular from $O$ to $\\pi$, the required distance is $|\\overrightarrow{OD}|$.",
+              "math": "|\\overrightarrow{OD}| = \\sqrt{0^2 + \\left(-\\frac{1}{2}\\right)^2 + \\left(\\frac{1}{2}\\right)^2} = \\sqrt{\\frac{1}{2}} = \\frac{\\sqrt{2}}{2}",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Using $|\\overrightarrow{OD}|$ (or point-to-plane distance formula $\\frac{|d|}{|\\mathbf{n}|}$) [M1]",
+            "$\\frac{1}{\\sqrt{2}}$ or $\\frac{\\sqrt{2}}{2}$ [A1]"
+          ],
+          "examinerNotes": "Both $\\frac{1}{\\sqrt{2}}$ and $\\frac{\\sqrt{2}}{2}$ are accepted on Paper 1."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q12",
+      "label": "Lagrange's Vector Product Identity Proof",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "Vectors 2nd part (P1), Q27",
+      "subtopics": [
+        "vector product",
+        "scalar product",
+        "vector identity",
+        "Pythagorean identity"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Show that",
+          "prompt": "Given any two non-zero vectors $\\mathbf{a}$ and $\\mathbf{b}$, show that $|\\mathbf{a} \\times \\mathbf{b}|^2 = |\\mathbf{a}|^2 |\\mathbf{b}|^2 - (\\mathbf{a} \\cdot \\mathbf{b})^2$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Recall the geometric definitions",
+              "explanation": "Let $\\theta$ be the angle between $\\mathbf{a}$ and $\\mathbf{b}$. From the IB Formula Booklet:",
+              "math": "|\\mathbf{a} \\times \\mathbf{b}| = |\\mathbf{a}|\\,|\\mathbf{b}|\\sin\\theta, \\qquad \\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}|\\,|\\mathbf{b}|\\cos\\theta",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Start from the right-hand side and factor",
+              "explanation": "Substitute the formula for $\\mathbf{a} \\cdot \\mathbf{b}$ into the RHS and factor out $|\\mathbf{a}|^2|\\mathbf{b}|^2$.",
+              "math": "|\\mathbf{a}|^2|\\mathbf{b}|^2 - (\\mathbf{a} \\cdot \\mathbf{b})^2 = |\\mathbf{a}|^2|\\mathbf{b}|^2 - |\\mathbf{a}|^2|\\mathbf{b}|^2\\cos^2\\theta = |\\mathbf{a}|^2|\\mathbf{b}|^2(1 - \\cos^2\\theta)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Apply the Pythagorean identity",
+              "explanation": "Use $1 - \\cos^2\\theta = \\sin^2\\theta$ to recover the LHS.",
+              "math": "= |\\mathbf{a}|^2|\\mathbf{b}|^2\\sin^2\\theta = (|\\mathbf{a}|\\,|\\mathbf{b}|\\sin\\theta)^2 = |\\mathbf{a} \\times \\mathbf{b}|^2",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Using $|\\mathbf{a} \\times \\mathbf{b}| = |\\mathbf{a}||\\mathbf{b}|\\sin\\theta$ [M1]",
+            "Using $\\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta$ [M1]",
+            "Squaring $\\mathbf{a}\\cdot\\mathbf{b}$ and factoring out $|\\mathbf{a}|^2|\\mathbf{b}|^2$ [M1]",
+            "Obtaining $|\\mathbf{a}|^2|\\mathbf{b}|^2(1 - \\cos^2\\theta)$ [A1]",
+            "Applying $1 - \\cos^2\\theta = \\sin^2\\theta$ [M1]",
+            "Correctly concluding $|\\mathbf{a} \\times \\mathbf{b}|^2 = |\\mathbf{a}|^2|\\mathbf{b}|^2 - (\\mathbf{a}\\cdot\\mathbf{b})^2$ [A1]"
+          ],
+          "examinerNotes": "This famous result (Lagrange's identity) gives a fast way to find the area of a triangle when only dot products and lengths are known."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q13",
+      "label": "Cross Product and Triangle OAB Area",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "Vectors Questionbank (Q7)",
+      "subtopics": [
+        "vector product",
+        "cross product",
+        "area of triangle"
+      ],
+      "context": "The points $A$ and $B$ have position vectors $\\overrightarrow{OA} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 12 \\end{pmatrix}$ and $\\overrightarrow{OB} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 2 \\end{pmatrix}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\overrightarrow{OA} \\times \\overrightarrow{OB}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the cross product determinant",
+              "explanation": "Use the formula booklet determinant expansion for $\\mathbf{a} \\times \\mathbf{b}$.",
+              "math": "\\overrightarrow{OA} \\times \\overrightarrow{OB} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2 & 4 & 12 \\\\ 0 & 1 & 2 \\end{vmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Evaluate each component",
+              "explanation": "Compute the three $2 \\times 2$ minors with alternating signs $+, -, +$.",
+              "math": "(4\\cdot 2 - 12\\cdot 1)\\mathbf{i} - (2\\cdot 2 - 12\\cdot 0)\\mathbf{j} + (2\\cdot 1 - 4\\cdot 0)\\mathbf{k} = \\begin{pmatrix} -4 \\\\ -4 \\\\ 2 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Valid cross product method / determinant setup [M1]",
+            "$\\overrightarrow{OA} \\times \\overrightarrow{OB} = \\begin{pmatrix} -4 \\\\ -4 \\\\ 2 \\end{pmatrix}$ (or $-4\\mathbf{i} - 4\\mathbf{j} + 2\\mathbf{k}$) [A1]"
+          ],
+          "examinerNotes": "Quick check: $(-4,-4,2) \\cdot (2,4,12) = -8-16+24 = 0$ and $(-4,-4,2) \\cdot (0,1,2) = -4+4 = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the area of the triangle $OAB$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the area formula",
+              "explanation": "Use $\\text{Area} = \\frac{1}{2}|\\overrightarrow{OA} \\times \\overrightarrow{OB}|$.",
+              "math": "\\text{Area} = \\frac{1}{2}\\sqrt{(-4)^2 + (-4)^2 + 2^2} = \\frac{1}{2}\\sqrt{16 + 16 + 4} = \\frac{1}{2}\\sqrt{36}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Evaluate $\\frac{1}{2} \\times 6$.",
+              "math": "\\text{Area} = 3",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{2}|\\overrightarrow{OA} \\times \\overrightarrow{OB}| = \\frac{1}{2}\\sqrt{(-4)^2 + (-4)^2 + 2^2}$ [M1]",
+            "$\\text{Area} = 3$ [A1]"
+          ],
+          "examinerNotes": "Remember the factor of $\\frac{1}{2}$ for a triangle (as opposed to a parallelogram)."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q14",
+      "label": "Cross Product and Triangle OPR Area",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "Vectors Questionbank (Q8)",
+      "subtopics": [
+        "vector product",
+        "cross product",
+        "area of triangle"
+      ],
+      "context": "The points $P$ and $R$ have position vectors $\\overrightarrow{OP} = \\begin{pmatrix} 2 \\\\ 0 \\\\ -1 \\end{pmatrix}$ and $\\overrightarrow{OR} = \\begin{pmatrix} -2 \\\\ 2 \\\\ 1 \\end{pmatrix}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\overrightarrow{OP} \\times \\overrightarrow{OR}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the cross product determinant",
+              "explanation": "Write the $3 \\times 3$ determinant with $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$ in the first row.",
+              "math": "\\overrightarrow{OP} \\times \\overrightarrow{OR} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2 & 0 & -1 \\\\ -2 & 2 & 1 \\end{vmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Expand along the first row",
+              "explanation": "Evaluate each $2 \\times 2$ minor carefully.",
+              "math": "(0\\cdot 1 - (-1)(2))\\mathbf{i} - (2\\cdot 1 - (-1)(-2))\\mathbf{j} + (2\\cdot 2 - 0(-2))\\mathbf{k}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Combine terms into a column vector.",
+              "math": "\\overrightarrow{OP} \\times \\overrightarrow{OR} = \\begin{pmatrix} 2 \\\\ 0 \\\\ 4 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Correct determinant setup for cross product [M1]",
+            "Correct minor calculations [M1]",
+            "$\\overrightarrow{OP} \\times \\overrightarrow{OR} = \\begin{pmatrix} 2 \\\\ 0 \\\\ 4 \\end{pmatrix}$ (or $2\\mathbf{i} + 4\\mathbf{k}$) [A1]"
+          ],
+          "examinerNotes": "Always check orthogonality: $(2,0,4)\\cdot(2,0,-1) = 4 - 4 = 0$ and $(2,0,4)\\cdot(-2,2,1) = -4 + 4 = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the area of the triangle $OPR$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the triangle area formula",
+              "explanation": "Use $\\text{Area} = \\frac{1}{2}|\\overrightarrow{OP} \\times \\overrightarrow{OR}|$.",
+              "math": "\\text{Area} = \\frac{1}{2}\\sqrt{2^2 + 0^2 + 4^2} = \\frac{1}{2}\\sqrt{20}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Simplify the surd",
+              "explanation": "Since $\\sqrt{20} = 2\\sqrt{5}$, the factor of $2$ cancels.",
+              "math": "\\text{Area} = \\sqrt{5} \\quad (\\approx 2.24)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{2}\\sqrt{2^2 + 0^2 + 4^2} = \\frac{1}{2}\\sqrt{20}$ [M1]",
+            "$\\text{Area} = \\sqrt{5}$ (accept $\\frac{\\sqrt{20}}{2}$ or $\\approx 2.24$) [A1]"
+          ],
+          "examinerNotes": "Simplified exact form $\\sqrt{5}$ is preferred on Paper 1."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q15",
+      "label": "Parallelogram Area and Interior Angle",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "Vectors Questionbank (Q9)",
+      "subtopics": [
+        "vector product",
+        "area of parallelogram",
+        "scalar product",
+        "angle type"
+      ],
+      "context": "$ABCD$ is a parallelogram where $\\overrightarrow{AB} = -2\\mathbf{i} - \\mathbf{j} + 6\\mathbf{k}$ and $\\overrightarrow{AD} = -4\\mathbf{i} + \\mathbf{j} + 3\\mathbf{k}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the parallelogram $ABCD$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the cross product AB × AD",
+              "explanation": "The area of parallelogram $ABCD$ equals $|\\overrightarrow{AB} \\times \\overrightarrow{AD}|$.",
+              "math": "\\overrightarrow{AB} \\times \\overrightarrow{AD} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ -2 & -1 & 6 \\\\ -4 & 1 & 3 \\end{vmatrix} = \\begin{pmatrix} -3 - 6 \\\\ -(-6 + 24) \\\\ -2 - 4 \\end{pmatrix} = \\begin{pmatrix} -9 \\\\ -18 \\\\ -6 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Find the magnitude",
+              "explanation": "Compute the length of $(-9, -18, -6)^T$.",
+              "math": "\\text{Area} = \\sqrt{(-9)^2 + (-18)^2 + (-6)^2} = \\sqrt{81 + 324 + 36} = \\sqrt{441} = 21",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Attempt $\\overrightarrow{AB} \\times \\overrightarrow{AD}$ [M1]",
+            "$\\overrightarrow{AB} \\times \\overrightarrow{AD} = \\begin{pmatrix} -9 \\\\ -18 \\\\ -6 \\end{pmatrix}$ [A1]",
+            "$\\text{Area} = \\sqrt{441} = 21$ [A1]"
+          ],
+          "examinerNotes": "For a parallelogram, do NOT multiply by $\\frac{1}{2}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "By using a suitable scalar product of two vectors, determine whether $A\\hat{B}C$ is acute or obtuse.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify vectors radiating from vertex B",
+              "explanation": "Angle $A\\hat{B}C$ is the angle between $\\overrightarrow{BA}$ and $\\overrightarrow{BC}$.",
+              "math": "\\overrightarrow{BA} = -\\overrightarrow{AB} = \\begin{pmatrix} 2 \\\\ 1 \\\\ -6 \\end{pmatrix}, \\quad \\overrightarrow{BC} = \\overrightarrow{AD} = \\begin{pmatrix} -4 \\\\ 1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Evaluate the scalar product",
+              "explanation": "Compute $\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$.",
+              "math": "\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = (2)(-4) + (1)(1) + (-6)(3) = -8 + 1 - 18 = -25",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Classify the angle",
+              "explanation": "Since $\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = -25 < 0$, $\\cos(A\\hat{B}C) < 0$, so angle $A\\hat{B}C$ is **obtuse**.",
+              "markTag": "[R1]"
+            }
+          ],
+          "markscheme": [
+            "Choosing vectors $\\overrightarrow{BA}$ and $\\overrightarrow{BC}$ (or $\\overrightarrow{AB}$ and $\\overrightarrow{AD}$ with supplementary reasoning) [M1]",
+            "Correct vectors $\\overrightarrow{BA} = (2,1,-6)^T$ and $\\overrightarrow{BC} = (-4,1,3)^T$ [A1]",
+            "$\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = -25$ [A1]",
+            "Since $-25 < 0$, $A\\hat{B}C$ is obtuse [R1]"
+          ],
+          "examinerNotes": "Equivalently, $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = +25 > 0$, so $D\\hat{A}B$ is acute; adjacent interior angles in a parallelogram sum to $180^\\circ$, so $A\\hat{B}C$ must be obtuse."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q16",
+      "label": "Lagrange Identity for Vector Products",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "IB Math AA HL — Vectors Question Bank (Q20)",
+      "subtopics": [
+        "vector product",
+        "scalar product",
+        "magnitude",
+        "vector identity",
+        "Pythagorean identity"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Show that",
+          "prompt": "Given any two non-zero vectors $\\mathbf{u}$ and $\\mathbf{v}$, show that $|\\mathbf{u} \\times \\mathbf{v}|^2 = |\\mathbf{u}|^2 |\\mathbf{v}|^2 - (\\mathbf{u} \\cdot \\mathbf{v})^2$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Recall magnitude formulas",
+              "explanation": "Let $\\theta$ be the angle between the two non-zero vectors $\\mathbf{u}$ and $\\mathbf{v}$. From the Formula Booklet, write the expressions for the scalar product and the magnitude of the vector product:",
+              "math": "\\mathbf{u} \\cdot \\mathbf{v} = |\\mathbf{u}||\\mathbf{v}|\\cos\\theta \\qquad \\text{and} \\qquad |\\mathbf{u} \\times \\mathbf{v}| = |\\mathbf{u}||\\mathbf{v}|\\sin\\theta",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Square the cross product magnitude",
+              "explanation": "Square the expression for $|\\mathbf{u} \\times \\mathbf{v}|$:",
+              "math": "|\\mathbf{u} \\times \\mathbf{v}|^2 = |\\mathbf{u}|^2 |\\mathbf{v}|^2 \\sin^2\\theta",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Apply the Pythagorean identity",
+              "explanation": "Substitute $\\sin^2\\theta = 1 - \\cos^2\\theta$ into the expression:",
+              "math": "|\\mathbf{u} \\times \\mathbf{v}|^2 = |\\mathbf{u}|^2 |\\mathbf{v}|^2 (1 - \\cos^2\\theta) = |\\mathbf{u}|^2 |\\mathbf{v}|^2 - |\\mathbf{u}|^2 |\\mathbf{v}|^2 \\cos^2\\theta",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Rewrite using the scalar product",
+              "explanation": "Recognize that $|\\mathbf{u}|^2 |\\mathbf{v}|^2 \\cos^2\\theta = (|\\mathbf{u}||\\mathbf{v}|\\cos\\theta)^2 = (\\mathbf{u} \\cdot \\mathbf{v})^2$:",
+              "math": "|\\mathbf{u} \\times \\mathbf{v}|^2 = |\\mathbf{u}|^2 |\\mathbf{v}|^2 - (\\mathbf{u} \\cdot \\mathbf{v})^2",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] States $|\\mathbf{u} \\times \\mathbf{v}| = |\\mathbf{u}||\\mathbf{v}|\\sin\\theta$ and $\\mathbf{u} \\cdot \\mathbf{v} = |\\mathbf{u}||\\mathbf{v}|\\cos\\theta$ (where $\\theta$ is the angle between $\\mathbf{u}$ and $\\mathbf{v}$).",
+            "[A1] Obtains $|\\mathbf{u} \\times \\mathbf{v}|^2 = |\\mathbf{u}|^2 |\\mathbf{v}|^2 \\sin^2\\theta$.",
+            "[M1] Uses the identity $\\sin^2\\theta = 1 - \\cos^2\\theta$ to expand.",
+            "[M1] Recognizes $(|\\mathbf{u}||\\mathbf{v}|\\cos\\theta)^2 = (\\mathbf{u} \\cdot \\mathbf{v})^2$.",
+            "[A1] Concludes $|\\mathbf{u} \\times \\mathbf{v}|^2 = |\\mathbf{u}|^2 |\\mathbf{v}|^2 - (\\mathbf{u} \\cdot \\mathbf{v})^2$ clearly."
+          ],
+          "examinerNotes": "Define $\\theta$ explicitly as the angle between $\\mathbf{u}$ and $\\mathbf{v}$ ($0 \\le \\theta \\le \\pi$) before applying the magnitude formulas. Since $0 \\le \\theta \\le \\pi$, $\\sin\\theta \\ge 0$ so no absolute value bars are needed on $\\sin\\theta$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q17",
+      "label": "Parallel Vectors from Cross Product",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "IB Math AA HL — Vectors Question Bank (Q21)",
+      "subtopics": [
+        "vector product",
+        "anti-commutativity",
+        "distributivity",
+        "parallel vectors",
+        "proof"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Prove that",
+          "prompt": "Given that $2(\\mathbf{a} \\times \\mathbf{b}) = -3(\\mathbf{b} \\times \\mathbf{c})$, prove that $2\\mathbf{a} - 3\\mathbf{c} = t\\mathbf{b}$ where $t$ is a scalar.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use anti-commutativity of the cross product",
+              "explanation": "Apply the property $\\mathbf{b} \\times \\mathbf{c} = -(\\mathbf{c} \\times \\mathbf{b})$ to the right-hand side:",
+              "math": "2(\\mathbf{a} \\times \\mathbf{b}) = -3(-\\mathbf{c} \\times \\mathbf{b}) = 3(\\mathbf{c} \\times \\mathbf{b})",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Bring all terms to one side and factor",
+              "explanation": "Subtract $3(\\mathbf{c} \\times \\mathbf{b})$ from both sides and apply linearity/distributivity of the cross product:",
+              "math": "2(\\mathbf{a} \\times \\mathbf{b}) - 3(\\mathbf{c} \\times \\mathbf{b}) = \\mathbf{0} \\implies (2\\mathbf{a} - 3\\mathbf{c}) \\times \\mathbf{b} = \\mathbf{0}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Interpret a zero cross product",
+              "explanation": "Two vectors have a zero cross product if and only if at least one of them is the zero vector or they are parallel. Note that if $2\\mathbf{a} - 3\\mathbf{c} = \\mathbf{0}$, this still satisfies $2\\mathbf{a} - 3\\mathbf{c} = t\\mathbf{b}$ with $t = 0$. (Assuming $\\mathbf{b} \\neq \\mathbf{0}$,) $2\\mathbf{a} - 3\\mathbf{c}$ must be parallel to $\\mathbf{b}$ (or equal to $\\mathbf{0}$):",
+              "math": "2\\mathbf{a} - 3\\mathbf{c} = t\\mathbf{b}, \\quad t \\in \\mathbb{R}",
+              "markTag": "[R1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses anti-commutativity $-3(\\mathbf{b} \\times \\mathbf{c}) = 3(\\mathbf{c} \\times \\mathbf{b})$.",
+            "[M1] Rearranges and factors using distributivity to obtain $(2\\mathbf{a} - 3\\mathbf{c}) \\times \\mathbf{b} = \\mathbf{0}$.",
+            "[R1] States that a zero cross product implies $2\\mathbf{a} - 3\\mathbf{c}$ is parallel to $\\mathbf{b}$ (or $2\\mathbf{a} - 3\\mathbf{c} = \\mathbf{0}$).",
+            "[A1] Concludes $2\\mathbf{a} - 3\\mathbf{c} = t\\mathbf{b}$ for some scalar $t$."
+          ],
+          "examinerNotes": "Do not swap the order of $\\mathbf{a} \\times \\mathbf{b}$ and $\\mathbf{b} \\times \\mathbf{c}$ without changing the sign—the cross product is anti-commutative, not commutative. Remember to mention the zero-vector case ($t = 0$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q18",
+      "label": "Triangle Area and Point-to-Line Distance",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 13,
+      "source": "IB Math AA HL — Vectors Question Bank (Q27)",
+      "subtopics": [
+        "vector product",
+        "angle between vectors",
+        "area of triangle",
+        "shortest distance",
+        "magnitude"
+      ],
+      "context": "Two points $A$ and $B$ have coordinates $(2, 3, 1)$ and $(5, 9, 3)$ respectively.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\overrightarrow{AB}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Compute $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$:",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 5 \\\\ 9 \\\\ 3 \\end{pmatrix} - \\begin{pmatrix} 2 \\\\ 3 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 6 \\\\ 2 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$.",
+            "[A1] Obtains $\\overrightarrow{AB} = \\begin{pmatrix} 3 \\\\ 6 \\\\ 2 \\end{pmatrix}$ (or $3\\mathbf{i} + 6\\mathbf{j} + 2\\mathbf{k}$)."
+          ],
+          "examinerNotes": "Always check the direction: from $A$ to $B$ means $B - A$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $|\\overrightarrow{AB}|$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the magnitude formula",
+              "explanation": "Calculate the length of $\\overrightarrow{AB}$:",
+              "math": "|\\overrightarrow{AB}| = \\sqrt{3^2 + 6^2 + 2^2} = \\sqrt{9 + 36 + 4} = \\sqrt{49} = 7",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Substitutes components into $\\sqrt{x^2 + y^2 + z^2}$.",
+            "[A1] Obtains $|\\overrightarrow{AB}| = 7$."
+          ],
+          "examinerNotes": "The neat integer $7$ is a great confirmation that part (a)(i) is correct."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Let $\\overrightarrow{AC} = 4\\mathbf{i} + 2\\mathbf{j} - 4\\mathbf{k}$.",
+          "prompt": "Find the angle between $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the magnitude of $\\overrightarrow{AC}$",
+              "explanation": "Compute $|\\overrightarrow{AC}|$:",
+              "math": "|\\overrightarrow{AC}| = \\sqrt{4^2 + 2^2 + (-4)^2} = \\sqrt{16 + 4 + 16} = \\sqrt{36} = 6",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Find the scalar product $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$",
+              "explanation": "Multiply corresponding components and add:",
+              "math": "\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = (3)(4) + (6)(2) + (2)(-4) = 12 + 12 - 8 = 16",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Use the cosine formula",
+              "explanation": "Substitute into $\\cos\\theta = \\frac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{|\\overrightarrow{AB}||\\overrightarrow{AC}|}$:",
+              "math": "\\cos\\theta = \\frac{16}{7 \\times 6} = \\frac{16}{42} = \\frac{8}{21}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Compute the angle",
+              "explanation": "Evaluate $\\arccos(8/21)$:",
+              "math": "\\theta = 67.6^{\\circ} \\text{ (or } 1.18\\text{ rad)}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Finds $|\\overrightarrow{AC}| = 6$.",
+            "[A1] Finds $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 16$.",
+            "[M1] Substitutes into $\\cos\\theta = \\frac{16}{7 \\times 6} = \\frac{8}{21}$.",
+            "[A1] Obtains $\\theta = 67.6^{\\circ}$ (or $1.18\\text{ rad}$)."
+          ],
+          "examinerNotes": "Both vectors originate at $A$, so no sign adjustment is needed."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of triangle $ABC$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find $\\sin\\theta$ or compute $\\overrightarrow{AB} \\times \\overrightarrow{AC}$",
+              "explanation": "Using $\\sin\\theta = \\sqrt{1 - \\cos^2\\theta}$:",
+              "math": "\\sin\\theta = \\sqrt{1 - \\left(\\frac{8}{21}\\right)^2} = \\frac{\\sqrt{377}}{21}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Apply the area formula",
+              "explanation": "Compute $\\text{Area} = \\frac{1}{2}|\\overrightarrow{AB}||\\overrightarrow{AC}|\\sin\\theta$ (equivalently $\\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}|$):",
+              "math": "\\text{Area} = \\frac{1}{2}(7)(6)\\frac{\\sqrt{377}}{21} = \\sqrt{377} \\approx 19.4",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses $\\frac{1}{2}|\\overrightarrow{AB}||\\overrightarrow{AC}|\\sin\\theta$ or $\\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}|$.",
+            "[A1] Obtains $\\sqrt{377}$ (or $19.4$ to 3 s.f.)."
+          ],
+          "examinerNotes": "Check with the cross product: $\\overrightarrow{AB} \\times \\overrightarrow{AC} = \\begin{pmatrix} -28 \\\\ 20 \\\\ -18 \\end{pmatrix}$, and $\\frac{1}{2}\\sqrt{784+400+324} = \\frac{1}{2}\\sqrt{1508} = \\sqrt{377}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Hence, or otherwise, find the shortest distance from $C$ to the line passing through $A$ and $B$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate triangle area to perpendicular height",
+              "explanation": "Let $d$ be the shortest (perpendicular) distance from $C$ to line $AB$. Using $AB$ as the base of triangle $ABC$:",
+              "math": "\\text{Area} = \\frac{1}{2} \\times |\\overrightarrow{AB}| \\times d",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Substitute known values and solve for $d$",
+              "explanation": "Substitute $\\text{Area} = \\sqrt{377}$ and $|\\overrightarrow{AB}| = 7$:",
+              "math": "\\sqrt{377} = \\frac{1}{2}(7)d \\implies d = \\frac{2\\sqrt{377}}{7} \\approx 5.55",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Equates area of triangle $ABC$ to $\\frac{1}{2} \\times |\\overrightarrow{AB}| \\times d$.",
+            "[M1] Rearranges to $d = \\frac{2 \\times \\text{Area}}{|\\overrightarrow{AB}|}$.",
+            "[A1] Obtains $d = \\frac{2\\sqrt{377}}{7}$ (or $5.55$ to 3 s.f.)."
+          ],
+          "examinerNotes": "Notice how 'Hence' guides you to use the area formula—this is far faster than projecting $\\overrightarrow{AC}$ onto $AB$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.16-q19",
+      "label": "Cross Product, Triangle Area, Plane and Lines",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 12,
+      "source": "IB Math AA HL Vectors Practice (Q43)",
+      "subtopics": [
+        "cross product",
+        "area of triangle",
+        "equation of plane",
+        "intersecting lines"
+      ],
+      "context": "The points $\\text{A}$ and $\\text{B}$ have coordinates $\\text{A}(1, 0, 4)$ and $\\text{B}(2, 2, 3)$ relative to an origin $\\text{O}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\overrightarrow{\\text{OA}} \\times \\overrightarrow{\\text{OB}}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the determinant",
+              "explanation": "Write the cross product using $\\overrightarrow{\\text{OA}} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 4 \\end{pmatrix}$ and $\\overrightarrow{\\text{OB}} = \\begin{pmatrix} 2 \\\\ 2 \\\\ 3 \\end{pmatrix}$.",
+              "math": "\\overrightarrow{\\text{OA}} \\times \\overrightarrow{\\text{OB}} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 0 & 4 \\\\ 2 & 2 & 3 \\end{vmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the components",
+              "explanation": "Expand along the first row.",
+              "math": "\\begin{pmatrix} 0(3) - 4(2) \\\\ -(1(3) - 4(2)) \\\\ 1(2) - 0(2) \\end{pmatrix} = \\begin{pmatrix} -8 \\\\ 5 \\\\ 2 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid method for cross product [M1]",
+            "$\\begin{pmatrix} -8 \\\\ 5 \\\\ 2 \\end{pmatrix}$ (or $-8\\mathbf{i} + 5\\mathbf{j} + 2\\mathbf{k}$) [A1]"
+          ],
+          "examinerNotes": "Check orthogonality: $(-8)(1) + 5(0) + 2(4) = 0$ and $(-8)(2) + 5(2) + 2(3) = 0$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the area of the triangle $\\text{OAB}$, giving your answer correct to two decimal places.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the area formula",
+              "explanation": "From the formula booklet, the area of triangle $\\text{OAB}$ is $\\frac{1}{2}|\\overrightarrow{\\text{OA}} \\times \\overrightarrow{\\text{OB}}|$.",
+              "math": "\\text{Area} = \\frac{1}{2}\\sqrt{(-8)^2 + 5^2 + 2^2} = \\frac{\\sqrt{93}}{2} \\approx 4.82",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\sqrt{93}}{2} \\approx 4.82$ [A1]"
+          ],
+          "examinerNotes": "Give the final answer to two decimal places as requested ($4.82$)."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane $\\text{OAB}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the cross product as normal vector",
+              "explanation": "The vector $\\mathbf{n} = \\begin{pmatrix} -8 \\\\ 5 \\\\ 2 \\end{pmatrix}$ is normal to plane $\\text{OAB}$.",
+              "math": "-8x + 5y + 2z = d",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute the origin $\\text{O}(0, 0, 0)$",
+              "explanation": "Since the plane passes through $\\text{O}$, $d = 0$.",
+              "math": "-8x + 5y + 2z = 0 \\quad (\\text{or } 8x - 5y - 2z = 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Using $\\mathbf{n} = \\begin{pmatrix} -8 \\\\ 5 \\\\ 2 \\end{pmatrix}$ and substituting $\\text{O}$ (or $\\text{A}, \\text{B}$) [M1]",
+            "$8x - 5y - 2z = 0$ (or $-8x + 5y + 2z = 0$) [A1]"
+          ],
+          "examinerNotes": "Any plane passing through the origin has constant term $0$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the vector equation of the line $L_1$ containing the points $\\text{A}$ and $\\text{B}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute direction vector $\\overrightarrow{\\text{AB}}$",
+              "explanation": "Find $\\overrightarrow{\\text{AB}} = \\overrightarrow{\\text{OB}} - \\overrightarrow{\\text{OA}}$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 2 \\\\ 2 \\\\ 3 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 0 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Write the vector equation",
+              "explanation": "Use point $\\text{A}(1, 0, 4)$ and direction $\\overrightarrow{\\text{AB}}$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 4 \\end{pmatrix} + t\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Direction vector $\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ [A1]",
+            "$\\mathbf{r} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 4 \\end{pmatrix} + t\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\; t \\in \\mathbb{R}$ (must include $\\mathbf{r} =$) [A1]"
+          ],
+          "examinerNotes": "Always write $\\mathbf{r} = \\dots$ to denote a line equation rather than just a vector expression."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "context": "The line $L_2$ has vector equation $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ 12 \\\\ -9 \\end{pmatrix} + s\\begin{pmatrix} -3 \\\\ 1 \\\\ -4 \\end{pmatrix}, \\; s \\in \\mathbb{R}$.",
+          "prompt": "Determine whether the lines $L_1$ and $L_2$ are parallel, skew or intersecting. If they intersect, find the coordinates of the point of intersection.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Check whether the lines are parallel",
+              "explanation": "Direction vectors $\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ and $\\begin{pmatrix} -3 \\\\ 1 \\\\ -4 \\end{pmatrix}$ are not scalar multiples, so $L_1$ and $L_2$ are not parallel.",
+              "math": "\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} \\neq k\\begin{pmatrix} -3 \\\\ 1 \\\\ -4 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set up simultaneous equations",
+              "explanation": "Equate the $x$, $y$, and $z$ components of $L_1$ and $L_2$.",
+              "math": "1 + t = -3s, \\qquad 2t = 12 + s, \\qquad 4 - t = -9 - 4s",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve the first two equations",
+              "explanation": "From equation 1, $t = -3s - 1$. Substitute into equation 2: $2(-3s - 1) = 12 + s \\implies -7s = 14 \\implies s = -2$, so $t = 5$.",
+              "math": "s = -2, \\qquad t = 5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Check consistency in the third equation",
+              "explanation": "LHS: $4 - 5 = -1$. RHS: $-9 - 4(-2) = -9 + 8 = -1$. Since LHS $=$ RHS, the lines intersect.",
+              "math": "\\text{LHS} = -1 = \\text{RHS} \\implies L_1 \\text{ and } L_2 \\text{ intersect}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the point of intersection",
+              "explanation": "Substitute $t = 5$ into $L_1$ (or $s = -2$ into $L_2$).",
+              "math": "(1 + 5,\\; 0 + 10,\\; 4 - 5) = (6, 10, -1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Checking non-parallelism [M1]",
+            "Equating components to form simultaneous equations [M1]",
+            "Solving to obtain $t = 5$ and $s = -2$ [A1]",
+            "Verifying consistency in the third equation and concluding intersecting [A1]",
+            "Intersection point $(6, 10, -1)$ [A1]"
+          ],
+          "examinerNotes": "You must explicitly check the third equation to prove the lines intersect rather than being skew."
+        }
+      ]
     }
   ]
 }

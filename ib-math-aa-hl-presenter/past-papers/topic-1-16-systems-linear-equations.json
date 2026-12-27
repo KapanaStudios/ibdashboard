@@ -294,6 +294,209 @@
           "examinerNotes": "For any $k \\neq 26$ (with $a = 4$), the first and third planes are parallel and distinct, so the system has no solution."
         }
       ]
+    },
+    {
+      "id": "math-t1-1.16-q4",
+      "label": "3×3 System With Infinite Solutions",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2026 (Non-TZA), Paper 1, Q7",
+      "subtopics": [
+        "systems of linear equations",
+        "Gaussian elimination",
+        "infinite solutions",
+        "parametric form",
+        "planes meeting in a line"
+      ],
+      "context": "Consider the following system of linear equations: $$2x - y + z = 1$$ $$2x - 3y - z = 3$$ $$4x - 3y + z = k$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $k$ for which the system of equations has an infinite number of solutions.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Eliminate x from equations 2 and 3",
+              "explanation": "Write the augmented matrix and apply row operations $R_2 \\leftarrow R_2 - R_1$ and $R_3 \\leftarrow R_3 - 2R_1$.",
+              "math": "\\left(\\begin{array}{ccc|c} 2 & -1 & 1 & 1 \\\\ 0 & -2 & -2 & 2 \\\\ 0 & -1 & -1 & k - 2 \\end{array}\\right)",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Eliminate y from equation 3",
+              "explanation": "Scale $R_2$ by $-\\frac{1}{2}$ to get $R_2': (0, 1, 1 \\mid -1)$, then replace $R_3$ with $R_3 + R_2'$.",
+              "math": "\\left(\\begin{array}{ccc|c} 2 & -1 & 1 & 1 \\\\ 0 & 1 & 1 & -1 \\\\ 0 & 0 & 0 & k - 3 \\end{array}\\right)",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Impose consistency",
+              "explanation": "For infinitely many solutions, the final row must be $(0, 0, 0 \\mid 0)$.",
+              "math": "k - 3 = 0 \\implies k = 3",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Valid elimination step reducing the system toward row-echelon form.",
+            "[M1] Obtaining $0 = k - 3$ (or equivalent consistency condition).",
+            "[A1] $k = 3$."
+          ],
+          "examinerNotes": "If $k \\neq 3$, the system is inconsistent (no solution) because the three planes form a triangular prism."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Interpret",
+          "context": "For the value of $k$ found in part (a):",
+          "prompt": "Interpret this result geometrically.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check normal vectors",
+              "explanation": "None of the normal vectors $(2,-1,1)$, $(2,-3,-1)$, and $(4,-3,1)$ are scalar multiples of one another, so the three planes are distinct and not parallel.",
+              "math": "\\text{Three distinct planes intersect in a single straight line.}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] The three distinct planes intersect along a common straight line (sheaf of planes)."
+          ],
+          "examinerNotes": "State clearly that the planes meet in a straight line (not merely 'they intersect')."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Express",
+          "prompt": "Express the solution to the system of equations in parametric form.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Introduce a parameter",
+              "explanation": "Let $z = t$ (where $t \\in \\mathbb{R}$). Substitute into the reduced second equation $y + z = -1$.",
+              "math": "y = -1 - t",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Back-substitute for x",
+              "explanation": "Substitute $y = -1 - t$ and $z = t$ into the first equation $2x - y + z = 1$.",
+              "math": "2x - (-1 - t) + t = 1 \\implies 2x + 2t = 0 \\implies x = -t",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Setting a parameter (e.g. $z = t$, $t \\in \\mathbb{R}$) and solving for one variable.",
+            "[A1] $x = -t,\\; y = -1 - t,\\; z = t$ (or equivalent parametric form, e.g. $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ -1 \\\\ 0 \\end{pmatrix} + t\\begin{pmatrix} -1 \\\\ -1 \\\\ 1 \\end{pmatrix}$)."
+          ],
+          "examinerNotes": "Check your parametric line in all three original equations with a test value such as $t = 1$: $(-1, -2, 1)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.16-q5",
+      "label": "Parametric 3×3 Linear System Analysis",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 13,
+      "source": "Vectors 2nd part (P1), Q36",
+      "subtopics": [
+        "system of linear equations",
+        "row reduction",
+        "unique solution",
+        "determinant"
+      ],
+      "context": "Consider the system of equations:\n\n$$\\begin{aligned} x + 3y - z &= 0 \\\\ 3x + 5y - z &= 0 \\\\ x - 5y + (2 - a)z &= 9 - a^2 \\end{aligned}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the system of equations will have a unique solution when $a \\ne -1$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Eliminate $x$ from equations 2 and 3",
+              "explanation": "Apply $R_2 \\to R_2 - 3R_1$ and $R_3 \\to R_3 - R_1$.",
+              "math": "\\begin{cases} -4y + 2z = 0 \\implies 2y = z \\\\ -8y + (3 - a)z = 9 - a^2 \\end{cases}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Eliminate $y$ using $R_3 \\to R_3 - 2R_2$",
+              "explanation": "Subtract twice the second row from the third row.",
+              "math": "(-1 - a)z = 9 - a^2 \\implies -(a + 1)z = 9 - a^2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "State the condition for a unique solution",
+              "explanation": "We can divide by $-(a+1)$ to obtain a unique value of $z$ (and hence $y$ and $x$) precisely when $a + 1 \\ne 0$.",
+              "math": "-(a + 1) \\ne 0 \\implies a \\ne -1",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Attempting row reduction (or computing $\\det(M)$) [M1]",
+            "Correct elimination to $-4y + 2z = 0$ and $-8y + (3-a)z = 9-a^2$ [A1]",
+            "Eliminating $y$ to get $-(a+1)z = 9 - a^2$ (or $\\det = 4(a+1)$) [M1]",
+            "Correct coefficient $-(a+1)$ (or $4(a+1)$) [A1]",
+            "Concluding a unique solution exists when $a \\ne -1$ [A1]"
+          ],
+          "examinerNotes": "Equivalently, evaluating the determinant of the coefficient matrix directly yields $4a + 4 = 4(a+1) \\ne 0 \\implies a \\ne -1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State the solution in terms of $a$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Solve for $z$",
+              "explanation": "Divide $-(a+1)z = 9 - a^2$ by $-(a+1)$.",
+              "math": "z = -\\frac{9 - a^2}{a + 1} = \\frac{a^2 - 9}{a + 1}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Back-substitute for $y$",
+              "explanation": "From $2y = z$, divide $z$ by $2$.",
+              "math": "y = -\\frac{9 - a^2}{2(a + 1)} = \\frac{a^2 - 9}{2(a + 1)}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Back-substitute for $x$",
+              "explanation": "From $x + 3y - z = 0$ and $z = 2y$, we get $x = -y$.",
+              "math": "x = \\frac{9 - a^2}{2(a + 1)}",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Solving for $z$ from reduced row [M1]",
+            "$z = -\\frac{9-a^2}{a+1}$ [A1]",
+            "Using $y = \\frac{z}{2}$ [M1]",
+            "$y = -\\frac{9-a^2}{2(a+1)}$ [A1]",
+            "Using $x = z - 3y = -y$ [M1]",
+            "$x = \\frac{9-a^2}{2(a+1)}$ [A1]"
+          ],
+          "examinerNotes": "Quick check in $R_1$: $x + 3y - z = (-y) + 3y - 2y = 0$. Holds identically for all $a \\ne -1$!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Solve",
+          "prompt": "Hence, solve:\n\n$$\\begin{aligned} x + 3y - z &= 0 \\\\ 3x + 5y - z &= 0 \\\\ x - 5y + z &= 8 \\end{aligned}$$",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Match the system to part (b) with $a = 1$",
+              "explanation": "Comparing $2 - a = 1$ and $9 - a^2 = 8$ gives $a = 1$.",
+              "math": "a = 1 \\implies x = \\frac{9 - 1}{2(2)} = 2, \\quad y = -2, \\quad z = -4",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Identifying $a = 1$ and substituting into (b) [M1]",
+            "$x = 2,\\ y = -2,\\ z = -4$ [A1]"
+          ],
+          "examinerNotes": "Verify in the third equation: $2 - 5(-2) + (-4) = 2 + 10 - 4 = 8$."
+        }
+      ]
     }
   ]
 }

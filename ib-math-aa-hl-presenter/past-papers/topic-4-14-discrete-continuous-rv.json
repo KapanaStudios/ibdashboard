@@ -653,6 +653,95 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math-t4-4.14-q7",
+      "label": "Piecewise Continuous PDF & Median",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "Probability & Statistics Practice Unit Test (Q8)",
+      "subtopics": [
+        "continuous random variable",
+        "probability density function",
+        "piecewise integration",
+        "median"
+      ],
+      "context": "A continuous random variable $X$ has a probability density function $f$ given by\n$$f(x) = \\begin{cases} kx & 0 \\le x \\le k \\\\ 2kx - x^2 & k < x \\le 2k \\\\ 0, & \\text{otherwise} \\end{cases}$$\nwhere $k > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $k$ satisfies the equation $7k^3 = 6$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the total area property of a PDF",
+              "explanation": "From the IB Math AA HL Formula Booklet, the total integral of a probability density function over its domain equals $1$: $\\int_{-\\infty}^{\\infty} f(x)\\,\\text{d}x = 1$.",
+              "math": "\\int_0^k kx\\,\\text{d}x + \\int_k^{2k} (2kx - x^2)\\,\\text{d}x = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate both integrals",
+              "explanation": "Integrate each piece separately and apply the limits.",
+              "math": "\\left[\\frac{kx^2}{2}\\right]_0^k + \\left[kx^2 - \\frac{x^3}{3}\\right]_k^{2k} = \\frac{k^3}{2} + \\left(4k^3 - \\frac{8k^3}{3}\\right) - \\left(k^3 - \\frac{k^3}{3}\\right) = \\frac{k^3}{2} + \\frac{2k^3}{3}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify to obtain the required equation",
+              "explanation": "Combine the fractions over a common denominator of $6$ and set equal to $1$.",
+              "math": "\\frac{3k^3 + 4k^3}{6} = 1 \\implies \\frac{7k^3}{6} = 1 \\implies 7k^3 = 6",
+              "markTag": "(AG)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Setting $\\int_0^k kx\\,\\text{d}x + \\int_k^{2k} (2kx - x^2)\\,\\text{d}x = 1$",
+            "[A1] Correctly evaluating the antiderivatives to $\\frac{k^3}{2} + \\frac{2k^3}{3} = 1$ leading to $7k^3 = 6$ (AG)"
+          ],
+          "examinerNotes": "Watch the negative signs when evaluating the lower limit $x = k$ in the second integral: $k(k)^2 - \\frac{k^3}{3} = \\frac{2}{3}k^3$, and $(4 - \\frac{8}{3})k^3 = \\frac{4}{3}k^3$, so their difference is $\\frac{2}{3}k^3$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the median of $X$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Locate which interval contains the median",
+              "explanation": "From part (a), $k^3 = \\frac{6}{7}$, so $k = \\sqrt[3]{\\frac{6}{7}} \\approx 0.949914$. Check the area of the first piece:",
+              "math": "\\int_0^k kx\\,\\text{d}x = \\frac{k^3}{2} = \\frac{3}{7} \\approx 0.4286 < 0.5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set up the median equation on (k, 2k)",
+              "explanation": "Since $\\frac{3}{7} < \\frac{1}{2}$, the median $m$ lies in the second interval $(k, 2k)$. Use $\\int_m^{2k} f(x)\\,\\text{d}x = 0.5$ (or $\\frac{3}{7} + \\int_k^m (2kx - x^2)\\,\\text{d}x = 0.5$).",
+              "math": "\\int_m^{2k} (2kx - x^2)\\,\\text{d}x = 0.5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral",
+              "explanation": "Substitute the limits $2k$ and $m$ into $kx^2 - \\frac{x^3}{3}$ and use $k^3 = \\frac{6}{7}$.",
+              "math": "\\left(4k^3 - \\frac{8k^3}{3}\\right) - \\left(km^2 - \\frac{m^3}{3}\\right) = \\frac{1}{2} \\implies \\frac{m^3}{3} - km^2 + \\frac{4}{3}\\left(\\frac{6}{7}\\right) - \\frac{1}{2} = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for m using GDC",
+              "explanation": "Substitute $k = \\left(\\frac{6}{7}\\right)^{1/3} \\approx 0.949914$ and solve $\\frac{m^3}{3} - 0.949914m^2 + \\frac{9}{14} = 0$ on your GDC for the root inside $(0.9499, 1.8998)$.",
+              "math": "m = 1.029258\\ldots \\approx 1.03",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Finding the area on $[0, k]$ is $\\frac{3}{7} < 0.5$ (so the median $m$ lies in $[k, 2k]$)",
+            "[M1] Setting up $\\int_k^m (2kx - x^2)\\,\\text{d}x = \\frac{1}{14}$ or $\\int_m^{2k} (2kx - x^2)\\,\\text{d}x = \\frac{1}{2}$",
+            "[A1] Correct cubic equation $\\frac{m^3}{3} - km^2 + \\frac{9}{14} = 0$ (or $4\\left(\\frac{m}{k}\\right)^3 - 12\\left(\\frac{m}{k}\\right)^2 + 9 = 0$)",
+            "[A1] $m = 1.03$ (accept $1.029258\\ldots$)"
+          ],
+          "examinerNotes": "Always check the cumulative probability at the breakpoint $x = k$ before solving for the median. Using the upper tail $\\int_m^{2k} f(x)\\,\\text{d}x = 0.5$ gives a slightly simpler equation."
+        }
+      ]
     }
   ]
 }

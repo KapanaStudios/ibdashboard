@@ -1627,6 +1627,143 @@
           "examinerNotes": "Unofficial worked solution. Point $B$ (positive real part) corresponds to $\\theta = \\frac{11\\pi}{6}$, giving $(\\sqrt{3}, -1)$, while point $A$ corresponds to $\\theta = \\frac{7\\pi}{6}$, giving $(-\\sqrt{3}, -1)$."
         }
       ]
+    },
+    {
+      "id": "math-t1-1.13-q10",
+      "label": "Triangle on an Argand Diagram in Euler Form",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 10,
+      "source": "May 2022 Paper 1 TZ2 (2222-7111), Q12 (modified)",
+      "subtopics": [
+        "Argand diagram",
+        "Euler form of complex numbers",
+        "complex conjugate",
+        "rotation in the complex plane",
+        "equilateral triangle"
+      ],
+      "context": "In the following Argand diagram, the points $Z_1$, $O$ and $Z_2$ are the vertices of triangle $Z_1OZ_2$ described anticlockwise.\n\nThe point $Z_1$ represents the complex number $z_1 = r_1\\mathrm{e}^{\\mathrm{i}\\alpha}$, where $r_1 > 0$. The point $Z_2$ represents the complex number $z_2 = r_2\\mathrm{e}^{\\mathrm{i}\\theta}$, where $r_2 > 0$.\n\nAngles $\\alpha, \\theta$ are measured anticlockwise from the positive direction of the real axis such that $0 \\le \\alpha, \\theta < 2\\pi$ and $0 < \\alpha - \\theta < \\pi$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-1-13-modulus-argument-euler/m22-p1-tz2-q12-argand.svg",
+          "alt": "Argand diagram with axes Re z and Im z, origin O, and points Z1 and Z2 in the first quadrant forming triangle Z1OZ2, with angle alpha to OZ1 and angle theta to OZ2 measured anticlockwise from the positive real axis.",
+          "caption": "Argand diagram showing triangle $Z_1OZ_2$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $z_1z_2^* = r_1r_2\\mathrm{e}^{\\mathrm{i}(\\alpha - \\theta)}$ where $z_2^*$ is the complex conjugate of $z_2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write the conjugate $z_2^*$ in Euler form",
+              "explanation": "Taking the complex conjugate negates the argument while leaving the modulus unchanged.",
+              "math": "z_2 = r_2\\mathrm{e}^{\\mathrm{i}\\theta} \\implies z_2^* = r_2\\mathrm{e}^{-\\mathrm{i}\\theta}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Multiply $z_1$ and $z_2^*$",
+              "explanation": "Use exponent laws to add the exponents.",
+              "math": "z_1 z_2^* = \\left(r_1\\mathrm{e}^{\\mathrm{i}\\alpha}\\right)\\left(r_2\\mathrm{e}^{-\\mathrm{i}\\theta}\\right) = r_1r_2\\mathrm{e}^{\\mathrm{i}(\\alpha - \\theta)}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "**A1** State $z_2^* = r_2\\mathrm{e}^{-\\mathrm{i}\\theta}$.",
+            "**A1 (AG)** Multiply: $z_1 z_2^* = r_1\\mathrm{e}^{\\mathrm{i}\\alpha} r_2\\mathrm{e}^{-\\mathrm{i}\\theta} = r_1r_2\\mathrm{e}^{\\mathrm{i}(\\alpha - \\theta)}$."
+          ],
+          "examinerNotes": "Because this is a \"Show that\" question, explicitly write out $z_2^* = r_2\\mathrm{e}^{-\\mathrm{i}\\theta}$ before multiplying."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Given that $\\mathrm{Re}(z_1z_2^*) = 0$, show that $Z_1OZ_2$ is a right-angled triangle.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Convert $z_1z_2^*$ to polar/Cartesian form",
+              "explanation": "Apply Euler's formula $\\mathrm{e}^{\\mathrm{i}\\phi} = \\cos\\phi + \\mathrm{i}\\sin\\phi$ to the result of part (a).",
+              "math": "\\mathrm{Re}(z_1z_2^*) = r_1r_2\\cos(\\alpha - \\theta) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Conclude that the angle at $O$ is $\\frac{\\pi}{2}$",
+              "explanation": "Since $r_1 > 0$ and $r_2 > 0$, we must have $\\cos(\\alpha - \\theta) = 0$. Given $0 < \\alpha - \\theta < \\pi$, the only solution is $\\alpha - \\theta = \\frac{\\pi}{2}$, which is angle $Z_1\\hat{O}Z_2$.",
+              "math": "\\cos(\\alpha - \\theta) = 0 \\implies \\alpha - \\theta = \\frac{\\pi}{2} \\implies Z_1OZ_2 \\text{ is right-angled at } O.",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** Write $\\mathrm{Re}(z_1z_2^*) = r_1r_2\\cos(\\alpha - \\theta) = 0$.",
+            "**A1 (AG)** Since $r_1, r_2 > 0$ and $0 < \\alpha - \\theta < \\pi$, $\\alpha - \\theta = \\frac{\\pi}{2}$, so $Z_1OZ_2$ is a right-angled triangle."
+          ],
+          "examinerNotes": "You must explicitly state why $r_1r_2 \\neq 0$ and cite the domain $0 < \\alpha - \\theta < \\pi$ to justify $\\alpha - \\theta = \\frac{\\pi}{2}$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Express",
+          "context": "In part (c), consider the case where $Z_1OZ_2$ is an equilateral triangle.",
+          "prompt": "Express $z_1$ in terms of $z_2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate the moduli and arguments",
+              "explanation": "For an equilateral triangle $Z_1OZ_2$ labelled anticlockwise, $OZ_1 = OZ_2$ so $r_1 = r_2$, and the angle $Z_1\\hat{O}Z_2 = \\alpha - \\theta = \\frac{\\pi}{3}$.",
+              "math": "r_1 = r_2 \\quad \\text{and} \\quad \\alpha = \\theta + \\frac{\\pi}{3}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Express $z_1$ as a rotation of $z_2$",
+              "explanation": "Substitute into $z_1 = r_1\\mathrm{e}^{\\mathrm{i}\\alpha}$.",
+              "math": "z_1 = r_2\\mathrm{e}^{\\mathrm{i}\\left(\\theta + \\frac{\\pi}{3}\\right)} = z_2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** Identify $r_1 = r_2$ and $\\alpha - \\theta = \\frac{\\pi}{3}$.",
+            "**A1** $z_1 = z_2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}$ (or equivalently $z_1 = \\left(\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}\\right)z_2$)."
+          ],
+          "examinerNotes": "On the original modified exam sheet, parts (c)(i) and (c)(ii) share a combined [6] mark bracket; marks are split here as 2 + 4 = 6."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Hence show that",
+          "prompt": "Hence show that $z_1^2 + z_2^2 = z_1z_2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Convert $\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}$ to Cartesian form",
+              "explanation": "Use $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$ and $\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$.",
+              "math": "\\frac{z_1}{z_2} = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}} = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Square $z_1 = z_2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}$",
+              "explanation": "Compute $z_1^2 = z_2^2 \\mathrm{e}^{\\mathrm{i}\\frac{2\\pi}{3}}$ in Cartesian form.",
+              "math": "z_1^2 = z_2^2 \\left(-\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Add $z_2^2$ and compare with $z_1z_2$",
+              "explanation": "Combine the real parts: $-\\frac{1}{2} + 1 = \\frac{1}{2}$.",
+              "math": "z_1^2 + z_2^2 = z_2^2\\left(-\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i} + 1\\right) = z_2^2\\left(\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}\\right) = z_2^2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}} = z_1 z_2",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "**A1** $\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}} = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}$ (or note $\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}$ is a root of $w^2 - w + 1 = 0$ since $w^3 = -1$ and $w \\neq -1$).",
+            "**M1** Substitute $z_1 = z_2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}$ into $z_1^2 + z_2^2$.",
+            "**A1** $z_1^2 = z_2^2\\left(-\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}\\right)$.",
+            "**A1 (AG)** $z_1^2 + z_2^2 = z_2^2\\left(\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}\\right) = z_1z_2$."
+          ],
+          "examinerNotes": "Elegant alternative: from $z_1 = z_2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}$, we have $\\left(\\frac{z_1}{z_2}\\right)^3 = \\mathrm{e}^{\\mathrm{i}\\pi} = -1$, so $z_1^3 + z_2^3 = (z_1 + z_2)(z_1^2 - z_1z_2 + z_2^2) = 0$; since $z_1 \\neq -z_2$, $z_1^2 + z_2^2 = z_1z_2$."
+        }
+      ]
     }
   ]
 }

@@ -1074,6 +1074,1584 @@
           "examinerNotes": "Verify all three points satisfy $3x + 15y + 19z = 157$: $\\text{P}(-3,6,4) \\to -9+90+76=157$, $\\text{V}(4,16,-5) \\to 12+240-95=157$, $\\text{P}'(-9,11,1) \\to -27+165+19=157$."
         }
       ]
+    },
+    {
+      "id": "math-t3-3.17-q7",
+      "label": "Tetrahedron Faces, Volume and Distances",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "IB Math AA HL — Vectors Practice (Q2)",
+      "subtopics": [
+        "equations of planes",
+        "vector product",
+        "volume of tetrahedron",
+        "shortest distance point to plane",
+        "area of triangle"
+      ],
+      "context": "The points $\\text{A}(1, 2, 1)$, $\\text{B}(-3, 1, 4)$, $\\text{C}(5, -1, 2)$ and $\\text{D}(5, 3, 7)$ are the vertices of a tetrahedron.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the vectors $\\overrightarrow{\\text{AB}}$ and $\\overrightarrow{\\text{AC}}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Use $\\overrightarrow{\\text{AB}} = \\overrightarrow{\\text{OB}} - \\overrightarrow{\\text{OA}}$ and $\\overrightarrow{\\text{AC}} = \\overrightarrow{\\text{OC}} - \\overrightarrow{\\text{OA}}$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} -3-1 \\\\ 1-2 \\\\ 4-1 \\end{pmatrix} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}, \\quad \\overrightarrow{\\text{AC}} = \\begin{pmatrix} 5-1 \\\\ -1-2 \\\\ 2-1 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ -3 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[A1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\overrightarrow{\\text{AB}} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix}$.",
+            "[A1] $\\overrightarrow{\\text{AC}} = \\begin{pmatrix} 4 \\\\ -3 \\\\ 1 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Always check terminal minus initial coordinates carefully."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane $\\Pi$ that contains the face $\\text{ABC}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute a normal vector",
+              "explanation": "Calculate the vector product $\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}}$.",
+              "math": "\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}} = \\begin{pmatrix} -4 \\\\ -1 \\\\ 3 \\end{pmatrix} \\times \\begin{pmatrix} 4 \\\\ -3 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} -1 - (-9) \\\\ 12 - (-4) \\\\ 12 - (-4) \\end{pmatrix} = \\begin{pmatrix} 8 \\\\ 16 \\\\ 16 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Simplify normal and substitute A",
+              "explanation": "Divide by $8$ to obtain the simpler normal $\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$ and substitute $\\text{A}(1, 2, 1)$ into $\\mathbf{r}\\cdot\\mathbf{n} = \\mathbf{a}\\cdot\\mathbf{n}$.",
+              "math": "x + 2y + 2z = 1(1) + 2(2) + 2(1) = 7",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Attempt to compute $\\overrightarrow{\\text{AB}}\\times\\overrightarrow{\\text{AC}}$.",
+            "[A1] $\\begin{pmatrix} 8 \\\\ 16 \\\\ 16 \\end{pmatrix}$ or simplified normal $\\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$.",
+            "[M1] Substituting a point on $\\Pi$ (e.g. $\\text{A}$) into $\\mathbf{r}\\cdot\\mathbf{n} = d$.",
+            "[A1] $x + 2y + 2z = 7$."
+          ],
+          "examinerNotes": "Verify all three points: $\\text{B}: -3+2+8=7$, $\\text{C}: 5-2+4=7$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the vector equation of the line that passes through $\\text{D}$ and is perpendicular to $\\Pi$. Hence, or otherwise, calculate the shortest distance to $\\text{D}$ from $\\Pi$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the perpendicular line through D",
+              "explanation": "The line has direction vector $\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$ and passes through $\\text{D}(5, 3, 7)$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 5 \\\\ 3 \\\\ 7 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Intersect with Π",
+              "explanation": "Substitute $(5+\\lambda, 3+2\\lambda, 7+2\\lambda)$ into $x + 2y + 2z = 7$.",
+              "math": "(5+\\lambda) + 2(3+2\\lambda) + 2(7+2\\lambda) = 7 \\implies 25 + 9\\lambda = 7 \\implies \\lambda = -2",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Calculate the distance",
+              "explanation": "The foot is $\\text{F} = (3, -1, 3)$, so the shortest distance is $|\\lambda\\mathbf{n}| = |-2|\\sqrt{1+4+4}$.",
+              "math": "d = 2\\sqrt{9} = 6",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\mathbf{r} = \\begin{pmatrix} 5 \\\\ 3 \\\\ 7 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$.",
+            "[M1] Substituting the line into $\\Pi$.",
+            "[A1] $\\lambda = -2$ (giving foot $\\text{F}(3, -1, 3)$).",
+            "[M1] Computing $|\\overrightarrow{\\text{DF}}|$ (or point-to-plane formula).",
+            "[A1] Distance $= 6$."
+          ],
+          "examinerNotes": "Quick check using the distance formula: $\\frac{|5+6+14-7|}{\\sqrt{1^2+2^2+2^2}} = \\frac{18}{3} = 6$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the area of the triangle $\\text{ABC}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the area formula",
+              "explanation": "Use $\\text{Area} = \\frac{1}{2}|\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}}|$ from the cross product found in part (b).",
+              "math": "\\text{Area}_{\\text{ABC}} = \\frac{1}{2}\\sqrt{8^2 + 16^2 + 16^2} = \\frac{1}{2}\\sqrt{576} = \\frac{24}{2} = 12",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $\\frac{1}{2}|\\overrightarrow{\\text{AB}}\\times\\overrightarrow{\\text{AC}}|$.",
+            "[A1] $\\text{Area} = 12$."
+          ],
+          "examinerNotes": "Use the original $\\overrightarrow{\\text{AB}}\\times\\overrightarrow{\\text{AC}} = (8,16,16)$, not the scaled normal $(1,2,2)$."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the volume of the tetrahedron $\\text{ABCD}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use pyramid volume formula",
+              "explanation": "A tetrahedron is a triangular pyramid with volume $V = \\frac{1}{3} \\times (\\text{base area}) \\times (\\text{perpendicular height})$.",
+              "math": "V = \\frac{1}{3} \\times 12 \\times 6 = 24",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] $V = \\frac{1}{3} \\times \\text{Area}_{\\text{ABC}} \\times h$ (or $\\frac{1}{6}|\\overrightarrow{\\text{AD}}\\cdot(\\overrightarrow{\\text{AB}}\\times\\overrightarrow{\\text{AC}})|$).",
+            "[A1] $V = 24$."
+          ],
+          "examinerNotes": "Check with scalar triple product: $\\overrightarrow{\\text{AD}} = (4,1,6)$, so $\\frac{1}{6}|4(8)+1(16)+6(16)| = \\frac{144}{6} = 24$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Determine",
+          "prompt": "Determine which of the vertices $\\text{B}$ or $\\text{D}$ is closer to its opposite face.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the area of face ACD (opposite B)",
+              "explanation": "Compute $\\overrightarrow{\\text{AC}} \\times \\overrightarrow{\\text{AD}}$ where $\\overrightarrow{\\text{AC}} = \\begin{pmatrix} 4 \\\\ -3 \\\\ 1 \\end{pmatrix}$ and $\\overrightarrow{\\text{AD}} = \\begin{pmatrix} 4 \\\\ 1 \\\\ 6 \\end{pmatrix}$.",
+              "math": "\\overrightarrow{\\text{AC}} \\times \\overrightarrow{\\text{AD}} = \\begin{pmatrix} -18 - 1 \\\\ 4 - 24 \\\\ 4 - (-12) \\end{pmatrix} = \\begin{pmatrix} -19 \\\\ -20 \\\\ 16 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Compute distance from B to plane ACD",
+              "explanation": "Use $V = \\frac{1}{3} \\cdot \\text{Area}_{\\text{ACD}} \\cdot h_B$, so $h_B = \\dfrac{3V}{\\text{Area}_{\\text{ACD}}} = \\dfrac{6V}{|\\overrightarrow{\\text{AC}}\\times\\overrightarrow{\\text{AD}}|}$.",
+              "math": "|\\overrightarrow{\\text{AC}} \\times \\overrightarrow{\\text{AD}}| = \\sqrt{(-19)^2 + (-20)^2 + 16^2} = \\sqrt{1017} = 3\\sqrt{113}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Compare distances",
+              "explanation": "Evaluate $h_B$ and compare with $h_D = 6$.",
+              "math": "h_B = \\frac{144}{3\\sqrt{113}} = \\frac{48}{\\sqrt{113}} \\approx 4.52 < 6 = h_D",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Computing $\\overrightarrow{\\text{AC}}\\times\\overrightarrow{\\text{AD}}$ (or finding the Cartesian equation of plane $\\text{ACD}$).",
+            "[A1] $|\\overrightarrow{\\text{AC}}\\times\\overrightarrow{\\text{AD}}| = \\sqrt{1017} = 3\\sqrt{113}$ (area $\\approx 15.9$).",
+            "[M1] Finding $h_B = \\frac{144}{\\sqrt{1017}} \\approx 4.52$ (or showing $\\text{Area}_{\\text{ACD}} > \\text{Area}_{\\text{ABC}}$).",
+            "[A1] Concluding that vertex $\\text{B}$ is closer to its opposite face."
+          ],
+          "examinerNotes": "Elegant shortcut: since both faces share the same tetrahedron volume, the vertex opposite the LARGER face has the SMALLER perpendicular height!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q8",
+      "label": "Parallelogram, Plane Equation and Closest Point",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "IB Math AA HL — Vectors Practice (Q7)",
+      "subtopics": [
+        "parallelogram",
+        "vector product",
+        "equations of planes",
+        "closest point to origin",
+        "angle between planes"
+      ],
+      "context": "The points $\\text{P}(-1, 2, -3)$, $\\text{Q}(-2, 1, 0)$, $\\text{R}(0, 5, 1)$ and $\\text{S}$ form a parallelogram, where $\\text{S}$ is diagonally opposite $\\text{Q}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of $\\text{S}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate opposite sides",
+              "explanation": "Since $\\text{PQRS}$ is a parallelogram, $\\overrightarrow{\\text{PS}} = \\overrightarrow{\\text{QR}}$.",
+              "math": "\\overrightarrow{\\text{QR}} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 1 \\end{pmatrix} \\implies \\overrightarrow{\\text{OS}} = \\overrightarrow{\\text{OP}} + \\overrightarrow{\\text{QR}} = \\begin{pmatrix} -1 \\\\ 2 \\\\ -3 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ 4 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 6 \\\\ -2 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $\\overrightarrow{\\text{PS}} = \\overrightarrow{\\text{QR}}$ (or midpoint of $\\text{PR}$ equals midpoint of $\\text{QS}$).",
+            "[A1] $\\text{S}(1, 6, -2)$."
+          ],
+          "examinerNotes": "Quick check: midpoint of $\\text{PR}$ is $(-0.5, 3.5, -1)$ and midpoint of $\\text{QS}$ is $(-0.5, 3.5, -1)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "The vector product $\\overrightarrow{\\text{PQ}} \\times \\overrightarrow{\\text{PS}} = \\begin{pmatrix} -13 \\\\ 7 \\\\ m \\end{pmatrix}$. Find the value of $m$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the k-component of the cross product",
+              "explanation": "With $\\overrightarrow{\\text{PQ}} = \\begin{pmatrix} -1 \\\\ -1 \\\\ 3 \\end{pmatrix}$ and $\\overrightarrow{\\text{PS}} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 1 \\end{pmatrix}$, find the third component.",
+              "math": "m = (-1)(4) - (-1)(2) = -4 + 2 = -2",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Correct vectors $\\overrightarrow{\\text{PQ}} = (-1,-1,3)$ and $\\overrightarrow{\\text{PS}} = (2,4,1)$.",
+            "[A1] $m = -2$."
+          ],
+          "examinerNotes": "Verify the other components: $(-1)(1)-(3)(4)=-13$, $(3)(2)-(-1)(1)=7$. Both match!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Calculate",
+          "prompt": "Hence calculate the area of parallelogram $\\text{PQRS}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the magnitude of PQ × PS",
+              "explanation": "The area of a parallelogram is the magnitude of the cross product of its adjacent side vectors.",
+              "math": "\\text{Area} = \\left|\\overrightarrow{\\text{PQ}} \\times \\overrightarrow{\\text{PS}}\\right| = \\sqrt{(-13)^2 + 7^2 + (-2)^2} = \\sqrt{222} \\approx 14.9",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] $\\text{Area} = |\\overrightarrow{\\text{PQ}}\\times\\overrightarrow{\\text{PS}}|$ (no factor of $\\frac{1}{2}$).",
+            "[A1] $\\sqrt{222}$ (or $14.9$)."
+          ],
+          "examinerNotes": "Remember: triangle area has $\\frac{1}{2}$, parallelogram area does NOT."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane, $\\Pi_1$, containing the parallelogram $\\text{PQRS}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the normal vector and point P",
+              "explanation": "Use $\\mathbf{n}_1 = \\begin{pmatrix} -13 \\\\ 7 \\\\ -2 \\end{pmatrix}$ and substitute $\\text{P}(-1, 2, -3)$ into $\\mathbf{r}\\cdot\\mathbf{n}_1 = d$.",
+              "math": "-13(-1) + 7(2) - 2(-3) = 13 + 14 + 6 = 33",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Write the Cartesian equation",
+              "explanation": "State the plane equation clearly.",
+              "math": "-13x + 7y - 2z = 33 \\quad (\\text{or } 13x - 7y + 2z = -33)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using normal $(-13, 7, -2)$.",
+            "[M1] Substituting a point on $\\Pi_1$ (e.g. $\\text{P}$, $\\text{Q}$, $\\text{R}$, or $\\text{S}$).",
+            "[A1] $-13x + 7y - 2z = 33$ (or equivalent)."
+          ],
+          "examinerNotes": "Verify with $\\text{Q}(-2,1,0)$: $26 + 7 + 0 = 33$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the vector equation of the line through the origin $(0, 0, 0)$ that is perpendicular to the plane $\\Pi_1$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use origin and normal vector",
+              "explanation": "A line perpendicular to $\\Pi_1$ has direction vector parallel to $\\mathbf{n}_1 = \\begin{pmatrix} -13 \\\\ 7 \\\\ -2 \\end{pmatrix}$.",
+              "math": "\\mathbf{r} = \\lambda\\begin{pmatrix} -13 \\\\ 7 \\\\ -2 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\mathbf{r} = \\lambda\\begin{pmatrix} -13 \\\\ 7 \\\\ -2 \\end{pmatrix}$ (with $\\mathbf{r} =$)."
+          ],
+          "examinerNotes": "Always write $\\mathbf{r} =$ for a vector equation of a line."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the point on the plane that is closest to the origin.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Intersect the normal line with Π1",
+              "explanation": "Substitute $(-13\\lambda, 7\\lambda, -2\\lambda)$ into $-13x + 7y - 2z = 33$.",
+              "math": "(169 + 49 + 4)\\lambda = 33 \\implies 222\\lambda = 33 \\implies \\lambda = \\frac{11}{74}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Calculate the point coordinates",
+              "explanation": "Substitute $\\lambda = \\frac{11}{74}$ back into the line equation.",
+              "math": "\\left(-\\frac{143}{74},\\; \\frac{77}{74},\\; -\\frac{11}{37}\\right) \\approx (-1.93,\\; 1.04,\\; -0.297)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Substituting $(-13\\lambda, 7\\lambda, -2\\lambda)$ into $\\Pi_1$.",
+            "[A1] $\\lambda = \\frac{33}{222} = \\frac{11}{74}$ (or $0.149$).",
+            "[A1] $\\left(-\\frac{143}{74}, \\frac{77}{74}, -\\frac{11}{37}\\right)$ or $(-1.93, 1.04, -0.297)$."
+          ],
+          "examinerNotes": "The closest point is always the foot of the perpendicular from the origin to the plane."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Calculate",
+          "context": "A second plane, $\\Pi_2$, has equation $x - 2y + z = 3$.",
+          "prompt": "Calculate the angle between the two planes.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify both normal vectors",
+              "explanation": "Read the normals from the Cartesian equations.",
+              "math": "\\mathbf{n}_1 = \\begin{pmatrix} -13 \\\\ 7 \\\\ -2 \\end{pmatrix}, \\quad \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ -2 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Apply the cosine formula",
+              "explanation": "The acute angle $\\theta$ between two planes equals the acute angle between their normals.",
+              "math": "\\cos\\theta = \\frac{|\\mathbf{n}_1 \\cdot \\mathbf{n}_2|}{|\\mathbf{n}_1|\\,|\\mathbf{n}_2|} = \\frac{|-13 - 14 - 2|}{\\sqrt{222}\\sqrt{6}} = \\frac{29}{\\sqrt{1332}}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Evaluate θ",
+              "explanation": "Take the inverse cosine.",
+              "math": "\\theta = \\arccos\\left(\\frac{29}{\\sqrt{1332}}\\right) \\approx 37.4^\\circ \\text{ (or } 0.652\\text{ rad)}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Correct normals $\\mathbf{n}_1$ and $\\mathbf{n}_2$.",
+            "[M1] Applying $\\cos\\theta = \\frac{|\\mathbf{n}_1\\cdot\\mathbf{n}_2|}{|\\mathbf{n}_1||\\mathbf{n}_2|}$.",
+            "[A1] $\\cos\\theta = \\frac{29}{\\sqrt{1332}} \\approx 0.7946$.",
+            "[A1] $\\theta = 37.4^\\circ$ (or $0.652\\text{ rad}$)."
+          ],
+          "examinerNotes": "Taking the absolute value of the dot product ensures you find the acute angle between the planes."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q9",
+      "label": "Plane Intercepts, Pyramid Volume and Area",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "IB Math AA HL — Vectors Practice (Q13)",
+      "subtopics": [
+        "equations of planes",
+        "vector to Cartesian form",
+        "angle between line and plane",
+        "volume of pyramid",
+        "distance from origin"
+      ],
+      "context": "A plane $\\pi$ has vector equation $\\mathbf{r} = (-2\\mathbf{i} + 3\\mathbf{j} - 2\\mathbf{k}) + \\lambda(2\\mathbf{i} + 3\\mathbf{j} + 2\\mathbf{k}) + \\mu(6\\mathbf{i} - 3\\mathbf{j} + 2\\mathbf{k})$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the Cartesian equation of the plane $\\pi$ is $3x + 2y - 6z = 12$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Compute the normal vector",
+              "explanation": "Take the cross product of the two direction vectors $\\mathbf{d}_1 = \\begin{pmatrix} 2 \\\\ 3 \\\\ 2 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} 6 \\\\ -3 \\\\ 2 \\end{pmatrix}$.",
+              "math": "\\mathbf{d}_1 \\times \\mathbf{d}_2 = \\begin{pmatrix} 6 - (-6) \\\\ 12 - 4 \\\\ -6 - 18 \\end{pmatrix} = \\begin{pmatrix} 12 \\\\ 8 \\\\ -24 \\end{pmatrix}",
+              "markTag": "[M1][A1][A1]"
+            },
+            {
+              "label": "Simplify normal and substitute point",
+              "explanation": "Divide by $4$ to obtain $\\mathbf{n} = \\begin{pmatrix} 3 \\\\ 2 \\\\ -6 \\end{pmatrix}$ and substitute $(-2, 3, -2)$.",
+              "math": "3(-2) + 2(3) - 6(-2) = -6 + 6 + 12 = 12 \\implies 3x + 2y - 6z = 12",
+              "markTag": "[M1][A1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Attempting $\\mathbf{d}_1 \\times \\mathbf{d}_2$.",
+            "[A1][A1] Correct cross product $(12, 8, -24)$ (or simplified $(3, 2, -6)$).",
+            "[M1] Substituting $(-2, 3, -2)$ into $\\mathbf{r}\\cdot\\mathbf{n} = d$.",
+            "[A1] Obtaining $d = 12$.",
+            "[A1] Clearly stating $3x + 2y - 6z = 12$."
+          ],
+          "examinerNotes": "Never skip simplifying the normal before substituting to avoid large numbers."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "The plane $\\pi$ meets the $x$, $y$ and $z$ axes at $\\text{A}$, $\\text{B}$ and $\\text{C}$ respectively. Find the coordinates of $\\text{A}$, $\\text{B}$ and $\\text{C}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find each axis intercept",
+              "explanation": "Set the other two coordinates to $0$ in $3x + 2y - 6z = 12$.",
+              "math": "\\text{A}(4, 0, 0), \\qquad \\text{B}(0, 6, 0), \\qquad \\text{C}(0, 0, -2)",
+              "markTag": "[A1][A1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\text{A}(4, 0, 0)$.",
+            "[A1] $\\text{B}(0, 6, 0)$.",
+            "[A1] $\\text{C}(0, 0, -2)$."
+          ],
+          "examinerNotes": "Pay attention to the negative sign for $\\text{C}$: $-6z = 12 \\implies z = -2$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the volume of the pyramid $\\text{OABC}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the right-angled base OAB",
+              "explanation": "The three edges $\\text{OA}, \\text{OB}, \\text{OC}$ are mutually perpendicular with lengths $4$, $6$, and $2$.",
+              "math": "V = \\frac{1}{3} \\times \\left(\\frac{1}{2} \\times 4 \\times 6\\right) \\times 2 = \\frac{1}{6} \\times 48 = 8",
+              "markTag": "[M1][M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Base area $\\text{OAB} = \\frac{1}{2}(4)(6) = 12$.",
+            "[M1] Volume $= \\frac{1}{3} \\times 12 \\times 2$ (using positive length $\\text{OC} = 2$).",
+            "[A1] $V = 8$."
+          ],
+          "examinerNotes": "Use positive length $|z| = 2$ for the height."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the angle between the plane $\\pi$ and the $x$-axis.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the line-plane angle formula",
+              "explanation": "The $x$-axis has direction vector $\\mathbf{i} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}$ and $\\pi$ has normal $\\mathbf{n} = \\begin{pmatrix} 3 \\\\ 2 \\\\ -6 \\end{pmatrix}$ with $|\\mathbf{n}| = \\sqrt{9+4+36} = 7$.",
+              "math": "\\sin\\theta = \\frac{|\\mathbf{n}\\cdot\\mathbf{i}|}{|\\mathbf{n}|\\,|\\mathbf{i}|} = \\frac{3}{7}",
+              "markTag": "[M1][A1][A1]"
+            },
+            {
+              "label": "Solve for θ",
+              "explanation": "Take the inverse sine.",
+              "math": "\\theta = \\arcsin\\left(\\frac{3}{7}\\right) \\approx 25.4^\\circ \\text{ (or } 0.443\\text{ rad)}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $\\sin\\theta = \\frac{|\\mathbf{n}\\cdot\\mathbf{i}|}{|\\mathbf{n}||\\mathbf{i}|}$.",
+            "[A1] $|\\mathbf{n}| = 7$ and $|\\mathbf{n}\\cdot\\mathbf{i}| = 3$.",
+            "[A1] $\\sin\\theta = \\frac{3}{7}$.",
+            "[A1] $\\theta = 25.4^\\circ$ (or $0.443\\text{ rad}$)."
+          ],
+          "examinerNotes": "Because $|\\mathbf{n}| = 7$ is exact, part (e) simplifies neatly to an exact fraction."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Hence, or otherwise, find the distance from the origin to the plane $\\pi$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the right triangle formed with OA",
+              "explanation": "Since $\\text{OA} = 4$ lies along the $x$-axis and makes angle $\\theta$ with $\\pi$, the perpendicular distance from $\\text{O}$ to $\\pi$ is $\\text{OA}\\sin\\theta$.",
+              "math": "d = \\text{OA}\\sin\\theta = 4 \\times \\frac{3}{7} = \\frac{12}{7}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $d = 4\\sin\\theta$ (or point-to-plane distance formula $\\frac{12}{7}$).",
+            "[A1] $d = \\frac{12}{7}$ (or $1.71$)."
+          ],
+          "examinerNotes": "Always prefer the exact value $\\frac{12}{7}$ for follow-through in part (f)."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Using your answers from (c) and (e), find the area of the triangle $\\text{ABC}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rearrange the pyramid volume formula",
+              "explanation": "Treating $\\text{ABC}$ as the base of pyramid $\\text{OABC}$, the perpendicular height from $\\text{O}$ is $d = \\frac{12}{7}$.",
+              "math": "V = \\frac{1}{3} \\cdot \\text{Area}_{\\text{ABC}} \\cdot d \\implies \\text{Area}_{\\text{ABC}} = \\frac{3V}{d} = \\frac{3(8)}{12/7} = 14",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Setting $\\frac{1}{3} \\times \\text{Area}_{\\text{ABC}} \\times \\frac{12}{7} = 8$.",
+            "[A1] $\\text{Area}_{\\text{ABC}} = 14$."
+          ],
+          "examinerNotes": "Check with $\\frac{1}{2}|\\overrightarrow{\\text{AB}}\\times\\overrightarrow{\\text{AC}}|$: $\\frac{1}{2}|(-4,6,0)\\times(-4,0,-2)| = \\frac{1}{2}|(-12,-8,24)| = \\frac{28}{2} = 14$!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q10",
+      "label": "Cube Midpoints, Plane MNP and Line AG",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "IB Math AA HL — Vectors Practice (Q17)",
+      "subtopics": [
+        "cube geometry",
+        "midpoints",
+        "vector product",
+        "equations of planes",
+        "intersection line and plane"
+      ],
+      "context": "The diagram shows a cube $\\text{OABCDEFG}$. Let $\\text{O}$ be the origin, $(\\text{OA})$ the $x$-axis, $(\\text{OC})$ the $y$-axis and $(\\text{OD})$ the $z$-axis. Let $\\text{M}$, $\\text{N}$ and $\\text{P}$ be the midpoints of $[\\text{FG}]$, $[\\text{DG}]$ and $[\\text{CG}]$, respectively. The coordinates of $\\text{F}$ are $(2, 2, 2)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-17-equations-of-planes/cube-oabcdefg.svg",
+          "alt": "Cube OABCDEFG with origin O, A on x-axis, C on y-axis, D on z-axis, and vertex F at (2, 2, 2)",
+          "caption": "Cube OABCDEFG in 3D Cartesian axes"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the position vectors $\\overrightarrow{\\text{OM}}$, $\\overrightarrow{\\text{ON}}$ and $\\overrightarrow{\\text{OP}}$ in component form.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify vertices of the cube",
+              "explanation": "Since $\\text{F} = (2,2,2)$, the side length is $2$. Thus $\\text{C} = (0,2,0)$, $\\text{D} = (0,0,2)$, $\\text{G} = (0,2,2)$.",
+              "math": "\\overrightarrow{\\text{OM}} = \\frac{\\text{F}+\\text{G}}{2} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}, \\quad \\overrightarrow{\\text{ON}} = \\frac{\\text{D}+\\text{G}}{2} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 2 \\end{pmatrix}, \\quad \\overrightarrow{\\text{OP}} = \\frac{\\text{C}+\\text{G}}{2} = \\begin{pmatrix} 0 \\\\ 2 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[A1][A1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\overrightarrow{\\text{OM}} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$.",
+            "[A1] $\\overrightarrow{\\text{ON}} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 2 \\end{pmatrix}$.",
+            "[A1] $\\overrightarrow{\\text{OP}} = \\begin{pmatrix} 0 \\\\ 2 \\\\ 1 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Each midpoint lies on one of the three edges meeting at $\\text{G}(0,2,2)$, so it differs from $\\text{G}$ by $-1$ in one coordinate."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\overrightarrow{\\text{MP}} \\times \\overrightarrow{\\text{MN}}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find vectors MP and MN",
+              "explanation": "Subtract $\\overrightarrow{\\text{OM}}$ from $\\overrightarrow{\\text{OP}}$ and $\\overrightarrow{\\text{ON}}$.",
+              "math": "\\overrightarrow{\\text{MP}} = \\begin{pmatrix} -1 \\\\ 0 \\\\ -1 \\end{pmatrix}, \\qquad \\overrightarrow{\\text{MN}} = \\begin{pmatrix} -1 \\\\ -1 \\\\ 0 \\end{pmatrix}",
+              "markTag": "[A1][A1]"
+            },
+            {
+              "label": "Compute the cross product",
+              "explanation": "Evaluate $\\overrightarrow{\\text{MP}} \\times \\overrightarrow{\\text{MN}}$.",
+              "math": "\\overrightarrow{\\text{MP}} \\times \\overrightarrow{\\text{MN}} = \\begin{pmatrix} 0 - 1 \\\\ 1 - 0 \\\\ 1 - 0 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\overrightarrow{\\text{MP}} = \\begin{pmatrix} -1 \\\\ 0 \\\\ -1 \\end{pmatrix}$.",
+            "[A1] $\\overrightarrow{\\text{MN}} = \\begin{pmatrix} -1 \\\\ -1 \\\\ 0 \\end{pmatrix}$.",
+            "[M1] Attempting $\\overrightarrow{\\text{MP}}\\times\\overrightarrow{\\text{MN}}$.",
+            "[A1] $\\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Double-check the middle ($\\mathbf{j}$) sign: $(-1)(-1) - (-1)(0) = 1$, wait: $\\mathbf{j}$-component is $(a_3 b_1 - a_1 b_3) = (-1)(-1) - (-1)(0) = 1$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Calculate",
+          "prompt": "Hence calculate the area of the triangle $\\text{MNP}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply triangle area formula",
+              "explanation": "Use $\\text{Area} = \\frac{1}{2}|\\overrightarrow{\\text{MP}} \\times \\overrightarrow{\\text{MN}}|$.",
+              "math": "\\text{Area}_{\\text{MNP}} = \\frac{1}{2}\\sqrt{(-1)^2 + 1^2 + 1^2} = \\frac{\\sqrt{3}}{2}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using $\\frac{1}{2}|\\overrightarrow{\\text{MP}}\\times\\overrightarrow{\\text{MN}}|$.",
+            "[A1] $\\frac{\\sqrt{3}}{2}$."
+          ],
+          "examinerNotes": "Notice $\\text{MNP}$ is an equilateral triangle of side $\\sqrt{2}$, whose area is $\\frac{\\sqrt{3}}{4}(\\sqrt{2})^2 = \\frac{\\sqrt{3}}{2}$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence show that the line $(\\text{AG})$ is perpendicular to the plane $\\text{MNP}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find direction vector AG",
+              "explanation": "With $\\text{A}(2,0,0)$ and $\\text{G}(0,2,2)$, compute $\\overrightarrow{\\text{AG}}$.",
+              "math": "\\overrightarrow{\\text{AG}} = \\begin{pmatrix} 0 - 2 \\\\ 2 - 0 \\\\ 2 - 0 \\end{pmatrix} = \\begin{pmatrix} -2 \\\\ 2 \\\\ 2 \\end{pmatrix} = 2\\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix} = 2\\bigl(\\overrightarrow{\\text{MP}} \\times \\overrightarrow{\\text{MN}}\\bigr)",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Conclude perpendicularity",
+              "explanation": "Since $\\overrightarrow{\\text{AG}}$ is a scalar multiple of the plane's normal vector, $(\\text{AG})$ is perpendicular to plane $\\text{MNP}$.",
+              "math": "\\overrightarrow{\\text{AG}} \\parallel \\mathbf{n} \\implies (\\text{AG}) \\perp \\text{MNP}",
+              "markTag": "[R1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Computing $\\overrightarrow{\\text{AG}} = (-2, 2, 2)$.",
+            "[A1] Showing $\\overrightarrow{\\text{AG}} = 2(\\overrightarrow{\\text{MP}}\\times\\overrightarrow{\\text{MN}})$.",
+            "[R1] Concluding $(\\text{AG})$ is perpendicular to plane $\\text{MNP}$."
+          ],
+          "examinerNotes": "Because of the word 'Hence', use the cross product from (b) rather than checking dot products separately."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the equation of the plane $\\text{MNP}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute normal and point M",
+              "explanation": "Use normal $\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}$ and point $\\text{M}(1, 2, 2)$.",
+              "math": "-x + y + z = -1 + 2 + 2 = 3",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Using normal $(-1, 1, 1)$ (or $(-2, 2, 2)$) and a point among $\\text{M}, \\text{N}, \\text{P}$.",
+            "[A1] $-x + y + z = 3$ (or $x - y - z = -3$)."
+          ],
+          "examinerNotes": "Verify all three points: $\\text{N}: 0+1+2=3$, $\\text{P}: 0+2+1=3$. Exact!"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the coordinates of the point where the line $(\\text{AG})$ meets the plane $\\text{MNP}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write vector equation of line AG",
+              "explanation": "Use point $\\text{A}(2, 0, 0)$ and simplified direction vector $\\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 2 \\\\ 0 \\\\ 0 \\end{pmatrix} + \\lambda\\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Substitute into plane MNP",
+              "explanation": "Substitute $(2-\\lambda, \\lambda, \\lambda)$ into $-x + y + z = 3$.",
+              "math": "-(2 - \\lambda) + \\lambda + \\lambda = 3 \\implies 3\\lambda = 5 \\implies \\lambda = \\frac{5}{3}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Compute the intersection coordinates",
+              "explanation": "Substitute $\\lambda = \\frac{5}{3}$ back into the line equation.",
+              "math": "\\left(2 - \\frac{5}{3},\\; \\frac{5}{3},\\; \\frac{5}{3}\\right) = \\left(\\frac{1}{3},\\; \\frac{5}{3},\\; \\frac{5}{3}\\right)",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1][A1] Correct equation of line $(\\text{AG})$, e.g. $\\mathbf{r} = (2,0,0) + \\lambda(-1,1,1)$.",
+            "[M1] Substituting line into $-x + y + z = 3$.",
+            "[A1] $\\lambda = \\frac{5}{3}$.",
+            "[M1] Substituting $\\lambda$ back into line.",
+            "[A1] $\\left(\\frac{1}{3}, \\frac{5}{3}, \\frac{5}{3}\\right)$."
+          ],
+          "examinerNotes": "Sanity check: $\\left(\\frac{1}{3}, \\frac{5}{3}, \\frac{5}{3}\\right)$ is the centroid of $\\triangle\\text{MNP}$: $\\frac{1}{3}\\bigl((1,2,2)+(0,1,2)+(0,2,1)\\bigr) = \\left(\\frac{1}{3}, \\frac{5}{3}, \\frac{5}{3}\\right)$!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q11",
+      "label": "Plane Containing a Line and Point",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "Vectors 2nd part (P2), Q24",
+      "subtopics": [
+        "Cartesian equation of a plane",
+        "cross product",
+        "normal vector"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "The vector equation of line $l$ is given as $\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 3 \\\\ 6 \\end{pmatrix} + \\lambda \\begin{pmatrix} -1 \\\\ 2 \\\\ -1 \\end{pmatrix}$. Find the Cartesian equation of the plane containing the line $l$ and the point $A(4, -2, 5)$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find two non-parallel vectors in the plane",
+              "explanation": "Use the direction vector $\\mathbf{d}$ of $l$ and the vector from $P(1,3,6)$ on $l$ to $A(4,-2,5)$.",
+              "math": "\\mathbf{d} = \\begin{pmatrix} -1 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\qquad \\overrightarrow{PA} = \\begin{pmatrix} 4 \\\\ -2 \\\\ 5 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 3 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ -5 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Compute the normal vector via cross product",
+              "explanation": "The normal vector is perpendicular to both $\\mathbf{d}$ and $\\overrightarrow{PA}$.",
+              "math": "\\mathbf{n} = \\mathbf{d} \\times \\overrightarrow{PA} = \\begin{pmatrix} -1 \\\\ 2 \\\\ -1 \\end{pmatrix} \\times \\begin{pmatrix} 3 \\\\ -5 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} -2 - 5 \\\\ -3 - 1 \\\\ 5 - 6 \\end{pmatrix} = \\begin{pmatrix} -7 \\\\ -4 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the Cartesian equation of the plane",
+              "explanation": "Use $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ with normal $\\begin{pmatrix} 7 \\\\ 4 \\\\ 1 \\end{pmatrix}$ and point $P(1,3,6)$.",
+              "math": "7(1) + 4(3) + 1(6) = 25 \\implies 7x + 4y + z = 25",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Identifying a point $P(1,3,6)$ on $l$ and forming $\\overrightarrow{PA}$ [M1]",
+            "Correct vector $\\overrightarrow{PA} = \\begin{pmatrix} 3 \\\\ -5 \\\\ -1 \\end{pmatrix}$ [A1]",
+            "Attempting the cross product $\\mathbf{d} \\times \\overrightarrow{PA}$ [M1]",
+            "Correct normal $\\begin{pmatrix} -7 \\\\ -4 \\\\ -1 \\end{pmatrix}$ (or $\\begin{pmatrix} 7 \\\\ 4 \\\\ 1 \\end{pmatrix}$) [A1]",
+            "Substituting a point into $\\mathbf{r}\\cdot\\mathbf{n} = d$ [M1]",
+            "$7x + 4y + z = 25$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Quick check: substitute $A(4,-2,5)$ into $7x + 4y + z$: $28 - 8 + 5 = 25$. Always verify both points!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q12",
+      "label": "Triangle, Plane, Distance and Reflection",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 25,
+      "source": "Vectors 2nd part (P1), Q37",
+      "subtopics": [
+        "cross product",
+        "area of a triangle",
+        "Cartesian equation of a plane",
+        "line-plane intersection",
+        "unit normal",
+        "reflection in a plane"
+      ],
+      "context": "Consider the points $A(1, 2, 1)$, $B(0, -1, 2)$, $C(1, 0, 2)$ and $D(2, -1, -6)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the vectors $\\overrightarrow{AB}$ and $\\overrightarrow{BC}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Use $\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$ and $\\overrightarrow{BC} = \\mathbf{c} - \\mathbf{b}$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} -1 \\\\ -3 \\\\ 1 \\end{pmatrix}, \\qquad \\overrightarrow{BC} = \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}",
+              "markTag": "(A1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{AB} = \\begin{pmatrix} -1 \\\\ -3 \\\\ 1 \\end{pmatrix}$ [A1]",
+            "$\\overrightarrow{BC} = \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Double-check every sign carefully since subsequent parts depend on these vectors."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate $\\overrightarrow{AB} \\times \\overrightarrow{BC}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the cross product",
+              "explanation": "Use the determinant formula.",
+              "math": "\\overrightarrow{AB} \\times \\overrightarrow{BC} = \\begin{pmatrix} -1 \\\\ -3 \\\\ 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 0 - 1 \\\\ 1 - 0 \\\\ -1 + 3 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Attempting cross product [M1]",
+            "$\\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Quick check: $\\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix} = 0$ and $\\cdot \\begin{pmatrix} -1 \\\\ -3 \\\\ 1 \\end{pmatrix} = 1 - 3 + 2 = 0$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence, or otherwise, find the area of triangle $ABC$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the cross-product area formula",
+              "explanation": "$\\text{Area} = \\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{BC}|$.",
+              "math": "\\text{Area} = \\frac{1}{2}\\sqrt{(-1)^2 + 1^2 + 2^2} = \\frac{\\sqrt{6}}{2}",
+              "markTag": "(M1)(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Using $\\text{Area} = \\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{BC}|$ [M1]",
+            "Evaluating $|\\overrightarrow{AB} \\times \\overrightarrow{BC}| = \\sqrt{6}$ [M1]",
+            "$\\frac{\\sqrt{6}}{2}$ [A1]"
+          ],
+          "examinerNotes": "Leave the answer in exact radical form on Paper 1."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane $P$ containing the points $A$, $B$ and $C$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the normal vector from part (b)",
+              "explanation": "Take $\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$ and substitute $A(1, 2, 1)$.",
+              "math": "-1(1) + 1(2) + 2(1) = 3 \\implies -x + y + 2z = 3 \\quad (\\text{or } x - y - 2z = -3)",
+              "markTag": "(M1)(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Using normal $\\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$ [M1]",
+            "Substituting a point $A, B,$ or $C$ [M1]",
+            "$-x + y + 2z = 3$ (or $x - y - 2z = -3$) [A1]"
+          ],
+          "examinerNotes": "Verify $B(0,-1,2)$: $0 - 1 + 4 = 3$. Verify $C(1,0,2)$: $-1 + 0 + 4 = 3$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find a set of parametric equations for the line $L$ through the point $D$ and perpendicular to the plane $P$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write parametric equations using point $D$ and normal $\\mathbf{n}$",
+              "explanation": "Line $L$ passes through $D(2,-1,-6)$ with direction $\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$.",
+              "math": "x = 2 - t, \\qquad y = -1 + t, \\qquad z = -6 + 2t, \\quad t \\in \\mathbb{R}",
+              "markTag": "(M1)(A1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Using normal $\\mathbf{n}$ as direction vector [M1]",
+            "Using point $D(2,-1,-6)$ [A1]",
+            "$x = 2 - t,\\ y = -1 + t,\\ z = -6 + 2t$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Be sure to write parametric equations ($x=, y=, z=$), not a vector equation."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Find the point of intersection $E$ of the line $L$ and the plane $P$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $L$ into the equation of $P$",
+              "explanation": "Substitute $x = 2-t$, $y = -1+t$, $z = -6+2t$ into $-x + y + 2z = 3$.",
+              "math": "-(2-t) + (-1+t) + 2(-6+2t) = 3 \\implies 6t - 15 = 3 \\implies t = 3",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find the coordinates of $E$",
+              "explanation": "Substitute $t = 3$ back into $L$.",
+              "math": "E(2 - 3,\\, -1 + 3,\\, -6 + 6) = (-1, 2, 0)",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Substituting parametric form of $L$ into $P$ [M1]",
+            "$t = 3$ [A1]",
+            "Substituting $t$ back into $L$ [M1]",
+            "$E(-1, 2, 0)$ [A1]"
+          ],
+          "examinerNotes": "Verify $E(-1,2,0)$ lies on $P$: $-(-1) + 2 + 0 = 3$."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance from the point $D$ to the plane $P$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $|\\overrightarrow{DE}|$",
+              "explanation": "Since $E$ is the foot of the perpendicular from $D$ to $P$, the distance is $|\\overrightarrow{DE}|$.",
+              "math": "\\overrightarrow{DE} = \\begin{pmatrix} -3 \\\\ 3 \\\\ 6 \\end{pmatrix} \\implies |\\overrightarrow{DE}| = \\sqrt{9 + 9 + 36} = \\sqrt{54} = 3\\sqrt{6}",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Finding $|\\overrightarrow{DE}| = \\sqrt{(-3)^2+3^2+6^2}$ (or point-to-plane formula) [M1]",
+            "$3\\sqrt{6}$ (or $\\sqrt{54}$) [A1]"
+          ],
+          "examinerNotes": "Notice $\\overrightarrow{DE} = 3\\mathbf{n}$, so $|\\overrightarrow{DE}| = 3|\\mathbf{n}| = 3\\sqrt{6}$."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "prompt": "Find a unit vector that is perpendicular to the plane $P$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Normalize the normal vector",
+              "explanation": "Divide $\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$ by its magnitude $|\\mathbf{n}| = \\sqrt{6}$.",
+              "math": "\\hat{\\mathbf{n}} = \\frac{1}{\\sqrt{6}}\\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Dividing $\\mathbf{n}$ by $|\\mathbf{n}| = \\sqrt{6}$ [M1]",
+            "$\\frac{1}{\\sqrt{6}}\\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$ (or negative) [A1]"
+          ],
+          "examinerNotes": "Both $+\\hat{\\mathbf{n}}$ and $-\\hat{\\mathbf{n}}$ are valid unit vectors perpendicular to $P$."
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Find",
+          "prompt": "The point $F$ is a reflection of $D$ in the plane $P$. Find the coordinates of $F$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the midpoint relationship",
+              "explanation": "$E(-1,2,0)$ is the midpoint of $DF$, so $\\overrightarrow{OF} = 2\\overrightarrow{OE} - \\overrightarrow{OD}$.",
+              "math": "\\overrightarrow{OF} = 2\\begin{pmatrix} -1 \\\\ 2 \\\\ 0 \\end{pmatrix} - \\begin{pmatrix} 2 \\\\ -1 \\\\ -6 \\end{pmatrix} = \\begin{pmatrix} -4 \\\\ 5 \\\\ 6 \\end{pmatrix}",
+              "markTag": "(M1)(M1)(A1)"
+            },
+            {
+              "label": "State the coordinates of $F$",
+              "explanation": "Write in coordinate form.",
+              "math": "F(-4, 5, 6)",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "Recognizing $E$ is the midpoint of $DF$ (or $t = 6$ on $L$) [M1]",
+            "Setting up $\\overrightarrow{OF} = \\overrightarrow{OE} + \\overrightarrow{DE}$ or $2\\overrightarrow{OE} - \\overrightarrow{OD}$ [M1]",
+            "Correct vector calculation [A1]",
+            "$F(-4, 5, 6)$ [A1]"
+          ],
+          "examinerNotes": "Equivalently, since $D$ is at $t = 0$ and $E$ is at $t = 3$, the reflection $F$ is at $t = 6$ on line $L$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q13",
+      "label": "Intersecting Lines, Plane and Isosceles Normal Triangle",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 29,
+      "source": "Vectors 2nd part (P1), Q38",
+      "subtopics": [
+        "intersecting lines",
+        "Cartesian equation of a plane",
+        "unit normal",
+        "3D geometry",
+        "perpendicular bisector"
+      ],
+      "context": "Consider the two lines $\\frac{x-2}{1} = \\frac{y-2}{3} = \\frac{z-3}{1}$ and $\\frac{x-2}{1} = \\frac{y-3}{4} = \\frac{z-4}{2}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that these lines intersect and find the coordinates of $P$, the point of intersection.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Convert both lines to parametric form",
+              "explanation": "Use parameters $s$ and $u$ respectively.",
+              "math": "L_1: \\begin{cases} x = 2 + s \\\\ y = 2 + 3s \\\\ z = 3 + s \\end{cases} \\qquad L_2: \\begin{cases} x = 2 + u \\\\ y = 3 + 4u \\\\ z = 4 + 2u \\end{cases}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Equate components and solve two equations",
+              "explanation": "From $x$-components, $s = u$. Substitute into the $y$-equation.",
+              "math": "2 + 3s = 3 + 4s \\implies s = -1, \\quad u = -1",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Verify in the third equation and state $P$",
+              "explanation": "Check the $z$-equation: $3 + (-1) = 2$ and $4 + 2(-1) = 2$.",
+              "math": "2 = 2 \\implies \\text{lines intersect at } P(1, -1, 2)",
+              "markTag": "(M1)(A1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Converting to parametric form with distinct parameters [M1][A1]",
+            "Equating $x, y, z$ components [M1]",
+            "Solving two equations [A1]",
+            "$s = -1$ and $u = -1$ [A1]",
+            "Checking values in the third equation [M1]",
+            "Concluding $2 = 2$ so lines intersect [A1]",
+            "$P(1, -1, 2)$ [A1]"
+          ],
+          "examinerNotes": "Always check the third equation explicitly to complete the proof of intersection."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane $\\Pi$ that contains the two lines.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Compute the normal vector",
+              "explanation": "Take the cross product of the two direction vectors.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 3 \\\\ 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 4 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 6 - 4 \\\\ 1 - 2 \\\\ 4 - 3 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Substitute point $P(1, -1, 2)$",
+              "explanation": "Use $\\mathbf{r}\\cdot\\mathbf{n} = \\mathbf{p}\\cdot\\mathbf{n}$.",
+              "math": "2(1) - (-1) + 2 = 5 \\implies 2x - y + z = 5",
+              "markTag": "(M1)(A1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Identifying direction vectors $\\begin{pmatrix} 1 \\\\ 3 \\\\ 1 \\end{pmatrix}$ and $\\begin{pmatrix} 1 \\\\ 4 \\\\ 2 \\end{pmatrix}$ [M1]",
+            "Attempting cross product [M1]",
+            "Correct normal $\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}$ [A1]",
+            "Substituting a point on $\\Pi$ [M1]",
+            "Correct constant $5$ [A1]",
+            "$2x - y + z = 5$ [A1]"
+          ],
+          "examinerNotes": "Verify $Q(3,4,3)$ from part (c) lies on $\\Pi$: $2(3) - 4 + 3 = 5$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "The point $Q(3, 4, 3)$ lies on $\\Pi$. The line $L$ passes through the midpoint of $[PQ]$. Point $S$ is on $L$ such that $|\\overrightarrow{PS}| = |\\overrightarrow{QS}| = 3$, and the triangle $PQS$ is normal to the plane $\\Pi$. Given that there are two possible positions for $S$, find their coordinates.",
+          "marks": 15,
+          "steps": [
+            {
+              "label": "Find the midpoint $M$ of $[PQ]$",
+              "explanation": "Average $P(1, -1, 2)$ and $Q(3, 4, 3)$.",
+              "math": "M\\left(2,\\, \\frac{3}{2},\\, \\frac{5}{2}\\right)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Establish that $L$ is normal to $\\Pi$",
+              "explanation": "Since $\\triangle PQS$ is isosceles with $|\\overrightarrow{PS}| = |\\overrightarrow{QS}|$, $MS \\perp PQ$. Since $\\triangle PQS$ is normal to $\\Pi$ and $PQ \\subset \\Pi$, the line $MS$ (i.e. $L$) must be normal to $\\Pi$.",
+              "math": "\\overrightarrow{MS} \\parallel \\mathbf{n} = \\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "(R1)(M1)(A1)"
+            },
+            {
+              "label": "Compute the distance $|\\overrightarrow{MS}|$ by Pythagoras",
+              "explanation": "Find $|\\overrightarrow{PQ}|$ and use right triangle $PMS$.",
+              "math": "\\overrightarrow{PQ} = \\begin{pmatrix} 2 \\\\ 5 \\\\ 1 \\end{pmatrix} \\implies |\\overrightarrow{PQ}| = \\sqrt{30} \\implies |\\overrightarrow{PM}| = \\frac{\\sqrt{30}}{2}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve for $|\\overrightarrow{MS}|$",
+              "explanation": "Apply Pythagoras in $\\triangle PMS$ with hypotenuse $|\\overrightarrow{PS}| = 3$.",
+              "math": "|\\overrightarrow{MS}| = \\sqrt{3^2 - \\left(\\frac{\\sqrt{30}}{2}\\right)^2} = \\sqrt{9 - \\frac{30}{4}} = \\sqrt{\\frac{3}{2}}",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Move $\\pm |\\overrightarrow{MS}|$ along the unit normal from $M$",
+              "explanation": "Since $|\\mathbf{n}| = \\sqrt{2^2 + (-1)^2 + 1^2} = \\sqrt{6}$, notice that $\\frac{|\\overrightarrow{MS}|}{|\\mathbf{n}|} = \\sqrt{\\frac{3/2}{6}} = \\frac{1}{2}$!",
+              "math": "\\overrightarrow{OS} = \\begin{pmatrix} 2 \\\\ \\frac{3}{2} \\\\ \\frac{5}{2} \\end{pmatrix} \\pm \\frac{1}{2}\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix} \\implies S_1(3, 1, 3), \\quad S_2(1, 2, 2)",
+              "markTag": "(M1)(M1)(A1)(A1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Finding midpoint $M\\left(2, \\frac{3}{2}, \\frac{5}{2}\\right)$ [M1][A1]",
+            "Justifying that $MS$ is perpendicular to $\\Pi$ [R1]",
+            "Using normal $\\mathbf{n} = \\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}$ as direction of $L$ [M1][A1]",
+            "Finding $\\overrightarrow{PQ} = \\begin{pmatrix} 2 \\\\ 5 \\\\ 1 \\end{pmatrix}$ and $|\\overrightarrow{PQ}| = \\sqrt{30}$ [M1][A1]",
+            "Applying Pythagoras $|\\overrightarrow{MS}|^2 = 9 - |\\overrightarrow{PM}|^2$ [M1][A1]",
+            "$|\\overrightarrow{MS}| = \\sqrt{\\frac{3}{2}}$ [A1]",
+            "Finding unit normal $\\frac{1}{\\sqrt{6}}\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}$ [M1]",
+            "Computing $\\overrightarrow{OM} \\pm |\\overrightarrow{MS}|\\hat{\\mathbf{n}}$ with scalar $\\pm \\frac{1}{2}$ [M1][A1]",
+            "$S_1(3, 1, 3)$ and $S_2(1, 2, 2)$ [A1][A1]"
+          ],
+          "examinerNotes": "The neat cancellation $\\frac{\\sqrt{3/2}}{\\sqrt{6}} = \\frac{1}{2}$ giving exact integer points $(3,1,3)$ and $(1,2,2)$ is a great self-check!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q14",
+      "label": "Plane from Cross Product (u and v)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "Vectors Questionbank (Q11)",
+      "subtopics": [
+        "vector product",
+        "equation of a plane",
+        "normal vector"
+      ],
+      "context": "Consider the vectors $\\mathbf{u} = 3\\mathbf{i} - \\mathbf{j} - 4\\mathbf{k}$ and $\\mathbf{v} = \\mathbf{i} + 2\\mathbf{j}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathbf{u} \\times \\mathbf{v}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the cross product",
+              "explanation": "Remember the $\\mathbf{k}$-component of $\\mathbf{v}$ is $0$.",
+              "math": "\\mathbf{u} \\times \\mathbf{v} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 3 & -1 & -4 \\\\ 1 & 2 & 0 \\end{vmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Evaluate",
+              "explanation": "Compute the three components.",
+              "math": "(0 - (-8))\\mathbf{i} - (0 - (-4))\\mathbf{j} + (6 - (-1))\\mathbf{k} = 8\\mathbf{i} - 4\\mathbf{j} + 7\\mathbf{k}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Valid cross product method [M1]",
+            "$\\mathbf{u} \\times \\mathbf{v} = 8\\mathbf{i} - 4\\mathbf{j} + 7\\mathbf{k}$ (or $\\begin{pmatrix}8\\\\-4\\\\7\\end{pmatrix}$) [A1]"
+          ],
+          "examinerNotes": "Double-check orthogonality: $(8,-4,7)\\cdot(3,-1,-4) = 24+4-28 = 0$ and $(8,-4,7)\\cdot(1,2,0) = 8-8 = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the Cartesian equation of the plane containing the vectors $\\mathbf{u}$ and $\\mathbf{v}$, and passing through the point $P(1, -2, 2)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the normal vector",
+              "explanation": "The cross product $\\mathbf{n} = \\mathbf{u} \\times \\mathbf{v} = (8, -4, 7)^T$ is normal to the plane.",
+              "math": "8x - 4y + 7z = d",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Substitute point P to find d",
+              "explanation": "Compute $d = \\mathbf{n} \\cdot \\overrightarrow{OP}$.",
+              "math": "d = 8(1) - 4(-2) + 7(2) = 8 + 8 + 14 = 30",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "State the Cartesian equation",
+              "explanation": "Write the completed plane equation.",
+              "math": "8x - 4y + 7z = 30",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Using $\\mathbf{n} = (8, -4, 7)^T$ in $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ [M1]",
+            "Substituting $P(1, -2, 2)$ to find $d = 30$ [M1]",
+            "$8x - 4y + 7z = 30$ [A1]"
+          ],
+          "examinerNotes": "The coefficients of $x, y, z$ in the Cartesian equation are always the components of the normal vector $\\mathbf{n}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q15",
+      "label": "Plane from Cross Product (a and b)",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "Vectors Questionbank (Q12)",
+      "subtopics": [
+        "vector product",
+        "equation of a plane",
+        "normal vector"
+      ],
+      "context": "Consider the vectors $\\mathbf{a} = 2\\mathbf{i} + \\mathbf{j} - 4\\mathbf{k}$ and $\\mathbf{b} = \\mathbf{i} - 2\\mathbf{j} + 5\\mathbf{k}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathbf{a} \\times \\mathbf{b}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the determinant",
+              "explanation": "Use the cross product determinant formula.",
+              "math": "\\mathbf{a} \\times \\mathbf{b} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2 & 1 & -4 \\\\ 1 & -2 & 5 \\end{vmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Evaluate",
+              "explanation": "Compute each component with alternating signs.",
+              "math": "(5 - 8)\\mathbf{i} - (10 - (-4))\\mathbf{j} + (-4 - 1)\\mathbf{k} = -3\\mathbf{i} - 14\\mathbf{j} - 5\\mathbf{k}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Valid cross product method [M1]",
+            "$\\mathbf{a} \\times \\mathbf{b} = -3\\mathbf{i} - 14\\mathbf{j} - 5\\mathbf{k}$ (or $\\begin{pmatrix}-3\\\\-14\\\\-5\\end{pmatrix}$) [A1]"
+          ],
+          "examinerNotes": "Quick check: $(-3,-14,-5)\\cdot(2,1,-4) = -6-14+20 = 0$ and $(-3,-14,-5)\\cdot(1,-2,5) = -3+28-25 = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the Cartesian equation of the plane containing the vectors $\\mathbf{a}$ and $\\mathbf{b}$ and passing through the point $P(2, -1, 0)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the normal vector",
+              "explanation": "Take $\\mathbf{n} = \\mathbf{a} \\times \\mathbf{b} = (-3, -14, -5)^T$.",
+              "math": "-3x - 14y - 5z = d",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Substitute point P(2, -1, 0)",
+              "explanation": "Evaluate $d = \\mathbf{n} \\cdot \\overrightarrow{OP}$.",
+              "math": "d = (-3)(2) - 14(-1) - 5(0) = -6 + 14 = 8",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Write the Cartesian equation",
+              "explanation": "Both signs conventions are equivalent.",
+              "math": "-3x - 14y - 5z = 8 \\quad (\\text{or } 3x + 14y + 5z = -8)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Using normal $\\mathbf{n} = (-3, -14, -5)^T$ [M1]",
+            "Substituting $P(2, -1, 0)$ to find constant [M1]",
+            "$3x + 14y + 5z = -8$ (or $-3x - 14y - 5z = 8$) [A1]"
+          ],
+          "examinerNotes": "Multiplying the entire equation by $-1$ produces a cleaner positive leading coefficient and represents the exact same plane."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q16",
+      "label": "Unknown Components in Cross Product and Plane",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "Vectors Questionbank (Q15)",
+      "subtopics": [
+        "vector product",
+        "simultaneous equations",
+        "equation of a plane"
+      ],
+      "context": "Consider the vectors given by $\\mathbf{u} = \\mathbf{i} + 3\\mathbf{j} - 4\\mathbf{k}$ and $\\mathbf{v} = a\\mathbf{i} + c\\mathbf{k}$, where $a$ and $c$ are constants. It is given that $\\mathbf{u} \\times \\mathbf{v} = 3\\mathbf{i} + b\\mathbf{j} - 6\\mathbf{k}$, where $b$ is a constant.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of each of the constants $a$, $b$ and $c$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute u × v symbolically",
+              "explanation": "Note that the $\\mathbf{j}$-component of $\\mathbf{v}$ is $0$.",
+              "math": "\\mathbf{u} \\times \\mathbf{v} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 3 & -4 \\\\ a & 0 & c \\end{vmatrix} = 3c\\,\\mathbf{i} - (c + 4a)\\mathbf{j} - 3a\\,\\mathbf{k}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Equate i and k components",
+              "explanation": "Compare with $3\\mathbf{i} + b\\mathbf{j} - 6\\mathbf{k}$.",
+              "math": "3c = 3 \\implies c = 1, \\qquad -3a = -6 \\implies a = 2",
+              "markTag": "[A1][A1]"
+            },
+            {
+              "label": "Find b",
+              "explanation": "Substitute $a = 2$ and $c = 1$ into the $\\mathbf{j}$-component.",
+              "math": "b = -(c + 4a) = -(1 + 8) = -9",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Setting up determinant for $\\mathbf{u} \\times \\mathbf{v}$ [M1]",
+            "$\\mathbf{u} \\times \\mathbf{v} = (3c)\\mathbf{i} + (-4a - c)\\mathbf{j} + (-3a)\\mathbf{k}$ [A1]",
+            "$c = 1$ [A1]",
+            "$a = 2$ [A1]",
+            "$b = -9$ [A1]"
+          ],
+          "examinerNotes": "Watch the negative sign on the $\\mathbf{j}$-minor: $-(1\\cdot c - (-4)a) = -c - 4a = -9$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the Cartesian equation of the plane containing the vectors $\\mathbf{u}$ and $\\mathbf{v}$ and passing through the point $P(3, 1, 0)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the normal vector",
+              "explanation": "Take $\\mathbf{n} = \\mathbf{u} \\times \\mathbf{v} = (3, -9, -6)^T$. Substitute $P(3, 1, 0)$.",
+              "math": "d = 3(3) - 9(1) - 6(0) = 9 - 9 = 0",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Write and simplify the equation",
+              "explanation": "Divide through by $3$ for the simplest form.",
+              "math": "3x - 9y - 6z = 0 \\iff x - 3y - 2z = 0",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Using normal $(3, -9, -6)^T$ (or $(1,-3,-2)^T$) with $P(3,1,0)$ [M1]",
+            "$x - 3y - 2z = 0$ (or $3x - 9y - 6z = 0$) [A1]"
+          ],
+          "examinerNotes": "Because $d = 0$, this plane passes through the origin."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q17",
+      "label": "Plane Containing Two Points Perpendicular to Plane",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "IB Math AA HL Vectors Practice (Q41)",
+      "subtopics": [
+        "planes",
+        "Cartesian equation",
+        "cross product",
+        "perpendicular planes"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane $\\Pi$ containing the points $\\text{A}(3, -1, 3)$ and $\\text{B}(4, 1, -1)$, and perpendicular to the plane $2x - 5y + z = 10$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Identify two vectors parallel to $\\Pi$",
+              "explanation": "The vector $\\overrightarrow{\\text{AB}}$ lies in $\\Pi$. Since $\\Pi$ is perpendicular to $2x - 5y + z = 10$, the normal vector $\\mathbf{n}_1 = \\begin{pmatrix} 2 \\\\ -5 \\\\ 1 \\end{pmatrix}$ is parallel to $\\Pi$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 4 \\\\ 1 \\\\ -1 \\end{pmatrix} - \\begin{pmatrix} 3 \\\\ -1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -4 \\end{pmatrix}, \\qquad \\mathbf{n}_1 = \\begin{pmatrix} 2 \\\\ -5 \\\\ 1 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find a normal vector to $\\Pi$",
+              "explanation": "Take the cross product $\\mathbf{n} = \\overrightarrow{\\text{AB}} \\times \\mathbf{n}_1$.",
+              "math": "\\mathbf{n} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 2 & -4 \\\\ 2 & -5 & 1 \\end{vmatrix} = \\begin{pmatrix} 2 - 20 \\\\ -(1 - (-8)) \\\\ -5 - 4 \\end{pmatrix} = \\begin{pmatrix} -18 \\\\ -9 \\\\ -9 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify the normal vector",
+              "explanation": "Divide by $-9$ to obtain the simplest normal vector $\\mathbf{n}' = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}$.",
+              "math": "2x + y + z = d",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute point $\\text{A}$ (and check $\\text{B}$)",
+              "explanation": "Substitute $\\text{A}(3, -1, 3)$ into $2x + y + z = d$: $2(3) + (-1) + 3 = 8$. Check $\\text{B}(4, 1, -1)$: $2(4) + 1 + (-1) = 8$.",
+              "math": "2x + y + z = 8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Finding $\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -4 \\end{pmatrix}$ and identifying $\\mathbf{n}_1 = \\begin{pmatrix} 2 \\\\ -5 \\\\ 1 \\end{pmatrix}$ [M1][A1]",
+            "Cross product $\\overrightarrow{\\text{AB}} \\times \\mathbf{n}_1 = \\begin{pmatrix} -18 \\\\ -9 \\\\ -9 \\end{pmatrix}$ [M1][A1]",
+            "Substituting $\\text{A}$ or $\\text{B}$ into $\\mathbf{r}\\cdot\\mathbf{n} = d$ [M1]",
+            "$2x + y + z = 8$ (or equivalent multiple) [A1]"
+          ],
+          "examinerNotes": "Always check your final plane equation using the second point $\\text{B}$ and verify $\\mathbf{n} \\cdot \\mathbf{n}_1 = 2(2) + 1(-5) + 1(1) = 0$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.17-q18",
+      "label": "Parallelogram Vectors, Area, Normal Line and Plane",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 23,
+      "source": "IB Math AA HL Vectors Practice (Q50)",
+      "subtopics": [
+        "parallelogram",
+        "position vectors",
+        "area using cross product",
+        "equations of planes",
+        "axis intercepts"
+      ],
+      "context": "The points $\\text{A}$, $\\text{B}$, $\\text{C}$ and $\\text{D}$ have position vectors $\\mathbf{a}$, $\\mathbf{b}$, $\\mathbf{c}$ and $\\mathbf{d}$, relative to the origin $\\text{O}$.\n\nIt is given that $\\overrightarrow{\\text{AD}} = \\overrightarrow{\\text{BC}}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why $\\text{ABCD}$ is a parallelogram.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Interpret equal vectors geometrically",
+              "explanation": "Because $\\overrightarrow{\\text{AD}} = \\overrightarrow{\\text{BC}}$, the opposite sides $[\\text{AD}]$ and $[\\text{BC}]$ are both parallel and equal in length. Therefore $\\text{ABCD}$ is a parallelogram.",
+              "math": "\\overrightarrow{\\text{AD}} = \\overrightarrow{\\text{BC}} \\implies \\text{AD} \\parallel \\text{BC} \\text{ and } |\\overrightarrow{\\text{AD}}| = |\\overrightarrow{\\text{BC}}|",
+              "markTag": "R1R1"
+            }
+          ],
+          "markscheme": [
+            "Opposite sides $[\\text{AD}]$ and $[\\text{BC}]$ are parallel [R1]",
+            "Opposite sides $[\\text{AD}]$ and $[\\text{BC}]$ are equal in length (hence parallelogram) [R1]"
+          ],
+          "examinerNotes": "Mention both equal length AND parallel direction."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Using vector algebra, show that $\\overrightarrow{\\text{AB}} = \\overrightarrow{\\text{DC}}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $\\overrightarrow{\\text{AD}} = \\overrightarrow{\\text{BC}}$ using position vectors",
+              "explanation": "Express both vectors in terms of $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}, \\mathbf{d}$.",
+              "math": "\\mathbf{d} - \\mathbf{a} = \\mathbf{c} - \\mathbf{b}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rearrange to isolate $\\mathbf{b} - \\mathbf{a}$",
+              "explanation": "Add $\\mathbf{b} - \\mathbf{d}$ to both sides.",
+              "math": "\\mathbf{b} - \\mathbf{a} = \\mathbf{c} - \\mathbf{d} \\implies \\overrightarrow{\\text{AB}} = \\overrightarrow{\\text{DC}}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Writing $\\mathbf{d} - \\mathbf{a} = \\mathbf{c} - \\mathbf{b}$ [M1]",
+            "Rearranging to $\\mathbf{b} - \\mathbf{a} = \\mathbf{c} - \\mathbf{d}$, hence $\\overrightarrow{\\text{AB}} = \\overrightarrow{\\text{DC}}$ [A1] [AG]"
+          ],
+          "examinerNotes": "Concise algebraic manipulation earns full marks."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The position vectors $\\overrightarrow{\\text{OA}}, \\overrightarrow{\\text{OB}}, \\overrightarrow{\\text{OC}}$ and $\\overrightarrow{\\text{OD}}$ are given by\n$$\\mathbf{a} = 5\\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}, \\quad \\mathbf{b} = p\\mathbf{i} - 6\\mathbf{j} + 5\\mathbf{k}, \\quad \\mathbf{c} = 2\\mathbf{i} + q\\mathbf{j} + 2\\mathbf{k}, \\quad \\mathbf{d} = 6\\mathbf{i} + 6\\mathbf{j} + r\\mathbf{k},$$\nwhere $p, q$ and $r$ are constants.",
+          "prompt": "Show that $p = 1$, $q = 2$ and $r = 0$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Equate $\\overrightarrow{\\text{AD}}$ and $\\overrightarrow{\\text{BC}}$",
+              "explanation": "Compute both column vectors.",
+              "math": "\\overrightarrow{\\text{AD}} = \\begin{pmatrix} 6 - 5 \\\\ 6 - (-2) \\\\ r - 3 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 8 \\\\ r - 3 \\end{pmatrix}, \\qquad \\overrightarrow{\\text{BC}} = \\begin{pmatrix} 2 - p \\\\ q - (-6) \\\\ 2 - 5 \\end{pmatrix} = \\begin{pmatrix} 2 - p \\\\ q + 6 \\\\ -3 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Equate corresponding components",
+              "explanation": "Solve each component equation.",
+              "math": "1 = 2 - p \\implies p = 1; \\qquad 8 = q + 6 \\implies q = 2; \\qquad r - 3 = -3 \\implies r = 0",
+              "markTag": "A1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Setting $\\overrightarrow{\\text{AD}} = \\overrightarrow{\\text{BC}}$ [M1]",
+            "Correct vectors $(1, 8, r-3)$ and $(2-p, q+6, -3)$ [A1]",
+            "Solving each component clearly to obtain $p = 1$, $q = 2$, $r = 0$ [A1][A1] [AG]"
+          ],
+          "examinerNotes": "You can also check using $\\mathbf{a} + \\mathbf{c} = \\mathbf{b} + \\mathbf{d}$: $(7, q-2, 5) = (p+6, 0, r+5)$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the parallelogram $\\text{ABCD}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write adjacent side vectors $\\overrightarrow{\\text{AB}}$ and $\\overrightarrow{\\text{AD}}$",
+              "explanation": "Substitute $p = 1, q = 2, r = 0$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} -4 \\\\ -4 \\\\ 2 \\end{pmatrix}, \\qquad \\overrightarrow{\\text{AD}} = \\begin{pmatrix} 1 \\\\ 8 \\\\ -3 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the cross product",
+              "explanation": "Recall $\\text{Area} = |\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AD}}|$.",
+              "math": "\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AD}} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ -4 & -4 & 2 \\\\ 1 & 8 & -3 \\end{vmatrix} = \\begin{pmatrix} 12 - 16 \\\\ -(12 - 2) \\\\ -32 - (-4) \\end{pmatrix} = \\begin{pmatrix} -4 \\\\ -10 \\\\ -28 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the magnitude",
+              "explanation": "Evaluate $\\sqrt{(-4)^2 + (-10)^2 + (-28)^2}$.",
+              "math": "\\text{Area} = \\sqrt{16 + 100 + 784} = \\sqrt{900} = 30",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{\\text{AB}} = (-4, -4, 2)$ and $\\overrightarrow{\\text{AD}} = (1, 8, -3)$ [A1]",
+            "Cross product $\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AD}} = (-4, -10, -28)$ [M1][A1]",
+            "$\\text{Area} = \\sqrt{900} = 30$ [A1]"
+          ],
+          "examinerNotes": "Do NOT multiply by $\\frac{1}{2}$ — that is for a triangle, not a parallelogram."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The point where the diagonals of $\\text{ABCD}$ intersect is denoted by $\\text{M}$.",
+          "prompt": "Find the vector equation of the straight line $L$ passing through $\\text{M}$ and normal to the plane $\\Pi$ containing $\\text{ABCD}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the midpoint $\\text{M}$ of diagonal $[\\text{AC}]$",
+              "explanation": "Diagonals of a parallelogram bisect each other.",
+              "math": "\\mathbf{m} = \\frac{\\mathbf{a} + \\mathbf{c}}{2} = \\frac{1}{2}\\left(\\begin{pmatrix} 5 \\\\ -2 \\\\ 3 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ 2 \\\\ 2 \\end{pmatrix}\\right) = \\begin{pmatrix} 3.5 \\\\ 0 \\\\ 2.5 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Write the vector equation of $L$",
+              "explanation": "Use the normal vector from part (c), simplified by dividing by $-2$: $\\mathbf{n} = \\begin{pmatrix} 2 \\\\ 5 \\\\ 14 \\end{pmatrix}$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 3.5 \\\\ 0 \\\\ 2.5 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ 5 \\\\ 14 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Finding midpoint of $[\\text{AC}]$ or $[\\text{BD}]$ [M1]",
+            "$\\text{M}(3.5, 0, 2.5)$ (or $(\\frac{7}{2}, 0, \\frac{5}{2})$) [A1]",
+            "Using normal direction $\\begin{pmatrix} -4 \\\\ -10 \\\\ -28 \\end{pmatrix}$ or $\\begin{pmatrix} 2 \\\\ 5 \\\\ 14 \\end{pmatrix}$ [M1]",
+            "$\\mathbf{r} = \\begin{pmatrix} 3.5 \\\\ 0 \\\\ 2.5 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ 5 \\\\ 14 \\end{pmatrix}$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Quick check with diagonal $[\\text{BD}]$: $\\frac{1}{2}((1, -6, 5) + (6, 6, 0)) = (3.5, 0, 2.5)$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of $\\Pi$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the normal vector $\\mathbf{n} = \\begin{pmatrix} 2 \\\\ 5 \\\\ 14 \\end{pmatrix}$",
+              "explanation": "Write $2x + 5y + 14z = d$ and substitute $\\text{M}(3.5, 0, 2.5)$ (or any vertex $\\text{A}, \\text{B}, \\text{C}, \\text{D}$).",
+              "math": "d = 2(3.5) + 5(0) + 14(2.5) = 7 + 0 + 35 = 42",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State the Cartesian equation",
+              "explanation": "Write the Cartesian equation in standard form and verify with another vertex, e.g. $\\text{A}(5, -2, 3)$: $2(5) + 5(-2) + 14(3) = 42$.",
+              "math": "2x + 5y + 14z = 42",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Using normal $\\begin{pmatrix} 2 \\\\ 5 \\\\ 14 \\end{pmatrix}$ in $2x + 5y + 14z = d$ [M1]",
+            "Substituting a valid point on $\\Pi$ (e.g. $\\text{A}(5,-2,3)$ or $\\text{M}(3.5,0,2.5)$) [A1]",
+            "$2x + 5y + 14z = 42$ [A1]"
+          ],
+          "examinerNotes": "Always substitute at least two vertices to verify: $\\text{B}(1,-6,5) \\Rightarrow 2-30+70=42$, $\\text{C}(2,2,2) \\Rightarrow 4+10+28=42$, $\\text{D}(6,6,0) \\Rightarrow 12+30+0=42$."
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Find",
+          "context": "The plane $\\Pi$ cuts the $x$, $y$ and $z$ axes at $\\text{P}$, $\\text{Q}$ and $\\text{R}$ respectively.",
+          "prompt": "Find the coordinates of $\\text{P}$, $\\text{Q}$ and $\\text{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set two coordinates equal to zero for each intercept",
+              "explanation": "From $2x + 5y + 14z = 42$:",
+              "math": "\\text{P}(21, 0, 0), \\qquad \\text{Q}\\left(0, \\frac{42}{5}, 0\\right), \\qquad \\text{R}(0, 0, 3)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Setting pairs of coordinates to $0$ [M1]",
+            "$\\text{P}(21, 0, 0)$, $\\text{Q}\\left(0, \\frac{42}{5}, 0\\right)$ (or $(0, 8.4, 0)$), $\\text{R}(0, 0, 3)$ [A1]"
+          ],
+          "examinerNotes": "Notice how clean $21$ and $3$ are with $d = 42$!"
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\text{PR}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the 3D distance formula",
+              "explanation": "Compute the length between $\\text{P}(21, 0, 0)$ and $\\text{R}(0, 0, 3)$.",
+              "math": "\\text{PR} = \\sqrt{(0 - 21)^2 + 0^2 + (3 - 0)^2} = \\sqrt{441 + 9} = \\sqrt{450} = 15\\sqrt{2} \\approx 21.2",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Using $\\sqrt{21^2 + 3^2}$ [M1]",
+            "$\\text{PR} = 15\\sqrt{2}$ (or $\\sqrt{450} \\approx 21.2$) [A1]"
+          ],
+          "examinerNotes": "$450 = 225 \\times 2$, so $\\sqrt{450} = 15\\sqrt{2}$ simplifies neatly."
+        }
+      ]
     }
   ]
 }

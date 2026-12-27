@@ -602,6 +602,1223 @@
           "examinerNotes": "Keeping exact surd forms ($\\frac{27\\sqrt{26}}{2}$ and $3\\sqrt{26}$) lets $\\sqrt{26} \\cdot \\sqrt{26} = 26$ cancel cleanly to give the exact integer volume $351$ without rounding error."
         }
       ]
+    },
+    {
+      "id": "math-t3-3.15-q5",
+      "label": "Cartesian Lines Intersection and Cross Product",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 10,
+      "source": "IB Math AA HL — Vectors Practice (Q19)",
+      "subtopics": [
+        "Cartesian equations of lines",
+        "intersecting lines",
+        "vector product"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that a Cartesian equation of the line, $l_1$, containing points $\\text{A}(1, -1, 2)$ and $\\text{B}(3, 0, 3)$ has the form $\\dfrac{x - 1}{2} = \\dfrac{y + 1}{1} = \\dfrac{z - 2}{1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the direction vector",
+              "explanation": "Compute $\\mathbf{d}_1 = \\overrightarrow{\\text{AB}}$.",
+              "math": "\\mathbf{d}_1 = \\begin{pmatrix} 3-1 \\\\ 0-(-1) \\\\ 3-2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Write the Cartesian form",
+              "explanation": "Using point $\\text{A}(1, -1, 2)$ and $\\mathbf{d}_1 = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}$ in $\\dfrac{x - x_0}{d_x} = \\dfrac{y - y_0}{d_y} = \\dfrac{z - z_0}{d_z}$.",
+              "math": "\\frac{x - 1}{2} = \\frac{y + 1}{1} = \\frac{z - 2}{1}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Finding direction vector $\\overrightarrow{\\text{AB}} = (2, 1, 1)$.",
+            "[A1] Writing the Cartesian equation using $\\text{A}(1, -1, 2)$."
+          ],
+          "examinerNotes": "Watch the sign in $y - (-1) = y + 1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "An equation of a second line, $l_2$, has the form $\\dfrac{x - 1}{1} = \\dfrac{y - 2}{2} = \\dfrac{z - 3}{1}$.",
+          "prompt": "Show that the lines $l_1$ and $l_2$ intersect, and find the coordinates of their point of intersection.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Convert both lines to vector/parametric form",
+              "explanation": "Introduce parameters $t$ for $l_1$ and $s$ for $l_2$.",
+              "math": "l_1: (1+2t,\\; -1+t,\\; 2+t), \\qquad l_2: (1+s,\\; 2+2s,\\; 3+s)",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve x and y equations",
+              "explanation": "Equate $x$- and $y$-components.",
+              "math": "1 + 2t = 1 + s \\implies s = 2t, \\qquad -1 + t = 2 + 2(2t) \\implies t = -1,\\; s = -2",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Verify z-component and state intersection",
+              "explanation": "Check that the third equation holds for $t = -1, s = -2$.",
+              "math": "l_1: z = 2 + (-1) = 1, \\quad l_2: z = 3 + (-2) = 1 \\implies \\text{consistent! Point: } (-1, -2, 1)",
+              "markTag": "[R1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Parametric equations for $l_1$ and $l_2$ with two distinct parameters.",
+            "[M1] Solving two component equations simultaneously.",
+            "[A1] $t = -1$ and $s = -2$.",
+            "[R1] Checking consistency in the third ($z$) equation ($1 = 1$).",
+            "[A1] Point of intersection $(-1, -2, 1)$."
+          ],
+          "examinerNotes": "Always check the third coordinate to prove intersection rather than assuming it; otherwise you cannot distinguish intersecting lines from skew lines."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Given that direction vectors of $l_1$ and $l_2$ are $\\mathbf{d}_1$ and $\\mathbf{d}_2$ respectively, determine $\\mathbf{d}_1 \\times \\mathbf{d}_2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Read direction vectors",
+              "explanation": "Take the denominators from the Cartesian forms.",
+              "math": "\\mathbf{d}_1 = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix}, \\qquad \\mathbf{d}_2 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Compute the cross product",
+              "explanation": "Evaluate $\\mathbf{d}_1 \\times \\mathbf{d}_2$.",
+              "math": "\\mathbf{d}_1 \\times \\mathbf{d}_2 = \\begin{pmatrix} 1 - 2 \\\\ 1 - 2 \\\\ 4 - 1 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ -1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Correct $\\mathbf{d}_1 = (2,1,1)$ and $\\mathbf{d}_2 = (1,2,1)$.",
+            "[M1] Attempt to compute $\\mathbf{d}_1 \\times \\mathbf{d}_2$.",
+            "[A1] $\\begin{pmatrix} -1 \\\\ -1 \\\\ 3 \\end{pmatrix}$ (or $-\\mathbf{i} - \\mathbf{j} + 3\\mathbf{k}$)."
+          ],
+          "examinerNotes": "Check orthogonality: $(-1,-1,3)\\cdot(2,1,1)=0$ and $(-1,-1,3)\\cdot(1,2,1)=0$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q6",
+      "label": "Angle Between Two Cartesian Lines",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "Vectors 2nd part (P2), Q20",
+      "subtopics": [
+        "Cartesian equation of a line",
+        "direction vector",
+        "angle between two lines",
+        "scalar product"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the acute angle between the lines $\\frac{x-1}{2} = 1 - y = 2z$ and $x = y = 3z$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write both lines in standard Cartesian form",
+              "explanation": "Rewrite each equation so that the coefficients of $x$, $y$, and $z$ are all $+1$.",
+              "math": "L_1: \\frac{x-1}{2} = \\frac{y-1}{-1} = \\frac{z}{\\frac{1}{2}}, \\qquad L_2: \\frac{x}{1} = \\frac{y}{1} = \\frac{z}{\\frac{1}{3}}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Extract integer direction vectors",
+              "explanation": "Scale the direction vectors to remove fractions.",
+              "math": "\\mathbf{d}_1 = 2\\begin{pmatrix} 2 \\\\ -1 \\\\ \\frac{1}{2} \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ -2 \\\\ 1 \\end{pmatrix}, \\qquad \\mathbf{d}_2 = 3\\begin{pmatrix} 1 \\\\ 1 \\\\ \\frac{1}{3} \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\\\ 1 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the scalar product angle formula",
+              "explanation": "From the IB Formula Booklet, $\\cos\\theta = \\frac{|\\mathbf{d}_1 \\cdot \\mathbf{d}_2|}{|\\mathbf{d}_1|\\,|\\mathbf{d}_2|}$ for the acute angle between two lines.",
+              "math": "\\mathbf{d}_1 \\cdot \\mathbf{d}_2 = 4(3) + (-2)(3) + 1(1) = 7, \\qquad |\\mathbf{d}_1| = \\sqrt{16+4+1} = \\sqrt{21}, \\qquad |\\mathbf{d}_2| = \\sqrt{9+9+1} = \\sqrt{19}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve for the angle",
+              "explanation": "Take the inverse cosine to find the acute angle in radians or degrees.",
+              "math": "\\cos\\theta = \\frac{7}{\\sqrt{21}\\sqrt{19}} = \\frac{7}{\\sqrt{399}} \\approx 0.3504 \\implies \\theta = 1.21\\text{ rad} \\ (69.5^\\circ)",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Attempting to rewrite in standard Cartesian form to identify direction vectors [M1]",
+            "Correct direction vectors (or scalar multiples) $\\mathbf{d}_1 = \\begin{pmatrix} 4 \\\\ -2 \\\\ 1 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} 3 \\\\ 3 \\\\ 1 \\end{pmatrix}$ [A1]",
+            "Correct use of $\\cos\\theta = \\frac{|\\mathbf{d}_1 \\cdot \\mathbf{d}_2|}{|\\mathbf{d}_1||\\mathbf{d}_2|}$ [M1]",
+            "Correct dot product $7$ and magnitudes $\\sqrt{21}$, $\\sqrt{19}$ (or unscaled equivalents) [A1]",
+            "Taking $\\arccos$ correctly [M1]",
+            "$\\theta \\approx 1.21\\text{ rad}$ or $69.5^\\circ$ [A1]"
+          ],
+          "examinerNotes": "Watch the signs and coefficients: $1 - y = \\frac{y-1}{-1}$ and $2z = \\frac{z}{1/2}$, not $\\frac{z}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q7",
+      "label": "Common Perpendicular of Two Skew Lines",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "Vectors 2nd part (P2), Q25",
+      "subtopics": [
+        "skew lines",
+        "common perpendicular",
+        "shortest distance between lines",
+        "Cartesian equation of a plane"
+      ],
+      "context": "Two lines are defined by $l_1: \\mathbf{r} = \\begin{pmatrix} -3 \\\\ -4 \\\\ 6 \\end{pmatrix} + \\lambda \\begin{pmatrix} 3 \\\\ 2 \\\\ -2 \\end{pmatrix}$ and $l_2: \\frac{x-4}{-3} = \\frac{y+7}{4} = -(z+3)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of the point $A$ on $l_1$ and the point $B$ on $l_2$ such that $\\overrightarrow{AB}$ is perpendicular to both $l_1$ and $l_2$.",
+          "marks": 13,
+          "steps": [
+            {
+              "label": "Write general points $A$ and $B$ and vector $\\overrightarrow{AB}$",
+              "explanation": "Rewrite $l_2$ in parametric form using parameter $\\mu$: $\\mathbf{r} = \\begin{pmatrix} 4 \\\\ -7 \\\\ -3 \\end{pmatrix} + \\mu \\begin{pmatrix} -3 \\\\ 4 \\\\ -1 \\end{pmatrix}$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 4 - 3\\mu \\\\ -7 + 4\\mu \\\\ -3 - \\mu \\end{pmatrix} - \\begin{pmatrix} -3 + 3\\lambda \\\\ -4 + 2\\lambda \\\\ 6 - 2\\lambda \\end{pmatrix} = \\begin{pmatrix} 7 - 3\\mu - 3\\lambda \\\\ -3 + 4\\mu - 2\\lambda \\\\ -9 - \\mu + 2\\lambda \\end{pmatrix}",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Set up perpendicularity equations using scalar product",
+              "explanation": "Since $\\overrightarrow{AB}$ is perpendicular to both $\\mathbf{d}_1 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -2 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} -3 \\\\ 4 \\\\ -1 \\end{pmatrix}$, both dot products equal $0$.",
+              "math": "\\begin{cases} \\overrightarrow{AB} \\cdot \\mathbf{d}_1 = 0 \\implies 17\\lambda - \\mu = 33 \\\\ \\overrightarrow{AB} \\cdot \\mathbf{d}_2 = 0 \\implies -\\lambda + 26\\mu = 24 \\end{cases}",
+              "markTag": "(M1)(M1)(A2)(A2)"
+            },
+            {
+              "label": "Solve the simultaneous equations",
+              "explanation": "Eliminate $\\mu$ (or solve on GDC).",
+              "math": "\\lambda = 2, \\qquad \\mu = 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute back to find coordinates of $A$ and $B$",
+              "explanation": "Evaluate $l_1$ at $\\lambda = 2$ and $l_2$ at $\\mu = 1$.",
+              "math": "A(3, 0, 2), \\qquad B(1, -3, -4)",
+              "markTag": "(A1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Correct vector equation/parametric form of $l_2$ with $\\mathbf{d}_2 = \\begin{pmatrix} -3 \\\\ 4 \\\\ -1 \\end{pmatrix}$ [A1]",
+            "Forming $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$ [M1]",
+            "Correct simplified $\\overrightarrow{AB}$ [A1]",
+            "Setting $\\overrightarrow{AB}\\cdot\\mathbf{d}_1 = 0$ and $\\overrightarrow{AB}\\cdot\\mathbf{d}_2 = 0$ [M1][M1]",
+            "Correct linear equation $17\\lambda - \\mu = 33$ [A2]",
+            "Correct linear equation $-\\lambda + 26\\mu = 24$ [A2]",
+            "Solving simultaneously [M1]",
+            "$\\lambda = 2$ and $\\mu = 1$ [A1]",
+            "$A(3, 0, 2)$ and $B(1, -3, -4)$ [A1][A1]"
+          ],
+          "examinerNotes": "Watch the minus sign on $-(z+3) = \\frac{z+3}{-1}$, so the $z$-component of $\\mathbf{d}_2$ is $-1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $|\\overrightarrow{AB}|$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute $\\overrightarrow{AB}$",
+              "explanation": "Subtract position vector of $A$ from $B$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 1 \\\\ -3 \\\\ -4 \\end{pmatrix} - \\begin{pmatrix} 3 \\\\ 0 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} -2 \\\\ -3 \\\\ -6 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the magnitude",
+              "explanation": "Use the 3D magnitude formula.",
+              "math": "|\\overrightarrow{AB}| = \\sqrt{(-2)^2 + (-3)^2 + (-6)^2} = \\sqrt{49} = 7",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Finding $\\overrightarrow{AB} = \\begin{pmatrix} -2 \\\\ -3 \\\\ -6 \\end{pmatrix}$ [M1]",
+            "Applying magnitude formula $\\sqrt{(-2)^2+(-3)^2+(-6)^2}$ [M1]",
+            "$7$ [A1]"
+          ],
+          "examinerNotes": "This exact integer distance $7$ confirms your values for $A$ and $B$ in part (a)!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of the plane $\\Pi$ that contains $l_1$ and does not intersect $l_2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the normal vector",
+              "explanation": "Since $\\Pi$ contains $l_1$ and is parallel to $l_2$, its normal is parallel to $\\overrightarrow{AB}$ (equivalently $\\mathbf{d}_1 \\times \\mathbf{d}_2$).",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 2 \\\\ 3 \\\\ 6 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute point $A(3, 0, 2)$ on $l_1$",
+              "explanation": "Use $\\mathbf{r}\\cdot\\mathbf{n} = \\mathbf{a}\\cdot\\mathbf{n}$.",
+              "math": "2(3) + 3(0) + 6(2) = 18 \\implies 2x + 3y + 6z = 18",
+              "markTag": "(M1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "Recognizing $\\mathbf{n} \\parallel \\overrightarrow{AB}$ (or $\\mathbf{d}_1 \\times \\mathbf{d}_2$) [M1]",
+            "Substituting a point on $l_1$ (e.g. $(3,0,2)$ or $(-3,-4,6)$) [M1]",
+            "$2x + 3y + 6z = 18$ [A1]"
+          ],
+          "examinerNotes": "Reusing $\\overrightarrow{AB}$ from part (b) as the normal vector saves a full cross-product calculation!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q8",
+      "label": "Angle Between and Intersection of Two Lines",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "Vectors Questionbank (Q16)",
+      "subtopics": [
+        "vector equation of a line",
+        "angle between lines",
+        "intersecting lines"
+      ],
+      "context": "A line $L_1$ passes through the points $A(2, 1, -1)$ and $B(5, -5, -4)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "(i) Show that $\\overrightarrow{AB} = \\begin{pmatrix} 3 \\\\ -6 \\\\ -3 \\end{pmatrix}$. (ii) Write down the vector equation of $L_1$ in the form $\\mathbf{r} = \\mathbf{p} + t\\mathbf{d}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Show AB",
+              "explanation": "Subtract $\\overrightarrow{OA}$ from $\\overrightarrow{OB}$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 5 \\\\ -5 \\\\ -4 \\end{pmatrix} - \\begin{pmatrix} 2 \\\\ 1 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ -6 \\\\ -3 \\end{pmatrix}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Write the vector equation of L₁",
+              "explanation": "Use point $A$ and direction vector $\\overrightarrow{AB}$ (or a simplified multiple $(1, -2, -1)^T$).",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 2 \\\\ 1 \\\\ -1 \\end{pmatrix} + t \\begin{pmatrix} 3 \\\\ -6 \\\\ -3 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Showing $\\begin{pmatrix}5\\\\-5\\\\-4\\end{pmatrix} - \\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix} = \\begin{pmatrix}3\\\\-6\\\\-3\\end{pmatrix}$ [A1]",
+            "$\\mathbf{r} = \\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix} + t\\begin{pmatrix}3\\\\-6\\\\-3\\end{pmatrix}$ (or equivalent with $B$ or $\\mathbf{d}=(1,-2,-1)^T$) [A1]"
+          ],
+          "examinerNotes": "Using the unsimplified vector $(3,-6,-3)^T$ matches part (a)(i) directly, while $(1,-2,-1)^T$ also simplifies arithmetic in parts (b) and (c)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the acute angle between $L_1$ and $L_2$.",
+          "context": "A line $L_2$ has equation $\\mathbf{r} = \\begin{pmatrix} 5 \\\\ 5 \\\\ 1 \\end{pmatrix} + s \\begin{pmatrix} -3 \\\\ 4 \\\\ 2 \\end{pmatrix}, \\; s \\in \\mathbb{R}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the acute angle formula",
+              "explanation": "Take the absolute value of the dot product of the direction vectors $\\mathbf{d}_1 = (3,-6,-3)^T$ and $\\mathbf{d}_2 = (-3,4,2)^T$.",
+              "math": "\\cos \\theta = \\frac{|\\mathbf{d}_1 \\cdot \\mathbf{d}_2|}{|\\mathbf{d}_1||\\mathbf{d}_2|} = \\frac{|(3)(-3) + (-6)(4) + (-3)(2)|}{\\sqrt{9+36+9}\\sqrt{9+16+4}}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Evaluate numerator and denominator.",
+              "math": "\\cos \\theta = \\frac{|-39|}{\\sqrt{54}\\sqrt{29}} = \\frac{39}{\\sqrt{1566}} = \\frac{13}{\\sqrt{174}}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Solve for θ",
+              "explanation": "Take $\\arccos$ to find the acute angle.",
+              "math": "\\theta = \\arccos\\!\\left(\\frac{13}{\\sqrt{174}}\\right) \\approx 0.170\\text{ rad} \\quad (9.76^\\circ)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Applying dot product formula to direction vectors $\\mathbf{d}_1, \\mathbf{d}_2$ [M1]",
+            "$\\cos \\theta = \\frac{39}{\\sqrt{54}\\sqrt{29}}$ (taking absolute value for acute angle) [A1]",
+            "$\\theta = 0.170$ rad (or $9.76^\\circ$) [A1]"
+          ],
+          "examinerNotes": "Because $\\mathbf{d}_1 \\cdot \\mathbf{d}_2 = -39 < 0$, omitting the absolute value gives the obtuse angle $170.2^\\circ$ ($2.97$ rad)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "The lines $L_1$ and $L_2$ intersect at point $C$. Find $\\overrightarrow{OC}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate the two line equations",
+              "explanation": "Set the $x, y, z$ components equal to each other.",
+              "math": "\\begin{cases} 2 + 3t = 5 - 3s \\\\ 1 - 6t = 5 + 4s \\\\ -1 - 3t = 1 + 2s \\end{cases}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for t and s",
+              "explanation": "From equation 1: $t + s = 1 \\Rightarrow t = 1 - s$. Substitute into equation 2: $1 - 6(1 - s) = 5 + 4s \\Rightarrow -5 + 6s = 5 + 4s \\Rightarrow 2s = 10 \\Rightarrow s = 5$, so $t = -4$. Check equation 3: $-1 - 3(-4) = 11 = 1 + 2(5)$.",
+              "math": "s = 5, \\quad t = -4",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Find OC",
+              "explanation": "Substitute $s = 5$ into $L_2$ (or $t = -4$ into $L_1$).",
+              "math": "\\overrightarrow{OC} = \\begin{pmatrix} 5 - 15 \\\\ 5 + 20 \\\\ 1 + 10 \\end{pmatrix} = \\begin{pmatrix} -10 \\\\ 25 \\\\ 11 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "Setting up simultaneous equations from $L_1 = L_2$ [M1]",
+            "$s = 5$ and $t = -4$ [A1]",
+            "$\\overrightarrow{OC} = \\begin{pmatrix} -10 \\\\ 25 \\\\ 11 \\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Always substitute the parameters back into the third equation as a quick error check."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q9",
+      "label": "Intersecting Lines and Acute Angle",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "IB Math AA HL — Vectors Question Bank (Q24)",
+      "subtopics": [
+        "vector equations of lines",
+        "intersecting lines",
+        "angle between vector and line",
+        "scalar product"
+      ],
+      "context": "The line $L_1$ passes through the points $A(4, 7, -4)$ and $B(4, 6, -3)$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\overrightarrow{AB} = \\begin{pmatrix} 0 \\\\ -1 \\\\ 1 \\end{pmatrix}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Use $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$:",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 4 \\\\ 6 \\\\ -3 \\end{pmatrix} - \\begin{pmatrix} 4 \\\\ 7 \\\\ -4 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Shows $\\begin{pmatrix} 4 - 4 \\\\ 6 - 7 \\\\ -3 - (-4) \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -1 \\\\ 1 \\end{pmatrix}$ clearly."
+          ],
+          "examinerNotes": "Watch the double negative in the $z$-component: $-3 - (-4) = 1$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the vector equation of $L_1$ in the form $\\mathbf{r} = \\mathbf{p} + t\\mathbf{d}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Form the vector equation",
+              "explanation": "Use point $A(4, 7, -4)$ as the position vector $\\mathbf{p}$ (or point $B(4, 6, -3)$) and $\\overrightarrow{AB}$ as the direction vector $\\mathbf{d}$:",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 7 \\\\ -4 \\end{pmatrix} + t\\begin{pmatrix} 0 \\\\ -1 \\\\ 1 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Writes $\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 7 \\\\ -4 \\end{pmatrix} + t\\begin{pmatrix} 0 \\\\ -1 \\\\ 1 \\end{pmatrix}$ (or using $B$ or any non-zero scalar multiple of $\\mathbf{d}$)."
+          ],
+          "examinerNotes": "Always write the equation with $\\mathbf{r} =$ on the left-hand side; leaving off $\\mathbf{r} =$ can lose the mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Another line $L_2$ has equation $\\mathbf{r} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 4 \\end{pmatrix} + s\\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}$, $s \\in \\mathbb{R}$. The lines $L_1$ and $L_2$ intersect at point $C$.",
+          "prompt": "Find $\\overrightarrow{OC}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up simultaneous equations",
+              "explanation": "Equate the corresponding $x, y, z$ components of $L_1$ and $L_2$:",
+              "math": "\\begin{cases} 4 = 2 - s \\\\ 7 - t = 1 \\\\ -4 + t = 4 + s \\end{cases}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for parameters $s$ and $t$",
+              "explanation": "From the first equation, $s = -2$. From the second equation, $t = 6$. Check consistency in the third equation: $-4 + 6 = 2$ and $4 + (-2) = 2$ (consistent).",
+              "math": "s = -2, \\qquad t = 6",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Substitute to find $\\overrightarrow{OC}$",
+              "explanation": "Substitute $t = 6$ into $L_1$ (or $s = -2$ into $L_2$):",
+              "math": "\\overrightarrow{OC} = \\begin{pmatrix} 4 \\\\ 7 - 6 \\\\ -4 + 6 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 1 \\\\ 2 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Equates components of $L_1$ and $L_2$ to form a system of equations.",
+            "[A1] Obtains $s = -2$ and $t = 6$ (consistent with the third equation).",
+            "[A1] Finds $\\overrightarrow{OC} = \\begin{pmatrix} 4 \\\\ 1 \\\\ 2 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Express your answer as a column vector since the question asks for $\\overrightarrow{OC}$, not the coordinates of $C$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the acute angle between $\\overrightarrow{OC}$ and $L_1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Select the two vectors and compute their dot product",
+              "explanation": "Use $\\overrightarrow{OC} = \\begin{pmatrix} 4 \\\\ 1 \\\\ 2 \\end{pmatrix}$ and the direction vector of $L_1$, $\\mathbf{d}_1 = \\begin{pmatrix} 0 \\\\ -1 \\\\ 1 \\end{pmatrix}$:",
+              "math": "\\overrightarrow{OC} \\cdot \\mathbf{d}_1 = (4)(0) + (1)(-1) + (2)(1) = 1",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Compute the magnitudes",
+              "explanation": "Calculate the lengths of $\\overrightarrow{OC}$ and $\\mathbf{d}_1$:",
+              "math": "|\\overrightarrow{OC}| = \\sqrt{4^2 + 1^2 + 2^2} = \\sqrt{21}, \\qquad |\\mathbf{d}_1| = \\sqrt{0^2 + (-1)^2 + 1^2} = \\sqrt{2}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Find the acute angle",
+              "explanation": "Substitute into $\\cos\\theta = \\frac{|\\overrightarrow{OC} \\cdot \\mathbf{d}_1|}{|\\overrightarrow{OC}||\\mathbf{d}_1|}$:",
+              "math": "\\cos\\theta = \\frac{1}{\\sqrt{42}} \\implies \\theta = 81.1^{\\circ} \\text{ (or } 1.42\\text{ rad)}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses the scalar product formula between $\\overrightarrow{OC}$ and the direction vector of $L_1$.",
+            "[A1] Obtains $\\cos\\theta = \\frac{1}{\\sqrt{21}\\sqrt{2}} = \\frac{1}{\\sqrt{42}}$.",
+            "[A1] Finds $\\theta = 81.1^{\\circ}$ (or $1.42\\text{ rad}$)."
+          ],
+          "examinerNotes": "Give your final angle to 3 significant figures. Both degrees ($81.1^{\\circ}$) and radians ($1.42$) are accepted unless the question specifies one."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q10",
+      "label": "Intersection of Vector and Cartesian Lines",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "IB Math AA HL — Vectors Question Bank (Q31)",
+      "subtopics": [
+        "vector equations of lines",
+        "Cartesian equations of lines",
+        "intersecting lines"
+      ],
+      "context": "Consider the lines $L_1$ and $L_2$ defined by\n\n$$L_1: \\mathbf{r} = \\begin{pmatrix} -6 \\\\ 10 \\\\ c \\end{pmatrix} + \\lambda\\begin{pmatrix} 3 \\\\ -3 \\\\ 1 \\end{pmatrix} \\qquad \\text{and} \\qquad L_2: \\frac{x}{2} = y - 1 = \\frac{z - 13}{3}$$\n\nwhere $\\lambda \\in \\mathbb{R}$ and $c$ is a constant. Given that the lines intersect at a point $A$,",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "find the value of $c$;",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Convert $L_2$ to parametric form",
+              "explanation": "Let each fraction in $L_2$ equal a new parameter $\\mu \\in \\mathbb{R}$:",
+              "math": "x = 2\\mu, \\qquad y = 1 + \\mu, \\qquad z = 13 + 3\\mu",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Equate $x$ and $y$ components",
+              "explanation": "At intersection point $A$, the coordinates of $L_1$ and $L_2$ must agree:",
+              "math": "\\begin{cases} -6 + 3\\lambda = 2\\mu \\\\ 10 - 3\\lambda = 1 + \\mu \\end{cases}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for $\\mu$ and $\\lambda$",
+              "explanation": "Add the two equations to eliminate $\\lambda$:",
+              "math": "4 = 1 + 3\\mu \\implies \\mu = 1, \\qquad -6 + 3\\lambda = 2 \\implies \\lambda = \\frac{8}{3}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Equate $z$ components to find $c$",
+              "explanation": "Substitute $\\lambda = \\frac{8}{3}$ and $\\mu = 1$ into the $z$-equation:",
+              "math": "c + \\frac{8}{3} = 13 + 3(1) = 16 \\implies c = 16 - \\frac{8}{3} = \\frac{40}{3}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Writes $L_2$ in parametric form: $x = 2\\mu, y = 1 + \\mu, z = 13 + 3\\mu$.",
+            "[M1] Equates $x$ and $y$ components of $L_1$ and $L_2$.",
+            "[A1] Obtains $\\mu = 1$ and $\\lambda = \\frac{8}{3}$.",
+            "[A1] Uses the $z$-component to obtain $c = \\frac{40}{3}$ (or $13.\\overline{3}$)."
+          ],
+          "examinerNotes": "Always use a different parameter ($\\mu$) for the second line—reusing $\\lambda$ assumes both lines reach the point at the same parameter value, which is generally false."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "determine the coordinates of $A$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $\\mu = 1$ into $L_2$",
+              "explanation": "Using the parametric form of $L_2$ with $\\mu = 1$:",
+              "math": "x = 2(1) = 2, \\qquad y = 1 + 1 = 2, \\qquad z = 13 + 3(1) = 16 \\implies A(2, 2, 16)",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Substitutes $\\mu = 1$ into $L_2$ (or $\\lambda = \\frac{8}{3}$ and $c = \\frac{40}{3}$ into $L_1$).",
+            "[A1] Writes $A(2, 2, 16)$."
+          ],
+          "examinerNotes": "Checking in $L_1$: $-6 + 8 = 2$, $10 - 8 = 2$, $\\frac{40}{3} + \\frac{8}{3} = \\frac{48}{3} = 16$. Confirmed!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q11",
+      "label": "Perpendicular Intersecting Lines and Angle",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "IB Math AA HL — Vectors Question Bank (Q33)",
+      "subtopics": [
+        "perpendicular lines",
+        "intersecting lines",
+        "scalar product",
+        "angle between vectors"
+      ],
+      "context": "Two lines $L_1$ and $L_2$ are represented by the vector equations:\n\n$$L_1: \\mathbf{r}_1 = \\begin{pmatrix} 2 \\\\ 1 \\\\ 4 \\end{pmatrix} + t\\begin{pmatrix} 0 \\\\ 1 \\\\ 2 \\end{pmatrix}, \\quad t \\in \\mathbb{R}$$\n\n$$L_2: \\mathbf{r}_2 = \\begin{pmatrix} -1 \\\\ -3 \\\\ 11 \\end{pmatrix} + s\\begin{pmatrix} 1 \\\\ 2 \\\\ k \\end{pmatrix}, \\quad s \\in \\mathbb{R}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "The lines $L_1$ and $L_2$ are perpendicular to each other.",
+          "prompt": "Show that $k = -1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Take the dot product of the direction vectors",
+              "explanation": "Since $L_1 \\perp L_2$, the scalar product of their direction vectors is zero:",
+              "math": "\\begin{pmatrix} 0 \\\\ 1 \\\\ 2 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 2 \\\\ k \\end{pmatrix} = 0 \\implies 0 + 2 + 2k = 0 \\implies k = -1",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Sets the dot product of the direction vectors equal to $0$.",
+            "[A1] Obtains $2 + 2k = 0$ and shows $k = -1$."
+          ],
+          "examinerNotes": "Show $0(1) + 1(2) + 2(k) = 0$ explicitly."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The lines $L_1$ and $L_2$ intersect at the point $A$.",
+          "prompt": "Find $\\overrightarrow{OA}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate components with $k = -1$",
+              "explanation": "Set $\\mathbf{r}_1 = \\mathbf{r}_2$:",
+              "math": "\\begin{cases} 2 = -1 + s \\\\ 1 + t = -3 + 2s \\\\ 4 + 2t = 11 - s \\end{cases}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Solve for $s$ and $t$",
+              "explanation": "From the first equation, $s = 3$. Substituting into the second: $1 + t = -3 + 6 = 3 \\implies t = 2$. Check in the third: $4 + 2(2) = 8$ and $11 - 3 = 8$ (consistent).",
+              "math": "s = 3, \\qquad t = 2",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Find $\\overrightarrow{OA}$",
+              "explanation": "Substitute $t = 2$ into $L_1$:",
+              "math": "\\overrightarrow{OA} = \\begin{pmatrix} 2 \\\\ 1 + 2 \\\\ 4 + 4 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 3 \\\\ 8 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Equates components of $L_1$ and $L_2$ with $k = -1$.",
+            "[A1] Finds $s = 3$ and $t = 2$ (and checks third equation).",
+            "[A1] Obtains $\\overrightarrow{OA} = \\begin{pmatrix} 2 \\\\ 3 \\\\ 8 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Give $\\overrightarrow{OA}$ as a column vector."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Let $\\overrightarrow{OB} = \\begin{pmatrix} 2 \\\\ 2 \\\\ 7 \\end{pmatrix}$ and $\\overrightarrow{BC} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$.",
+          "prompt": "Find $\\overrightarrow{BA}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Compute $\\overrightarrow{BA} = \\overrightarrow{OA} - \\overrightarrow{OB}$:",
+              "math": "\\overrightarrow{BA} = \\begin{pmatrix} 2 \\\\ 3 \\\\ 8 \\end{pmatrix} - \\begin{pmatrix} 2 \\\\ 2 \\\\ 7 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Obtains $\\overrightarrow{BA} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Notice both vectors $\\overrightarrow{BA}$ and $\\overrightarrow{BC}$ start at vertex $B$, which is required to find angle $C\\hat{B}A$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the angle $C\\hat{B}A$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the scalar product and magnitudes",
+              "explanation": "Use $\\overrightarrow{BA} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix}$ and $\\overrightarrow{BC} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$:",
+              "math": "\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = (0)(1) + (1)(0) + (1)(1) = 1, \\qquad |\\overrightarrow{BA}| = \\sqrt{2}, \\qquad |\\overrightarrow{BC}| = \\sqrt{2}",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Apply the angle formula",
+              "explanation": "Evaluate $\\cos(C\\hat{B}A)$:",
+              "math": "\\cos(C\\hat{B}A) = \\frac{1}{\\sqrt{2}\\sqrt{2}} = \\frac{1}{2} \\implies C\\hat{B}A = 60^{\\circ} \\text{ (or } \\frac{\\pi}{3}\\text{)}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Substitutes $\\overrightarrow{BA}$ and $\\overrightarrow{BC}$ into the scalar product formula.",
+            "[A1] Obtains $\\cos(C\\hat{B}A) = \\frac{1}{2}$.",
+            "[A1] Gives exact angle $60^{\\circ}$ (or $\\frac{\\pi}{3}\\text{ rad}$)."
+          ],
+          "examinerNotes": "Because $\\cos\\theta = \\frac{1}{2}$ is a standard exact value, always give the exact answer ($60^{\\circ}$ or $\\frac{\\pi}{3}$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q12",
+      "label": "Foot of Perpendicular and Reflection in Line",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "IB Math AA HL — Vectors Question Bank (Q36)",
+      "subtopics": [
+        "foot of perpendicular",
+        "shortest distance",
+        "reflection in a line",
+        "scalar product"
+      ],
+      "context": "The line $L$ has equation $\\mathbf{r} = \\begin{pmatrix} 4 \\\\ -1 \\\\ 0 \\end{pmatrix} + t\\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$, $t \\in \\mathbb{R}$.\n\nThe point $A$ has coordinates $(4, 8, -3)$. The point $B$ lies on $L$ such that $\\overrightarrow{AB}$ is perpendicular to $L$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\overrightarrow{OB}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $\\overrightarrow{AB}$ in terms of $t$",
+              "explanation": "Write $\\overrightarrow{OB} = \\begin{pmatrix} 4 + t \\\\ -1 + t \\\\ -t \\end{pmatrix}$ and subtract $\\overrightarrow{OA}$:",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} 4 + t \\\\ -1 + t \\\\ -t \\end{pmatrix} - \\begin{pmatrix} 4 \\\\ 8 \\\\ -3 \\end{pmatrix} = \\begin{pmatrix} t \\\\ t - 9 \\\\ 3 - t \\end{pmatrix}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Apply $\\overrightarrow{AB} \\cdot \\mathbf{d} = 0$",
+              "explanation": "Since $\\overrightarrow{AB}$ is perpendicular to the direction vector $\\mathbf{d} = \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$:",
+              "math": "1(t) + 1(t - 9) - 1(3 - t) = 0 \\implies 3t - 12 = 0 \\implies t = 4",
+              "markTag": "[M1][A1]"
+            },
+            {
+              "label": "Substitute $t = 4$ into $L$",
+              "explanation": "Find the position vector of the foot of the perpendicular $B$:",
+              "math": "\\overrightarrow{OB} = \\begin{pmatrix} 4 + 4 \\\\ -1 + 4 \\\\ -4 \\end{pmatrix} = \\begin{pmatrix} 8 \\\\ 3 \\\\ -4 \\end{pmatrix}",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] Writes $\\overrightarrow{AB} = \\begin{pmatrix} t \\\\ t - 9 \\\\ 3 - t \\end{pmatrix}$.",
+            "[M1] Sets $\\overrightarrow{AB} \\cdot \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix} = 0$.",
+            "[A1] Solves $3t - 12 = 0$ to get $t = 4$.",
+            "[A1] Obtains $\\overrightarrow{OB} = \\begin{pmatrix} 8 \\\\ 3 \\\\ -4 \\end{pmatrix}$."
+          ],
+          "examinerNotes": "Watch the sign of the third term in the dot product: $-1(3 - t) = -3 + t$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the shortest distance from $A$ to $L$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the magnitude of $\\overrightarrow{AB}$",
+              "explanation": "At $t = 4$, $\\overrightarrow{AB} = \\begin{pmatrix} 4 \\\\ -5 \\\\ -1 \\end{pmatrix}$. Calculate its length:",
+              "math": "|\\overrightarrow{AB}| = \\sqrt{4^2 + (-5)^2 + (-1)^2} = \\sqrt{16 + 25 + 1} = \\sqrt{42} \\approx 6.48",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Computes $|\\overrightarrow{AB}|$ with $t = 4$.",
+            "[A1] Obtains $\\sqrt{42}$ (or $6.48$ to 3 s.f.)."
+          ],
+          "examinerNotes": "Keep the exact surd $\\sqrt{42}$ if not asked to round."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of the reflection of the point $A$ in the line $L$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use $B$ as the midpoint of $AA'$",
+              "explanation": "Let $A'$ be the reflection of $A$ in $L$. Then $\\overrightarrow{OA'} = \\overrightarrow{OA} + 2\\overrightarrow{AB}$ (equivalently $\\overrightarrow{OB} + \\overrightarrow{AB}$):",
+              "math": "\\overrightarrow{OA'} = \\begin{pmatrix} 8 \\\\ 3 \\\\ -4 \\end{pmatrix} + \\begin{pmatrix} 4 \\\\ -5 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 12 \\\\ -2 \\\\ -5 \\end{pmatrix}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Write as coordinates",
+              "explanation": "State the coordinates of the reflected point:",
+              "math": "A'(12, -2, -5)",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Uses midpoint property $\\frac{A + A'}{2} = B$ or $\\overrightarrow{OA'} = \\overrightarrow{OB} + \\overrightarrow{AB}$.",
+            "[A1] Obtains $(12, -2, -5)$."
+          ],
+          "examinerNotes": "Quick check: midpoint of $(4, 8, -3)$ and $(12, -2, -5)$ is $(8, 3, -4) = B$. Confirmed!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q13",
+      "label": "Minimum Distance Between Parallel Lines",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Vectors Practice (Q40)",
+      "subtopics": [
+        "lines in 3D",
+        "parallel lines",
+        "minimum distance",
+        "cross product"
+      ],
+      "context": "The equations of the lines $L_1$ and $L_2$ are\n$$L_1 : \\mathbf{r}_1 = \\begin{pmatrix} -3 \\\\ 4 \\\\ -5 \\end{pmatrix} + s\\begin{pmatrix} 6 \\\\ -3 \\\\ 3 \\end{pmatrix}, \\quad s \\in \\mathbb{R},$$\n$$L_2 : \\mathbf{r}_2 = \\begin{pmatrix} 1 \\\\ 3 \\\\ -2 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}, \\quad t \\in \\mathbb{R}.$$",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the minimum distance between $L_1$ and $L_2$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Recognise that $L_1$ and $L_2$ are parallel",
+              "explanation": "Compare the direction vectors: $\\mathbf{d}_1 = \\begin{pmatrix} 6 \\\\ -3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix} = 3\\mathbf{d}_2$. Since the direction vectors are scalar multiples, the lines are parallel.",
+              "math": "\\mathbf{d} = \\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Form the vector between a point on $L_1$ and a point on $L_2$",
+              "explanation": "Take $\\text{A}(-3, 4, -5)$ on $L_1$ and $\\text{B}(1, 3, -2)$ on $L_2$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 1 \\\\ 3 \\\\ -2 \\end{pmatrix} - \\begin{pmatrix} -3 \\\\ 4 \\\\ -5 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ -1 \\\\ 3 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the point-to-line distance formula",
+              "explanation": "The minimum distance between parallel lines equals the perpendicular distance from $\\text{B}$ to $L_1$: $d = \\dfrac{|\\overrightarrow{\\text{AB}} \\times \\mathbf{d}|}{|\\mathbf{d}|}$.",
+              "math": "\\overrightarrow{\\text{AB}} \\times \\mathbf{d} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 4 & -1 & 3 \\\\ 2 & -1 & 1 \\end{vmatrix} = \\begin{pmatrix} -1 - (-3) \\\\ -(4 - 6) \\\\ -4 - (-2) \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 2 \\\\ -2 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Calculate the distance",
+              "explanation": "Find the magnitudes $|\\overrightarrow{\\text{AB}} \\times \\mathbf{d}|$ and $|\\mathbf{d}|$ and divide.",
+              "math": "d = \\frac{\\sqrt{2^2 + 2^2 + (-2)^2}}{\\sqrt{2^2 + (-1)^2 + 1^2}} = \\frac{\\sqrt{12}}{\\sqrt{6}} = \\sqrt{2}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Identifying that $L_1$ and $L_2$ are parallel since $\\mathbf{d}_1 = 3\\mathbf{d}_2$ [M1]",
+            "Vector between known points: $\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 4 \\\\ -1 \\\\ 3 \\end{pmatrix}$ [M1][A1]",
+            "Computing $\\overrightarrow{\\text{AB}} \\times \\mathbf{d} = \\begin{pmatrix} 2 \\\\ 2 \\\\ -2 \\end{pmatrix}$ (or using perpendicular dot-product condition $\\overrightarrow{\\text{AP}}\\cdot\\mathbf{d} = 0$) [M1][A1]",
+            "$d = \\dfrac{\\sqrt{12}}{\\sqrt{6}}$ [M1]",
+            "$d = \\sqrt{2}$ [A1]"
+          ],
+          "examinerNotes": "Never apply the skew-lines formula $\\frac{|\\overrightarrow{\\text{AB}}\\cdot(\\mathbf{d}_1\\times\\mathbf{d}_2)|}{|\\mathbf{d}_1\\times\\mathbf{d}_2|}$ to parallel lines, because $\\mathbf{d}_1 \\times \\mathbf{d}_2 = \\mathbf{0}$!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q14",
+      "label": "Point Closest to Origin and Skew Lines Distance",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 11,
+      "source": "IB Math AA HL Vectors Practice (Q51)",
+      "subtopics": [
+        "lines in 3D",
+        "closest point to origin",
+        "skew lines",
+        "shortest distance",
+        "cross product"
+      ],
+      "context": "Two lines have vector equations given by\n$$L_1 : \\mathbf{r}_1 = \\begin{pmatrix} 3 \\\\ -1 \\\\ 2 \\end{pmatrix} + t\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}, \\; t \\in \\mathbb{R}, \\qquad L_2 : \\mathbf{r}_2 = \\begin{pmatrix} 4 \\\\ -1 \\\\ 0 \\end{pmatrix} + s\\begin{pmatrix} 1 \\\\ 3 \\\\ 1 \\end{pmatrix}, \\; s \\in \\mathbb{R}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "Point $\\text{A}$ is the point on $L_1$ that is closest to the origin.",
+          "prompt": "Find the coordinates of $\\text{A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the perpendicularity condition $\\overrightarrow{\\text{OA}} \\cdot \\mathbf{d}_1 = 0$",
+              "explanation": "A general point on $L_1$ is $\\overrightarrow{\\text{OA}} = \\begin{pmatrix} 3 + t \\\\ -1 + 2t \\\\ 2 + t \\end{pmatrix}$, and $\\mathbf{d}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}$.",
+              "math": "(3 + t)(1) + (-1 + 2t)(2) + (2 + t)(1) = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Solve for $t$",
+              "explanation": "Expand and simplify.",
+              "math": "3 + t - 2 + 4t + 2 + t = 0 \\implies 6t + 3 = 0 \\implies t = -\\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the coordinates of $\\text{A}$",
+              "explanation": "Substitute $t = -\\frac{1}{2}$ into $L_1$.",
+              "math": "\\text{A}\\left(\\frac{5}{2},\\; -2,\\; \\frac{3}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Setting $\\overrightarrow{\\text{OA}} \\cdot \\mathbf{d}_1 = 0$ [M1]",
+            "$3 + t + 2(-1 + 2t) + 2 + t = 0$ [A1]",
+            "$t = -\\frac{1}{2}$ [A1]",
+            "$\\text{A}\\left(\\frac{5}{2}, -2, \\frac{3}{2}\\right)$ (or $(2.5, -2, 1.5)$) [A1]"
+          ],
+          "examinerNotes": "You can also check by verifying $\\overrightarrow{\\text{OA}} \\cdot \\mathbf{d}_1 = 2.5 - 4 + 1.5 = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the shortest distance between $L_1$ and $L_2$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Find a common perpendicular vector $\\mathbf{n} = \\mathbf{d}_1 \\times \\mathbf{d}_2$",
+              "explanation": "The direction vectors are $\\mathbf{d}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 1 \\end{pmatrix}$.",
+              "math": "\\mathbf{n} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 2 & 1 \\\\ 1 & 3 & 1 \\end{vmatrix} = \\begin{pmatrix} 2 - 3 \\\\ -(1 - 1) \\\\ 3 - 2 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the vector between a point on $L_1$ and a point on $L_2$",
+              "explanation": "Use $\\text{P}_1(3, -1, 2)$ and $\\text{P}_2(4, -1, 0)$.",
+              "math": "\\overrightarrow{\\text{P}_1\\text{P}_2} = \\begin{pmatrix} 4 \\\\ -1 \\\\ 0 \\end{pmatrix} - \\begin{pmatrix} 3 \\\\ -1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 0 \\\\ -2 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the skew-lines distance formula",
+              "explanation": "Project $\\overrightarrow{\\text{P}_1\\text{P}_2}$ onto the unit normal $\\hat{\\mathbf{n}}$: $d = \\dfrac{|\\overrightarrow{\\text{P}_1\\text{P}_2}\\cdot\\mathbf{n}|}{|\\mathbf{n}|}$.",
+              "math": "d = \\frac{|1(-1) + 0(0) + (-2)(1)|}{\\sqrt{(-1)^2 + 0^2 + 1^2}} = \\frac{|-3|}{\\sqrt{2}} = \\frac{3}{\\sqrt{2}} = \\frac{3\\sqrt{2}}{2}",
+              "markTag": "(M1)A1A1"
+            }
+          ],
+          "markscheme": [
+            "Cross product $\\mathbf{d}_1 \\times \\mathbf{d}_2 = \\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}$ [M1][A1]",
+            "Vector $\\overrightarrow{\\text{P}_1\\text{P}_2} = \\begin{pmatrix} 1 \\\\ 0 \\\\ -2 \\end{pmatrix}$ [M1][A1]",
+            "Applying $d = \\frac{|\\overrightarrow{\\text{P}_1\\text{P}_2}\\cdot\\mathbf{n}|}{|\\mathbf{n}|}$ [M1]",
+            "Numerator $|-3| = 3$ and denominator $\\sqrt{2}$ [A1]",
+            "$d = \\frac{3\\sqrt{2}}{2}$ (or $\\frac{3}{\\sqrt{2}} \\approx 2.12$) [A1]"
+          ],
+          "examinerNotes": "Because $d \\neq 0$, this also confirms $L_1$ and $L_2$ are skew lines."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q15",
+      "label": "Cartesian Line, Angle and Unique Intersection",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "IB Math AA HL Vectors Practice (Q55)",
+      "subtopics": [
+        "Cartesian equations of lines",
+        "vector equations of lines",
+        "angle between lines",
+        "intersecting lines"
+      ],
+      "context": "Consider the line $L_1$ defined by the Cartesian equation\n$$L_1 : \\frac{x - 3}{2} = y + 2 = \\frac{z - 1}{-3}.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the point $(7, 0, -5)$ lies on $L_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $(7, 0, -5)$ into all three parts",
+              "explanation": "Verify that each ratio gives the same value.",
+              "math": "\\frac{7 - 3}{2} = 2, \\qquad 0 + 2 = 2, \\qquad \\frac{-5 - 1}{-3} = 2",
+              "markTag": "M1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Substituting $(7, 0, -5)$ into the Cartesian equation [M1]",
+            "Showing all three expressions equal $2$, hence the point lies on $L_1$ [A1] [AG]"
+          ],
+          "examinerNotes": "Check all three parts, not just two."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector equation of $L_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read off a point and direction vector",
+              "explanation": "Write $y + 2 = \\frac{y - (-2)}{1}$, so the direction vector is $\\begin{pmatrix} 2 \\\\ 1 \\\\ -3 \\end{pmatrix}$ and a point on $L_1$ is $(3, -2, 1)$ (or $(7, 0, -5)$).",
+              "math": "\\mathbf{r}_1 = \\begin{pmatrix} 3 \\\\ -2 \\\\ 1 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ 1 \\\\ -3 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Direction vector $\\begin{pmatrix} 2 \\\\ 1 \\\\ -3 \\end{pmatrix}$ [A1]",
+            "$\\mathbf{r}_1 = \\begin{pmatrix} 3 \\\\ -2 \\\\ 1 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ 1 \\\\ -3 \\end{pmatrix}$ (or using $(7, 0, -5)$) [A1]"
+          ],
+          "examinerNotes": "Always write $\\mathbf{r}_1 =$ for the equation of a line."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Consider a second line $L_2$ defined by the vector equation\n$$L_2 : \\mathbf{r}_2 = \\begin{pmatrix} -1 \\\\ 4 \\\\ -3 \\end{pmatrix} + s\\begin{pmatrix} a \\\\ -2 \\\\ -1 \\end{pmatrix}, \\quad s \\in \\mathbb{R}, \\; a \\in \\mathbb{R}.$$",
+          "prompt": "Find the value of $a$ if the acute angle between $L_1$ and $L_2$ is $60^{\\circ}$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Apply the angle between two lines formula",
+              "explanation": "Use $\\cos 60^{\\circ} = \\dfrac{|\\mathbf{d}_1 \\cdot \\mathbf{d}_2|}{|\\mathbf{d}_1||\\mathbf{d}_2|}$ with $\\mathbf{d}_1 = \\begin{pmatrix} 2 \\\\ 1 \\\\ -3 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} a \\\\ -2 \\\\ -1 \\end{pmatrix}$.",
+              "math": "\\frac{1}{2} = \\frac{|2a + 1(-2) + (-3)(-1)|}{\\sqrt{2^2 + 1^2 + (-3)^2}\\sqrt{a^2 + (-2)^2 + (-1)^2}} = \\frac{|2a + 1|}{\\sqrt{14}\\sqrt{a^2 + 5}}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Square both sides and simplify",
+              "explanation": "Form a quadratic equation in $a$.",
+              "math": "4(4a^2 + 4a + 1) = 14(a^2 + 5) \\implies 16a^2 + 16a + 4 = 14a^2 + 70 \\implies 2a^2 + 16a - 66 = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Solve the quadratic equation",
+              "explanation": "Divide by $2$ and factor.",
+              "math": "a^2 + 8a - 33 = 0 \\implies (a - 3)(a + 11) = 0 \\implies a = 3 \\text{ or } a = -11",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Applying $\\cos 60^{\\circ} = \\frac{|\\mathbf{d}_1\\cdot\\mathbf{d}_2|}{|\\mathbf{d}_1||\\mathbf{d}_2|}$ [M1]",
+            "Correct dot product $|2a + 1|$ and magnitudes $\\sqrt{14}, \\sqrt{a^2+5}$ [A1][A1]",
+            "Squaring to obtain $2a^2 + 16a - 66 = 0$ (or $a^2 + 8a - 33 = 0$) [M1][A1]",
+            "Factoring or using quadratic formula [M1]",
+            "$a = 3$ or $a = -11$ [A1] (note: for $a = 3$, $\\mathbf{d}_1\\cdot\\mathbf{d}_2 = 7 > 0$ directly giving $60^{\\circ}$; for $a = -11$, $\\mathbf{d}_1\\cdot\\mathbf{d}_2 = -21 < 0$ giving $120^{\\circ}$ whose acute angle is also $60^{\\circ}$)"
+          ],
+          "examinerNotes": "Always keep the absolute value in the acute-angle formula so you do not miss $a = -11$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "When $a = k$ the lines $L_1$ and $L_2$ have a unique point of intersection, $\\text{Q}$.",
+          "prompt": "Find the value of $k$, and the coordinates of the point $\\text{Q}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Equate components of $L_1$ and $L_2$",
+              "explanation": "Set $\\mathbf{r}_1 = \\mathbf{r}_2$ with $a = k$.",
+              "math": "3 + 2t = -1 + ks, \\qquad -2 + t = 4 - 2s, \\qquad 1 - 3t = -3 - s",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve the $y$ and $z$ equations for $s$ and $t$",
+              "explanation": "From the $y$ equation, $t = 6 - 2s$. Substitute into the $z$ equation: $1 - 3(6 - 2s) = -3 - s \\implies 7s = 14 \\implies s = 2$, so $t = 2$.",
+              "math": "s = 2, \\qquad t = 2",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Find $k$ and the coordinates of $\\text{Q}$",
+              "explanation": "Substitute $s = 2, t = 2$ into the $x$ equation: $3 + 4 = -1 + 2k \\implies 2k = 8 \\implies k = 4$. Then substitute $t = 2$ into $L_1$.",
+              "math": "k = 4, \\qquad \\text{Q}(7, 0, -5)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Equating $x, y, z$ components [M1]",
+            "Solving the $y$ and $z$ equations simultaneously [M1]",
+            "$s = 2$ and $t = 2$ [A1][A1]",
+            "$k = 4$ [A1]",
+            "$\\text{Q}(7, 0, -5)$ [A1]"
+          ],
+          "examinerNotes": "Notice $\\text{Q}(7, 0, -5)$ is the exact point you verified in part (a)(i)!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.15-q16",
+      "label": "Skew Lines, Acute Angle and Common Perpendicular",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "IB Math AA HL Vectors Practice (Q56)",
+      "subtopics": [
+        "skew lines",
+        "angle between lines",
+        "cross product",
+        "common perpendicular line"
+      ],
+      "context": "The equations of the lines $L_1$ and $L_2$ are\n$$L_1 : \\mathbf{r}_1 = \\begin{pmatrix} 2 \\\\ 3 \\\\ 1 \\end{pmatrix} + s\\begin{pmatrix} 4 \\\\ -2 \\\\ 4 \\end{pmatrix}, \\; s \\in \\mathbb{R}, \\qquad L_2 : \\mathbf{r}_2 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 1 \\end{pmatrix} + t\\begin{pmatrix} -2 \\\\ 1 \\\\ 2 \\end{pmatrix}, \\; t \\in \\mathbb{R}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the lines $L_1$ and $L_2$ are skew.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Show the lines are not parallel",
+              "explanation": "Direction vectors $\\mathbf{d}_1 = \\begin{pmatrix} 4 \\\\ -2 \\\\ 4 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} -2 \\\\ 1 \\\\ 2 \\end{pmatrix}$ are not scalar multiples (the $x$ and $y$ ratios are $-2$, while the $z$ ratio is $+2$).",
+              "math": "\\frac{4}{-2} = -2 \\neq \\frac{4}{2} = 2 \\implies L_1 \\nparallel L_2",
+              "markTag": "R1"
+            },
+            {
+              "label": "Solve the $x$ and $z$ equations",
+              "explanation": "Equate components: $2 + 4s = 1 - 2t$, $3 - 2s = 3 + t$, and $1 + 4s = 1 + 2t$. From the $z$ equation, $t = 2s$. Substitute into the $x$ equation: $2 + 4s = 1 - 4s \\implies s = -\\frac{1}{8}$, $t = -\\frac{1}{4}$.",
+              "math": "s = -\\frac{1}{8}, \\qquad t = -\\frac{1}{4}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Show inconsistency in the $y$ equation",
+              "explanation": "LHS: $3 - 2\\left(-\\frac{1}{8}\\right) = \\frac{13}{4}$. RHS: $3 + \\left(-\\frac{1}{4}\\right) = \\frac{11}{4}$. Since $\\frac{13}{4} \\neq \\frac{11}{4}$, the lines do not intersect, so they are skew.",
+              "math": "\\frac{13}{4} \\neq \\frac{11}{4} \\implies L_1 \\text{ and } L_2 \\text{ are skew}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Showing direction vectors are not parallel [R1]",
+            "Equating components and solving two equations [M1]",
+            "$s = -\\frac{1}{8}, t = -\\frac{1}{4}$ [A1]",
+            "Showing contradiction in $y$ equation ($\\frac{13}{4} \\neq \\frac{11}{4}$), hence skew [A1] [AG]"
+          ],
+          "examinerNotes": "Notice you cannot start by solving $x$ and $y$ alone because those two equations are parallel ($4s + 2t = -1$ and $-2s - t = 0$, already contradictory!). That is also a valid proof!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the acute angle between $L_1$ and $L_2$, giving your answer correct to the nearest degree.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the acute angle formula",
+              "explanation": "Use $\\cos\\theta = \\dfrac{|\\mathbf{d}_1 \\cdot \\mathbf{d}_2|}{|\\mathbf{d}_1||\\mathbf{d}_2|}$.",
+              "math": "\\mathbf{d}_1 \\cdot \\mathbf{d}_2 = 4(-2) + (-2)(1) + 4(2) = -8 - 2 + 8 = -2",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compute magnitudes and angle",
+              "explanation": "$|\\mathbf{d}_1| = \\sqrt{16 + 4 + 16} = 6$ and $|\\mathbf{d}_2| = \\sqrt{4 + 1 + 4} = 3$.",
+              "math": "\\cos\\theta = \\frac{|-2|}{6 \\cdot 3} = \\frac{1}{9} \\implies \\theta = \\arccos\\left(\\frac{1}{9}\\right) \\approx 83.62^{\\circ} \\approx 84^{\\circ}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Applying $\\cos\\theta = \\frac{|\\mathbf{d}_1\\cdot\\mathbf{d}_2|}{|\\mathbf{d}_1||\\mathbf{d}_2|}$ [M1]",
+            "$\\mathbf{d}_1\\cdot\\mathbf{d}_2 = -2$, $|\\mathbf{d}_1| = 6$, $|\\mathbf{d}_2| = 3$ [A1]",
+            "$\\cos\\theta = \\frac{1}{9}$ [M1]",
+            "$84^{\\circ}$ (nearest degree) [A1]"
+          ],
+          "examinerNotes": "Round to the nearest degree as requested ($84^{\\circ}$)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector perpendicular to both lines.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute $\\mathbf{d}_1 \\times \\mathbf{d}_2$",
+              "explanation": "The cross product is perpendicular to both direction vectors.",
+              "math": "\\mathbf{d}_1 \\times \\mathbf{d}_2 = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 4 & -2 & 4 \\\\ -2 & 1 & 2 \\end{vmatrix} = \\begin{pmatrix} -4 - 4 \\\\ -(8 - (-8)) \\\\ 4 - 4 \\end{pmatrix} = \\begin{pmatrix} -8 \\\\ -16 \\\\ 0 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify if desired",
+              "explanation": "Dividing by $-8$ gives the simple parallel vector $\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}$.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempting $\\mathbf{d}_1 \\times \\mathbf{d}_2$ [M1]",
+            "$\\begin{pmatrix} -8 \\\\ -16 \\\\ 0 \\end{pmatrix}$ [A1]",
+            "Any valid non-zero scalar multiple accepted, e.g. $\\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Check: $(1,2,0)\\cdot(4,-2,4) = 0$ and $(1,2,0)\\cdot(-2,1,2) = 0$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence determine an equation of the line $L_3$ that is perpendicular to both $L_1$ and $L_2$ and intersects both lines.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Express the connecting vector $\\overrightarrow{\\text{P}_1\\text{P}_2}$",
+              "explanation": "Let $\\text{P}_1 \\in L_1$ and $\\text{P}_2 \\in L_2$ be the intersection points of $L_3$ with $L_1$ and $L_2$. Then $\\overrightarrow{\\text{P}_1\\text{P}_2}$ is parallel to $\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}$:",
+              "math": "\\begin{pmatrix} 1 - 2t \\\\ 3 + t \\\\ 1 + 2t \\end{pmatrix} - \\begin{pmatrix} 2 + 4s \\\\ 3 - 2s \\\\ 1 + 4s \\end{pmatrix} = u\\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Use the $z$-component to relate $s$ and $t$",
+              "explanation": "The $z$-component equation is $2t - 4s = 0 \\implies t = 2s$.",
+              "math": "t = 2s",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve the $x$ and $y$ equations for $s, t, u$",
+              "explanation": "Substitute $t = 2s$ into $x$: $-1 - 8s = u$. Into $y$: $4s = 2u \\implies u = 2s$. Therefore $-1 - 8s = 2s \\implies 10s = -1 \\implies s = -\\frac{1}{10}$.",
+              "math": "s = -\\frac{1}{10}, \\qquad t = -\\frac{1}{5}, \\qquad u = -\\frac{1}{5}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find point $\\text{P}_1$ (or $\\text{P}_2$) and write $L_3$",
+              "explanation": "Substitute $s = -\\frac{1}{10}$ into $L_1$: $\\text{P}_1 = \\left(\\frac{8}{5}, \\frac{16}{5}, \\frac{3}{5}\\right)$ (and $\\text{P}_2 = \\left(\\frac{7}{5}, \\frac{14}{5}, \\frac{3}{5}\\right)$).",
+              "math": "L_3 : \\mathbf{r} = \\begin{pmatrix} 8/5 \\\\ 16/5 \\\\ 3/5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Setting $\\mathbf{r}_2 - \\mathbf{r}_1 = u\\mathbf{n}$ (or equivalent dot-product system) [M1]",
+            "Correct vector equation [A1]",
+            "Obtaining $t = 2s$ from the $z$-component [A1]",
+            "Solving the $x, y$ system [M1]",
+            "$s = -\\frac{1}{10}$ and $t = -\\frac{1}{5}$ [A1]",
+            "Point $\\text{P}_1\\left(\\frac{8}{5}, \\frac{16}{5}, \\frac{3}{5}\\right)$ or $\\text{P}_2\\left(\\frac{7}{5}, \\frac{14}{5}, \\frac{3}{5}\\right)$ [A1]",
+            "$\\mathbf{r} = \\begin{pmatrix} 8/5 \\\\ 16/5 \\\\ 3/5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}$ (or equivalent using $\\text{P}_2$ or $(-8, -16, 0)$) [A1]"
+          ],
+          "examinerNotes": "Quick check: $\\text{P}_2 - \\text{P}_1 = (-\\frac{1}{5}, -\\frac{2}{5}, 0) = -\\frac{1}{5}(1, 2, 0)$."
+        }
+      ]
     }
   ]
 }

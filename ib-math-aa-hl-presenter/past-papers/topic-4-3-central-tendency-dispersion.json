@@ -456,6 +456,116 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math-t4-4.3-q5",
+      "label": "Die Roll Frequency Table & Linear Scaling",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "Probability & Statistics Practice Unit Test (Q1)",
+      "subtopics": [
+        "frequency table",
+        "mean",
+        "simultaneous equations",
+        "linear transformation of data"
+      ],
+      "context": "Claire rolls a six-sided die $16$ times.\n\nThe scores obtained are shown in the following frequency table.\n\nIt is given that the mean score is $3$.",
+      "table": {
+        "headers": [
+          "Score",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "$1$",
+            "$p$"
+          ],
+          [
+            "$2$",
+            "$q$"
+          ],
+          [
+            "$3$",
+            "$4$"
+          ],
+          [
+            "$4$",
+            "$2$"
+          ],
+          [
+            "$5$",
+            "$0$"
+          ],
+          [
+            "$6$",
+            "$3$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $p$ and the value of $q$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the total frequency equation",
+              "explanation": "Since Claire rolls the die $16$ times, the sum of all frequencies equals $16$.",
+              "math": "p + q + 4 + 2 + 0 + 3 = 16 \\implies p + q = 7",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Set up the mean equation",
+              "explanation": "From the IB Math AA HL Formula Booklet, the mean of frequency data is $\\bar{x} = \\frac{\\sum f_i x_i}{\\sum f_i}$. Substitute $\\bar{x} = 3$ and $\\sum f_i = 16$.",
+              "math": "\\frac{1(p) + 2(q) + 3(4) + 4(2) + 5(0) + 6(3)}{16} = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the second equation",
+              "explanation": "Evaluate the known products and multiply both sides by $16$.",
+              "math": "p + 2q + 12 + 8 + 0 + 18 = 48 \\implies p + 2q = 10",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve the simultaneous equations",
+              "explanation": "Subtract $p + q = 7$ from $p + 2q = 10$ to find $q$, then substitute back to find $p$.",
+              "math": "q = 10 - 7 = 3, \\qquad p = 7 - 3 = 4",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Attempting to sum the frequencies and equate to $16$",
+            "[A1] Correct equation $p + q = 7$",
+            "[M1] Using $\\bar{x} = \\frac{\\sum f x}{\\sum f} = 3$ with correct products",
+            "[A1] Correct equation $p + 2q = 10$",
+            "[A1] $p = 4$ and $q = 3$"
+          ],
+          "examinerNotes": "Always check your final answers by substituting back into both the total frequency ($4+3+4+2+0+3=16$) and the mean ($\\frac{4+6+12+8+0+18}{16}=\\frac{48}{16}=3$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "Each of Claire's scores is multiplied by $10$ in order to determine the final score for a game she is playing.",
+          "prompt": "Write down the mean final score.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply linear scaling to the mean",
+              "explanation": "Multiplying every data value by a constant $a$ multiplies the mean by $a$: $\\text{E}(aX) = a\\,\\text{E}(X)$.",
+              "math": "\\bar{x}_{\\text{final}} = 10 \\times 3 = 30",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[A1] $30$"
+          ],
+          "examinerNotes": "Notice the command term 'Write down'—no working is required because multiplying every observation by $10$ simply scales the mean by $10$."
+        }
+      ]
     }
   ]
 }

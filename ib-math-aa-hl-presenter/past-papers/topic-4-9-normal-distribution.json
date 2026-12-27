@@ -210,6 +210,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math-t4-4.9-q5",
+      "label": "Standard Normal Deviations Above Mean",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 4,
+      "source": "Probability & Statistics Practice Unit Test (Q3)",
+      "subtopics": [
+        "normal distribution",
+        "z-score",
+        "standardization",
+        "inverse normal"
+      ],
+      "context": "The random variable $X$ is normally distributed with mean $10$ and standard deviation $2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that $X$ is more than $1.5$ standard deviations above the mean.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Convert to standard normal form",
+              "explanation": "Being more than $1.5$ standard deviations above the mean means $X > \\mu + 1.5\\sigma$. Using the standardization formula $Z = \\frac{X - \\mu}{\\sigma}$ from the Formula Booklet, this is equivalent to $Z > 1.5$ (or $X > 10 + 1.5(2) = 13$).",
+              "math": "\\text{P}(X > 13) = \\text{P}(Z > 1.5)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "Compute the upper-tail probability using the normal cumulative distribution function on your GDC.",
+              "math": "\\text{P}(Z > 1.5) = 0.066807\\ldots \\approx 0.0668",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Correct probability statement $\\text{P}(Z > 1.5)$ or $\\text{P}(X > 13)$",
+            "[A1] $0.0668$ (accept $0.066807\\ldots$)"
+          ],
+          "examinerNotes": "You can use either $Z \\sim \\text{N}(0, 1)$ with lower bound $1.5$ or $X \\sim \\text{N}(10, 2^2)$ with lower bound $13$—both give the exact same tail probability."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The probability that $X$ is more than $k$ standard deviations above the mean is $0.1$, where $k \\in \\mathbb{R}$.",
+          "prompt": "Find the value of $k$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Translate into a standard normal probability",
+              "explanation": "Since $k$ represents the number of standard deviations above the mean, it is directly the $z$-score satisfying $\\text{P}(Z > k) = 0.1$. Equivalently, $\\text{P}(Z < k) = 0.9$.",
+              "math": "\\text{P}(Z > k) = 0.1 \\iff \\text{P}(Z < k) = 0.9",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Use the inverse normal function",
+              "explanation": "Apply $\\Phi^{-1}(0.9)$ on your GDC (or right-tail inverse normal with area $0.1$) to obtain $k$.",
+              "math": "k = \\Phi^{-1}(0.9) = 1.28155\\ldots \\approx 1.28",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Recognizing $\\text{P}(Z > k) = 0.1$ or $\\text{P}(Z < k) = 0.9$ (or finding $x = 12.563\\ldots$ and computing $\\frac{x - 10}{2}$)",
+            "[A1] $k = 1.28$ (accept $1.28155\\ldots$)"
+          ],
+          "examinerNotes": "Check the sign: since the upper tail area is $0.1 < 0.5$, $k$ must be positive. A common trap is forgetting to convert the area to $0.9$ on calculators that default to left-tail area."
+        }
+      ]
     }
   ]
 }

@@ -345,6 +345,420 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math-t4-4.7-q4",
+      "label": "Biased Four-Sided Die & Matching Dice Sums",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "IB Math AA HL Past Paper (2222-7111, Q10)",
+      "subtopics": [
+        "discrete random variable",
+        "expected value",
+        "independent trials",
+        "probability distribution of sum"
+      ],
+      "context": "A biased four-sided die with faces labelled $1, 2, 3$ and $4$ is rolled and the result recorded. Let $X$ be the result obtained when the die is rolled. The probability distribution for $X$ is given in the following table where $p$ and $q$ are constants.\n\nFor this probability distribution, it is known that $\\text{E}(X) = 2$.",
+      "table": {
+        "headers": [
+          "$x$",
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$"
+        ],
+        "rows": [
+          [
+            "$\\text{P}(X = x)$",
+            "$p$",
+            "$0.3$",
+            "$q$",
+            "$0.1$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $p = 0.4$ and $q = 0.2$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Use sum of probabilities equals 1",
+              "explanation": "Since all probabilities in a discrete probability distribution sum to $1$:",
+              "math": "p + 0.3 + q + 0.1 = 1 \\implies p + q = 0.6",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Use the expected value formula",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\text{E}(X) = \\sum x\\,\\text{P}(X = x)$. Substitute $\\text{E}(X) = 2$.",
+              "math": "1(p) + 2(0.3) + 3(q) + 4(0.1) = 2 \\implies p + 3q = 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve the simultaneous equations",
+              "explanation": "Subtract $p + q = 0.6$ from $p + 3q = 1$ to get $2q = 0.4$, then find $p$.",
+              "math": "2q = 0.4 \\implies q = 0.2, \\qquad p = 0.6 - 0.2 = 0.4",
+              "markTag": "(A1)(AG)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Setting $\\sum \\text{P}(X = x) = 1$",
+            "[A1] $p + q = 0.6$",
+            "[M1] Setting $\\text{E}(X) = \\sum x\\,\\text{P}(X = x) = 2$",
+            "[A1] $p + 3q = 1$",
+            "[A1] Solving simultaneously to obtain $p = 0.4$ and $q = 0.2$ (AG)"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, you must form and solve the equations—simply substituting $p = 0.4$ and $q = 0.2$ to check only earns partial credit."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\text{P}(X > 2)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify outcomes greater than 2",
+              "explanation": "For a four-sided die, $X > 2$ means $X = 3$ or $X = 4$.",
+              "math": "\\text{P}(X > 2) = \\text{P}(X = 3) + \\text{P}(X = 4) = q + 0.1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute q = 0.2",
+              "explanation": "Add the two probabilities.",
+              "math": "\\text{P}(X > 2) = 0.2 + 0.1 = 0.3",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Recognizing $\\text{P}(X > 2) = \\text{P}(X = 3) + \\text{P}(X = 4)$",
+            "[A1] $0.3$"
+          ],
+          "examinerNotes": "Strictly greater than ($>$) excludes $X = 2$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "Nicky plays a game with this four-sided die. In this game she is allowed a maximum of five rolls. Her score is calculated by adding the results of each roll. Nicky wins the game if her score is at least ten.\n\nAfter three rolls of the die, Nicky has a score of four.",
+          "prompt": "Assuming that rolls of the die are independent, find the probability that Nicky wins the game.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Determine the required sum on the next two rolls",
+              "explanation": "After $3$ rolls her score is $4$, so to reach at least $10$ within the maximum of $5$ rolls she needs at least $10 - 4 = 6$ more points. Since the maximum on a single roll is $4$, she cannot reach $10$ on the $4$th roll ($4 + 4 = 8 < 10$), so she must take both the $4$th and $5$th rolls.",
+              "math": "X_4 + X_5 \\ge 6",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "List all winning ordered pairs (X₄, X₅)",
+              "explanation": "Systematically list every pair of rolls from $\\{1, 2, 3, 4\\}$ whose sum is at least $6$.",
+              "math": "(2,4),\\; (4,2),\\; (3,3),\\; (3,4),\\; (4,3),\\; (4,4)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Calculate the probability of each pair",
+              "explanation": "By independence, multiply the probabilities from the distribution $\\text{P}(1)=0.4, \\text{P}(2)=0.3, \\text{P}(3)=0.2, \\text{P}(4)=0.1$.",
+              "math": "\\text{P}(2,4) + \\text{P}(4,2) = 2(0.3)(0.1) = 0.06, \\quad \\text{P}(3,3) = (0.2)^2 = 0.04",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Sum the remaining pairs and total",
+              "explanation": "Add the probabilities for $(3,4)$, $(4,3)$, and $(4,4)$, then find the overall winning probability.",
+              "math": "\\text{P}(3,4) + \\text{P}(4,3) = 2(0.2)(0.1) = 0.04, \\quad \\text{P}(4,4) = (0.1)^2 = 0.01 \\implies \\text{P}(\\text{win}) = 0.06 + 0.04 + 0.04 + 0.01 = 0.15",
+              "markTag": "(A1)(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Recognizing Nicky needs a sum of at least $6$ from the remaining $2$ rolls",
+            "[A1] Listing all $6$ valid pairs (or equivalent grouping by sum $6, 7, 8$)",
+            "[M1] Summing products of probabilities using independence",
+            "[A1] Correct intermediate values ($0.06, 0.04, 0.04, 0.01$ or sum probabilities $\\text{P}(6)=0.10, \\text{P}(7)=0.04, \\text{P}(8)=0.01$)",
+            "[A1] $0.15$"
+          ],
+          "examinerNotes": "Grouping by total helps avoid missing pairs: Sum $= 6$: $(2,4), (4,2), (3,3)$; Sum $= 7$: $(3,4), (4,3)$; Sum $= 8$: $(4,4)$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "David has two pairs of unbiased four-sided dice, a yellow pair and a red pair. Both yellow dice have faces labelled $1, 2, 3$ and $4$. Let $S$ represent the sum obtained by rolling the two yellow dice. The probability distribution for $S$ is shown below.\n\nThe first red die has faces labelled $1, 2, 2$ and $3$. The second red die has faces labelled $1, a, a$ and $b$, where $a < b$ and $a, b \\in \\mathbb{Z}^+$. The probability distribution for the sum obtained by rolling the red pair is the same as the distribution for the sum obtained by rolling the yellow pair.",
+          "table": {
+            "headers": [
+              "$s$",
+              "$2$",
+              "$3$",
+              "$4$",
+              "$5$",
+              "$6$",
+              "$7$",
+              "$8$"
+            ],
+            "rows": [
+              [
+                "$\\text{P}(S = s)$",
+                "$\\frac{1}{16}$",
+                "$\\frac{2}{16}$",
+                "$\\frac{3}{16}$",
+                "$\\frac{4}{16}$",
+                "$\\frac{3}{16}$",
+                "$\\frac{2}{16}$",
+                "$\\frac{1}{16}$"
+              ]
+            ]
+          },
+          "prompt": "Determine the value of $b$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare the maximum possible sum",
+              "explanation": "Since $a < b$, the largest face on the second red die is $b$. The largest face on the first red die is $3$. So the maximum possible sum with the red pair is $3 + b$.",
+              "math": "\\max(\\text{sum}) = 3 + b",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Equate to the maximum sum of the yellow pair",
+              "explanation": "From the distribution table for $S$, the maximum possible sum is $8$.",
+              "math": "3 + b = 8 \\implies b = 5",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Setting maximum red sum $3 + b = 8$",
+            "[A1] $b = 5$"
+          ],
+          "examinerNotes": "Matching the extremes (minimum sum $1 + 1 = 2$ and maximum sum $3 + b = 8$) is the fastest way to determine $b$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "Recall that the first red die has faces $1, 2, 2, 3$ and the second red die has faces $1, a, a, b$ where $a < b$ and $a, b \\in \\mathbb{Z}^+$, giving the same sum distribution as the yellow pair ($S \\in \\{2,3,4,5,6,7,8\\}$ with probabilities $\\frac{1}{16}, \\frac{2}{16}, \\frac{3}{16}, \\frac{4}{16}, \\frac{3}{16}, \\frac{2}{16}, \\frac{1}{16}$).",
+          "prompt": "Find the value of $a$, providing evidence for your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Match the probability of obtaining a sum of 3 (or 7)",
+              "explanation": "Since $b = 5$ and $a < 5$, consider the ways to obtain a sum of $3$. With $1$ on the second red die and $2$ on the first red die, there are already $2$ ways: $(2, 1)$ and $(2, 1)$, giving probability $\\frac{2}{16}$. This matches $\\text{P}(S = 3) = \\frac{2}{16}$ exactly! Therefore, $a$ cannot be $1$ or $2$ (since $a=1$ would give extra ways to make $3$, and $a=2$ would give $(1,2)$ making too many ways to make $3$).",
+              "math": "\\text{P}(S = 3) = \\frac{2}{16} \\implies a \\notin \\{1, 2\\}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Match the sum of 7 (and verify the full table)",
+              "explanation": "To obtain a sum of $7$, the pair $(2, 5)$ occurs $2$ times (probability $\\frac{2}{16}$), matching $\\text{P}(S = 7) = \\frac{2}{16}$. If $a = 4$, $(3, 4)$ would add $2$ more ways to get $7$ (making $\\frac{4}{16}$). Thus $a = 3$. Check all sums with $\\{1,2,2,3\\} + \\{1,3,3,5\\}$: counts are $1, 2, 3, 4, 3, 2, 1$ for sums $2, 3, 4, 5, 6, 7, 8$ respectively.",
+              "math": "a = 3",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Valid evidence testing possibilities or using $\\text{P}(S = 3) = \\frac{2}{16}$, $\\text{P}(S = 7) = \\frac{2}{16}$, or expected value $\\text{E}(S_{\\text{red}}) = \\text{E}(S_{\\text{yellow}}) = 5$",
+            "[A1] $a = 3$ with supporting evidence (e.g., full sample space table or eliminating $a = 1, 2, 4$)"
+          ],
+          "examinerNotes": "Another slick method is matching expectations: $\\text{E}(R_1) = 2$, $\\text{E}(S) = 5 \\implies \\text{E}(R_2) = 3 \\implies \\frac{1 + 2a + 5}{4} = 3 \\implies 2a = 6 \\implies a = 3$! Always verify the full sum distribution too."
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.7-q5",
+      "label": "Quadratic Parameter in Discrete RV Table",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "IB Math AA HL Past Paper (2222-7107, Q3)",
+      "subtopics": [
+        "discrete random variable",
+        "probability distribution",
+        "quadratic equation",
+        "expected value"
+      ],
+      "context": "A discrete random variable, $X$, has the following probability distribution:",
+      "table": {
+        "headers": [
+          "$x$",
+          "$0$",
+          "$1$",
+          "$2$",
+          "$3$"
+        ],
+        "rows": [
+          [
+            "$\\text{P}(X = x)$",
+            "$0.41$",
+            "$k - 0.28$",
+            "$0.46$",
+            "$0.29 - 2k^2$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $2k^2 - k + 0.12 = 0$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum all probabilities to 1",
+              "explanation": "The probabilities in a discrete random variable distribution must sum to $1$.",
+              "math": "0.41 + (k - 0.28) + 0.46 + (0.29 - 2k^2) = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify and rearrange",
+              "explanation": "Combine the constant terms ($0.41 - 0.28 + 0.46 + 0.29 = 0.88$) and move all terms to one side.",
+              "math": "0.88 + k - 2k^2 = 1 \\implies 2k^2 - k + 0.12 = 0",
+              "markTag": "(AG)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Summing the four probabilities to $1$: $0.41 + k - 0.28 + 0.46 + 0.29 - 2k^2 = 1$ leading to $2k^2 - k + 0.12 = 0$ (AG)"
+          ],
+          "examinerNotes": "Show the unsimplified sum explicitly before jumping to the given result."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $k$, giving a reason for your answer.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Solve the quadratic equation",
+              "explanation": "Multiply by $50$ to obtain $100k^2 - 50k + 6 = 0$, or divide by $2$ to get $50k^2 - 25k + 3 = (5k - 1)(10k - 3) = 0$ (or solve using the quadratic formula).",
+              "math": "k = 0.2 \\quad \\text{or} \\quad k = 0.3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Test each root against probability bounds",
+              "explanation": "Every probability must satisfy $0 \\le \\text{P}(X = x) \\le 1$. When $k = 0.2$, $\\text{P}(X = 1) = 0.2 - 0.28 = -0.08 < 0$, which is impossible.",
+              "math": "k = 0.2 \\implies \\text{P}(X = 1) = -0.08 < 0 \\quad (\\text{reject})",
+              "markTag": "(R1)"
+            },
+            {
+              "label": "Verify and state the valid value of k",
+              "explanation": "When $k = 0.3$, $\\text{P}(X = 1) = 0.02$ and $\\text{P}(X = 3) = 0.29 - 2(0.09) = 0.11$, both valid probabilities in $[0, 1]$.",
+              "math": "k = 0.3",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[A1] Both solutions $k = 0.2$ and $k = 0.3$",
+            "[R1] Rejecting $k = 0.2$ because $\\text{P}(X = 1) = -0.08 < 0$ (probabilities cannot be negative)",
+            "[A1] $k = 0.3$"
+          ],
+          "examinerNotes": "Never stop at solving the quadratic—always substitute both candidate values back into every probability entry in the table."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find $\\text{E}(X)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write out the completed probabilities",
+              "explanation": "With $k = 0.3$, the probabilities are $\\text{P}(X = 0) = 0.41$, $\\text{P}(X = 1) = 0.02$, $\\text{P}(X = 2) = 0.46$, and $\\text{P}(X = 3) = 0.11$.",
+              "math": "\\text{E}(X) = \\sum x\\,\\text{P}(X = x) = 0(0.41) + 1(0.02) + 2(0.46) + 3(0.11)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the sum",
+              "explanation": "Add the products to find the exact expected value.",
+              "math": "\\text{E}(X) = 0 + 0.02 + 0.92 + 0.33 = 1.27",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Substituting $k = 0.3$ into $\\text{E}(X) = \\sum x\\,\\text{P}(X = x)$",
+            "[A1] $1.27$"
+          ],
+          "examinerNotes": "Quick sanity check: since $0.41 + 0.02 + 0.46 + 0.11 = 1$, your table values are confirmed before computing $\\text{E}(X)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t4-4.7-q6",
+      "label": "Cubic Parameter in Discrete Probability Distribution",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "IB Math AA HL Past Paper (8823-7112, Q5)",
+      "subtopics": [
+        "discrete random variable",
+        "expected value",
+        "cubic equation",
+        "GDC solving"
+      ],
+      "context": "The following table shows the probability distribution of a discrete random variable $X$, where $a, k \\in \\mathbb{R}^+$.",
+      "table": {
+        "headers": [
+          "$x$",
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$"
+        ],
+        "rows": [
+          [
+            "$\\text{P}(X = x)$",
+            "$k$",
+            "$k^2$",
+            "$a$",
+            "$k^3$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\text{E}(X) = 2.3$, find the value of $a$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Use sum of probabilities equals 1",
+              "explanation": "Since all probabilities in the distribution sum to $1$, express $a$ in terms of $k$.",
+              "math": "k + k^2 + a + k^3 = 1 \\implies a = 1 - k - k^2 - k^3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the expected value formula",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\text{E}(X) = \\sum x\\,\\text{P}(X = x)$. Equate to $2.3$.",
+              "math": "1(k) + 2(k^2) + 3(a) + 4(k^3) = 2.3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Eliminate a to form a cubic in k",
+              "explanation": "Substitute $a = 1 - k - k^2 - k^3$ into the expected value equation and simplify.",
+              "math": "k + 2k^2 + 3(1 - k - k^2 - k^3) + 4k^3 = 2.3 \\implies k^3 - k^2 - 2k + 0.7 = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for k using GDC",
+              "explanation": "Solving $k^3 - k^2 - 2k + 0.7 = 0$ on a GDC gives $k \\approx -1.19$, $k \\approx 0.315871$, and $k \\approx 1.87$. Since $k$ is a probability, we require $0 < k < 1$.",
+              "math": "k = 0.315871\\ldots \\approx 0.316",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Calculate the value of a",
+              "explanation": "Substitute the unrounded value of $k$ back into $a = 1 - k - k^2 - k^3$.",
+              "math": "a = 1 - 0.315871\\ldots - (0.315871\\ldots)^2 - (0.315871\\ldots)^3 = 0.552839\\ldots \\approx 0.553",
+              "markTag": "(A1)"
+            }
+          ],
+          "markscheme": [
+            "[M1] Setting $k + k^2 + a + k^3 = 1$",
+            "[M1] Setting $k + 2k^2 + 3a + 4k^3 = 2.3$",
+            "[A1] Eliminating $a$ to obtain $k^3 - k^2 - 2k + 0.7 = 0$ (or equivalent)",
+            "[A1] Selecting the unique valid root $k = 0.315871\\ldots$ (since $0 < k < 1$)",
+            "[A1] $a = 0.553$ (accept $0.552839\\ldots$)"
+          ],
+          "examinerNotes": "Store the full-precision root $k = 0.315871\\ldots$ in your GDC before substituting back into $a = 1 - k - k^2 - k^3$ to avoid rounding drift. Note that $k > 1$ is impossible even though $k \\in \\mathbb{R}^+$ because $k$ is a probability."
+        }
+      ]
     }
   ]
 }

@@ -1247,6 +1247,84 @@
           "examinerNotes": "Quick check: at $\\theta = \\frac{7\\pi}{6}$, $r = 4 + 4(-\\frac{1}{2}) = 2$, so $A$ is at $(-\\sqrt{3}, -1) \\approx (-1.73, -1)$, matching the diagram."
         }
       ]
+    },
+    {
+      "id": "math-t1-1.12-q7",
+      "label": "Modulus Squared and Complex System",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2024 Paper 2 (8824-9701), Q8",
+      "subtopics": [
+        "complex conjugate",
+        "modulus of a complex number",
+        "complex division",
+        "Cartesian form"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Prove",
+          "prompt": "Given that $w \\in \\mathbb{C}$, prove that $ww^* = |w|^2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write $w$ and $w^*$ in Cartesian form",
+              "explanation": "Let $w = x + y\\mathrm{i}$, where $x, y \\in \\mathbb{R}$. Then its conjugate is $w^* = x - y\\mathrm{i}$.",
+              "math": "ww^* = (x + y\\mathrm{i})(x - y\\mathrm{i}) = x^2 - y^2\\mathrm{i}^2 = x^2 + y^2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compare with $|w|^2$",
+              "explanation": "By definition, $|w| = \\sqrt{x^2 + y^2}$, so squaring both sides completes the proof.",
+              "math": "|w|^2 = \\left(\\sqrt{x^2 + y^2}\\right)^2 = x^2 + y^2 = ww^*",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** Let $w = x + y\\mathrm{i}$ ($x, y \\in \\mathbb{R}$) and multiply $(x + y\\mathrm{i})(x - y\\mathrm{i}) = x^2 + y^2$.",
+            "**A1 (AG)** Show $|w|^2 = (\\sqrt{x^2 + y^2})^2 = x^2 + y^2$, hence $ww^* = |w|^2$."
+          ],
+          "examinerNotes": "You may also prove this in Euler form: let $w = r\\mathrm{e}^{\\mathrm{i}\\theta}$, then $ww^* = (r\\mathrm{e}^{\\mathrm{i}\\theta})(r\\mathrm{e}^{-\\mathrm{i}\\theta}) = r^2 = |w|^2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Two complex numbers $z$ and $w$ satisfy the following equations:\n\n$$5w^* = (1 - 2\\mathrm{i})z^2$$\n$$zw = 10 + 10\\mathrm{i}.$$",
+          "prompt": "Given that $|w| = 2\\sqrt{5}$, find $z$ expressing your answer in the form $a + b\\mathrm{i}$, where $a, b \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Multiply the first equation by $w$",
+              "explanation": "This creates $ww^*$ on the left and $zw$ on the right, allowing us to use both part (a) and the second equation.",
+              "math": "5ww^* = (1 - 2\\mathrm{i})z(zw)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $ww^* = |w|^2 = 20$ and $zw = 10 + 10\\mathrm{i}$",
+              "explanation": "Since $|w| = 2\\sqrt{5}$, $|w|^2 = 4 \\times 5 = 20$, so $5ww^* = 100$.",
+              "math": "100 = (1 - 2\\mathrm{i})(10 + 10\\mathrm{i})z = 10(1 - 2\\mathrm{i})(1 + \\mathrm{i})z = 10(3 - \\mathrm{i})z",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $z$ and realise the denominator",
+              "explanation": "Divide by $10(3 - \\mathrm{i})$ and multiply numerator and denominator by the conjugate $3 + \\mathrm{i}$.",
+              "math": "z = \\frac{10}{3 - \\mathrm{i}} = \\frac{10(3 + \\mathrm{i})}{(3 - \\mathrm{i})(3 + \\mathrm{i})} = \\frac{10(3 + \\mathrm{i})}{9 + 1} = 3 + \\mathrm{i}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "**M1** Multiply $5w^* = (1 - 2\\mathrm{i})z^2$ by $w$ to obtain $5ww^* = (1 - 2\\mathrm{i})z(zw)$.",
+            "**A1** Substitute $ww^* = (2\\sqrt{5})^2 = 20$ and $zw = 10 + 10\\mathrm{i}$ to get $100 = (1 - 2\\mathrm{i})(10 + 10\\mathrm{i})z = (30 - 10\\mathrm{i})z$.",
+            "**(M1)** Attempt to divide and multiply by the complex conjugate: $z = \\frac{10}{3 - \\mathrm{i}} \\cdot \\frac{3 + \\mathrm{i}}{3 + \\mathrm{i}}$.",
+            "**A1** $z = 3 + \\mathrm{i}$."
+          ],
+          "examinerNotes": "Quick check: $w = \\frac{10 + 10\\mathrm{i}}{3 + \\mathrm{i}} = 4 + 2\\mathrm{i}$, which has $|w| = \\sqrt{16 + 4} = 2\\sqrt{5}$ and satisfies $5(4 - 2\\mathrm{i}) = 20 - 10\\mathrm{i} = (1 - 2\\mathrm{i})(3 + \\mathrm{i})^2$."
+        }
+      ]
     }
   ]
 }

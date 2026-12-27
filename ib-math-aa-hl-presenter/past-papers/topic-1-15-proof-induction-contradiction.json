@@ -797,6 +797,140 @@
           "examinerNotes": "Always keep writing $\\lim_{x \\to 0}$ until you actually substitute $x = 0$; omitting the limit notation caps the mark at (M1)A1A0."
         }
       ]
+    },
+    {
+      "id": "math-t1-1.15-q6",
+      "label": "Geometric Series Sum by Induction",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "AAHL June 26 Mock Paper 1 (2224-7106), Q3 (MS: M19/5/MATHL/HP2/ENG/TZ2/XX/M Q7)",
+      "subtopics": [
+        "mathematical induction",
+        "geometric series",
+        "sum of finite geometric series",
+        "proof"
+      ],
+      "context": "Suppose that $u_1$ is the first term of a geometric series with common ratio $r$ ($r \\neq 1$).",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Prove",
+          "prompt": "Prove, by mathematical induction, that the sum of the first $n$ terms, $S_n$, is given by $S_n = \\frac{u_1(1 - r^n)}{1 - r}$, where $n \\in \\mathbb{Z}^+$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Evaluate the right-hand side when $n = 1$ and compare with the sum of the first $1$ term, $S_1 = u_1$.",
+              "math": "n = 1 \\implies \\frac{u_1(1 - r^1)}{1 - r} = u_1 = S_1, \\quad \\text{so the statement is true for } n = 1.",
+              "markTag": "R1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Assume the formula holds for some positive integer $k$. (Never write \"let $n = k$\".)",
+              "math": "\\text{Assume true for } n = k\\text{: } S_k = \\frac{u_1(1 - r^k)}{1 - r}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Express $S_{k+1}$ using the $(k+1)$-th term",
+              "explanation": "The $(k+1)$-th term of a geometric sequence is $u_{k+1} = u_1 r^k$, so adding it to $S_k$ gives $S_{k+1}$.",
+              "math": "S_{k+1} = S_k + u_1 r^k = \\frac{u_1(1 - r^k)}{1 - r} + u_1 r^k",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Combine over a common denominator and simplify",
+              "explanation": "Write $u_1 r^k$ with denominator $1 - r$, expand the numerator, and cancel the $-u_1 r^k$ and $+u_1 r^k$ terms.",
+              "math": "S_{k+1} = \\frac{u_1(1 - r^k) + u_1 r^k(1 - r)}{1 - r} = \\frac{u_1 - u_1 r^k + u_1 r^k - r u_1 r^k}{1 - r} = \\frac{u_1(1 - r^{k+1})}{1 - r}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "State both the base case and the inductive step clearly to complete the proof by mathematical induction.",
+              "math": "\\text{True for } n = 1 \\text{ and if true for } n = k \\text{ then true for } n = k + 1 \\implies \\text{true for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "**R1** $n = 1 \\implies S_1 = u_1$, so true for $n = 1$.",
+            "**M1** Assume true for $n = k$, i.e. $S_k = \\frac{u_1(1 - r^k)}{1 - r}$. *(Note: Award M0 for statements such as \"let $n = k$\". Subsequent marks after the first M1 are independent of this mark and can be awarded.)*",
+            "**M1** $S_{k+1} = S_k + u_1 r^k$.",
+            "**A1** $S_{k+1} = \\frac{u_1(1 - r^k)}{1 - r} + u_1 r^k$.",
+            "**A1** $S_{k+1} = \\frac{u_1 - u_1 r^k + u_1 r^k - r u_1 r^k}{1 - r}$.",
+            "**A1** $S_{k+1} = \\frac{u_1(1 - r^{k+1})}{1 - r}$.",
+            "**R1** True for $n = 1$ and if true for $n = k$ then true for $n = k + 1$, the statement is true for any positive integer (or equivalent). *(Award the final R1 mark provided at least four of the previous marks are gained.)*"
+          ],
+          "examinerNotes": "Always state \"assume true for $n = k$\" rather than \"let $n = k$\" to earn the inductive hypothesis mark. In the conclusion, include both parts: true for $n = 1$, and true for $n = k \\implies$ true for $n = k + 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.15-q7",
+      "label": "Divisibility by 17 via Induction",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2023 Paper 1 (8823-7111), Q6",
+      "subtopics": [
+        "mathematical induction",
+        "divisibility proof",
+        "exponent laws",
+        "no calculator"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Prove",
+          "prompt": "Prove by mathematical induction that $5^{2n} - 2^{3n}$ is divisible by $17$ for all $n \\in \\mathbb{Z}^+$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Substitute $n = 1$ into $5^{2n} - 2^{3n}$ and verify it is a multiple of $17$.",
+              "math": "5^{2(1)} - 2^{3(1)} = 25 - 8 = 17, \\quad \\text{which is divisible by } 17.",
+              "markTag": "R1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Assume the statement holds for some positive integer $k$.",
+              "math": "\\text{Assume } 5^{2k} - 2^{3k} = 17M \\text{ for some } M \\in \\mathbb{Z}^+.",
+              "markTag": "M1"
+            },
+            {
+              "label": "Consider the case $n = k + 1$",
+              "explanation": "Rewrite $5^{2(k+1)} - 2^{3(k+1)}$ using exponent laws: $5^2 = 25$ and $2^3 = 8$.",
+              "math": "5^{2(k+1)} - 2^{3(k+1)} = 25 \\cdot 5^{2k} - 8 \\cdot 2^{3k}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute the inductive hypothesis and factor out $17$",
+              "explanation": "Replace $5^{2k}$ with $17M + 2^{3k}$ (from the assumption) and simplify.",
+              "math": "= 25(17M + 2^{3k}) - 8 \\cdot 2^{3k} = 25(17M) + (25 - 8)2^{3k} = 17(25M + 2^{3k})",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "Since $25M + 2^{3k} \\in \\mathbb{Z}^+$, the expression is divisible by $17$ for $n = k + 1$. State the full induction conclusion.",
+              "math": "\\text{True for } n = 1 \\text{ and } n = k \\implies n = k + 1, \\text{ so divisible by } 17 \\text{ for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "**R1** Check $n = 1$: $5^2 - 2^3 = 25 - 8 = 17$, which is divisible by $17$.",
+            "**M1** Assume true for $n = k$: $5^{2k} - 2^{3k} = 17M$, $M \\in \\mathbb{Z}^+$ *(M0 for \"let $n = k$\")*.",
+            "**M1** Consider $n = k + 1$: $5^{2(k+1)} - 2^{3(k+1)} = 25 \\cdot 5^{2k} - 8 \\cdot 2^{3k}$.",
+            "**M1** Substitute $5^{2k} = 17M + 2^{3k}$ (or equivalently $2^{3k} = 5^{2k} - 17M$).",
+            "**A1** Simplify to $25(17M) + 17 \\cdot 2^{3k}$ (or $17 \\cdot 5^{2k} + 8(17M)$).",
+            "**A1** Factorise out $17$: $17(25M + 2^{3k})$, noting $25M + 2^{3k} \\in \\mathbb{Z}^+$.",
+            "**R1** Full conclusion: true for $n = 1$, and if true for $n = k$ then true for $n = k + 1$, hence true for all $n \\in \\mathbb{Z}^+$."
+          ],
+          "examinerNotes": "You can also write $5^{2k} = 25^k$ and $2^{3k} = 8^k$ right at the start to make $25 - 8 = 17$ immediately visible."
+        }
+      ]
     }
   ]
 }

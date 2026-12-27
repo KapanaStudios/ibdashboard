@@ -1266,6 +1266,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math-t5-5.4-q7",
+      "label": "Acute Angle Between Tangent Lines",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "IB Math AA HL — Vectors Practice (Q6)",
+      "subtopics": [
+        "tangents",
+        "angle between lines",
+        "derivatives",
+        "intersection of curves"
+      ],
+      "context": "Consider the functions $f(x) = x^3 + 1$ and $g(x) = \\dfrac{1}{x^3 + 1}$. The graphs of $y = f(x)$ and $y = g(x)$ meet at the point $(0, 1)$ and one other point, $\\text{P}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of $\\text{P}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve f(x) = g(x)",
+              "explanation": "Set $x^3 + 1 = \\dfrac{1}{x^3 + 1}$, which gives $(x^3 + 1)^2 = 1$.",
+              "math": "x^3 + 1 = -1 \\implies x^3 = -2 \\implies x = -\\sqrt[3]{2},\\; y = -1",
+              "markTag": "[A1]"
+            }
+          ],
+          "markscheme": [
+            "[A1] $\\text{P}(-\\sqrt[3]{2}, -1)$ (or $(-1.26, -1)$)."
+          ],
+          "examinerNotes": "The solution $x^3 + 1 = 1$ gives the given point $(0, 1)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the size of the acute angle between the tangents to the two graphs at the point $\\text{P}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate both functions",
+              "explanation": "Use the power and chain rules to find $f'(x)$ and $g'(x)$.",
+              "math": "f'(x) = 3x^2, \\qquad g'(x) = -\\frac{3x^2}{(x^3 + 1)^2}",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Evaluate gradients at P",
+              "explanation": "Substitute $x = -\\sqrt[3]{2}$ (noting $x^3 + 1 = -1$ and $x^2 = 2^{2/3}$).",
+              "math": "m_1 = 3\\cdot 2^{2/3} \\approx 4.7622, \\qquad m_2 = -3\\cdot 2^{2/3} \\approx -4.7622",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Find the acute angle",
+              "explanation": "Use the direction vectors $\\mathbf{d}_1 = \\begin{pmatrix} 1 \\\\ m_1 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} 1 \\\\ m_2 \\end{pmatrix}$, or $\\tan\\theta = \\left|\\dfrac{m_1 - m_2}{1 + m_1 m_2}\\right|$.",
+              "math": "\\tan\\theta = \\left|\\frac{m_1 - m_2}{1 + m_1 m_2}\\right| \\approx 0.4393 \\implies \\theta \\approx 23.7^\\circ \\text{ (or } 0.414\\text{ rad)}",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Finding derivatives $f'(x) = 3x^2$ and $g'(x) = -\\frac{3x^2}{(x^3+1)^2}$.",
+            "[A1] Gradients $m_1 = 3\\cdot 2^{2/3}$ and $m_2 = -3\\cdot 2^{2/3}$ (accept $\\pm 4.76$).",
+            "[M1] Valid method for angle between lines (dot product of direction vectors or $\\tan\\theta = |\\frac{m_1-m_2}{1+m_1m_2}|$ or $2(90^\\circ - \\arctan m_1)$).",
+            "[A1] Acute angle $\\theta = 23.7^\\circ$ (or $0.414\\text{ rad}$)."
+          ],
+          "examinerNotes": "Watch out: the obtuse angle between the two tangents is $156.3^\\circ$, so make sure you give the acute angle $23.7^\\circ$."
+        }
+      ]
     }
   ]
 }

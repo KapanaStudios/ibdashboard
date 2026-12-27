@@ -907,6 +907,65 @@
           "examinerNotes": "Never write $\\big((x+2) - \\mathrm{e}^x\\big)^2$ inside a volume integral — you must square each radius first and then subtract: $(x+2)^2 - \\mathrm{e}^{2x}$."
         }
       ]
+    },
+    {
+      "id": "math-t5-5.17-q7",
+      "label": "Volume of Revolution About y-Axis",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2026 (Non-TZA), Paper 1, Q5",
+      "subtopics": [
+        "volume of revolution",
+        "y-axis rotation",
+        "definite integrals",
+        "logarithmic integration"
+      ],
+      "context": "Part of the curve of $y = \\dfrac{20}{x + 1}$ between point $\\text{A}(1, 10)$ and point $\\text{B}(4, 4)$ is rotated $360^\\circ$ about the $y$-axis to form a solid of revolution.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the volume of the solid formed.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express x in terms of y",
+              "explanation": "Since the curve is rotated about the $y$-axis, use the IB Math AA HL Formula Booklet formula $V = \\int_a^b \\pi x^2 \\, \\mathrm{d}y$. First rearrange $y = \\dfrac{20}{x+1}$ for $x$.",
+              "math": "x + 1 = \\frac{20}{y} \\implies x = \\frac{20}{y} - 1",
+              "markTag": "[M1]"
+            },
+            {
+              "label": "Set up the definite integral",
+              "explanation": "The $y$-coordinates of $\\text{B}(4,4)$ and $\\text{A}(1,10)$ give the limits $y = 4$ to $y = 10$.",
+              "math": "V = \\pi \\int_{4}^{10} \\left(\\frac{20}{y} - 1\\right)^2 \\mathrm{d}y = \\pi \\int_{4}^{10} \\left(\\frac{400}{y^2} - \\frac{40}{y} + 1\\right) \\mathrm{d}y",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Find an antiderivative of each term with respect to $y$.",
+              "math": "V = \\pi \\left[-\\frac{400}{y} - 40\\ln y + y\\right]_{4}^{10}",
+              "markTag": "[A1]"
+            },
+            {
+              "label": "Evaluate the limits",
+              "explanation": "Substitute $y = 10$ and $y = 4$, then simplify using the logarithm quotient rule.",
+              "math": "V = \\pi\\left[(-40 - 40\\ln 10 + 10) - (-100 - 40\\ln 4 + 4)\\right] = \\pi\\left(66 - 40\\ln\\frac{5}{2}\\right)",
+              "markTag": "[M1][A1]"
+            }
+          ],
+          "markscheme": [
+            "[M1] Correct rearrangement to $x = \\frac{20}{y} - 1$.",
+            "[A1] Correct integral $V = \\pi \\int_{4}^{10} \\left(\\frac{400}{y^2} - \\frac{40}{y} + 1\\right) \\mathrm{d}y$ (limits $4$ to $10$ and $\\pi$).",
+            "[A1] Correct antiderivative $-\\frac{400}{y} - 40\\ln y + y$.",
+            "[M1] Substituting limits $10$ and $4$ correctly.",
+            "[A1] Exact answer $V = \\pi\\left(66 - 40\\ln\\frac{5}{2}\\right)$ (or equivalent, e.g. $2\\pi(33 - 20\\ln 2.5)$)."
+          ],
+          "examinerNotes": "Watch the limits: rotation about the $y$-axis requires $y$-limits ($4$ to $10$), not $x$-limits ($1$ to $4$)."
+        }
+      ]
     }
   ]
 }
