@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 1.2",
+  "topicTitle": "Arithmetic sequences and series",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — SL 1.2",
+  "questions": [
+    {
+      "id": "math-t1-1.2-q1",
+      "label": "Arithmetic and Geometric Sequence Conditions",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "May 2025, Paper 1, TZ3, Q10",
+      "subtopics": [
+        "arithmetic sequence",
+        "common difference",
+        "geometric sequence",
+        "common ratio",
+        "sum to infinity",
+        "alternating series"
+      ],
+      "context": "Consider the sequence $\\{u_n\\}$, with $n$th term given by $u_n$. The first three terms are\n\n$$u_1 = k - 5, \\quad u_2 = 3 - 2k \\quad \\text{and} \\quad u_3 = 5k + 3, \\quad \\text{where } k \\in \\mathbb{R}.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Consider the case when $\\{u_n\\}$ is arithmetic.\n\nFind the value of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the constant common difference condition",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1), an arithmetic sequence has a constant common difference $d = u_{n+1} - u_n$. Therefore, $u_2 - u_1 = u_3 - u_2$.",
+              "math": "(3 - 2k) - (k - 5) = (5k + 3) - (3 - 2k)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify both sides",
+              "explanation": "Expand the brackets carefully, paying attention to subtracting negative terms, and collect like terms on each side.",
+              "math": "8 - 3k = 7k",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $k$",
+              "explanation": "Add $3k$ to both sides to get $10k = 8$, then divide by $10$ and simplify.",
+              "math": "k = \\frac{8}{10} = \\frac{4}{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to equate differences of consecutive terms **(M1)**",
+            "$(3 - 2k) - (k - 5) = (5k + 3) - (3 - 2k)$ OR $8 - 3k = 7k$ **A1** *(or equivalent system / arithmetic mean $\\frac{(k-5)+(5k+3)}{2} = 3 - 2k$)*",
+            "$k = \\frac{4}{5}$ **A1**"
+          ],
+          "examinerNotes": "Equating consecutive differences is the quickest method. Alternatively, using the arithmetic mean property $u_2 = \\frac{u_1 + u_3}{2}$ leads directly to $3k - 1 = 3 - 2k \\Rightarrow k = \\frac{4}{5}$. Note that the total mark for part (a) is $[5]$ across (i) and (ii)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, or otherwise, find $u_3$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $k = \\frac{4}{5}$ into $u_3$",
+              "explanation": "Use the expression $u_3 = 5k + 3$ and substitute the value of $k$ found in part (a)(i).",
+              "math": "u_3 = 5\\left(\\frac{4}{5}\\right) + 3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate $u_3$",
+              "explanation": "Cancel the factor of $5$ and add $3$. As a quick check, $u_1 = -\\frac{21}{5}$, $u_2 = \\frac{7}{5}$, and $u_3 = 7 = \\frac{35}{5}$ have a constant common difference $d = \\frac{28}{5}$.",
+              "math": "u_3 = 4 + 3 = 7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting their value of $k$ into expression for $u_3$: $u_3 = 5 \\times \\frac{4}{5} + 3$ **(A1)**",
+            "$u_3 = 7$ **A1**"
+          ],
+          "examinerNotes": "Always check that $u_1, u_2, u_3$ genuinely share a constant difference when substituting back in a Paper 1 question."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Consider the case where $k = 12$.\n\nShow that the first three terms of $\\{u_n\\}$ form a geometric sequence.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $k = 12$ into the three terms",
+              "explanation": "Replace $k$ with $12$ in $u_1 = k - 5$, $u_2 = 3 - 2k$, and $u_3 = 5k + 3$.",
+              "math": "u_1 = 12 - 5 = 7, \\quad u_2 = 3 - 24 = -21, \\quad u_3 = 60 + 3 = 63",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Verify a constant common ratio",
+              "explanation": "In a geometric sequence, the ratio of consecutive terms $\\frac{u_{n+1}}{u_n}$ is constant. Compute both $\\frac{u_2}{u_1}$ and $\\frac{u_3}{u_2}$.",
+              "math": "r = \\frac{u_2}{u_1} = \\frac{-21}{7} = -3 \\quad \\text{and} \\quad \\frac{u_3}{u_2} = \\frac{63}{-21} = -3",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Because both consecutive ratios are equal to $-3$, the three terms form a geometric sequence.",
+              "math": "\\frac{u_2}{u_1} = \\frac{u_3}{u_2} = -3 \\implies u_1, u_2, u_3 \\text{ form a geometric sequence.}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Substituting $k = 12$ into $u_1, u_2$ or $u_3$ **(M1)**",
+            "$u_1 = 7$ AND $u_2 = -21$ AND $u_3 = 63$ **(A1)**",
+            "$r = \\frac{-21}{7} = \\frac{63}{-21} = -3$ OR $(-21)^2 = 7 \\times 63$ OR $r = -3$ **R1**",
+            "$u_1, u_2$ and $u_3$ are in geometric sequence **AG**"
+          ],
+          "examinerNotes": "On a 'Show that' question, explicitly show both ratios equal $-3$ (or verify $u_2^2 = u_1 u_3$) and write a concluding statement."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "State",
+          "prompt": "Given that $\\{u_n\\}$ is geometric, state a reason why the sum of an infinite number of terms of this sequence does not exist.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check the convergence condition for an infinite geometric series",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1), the sum to infinity $S_\\infty = \\frac{u_1}{1-r}$ exists if and only if $|r| < 1$. Here $r = -3$, so $|r| = 3 \\ge 1$, hence the series does not converge.",
+              "math": "|r| = |-3| = 3 \\ge 1 \\implies S_\\infty \\text{ does not exist (series is not convergent).}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Since $|r| \\ge 1$ (accept $|r| > 1$ or $r < -1$) **R1**",
+            "Hence not convergent **AG**"
+          ],
+          "examinerNotes": "Do not just say '$r = -3$ is negative'; the condition for divergence is $|r| \\ge 1$ (specifically $r < -1$ or $|r| > 1$)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "prompt": "The sequence, $\\{u_n\\}$, is geometric for a second value of $k$.\n\nShow that $k^2 - 10k - 24 = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate consecutive ratios in terms of $k$",
+              "explanation": "For a geometric sequence, $\\frac{u_2}{u_1} = \\frac{u_3}{u_2}$, or equivalently $u_2^2 = u_1 u_3$.",
+              "math": "\\frac{3 - 2k}{k - 5} = \\frac{5k + 3}{3 - 2k} \\iff (3 - 2k)^2 = (k - 5)(5k + 3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand both sides",
+              "explanation": "Expand the perfect square on the left and the product of binomials on the right.",
+              "math": "9 - 12k + 4k^2 = 5k^2 - 22k - 15",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rearrange to the given quadratic",
+              "explanation": "Move all terms to the right-hand side to obtain the required equation.",
+              "math": "k^2 - 10k - 24 = 0",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempts to find ratios, in terms of $k$, of consecutive terms and equating: $\\frac{3-2k}{k-5} = \\frac{5k+3}{3-2k}$ OR $(3-2k)^2 = (k-5)(5k+3)$ **(M1)**",
+            "Correct expansion of all brackets leading to given result: $9 - 12k + 4k^2 = 5k^2 - 22k - 15$ **A1**",
+            "$k^2 - 10k - 24 = 0$ **AG**"
+          ],
+          "examinerNotes": "Show the full expanded line $9 - 12k + 4k^2 = 5k^2 - 22k - 15$ before writing the given result $k^2 - 10k - 24 = 0$ to earn the A1 mark."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the first three terms of $\\{u_n\\}$ for this second value of $k$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Factorize the quadratic equation",
+              "explanation": "Solve $k^2 - 10k - 24 = 0$ by finding two numbers that multiply to $-24$ and add to $-10$ (namely $-12$ and $+2$).",
+              "math": "(k + 2)(k - 12) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the second value of $k$",
+              "explanation": "Since $k = 12$ was already used in part (b), the second value is $k = -2$.",
+              "math": "k = -2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $k = -2$ into $u_1, u_2, u_3$",
+              "explanation": "Evaluate each of the first three terms using $k = -2$.",
+              "math": "u_1 = -2 - 5 = -7, \\quad u_2 = 3 - 2(-2) = 7, \\quad u_3 = 5(-2) + 3 = -7",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing need to factorize, complete the square, or substitute into quadratic formula: $(k+2)(k-12) = 0$ **(M1)**",
+            "$k = -2$ (accept $k = -2$ and $k = 12$) **A1**",
+            "Substituting their value of $k$ (other than $k = 12$) to find $u_1, u_2$ or $u_3$ **(M1)**",
+            "$u_1 = -7$ AND $u_2 = 7$ AND $u_3 = -7$ **A1**"
+          ],
+          "examinerNotes": "Note that $k = 12$ is a built-in check that your quadratic factorization is correct."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Write down",
+          "prompt": "Hence, write down the value of $S_{2m}$, the sum of the first $2m$ terms, for this second value of $k$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Pair consecutive terms",
+              "explanation": "For $k = -2$, the geometric sequence alternates $-7, 7, -7, 7, \\ldots$ (common ratio $r = -1$). Every pair of consecutive terms sums to $-7 + 7 = 0$, so the sum of any even number $2m$ of terms is $0$. (Equivalently, $S_{2m} = \\frac{-7(1 - (-1)^{2m})}{1 - (-1)} = \\frac{-7(1 - 1)}{2} = 0$.)",
+              "math": "S_{2m} = (-7 + 7) + (-7 + 7) + \\cdots = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$S_{2m} = 0$ **A1**"
+          ],
+          "examinerNotes": "Because the command term is 'Write down', no formal proof is needed — recognizing the alternating pairs $(-7, 7)$ gives $0$ immediately."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.2-q2",
+      "label": "Pyramid Stacks of Playing Cards",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "May 2025, Paper 2, TZ1, Q10",
+      "subtopics": [
+        "arithmetic series",
+        "sum of arithmetic sequence",
+        "quadratic inequality",
+        "divisibility",
+        "right-angled trigonometry"
+      ],
+      "context": "Rectangular playing cards are stacked in the shape of a pyramid with $n$ rows, where $n \\ge 1$.\n\nSome cards are placed horizontally and some cards are stacked at an angle of $60^\\circ$ to the horizontal.\n\nThe following diagrams represent pyramid stacks for $n = 1$, $n = 2$ and $n = 3$.\n\nLet $t_n$ represent the number of cards used to create a pyramid stack with $n$ rows.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-1-2-arithmetic-sequences-series/q2-card-pyramids.svg",
+          "alt": "Three pyramid stacks of playing cards showing n = 1 (2 cards), n = 2 (7 cards), and n = 3 (15 cards), with slanted cards at 60 degrees to the horizontal and horizontal cards between rows.",
+          "caption": "Pyramid stacks of playing cards for n = 1, n = 2, and n = 3."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down $t_3$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Count the cards in the $n = 3$ pyramid",
+              "explanation": "From the diagram for $n = 3$, count the cards by row from top to bottom: top row has $2$ slanted cards; middle row has $1$ horizontal + $4$ slanted ($5$ cards); bottom row has $2$ horizontal + $6$ slanted ($8$ cards).",
+              "math": "t_3 = 2 + 5 + 8 = 15",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$15$ **A1**"
+          ],
+          "examinerNotes": "Double-check by counting slanted and horizontal cards separately: $(2 + 4 + 6)$ slanted $+ (1 + 2)$ horizontal $= 12 + 3 = 15$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $t_4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the pattern in cards added per row",
+              "explanation": "From top to bottom, the number of cards in each successive row is $2, 5, 8, \\ldots$, which increases by $3$ cards per row (2 more slanted cards and 1 more horizontal card). So the 4th row adds $8 + 3 = 11$ cards.",
+              "math": "t_4 = t_3 + 11 = 15 + 11",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute $t_4$",
+              "explanation": "Add the 4th row to the 3-row stack.",
+              "math": "t_4 = 26",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to add $11$ cards onto a stack with $3$ rows OR attempt to consider all $4$ rows **(M1)**",
+            "$t_4 = 15 + 11 = 26$ (or $2 + 5 + 8 + 11 = 26$) **A1**"
+          ],
+          "examinerNotes": "Notice the differences between consecutive totals: $t_1 = 2$, $t_2 = 7$ ($+5$), $t_3 = 15$ ($+8$), $t_4 = 26$ ($+11$)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $t_n = \\frac{n(3n + 1)}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recognize $t_n$ as the sum of an arithmetic series",
+              "explanation": "A pyramid with $n$ rows contains $2$ cards in the top row, $5$ in the next, $8$ in the next, and so on for $n$ rows. This is an arithmetic series with first term $u_1 = 2$ and common difference $d = 3$.",
+              "math": "t_n = 2 + 5 + 8 + 11 + \\cdots \\quad (n \\text{ terms})",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the arithmetic series sum formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1), $S_n = \\frac{n}{2}\\bigl(2u_1 + (n - 1)d\\bigr)$. Substitute $u_1 = 2$ and $d = 3$.",
+              "math": "t_n = \\frac{n}{2}\\bigl(2(2) + 3(n - 1)\\bigr)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify to the given form",
+              "explanation": "Expand inside the brackets and combine constants.",
+              "math": "t_n = \\frac{n}{2}(4 + 3n - 3) = \\frac{n(3n + 1)}{2}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $t_n$ is a sum of an arithmetic sequence: $t_n = 2 + 5 + 8 + 11 + \\cdots$ **(M1)**",
+            "Attempt to use formula for the sum of $n$ terms of an arithmetic sequence **M1**",
+            "$t_n = \\frac{n}{2}\\bigl(2(2) + 3(n - 1)\\bigr)$ **A1**",
+            "$t_n = \\frac{n}{2}(3n + 1)$ **AG**"
+          ],
+          "examinerNotes": "Alternative valid methods include splitting into slanted cards $(2 + 4 + \\cdots + 2n)$ plus horizontal cards $(0 + 1 + \\cdots + (n-1))$, or taking complete triangles $(3 + 6 + \\cdots + 3n)$ minus the $n$ bottom horizontal cards."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "A complete pyramid stack is created using playing cards taken from $14$ full packs.\n\nFind the maximum number of rows in this stack.",
+          "context": "There are $52$ cards in a full pack of playing cards.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inequality for total available cards",
+              "explanation": "14 full packs contain $14 \\times 52 = 728$ cards. The pyramid must use at most $728$ cards.",
+              "math": "\\frac{n(3n + 1)}{2} \\le 14(52) = 728",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve using GDC or quadratic formula",
+              "explanation": "Rewriting gives $3n^2 + n - 1456 \\le 0$. Solving $3n^2 + n - 1456 = 0$ gives the positive root $n \\approx 21.8642\\ldots$. Check the adjacent integers: $t_{21} = \\frac{21(64)}{2} = 672 \\le 728$ and $t_{22} = \\frac{22(67)}{2} = 737 > 728$.",
+              "math": "n \\le 21.8642\\ldots \\quad (t_{21} = 672, \\; t_{22} = 737)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round down to an integer number of complete rows",
+              "explanation": "Since $22$ complete rows require $737 > 728$ cards, the maximum number of complete rows is $21$.",
+              "math": "n_{\\max} = 21",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $\\frac{n(3n+1)}{2} \\le 14(52)\\;(= 728)$ (accept equation) **(M1)**",
+            "$21.8642\\ldots$ OR $n = 21, t_{21} = 672$ and $n = 22, t_{22} = 737$ **(A1)**",
+            "Maximum number of rows is $21$ **A1**"
+          ],
+          "examinerNotes": "Always check the integer values on either side of the decimal root when solving discrete maximization problems."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "A complete pyramid stack is created using playing cards taken from full packs with no cards left over.\n\nFind the minimum number of rows in this stack.",
+          "context": "There are $52$ cards in a full pack of playing cards.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Translate 'no cards left over' into a divisibility condition",
+              "explanation": "We need the smallest positive integer $n$ such that $t_n$ is a multiple of $52$, i.e., $\\frac{n(3n+1)}{2} = 52k$ for some integer $k$.",
+              "math": "\\frac{n(3n + 1)}{2} \\equiv 0 \\pmod{52} \\iff \\frac{t_n}{52} \\in \\mathbb{Z}^+",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "List values of $t_n$ (or use GDC table) until divisible by $52$",
+              "explanation": "Generating the sequence $t_n$ in a GDC table: $t_1 = 2, t_2 = 7, t_3 = 15, t_4 = 26, t_5 = 40, t_6 = 57, t_7 = 77, t_8 = 100, t_9 = 126, t_{10} = 155, t_{11} = 187, t_{12} = 222, t_{13} = 260$. Since $260 = 5 \\times 52$, the first multiple of $52$ occurs at $n = 13$.",
+              "math": "t_{13} = \\frac{13(40)}{2} = 260 = 5 \\times 52 \\implies n_{\\min} = 13",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve by listing at least six values of $t_n$ ($2, 7, 15, 26, 40, 57, \\ldots$) OR recognizing $\\frac{t_n}{52}$ must be an integer **(M1)**",
+            "Minimum number of rows is $13$ **A1**"
+          ],
+          "examinerNotes": "Read carefully: the question asks for the minimum number of *rows* ($13$), not the number of packs ($5$). Also note it asks for *full packs* (plural), not specifically 1 pack ($t_n = 52$ has no integer solution)."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Find the minimum number of cards needed to create a complete pyramid stack with a vertical height of more than $2$ metres. The thickness of the cards may be ignored.",
+          "context": "The long edge of each playing card measures $88\\text{ mm}$ as illustrated in the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-1-2-arithmetic-sequences-series/q2-card-length.svg",
+              "alt": "Two leaning playing cards forming a triangular peak, with the long edge of the right card labelled 88 mm.",
+              "caption": "Playing card dimensions (long edge = 88 mm)."
+            }
+          ],
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the vertical height of one row",
+              "explanation": "Each leaning card makes an angle of $60^\\circ$ with the horizontal and has length $88\\text{ mm}$ (forming an equilateral triangle of side $88\\text{ mm}$). Use trigonometry or Pythagoras' theorem.",
+              "math": "h = 88\\sin 60^\\circ = 44\\sqrt{3} \\approx 76.2102\\ldots\\text{ mm}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Set up the height inequality in consistent units",
+              "explanation": "Convert $2$ metres to millimetres: $2\\text{ m} = 2000\\text{ mm}$. A pyramid with $n$ rows has vertical height $n \\cdot h$.",
+              "math": "44\\sqrt{3}\\,n > 2000",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the minimum integer number of rows $n$",
+              "explanation": "Divide both sides by $44\\sqrt{3}$ and round *up* so the height strictly exceeds $2$ metres.",
+              "math": "n > \\frac{2000}{44\\sqrt{3}} \\approx 26.2431\\ldots \\implies n_{\\min} = 27",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Calculate the number of cards $t_{27}$",
+              "explanation": "Substitute $n = 27$ into the formula $t_n = \\frac{n(3n+1)}{2}$ from part (c).",
+              "math": "t_{27} = \\frac{27(3(27) + 1)}{2} = \\frac{27 \\times 82}{2} = 27 \\times 41 = 1107",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use Pythagoras' theorem or trigonometry to find the height of an equilateral triangle with sides $88\\text{ mm}$ **(M1)**",
+            "Height $= 44\\sqrt{3}\\;(= 76.2102\\ldots\\text{ mm})$ **(A1)**",
+            "Attempt to solve $44\\sqrt{3}\\,n > 2000$ (accept equation) **(M1)**",
+            "$n > 26.2431\\ldots$ so minimum number of rows is $27$ **(A1)**",
+            "$t_{27} = 1107$ **A1**"
+          ],
+          "examinerNotes": "Watch unit consistency ($2\\text{ m} = 2000\\text{ mm}$) and remember to answer what is asked: the minimum number of *cards* ($t_{27} = 1107$), not the number of rows ($27$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.2-q3",
+      "label": "Linking Geometric and Arithmetic Sequences",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 2, TZ2, Q7",
+      "subtopics": [
+        "geometric sequence",
+        "common ratio",
+        "arithmetic sequence",
+        "maximum sum of arithmetic series"
+      ],
+      "context": "A geometric sequence has first term $80$ and fourth term $0.74088$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the second term.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the equation for the fourth term",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1), the $n$th term of a geometric sequence is $u_n = u_1 r^{n-1}$. Substitute $u_1 = 80$, $n = 4$, and $u_4 = 0.74088$.",
+              "math": "80r^3 = 0.74088",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the common ratio $r$",
+              "explanation": "Divide by $80$ and take the cube root.",
+              "math": "r^3 = \\frac{0.74088}{80} = 0.009261 \\implies r = \\sqrt[3]{0.009261} = 0.21",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Calculate the second term $u_2$",
+              "explanation": "Multiply the first term by $r$.",
+              "math": "u_2 = 80 \\times 0.21 = 16.8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find common ratio: $80r^3 = 0.74088$ **(M1)**",
+            "$r = 0.21$ **(A1)**",
+            "$u_2 = 16.8$ **A1**"
+          ],
+          "examinerNotes": "Because the cube root has only one real solution, $r = 0.21$ is unique (exact value, no rounding needed)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the greatest value of $S_n$, giving your answer to two decimal places.",
+          "context": "The first two terms of this geometric sequence are also the first term and eleventh term respectively, of an arithmetic sequence.\n\nLet $S_n$ denote the sum of the first $n$ terms of the arithmetic sequence.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the common difference $d$ of the arithmetic sequence",
+              "explanation": "We are given $u_1 = 80$ and $u_{11} = 16.8$. Using $u_{11} = u_1 + 10d$ from the Formula Booklet, solve for $d$.",
+              "math": "80 + 10d = 16.8 \\implies 10d = -63.2 \\implies d = -6.32",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find how many terms remain positive",
+              "explanation": "Since $d < 0$, $S_n$ increases as long as $u_n > 0$ and reaches its maximum at the last positive term. Solve $u_n > 0$.",
+              "math": "80 + (n - 1)(-6.32) > 0 \\implies n - 1 < \\frac{80}{6.32} \\approx 12.6582\\ldots \\implies n < 13.6582\\ldots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Select $n = 13$ and evaluate $S_{13}$",
+              "explanation": "The last positive term is $u_{13} = 4.16$ (while $u_{14} = -2.16 < 0$). Use $S_n = \\frac{n}{2}\\bigl(2u_1 + (n - 1)d\\bigr)$ with $n = 13$.",
+              "math": "S_{13} = \\frac{13}{2}\\bigl(2(80) + 12(-6.32)\\bigr) = \\frac{13}{2}(84.16) = 547.04",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find common difference: $u_1 + 10d - u_1 = 16.8 - 80\\;(10d = -63.2)$ **(M1)**",
+            "$d = -6.32$ **(A1)**",
+            "Attempt to find $n$ using $u_n > 0$ (gives $n < 13.6582\\ldots \\Rightarrow n = 13$) OR using a table/graph of $S_n$ **(M1)**",
+            "$S_{13} = 547.04$ **A1**"
+          ],
+          "examinerNotes": "Common trap: finding the continuous vertex of the parabola $S_n$ gives $(13.1582\\ldots, 547.119\\ldots)$, which loses the final A1 mark because $n$ must be a positive integer!"
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.2-q4",
+      "label": "Finding the 13th Term and Zero Sum",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2025, Paper 1, TZ1, Q1",
+      "subtopics": [
+        "arithmetic sequence",
+        "common difference",
+        "nth term",
+        "sum of arithmetic series"
+      ],
+      "context": "The 1st and 5th terms of an arithmetic sequence are $36$ and $12$ respectively.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the 13th term of this arithmetic sequence.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the common difference $d$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1), $u_n = u_1 + (n - 1)d$. Substitute $u_1 = 36$, $n = 5$, and $u_5 = 12$.",
+              "math": "12 = 36 + 4d \\implies d = \\frac{12 - 36}{4} = -6",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Apply the $n$th term formula for $n = 13$",
+              "explanation": "Substitute $u_1 = 36$, $d = -6$, and $n = 13$ into $u_{13} = u_1 + 12d$.",
+              "math": "u_{13} = 36 + 12(-6)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $u_{13}$",
+              "explanation": "Simplify the expression.",
+              "math": "u_{13} = 36 - 72 = -36",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the common difference: $12 = 36 + 4d$ OR $\\frac{12 - 36}{5 - 1}$ **(M1)**",
+            "$d = -6$ **(A1)**",
+            "Attempt to use the term formula: $u_{13} = u_1 + 12(-6)$ OR $u_5 + 8(-6)$ **(M1)**",
+            "$u_{13} = -36$ **A1**"
+          ],
+          "examinerNotes": "You can also jump directly from $u_5$ to $u_{13}$ using $u_{13} = u_5 + 8d = 12 + 8(-6) = -36$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $n$.",
+          "context": "The sum of the first $n$ terms of this arithmetic sequence is zero.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the sum formula equal to zero",
+              "explanation": "Using $S_n = \\frac{n}{2}\\bigl(2u_1 + (n - 1)d\\bigr) = 0$ (or $S_n = \\frac{n}{2}(u_1 + u_n) = 0$), substitute $u_1 = 36$ and $d = -6$.",
+              "math": "\\frac{n}{2}\\bigl(2(36) + (n - 1)(-6)\\bigr) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the positive integer $n$",
+              "explanation": "Simplify inside the brackets: $72 - 6n + 6 = 78 - 6n = 0$, giving $n = 13$. (By symmetry, $36 + 30 + \\cdots + 0 + \\cdots - 30 - 36 = 0$ since $u_{13} = -36 = -u_1$.)",
+              "math": "78 - 6n = 0 \\implies n = 13",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to set $S_n = 0$: $\\frac{n}{2}\\bigl(2(36) + (n - 1)(-6)\\bigr) = 0$ OR $\\frac{n(36 + u_n)}{2} = 0 \\Rightarrow u_n = -36$ **(M1)** *(OR symmetry: $36 + 30 + \\cdots + 0 + \\cdots - 30 - 36$)*",
+            "$n = 13$ **A1**"
+          ],
+          "examinerNotes": "The markscheme condones writing $n = 0, 13$, though in context $n$ is a positive integer ($n = 13$). Notice how part (a) sets up the symmetry trick $u_1 + u_{13} = 36 + (-36) = 0$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.2-q5",
+      "label": "Simultaneous Equations in an Arithmetic Sequence",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "November 2025, Paper 1, TZ3, Q1",
+      "subtopics": [
+        "arithmetic sequence",
+        "simultaneous equations",
+        "first term",
+        "common difference"
+      ],
+      "context": "The 7th term of an arithmetic sequence is $6$.\n\nThe sum of the 6th term and the 12th term is $24$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the first term and the common difference.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write $u_7 = 6$ in terms of $u_1$ and $d$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1), $u_n = u_1 + (n - 1)d$. Substitute $n = 7$.",
+              "math": "u_1 + 6d = 6 \\quad \\text{--- (1)}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write $u_6 + u_{12} = 24$ in terms of $u_1$ and $d$",
+              "explanation": "Express $u_6 = u_1 + 5d$ and $u_{12} = u_1 + 11d$, then simplify their sum.",
+              "math": "(u_1 + 5d) + (u_1 + 11d) = 24 \\implies 2u_1 + 16d = 24 \\implies u_1 + 8d = 12 \\quad \\text{--- (2)}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve simultaneously for $d$",
+              "explanation": "Subtract equation (1) from equation (2) to eliminate $u_1$.",
+              "math": "(u_1 + 8d) - (u_1 + 6d) = 12 - 6 \\implies 2d = 6 \\implies d = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $d = 3$ back to find $u_1$",
+              "explanation": "Substitute $d = 3$ into equation (1).",
+              "math": "u_1 + 6(3) = 6 \\implies u_1 = 6 - 18 = -12",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use $u_n = u_1 + (n - 1)d$ **(M1)**",
+            "$u_1 + 6d = 6$ **(A1)**",
+            "$u_1 + 5d + u_1 + 11d = 24$ (simplifying to $2u_1 + 16d = 24$ or $u_1 + 8d = 12$) **(A1)**",
+            "Attempt to solve their equations simultaneously **(M1)**",
+            "$u_1 = -12$ and $d = 3$ **A1**"
+          ],
+          "examinerNotes": "Quick alternative (Method 2): write $u_6 = u_7 - d = 6 - d$ and $u_{12} = u_7 + 5d = 6 + 5d$. Then $12 + 4d = 24 \\Rightarrow d = 3$, and $u_1 = 6 - 6(3) = -12$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.2-q6",
+      "label": "Summing Powers of Integers",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 30,
+      "source": "May 2026, Paper 3, TZA, Q1",
+      "subtopics": [
+        "arithmetic series",
+        "sum of powers of integers",
+        "Riemann sums",
+        "telescoping series",
+        "sigma notation",
+        "inequalities"
+      ],
+      "context": "**This question considers different methods of summing powers of integers.**\n\nThe sum of the first $n$ positive integers, each raised to the power zero, is given by\n\n$$S_0(n) = 1^0 + 2^0 + \\ldots + n^0 \\quad \\text{where } n \\in \\mathbb{Z}^+.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $S_0(4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate each term raised to the power $0$",
+              "explanation": "For any non-zero number $r$, $r^0 = 1$. Summing from $r = 1$ to $4$ adds $1$ four times.",
+              "math": "S_0(4) = 1^0 + 2^0 + 3^0 + 4^0 = 1 + 1 + 1 + 1 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$S_0(4) = 1 + 1 + 1 + 1 = 4$ **A1**"
+          ],
+          "examinerNotes": "Note: May 2026 Paper 3 TZA is a phone-scan paper with no official mark scheme available; marks and solutions are derived from first principles and verified."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a simplified expression for $S_0(n)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Generalize the sum of $n$ ones",
+              "explanation": "Since every term $r^0 = 1$ for $r = 1, 2, \\ldots, n$, there are $n$ terms each equal to $1$.",
+              "math": "S_0(n) = \\underbrace{1 + 1 + \\cdots + 1}_{n \\text{ times}} = n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$S_0(n) = n$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Use the fact that $S_1(n)$ is the sum of $n$ terms of an arithmetic sequence to show that $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$.",
+          "context": "The sum of the first $n$ positive integers, each raised to the power $1$, is given by\n\n$$S_1(n) = 1^1 + 2^1 + \\ldots + n^1 \\quad \\text{where } n \\in \\mathbb{Z}^+.$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the parameters of the arithmetic series",
+              "explanation": "The series $1 + 2 + 3 + \\cdots + n$ is arithmetic with first term $u_1 = 1$, common difference $d = 1$, and last term $u_n = n$.",
+              "math": "u_1 = 1, \\quad d = 1, \\quad u_n = n",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the arithmetic series sum formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1), $S_n = \\frac{n}{2}(u_1 + u_n)$ (or $S_n = \\frac{n}{2}\\bigl(2u_1 + (n - 1)d\\bigr)$).",
+              "math": "S_1(n) = \\frac{n}{2}(1 + n) = \\frac{n(n + 1)}{2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Expand into the requested form",
+              "explanation": "Distribute $\\frac{n}{2}$ across $(n + 1)$.",
+              "math": "S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Stating $u_1 = 1$ and $d = 1$ (or $u_n = n$) **(A1)**",
+            "Substituting into $S_n = \\frac{n}{2}\\bigl(2(1) + (n - 1)(1)\\bigr)$ or $\\frac{n}{2}(1 + n)$ **(M1)**",
+            "Simplifying to $\\frac{n^2 + n}{2} = \\frac{n^2}{2} + \\frac{n}{2}$ **A1** **AG**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026. Using either form of the Topic 1 arithmetic sum formula gives the result cleanly."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $S_2(5)$.",
+          "context": "The sum of the first $n$ square numbers is given by\n\n$$S_2(n) = 1^2 + 2^2 + 3^2 + \\ldots + n^2 \\quad \\text{where } n \\in \\mathbb{Z}^+.$$",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Sum the first five square numbers",
+              "explanation": "Evaluate $1^2 + 2^2 + 3^2 + 4^2 + 5^2$.",
+              "math": "S_2(5) = 1 + 4 + 9 + 16 + 25 = 55",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$S_2(5) = 55$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an expression for $f(x)$.",
+          "context": "The following graph shows three rectangles, where the heights of the rectangles are consecutive square numbers, and the width of each rectangle is $1$.\n\nThe graph may be extended in a similar way to include any number of rectangles.\n\nThe curve $y = f(x)$ passes through the top right corner of each rectangle.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-1-2-arithmetic-sequences-series/q6-square-rectangles.svg",
+              "alt": "Coordinate graph showing three shaded rectangles of width 1 with heights 1, 4, and 9 on [0,1], [1,2], and [2,3]. The curve y = f(x) passes through (0,0), (1,1), (2,4), and (3,9).",
+              "caption": "Rectangles of consecutive square-number heights with curve y = f(x)."
+            }
+          ],
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the curve to the top-right corners",
+              "explanation": "The top-right corners of the rectangles are $(1, 1)$, $(2, 4)$, $(3, 9)$, and in general $(k, k^2)$ for each positive integer $k$. The curve also passes through $(0, 0)$.",
+              "math": "f(x) = x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f(x) = x^2$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "By considering the total area of the first $n$ rectangles and the area under the curve, show that $S_2(n) > \\frac{n^3}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express the total area of the first $n$ rectangles",
+              "explanation": "Each rectangle has width $1$ and height $k^2$ for $k = 1, 2, \\ldots, n$. Therefore the total area of the first $n$ rectangles equals $S_2(n)$.",
+              "math": "A_{\\text{rect}} = 1 \\cdot 1^2 + 1 \\cdot 2^2 + \\cdots + 1 \\cdot n^2 = S_2(n)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compare with the area under $y = x^2$ from $x = 0$ to $x = n$",
+              "explanation": "Because $f(x) = x^2$ is strictly increasing for $x \\ge 0$ and passes through the top-right corner of each rectangle, every rectangle lies completely above the curve (with extra region above $y = x^2$ on every interval $[k-1, k]$). Thus the total rectangle area is strictly greater than the definite integral.",
+              "math": "S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x",
+              "markTag": "(M1)R1"
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate $x^2$ using the power rule and apply the limits $0$ and $n$.",
+              "math": "\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3} - 0 = \\frac{n^3}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Combining the inequality and the integral value gives the required result.",
+              "math": "S_2(n) > \\frac{n^3}{3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Total area of the first $n$ rectangles is $1(1^2 + 2^2 + \\cdots + n^2) = S_2(n)$ **(A1)**",
+            "Recognizing $S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x$ **(M1)**",
+            "Clear justification: since $f(x) = x^2$ is strictly increasing on $[0, n]$, each rectangle is an upper (right-endpoint) overestimate of the area under the curve **R1**",
+            "Evaluating $\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3}$ leading to $S_2(n) > \\frac{n^3}{3}$ **A1** **AG**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026. Be explicit about why the inequality is strict ($>$): $f(x) = x^2$ is strictly increasing for $x > 0$."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Use a similar method to show that $S_2(n) < \\frac{n^3}{3} + n^2 + n$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Shift the rectangles (or curve) by $1$ unit to form a lower bound",
+              "explanation": "Consider the rectangles of heights $1^2, 2^2, \\ldots, n^2$ drawn on $[1, 2], [2, 3], \\ldots, [n, n+1]$ (shifted $1$ unit to the right), OR equivalently keep the rectangles on $[0, n]$ and shift the curve left to $y = (x + 1)^2$. Now the curve passes through the *top-left* corner of each rectangle!",
+              "math": "\\text{Top-left corner of rectangle } k \\text{ lies on } y = (x + 1)^2 \\text{ at } x = k - 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the strict integral upper bound",
+              "explanation": "Since $y = (x + 1)^2$ is strictly increasing for $x \\ge 0$, every rectangle lies strictly beneath the curve on $[0, n]$. (Equivalently, $\\int_1^{n+1} x^2\\,\\mathrm{d}x$ with the shifted rectangles — wait: $y = (x+1)^2$ at $x=0$ is $1$, at $x=1$ is $4$, ..., at $x=n-1$ is $n^2$, at $x=n$ is $(n+1)^2$!)",
+              "math": "S_2(n) < \\int_0^n (x + 1)^2\\,\\mathrm{d}x",
+              "markTag": "R1"
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Expand $(x + 1)^2 = x^2 + 2x + 1$ and integrate term by term from $0$ to $n$.",
+              "math": "\\int_0^n (x^2 + 2x + 1)\\,\\mathrm{d}x = \\left[\\frac{x^3}{3} + x^2 + x\\right]_0^n = \\frac{n^3}{3} + n^2 + n",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "This directly establishes the required upper bound.",
+              "math": "S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Shifting the curve left by $1$ unit to $y = (x + 1)^2$ OR shifting the rectangles right by $1$ unit so the curve passes through top-left corners **(M1)**",
+            "Justifying $S_2(n) < \\int_0^n (x + 1)^2\\,\\mathrm{d}x$ (or $S_2(n) < \\int_1^{n+1} x^2\\,\\mathrm{d}x$ — note $\\int_1^{n+1} x^2\\,\\mathrm{d}x = \\frac{(n+1)^3 - 1}{3} = \\frac{n^3}{3} + n^2 + n$) **R1**",
+            "Evaluating $\\int_0^n (x^2 + 2x + 1)\\,\\mathrm{d}x = \\left[\\frac{x^3}{3} + x^2 + x\\right]_0^n$ **(M1)**",
+            "$= \\frac{n^3}{3} + n^2 + n \\implies S_2(n) < \\frac{n^3}{3} + n^2 + n$ **A1** **AG**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026. Both approaches are identical mathematically: $\\int_0^n (x+1)^2\\,\\mathrm{d}x = \\int_1^{n+1} u^2\\,\\mathrm{d}u = \\frac{(n+1)^3 - 1}{3} = \\frac{n^3}{3} + n^2 + n$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$.",
+          "context": "Consider the sequence $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$. Some of the values of $u_n$ and $\\sum_{r=1}^{n} u_r$ are shown in the following table.",
+          "table": {
+            "headers": [
+              "$n$",
+              "$u_n$",
+              "$\\sum_{r=1}^{n} u_r$"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$1$",
+                "$1$"
+              ],
+              [
+                "$2$",
+                "$7$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "$4$",
+                "$37$",
+                "$64$"
+              ]
+            ]
+          },
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $u_3$",
+              "explanation": "Substitute $n = 3$ into $u_n = n^3 - (n - 1)^3$.",
+              "math": "a = u_3 = 3^3 - 2^3 = 27 - 8 = 19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$a = 3^3 - 2^3 = 19$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compute the cumulative sum up to $n = 3$",
+              "explanation": "Add $u_3 = a = 19$ to the previous partial sum $\\sum_{r=1}^2 u_r = 8$. (Check: $b + u_4 = 27 + 37 = 64$, matching the table!)",
+              "math": "b = \\sum_{r=1}^{3} u_r = 1 + 7 + 19 = 27",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$b = 8 + 19 = 27$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026."
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest an expression for $\\sum_{r=1}^{n} u_r$ in terms of $n$.",
+          "context": "From the table in part (e), the values of $\\sum_{r=1}^{n} u_r$ for $n = 1, 2, 3, 4$ are $1, 8, 27, 64$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Recognize the pattern of cube numbers",
+              "explanation": "Observe that $1 = 1^3$, $8 = 2^3$, $27 = 3^3$, and $64 = 4^3$.",
+              "math": "\\sum_{r=1}^{n} u_r = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\sum_{r=1}^{n} u_r = n^3$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026."
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Prove",
+          "prompt": "Use the definition of $u_n$ to prove that your suggestion is true.",
+          "context": "Recall that $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Expand the summation using the definition of $u_r$",
+              "explanation": "Substitute $u_r = r^3 - (r - 1)^3$ for $r = 1, 2, 3, \\ldots, n-1, n$.",
+              "math": "\\sum_{r=1}^{n} u_r = (1^3 - 0^3) + (2^3 - 1^3) + (3^3 - 2^3) + \\cdots + \\bigl((n-1)^3 - (n-2)^3\\bigr) + \\bigl(n^3 - (n-1)^3\\bigr)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Cancel telescoping terms",
+              "explanation": "Every intermediate cube cancels in pairs: $1^3$ with $-1^3$, $2^3$ with $-2^3$, up to $(n-1)^3$ with $-(n-1)^3$. Only $-0^3$ and $+n^3$ remain.",
+              "math": "\\sum_{r=1}^{n} u_r = n^3 - 0^3 = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Writing out $\\sum_{r=1}^{n} \\bigl(r^3 - (r - 1)^3\\bigr)$ explicitly **(M1)**",
+            "Showing at least the first few terms and the last term to demonstrate telescoping: $(1^3 - 0^3) + (2^3 - 1^3) + \\cdots + (n^3 - (n-1)^3)$ **A1**",
+            "Cancelling intermediate terms to leave $n^3 - 0^3 = n^3$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026. This is a classic method-of-differences (telescoping sum) proof."
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find a quadratic expression for $u_n$.",
+          "context": "Recall that $u_n = n^3 - (n - 1)^3$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand $(n - 1)^3$",
+              "explanation": "Use the binomial expansion (Topic 1 Formula Booklet) for $(n - 1)^3$.",
+              "math": "(n - 1)^3 = n^3 - 3n^2 + 3n - 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Subtract from $n^3$ and simplify",
+              "explanation": "Distribute the negative sign carefully; the $n^3$ terms cancel.",
+              "math": "u_n = n^3 - (n^3 - 3n^2 + 3n - 1) = 3n^2 - 3n + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct binomial expansion $(n - 1)^3 = n^3 - 3n^2 + 3n - 1$ **(M1)**",
+            "$u_n = 3n^2 - 3n + 1$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026. Quick check: $u_1 = 3-3+1 = 1$, $u_2 = 12-6+1 = 7$, $u_3 = 27-9+1 = 19$."
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Write",
+          "prompt": "Hence, write $\\sum_{r=1}^{n} u_r$ in terms of $S_2(n)$, $S_1(n)$ and $S_0(n)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the quadratic form of $u_r$ into the sum",
+              "explanation": "Replace $u_r$ with $3r^2 - 3r + 1$ and split the sum using linearity of sigma notation.",
+              "math": "\\sum_{r=1}^{n} u_r = \\sum_{r=1}^{n} (3r^2 - 3r + 1) = 3\\sum_{r=1}^{n} r^2 - 3\\sum_{r=1}^{n} r + \\sum_{r=1}^{n} 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Express in terms of $S_2(n)$, $S_1(n)$, and $S_0(n)$",
+              "explanation": "By definition, $\\sum_{r=1}^n r^2 = S_2(n)$, $\\sum_{r=1}^n r = S_1(n)$, and $\\sum_{r=1}^n 1 = S_0(n)$.",
+              "math": "\\sum_{r=1}^{n} u_r = 3S_2(n) - 3S_1(n) + S_0(n)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Splitting the sum: $3\\sum_{r=1}^{n} r^2 - 3\\sum_{r=1}^{n} r + \\sum_{r=1}^{n} 1$ **(M1)**",
+            "$\\sum_{r=1}^{n} u_r = 3S_2(n) - 3S_1(n) + S_0(n)$ **A1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026."
+        },
+        {
+          "part": "(g)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate parts (f)(ii) and (g)(ii)",
+              "explanation": "Replace $\\sum_{r=1}^n u_r$ with $n^3$, $S_1(n)$ with $\\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n)$ with $n$.",
+              "math": "n^3 = 3S_2(n) - 3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Isolate $3S_2(n)$",
+              "explanation": "Expand $-3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n = -\\frac{3n^2}{2} - \\frac{n}{2}$ and move those terms to the left-hand side.",
+              "math": "3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide every term by $3$",
+              "explanation": "Simplify each coefficient to obtain the required formula.",
+              "math": "S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Setting $n^3 = 3S_2(n) - 3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n$ **(M1)**",
+            "Rearranging to $3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}$ **A1**",
+            "Dividing by $3$ to get $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$ **A1** **AG**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026. Check with part (c): $S_2(5) = \\frac{125}{3} + \\frac{25}{2} + \\frac{5}{6} = \\frac{250 + 75 + 5}{6} = \\frac{330}{6} = 55$."
+        },
+        {
+          "part": "(g)(iv)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the expression for $S_2(n)$ given in (g)(iii) is consistent with the inequalities in part (d).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Verify the lower inequality $S_2(n) > \\frac{n^3}{3}$",
+              "explanation": "Since $n \\in \\mathbb{Z}^+$ ($n > 0$), both $\\frac{n^2}{2}$ and $\\frac{n}{6}$ are strictly positive.",
+              "math": "S_2(n) - \\frac{n^3}{3} = \\frac{n^2}{2} + \\frac{n}{6} > 0 \\implies S_2(n) > \\frac{n^3}{3}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Verify the upper inequality $S_2(n) < \\frac{n^3}{3} + n^2 + n$",
+              "explanation": "Compare coefficients term by term: since $\\frac{1}{2} < 1$ and $\\frac{1}{6} < 1$ and $n > 0$, their difference is strictly positive.",
+              "math": "\\left(\\frac{n^3}{3} + n^2 + n\\right) - S_2(n) = \\frac{n^2}{2} + \\frac{5n}{6} > 0 \\implies S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Showing $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6} > \\frac{n^3}{3}$ because $\\frac{n^2}{2} + \\frac{n}{6} > 0$ for $n \\in \\mathbb{Z}^+$ **R1**",
+            "Showing $\\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6} < \\frac{n^3}{3} + n^2 + n$ because $\\frac{1}{2}n^2 < n^2$ and $\\frac{1}{6}n < n$ (or difference $= \\frac{n^2}{2} + \\frac{5n}{6} > 0$) for $n \\in \\mathbb{Z}^+$ **R1**"
+          ],
+          "examinerNotes": "No official mark scheme published for May 2026. Always state the domain condition $n \\in \\mathbb{Z}^+$ (so $n > 0$ and $n^2 > 0$) when concluding the inequalities are strict."
+        }
+      ]
+    }
+  ]
+}

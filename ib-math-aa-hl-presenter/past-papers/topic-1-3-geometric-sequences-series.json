@@ -1,0 +1,1053 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 1.3",
+  "topicTitle": "Geometric sequences and series",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — SL 1.3",
+  "questions": [
+    {
+      "id": "math-t1-1.3-q1",
+      "label": "Q1 · May 2025 P1 TZ1 Q5",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2025, Paper 1, TZ1, Question 5 [no calculator]",
+      "subtopics": [
+        "SL 1.3 Geometric sequences",
+        "SL 1.3 Sum of a finite geometric series",
+        "SL 4.3 Mean and median"
+      ],
+      "context": "Consider a sequence of ten rectangular picture frames $F_1, F_2, \\ldots, F_9, F_{10}$.\n\nPicture frame $F_1$ has width $4\\text{ cm}$ and height $5\\text{ cm}$.\n\nThe width and height of picture frame $F_n$, are each increased by $50\\%$ to generate the width and height of the next picture frame $F_{n+1}$, for $n \\in \\mathbb{Z}^+$, $1 \\le n \\le 9$.",
+      "media": [],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the area of picture frame $F_n$ is $20\\left(\\frac{9}{4}\\right)^{n-1}\\text{ cm}^2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Recognise the common ratio for width and height",
+              "explanation": "Increasing a dimension by $50\\%$ multiplies it by $1 + 0.5 = \\frac{3}{2}$.\n\nThus both the width $w_n$ and height $h_n$ form geometric sequences with common ratio $r_w = r_h = \\frac{3}{2}$:\n$$w_n = 4\\left(\\frac{3}{2}\\right)^{n-1}, \\qquad h_n = 5\\left(\\frac{3}{2}\\right)^{n-1}$$"
+            },
+            {
+              "label": "Compute the area of frame $F_n$",
+              "explanation": "Multiplying width and height gives the area $A_n$ of picture frame $F_n$:\n$$A_n = w_n \\times h_n = 4\\left(\\frac{3}{2}\\right)^{n-1} \\times 5\\left(\\frac{3}{2}\\right)^{n-1} = 20\\left(\\frac{3}{2} \\times \\frac{3}{2}\\right)^{n-1} = 20\\left(\\frac{9}{4}\\right)^{n-1}\\text{ cm}^2$$\n*(Equivalently, $A_1 = 4 \\times 5 = 20$ and $A_2 = 6 \\times 7.5 = 45$, so $r = \\frac{45}{20} = \\frac{9}{4}$, giving $A_n = 20\\left(\\frac{9}{4}\\right)^{n-1}\\text{ cm}^2$.)*"
+            }
+          ],
+          "markscheme": [
+            "**M1**: Uses two consecutive terms for the sequence of areas (or for both width and height) to find a common ratio, OR recognises that both width and height are geometric sequences with common ratio $\\frac{3}{2}$.",
+            "**A1**: Areas form a geometric sequence with first term $20$ and common ratio $\\frac{45}{20}$, OR area of $F_n$ is $4\\left(\\frac{3}{2}\\right)^{n-1} \\times 5\\left(\\frac{3}{2}\\right)^{n-1}$.",
+            "**AG**: Area of $F_n$ is $20\\left(\\frac{9}{4}\\right)^{n-1}$."
+          ],
+          "examinerNotes": "Note that increasing both linear dimensions by 50% scales the area by $(1.5)^2 = 2.25 = \\frac{9}{4}$, not $1.5$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Hence, find",
+          "prompt": "Hence, find the mean area of the ten picture frames, giving your answer in the form $p\\left(\\left(\\frac{9}{4}\\right)^a - 1\\right)\\text{ cm}^2$, where $p \\in \\mathbb{Q}^+$, $a \\in \\mathbb{Z}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the finite geometric series formula",
+              "explanation": "From the IB Formula Booklet (SL 1.3), the sum of the first $n$ terms of a geometric series is:\n$$S_n = \\frac{u_1(r^n - 1)}{r - 1}$$\nWith $u_1 = 20$, $r = \\frac{9}{4}$, and $n = 10$:\n$$S_{10} = \\frac{20\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right)}{\\frac{9}{4} - 1}$$"
+            },
+            {
+              "label": "Simplify the sum of the areas",
+              "explanation": "Evaluate the denominator: $\\frac{9}{4} - 1 = \\frac{5}{4}$.\n$$S_{10} = \\frac{20}{5/4}\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right) = 16\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right)$$"
+            },
+            {
+              "label": "Divide by $10$ to find the mean area",
+              "explanation": "$$\\text{Mean area} = \\frac{S_{10}}{10} = \\frac{16}{10}\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right) = \\frac{8}{5}\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right)\\text{ cm}^2$$\nSo $p = \\frac{8}{5}$ and $a = 10$."
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to find the sum of the areas using $S_n = \\frac{u_1(r^n - 1)}{r - 1}$.",
+            "**(A1)**: Sum of areas $= \\frac{20\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right)}{\\frac{9}{4} - 1} = 16\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right)$.",
+            "**A1**: Mean area $= \\frac{16}{10}\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right) = \\frac{8}{5}\\left(\\left(\\frac{9}{4}\\right)^{10} - 1\\right)$ (so $p = \\frac{8}{5}$, $a = 10$)."
+          ],
+          "examinerNotes": "In the official markscheme, parts (a)(i) and (a)(ii) share a combined 5-mark allocation: 2 marks for (a)(i) and 3 marks for (a)(ii). Do not leave $\\frac{16}{10}$ unsimplified when an exact rational form is expected."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the median area of the ten picture frames, giving your answer in the form $q\\left(\\frac{9}{4}\\right)^4\\text{ cm}^2$, where $q \\in \\mathbb{Q}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the middle terms",
+              "explanation": "Since the areas form a strictly increasing sequence of $10$ values, the median lies halfway between the $5\\text{th}$ and $6\\text{th}$ terms, $F_5$ and $F_6$:\n$$\\text{Median} = \\frac{A_5 + A_6}{2}$$"
+            },
+            {
+              "label": "Substitute $A_5$ and $A_6$",
+              "explanation": "Using $A_n = 20\\left(\\frac{9}{4}\\right)^{n-1}$:\n$$A_5 = 20\\left(\\frac{9}{4}\\right)^4, \\qquad A_6 = 20\\left(\\frac{9}{4}\\right)^5$$\n$$\\text{Median} = \\frac{20\\left(\\frac{9}{4}\\right)^4 + 20\\left(\\frac{9}{4}\\right)^5}{2}$$"
+            },
+            {
+              "label": "Factor out $\\left(\\frac{9}{4}\\right)^4$ and simplify",
+              "explanation": "$$\\text{Median} = \\frac{20\\left(\\frac{9}{4}\\right)^4\\left(1 + \\frac{9}{4}\\right)}{2} = 10\\left(\\frac{9}{4}\\right)^4 \\times \\frac{13}{4} = \\frac{130}{4}\\left(\\frac{9}{4}\\right)^4 = \\frac{65}{2}\\left(\\frac{9}{4}\\right)^4\\text{ cm}^2$$\nThus $q = \\frac{65}{2}$."
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Recognition that the median is between the $5\\text{th}$ and $6\\text{th}$ picture frames.",
+            "**(A1)**: Median area $= \\frac{20\\left(\\frac{9}{4}\\right)^4 + 20\\left(\\frac{9}{4}\\right)^5}{2}$.",
+            "**A1**: $\\frac{65}{2}\\left(\\frac{9}{4}\\right)^4$ (so $q = \\frac{65}{2}$)."
+          ],
+          "examinerNotes": "Be careful not to take the geometric mean $\\sqrt{A_5 A_6}$; the statistical median of an even number of terms is always the arithmetic mean of the two middle values."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.3-q2",
+      "label": "Q2 · May 2025 P1 TZ3 Q10",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "May 2025, Paper 1, TZ3, Question 10 [no calculator]",
+      "subtopics": [
+        "SL 1.2 Arithmetic sequences",
+        "SL 1.3 Geometric sequences and series",
+        "SL 1.3 Convergence of infinite geometric series"
+      ],
+      "context": "Consider the sequence $\\{u_n\\}$, with $n\\text{th}$ term given by $u_n$. The first three terms are\n\n$$u_1 = k - 5, \\quad u_2 = 3 - 2k \\quad \\text{and} \\quad u_3 = 5k + 3, \\quad \\text{where } k \\in \\mathbb{R}.$$",
+      "media": [],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $k$.",
+          "marks": 3,
+          "context": "Consider the case when $\\{u_n\\}$ is arithmetic.",
+          "steps": [
+            {
+              "label": "Equate consecutive common differences",
+              "explanation": "For an arithmetic sequence, $u_2 - u_1 = u_3 - u_2$:\n$$(3 - 2k) - (k - 5) = (5k + 3) - (3 - 2k)$$"
+            },
+            {
+              "label": "Simplify both sides",
+              "explanation": "$$3 - 2k - k + 5 = 5k + 3 - 3 + 2k$$\n$$8 - 3k = 7k$$"
+            },
+            {
+              "label": "Solve for $k$",
+              "explanation": "$$8 = 10k \\implies k = \\frac{8}{10} = \\frac{4}{5}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to equate differences of consecutive terms (or use arithmetic mean $\\frac{u_1 + u_3}{2} = u_2$ or simultaneous equations with $d$).",
+            "**A1**: $(3 - 2k) - (k - 5) = (5k + 3) - (3 - 2k)$ (or equivalent, e.g. $8 - 3k = 7k$).",
+            "**A1**: $k = \\frac{4}{5}$ (accept $0.8$)."
+          ],
+          "examinerNotes": "Watch the negative signs when subtracting $(k - 5)$ and $(3 - 2k)$. Always use brackets around subtracted expressions."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Hence, or otherwise, find",
+          "prompt": "Hence, or otherwise, find $u_3$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $k = \\frac{4}{5}$ into $u_3$",
+              "explanation": "$$u_3 = 5k + 3 = 5\\left(\\frac{4}{5}\\right) + 3$$"
+            },
+            {
+              "label": "Evaluate",
+              "explanation": "$$u_3 = 4 + 3 = 7$$"
+            }
+          ],
+          "markscheme": [
+            "**(A1)**: Substituting their value of $k$ into the expression for $u_3$: $5 \\times \\frac{4}{5} + 3$.",
+            "**A1**: $u_3 = 7$."
+          ],
+          "examinerNotes": "A quick check: $u_1 = -\\frac{21}{5}$, $u_2 = \\frac{7}{5}$, $u_3 = 7 = \\frac{35}{5}$. The common difference is $d = \\frac{28}{5} = 5.6$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the first three terms of $\\{u_n\\}$ form a geometric sequence.",
+          "marks": 3,
+          "context": "Consider the case where $k = 12$.",
+          "steps": [
+            {
+              "label": "Substitute $k = 12$ into the first three terms",
+              "explanation": "$$u_1 = 12 - 5 = 7$$\n$$u_2 = 3 - 2(12) = -21$$\n$$u_3 = 5(12) + 3 = 63$$"
+            },
+            {
+              "label": "Check the ratio of consecutive terms",
+              "explanation": "$$\\frac{u_2}{u_1} = \\frac{-21}{7} = -3 \\qquad \\text{and} \\qquad \\frac{u_3}{u_2} = \\frac{63}{-21} = -3$$"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Since there is a common ratio $r = -3$, the terms $u_1, u_2, u_3$ form a geometric sequence."
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Substituting $k = 12$ into $u_1, u_2$ or $u_3$.",
+            "**(A1)**: $u_1 = 7$, $u_2 = -21$, and $u_3 = 63$.",
+            "**R1**: $\\frac{-21}{7} = \\frac{63}{-21} = -3$ (or $(-21)^2 = 7 \\times 63$), OR stating $r = -3$.",
+            "**AG**: $u_1, u_2$ and $u_3$ are in geometric sequence."
+          ],
+          "examinerNotes": "To show three terms are geometric, you must explicitly compare both ratios $\\frac{u_2}{u_1}$ and $\\frac{u_3}{u_2}$ (or verify $u_2^2 = u_1 u_3$)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "State",
+          "prompt": "Given that $\\{u_n\\}$ is geometric, state a reason why the sum of an infinite number of terms of this sequence does not exist.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the convergence condition",
+              "explanation": "From the IB Formula Booklet (SL 1.3), an infinite geometric series converges if and only if $|r| < 1$.\n\nHere $r = -3$, so $|r| = |-3| = 3 \\ge 1$ (equivalently $|r| > 1$ or $r < -1$). Therefore the series does not converge and the sum to infinity does not exist."
+            }
+          ],
+          "markscheme": [
+            "**R1**: Since $|r| \\ge 1$ (accept $|r| > 1$ or $r < -1$).",
+            "**AG**: Hence not convergent / sum to infinity does not exist."
+          ],
+          "examinerNotes": "Saying only 'because $r$ is negative' is incorrect—an alternating geometric series with $-1 < r < 0$ does converge."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $k^2 - 10k - 24 = 0$.",
+          "marks": 2,
+          "context": "The sequence, $\\{u_n\\}$, is geometric for a second value of $k$.",
+          "steps": [
+            {
+              "label": "Equate consecutive ratios",
+              "explanation": "For $\\{u_n\\}$ to be geometric:\n$$\\frac{u_2}{u_1} = \\frac{u_3}{u_2} \\implies \\frac{3 - 2k}{k - 5} = \\frac{5k + 3}{3 - 2k}$$\nCross-multiplying gives:\n$$(3 - 2k)^2 = (k - 5)(5k + 3)$$"
+            },
+            {
+              "label": "Expand and rearrange",
+              "explanation": "$$9 - 12k + 4k^2 = 5k^2 - 22k - 15$$\n$$0 = k^2 - 10k - 24$$\nThus $k^2 - 10k - 24 = 0$."
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempts to find ratios of consecutive terms in terms of $k$ and equate them (or uses $u_2^2 = u_1 u_3$).",
+            "**A1**: Correct expansion of all brackets: $9 - 12k + 4k^2 = 5k^2 - 22k - 15$.",
+            "**AG**: $k^2 - 10k - 24 = 0$."
+          ],
+          "examinerNotes": "In 'Show that' questions, every expanded term must be shown clearly before moving terms across the equals sign."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the first three terms of $\\{u_n\\}$ for this second value of $k$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Factorise the quadratic equation",
+              "explanation": "$$k^2 - 10k - 24 = 0$$\n$$(k + 2)(k - 12) = 0$$\n$$k = -2 \\quad \\text{or} \\quad k = 12$$"
+            },
+            {
+              "label": "Select the second value of $k$",
+              "explanation": "Since $k = 12$ was considered in part (b), the second value is $k = -2$."
+            },
+            {
+              "label": "Calculate $u_1, u_2, u_3$",
+              "explanation": "$$u_1 = -2 - 5 = -7$$\n$$u_2 = 3 - 2(-2) = 7$$\n$$u_3 = 5(-2) + 3 = -7$$\nSo the first three terms are $-7, 7, -7$ (common ratio $r = -1$)."
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Recognising the need to factorise, complete the square, or use the quadratic formula.",
+            "**A1**: $k = -2$ (accept $k = -2$ and $k = 12$).",
+            "**(M1)**: Substituting their value of $k$ (other than $k = 12$) to find $u_1, u_2$ or $u_3$.",
+            "**A1**: $u_1 = -7$, $u_2 = 7$, and $u_3 = -7$."
+          ],
+          "examinerNotes": "Since we already knew $k = 12$ is one root of $k^2 - 10k - 24 = 0$, the product of roots $-24$ immediately confirms the other root is $k = -2$."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Hence, write down",
+          "prompt": "Hence, write down the value of $S_{2m}$, the sum of the first $2m$ terms, for this second value of $k$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Pair consecutive terms",
+              "explanation": "The sequence alternates $-7, 7, -7, 7, \\ldots$ with common ratio $r = -1$.\n\nSince $2m$ is even, the terms form $m$ pairs of $(-7 + 7) = 0$. Therefore:\n$$S_{2m} = 0$$"
+            }
+          ],
+          "markscheme": [
+            "**A1**: $S_{2m} = 0$."
+          ],
+          "examinerNotes": "Using the formula $S_{2m} = \\frac{-7(1 - (-1)^{2m})}{1 - (-1)} = \\frac{-7(1 - 1)}{2} = 0$ gives the same result."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.3-q3",
+      "label": "Q3 · May 2025 P2 TZ1 Q12",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "May 2025, Paper 2, TZ1, Question 12 [calculator allowed]",
+      "subtopics": [
+        "SL 1.3 Geometric series and sum to infinity",
+        "AHL 2.14 Even functions",
+        "SL 2.5 Inverse functions",
+        "SL 5.11 Area between curves"
+      ],
+      "context": "Consider the family of functions $f_n$ defined by\n\n$$f_n(x) = \\sum_{r=0}^{n} \\left(-2x^2\\right)^r, \\quad \\text{where } x \\in \\mathbb{R} \\text{ and } n \\in \\mathbb{N}.$$",
+      "media": [],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_n$ is an even function for all values of $n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $-x$ for $x$",
+              "explanation": "A function $f_n$ is even if $f_n(-x) = f_n(x)$ for all $x$ in its domain.\n$$f_n(-x) = \\sum_{r=0}^{n} \\left(-2(-x)^2\\right)^r$$"
+            },
+            {
+              "label": "Simplify $(-x)^2$",
+              "explanation": "Since $(-x)^2 = x^2$:\n$$f_n(-x) = \\sum_{r=0}^{n} \\left(-2x^2\\right)^r = f_n(x)$$"
+            },
+            {
+              "label": "Conclude",
+              "explanation": "Since $f_n(-x) = f_n(x)$ holds independently of $n$, $f_n$ is an even function for all values of $n$."
+            }
+          ],
+          "markscheme": [
+            "**M1**: Attempt to replace $x$ with $-x$.",
+            "**A1**: $f_n(-x) = \\sum_{r=0}^{n} \\left(-2(-x)^2\\right)^r$ OR $-2(-x)^2 = -2x^2$ (seen anywhere).",
+            "**A1**: $f_n(-x) = f_n(x)$.",
+            "**AG**: So $f_n$ is even for all values of $n$."
+          ],
+          "examinerNotes": "Show explicitly that $(-x)^2 = x^2$ inside the summation rather than asserting the result."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_3(x) = 1 - 2x^2 + 4x^4 - 8x^6$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Expand the sum from $r = 0$ to $r = 3$",
+              "explanation": "$$f_3(x) = (-2x^2)^0 + (-2x^2)^1 + (-2x^2)^2 + (-2x^2)^3$$\n$$= 1 - 2x^2 + 4x^4 - 8x^6$$"
+            }
+          ],
+          "markscheme": [
+            "**A1**: $f_3(x) = 1 - 2x^2 + (-2x^2)^2 + (-2x^2)^3$.",
+            "**AG**: $= 1 - 2x^2 + 4x^4 - 8x^6$."
+          ],
+          "examinerNotes": "Remember that $(-2x^2)^0 = 1$ (by convention in series notation, even at $x = 0$)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a similar expression for $f_4(x)$ in ascending powers of $x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add the $r = 4$ term",
+              "explanation": "The $r = 4$ term is $(-2x^2)^4 = 16x^8$, so:\n$$f_4(x) = 1 - 2x^2 + 4x^4 - 8x^6 + 16x^8$$"
+            }
+          ],
+          "markscheme": [
+            "**A1**: $1 - 2x^2 + 4x^4 - 8x^6 + 16x^8$."
+          ],
+          "examinerNotes": "Notice the alternating signs and that each term multiplies the previous by the common ratio $-2x^2$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $K$, giving your answer in exact form.",
+          "marks": 3,
+          "context": "Consider the function $f(x) = \\lim_{n \\to \\infty} f_n(x)$ defined over the domain $-k < x < k$ where $k > 0$.\n\nThe largest possible value of $k$ is $K$.",
+          "steps": [
+            {
+              "label": "Identify the common ratio of the geometric series",
+              "explanation": "$f_n(x)$ is the partial sum of a geometric series with first term $u_1 = 1$ and common ratio $r = -2x^2$."
+            },
+            {
+              "label": "Apply the convergence condition $|r| < 1$",
+              "explanation": "$$|-2x^2| < 1 \\implies 2x^2 < 1 \\implies x^2 < \\frac{1}{2}$$"
+            },
+            {
+              "label": "Solve for $x$ and state $K$",
+              "explanation": "$$-\\frac{1}{\\sqrt{2}} < x < \\frac{1}{\\sqrt{2}} \\quad \\left(\\text{i.e. } -\\frac{\\sqrt{2}}{2} < x < \\frac{\\sqrt{2}}{2}\\right)$$\nTherefore the largest possible value of $k$ is:\n$$K = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Recognition of a geometric series with common ratio $-2x^2$.",
+            "**(A1)**: Converges for $|-2x^2| < 1$ (leading to $x^2 < \\frac{1}{2}$).",
+            "**A1**: Largest $K = \\frac{1}{\\sqrt{2}}$ (or $\\frac{\\sqrt{2}}{2}$)."
+          ],
+          "examinerNotes": "Because $K$ is strictly positive, remember not to write $K = \\pm \\frac{1}{\\sqrt{2}}$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Express",
+          "prompt": "Express $f(x)$ as a rational function in the form $\\frac{1}{a + bx^2}$, where $a$ and $b$ are constants to be determined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the sum to infinity formula",
+              "explanation": "From the IB Formula Booklet (SL 1.3), for $|r| < 1$:\n$$S_\\infty = \\frac{u_1}{1 - r}$$\nWith $u_1 = 1$ and $r = -2x^2$:\n$$f(x) = \\frac{1}{1 - (-2x^2)}$$"
+            },
+            {
+              "label": "Simplify and identify $a$ and $b$",
+              "explanation": "$$f(x) = \\frac{1}{1 + 2x^2}$$\nThus $a = 1$ and $b = 2$."
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Use of formula for $S_\\infty$ of a geometric series with first term $1$ and common ratio $-2x^2$.",
+            "**A1**: $f(x) = \\frac{1}{1 + 2x^2}$ (so $a = 1, b = 2$)."
+          ],
+          "examinerNotes": "Common slip: forgetting the double negative in $1 - (-2x^2)$ and writing $\\frac{1}{1 - 2x^2}$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Justify",
+          "prompt": "Justify that $g^{-1}$ exists.",
+          "marks": 2,
+          "context": "The function $g$ is defined as $g(x) = f(x)$ for $0 \\le x < K$.",
+          "steps": [
+            {
+              "label": "Examine the monotonicity of $g$ on $0 \\le x < \\frac{1}{\\sqrt{2}}$",
+              "explanation": "For $0 \\le x < \\frac{1}{\\sqrt{2}}$, as $x$ increases, $1 + 2x^2$ strictly increases, so $g(x) = \\frac{1}{1 + 2x^2}$ is strictly decreasing (equivalently, $g'(x) = \\frac{-4x}{(1+2x^2)^2} < 0$ for all $x > 0$, so there are no turning points on the domain)."
+            },
+            {
+              "label": "Conclude that $g$ is one-to-one",
+              "explanation": "Because $g$ is strictly decreasing on its domain, it is a **one-to-one** function (passes the horizontal line test). Therefore its inverse function $g^{-1}$ exists."
+            }
+          ],
+          "markscheme": [
+            "**(A1)**: $g$ is a one-to-one function.",
+            "**R1**: Since $g$ is a (strictly) decreasing function OR $g$ has no points of zero gradient (turning points) in $(0, K)$."
+          ],
+          "examinerNotes": "Both statements are needed for full credit: saying $g$ is one-to-one *and* justifying why (strictly decreasing on $0 \\le x < K$)."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $g^{-1}(x)$, giving its domain.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$ and rearrange for $y^2$",
+              "explanation": "Let $y = \\frac{1}{1 + 2x^2}$. Swapping $x$ and $y$:\n$$x = \\frac{1}{1 + 2y^2} \\implies x(1 + 2y^2) = 1$$\n$$2xy^2 = 1 - x \\implies y^2 = \\frac{1 - x}{2x}$$"
+            },
+            {
+              "label": "Take the correct sign of the square root",
+              "explanation": "$$y = \\pm \\sqrt{\\frac{1 - x}{2x}}$$\nSince the domain of $g$ is $0 \\le x < \\frac{1}{\\sqrt{2}}$, the range of $g^{-1}$ is $y \\ge 0$, so we take the positive root:\n$$g^{-1}(x) = \\sqrt{\\frac{1 - x}{2x}}$$"
+            },
+            {
+              "label": "Find the domain of $g^{-1}$ from the range of $g$",
+              "explanation": "Evaluate $g$ at the endpoints of $0 \\le x < \\frac{1}{\\sqrt{2}}$:\n- At $x = 0$: $g(0) = \\frac{1}{1 + 0} = 1$ (included).\n- As $x \\to \\frac{1}{\\sqrt{2}}^-$: $g(x) \\to \\frac{1}{1 + 2\\left(\\frac{1}{2}\\right)} = \\frac{1}{2}$ (not included).\n\nSince the domain of $g^{-1}$ equals the range of $g$:\n$$\\frac{1}{2} < x \\le 1$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to rearrange and swap $x$ and $y$ (at any stage).",
+            "**(A1)**: $y^2 = \\frac{1 - x}{2x}$.",
+            "**A1**: $g^{-1}(x) = \\sqrt{\\frac{1 - x}{2x}}$ (must include $g^{-1}(x)$).",
+            "**A1**: Domain: $\\frac{1}{2} < x \\le 1$ (awarded independently)."
+          ],
+          "examinerNotes": "Watch the strict vs. non-strict inequalities in the domain of $g^{-1}$: $x = 0$ is included in the domain of $g$, so $1$ is included; $x = K$ is excluded, so $\\frac{1}{2}$ is excluded."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of $R$.",
+          "marks": 4,
+          "context": "The region $R$ is completely enclosed by the curves $y = g(x)$, $y = g^{-1}(x)$ and the $x$- and $y$-axes, as shown on the following diagram.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-1-3-geometric-sequences-series/q3-region-r.svg",
+              "alt": "Diagram showing region R enclosed by y = g(x), y = g inverse of x, and the coordinate axes"
+            }
+          ],
+          "steps": [
+            {
+              "label": "Find the point of intersection of $y = g(x)$ and $y = g^{-1}(x)$",
+              "explanation": "By symmetry, the curves $y = g(x)$ and $y = g^{-1}(x)$ intersect on the line $y = x$.\nSolving $\\frac{1}{1 + 2x^2} = x$ (i.e. $2x^3 + x - 1 = 0$) using a GDC gives:\n$$x_0 = 0.5897545\\ldots$$"
+            },
+            {
+              "label": "Set up the definite integral (Method 1 or Method 2)",
+              "explanation": "**Method 1 (direct vertical strips):**\n$$\\text{Area}(R) = \\int_{0}^{x_0} \\frac{1}{1 + 2x^2}\\,\\mathrm{d}x + \\int_{x_0}^{1} \\sqrt{\\frac{1 - x}{2x}}\\,\\mathrm{d}x$$\n\n**Method 2 (symmetry about $y = x$):**\n$$\\text{Area}(R) = 2 \\int_{0}^{x_0} \\left(\\frac{1}{1 + 2x^2} - x\\right)\\,\\mathrm{d}x$$"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "- Method 1: $0.491548\\ldots + 0.143738\\ldots = 0.635286\\ldots$\n- Method 2: $2 \\times 0.317643\\ldots = 0.635286\\ldots$\n\nRounding to 3 significant figures:\n$$\\text{Area of } R = 0.635$$"
+            }
+          ],
+          "markscheme": [
+            "**(A1)**: Curves intersect at $x = 0.5897545107\\ldots$",
+            "**(M1)**: Attempt to add $\\int_0^{0.589\\ldots} g(x)\\,\\mathrm{d}x + \\int_{0.589\\ldots}^{1} g^{-1}(x)\\,\\mathrm{d}x$ (or use symmetry $2\\int_0^{0.589\\ldots} (g(x) - x)\\,\\mathrm{d}x$ or square plus $2\\int_{0.589\\ldots}^1 g^{-1}(x)\\,\\mathrm{d}x$).",
+            "**(A1)**: One correct intermediate integral seen: $0.491548\\ldots$, $0.143738\\ldots$, or $0.317643\\ldots$",
+            "**A1**: Area of $R = 0.635$."
+          ],
+          "examinerNotes": "Always keep full GDC precision for the intersection point $x_0 = 0.5897545\\ldots$ (store it as a variable on your calculator) before integrating."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.3-q4",
+      "label": "Q4 · May 2025 P2 TZ2 Q7",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 2, TZ2, Question 7 [calculator allowed]",
+      "subtopics": [
+        "SL 1.3 Geometric sequences",
+        "SL 1.2 Arithmetic sequences and series"
+      ],
+      "context": "A geometric sequence has first term $80$ and fourth term $0.74088$.",
+      "media": [],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the second term.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the $n\\text{th}$ term equation",
+              "explanation": "From the IB Formula Booklet (SL 1.3), $u_n = u_1 r^{n-1}$.\nWith $u_1 = 80$ and $u_4 = 0.74088$:\n$$80r^3 = 0.74088$$"
+            },
+            {
+              "label": "Solve for the common ratio $r$",
+              "explanation": "$$r^3 = \\frac{0.74088}{80} = 0.009261 \\implies r = \\sqrt[3]{0.009261} = 0.21$$"
+            },
+            {
+              "label": "Compute the second term $u_2$",
+              "explanation": "$$u_2 = u_1 r = 80 \\times 0.21 = 16.8$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to find common ratio: $80r^3 = 0.74088$.",
+            "**(A1)**: $r = 0.21$.",
+            "**A1**: $u_2 = 16.8$."
+          ],
+          "examinerNotes": "Because the exponent is odd ($r^3$), there is only one real solution for $r$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the greatest value of $S_n$, giving your answer to two decimal places.",
+          "marks": 4,
+          "context": "The first two terms of this geometric sequence are also the first term and eleventh term respectively, of an arithmetic sequence.\n\nLet $S_n$ denote the sum of the first $n$ terms of the arithmetic sequence.",
+          "steps": [
+            {
+              "label": "Find the common difference $d$",
+              "explanation": "For the arithmetic sequence, $v_1 = 80$ and $v_{11} = 16.8$. Using $v_n = v_1 + (n-1)d$:\n$$80 + 10d = 16.8 \\implies 10d = -63.2 \\implies d = -6.32$$"
+            },
+            {
+              "label": "Determine the last positive term",
+              "explanation": "The partial sum $S_n$ keeps increasing as long as $v_n > 0$:\n$$80 + (n - 1)(-6.32) > 0$$\n$$n - 1 < \\frac{80}{6.32} = 12.6582\\ldots \\implies n < 13.6582\\ldots$$\nSince $n \\in \\mathbb{Z}^+$, the greatest sum occurs at $n = 13$."
+            },
+            {
+              "label": "Calculate $S_{13}$",
+              "explanation": "From the IB Formula Booklet (SL 1.2), $S_n = \\frac{n}{2}\\bigl(2v_1 + (n - 1)d\\bigr)$:\n$$S_{13} = \\frac{13}{2}\\bigl(2(80) + 12(-6.32)\\bigr) = 6.5 \\times (160 - 75.84) = 6.5 \\times 84.16 = 547.04$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to find common difference: $u_1 + 10d - u_1 = 16.8 - 80$.",
+            "**(A1)**: $d = -6.32$.",
+            "**(M1)**: Attempt to find $n$ using $u_n > 0$ (getting $n < 13.6582\\ldots$ or $n = 13$), OR using a table/graph of $S_n$.",
+            "**A1**: $547.04$."
+          ],
+          "examinerNotes": "Do not report the continuous vertex of the parabola $(13.1582\\ldots, 547.119\\ldots)$ as the maximum sum—$n$ must be a positive integer!"
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.3-q5",
+      "label": "Q5 · May 2025 P3 TZ3 Q1",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 27,
+      "source": "May 2025, Paper 3, TZ3, Question 1 [calculator allowed]",
+      "subtopics": [
+        "SL 2.5 Composite functions",
+        "SL 1.3 Geometric series and sum to infinity",
+        "AHL 1.15 Proof by mathematical induction"
+      ],
+      "context": "**This question asks you to explore self-composite linear functions, of the form $f(x) = mx + c$, for varying values of $m$.**\n\nA function composed with itself is called a self-composite function.\n\nFor a function $f$, the function composition with itself is given by $(f \\circ f)(x) = f(f(x))$.\n\nLet $f^n$ denote the $n\\text{th}$ composition of $f$ with itself where $f^n(x) = \\underbrace{(f \\circ f \\circ \\cdots \\circ f)}_{n \\text{ times}}(x)$.\n\nHence, for example, $f^2(x) = (f \\circ f)(x)$ and $f^3(x) = (f \\circ f \\circ f)(x) = f(f(f(x)))$.\n\nConsider the linear function $f(x) = mx + c$, where $x \\in \\mathbb{R}$ and $m, c \\in \\mathbb{R}$.",
+      "media": [],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f^2(x) = m^2x + c(1 + m)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $f(x)$ into $f$",
+              "explanation": "$$f^2(x) = f(f(x)) = f(mx + c) = m(mx + c) + c$$"
+            },
+            {
+              "label": "Expand and factorise $c$",
+              "explanation": "$$f^2(x) = m^2x + cm + c = m^2x + c(1 + m)$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempts to find an expression for $f^2(x)$ (e.g. $f(mx + c)$ seen).",
+            "**A1**: $m(mx + c) + c$.",
+            "**A1**: $m^2x + cm + c$.",
+            "**AG**: $f^2(x) = m^2x + c(1 + m)$."
+          ],
+          "examinerNotes": "Show each algebraic step clearly, including the expanded line $m^2x + cm + c$ before factoring out $c$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f^3(x) = m^3x + c(1 + m + m^2)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply $f$ to $f^2(x)$",
+              "explanation": "$$f^3(x) = f(f^2(x)) = m\\bigl(m^2x + c(1 + m)\\bigr) + c$$"
+            },
+            {
+              "label": "Expand and group the $c$ terms",
+              "explanation": "$$f^3(x) = m^3x + mc + m^2c + c = m^3x + c(1 + m + m^2)$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempts to find $f^3(x)$ via $f^2(mx + c)$ or $f(m^2x + c(1 + m))$.",
+            "**A1**: $m^3x + mc + m^2c + c$ (or $m^3x + m^2c + c + cm$).",
+            "**AG**: $f^3(x) = m^3x + c(1 + m + m^2)$."
+          ],
+          "examinerNotes": "Equivalently, computing $f^2(mx + c) = m^2(mx + c) + c(1 + m) = m^3x + m^2c + c + cm$ gives the same result."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an expression for $f^4(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Extend the pattern to $n = 4$",
+              "explanation": "$$f^4(x) = m^4x + c(1 + m + m^2 + m^3)$$"
+            }
+          ],
+          "markscheme": [
+            "**A1**: $f^4(x) = m^4x + c(1 + m + m^2 + m^3)$ (or equivalent, e.g. $m^4x + c\\sum_{i=0}^{3} m^i$)."
+          ],
+          "examinerNotes": "Always check the highest power inside the bracket is $m^{n-1} = m^3$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest a similar expression for $f^n(x)$, $n \\in \\mathbb{Z}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Generalise the coefficient of $x$",
+              "explanation": "Following $m^2, m^3, m^4, \\ldots$, the leading term is $m^nx$."
+            },
+            {
+              "label": "Generalise the constant term as a geometric series",
+              "explanation": "The constant term multiplies $c$ by the sum of powers of $m$ from $m^0 = 1$ up to $m^{n-1}$:\n$$f^n(x) = m^nx + c(1 + m + m^2 + \\cdots + m^{n-1})$$\n*(Equivalently, $f^n(x) = m^nx + c\\sum_{i=0}^{n-1} m^i$, or for $m \\neq 1$, $f^n(x) = m^nx + c\\left(\\frac{1 - m^n}{1 - m}\\right)$.)*"
+            }
+          ],
+          "markscheme": [
+            "**A1**: Correct term in $x$: $m^nx$.",
+            "**A1**: Correct constant term: $c(1 + m + m^2 + \\cdots + m^{n-1})$ (or equivalent summation/closed form)."
+          ],
+          "examinerNotes": "Using the expanded form $c(1 + m + m^2 + \\cdots + m^{n-1})$ works for ALL real values of $m$, including $m = 1$, which makes part (b)(iii) straightforward."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "By using your expression from part (b)(ii), or otherwise, find an expression in terms of $n$ for $f^n(x)$ when $m = 1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $m = 1$ into the expression from (b)(ii)",
+              "explanation": "$$f^n(x) = 1^n x + c(\\underbrace{1 + 1 + 1 + \\cdots + 1}_{n \\text{ terms}})$$"
+            },
+            {
+              "label": "Simplify the sum of $n$ ones",
+              "explanation": "There are $n$ terms (powers $m^0$ through $m^{n-1}$), each equal to $1$, so their sum is $n$:\n$$f^n(x) = x + nc$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempts to substitute $m = 1$ into their $f^n(x)$ (OR writes $f(x) = x + c$ and computes $f^2(x) = x + 2c$).",
+            "**(A1)**: $f^n(x) = x + c(1 + 1 + \\cdots + 1)$.",
+            "**A1**: $f^n(x) = x + nc$."
+          ],
+          "examinerNotes": "Notice why the closed form $\\frac{1 - m^n}{1 - m}$ cannot be plugged in directly when $m = 1$ (it gives $\\frac{0}{0}$). Summing the $n$ terms individually avoids division by zero."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "prompt": "For $m \\neq 1$, use mathematical induction to prove that\n\n$$f^n(x) = m^n x + c\\left(\\frac{1 - m^n}{1 - m}\\right) \\quad \\text{for } n \\in \\mathbb{Z}^+.$$",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Base case: $n = 1$",
+              "explanation": "Substitute $n = 1$ into the formula:\n$$f^1(x) = m^1 x + c\\left(\\frac{1 - m^1}{1 - m}\\right) = mx + c(1) = mx + c = f(x)$$\nHence the statement is true for $n = 1$."
+            },
+            {
+              "label": "Inductive hypothesis: assume true for $n = k$",
+              "explanation": "Assume the proposition holds for some $k \\in \\mathbb{Z}^+$:\n$$f^k(x) = m^k x + c\\left(\\frac{1 - m^k}{1 - m}\\right)$$"
+            },
+            {
+              "label": "Inductive step: compute $f^{k+1}(x)$",
+              "explanation": "Apply $f$ to $f^k(x)$:\n$$f^{k+1}(x) = f\\bigl(f^k(x)\\bigr) = m\\left(m^k x + c\\left(\\frac{1 - m^k}{1 - m}\\right)\\right) + c$$\n$$= m^{k+1}x + cm\\left(\\frac{1 - m^k}{1 - m}\\right) + c$$"
+            },
+            {
+              "label": "Combine the constant terms over a common denominator",
+              "explanation": "$$= m^{k+1}x + c\\left(\\frac{m(1 - m^k) + (1 - m)}{1 - m}\\right)$$\n$$= m^{k+1}x + c\\left(\\frac{m - m^{k+1} + 1 - m}{1 - m}\\right)$$\n$$= m^{k+1}x + c\\left(\\frac{1 - m^{k+1}}{1 - m}\\right)$$"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "Since the statement is true for $n = 1$, and whenever it is true for $n = k$ it is also true for $n = k + 1$, by mathematical induction the formula holds for all $n \\in \\mathbb{Z}^+$."
+            }
+          ],
+          "markscheme": [
+            "**R1**: Base case $n = 1$ explicitly substituted: $f^1(x) = m^1 x + c\\left(\\frac{1 - m^1}{1 - m}\\right) \\implies f(x) = mx + c$, hence true for $n = 1$.",
+            "**M1**: Explicit assumption of truth for $n = k$: assume true for $n = k$, $f^k(x) = m^k x + c\\left(\\frac{1 - m^k}{1 - m}\\right)$ (for some $k \\in \\mathbb{Z}^+$).",
+            "**(M1)**: Attempting to find $f(f^k(x))$ (or $f^k(f(x))$).",
+            "**A1**: $m\\left(m^k x + c\\left(\\frac{1 - m^k}{1 - m}\\right)\\right) + c = m^{k+1}x + cm\\left(\\frac{1 - m^k}{1 - m}\\right) + c$.",
+            "**(M1)**: Attempts to put $c$ over a common denominator $1 - m$ (or expresses $\\frac{1-m^k}{1-m}$ as a geometric series).",
+            "**A1**: $m^{k+1}x + c\\left(\\frac{m(1 - m^k) + (1 - m)}{1 - m}\\right)$.",
+            "**A1**: $m^{k+1}x + c\\left(\\frac{1 - m^{k+1}}{1 - m}\\right)$.",
+            "**R1**: Concluding statement: since true for $n = 1$ and true for $n = k + 1$ if true for $n = k$, hence true for all $n \\in \\mathbb{Z}^+$ (requires at least 4 of the previous 7 marks)."
+          ],
+          "examinerNotes": "Always write 'assume **true** for $n = k$' (not 'let $n = k$'), and explicitly show the substitution $n = 1$ in the base case."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "As $n \\to \\infty$, the family of graphs $y = f^n(x)$ approaches the graph of a straight line, $L$. Determine the equation of $L$, giving your answer in terms of $c$ and $m$.",
+          "marks": 4,
+          "context": "Consider $f^n(x) = m^n x + c\\left(\\frac{1 - m^n}{1 - m}\\right)$ where $-1 < m < 1$.",
+          "steps": [
+            {
+              "label": "Evaluate $\\lim_{n \\to \\infty} m^n$",
+              "explanation": "Since $-1 < m < 1$ (i.e. $|m| < 1$), we have:\n$$\\lim_{n \\to \\infty} m^n = 0$$"
+            },
+            {
+              "label": "Take the limit of each term in $f^n(x)$",
+              "explanation": "- Leading term: $m^n x \\to 0$ as $n \\to \\infty$.\n- Constant term: $c\\left(\\frac{1 - m^n}{1 - m}\\right) \\to c\\left(\\frac{1 - 0}{1 - m}\\right) = \\frac{c}{1 - m}$ as $n \\to \\infty$."
+            },
+            {
+              "label": "Write the equation of the line $L$",
+              "explanation": "$$y = \\frac{c}{1 - m}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempts to apply $m^n \\to 0$ (as $n \\to \\infty$) to at least one term in the expression.",
+            "**(A1)**: $m^n x \\to 0$ as $n \\to \\infty$.",
+            "**A1**: $c\\left(\\frac{1 - m^n}{1 - m}\\right) \\to \\frac{c}{1 - m}$ as $n \\to \\infty$.",
+            "**A1**: $y = \\frac{c}{1 - m}$."
+          ],
+          "examinerNotes": "Note that $L$ is a horizontal line whose $y$-value is the unique fixed point of $f(x) = mx + c$, solving $x = mx + c$. You must include '$y =$' for an equation of a line."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f^n(x) = -x + c$ when $n$ is odd.",
+          "marks": 2,
+          "context": "Consider $f^n(x) = m^n x + c\\left(\\frac{1 - m^n}{1 - m}\\right)$ where $m = -1$.",
+          "steps": [
+            {
+              "label": "Substitute $m = -1$",
+              "explanation": "$$f^n(x) = (-1)^n x + c\\left(\\frac{1 - (-1)^n}{1 - (-1)}\\right)$$"
+            },
+            {
+              "label": "Use $(-1)^n = -1$ for odd $n$",
+              "explanation": "When $n$ is odd, $(-1)^n = -1$, so:\n$$f^n(x) = -x + c\\left(\\frac{1 - (-1)}{1 - (-1)}\\right) = -x + c(1) = -x + c$$"
+            }
+          ],
+          "markscheme": [
+            "**A1**: $f^n(x) = (-1)^n x + c\\left(\\frac{1 - (-1)^n}{1 - (-1)}\\right)$ (with brackets around $-1$).",
+            "**R1**: $(-1)^n = -1$ when $n$ is odd (no credit for specific numerical examples only).",
+            "**AG**: $f^n(x) = -x + c$."
+          ],
+          "examinerNotes": "Do not argue using only specific odd numbers like $n = 1$ or $n = 3$; state the general property $(-1)^n = -1$ for odd $n$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $f^n(x)$ when $n$ is even.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use $(-1)^n = 1$ for even $n$",
+              "explanation": "When $n$ is even, $(-1)^n = 1$, so:\n$$f^n(x) = (1)x + c\\left(\\frac{1 - 1}{1 - (-1)}\\right) = x + c(0) = x$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Evidence that an even $n$ has been considered (e.g. $(-1)^2 = 1$ or $(-1)^n = 1$).",
+            "**A1**: $f^n(x) = x$ (accept just $x$)."
+          ],
+          "examinerNotes": "Geometrically, $f(x) = -x + c$ is a reflection/involution: applying it an even number of times returns you to the identity function $x$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.3-q6",
+      "label": "Q6 · Nov 2025 P2 TZ3 Q10",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "November 2025, Paper 2, TZ3, Question 10 [calculator allowed]",
+      "subtopics": [
+        "SL 5.9 Kinematics (displacement, velocity, total distance)",
+        "SL 1.3 Geometric sequences and sum to infinity",
+        "SL 3.7 Circular functions"
+      ],
+      "context": "A particle $P$ moves in a straight line so that its displacement, $s\\text{ cm}$, from a fixed point $\\mathrm{O}$ at time $t$ seconds is given by\n\n$$s(t) = 2^{\\left(1 - \\frac{t}{5}\\right)}\\sin\\left(\\frac{2\\pi t}{3}\\right), \\quad \\text{where } t \\ge 0.$$\n\nThe following diagram shows part of the graph of $y = s(t)$.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-1-3-geometric-sequences-series/q6-displacement-graph.svg",
+          "alt": "Graph of y = s(t) showing damped sinusoidal oscillations decaying over time"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum displacement of $P$ from $\\mathrm{O}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the first maximum on the GDC",
+              "explanation": "Because the amplitude $2^{1 - t/5}$ strictly decreases as $t$ increases, the global maximum occurs at the first turning point of $y = s(t)$."
+            },
+            {
+              "label": "Read off the maximum value",
+              "explanation": "From the GDC, the first maximum is at $(t, s) \\approx (0.718442\\ldots, 1.80645\\ldots)$.\nRounding to 3 significant figures:\n$$\\text{Maximum displacement} = 1.81\\text{ cm}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to find a maximum point (e.g. $t = 0.718442\\ldots$ or $s = 1.80645\\ldots$ seen).",
+            "**A1**: Maximum displacement $= 1.81\\text{ (cm)}$."
+          ],
+          "examinerNotes": "Note that the maximum does NOT occur at $t = 0.75$ (where $\\sin(\\frac{2\\pi t}{3}) = 1$) because the exponential factor $2^{1 - t/5}$ pulls the peak slightly earlier to $t \\approx 0.7184$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum velocity of $P$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate velocity to the derivative of displacement",
+              "explanation": "$$v(t) = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$$\nBy inspection of the graph (and exponential damping), the steepest positive gradient occurs at $t = 0$."
+            },
+            {
+              "label": "Evaluate $s'(0)$ using the product rule (or GDC)",
+              "explanation": "At $t = 0$, $\\sin(0) = 0$ and $\\cos(0) = 1$, so the derivative simplifies cleanly:\n$$v(0) = 2^{1-0}\\cos(0)\\cdot \\frac{2\\pi}{3} + 0 = 2 \\times \\frac{2\\pi}{3} = \\frac{4\\pi}{3}$$"
+            },
+            {
+              "label": "State the numerical value",
+              "explanation": "$$v_{\\max} = \\frac{4\\pi}{3} \\approx 4.19\\text{ cm s}^{-1}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Recognition that $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$.",
+            "**(M1)**: Recognition that the gradient at $t = 0$ represents the maximum velocity.",
+            "**A1**: $v = 4.19$ (or $\\frac{4\\pi}{3}$) $(\\text{cm s}^{-1})$."
+          ],
+          "examinerNotes": "Checking $s'(0)$ analytically takes just one line with the product rule because the $\\sin(0)$ term vanishes immediately."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the minimum value of the displacement function $s(t)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the first minimum on the GDC",
+              "explanation": "Because the oscillations are damped, the global minimum of $s(t)$ is the first local minimum, located in $1.5 < t < 3$."
+            },
+            {
+              "label": "Read off the minimum value",
+              "explanation": "From the GDC, the minimum occurs at $(t, s) \\approx (2.21844\\ldots, -1.46729\\ldots)$.\nRounding to 3 significant figures:\n$$s_{\\min} = -1.47\\text{ cm}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to find a minimum point (e.g. $t = 2.21844\\ldots$ or $s = -1.46729\\ldots$ seen).",
+            "**A1**: $-1.47$."
+          ],
+          "examinerNotes": "Keep the negative sign: 'minimum value of the displacement function' is $-1.47$, not $+1.47$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the displacement of $P$ from $\\mathrm{O}$ when $t = 3.5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $s(3.5)$",
+              "explanation": "$$s(3.5) = 2^{1 - 3.5/5}\\sin\\left(\\frac{7\\pi}{3}\\right) = 2^{0.3}\\cdot \\frac{\\sqrt{3}}{2} = 1.06620\\ldots \\approx 1.07\\text{ cm}$$"
+            }
+          ],
+          "markscheme": [
+            "**A1**: $s = 1.07$ (from $s(3.5) = 1.06620\\ldots$)."
+          ],
+          "examinerNotes": "Always check that your GDC is in **radian** mode before evaluating trigonometric functions in calculus."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Hence, determine",
+          "prompt": "Hence, determine the **total distance** travelled by $P$ in the first $3.5$ seconds.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Track the particle's motion from $t = 0$ to $t = 3.5$",
+              "explanation": "- $t = 0 \\to 0.718\\ldots$: moves from $0$ to $+1.80645\\ldots$ (distance $1.80645\\ldots$).\n- $t = 0.718\\ldots \\to 1.5$: returns to $0$ (distance $1.80645\\ldots$).\n- $t = 1.5 \\to 2.218\\ldots$: moves to $-1.46729\\ldots$ (distance $1.46729\\ldots$).\n- $t = 2.218\\ldots \\to 3.0$: returns to $0$ (distance $1.46729\\ldots$).\n- $t = 3.0 \\to 3.5$: moves to $+1.06620\\ldots$ (distance $1.06620\\ldots$)."
+            },
+            {
+              "label": "Sum the individual distances using unrounded values",
+              "explanation": "$$\\text{Total distance} = 2(1.80645\\ldots) + 2(1.46729\\ldots) + 1.06620\\ldots = 7.61369\\ldots$$\nRounding to 3 significant figures:\n$$\\text{Total distance} = 7.61\\text{ cm}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to sum distances from $\\mathrm{O}$ involving maximum, minimum, and displacement at $t = 3.5$ (OR integrate $\\int_0^{3.5} |s'(t)|\\,\\mathrm{d}t$).",
+            "**(A1)**: $1.80645\\ldots \\times 2 + 1.46729\\ldots \\times 2 + 1.06620\\ldots$",
+            "**A1**: $7.61\\text{ (cm)}$."
+          ],
+          "examinerNotes": "Note that $t = 3.5$ occurs *before* the second positive peak ($t \\approx 3.718$), so the particle is still moving away from $\\mathrm{O}$ at $t = 3.5$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $T$.",
+          "marks": 1,
+          "context": "The first time that $P$ returns and passes through $\\mathrm{O}$ is when $t = T$.",
+          "steps": [
+            {
+              "label": "Solve $s(t) = 0$ for the first positive root",
+              "explanation": "Since $2^{1 - t/5} > 0$ for all $t$, $s(t) = 0$ when $\\sin\\left(\\frac{2\\pi t}{3}\\right) = 0$.\nThe first positive solution is $\\frac{2\\pi t}{3} = \\pi$, which gives:\n$$T = \\frac{3}{2} = 1.5$$"
+            }
+          ],
+          "markscheme": [
+            "**A1**: $T = 1.5$."
+          ],
+          "examinerNotes": "The full period of $\\sin\\left(\\frac{2\\pi t}{3}\\right)$ is $3$, so the particle passes through $\\mathrm{O}$ every half-period, $T = 1.5\\text{ s}$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of the common ratio $r$ of this geometric sequence.",
+          "marks": 2,
+          "context": "The particle passes through $\\mathrm{O}$ every $T$ seconds.\n\nA sequence $u_1, u_2, u_3, \\ldots$ is formed where $u_1, u_2, u_3, \\ldots$ are the largest distances from $\\mathrm{O}$ in each of the intervals $0 < t < T$, $T < t < 2T$, $2T < t < 3T, \\ldots$ respectively.\n\nIt is known that $u_1, u_2, u_3, \\ldots$ form a geometric sequence.",
+          "steps": [
+            {
+              "label": "Use the first two maximum distances from $\\mathrm{O}$",
+              "explanation": "From parts (a)(i) and (b)(i):\n$$u_1 = 1.80645\\ldots, \\qquad u_2 = |-1.46729\\ldots| = 1.46729\\ldots$$"
+            },
+            {
+              "label": "Compute the common ratio $r$",
+              "explanation": "$$r = \\frac{u_2}{u_1} = \\frac{1.46729\\ldots}{1.80645\\ldots} = 0.812252\\ldots \\approx 0.812$$\n*(Exact check: since the peaks are spaced by $T = 1.5$, $r = 2^{-1.5/5} = 2^{-0.3} \\approx 0.812252\\ldots$.)*"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to divide two consecutive terms of $u_1, u_2, u_3, \\ldots$ (e.g. $\\frac{u_2}{u_1} = \\frac{1.46729\\ldots}{1.80645\\ldots}$, $\\frac{u_3}{u_2} = \\frac{1.19181\\ldots}{1.46729\\ldots}$, or $r^2 = \\frac{u_3}{u_1}$).",
+            "**A1**: $r = 0.812$ (from $0.812252\\ldots$)."
+          ],
+          "examinerNotes": "Because $u_n$ represents *distance*, all terms are positive, so $r$ is positive ($+0.812$), not negative."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the **total distance** travelled by the particle if it were to continue to move in this way indefinitely.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the sum to infinity of the maximum distances",
+              "explanation": "From the IB Formula Booklet (SL 1.3), since $|r| < 1$:\n$$S_\\infty = \\frac{u_1}{1 - r} = \\frac{1.80645\\ldots}{1 - 0.812252\\ldots} = 9.62169\\ldots\\text{ cm}$$"
+            },
+            {
+              "label": "Account for both outgoing and return trips",
+              "explanation": "In each interval of length $T$, the particle travels out to its maximum distance $u_k$ and then returns to $\\mathrm{O}$ (a total distance of $2u_k$). Therefore:\n$$\\text{Total distance} = 2 \\times S_\\infty = 2 \\times 9.62169\\ldots = 19.2433\\ldots$$\nRounding to 3 significant figures:\n$$\\text{Total distance} = 19.2\\text{ cm}$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Attempt to use the sum to infinity of the GP: $S_\\infty = \\frac{1.80645\\ldots}{1 - 0.812252\\ldots} (= 9.62167\\ldots)$.",
+            "**(M1)**: Recognition that the total distance is double their $S_\\infty$.",
+            "**A1**: $19.2\\text{ (cm)}$."
+          ],
+          "examinerNotes": "Just like a bouncing ball, every peak distance $u_k$ is traversed twice (once moving away from $\\mathrm{O}$ and once returning to $\\mathrm{O}$). Do not forget the factor of $2$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.3-q7",
+      "label": "Q7 · May 2026 P1 TZA Q3",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2026, Paper 1, TZA, Question 3 [no calculator — no official markscheme]",
+      "subtopics": [
+        "SL 1.3 Geometric sequences",
+        "SL 1.1 Scientific notation"
+      ],
+      "context": "Consider a geometric sequence, $u_n$, with common ratio $r$, where each term in the sequence is positive.\n\nIt is given that $u_6 = 1.6 \\times 10^5$ and $u_8 = 6.4 \\times 10^5$.",
+      "media": [],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $r$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate $u_8$ and $u_6$ using the $n\\text{th}$ term formula",
+              "explanation": "From the IB Formula Booklet (SL 1.3), $u_n = u_1 r^{n-1}$. Therefore:\n$$u_6 = u_1 r^5 = 1.6 \\times 10^5, \\qquad u_8 = u_1 r^7 = 6.4 \\times 10^5$$\nDividing the second equation by the first:\n$$\\frac{u_8}{u_6} = r^2 = \\frac{6.4 \\times 10^5}{1.6 \\times 10^5} = 4$$"
+            },
+            {
+              "label": "Solve for $r$ using the positivity condition",
+              "explanation": "$$r = \\pm \\sqrt{4} = \\pm 2$$\nSince every term in the sequence is positive, the common ratio must be positive:\n$$r = 2$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Uses $u_8 = u_6 r^2$ (or sets up simultaneous equations $u_1 r^5 = 1.6 \\times 10^5$ and $u_1 r^7 = 6.4 \\times 10^5$ and divides).",
+            "**(A1)**: $r^2 = 4$ (or $r = \\pm 2$).",
+            "**A1**: $r = 2$ (rejecting $r = -2$ since all terms are positive)."
+          ],
+          "examinerNotes": "Note: May 2026 scan has no official markscheme; marks are allocated following standard IB P1 conventions. Always explicitly reject $r = -2$ using the given condition that all terms are positive."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $u_1$, giving your answer in the form $a \\times 10^k$, where $1 \\le a < 10$ and $k \\in \\mathbb{Z}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $r = 2$ into $u_6 = u_1 r^5$",
+              "explanation": "$$u_1 \\times 2^5 = 1.6 \\times 10^5$$\n$$32 u_1 = 160\\,000$$"
+            },
+            {
+              "label": "Divide to find $u_1$",
+              "explanation": "$$u_1 = \\frac{160\\,000}{32} = 5000$$\n*(Check: $u_1 = 5000, u_2 = 10\\,000, u_3 = 20\\,000, u_4 = 40\\,000, u_5 = 80\\,000, u_6 = 160\\,000, u_7 = 320\\,000, u_8 = 640\\,000$.)*"
+            },
+            {
+              "label": "Express in scientific notation",
+              "explanation": "$$u_1 = 5 \\times 10^3$$"
+            }
+          ],
+          "markscheme": [
+            "**(M1)**: Substitutes their $r$ into $u_6 = u_1 r^5$ (or $u_8 = u_1 r^7$).",
+            "**(A1)**: $u_1 = 5000$ (or $\\frac{1.6 \\times 10^5}{32}$).",
+            "**A1**: $u_1 = 5 \\times 10^3$ (in scientific notation $a \\times 10^k$ with $1 \\le a < 10$)."
+          ],
+          "examinerNotes": "Note: May 2026 scan has no official markscheme. The final mark requires writing the answer in the requested scientific notation form $5 \\times 10^3$, not $5000$."
+        }
+      ]
+    }
+  ]
+}

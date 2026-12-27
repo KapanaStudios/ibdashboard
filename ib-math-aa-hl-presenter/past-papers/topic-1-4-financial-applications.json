@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 1.4",
+  "topicTitle": "Financial applications of geometric sequences",
+  "theme": "Topic 1 — Number and algebra",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 1 Number and algebra — SL 1.4",
+  "questions": [
+    {
+      "id": "math-t1-1.4-q1",
+      "label": "Compound Interest via Binomial Expansion",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ1, Q2",
+      "subtopics": [
+        "compound interest",
+        "compounding quarterly",
+        "binomial expansion",
+        "estimation"
+      ],
+      "context": "Bob invests $1000$ dinar in an account which pays a nominal annual interest rate of $4\\%$ compounded **quarterly**.\n\nThe amount of money in the account after one complete year can be written as $1000(1 + k)^4$ where $k \\in \\mathbb{Q}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $k$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Find the quarterly interest rate",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.4), compound interest compounded $k_{\\text{freq}}$ times per year uses $FV = PV\\left(1 + \\frac{r}{100k_{\\text{freq}}}\\right)^{k_{\\text{freq}}n}$. Since the nominal annual rate is $r = 4\\%$ compounded quarterly ($4$ times per year), divide by $4$ and convert the percentage to a decimal.",
+              "math": "k = \\frac{4}{400} = \\frac{1}{100} = 0.01",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$k = \\frac{4}{400}\\left(= \\frac{1}{100} = 0.01\\right)$ **A1**"
+          ],
+          "examinerNotes": "Because this is a quarterly compounding account, the annual nominal rate of $4\\%$ is split equally into $1\\%$ per quarter."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Expand",
+          "prompt": "Expand and simplify $(1 + x)^4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Determine the binomial coefficients for $n = 4$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.9), $(a + b)^n = a^n + \\binom{n}{1}a^{n-1}b + \\cdots + b^n$. Using Pascal's triangle (row $4$: $1, 4, 6, 4, 1$) or binomial coefficients $\\binom{4}{r}$, write out the expansion (equivalently, square $1 + 2x + x^2$).",
+              "math": "(1 + x)^4 = 1 + \\binom{4}{1}x + \\binom{4}{2}x^2 + \\binom{4}{3}x^3 + \\binom{4}{4}x^4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify each coefficient",
+              "explanation": "Evaluate $\\binom{4}{1} = 4$, $\\binom{4}{2} = 6$, $\\binom{4}{3} = 4$, and $\\binom{4}{4} = 1$.",
+              "math": "(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find binomial coefficients or multiply out brackets (e.g., Pascal's triangle down to row $4$, OR $(1 + 2x + x^2)^2$, OR substitute into the binomial expansion) **(M1)**",
+            "$(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$ **A1**"
+          ],
+          "examinerNotes": "Keep the terms in ascending powers of $x$ so that substituting a small value like $x = 0.01$ in part (c) immediately separates significant digits."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find the amount of money in the account after one complete year, giving your answer correct to the nearest dinar.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute $x = k = \\frac{1}{100}$ into the expansion",
+              "explanation": "Since the account value is $1000(1 + k)^4$, replace $x$ with $k = \\frac{1}{100} = 0.01$ in the expansion from part (b).",
+              "math": "\\left(1 + \\frac{1}{100}\\right)^4 = 1 + 4\\left(\\frac{1}{100}\\right) + 6\\left(\\frac{1}{100}\\right)^2 + 4\\left(\\frac{1}{100}\\right)^3 + \\left(\\frac{1}{100}\\right)^4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the leading terms",
+              "explanation": "Compute each term as a decimal; terms from $x^2$ onwards shrink rapidly by powers of $100$.",
+              "math": "= 1 + 0.04 + 0.0006 + 0.000004 + 0.00000001 = 1.04060401",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Multiply by the principal $1000$",
+              "explanation": "Scale the growth factor by Bob's initial investment of $1000$ dinar.",
+              "math": "1000\\left(1 + \\frac{1}{100}\\right)^4 = 1000 + 40 + 0.6 + 0.004 + 0.00001 = 1040.60401",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to the nearest dinar",
+              "explanation": "Because the fractional part is $0.60401 \\ge 0.5$, round up to the nearest integer.",
+              "math": "1041\\text{ dinar}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1 (using expansion):** Recognition that the expansion can be used with $x$ replaced by $k$: $\\left(1 + \\frac{1}{100}\\right)^4$ **(M1)**",
+            "$= 1 + \\frac{4}{100} + \\frac{6}{100^2} + \\cdots\\;(= 1 + 0.04 + 0.0006 + \\cdots)$ **(A1)**",
+            "Multiplies by $1000$ (seen anywhere): $1000 + 40 + 0.6 + \\cdots\\;(= 1040.6\\ldots)$ **(M1)**",
+            "$= 1041$ (dinar) **A1**",
+            "**Method 2 (direct multiplication):** Attempt to find $(1 + k)^4$ by hand: $(1.01)^4 = (1.0201)^2 = (1.030301)(1.01)$ **(M1)**, $= 1.0406\\ldots$ **(A1)**, multiplies by $1000$ **(M1)**, $= 1041$ (dinar) **A1**"
+          ],
+          "examinerNotes": "On a non-calculator paper, substituting $x = 0.01$ into the binomial expansion is far faster and less error-prone than multiplying $(1.01)^4$ directly. Notice that even the first three terms $1000 + 40 + 0.6 = 1040.6$ already determine the rounding cleanly."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.4-q2",
+      "label": "Car Depreciation & Real Value with Inflation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ2, Q4",
+      "subtopics": [
+        "depreciation",
+        "compound interest",
+        "inflation",
+        "real value",
+        "exponential inequality"
+      ],
+      "context": "Alex purchases a car for $€30\\,000$. The value of the car depreciates at $15\\%$ per annum.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of the car after ten years. Give your answer to two decimal places.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the depreciation model",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.4), compound interest / depreciation uses $FV = PV\\left(1 + \\frac{r}{100k}\\right)^{kn}$. For annual depreciation at $15\\%$, $PV = 30\\,000$, $r = -15$, $k = 1$, and $n = 10$.",
+              "math": "FV = 30\\,000\\left(1 - \\frac{15}{100}\\right)^{10} = 30\\,000(0.85)^{10}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate and round to two decimal places",
+              "explanation": "Use a GDC (or TVM Solver with $PV = \\pm 30\\,000$, $I\\% = -15\\%$, $P/Y = 1$, $C/Y = 1$, $N = 10$) to compute the value after $10$ years.",
+              "math": "FV = 5906.232130\\ldots \\approx €5906.23",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1:** $30\\,000\\left(1 - \\frac{15}{100}\\right)^{10}$ OR $30\\,000(0.85)^{10}$ **(M1)**; $5906.232130\\ldots \\implies €5906.23$ **A1**",
+            "**Method 2 (TVM Solver):** $PV = \\pm 30\\,000$, $FV = \\mp 5906.23213\\ldots$, $I\\% = -15\\%$, $P/Y = 1$, $C/Y = 1$, $N = 10$ **(M1)**; $€5906.23$ **A1**"
+          ],
+          "examinerNotes": "Depreciation means the rate is negative ($-15\\%$ per annum), so each year the car retains $85\\%$ ($0.85$) of its previous value."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Alex invests $€50\\,000$ in a bank account that pays a compound interest rate of $1.5\\%$ per month.\n\nInflation over the same time period was $0.8\\%$ per month.",
+          "prompt": "Find the number of months required for the real value of the investment to first exceed $€55\\,000$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Determine the real monthly growth factor",
+              "explanation": "To find the real value adjusted for inflation, either use the exact Fisher relation $\\frac{1 + c}{1 + i}$ (Method 2 in the markscheme) or the linear approximation $r \\approx c - i$ (Method 1 in the markscheme). Here $c = 1.5\\%$ and $i = 0.8\\%$.",
+              "math": "\\text{Exact: } \\frac{1 + 0.015}{1 + 0.008} = 1.006944\\ldots \\quad (\\text{Approx: } r = 1.5 - 0.8 = 0.7\\%)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set up the inequality for the real value",
+              "explanation": "After $n$ months, the real value must exceed $€55\\,000$. (Using the exact factor gives $50\\,000(1.006944\\ldots)^n > 55\\,000$; using the approximation gives $50\\,000\\left(1 + \\frac{0.7}{100}\\right)^n > 55\\,000$.)",
+              "math": "50\\,000\\left(\\frac{1.015}{1.008}\\right)^n > 55\\,000 \\quad \\text{or} \\quad 50\\,000\\left(1 + \\frac{0.7}{100}\\right)^n > 55\\,000",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the critical value of $n$",
+              "explanation": "Divide by $50\\,000$ and take logarithms (or solve using a GDC graph/table).",
+              "math": "\\text{Exact: } n > \\frac{\\ln(1.1)}{\\ln(1.015/1.008)} \\approx 13.7722\\ldots \\quad \\text{Approx: } n > \\frac{\\ln(1.1)}{\\ln(1.007)} \\approx 13.6633\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round up to the first complete month",
+              "explanation": "Both methods give a critical value between $13$ and $14$ months. Check crossover values: for the exact method, $n = 13$ gives $€54\\,706.84$ and $n = 14$ gives $€55\\,086.75$ (for the approximation, $n = 13$ gives $€54\\,746.09$ and $n = 14$ gives $€55\\,129.31$). Therefore it first exceeds $€55\\,000$ after $14$ months.",
+              "math": "n = 14\\text{ months}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1 (approximation $r = c - i$):** $r = 1.5 - 0.8 = 0.7(\\%)$ **(A1)**; attempt to substitute into inequality $50\\,000\\left(1 + \\frac{0.7}{100}\\right)^n > 55\\,000$ (accept equality) **(M1)**; correct critical value $n = 13.6633\\ldots$ OR at least one correct crossover value ($n = 13: €54\\,746.09$ or $n = 14: €55\\,129.31$) **(A1)**; $14$ (months) **A1**",
+            "**Method 2 (exact real factor):** $\\frac{1 + 1.5/100}{1 + 0.8/100} = 1.00694\\ldots$ ($r = 0.694\\ldots\\%$) **(A1)**; attempt to substitute into inequality $50\\,000(1.00694\\ldots)^n > 55\\,000$ (accept equality) **(M1)**; correct critical value $n = 13.7722\\ldots$ OR at least one correct crossover value ($n = 13: €54\\,706.84$ or $n = 14: €55\\,086.75$) **(A1)**; $14$ (months) **A1**",
+            "Note: Award **(A1)(M1)(A0)A0** for $164$ (months) (dividing by $12$ mistakenly or mixing annual/monthly periods)."
+          ],
+          "examinerNotes": "Both the exact real-interest factor $\\frac{1.015}{1.008}$ and the IB Formula Booklet approximation $r = c - i = 0.7\\%$ are awarded full marks here, and both lead cleanly to $14$ months. Be careful to keep everything in **months**—do not divide the monthly rate by $12$."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.4-q3",
+      "label": "Maclaurin Series Applied to Car Depreciation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 1, TZ1, Q5",
+      "subtopics": [
+        "Maclaurin series",
+        "generalised binomial expansion",
+        "depreciation",
+        "estimation"
+      ],
+      "context": "The first four terms of the Maclaurin series expansion of $(1 - x)^{-4}$ are\n\n$$1 + ax + bx^2 + 20x^3, \\quad a, b \\in \\mathbb{Z}^+.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = 4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $f(x) = (1 - x)^{-4}$",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 5, AHL 5.19), the Maclaurin series is $f(x) = f(0) + x f'(0) + \\frac{x^2}{2!} f''(0) + \\cdots$, so $a = f'(0)$. Differentiate using the chain rule.",
+              "math": "f'(x) = -4(1 - x)^{-5} \\cdot (-1) = 4(1 - x)^{-5}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $x = 0$ into $f'(x)$",
+              "explanation": "Evaluate $f'(0)$ explicitly to satisfy the \"Show that\" command term. (Alternatively, use the generalised binomial theorem: $\\binom{-4}{1}(-x) = (-4)(-x) = 4x \\implies a = 4$.)",
+              "math": "a = f'(0) = 4(1 - 0)^{-5} = 4",
+              "markTag": "M1 AG"
+            }
+          ],
+          "markscheme": [
+            "**Method 1 (Maclaurin derivative):** $f'(x) = 4(1 - x)^{-5}$ **A1**; substitution of $x = 0$ into derivative: $4(1 - 0)^{-5}$ OR $f'(0) = 4$ **M1**; $a = 4$ **AG**",
+            "**Method 2 (binomial expansion):** Attempt to create binomial expansion to at least two terms $1 + \\binom{-4}{1}x + \\cdots$ **M1**; correct expansion $1 + (-4)(-x) + \\frac{(-4)(-5)}{2}(-x)^2 + \\cdots$ **A1**; $a = 4$ **AG**",
+            "Note: Do not award **M1** (or **A1** in Method 2) for $1 + 4x$ seen without clear evidence of substitution / correct working."
+          ],
+          "examinerNotes": "In a \"Show that\" question, never skip the explicit substitution $x = 0$ (or the factor $(-4)(-x)$ in the binomial expansion)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate a second time",
+              "explanation": "Apply the chain rule to $f'(x) = 4(1 - x)^{-5}$ to obtain $f''(x)$.",
+              "math": "f''(x) = (-5)(4)(1 - x)^{-6}(-1) = 20(1 - x)^{-6}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate $f''(0)$",
+              "explanation": "Substitute $x = 0$ into the second derivative.",
+              "math": "f''(0) = 20(1 - 0)^{-6} = 20",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Divide by $2!$ to obtain $b$",
+              "explanation": "In the Maclaurin series, the coefficient of $x^2$ is $\\frac{f''(0)}{2!}$. (By the binomial expansion, $b = \\frac{(-4)(-5)}{2!}(-1)^2 = \\frac{20}{2} = 10$.)",
+              "math": "b = \\frac{20}{2!} = \\frac{20}{2} = 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1:** $f''(x) = (-5)\\times(4)(1 - x)^{-6}\\times(-1) = 20(1 - x)^{-6}$ **(A1)**; $f''(0) = 20$ **(A1)**; $\\frac{20}{2!} \\implies b = 10$ **A1**",
+            "**Method 2:** $\\frac{(-4)(-5)}{2!}(-x)^2$ (may be seen in their expansion in (i)) **(A1)**; $\\frac{20}{2}$ **(A1)**; $b = 10$ **A1**"
+          ],
+          "examinerNotes": "Watch the double negative carefully when differentiating $(1 - x)^{-5}$: both the exponent $-5$ and the inner derivative $-1$ are negative, so $f''(x)$ is positive. (Quick check: the given next term is $+20x^3$, matching $\\frac{(-4)(-5)(-6)}{3!}(-1)^3 = 20$.)"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Estimate",
+          "context": "A car was purchased four years ago. The car depreciated in value by $10\\%$ each year. The value of the car today is $\\$1000$.",
+          "prompt": "Using the results of part (a), estimate the value of the car four years ago.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate the original value to $(1 - 0.1)^{-4}$",
+              "explanation": "Let $V_0$ be the value of the car four years ago. Depreciating by $10\\%$ per year for $4$ years gives $V_0(1 - 0.1)^4 = 1000$, so $V_0 = 1000(1 - 0.1)^{-4}$. This matches the expansion in part (a) with $x = 0.1$.",
+              "math": "V_0 = 1000(1 - 0.1)^{-4} \\approx 1000\\left(1 + 4(0.1) + 10(0.1)^2 + 20(0.1)^3\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the estimate",
+              "explanation": "Compute each term carefully: $4(0.1) = 0.4$, $10(0.1)^2 = 0.1$, and $20(0.1)^3 = 0.02$. Multiply the sum by $1000$.",
+              "math": "V_0 \\approx 1000(1 + 0.4 + 0.1 + 0.02) = 1000(1.52) = \\$1520",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute $0.1$ into the expansion **(M1)**",
+            "$1.52$ leading to $1520$ (dollars) **A1**"
+          ],
+          "examinerNotes": "Notice how accurate the four-term Maclaurin approximation is: the exact value $1000(0.9)^{-4}$ is approximately $\\$1524.16$, so $\\$1520$ is within $0.3\\%$ — all without a calculator."
+        }
+      ]
+    },
+    {
+      "id": "math-t1-1.4-q4",
+      "label": "Quarterly Compound Interest & Depreciating Boat",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 13,
+      "source": "May 2026, Paper 2, TZA, Q10",
+      "subtopics": [
+        "compound interest",
+        "compounding quarterly",
+        "depreciation",
+        "exponential equations",
+        "comparison of growth and decay"
+      ],
+      "context": "At the start of 2026, Lavinia receives a gift of $\\$15\\,000$. She wants to buy a boat which costs $\\$28\\,000$ so she decides to invest her money.\n\nOn 1 January 2026 Lavinia invests her money in a bank account which pays interest at a nominal annual rate of $4.8\\%$, compounded **quarterly**. The interest is paid into her account on the last day of each quarter. She makes no further deposits to, or withdrawals from, the account.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the amount of money Lavinia will have in her bank account on 1 January 2031. Give your answer correct to the nearest dollar.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the compound interest parameters",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.4), $FV = PV\\left(1 + \\frac{r}{100k}\\right)^{kn}$. From 1 January 2026 to 1 January 2031 is $n = 5$ complete years, with $PV = 15\\,000$, $r = 4.8$, and quarterly compounding $k = 4$.",
+              "math": "\\frac{r}{100k} = \\frac{4.8}{400} = 0.012, \\qquad kn = 4 \\times 5 = 20\\text{ quarters}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into the compound interest formula",
+              "explanation": "Evaluate the future value after $20$ quarterly interest payments.",
+              "math": "FV = 15\\,000\\left(1 + \\frac{4.8}{400}\\right)^{20} = 15\\,000(1.012)^{20} = 19\\,041.5154\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to the nearest dollar",
+              "explanation": "Since $0.5154\\ldots \\ge 0.5$, round up to the nearest whole dollar.",
+              "math": "\\$19\\,042",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct substitution into compound interest formula: $15\\,000\\left(1 + \\frac{4.8}{400}\\right)^{4\\times 5}$ (or TVM Solver: $N = 20$, $I\\% = 4.8$, $PV = -15\\,000$, $P/Y = 1$, $C/Y = 4$ or $P/Y = 4$, $C/Y = 4$) **(M1)**",
+            "Unrounded value $19\\,041.5154\\ldots$ **(A1)**",
+            "$\\$19\\,042$ **A1**"
+          ],
+          "examinerNotes": "Unofficial solution (no official markscheme is available for May 2026 papers). Make sure the final payment date aligns: 1 January 2031 is exactly $5$ years ($20$ quarters) after 1 January 2026, so the 20th interest payment (paid on 31 December 2030) has just been added."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that Lavinia will first have more than $\\$28\\,000$ in her bank account during the year 2039.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inequality in terms of quarters $m$",
+              "explanation": "Let $m$ be the number of quarters after 1 January 2026. The bank balance exceeds $\\$28\\,000$ when $15\\,000(1.012)^m > 28\\,000$.",
+              "math": "15\\,000(1.012)^m > 28\\,000 \\implies (1.012)^m > \\frac{28}{15}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $m$ (and convert to years)",
+              "explanation": "Take natural logarithms of both sides (or use a GDC TVM Solver).",
+              "math": "m > \\frac{\\ln(28/15)}{\\ln(1.012)} = 52.3243\\ldots\\text{ quarters} \\quad (\\approx 13.0811\\text{ years})",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Verify the discrete quarterly payments around $m = 52$ and $m = 53$",
+              "explanation": "Since interest is paid only on the last day of each quarter, the 52nd payment is on 31 December 2038 ($m = 52$) and the 53rd payment is on 31 March 2039 ($m = 53$). Confirm both crossover balances to show she first exceeds $\\$28\\,000$ on 31 March 2039 (during 2039).",
+              "math": "m = 52\\text{ (31 Dec 2038): } \\$27\\,891.89 < \\$28\\,000; \\qquad m = 53\\text{ (31 Mar 2039): } \\$28\\,226.59 > \\$28\\,000",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $15\\,000(1.012)^{4n} > 28\\,000$ or $15\\,000(1.012)^m > 28\\,000$ (accept equality) **(M1)**",
+            "Correct critical value $m = 52.3243\\ldots$ quarters (OR $n = 13.0811\\ldots$ years) **(A1)**",
+            "Clear justification using discrete quarterly payments: after $52$ quarters (31 Dec 2038) balance is $\\$27\\,891.89 < \\$28\\,000$, and after $53$ quarters (31 Mar 2039) balance is $\\$28\\,226.59 > \\$28\\,000$, hence during 2039 **R1 AG**"
+          ],
+          "examinerNotes": "Unofficial solution (May 2026 has no official markscheme). Notice why counting the payment dates explicitly is important: $2026 + 13 = 2039$, so 1 January 2039 is right after quarter $52$, and the 53rd interest payment arrives on 31 March 2039."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The cost of the boat at the start of 2026 was $\\$28\\,000$, and it depreciates at a constant annual rate of $r\\%$. After one year the cost of the boat is $\\$26\\,222$.",
+          "prompt": "Find the value of $r$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the annual depreciation equation",
+              "explanation": "After $1$ year at a constant annual depreciation rate of $r\\%$, the boat's value is $28\\,000\\left(1 - \\frac{r}{100}\\right) = 26\\,222$.",
+              "math": "1 - \\frac{r}{100} = \\frac{26\\,222}{28\\,000} = 0.9365",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $r$",
+              "explanation": "Rearrange for $\\frac{r}{100}$ and multiply by $100$.",
+              "math": "\\frac{r}{100} = 1 - 0.9365 = 0.0635 \\implies r = 6.35",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Setting up $28\\,000\\left(1 - \\frac{r}{100}\\right) = 26\\,222$ OR $\\frac{28\\,000 - 26\\,222}{28\\,000}\\times 100$ **(M1)**",
+            "$r = 6.35$ (exact) **A1**"
+          ],
+          "examinerNotes": "Unofficial solution (May 2026 has no official markscheme). Note that $r$ is exact ($6.35$, representing $6.35\\%$ per year), so no rounding is needed."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "Due to this depreciation, Lavinia will be able to buy the boat before 2039. She will buy the boat as soon as she has enough money in her bank account to pay for it.",
+          "prompt": "Determine the year during which Lavinia will buy the boat.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Model both the bank balance and the boat price after $t$ years",
+              "explanation": "After $t$ years from 1 January 2026, Lavinia's bank balance grows as $B(t) = 15\\,000(1.012)^{4t}$ and the depreciated boat cost is $C(t) = 28\\,000(0.9365)^t$.",
+              "math": "B(t) = 15\\,000(1.012)^{4t}, \\qquad C(t) = 28\\,000(0.9365)^t",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set up the inequality $B(t) \\ge C(t)$",
+              "explanation": "Lavinia can buy the boat once her bank balance is at least the cost of the boat. Isolate the exponential terms.",
+              "math": "15\\,000(1.012)^{4t} \\ge 28\\,000(0.9365)^t \\implies \\left(\\frac{1.012^4}{0.9365}\\right)^t \\ge \\frac{28}{15}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the crossover time $t$",
+              "explanation": "Take natural logarithms of both sides (or find the intersection of $y = B(t)$ and $y = C(t)$ on a GDC).",
+              "math": "t \\ge \\frac{\\ln(28/15)}{\\ln\\left(1.012^4 / 0.9365\\right)} = 5.50789\\ldots\\text{ years} \\quad (22.0316\\ldots\\text{ quarters})",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Check discrete quarterly payments around $t = 5.5$",
+              "explanation": "Since interest is credited on the last day of each quarter, compare $m = 22$ quarters (30 June 2031, $t = 5.50$) and $m = 23$ quarters (30 September 2031, $t = 5.75$).",
+              "math": "\\begin{aligned} m = 22\\text{ (30 Jun 2031): } & B = \\$19\\,501.25 < C = \\$19\\,518.70 \\\\ m = 23\\text{ (30 Sep 2031): } & B = \\$19\\,735.27 > C = \\$19\\,201.17 \\end{aligned}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "State the year",
+              "explanation": "Adding $t = 5.5079\\ldots$ years to 1 January 2026 gives mid-2031 (and the discrete check confirms she first has enough on 30 September 2031). Note that even comparing integer years gives 1 Jan 2031: $B = \\$19\\,041.52 < C = \\$20\\,169.58$ and 1 Jan 2032: $B = \\$19\\,972.09 > C = \\$18\\,888.82$. Either way, she buys the boat during 2031.",
+              "math": "2031",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Setting up bank balance $15\\,000(1.012)^{4t}$ and boat value $28\\,000(0.9365)^t$ **(M1)**",
+            "Forming the inequality/equation $15\\,000(1.012)^{4t} \\ge 28\\,000(0.9365)^t$ **(M1)**",
+            "Solving to obtain $t = 5.50789\\ldots$ years (OR $m = 22.0316\\ldots$ quarters) **(A1)**",
+            "Checking crossover values (either $m = 22$ vs $m = 23$ quarters OR $t = 5$ vs $t = 6$ years) **(A1)**",
+            "Concluding the year is **2031** **A1**"
+          ],
+          "examinerNotes": "Unofficial solution (May 2026 has no official markscheme). Both the continuous-time intersection ($2026 + 5.51 = 2031.51$) and the discrete quarterly-payment check ($m = 22$ on 30 Jun 2031 is just short by $\\$17.45$, while $m = 23$ on 30 Sep 2031 is comfortably ahead) give **2031**."
+        }
+      ]
+    }
+  ]
+}
