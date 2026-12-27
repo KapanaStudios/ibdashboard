@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 3.2",
+  "topicTitle": "Right-angled and non-right-angled trigonometry",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — SL 3.2",
+  "questions": [
+    {
+      "id": "math-t3-3.2-q1",
+      "label": "Intersecting Planes & Reflected Light Ray",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ1, Q11",
+      "subtopics": [
+        "angle between planes",
+        "vector product",
+        "compound angle identity",
+        "sine rule",
+        "rationalising surds",
+        "no calculator"
+      ],
+      "context": "The plane $\\Pi_1$ has equation $x + 2y + z = 0$ and the plane $\\Pi_2$ has equation $x - y - 2z = 0$. The acute angle between the planes $\\Pi_1$ and $\\Pi_2$ is $\\theta$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\theta = 60^\\circ$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Read off the normal vectors of $\\Pi_1$ and $\\Pi_2$",
+              "explanation": "For a plane written in Cartesian form $ax + by + cz = d$, the normal vector is $\\mathbf{n} = \\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}$.",
+              "math": "\\mathbf{n}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}, \\qquad \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the scalar product formula for the angle between two vectors",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\cos\\alpha = \\frac{\\mathbf{v} \\cdot \\mathbf{w}}{|\\mathbf{v}||\\mathbf{w}|}$.",
+              "math": "\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\left|\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}\\right|\\left|\\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}\\right|\\cos\\alpha",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the scalar product and magnitudes",
+              "explanation": "Compute the dot product and the norm of each normal vector carefully.",
+              "math": "1(1) + 2(-1) + 1(-2) = -3, \\qquad |\\mathbf{n}_1| = \\sqrt{1^2+2^2+1^2} = \\sqrt{6}, \\qquad |\\mathbf{n}_2| = \\sqrt{1^2+(-1)^2+(-2)^2} = \\sqrt{6}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Solve for $\\alpha$ and take the acute angle",
+              "explanation": "Since $\\cos\\alpha = -\\frac{1}{2}$, the angle between the chosen normal directions is obtuse; the acute angle between the planes is its supplement.",
+              "math": "\\cos\\alpha = \\frac{-3}{\\sqrt{6}\\sqrt{6}} = -\\frac{1}{2} \\implies \\alpha = 120^\\circ \\implies \\theta = 180^\\circ - 120^\\circ = 60^\\circ",
+              "markTag": "A1A1AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Normal vectors $\\mathbf{n}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}$ and $\\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}$.",
+            "M1 Attempt to use the scalar product for the angle between two vectors.",
+            "A1A1 $-3 = \\sqrt{6}\\sqrt{6}\\cos\\theta$ (A1 for correct scalar product, A1 for correct magnitudes and $\\cos\\theta$).",
+            "A1 $\\cos\\theta = -\\frac{1}{2}$.",
+            "A1 $\\theta = 120^\\circ$ OR $\\cos(180^\\circ - \\theta) = \\frac{1}{2}$.",
+            "AG Acute angle is $60^\\circ$."
+          ],
+          "examinerNotes": "Because $\\theta$ is defined as the acute angle, obtaining $\\cos\\alpha = -\\frac{1}{2}$ requires explicitly stating $\\alpha = 120^\\circ$ and subtracting from $180^\\circ$ (or using $\\cos\\theta = \\frac{|\\mathbf{n}_1 \\cdot \\mathbf{n}_2|}{|\\mathbf{n}_1||\\mathbf{n}_2|}$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "A third plane $\\Pi_3$ is perpendicular to both $\\Pi_1$ and $\\Pi_2$. The unique point of intersection of all three planes is the point $\\mathrm{R}(5, -5, 5)$.",
+          "prompt": "Find the Cartesian equation of $\\Pi_3$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the vector product to find a normal to $\\Pi_3$",
+              "explanation": "Since $\\Pi_3$ is perpendicular to both $\\Pi_1$ and $\\Pi_2$, its normal vector $\\mathbf{n}_3$ is perpendicular to both $\\mathbf{n}_1$ and $\\mathbf{n}_2$. From the Formula Booklet, use $\\mathbf{v} \\times \\mathbf{w}$.",
+              "math": "\\mathbf{n}_3 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} (2)(-2) - (1)(-1) \\\\ (1)(1) - (1)(-2) \\\\ (1)(-1) - (2)(1) \\end{pmatrix} = \\begin{pmatrix} -3 \\\\ 3 \\\\ -3 \\end{pmatrix}",
+              "markTag": "M1(A1)"
+            },
+            {
+              "label": "Write the Cartesian form of $\\Pi_3$",
+              "explanation": "Factor out $3$ if desired: $\\mathbf{n}_3 = 3\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$, so any equation of the form $-3x + 3y - 3z = d$ or $-x + y - z = d$ is valid.",
+              "math": "-x + y - z = d \\qquad (\\text{or } -3x + 3y - 3z = d')",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute the point $\\mathrm{R}(5, -5, 5)$",
+              "explanation": "Since $\\mathrm{R}$ lies on $\\Pi_3$, its coordinates satisfy the equation.",
+              "math": "-(5) + (-5) - (5) = -15 \\implies -x + y - z = -15 \\quad (\\text{or } x - y + z = 15)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempt to find vector product of their normal vectors.",
+            "(A1) $\\begin{pmatrix} -3 \\\\ 3 \\\\ -3 \\end{pmatrix}$ or $3\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$.",
+            "(M1) Attempt to substitute $x = 5, y = -5, z = 5$ into their equation $-3x + 3y - 3z = d$ (or $-x + y - z = d$).",
+            "A1 $-3x + 3y - 3z = -45$ (or $-x + y - z = -15$, or $x - y + z = 15$)."
+          ],
+          "examinerNotes": "Any non-zero scalar multiple of the Cartesian equation is accepted, e.g. $x - y + z = 15$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Using an appropriate compound angle identity, show that $\\sin 75^\\circ = \\frac{\\sqrt{2} + \\sqrt{6}}{4}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Decompose $75^\\circ$ into standard angles",
+              "explanation": "Use $75^\\circ = 30^\\circ + 45^\\circ$ and apply the compound angle identity $\\sin(A + B) = \\sin A \\cos B + \\cos A \\sin B$ from the Formula Booklet.",
+              "math": "\\sin(30^\\circ + 45^\\circ) = \\sin 30^\\circ \\cos 45^\\circ + \\cos 30^\\circ \\sin 45^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute exact trigonometric values",
+              "explanation": "Substitute $\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, and $\\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$.",
+              "math": "= \\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right) + \\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Multiply each pair of fractions and add the numerators.",
+              "math": "= \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4} = \\frac{\\sqrt{2} + \\sqrt{6}}{4}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use the identity for $\\sin(30^\\circ + 45^\\circ)$.",
+            "A1A1 $\\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right) + \\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)$ (A1 for each term; award A1A0 if denominators are not rationalised, e.g. $\\frac{1}{2\\sqrt{2}} + \\frac{\\sqrt{3}}{2\\sqrt{2}}$).",
+            "AG $\\frac{\\sqrt{2} + \\sqrt{6}}{4}$."
+          ],
+          "examinerNotes": "Always write exact values with rationalised denominators ($\\frac{\\sqrt{2}}{2}$ rather than $\\frac{1}{\\sqrt{2}}$) on Paper 1 'Show that' questions."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "context": "Each of the planes $\\Pi_1$ and $\\Pi_2$ contains a mirror. A ray of light is directed towards the mirror in $\\Pi_1$. The ray of light forms an angle of $45^\\circ$ with $\\Pi_1$ and meets it at the point $\\mathrm{P}$. The ray of light is then reflected towards the mirror in $\\Pi_2$, and meets $\\Pi_2$ at the point $\\mathrm{Q}$. The points $\\mathrm{P}$ and $\\mathrm{Q}$ are contained in $\\Pi_3$. It is given that $\\mathrm{PR} = 5\\text{ cm}$. This information is shown on the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-3-2-trigonometry/q1-mirrors.svg",
+              "alt": "Diagram of two mirror planes Pi_1 and Pi_2 intersecting at angle 60 degrees along a line through R, with a light ray striking Pi_1 at P at 45 degrees and reflecting at 45 degrees to meet Pi_2 at Q, where PR = 5 cm.",
+              "caption": "Mirror planes $\\Pi_1$, $\\Pi_2$ and reflected light ray (May 2025 P1 TZ1 Q11)."
+            }
+          ],
+          "prompt": "Find $\\mathrm{QR}$, giving your answer in the form $p(\\sqrt{q} - 1)\\text{ cm}$ where $p, q \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Determine the third angle in triangle $\\mathrm{PQR}$",
+              "explanation": "The angles in $\\triangle \\mathrm{PQR}$ sum to $180^\\circ$. We have $\\mathrm{P}\\hat{\\mathrm{R}}\\mathrm{Q} = 60^\\circ$ (from part (a)) and $\\mathrm{R}\\hat{\\mathrm{P}}\\mathrm{Q} = 45^\\circ$ (law of reflection).",
+              "math": "\\mathrm{P}\\hat{\\mathrm{Q}}\\mathrm{R} = 180^\\circ - 60^\\circ - 45^\\circ = 75^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the sine rule to $\\triangle \\mathrm{PQR}$",
+              "explanation": "From the Formula Booklet, $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$. Let $x = \\mathrm{QR}$.",
+              "math": "\\frac{5}{\\sin 75^\\circ} = \\frac{x}{\\sin 45^\\circ} \\implies x = \\frac{5\\sin 45^\\circ}{\\sin 75^\\circ}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute exact values of $\\sin 45^\\circ$ and $\\sin 75^\\circ$",
+              "explanation": "Use $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$ and $\\sin 75^\\circ = \\frac{\\sqrt{2} + \\sqrt{6}}{4}$ from part (c)(i).",
+              "math": "x = \\frac{5 \\cdot \\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{2}+\\sqrt{6}}{4}} = \\frac{10\\sqrt{2}}{\\sqrt{2}(1 + \\sqrt{3})} = \\frac{10}{1 + \\sqrt{3}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rationalise the denominator",
+              "explanation": "Multiply numerator and denominator by the conjugate $1 - \\sqrt{3}$ (or $\\sqrt{3} - 1$).",
+              "math": "x = \\frac{10(\\sqrt{3} - 1)}{(\\sqrt{3} + 1)(\\sqrt{3} - 1)} = \\frac{10(\\sqrt{3} - 1)}{3 - 1} = 5(\\sqrt{3} - 1)\\text{ cm}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use the sine rule with angles $75^\\circ$ and $45^\\circ$: $\\frac{5}{\\sin 75^\\circ} = \\frac{x}{\\sin 45^\\circ}$.",
+            "A1 $x = \\frac{20}{\\sqrt{2}(\\sqrt{2}+\\sqrt{6})} = \\frac{20}{2(1+\\sqrt{3})}$ or equivalent.",
+            "(M1) Attempt to rationalise a denominator of the form $\\sqrt{a}+\\sqrt{b}$ by multiplying numerator and denominator by $\\pm(\\sqrt{a}-\\sqrt{b})$.",
+            "A1 $x = 5(\\sqrt{3} - 1)\\text{ (cm)}$ ($p = 5$, $q = 3$)."
+          ],
+          "examinerNotes": "Note that the question's mark bracket [7] covers both (c)(i) [3 marks] and (c)(ii) [4 marks]. Cancelling the common factor $\\sqrt{2}$ before rationalising makes the algebra much cleaner."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q2",
+      "label": "Double-Angle Triangle & Area",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ2, Q3",
+      "subtopics": [
+        "sine rule",
+        "double angle identity",
+        "Pythagorean identity",
+        "area of a triangle",
+        "no calculator"
+      ],
+      "context": "The following diagram shows a non-right angled triangle $\\mathrm{ABC}$, where $\\mathrm{AB} = 5$, $\\mathrm{BC} = 6\\sqrt{2}$, $\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B} = \\theta$ and $\\mathrm{B}\\hat{\\mathrm{A}}\\mathrm{C} = 2\\theta$, with $0 < \\theta < \\frac{\\pi}{2}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-2-trigonometry/q2-triangle-abc.svg",
+          "alt": "Non-right angled triangle ABC with AB = 5, BC = 6 root 2, angle BAC = 2 theta, and angle ACB = theta.",
+          "caption": "Triangle $\\mathrm{ABC}$ (diagram not to scale; May 2025 P1 TZ2 Q3)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Using the sine rule, show that $\\cos\\theta = \\frac{3\\sqrt{2}}{5}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute into the sine rule",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\frac{\\sin A}{a} = \\frac{\\sin C}{c}$.",
+              "math": "\\frac{\\sin\\theta}{5} = \\frac{\\sin 2\\theta}{6\\sqrt{2}}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the double-angle identity for $\\sin 2\\theta$",
+              "explanation": "From the Formula Booklet, $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.",
+              "math": "\\frac{\\sin\\theta}{5} = \\frac{2\\sin\\theta\\cos\\theta}{6\\sqrt{2}}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Divide by $\\sin\\theta$ and solve for $\\cos\\theta$",
+              "explanation": "Since $0 < \\theta < \\frac{\\pi}{2}$, $\\sin\\theta \\neq 0$, so we may divide both sides by $\\sin\\theta$.",
+              "math": "\\frac{1}{5} = \\frac{2\\cos\\theta}{6\\sqrt{2}} \\implies \\cos\\theta = \\frac{6\\sqrt{2}}{10} = \\frac{3\\sqrt{2}}{5}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Correct substitution in sine rule: $\\frac{\\sin\\theta}{5} = \\frac{\\sin 2\\theta}{6\\sqrt{2}}$ or equivalent.",
+            "(M1) Attempt to use double-angle rule for $\\sin 2\\theta$.",
+            "A1 $6\\sqrt{2}\\sin\\theta = 10\\sin\\theta\\cos\\theta$ or $\\frac{1}{5} = \\frac{2\\cos\\theta}{6\\sqrt{2}}$ or equivalent.",
+            "AG $\\cos\\theta = \\frac{3\\sqrt{2}}{5}$."
+          ],
+          "examinerNotes": "Always check that $\\sin\\theta \\neq 0$ (justified by $0 < \\theta < \\frac{\\pi}{2}$) before dividing through by $\\sin\\theta$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find $\\sin\\theta$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the Pythagorean identity",
+              "explanation": "From the Formula Booklet, $\\cos^2\\theta + \\sin^2\\theta = 1$.",
+              "math": "\\sin^2\\theta + \\left(\\frac{3\\sqrt{2}}{5}\\right)^2 = 1 \\implies \\sin^2\\theta = 1 - \\frac{18}{25} = \\frac{7}{25}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Select the positive square root",
+              "explanation": "Because $0 < \\theta < \\frac{\\pi}{2}$, $\\theta$ is in the first quadrant where $\\sin\\theta > 0$.",
+              "math": "\\sin\\theta = \\frac{\\sqrt{7}}{5}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Valid attempt to find $\\sin\\theta$: $\\sin^2\\theta + \\left(\\frac{3\\sqrt{2}}{5}\\right)^2 = 1$ or a right triangle with adjacent $3\\sqrt{2}$ and hypotenuse $5$.",
+            "A1 $\\sin\\theta = \\frac{\\sqrt{7}}{5}$."
+          ],
+          "examinerNotes": "The domain $0 < \\theta < \\frac{\\pi}{2}$ ensures $\\sin\\theta > 0$ (do not leave $\\pm$ in the final answer)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "Point $\\mathrm{D}$ is located on $[\\mathrm{AC}]$ such that the area of triangle $\\mathrm{BCD}$ is $2\\sqrt{14}$.",
+          "prompt": "Find $\\mathrm{DC}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the triangle area formula for $\\triangle \\mathrm{BCD}$",
+              "explanation": "From the Formula Booklet, $A = \\frac{1}{2}ab\\sin C$. Since $\\mathrm{D}$ lies on $[\\mathrm{AC}]$, the included angle $\\mathrm{B}\\hat{\\mathrm{C}}\\mathrm{D} = \\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B} = \\theta$.",
+              "math": "\\frac{1}{2} \\times \\mathrm{BC} \\times \\mathrm{DC} \\times \\sin\\theta = 2\\sqrt{14} \\implies \\frac{1}{2} \\times 6\\sqrt{2} \\times \\mathrm{DC} \\times \\frac{\\sqrt{7}}{5} = 2\\sqrt{14}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify and solve for $\\mathrm{DC}$",
+              "explanation": "Notice that $\\sqrt{2} \\cdot \\sqrt{7} = \\sqrt{14}$, which cancels cleanly from both sides.",
+              "math": "\\frac{3\\sqrt{14}}{5}\\,\\mathrm{DC} = 2\\sqrt{14} \\implies \\mathrm{DC} = \\frac{10}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{1}{2} \\times 6\\sqrt{2} \\times \\mathrm{DC} \\times \\frac{\\sqrt{7}}{5} = 2\\sqrt{14}$.",
+            "A1 $\\mathrm{DC} = \\frac{10}{3}$."
+          ],
+          "examinerNotes": "Exact fraction $\\frac{10}{3}$ (or $3\\frac{1}{3}$) is required on Paper 1."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q3",
+      "label": "Playing Card Pyramid Stack",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 16,
+      "source": "May 2025, Paper 2, TZ1, Q10",
+      "subtopics": [
+        "arithmetic series",
+        "quadratic inequality",
+        "number theory",
+        "right-angled trigonometry",
+        "equilateral triangle height",
+        "calculator"
+      ],
+      "context": "Rectangular playing cards are stacked in the shape of a pyramid with $n$ rows, where $n \\ge 1$. Some cards are placed horizontally and some cards are stacked at an angle of $60^\\circ$ to the horizontal. The following diagrams represent pyramid stacks for $n = 1$, $n = 2$ and $n = 3$. Let $t_n$ represent the number of cards used to create a pyramid stack with $n$ rows.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-2-trigonometry/q3-card-pyramids.svg",
+          "alt": "Three isometric diagrams showing playing card pyramids with n = 1, n = 2, and n = 3 rows.",
+          "caption": "Playing card pyramids for $n = 1, 2, 3$ (May 2025 P2 TZ1 Q10)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down $t_3$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Count all cards in the $n = 3$ pyramid",
+              "explanation": "Count row by row from top to bottom: row 1 has $2$ slanted cards; row 2 has $1$ horizontal + $4$ slanted = $5$ cards; row 3 has $2$ horizontal + $6$ slanted = $8$ cards.",
+              "math": "t_3 = 2 + 5 + 8 = 15",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $15$."
+          ],
+          "examinerNotes": "Splitting into slanted ($2 + 4 + 6 = 12$) and horizontal ($1 + 2 = 3$) cards is a quick check: $12 + 3 = 15$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $t_4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Add the 4th row to the $n = 3$ stack",
+              "explanation": "The 4th row from the top consists of $3$ horizontal base cards supporting $4$ pairs of slanted cards ($8$ cards), giving $3 + 8 = 11$ extra cards.",
+              "math": "t_4 = t_3 + 11 = 15 + 11",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $t_4$",
+              "explanation": "Sum the cards in all four rows.",
+              "math": "t_4 = 2 + 5 + 8 + 11 = 26",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to add $11$ cards onto a stack with $3$ rows OR attempt to consider all $4$ rows (valid diagram with $4$ rows OR $t_4 = 15 + 11$ OR $t_4 = 2 + 5 + 8 + 11$).",
+            "A1 $26$."
+          ],
+          "examinerNotes": "Do not forget the horizontal cards between row 3 and row 4."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $t_n = \\frac{n(3n+1)}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recognise the row counts as an arithmetic sequence",
+              "explanation": "The number of cards added for each successive row is $2, 5, 8, 11, \\dots$, which is an arithmetic sequence with first term $u_1 = 2$ and common difference $d = 3$.",
+              "math": "t_n = 2 + 5 + 8 + 11 + \\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the arithmetic series sum formula",
+              "explanation": "From the IB Math AA HL Formula Booklet, $S_n = \\frac{n}{2}\\bigl(2u_1 + (n-1)d\\bigr)$.",
+              "math": "t_n = \\frac{n}{2}\\bigl(2(2) + 3(n-1)\\bigr)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify inside the bracket",
+              "explanation": "Expand $4 + 3n - 3 = 3n + 1$.",
+              "math": "t_n = \\frac{n(3n+1)}{2}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognition that $t_n$ is a sum of an arithmetic sequence: $t_n = 2 + 5 + 8 + 11 + \\dots$",
+            "M1 Attempt to use formula for the sum of $n$ terms of an arithmetic sequence.",
+            "A1 $t_n = \\frac{n}{2}(2(2) + 3(n-1))$.",
+            "AG $t_n = \\frac{n(3n+1)}{2}$. (Alternative methods splitting slanted/horizontal cards or removing bottom horizontal row of complete triangles also receive full marks.)"
+          ],
+          "examinerNotes": "Always show the unsimplified substitution into $S_n$ before writing the final 'Show that' expression."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "There are $52$ cards in a full pack of playing cards. A complete pyramid stack is created using playing cards taken from $14$ full packs.",
+          "prompt": "Find the maximum number of rows in this stack.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inequality for the total cards available",
+              "explanation": "$14$ full packs contain $14 \\times 52 = 728$ cards.",
+              "math": "\\frac{n(3n+1)}{2} \\le 14(52) = 728",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve the boundary equation using GDC",
+              "explanation": "Solve $3n^2 + n - 1456 = 0$ (or inspect a table of $t_n$).",
+              "math": "n = \\frac{-1 + \\sqrt{1 + 4(3)(1456)}}{6} = 21.8642\\dots \\quad (t_{21} = 672,\\; t_{22} = 737)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round down to the largest complete stack",
+              "explanation": "Since $n$ must be a positive integer and $t_{22} = 737 > 728$, at most $21$ complete rows can be built.",
+              "math": "\\text{maximum number of rows} = 21",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to solve $\\frac{n(3n+1)}{2} \\le 14(52) (= 728)$ (accept an equation).",
+            "(A1) $21.8642\\dots$ OR $n = 21, t_n = 672$ and $n = 22, t_n = 737$.",
+            "A1 Max number of rows is $21$."
+          ],
+          "examinerNotes": "Never round $21.86$ up to $22$ for a maximum-capacity constraint; check $t_{22} = 737$ exceeds $728$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "A complete pyramid stack is created using playing cards taken from full packs with no cards left over.",
+          "prompt": "Find the minimum number of rows in this stack.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Require $t_n$ to be a multiple of $52$",
+              "explanation": "With no cards left over, $t_n = 52k$ for some positive integer $k$, so $\\frac{n(3n+1)}{2}$ must be divisible by $52 = 4 \\times 13$.",
+              "math": "\\frac{n(3n+1)}{2} = 52k \\implies n(3n+1) = 104k",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the smallest positive integer $n$",
+              "explanation": "List values of $t_n$: $2, 7, 15, 26, 40, 57, 77, 100, 126, 155, 187, 222, 260, \\dots$. The first multiple of $52$ is $t_{13} = 260 = 5 \\times 52$.",
+              "math": "n = 13 \\quad (t_{13} = 260 = 5 \\times 52)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to solve by listing at least six values of $t_n$ ($2, 7, 15, 26, 40, 57, \\dots$) OR recognizing that $\\frac{\\frac{1}{2}n(3n+1)}{52}$ must be an integer.",
+            "A1 Min number of rows is $13$."
+          ],
+          "examinerNotes": "Award (M1)A0 for answering $5$ packs instead of $13$ rows. Read the prompt carefully: it asks for the number of rows."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The long edge of each playing card measures $88\\text{ mm}$ as illustrated in the following diagram. The thickness of the cards may be ignored.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-3-2-trigonometry/q3-card-height.svg",
+              "alt": "A single pair of playing cards leaning together with the long edge labelled 88 mm.",
+              "caption": "Long edge of one card measures $88\\text{ mm}$ (May 2025 P2 TZ1 Q10)."
+            }
+          ],
+          "prompt": "Find the minimum number of cards needed to create a complete pyramid stack with a vertical height of more than $2$ metres.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the vertical height of one row",
+              "explanation": "Each leaning card has length $88\\text{ mm}$ and makes an angle of $60^\\circ$ with the horizontal (forming equilateral triangles of side $88\\text{ mm}$). Use right-angled trigonometry (or Pythagoras).",
+              "math": "h_{\\text{row}} = 88\\sin 60^\\circ = 88 \\cdot \\frac{\\sqrt{3}}{2} = 44\\sqrt{3} \\approx 76.2102\\dots\\text{ mm}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve for the minimum number of rows $n$",
+              "explanation": "Convert $2\\text{ m} = 2000\\text{ mm}$ and require total height $n \\cdot h_{\\text{row}} > 2000$.",
+              "math": "44\\sqrt{3}\\,n > 2000 \\implies n > \\frac{2000}{44\\sqrt{3}} = 26.2431\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round up to the next integer number of rows",
+              "explanation": "Since $26$ rows is less than $2\\text{ m}$, we need at least $27$ rows.",
+              "math": "n = 27",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the number of cards $t_{27}$",
+              "explanation": "Substitute $n = 27$ into $t_n = \\frac{n(3n+1)}{2}$ from part (c).",
+              "math": "t_{27} = \\frac{27(3 \\times 27 + 1)}{2} = \\frac{27 \\times 82}{2} = 1107",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to use Pythagoras' theorem or trigonometry to find height of equilateral triangle with side $88\\text{ mm}$.",
+            "(A1) Height $= 44\\sqrt{3} \\;(= 76.2102\\dots\\text{ mm})$.",
+            "(M1) Attempt to solve $44\\sqrt{3}\\,n > 2000$ (or equivalent using side length $88n > 2309.40\\dots$).",
+            "(A1) $n > 26.2431\\dots \\implies$ min number of rows is $27$.",
+            "A1 $t_{27} = 1107$."
+          ],
+          "examinerNotes": "Watch the unit conversion ($2\\text{ m} = 2000\\text{ mm}$) and remember that the question asks for the minimum number of cards ($t_{27} = 1107$), not just the number of rows ($27$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q4",
+      "label": "Circle Segment & Triangle Ratio",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ2, Q6",
+      "subtopics": [
+        "area of a sector",
+        "area of a segment",
+        "area of a triangle",
+        "radians",
+        "GDC equation solving",
+        "calculator"
+      ],
+      "context": "The following diagram shows a circle with centre $\\mathrm{O}$ and radius $r\\text{ cm}$. Points $\\mathrm{A}$ and $\\mathrm{B}$ lie on the circle and $\\mathrm{A}\\hat{\\mathrm{O}}\\mathrm{B} = \\theta$ radians. Sector $\\mathrm{OAB}$ is divided into two regions, a shaded segment $\\mathrm{P}$ and a triangle $\\mathrm{Q}$. The area of the shaded segment $\\mathrm{P}$ is $12.8\\text{ cm}^2$. The areas of $\\mathrm{P}$ and $\\mathrm{Q}$ are in the ratio $3 : 5$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-2-trigonometry/q4-sector-segment.svg",
+          "alt": "Circle with centre O and radius r. Points A and B lie on the left side of the circle with central angle theta. Chord AB divides sector OAB into shaded segment P and triangle Q.",
+          "caption": "Sector $\\mathrm{OAB}$ divided into segment $\\mathrm{P}$ and triangle $\\mathrm{Q}$ (May 2025 P2 TZ2 Q6)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $r$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Express the area ratio using radian area formulas",
+              "explanation": "From the IB Math AA HL Formula Booklet, sector area is $\\frac{1}{2}r^2\\theta$ and triangle area is $\\frac{1}{2}r^2\\sin\\theta$. Therefore segment area is $\\frac{1}{2}r^2(\\theta - \\sin\\theta)$.",
+              "math": "\\frac{\\text{area}_{\\text{segment}}}{\\text{area}_{\\text{tri}}} = \\frac{3}{5} \\implies \\frac{\\frac{1}{2}r^2(\\theta - \\sin\\theta)}{\\frac{1}{2}r^2\\sin\\theta} = \\frac{3}{5}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Eliminate $r$ to obtain an equation in $\\theta$ alone",
+              "explanation": "Cancel the common factor $\\frac{1}{2}r^2$ from numerator and denominator.",
+              "math": "\\frac{\\theta - \\sin\\theta}{\\sin\\theta} = \\frac{3}{5} \\implies 5\\theta - 5\\sin\\theta = 3\\sin\\theta \\implies \\theta = \\frac{8}{5}\\sin\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $\\theta$ using GDC (radian mode)",
+              "explanation": "Graph $y = \\theta - 1.6\\sin\\theta$ for $0 < \\theta < \\pi$ and find the non-zero root.",
+              "math": "\\theta = 1.599347\\dots\\text{ rad}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $\\theta$ into the segment area equation to find $r$",
+              "explanation": "Use $\\frac{1}{2}r^2(\\theta - \\sin\\theta) = 12.8$ with the unrounded value of $\\theta$.",
+              "math": "\\frac{1}{2}r^2(1.599347\\dots - \\sin 1.599347\\dots) = 12.8 \\implies r^2 = 42.6840\\dots \\implies r = 6.5333\\dots \\approx 6.53",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Recognising $\\frac{\\text{area}_{\\text{segment}}}{\\text{area}_{\\text{tri}}} = \\frac{3}{5}$ (or $\\text{area}_{\\text{segment}} = \\frac{3}{8}\\text{area}_{\\text{sector}}$).",
+            "(A1) $\\text{area}_{\\text{segment}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$ seen anywhere.",
+            "A1 Correct equation without $r$: $\\frac{\\theta - \\sin\\theta}{\\sin\\theta} = \\frac{3}{5}$ (or equivalent).",
+            "(A1) $\\theta = 1.59934\\dots$",
+            "(M1) Attempt to solve for $r$ using their $\\theta$: $\\frac{1}{2}r^2(1.59\\dots - \\sin 1.59\\dots) = 12.8$.",
+            "A1 $r = 6.53$ ($6.53330\\dots$)."
+          ],
+          "examinerNotes": "Ensure your GDC is in radian mode. Eliminating $r$ via the ratio gives a single-variable equation in $\\theta$ immediately (Method 2/3 in the markscheme)."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q5",
+      "label": "Cosine & Sine Rule in Obtuse Triangle",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ3, Q1",
+      "subtopics": [
+        "cosine rule",
+        "sine rule",
+        "non-right-angled triangle",
+        "calculator"
+      ],
+      "context": "The following diagram shows a triangle $\\mathrm{ABC}$, with $\\mathrm{AB} = 7$, $\\mathrm{AC} = 12$ and $\\mathrm{B}\\hat{\\mathrm{A}}\\mathrm{C} = 116^\\circ$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-2-trigonometry/q5-triangle-abc.svg",
+          "alt": "Triangle ABC with obtuse angle BAC = 116 degrees, AB = 7, and AC = 12.",
+          "caption": "Triangle $\\mathrm{ABC}$ (diagram not to scale; May 2025 P2 TZ3 Q1)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{BC}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute into the cosine rule",
+              "explanation": "From the IB Math AA HL Formula Booklet, $c^2 = a^2 + b^2 - 2ab\\cos C$.",
+              "math": "\\mathrm{BC}^2 = 12^2 + 7^2 - 2(12)(7)\\cos 116^\\circ",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate and take the square root",
+              "explanation": "Compute in degree mode and round to $3$ significant figures (keep the unrounded value for part (b)).",
+              "math": "\\mathrm{BC} = \\sqrt{266.646\\dots} = 16.3293\\dots \\approx 16.3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Substituting into cosine rule.",
+            "(A1) $\\mathrm{BC}^2 = 12^2 + 7^2 - 2 \\times 12 \\times 7 \\times \\cos(116^\\circ)$.",
+            "A1 $\\mathrm{BC} = 16.3$ ($16.3293\\dots$)."
+          ],
+          "examinerNotes": "Because $116^\\circ > 90^\\circ$, $\\cos 116^\\circ$ is negative, so $-2(12)(7)\\cos 116^\\circ$ is positive."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute into the sine rule (or cosine rule)",
+              "explanation": "From the Formula Booklet, $\\frac{\\sin C}{c} = \\frac{\\sin A}{a}$. Use the unrounded value $\\mathrm{BC} = 16.3293\\dots$.",
+              "math": "\\frac{\\sin(\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B})}{7} = \\frac{\\sin 116^\\circ}{16.3293\\dots}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve for the acute angle $\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B}$",
+              "explanation": "Since $\\mathrm{B}\\hat{\\mathrm{A}}\\mathrm{C} = 116^\\circ$ is already obtuse, $\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B}$ must be acute (no ambiguous case).",
+              "math": "\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B} = \\arcsin\\!\\left(\\frac{7\\sin 116^\\circ}{16.3293\\dots}\\right) = 22.6618\\dots^\\circ \\approx 22.7^\\circ",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Substituting into sine rule or cosine rule for angle $\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B}$ or angle $\\mathrm{A}\\hat{\\mathrm{B}}\\mathrm{C}$.",
+            "(A1) $\\frac{\\sin(\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B})}{7} = \\frac{\\sin 116^\\circ}{16.3293\\dots}$ (or cosine rule equivalent, or $180^\\circ - 116^\\circ - 41.3^\\circ$).",
+            "A1 $\\mathrm{A}\\hat{\\mathrm{C}}\\mathrm{B} = 22.7^\\circ$ ($22.6618\\dots^\\circ$; accept $22.8^\\circ$ if using previous $3$ s.f. AND the cosine rule)."
+          ],
+          "examinerNotes": "Store the full-precision value of $\\mathrm{BC}$ in your calculator memory to avoid rounding errors in part (b)."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q6",
+      "label": "Major Arc Length from Triangle Area",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 2, TZ3, Q4",
+      "subtopics": [
+        "area of a triangle",
+        "arc length",
+        "radians",
+        "major arc",
+        "calculator"
+      ],
+      "context": "The following diagram shows a circle with centre $\\mathrm{O}$. Points $\\mathrm{A}$, $\\mathrm{B}$ and $\\mathrm{C}$ lie on the circle. The area of triangle $\\mathrm{AOB}$ is $26\\text{ cm}^2$ and $\\mathrm{A}\\hat{\\mathrm{O}}\\mathrm{B} = 2.51$ radians.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-2-trigonometry/q6-circle-arc.svg",
+          "alt": "Circle with centre O, points A and B on the lower half forming triangle AOB with central angle 2.51 radians, and point C on the upper major arc.",
+          "caption": "Circle with centre $\\mathrm{O}$ and major arc $\\mathrm{ACB}$ (diagram not to scale; May 2025 P2 TZ3 Q4)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the length of arc $\\mathrm{ACB}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Use the triangle area formula to find the radius $r$",
+              "explanation": "From the IB Math AA HL Formula Booklet, $A = \\frac{1}{2}ab\\sin C$. Here $\\mathrm{OA} = \\mathrm{OB} = r$.",
+              "math": "\\frac{1}{2}r^2\\sin(2.51) = 26",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve for $r$ in radian mode",
+              "explanation": "Keep the full unrounded value of $r$ for the next step.",
+              "math": "r = \\sqrt{\\frac{52}{\\sin(2.51)}} = 9.38462\\dots\\text{ cm}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the reflex angle subtended by major arc $\\mathrm{ACB}$",
+              "explanation": "Since a full turn is $2\\pi$ radians, the reflex angle is $2\\pi - 2.51$.",
+              "math": "\\theta_{\\text{reflex}} = 2\\pi - 2.51 = 3.773185\\dots\\text{ rad}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Calculate the length of arc $\\mathrm{ACB}$",
+              "explanation": "From the Formula Booklet, $l = r\\theta$ (with $\\theta$ in radians).",
+              "math": "l = 9.38462\\dots \\times (2\\pi - 2.51) = 35.4099\\dots \\approx 35.4\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to use the area formula for triangle $\\mathrm{AOB}$ AND equate it to $26$.",
+            "(A1) $\\frac{1}{2}r^2\\sin(2.51) = 26$ or equivalent.",
+            "(A1) $r = 9.38462\\dots$",
+            "(M1) Use of arc length formula to find the major arc $\\mathrm{ACB}$: $9.38462\\dots \\times (2\\pi - 2.51)$.",
+            "A1 Arc length $= 35.4\\text{ (cm)}$ ($35.4099\\dots$)."
+          ],
+          "examinerNotes": "Watch out for the common trap of computing the minor arc $r(2.51)$ instead of the major arc $\\mathrm{ACB}$ with reflex angle $2\\pi - 2.51$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q7",
+      "label": "Regular Pentagon Inscribed in a Circle",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "November 2025, Paper 2, TZ1, Q1",
+      "subtopics": [
+        "arc length",
+        "area of a segment",
+        "area of a triangle",
+        "radians",
+        "regular polygons",
+        "calculator"
+      ],
+      "context": "The following diagram shows a regular pentagon inscribed in a circle with centre $\\mathrm{O}$ and radius $r\\text{ cm}$. The angle $\\mathrm{A}\\hat{\\mathrm{O}}\\mathrm{B}$ is $\\theta$, where $\\theta$ is measured in radians. The arc $\\mathrm{AB}$ is $12\\text{ cm}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-2-trigonometry/q7-pentagon-circle.svg",
+          "alt": "Regular pentagon inscribed in a circle with centre O and radius r. Angle AOB is theta, arc AB has length 12, and all five circular segments outside the pentagon are shaded.",
+          "caption": "Regular pentagon inscribed in a circle (diagram not to scale; Nov 2025 P2 TZ1 Q1)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\theta$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Divide a full turn by $5$",
+              "explanation": "A regular pentagon divides the circle into $5$ congruent central angles summing to $2\\pi$ radians.",
+              "math": "\\theta = \\frac{2\\pi}{5} = 1.25663\\dots \\approx 1.26\\text{ rad}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\theta = 1.26\\;\\left(= \\frac{2\\pi}{5}\\right)$."
+          ],
+          "examinerNotes": "Leave $\\theta = \\frac{2\\pi}{5}$ exact for subsequent substitutions."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $r$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the arc length formula",
+              "explanation": "From the IB Math AA HL Formula Booklet, $l = r\\theta$ for $\\theta$ in radians.",
+              "math": "\\frac{2\\pi}{5} \\times r = 12",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $r$",
+              "explanation": "Divide both sides by $\\frac{2\\pi}{5}$ and round to $3$ significant figures.",
+              "math": "r = \\frac{60}{2\\pi} = \\frac{30}{\\pi} = 9.54929\\dots \\approx 9.55\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{2\\pi}{5} \\times r = 12$ or equivalent.",
+            "A1 $r = 9.55\\text{ (cm)}\\;\\left(= \\frac{60}{2\\pi} = \\frac{30}{\\pi}\\right)$."
+          ],
+          "examinerNotes": "Part (a) carries [3 marks] in total: 1 mark for (i) and 2 marks for (ii)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the shaded region.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the area of one shaded segment",
+              "explanation": "From the Formula Booklet, sector area is $\\frac{1}{2}r^2\\theta$ and triangle area is $\\frac{1}{2}r^2\\sin\\theta$. Subtract them to get one segment.",
+              "math": "A_{\\text{segment}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta) = \\frac{1}{2}\\left(\\frac{30}{\\pi}\\right)^2\\left(\\frac{2\\pi}{5} - \\sin\\frac{2\\pi}{5}\\right) = 13.9328\\dots\\text{ cm}^2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Multiply by $5$ for all five congruent segments",
+              "explanation": "Equivalently, compute $\\pi r^2 - 5\\left(\\frac{1}{2}r^2\\sin\\theta\\right)$.",
+              "math": "A_{\\text{shaded}} = 5 \\times 13.9328\\dots = 69.6640\\dots \\approx 69.7\\text{ cm}^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to find area of at least one shaded segment: $\\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin\\theta$.",
+            "(A1) $\\frac{1}{2}(9.54929\\dots)^2(1.25663\\dots) - \\frac{1}{2}(9.54929\\dots)^2\\sin(1.25663\\dots)$ or equivalent.",
+            "A1 $69.7\\text{ (cm}^2\\text{)}$ ($69.6640\\dots$). (Method 2 subtracting 5 triangles from the circle area also receives full marks.)"
+          ],
+          "examinerNotes": "Using the exact values $r = \\frac{30}{\\pi}$ and $\\theta = \\frac{2\\pi}{5}$ avoids intermediate rounding error."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q8",
+      "label": "Related Rates in a Changing Triangle",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 2, TZ1, Q9",
+      "subtopics": [
+        "cosine rule",
+        "area of a triangle",
+        "related rates",
+        "chain rule",
+        "implicit differentiation",
+        "calculator"
+      ],
+      "context": "Consider triangle $\\mathrm{ABC}$ with $\\mathrm{AB} = 15\\text{ cm}$, $\\mathrm{BC} = 20\\text{ cm}$, $\\mathrm{AC} = x\\text{ cm}$ and $\\mathrm{A}\\hat{\\mathrm{B}}\\mathrm{C} = \\theta$ where $0 < \\theta < \\frac{\\pi}{2}$. Angle $\\theta$ is decreasing at the constant rate of $\\frac{\\pi}{60}$ radians per minute.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-2-trigonometry/q8-triangle-rate.svg",
+          "alt": "Triangle ABC with AB = 15, BC = 20, AC = x, and included angle ABC = theta.",
+          "caption": "Triangle $\\mathrm{ABC}$ (diagram not to scale; Nov 2025 P2 TZ1 Q9)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine how fast the length of $\\mathrm{AC}$ is changing when the area of the triangle is $140\\text{ cm}^2$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Relate $x$ and $\\theta$ using the cosine rule",
+              "explanation": "From the IB Math AA HL Formula Booklet, $x^2 = a^2 + b^2 - 2ab\\cos\\theta$.",
+              "math": "x^2 = 15^2 + 20^2 - 2(15)(20)\\cos\\theta = 625 - 600\\cos\\theta \\implies x = \\sqrt{625 - 600\\cos\\theta}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Differentiate with respect to $t$ using the chain rule",
+              "explanation": "Relate $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ and $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ via $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} \\cdot \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ (or implicitly differentiate $x^2 = 625 - 600\\cos\\theta$).",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = \\frac{1}{2}(625 - 600\\cos\\theta)^{-\\frac{1}{2}} \\cdot 600\\sin\\theta = \\frac{300\\sin\\theta}{\\sqrt{625 - 600\\cos\\theta}}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find $\\sin\\theta$ and $\\cos\\theta$ when the area is $140\\text{ cm}^2$",
+              "explanation": "From the Formula Booklet, $A = \\frac{1}{2}ab\\sin\\theta$. Since $0 < \\theta < \\frac{\\pi}{2}$, $\\cos\\theta > 0$.",
+              "math": "\\frac{1}{2}(15)(20)\\sin\\theta = 140 \\implies \\sin\\theta = \\frac{14}{15}, \\qquad \\cos\\theta = \\sqrt{1 - \\left(\\frac{14}{15}\\right)^2} = \\frac{\\sqrt{29}}{15} \\quad (\\theta = 1.20358\\dots\\text{ rad})",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute $\\theta$ and $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = -\\frac{\\pi}{60}$",
+              "explanation": "Because $\\theta$ is decreasing, $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ is negative.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{300\\left(\\frac{14}{15}\\right)}{\\sqrt{625 - 600\\left(\\frac{\\sqrt{29}}{15}\\right)}} \\times \\left(-\\frac{\\pi}{60}\\right) = (13.8351\\dots)\\left(-\\frac{\\pi}{60}\\right) = -0.724402\\dots \\approx -0.724\\text{ cm min}^{-1}",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempt to find a relationship between $x$ and $\\theta$ using cosine rule: $x^2 = 625 - 600\\cos\\theta$.",
+            "(M1) Attempt to relate the rates $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} \\times \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ (or implicit differentiation with respect to $t$).",
+            "(A1) $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = \\frac{1}{2}(625 - 600\\cos\\theta)^{-\\frac{1}{2}} \\times 600\\sin\\theta$ (or GDC value $13.835110\\dots$).",
+            "(M1) Attempt to find $\\cos\\theta$ or $\\sin\\theta$ or $\\theta$ when area is $140$.",
+            "(A1) $\\sin\\theta = \\frac{14}{15}$ or $\\cos\\theta = \\frac{\\sqrt{29}}{15}$ or $\\theta = 1.20358\\dots$ ($68.9605\\dots^\\circ$).",
+            "(A1) Correct substitution with $-\\frac{\\pi}{60}$.",
+            "A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = -0.724\\text{ (cm min}^{-1}\\text{)}$. (Note: losing the negative sign gives A0.)"
+          ],
+          "examinerNotes": "Include the negative sign because $\\theta$ is decreasing and therefore $x$ is decreasing at $0.724\\text{ cm min}^{-1}$. Answering $+0.724$ loses the final A1 mark."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.2-q9",
+      "label": "Cotangent Double-Angle Identity & Right-Angled Triangle",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2026, Paper 1, TZA, Q11",
+      "subtopics": [
+        "reciprocal trigonometric functions",
+        "double angle identity",
+        "trigonometric equations",
+        "differentiation of trig functions",
+        "Pythagoras theorem",
+        "no calculator"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Prove",
+          "prompt": "Prove the identity $\\cot 2\\theta \\equiv \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite $\\cot 2\\theta$ using double-angle identities",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\cot 2\\theta = \\frac{\\cos 2\\theta}{\\sin 2\\theta}$, $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta$, and $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.",
+              "math": "\\cot 2\\theta \\equiv \\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\sin\\theta\\cos\\theta}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Split into two separate fractions",
+              "explanation": "Divide each term in the numerator by $2\\sin\\theta\\cos\\theta$.",
+              "math": "\\equiv \\frac{1}{2}\\left(\\frac{\\cos^2\\theta}{\\sin\\theta\\cos\\theta} - \\frac{\\sin^2\\theta}{\\sin\\theta\\cos\\theta}\\right) = \\frac{1}{2}\\left(\\frac{\\cos\\theta}{\\sin\\theta} - \\frac{\\sin\\theta}{\\cos\\theta}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Express in terms of $\\cot\\theta$",
+              "explanation": "Since $\\frac{\\cos\\theta}{\\sin\\theta} = \\cot\\theta$ and $\\frac{\\sin\\theta}{\\cos\\theta} = \\frac{1}{\\cot\\theta}$, we reach the required identity.",
+              "math": "\\equiv \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Proposed scheme: M1 writing $\\cot 2\\theta = \\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\sin\\theta\\cos\\theta}$; A1 splitting into $\\frac{1}{2}\\left(\\frac{\\cos\\theta}{\\sin\\theta} - \\frac{\\sin\\theta}{\\cos\\theta}\\right)$; A1AG concluding $\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme. An equally valid proof starts from the RHS and combines over a common denominator $\\sin\\theta\\cos\\theta$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Hence, solve the equation $\\cot 2\\theta = \\frac{3}{2}\\cot\\theta(\\cot^2\\theta - 1)$ for $0 < \\theta < \\pi$ where $\\theta \\neq \\frac{\\pi}{2}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Substitute the identity from part (a)",
+              "explanation": "Replace $\\cot 2\\theta$ with $\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$.",
+              "math": "\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right) = \\frac{3}{2}\\cot\\theta(\\cot^2\\theta - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Clear fractions and factorise",
+              "explanation": "Multiply both sides by $2\\cot\\theta$ (valid since $\\theta \\neq \\frac{\\pi}{2}$ implies $\\cot\\theta \\neq 0$).",
+              "math": "\\cot^2\\theta - 1 = 3\\cot^2\\theta(\\cot^2\\theta - 1) \\implies (\\cot^2\\theta - 1)(3\\cot^2\\theta - 1) = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $\\cot\\theta$",
+              "explanation": "Set each factor equal to zero and take square roots.",
+              "math": "\\cot\\theta = \\pm 1 \\quad \\text{or} \\quad \\cot\\theta = \\pm\\frac{1}{\\sqrt{3}} \\quad (\\text{equivalently } \\tan\\theta = \\pm 1,\\; \\pm\\sqrt{3})",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find all solutions in $0 < \\theta < \\pi$, $\\theta \\neq \\frac{\\pi}{2}$",
+              "explanation": "Verify that $\\cot 2\\theta$ is defined at all four angles (since $2\\theta \\in \\left\\{\\frac{\\pi}{2}, \\frac{2\\pi}{3}, \\frac{4\\pi}{3}, \\frac{3\\pi}{2}\\right\\}$).",
+              "math": "\\theta = \\frac{\\pi}{4},\\; \\frac{\\pi}{3},\\; \\frac{2\\pi}{3},\\; \\frac{3\\pi}{4}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Proposed scheme: M1 substituting identity from (a); M1A1 multiplying by $2\\cot\\theta$ and factorising to $(\\cot^2\\theta - 1)(3\\cot^2\\theta - 1) = 0$; A1 $\\cot\\theta = \\pm 1$ or $\\pm\\frac{1}{\\sqrt{3}}$; A1A1 all four solutions $\\theta = \\frac{\\pi}{4}, \\frac{\\pi}{3}, \\frac{2\\pi}{3}, \\frac{3\\pi}{4}$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme. Do not divide by $(\\cot^2\\theta - 1)$ or you will lose the solutions $\\theta = \\frac{\\pi}{4}$ and $\\theta = \\frac{3\\pi}{4}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "By differentiating both sides of the identity in part (a), show that $4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Rewrite $\\frac{1}{\\cot\\theta}$ as $\\tan\\theta$",
+              "explanation": "This lets us apply standard Formula Booklet derivatives directly.",
+              "math": "\\cot 2\\theta \\equiv \\frac{1}{2}(\\cot\\theta - \\tan\\theta)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate the left-hand side using the chain rule",
+              "explanation": "From the Formula Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\cot u) = -\\operatorname{cosec}^2 u$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot 2\\theta) = -2\\operatorname{cosec}^2 2\\theta",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate the right-hand side",
+              "explanation": "From the Formula Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot\\theta) = -\\operatorname{cosec}^2\\theta$ and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}\\left[\\frac{1}{2}(\\cot\\theta - \\tan\\theta)\\right] = \\frac{1}{2}(-\\operatorname{cosec}^2\\theta - \\sec^2\\theta)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate and multiply by $-2$",
+              "explanation": "Clear the factor of $-\\frac{1}{2}$ to obtain the required identity.",
+              "math": "-2\\operatorname{cosec}^2 2\\theta \\equiv -\\frac{1}{2}(\\operatorname{cosec}^2\\theta + \\sec^2\\theta) \\implies 4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Proposed scheme: M1 rewriting $\\frac{1}{\\cot\\theta} = \\tan\\theta$; M1A1 differentiating LHS to $-2\\operatorname{cosec}^2 2\\theta$; A1 differentiating RHS to $\\frac{1}{2}(-\\operatorname{cosec}^2\\theta - \\sec^2\\theta)$; A1AG multiplying both sides by $-2$ to obtain $4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme. Verified numerically across multiple angles."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Calculate",
+          "context": "Consider the right-angled triangle $\\Delta\\mathrm{PQR}$, where $\\mathrm{R}\\hat{\\mathrm{P}}\\mathrm{Q} = \\frac{\\pi}{2}$. It is given that $\\mathrm{PR} = \\operatorname{cosec}\\theta$, $\\mathrm{QR} = 2\\operatorname{cosec} 2\\theta$, where $0 < \\theta < \\frac{\\pi}{2}$ and all lengths are given in metres. $\\mathrm{QR}$ has length $L$ metres and $\\Delta\\mathrm{PQR}$ has area $A$ square metres.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-3-2-trigonometry/q9-triangle-pqr.svg",
+              "alt": "Right-angled triangle PQR with right angle at P, base PR = cosec theta, and hypotenuse QR = 2 cosec 2 theta.",
+              "caption": "Right-angled triangle $\\Delta\\mathrm{PQR}$ (diagram not to scale; May 2026 P1 TZA Q11)."
+            }
+          ],
+          "prompt": "Calculate the ratio $L : A$ in the form $n : 1$, where $n \\in \\mathbb{Z}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Use Pythagoras' theorem to find $\\mathrm{PQ}^2$",
+              "explanation": "Since $\\mathrm{R}\\hat{\\mathrm{P}}\\mathrm{Q} = \\frac{\\pi}{2}$, $\\mathrm{QR}$ is the hypotenuse.",
+              "math": "\\mathrm{PQ}^2 = \\mathrm{QR}^2 - \\mathrm{PR}^2 = 4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the identity from part (c)",
+              "explanation": "From part (c), $4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta \\equiv \\sec^2\\theta$. Since $0 < \\theta < \\frac{\\pi}{2}$, $\\sec\\theta > 0$.",
+              "math": "\\mathrm{PQ}^2 = \\sec^2\\theta \\implies \\mathrm{PQ} = \\sec\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Express the area $A$ in terms of $\\operatorname{cosec} 2\\theta$",
+              "explanation": "Use $A = \\frac{1}{2} \\times \\mathrm{PR} \\times \\mathrm{PQ}$ and apply the double-angle identity $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.",
+              "math": "A = \\frac{1}{2}\\operatorname{cosec}\\theta\\sec\\theta = \\frac{1}{2\\sin\\theta\\cos\\theta} = \\frac{1}{\\sin 2\\theta} = \\operatorname{cosec} 2\\theta",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the ratio $L : A$",
+              "explanation": "Since $L = \\mathrm{QR} = 2\\operatorname{cosec} 2\\theta$ and $A = \\operatorname{cosec} 2\\theta$, divide by $\\operatorname{cosec} 2\\theta > 0$.",
+              "math": "L : A = 2\\operatorname{cosec} 2\\theta : \\operatorname{cosec} 2\\theta = 2 : 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Proposed scheme: M1 $\\mathrm{PQ}^2 = 4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta$; A1 applying part (c) to get $\\mathrm{PQ} = \\sec\\theta$ (since $0 < \\theta < \\frac{\\pi}{2}$); M1A1 $A = \\frac{1}{2}\\operatorname{cosec}\\theta\\sec\\theta = \\operatorname{cosec} 2\\theta$; A1 $L : A = 2 : 1$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme. Verified numerically for multiple values of $\\theta \\in (0, \\frac{\\pi}{2})$: $L/A = 2$ identically."
+        }
+      ]
+    }
+  ]
+}

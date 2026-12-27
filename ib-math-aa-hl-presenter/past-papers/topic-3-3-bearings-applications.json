@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 3.3",
+  "topicTitle": "Applications of trigonometry and bearings",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — SL 3.3",
+  "questions": [
+    {
+      "id": "math-t3-3.3-q1",
+      "label": "Flat vs. Spherical Distances and Bearings",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 27,
+      "source": "May 2025, Paper 3, TZ2, Q2",
+      "subtopics": [
+        "bearings",
+        "right-angled trigonometry",
+        "arc length",
+        "scalar product",
+        "vector product",
+        "spherical geometry"
+      ],
+      "context": "The following question compares the distance and direction between cities on a flat surface to the distance and direction between cities on a sphere.\n\nConsider a model where the cities of Bogotá, Moscow, and Nairobi lie on a flat surface. In this model, Nairobi is $6000\\text{ km}$ due south of Moscow and Bogotá is $12\\,500\\text{ km}$ due west of Nairobi, as shown in the following diagram.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-3-3-bearings-applications/q1-flat-cities.svg",
+          "alt": "Right-angled triangle diagram with Bogotá at bottom-left, Nairobi at bottom-right with a right angle, and Moscow at top-right; horizontal leg 12 500 km, vertical leg 6000 km, dashed hypotenuse from Bogotá to Moscow, and a north arrow N at Bogotá."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance from Bogotá to Moscow.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply Pythagoras' theorem",
+              "explanation": "Since Nairobi is due south of Moscow and Bogotá is due west of Nairobi, the triangle is right-angled at Nairobi. Using Pythagoras' theorem, $c = \\sqrt{a^2 + b^2}$, with legs $12\\,500\\text{ km}$ and $6000\\text{ km}$:",
+              "math": "d = \\sqrt{12\\,500^2 + 6000^2} = \\sqrt{156\\,250\\,000 + 36\\,000\\,000} = \\sqrt{192\\,250\\,000}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate to three significant figures",
+              "explanation": "Compute the square root and round to three significant figures:",
+              "math": "d = 13\\,865.4246\\ldots\\text{ km} \\approx 13\\,900\\text{ km}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "attempt to use Pythagoras' theorem: $\\sqrt{12\\,500^2 + 6000^2}$ [(M1)]",
+            "$= 13\\,900\\text{ (km)}$ ($13\\,865.4\\ldots$) [A1]"
+          ],
+          "examinerNotes": "Retain full calculator precision in intermediate steps; round the final answer to 3 significant figures ($13\\,900\\text{ km}$)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the bearing of Moscow from Bogotá. Give your answer in degrees.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the angle relative to east or north",
+              "explanation": "In the right-angled triangle at Nairobi, let $\\alpha$ be the interior angle at Bogotá (measured north of east) and let $\\beta$ be the bearing of Moscow from Bogotá (measured clockwise from due north, so $\\beta = 90^\\circ - \\alpha$). Using the tangent ratio:",
+              "math": "\\tan\\beta = \\frac{\\text{eastward distance}}{\\text{northward distance}} = \\frac{12\\,500}{6000}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the bearing angle from north",
+              "explanation": "Equivalently, finding the interior angle $\\alpha = \\arctan\\!\\left(\\frac{6000}{12\\,500}\\right) = 25.6410\\ldots^\\circ$ and subtracting from $90^\\circ$ gives the clockwise angle from the north arrow at Bogotá:",
+              "math": "\\beta = 90^\\circ - 25.6410\\ldots^\\circ = \\arctan\\!\\left(\\frac{12\\,500}{6000}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "State the bearing in degrees",
+              "explanation": "Evaluate $\\beta$ and express as a three-figure bearing (to 3 s.f. or nearest degree):",
+              "math": "\\beta = 64.3589\\ldots^\\circ \\approx 064.4^\\circ \\text{ (or } 064^\\circ\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "attempt to use an appropriate inverse trig ratio, e.g. $\\arctan\\!\\left(\\frac{12\\,500}{6000}\\right)$ or $\\arctan\\!\\left(\\frac{6000}{12\\,500}\\right)$ [(M1)]",
+            "identifying the correct angle as the bearing measured clockwise from north [(M1)]",
+            "$= (0)64.4^\\circ$ OR $064^\\circ$ ($64.3589\\ldots^\\circ$) [A1]"
+          ],
+          "examinerNotes": "The two method marks are independent. Simply finding $64.4^\\circ$ at Moscow as an intermediate angle without recognizing it equals the bearing at Bogotá does not earn the second (M1)."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "In reality, these three cities lie on the curved surface of the Earth which will change the distances and directions found in part (a).\n\nNow consider a curved model using a coordinate system $(x, y, z)$ with its origin, $\\text{O}$, at the centre of the Earth. The units of this system are thousands of kilometres and the Earth is modelled as a sphere with radius $6000\\text{ km}$. The North Pole, $\\text{P}$, lies on the $z$-axis, and Nairobi, $\\text{N}$, is modelled as being on the equator and lying on the $y$-axis.\n\n$\\text{P}$ has position vector $\\overrightarrow{\\text{OP}} = \\boldsymbol{p} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 6 \\end{pmatrix}$ and $\\text{N}$ has position vector $\\overrightarrow{\\text{ON}} = \\boldsymbol{n} = \\begin{pmatrix} 0 \\\\ 6 \\\\ 0 \\end{pmatrix}$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-3-bearings-applications/q1-sphere-pn.svg",
+              "alt": "3D sphere with centre O and coordinate axes x, y, z. North Pole P lies on the positive z-axis and Nairobi N lies on the positive y-axis on the equator."
+            }
+          ],
+          "prompt": "Use the scalar product to find the angle between $\\boldsymbol{p}$ and $\\boldsymbol{n}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the scalar product p · n",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the scalar product of $\\boldsymbol{v} = \\begin{pmatrix} v_1 \\\\ v_2 \\\\ v_3 \\end{pmatrix}$ and $\\boldsymbol{w} = \\begin{pmatrix} w_1 \\\\ w_2 \\\\ w_3 \\end{pmatrix}$ is $\\boldsymbol{v} \\cdot \\boldsymbol{w} = v_1 w_1 + v_2 w_2 + v_3 w_3$. Substituting $\\boldsymbol{p}$ and $\\boldsymbol{n}$:",
+              "math": "\\boldsymbol{p} \\cdot \\boldsymbol{n} = (0)(0) + (0)(6) + (6)(0) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Deduce the angle between p and n",
+              "explanation": "Since $\\cos\\theta = \\frac{\\boldsymbol{p} \\cdot \\boldsymbol{n}}{|\\boldsymbol{p}||\\boldsymbol{n}|} = 0$, the two non-zero vectors are perpendicular:",
+              "math": "\\theta = 90^\\circ \\quad \\left(\\text{or } \\frac{\\pi}{2}\\text{ rad}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\boldsymbol{p} \\cdot \\boldsymbol{n} = 0$ [M1]",
+            "so the angle is $90^\\circ$ OR $\\frac{\\pi}{2}\\text{ rads}$ [A1]"
+          ],
+          "examinerNotes": "Award M0A0 for stating $90^\\circ$ without explicitly showing or mentioning that the scalar product is zero."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the distance between $\\text{P}$ and $\\text{N}$ along the arc from $\\text{P}$ to $\\text{N}$ is $3000\\pi\\text{ km}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Recall the arc length formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the length of an arc of a circle of radius $r$ subtending a central angle $\\theta$ (in radians) is $l = r\\theta$ (or $\\frac{\\theta}{360^\\circ} \\times 2\\pi r$ in degrees).",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute r = 6000 km and θ = π/2",
+              "explanation": "Using $r = 6000\\text{ km}$ (or $r = 6$ thousand km) and $\\theta = \\frac{\\pi}{2}$:",
+              "math": "l = 6000\\left(\\frac{\\pi}{2}\\right) = 3000\\pi\\text{ km}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "attempt to use arc length formula $s = r\\theta$ OR $\\frac{90^\\circ}{360^\\circ}$ of circumference [(M1)]",
+            "$= 6000\\left(\\frac{\\pi}{2}\\right)$ OR $\\frac{1}{4} \\times 2\\pi \\times 6000$ [A1]",
+            "$= 3\\pi\\text{ thousand km}$ OR $3000\\pi\\text{ km}$ [AG]"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, the intermediate substitution $6000(\\frac{\\pi}{2})$ or $\\frac{1}{4} \\times 2\\pi \\times 6000$ must be shown clearly."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Point $\\text{A}$, which is also on the equator, has position vector $\\boldsymbol{a} = \\begin{pmatrix} 6 \\\\ 0 \\\\ 0 \\end{pmatrix}$ as shown in the following diagram.\n\n$\\text{P}$, $\\text{N}$ and $\\text{A}$, and the arcs connecting them, form a spherical triangle.\n\nThe angle at vertex $\\text{A}$ is defined as the angle between the vectors $\\boldsymbol{a} \\times \\boldsymbol{p}$ and $\\boldsymbol{a} \\times \\boldsymbol{n}$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-3-bearings-applications/q1-spherical-triangle-pna.svg",
+              "alt": "Sphere with spherical triangle formed by great-circle arcs connecting North Pole P, point A on the equator, and Nairobi N on the equator."
+            }
+          ],
+          "prompt": "Find the vector $\\boldsymbol{a} \\times \\boldsymbol{p}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the vector (cross) product formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\boldsymbol{v} \\times \\boldsymbol{w} = \\begin{pmatrix} v_2 w_3 - v_3 w_2 \\\\ v_3 w_1 - v_1 w_3 \\\\ v_1 w_2 - v_2 w_1 \\end{pmatrix}$. Substituting $\\boldsymbol{a} = \\begin{pmatrix} 6 \\\\ 0 \\\\ 0 \\end{pmatrix}$ and $\\boldsymbol{p} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 6 \\end{pmatrix}$:",
+              "math": "\\boldsymbol{a} \\times \\boldsymbol{p} = \\begin{pmatrix} (0)(6) - (0)(0) \\\\ (0)(0) - (6)(6) \\\\ (6)(0) - (0)(0) \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify components",
+              "explanation": "Evaluate each component carefully, paying attention to the sign of the $y$-component:",
+              "math": "\\boldsymbol{a} \\times \\boldsymbol{p} = \\begin{pmatrix} 0 \\\\ -36 \\\\ 0 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "attempt to find cross product (e.g. correct except for sign error) [(M1)]",
+            "$\\boldsymbol{a} \\times \\boldsymbol{p} = \\begin{pmatrix} 0 \\\\ -36 \\\\ 0 \\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Watch the sign of the middle ($y$) component: $v_3 w_1 - v_1 w_3 = 0 - 36 = -36$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the angle at vertex $\\text{A}$ in the spherical triangle is $90^\\circ$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute a × n",
+              "explanation": "Using the vector product formula with $\\boldsymbol{a} = \\begin{pmatrix} 6 \\\\ 0 \\\\ 0 \\end{pmatrix}$ and $\\boldsymbol{n} = \\begin{pmatrix} 0 \\\\ 6 \\\\ 0 \\end{pmatrix}$:",
+              "math": "\\boldsymbol{a} \\times \\boldsymbol{n} = \\begin{pmatrix} (0)(0) - (0)(6) \\\\ (0)(0) - (6)(0) \\\\ (6)(6) - (0)(0) \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 36 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Take the scalar product of the two normal vectors",
+              "explanation": "The angle at vertex $\\text{A}$ is the angle between $\\boldsymbol{a} \\times \\boldsymbol{p}$ and $\\boldsymbol{a} \\times \\boldsymbol{n}$. Compute their scalar product:",
+              "math": "(\\boldsymbol{a} \\times \\boldsymbol{p}) \\cdot (\\boldsymbol{a} \\times \\boldsymbol{n}) = \\begin{pmatrix} 0 \\\\ -36 \\\\ 0 \\end{pmatrix} \\cdot \\begin{pmatrix} 0 \\\\ 0 \\\\ 36 \\end{pmatrix} = (0)(0) + (-36)(0) + (0)(36) = 0",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Conclude the angle at vertex A",
+              "explanation": "Since the scalar product of these two non-zero vectors is $0$, they are orthogonal, so the angle at vertex $\\text{A}$ in the spherical triangle is $90^\\circ$.",
+              "math": "\\angle \\text{PAN} = 90^\\circ",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Method 1: $\\boldsymbol{a} \\times \\boldsymbol{n} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 36 \\end{pmatrix}$ [A1]; choosing to use scalar product for their $\\boldsymbol{a} \\times \\boldsymbol{p}$ and $\\boldsymbol{a} \\times \\boldsymbol{n}$ [M1]; $(\\boldsymbol{a} \\times \\boldsymbol{p}) \\cdot (\\boldsymbol{a} \\times \\boldsymbol{n}) = 0$ [A1]; so angle is $90^\\circ$ [AG]",
+            "Method 2: $\\boldsymbol{a} \\times \\boldsymbol{n} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 36 \\end{pmatrix}$ [A1]; attempt to use cross product $\\sin\\theta = \\frac{|\\boldsymbol{x} \\times \\boldsymbol{y}|}{|\\boldsymbol{x}||\\boldsymbol{y}|}$ [M1]; $(\\boldsymbol{a} \\times \\boldsymbol{n}) \\times (\\boldsymbol{a} \\times \\boldsymbol{p}) = \\begin{pmatrix} 1296 \\\\ 0 \\\\ 0 \\end{pmatrix}$ (or negative), $\\sin\\theta = \\frac{1296}{36 \\times 36} = 1$ [A1]; so angle is $90^\\circ$ [AG]"
+          ],
+          "examinerNotes": "Method 1 (scalar product) is much faster than Method 2 (cross product). Follow through from part (c)(i) is allowed if the method is clearly stated."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Moscow, $\\text{M}$, has position vector $\\overrightarrow{\\text{OM}} = \\boldsymbol{m} = \\begin{pmatrix} 0 \\\\ 6\\cos\\theta \\\\ 6\\sin\\theta \\end{pmatrix}$, as shown in the following diagram.\n\nThe shortest distance between two points on the sphere lies along an arc of a circle on the sphere with centre $\\text{O}$. In this model the shortest distance from Moscow to Nairobi is $6000\\text{ km}$.",
+          "media": [
+            {
+              "src": "past-papers/assets/topic-3-3-bearings-applications/q1-sphere-m.svg",
+              "alt": "3D sphere with centre O and axes x, y, z showing Nairobi N on the positive y-axis, Moscow M on the meridian above N at central angle theta, a circle of latitude through M, and arc NM labelled 6."
+            }
+          ],
+          "prompt": "Show that $\\theta = 57.3^\\circ$, correct to three significant figures.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the arc length formula in radians or degrees",
+              "explanation": "Since the units are thousands of kilometres, the radius is $r = 6$ and the arc length from $\\text{N}$ to $\\text{M}$ is $s = 6$. Using $s = r\\theta$ (with $\\theta$ in radians) or $\\frac{\\theta}{360^\\circ} \\times 2\\pi r = 6$ (with $\\theta$ in degrees):",
+              "math": "6 = 6\\theta \\implies \\theta = 1\\text{ rad}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert to degrees showing at least 4 significant figures",
+              "explanation": "Convert $1\\text{ rad}$ to degrees using $\\frac{180^\\circ}{\\pi}$ and state at least four significant figures before rounding to three:",
+              "math": "\\theta = \\frac{180^\\circ}{\\pi} = 57.2957\\ldots^\\circ \\approx 57.3^\\circ \\text{ (3 s.f.)}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "attempt to use $\\frac{\\theta}{360^\\circ} \\times 2\\pi r = 6$ OR $s = r\\theta$ [(M1)]",
+            "$\\frac{\\theta}{360^\\circ} \\times 2\\pi \\times 6 = 6$ OR $6 = 6\\theta \\implies \\theta = 1\\text{ rad}$",
+            "$\\theta = 57.2957\\ldots^\\circ$ [A1]",
+            "$\\theta = 57.3^\\circ$ to 3 significant figures [AG]"
+          ],
+          "examinerNotes": "The fourth significant figure ($57.29\\ldots$ or $57.2957\\ldots$) must appear somewhere in the working to earn the A1 mark on a 'Show that' rounding question."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "Bogotá, $\\text{B}$, is west of Nairobi and has position vector $\\overrightarrow{\\text{OB}} = \\boldsymbol{b} = \\begin{pmatrix} 6\\sin 120^\\circ \\\\ 6\\cos 120^\\circ \\\\ 0 \\end{pmatrix}$.",
+          "prompt": "Find the shortest distance from Bogotá to Moscow on the sphere.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the scalar product to find angle BOM",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\cos(\\angle\\text{BOM}) = \\frac{\\boldsymbol{b} \\cdot \\boldsymbol{m}}{|\\boldsymbol{b}||\\boldsymbol{m}|}$. Both points lie on the sphere of radius $6$, so $|\\boldsymbol{b}| = |\\boldsymbol{m}| = 6$.",
+              "math": "\\cos(\\angle\\text{BOM}) = \\frac{\\boldsymbol{b} \\cdot \\boldsymbol{m}}{6 \\times 6}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute the components of b and m",
+              "explanation": "Using $\\theta = 1\\text{ rad} \\approx 57.29578^\\circ$ (or $57.3^\\circ$):",
+              "math": "\\boldsymbol{b} \\cdot \\boldsymbol{m} = (6\\sin 120^\\circ)(0) + (6\\cos 120^\\circ)(6\\cos 57.2958^\\circ) + (0)(6\\sin 57.2958^\\circ) = -9.7254\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate the central angle BOM",
+              "explanation": "Since $\\cos(\\angle\\text{BOM}) = \\frac{-9.7254\\ldots}{36} = -0.27015\\ldots$, take $\\arccos$ to obtain the obtuse central angle:",
+              "math": "\\angle\\text{BOM} = \\arccos(-0.27015\\ldots) = 105.673\\ldots^\\circ \\text{ (or } 1.84435\\ldots\\text{ rad)}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the great-circle arc length",
+              "explanation": "Using $s = r\\theta$ with $r = 6\\text{ (thousand km)}$ and $\\theta = 1.84435\\ldots\\text{ rad}$ (equivalently $\\frac{105.673\\ldots^\\circ}{360^\\circ} \\times 2\\pi \\times 6$):",
+              "math": "s = 6 \\times 1.84435\\ldots = 11.0661\\ldots\\text{ thousand km} \\approx 11.1\\text{ thousand km (or } 11\\,100\\text{ km)}",
+              "markTag": "(M1) A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (Scalar product): attempt to use $\\angle\\text{BOM} = \\arccos\\!\\left(\\frac{\\boldsymbol{b} \\cdot \\boldsymbol{m}}{|\\boldsymbol{b}||\\boldsymbol{m}|}\\right)$ [(M1)]; $\\arccos\\!\\left(\\frac{(6\\cos 120^\\circ)(6\\cos 57.3^\\circ)}{6^2}\\right)$ [(A1)]; $= 106^\\circ$ ($105.673\\ldots^\\circ$) OR $1.84\\text{ rad}$ ($1.84434\\ldots$) [(A1)]",
+            "Alternative (Cosine rule): $|\\text{BM}| = 9.56\\text{ (thousand km)}$ [(A1)]; cosine rule $|\\text{BM}|^2 = 6^2 + 6^2 - 2(6)(6)\\cos(\\angle\\text{BOM})$ [(M1)]; $\\angle\\text{BOM} = 105.673\\ldots^\\circ$ [(A1)]",
+            "Then: attempt to use $\\frac{\\theta}{360^\\circ} \\times 2\\pi r$ OR $s = r\\theta$ [(M1)]; $= 11.1$ ($11.0660\\ldots\\text{ thousand km}$) [A1] (also accept $11\\,100$ or $11\\,066\\text{ km}$)",
+            "Method 2 (Cross product): $\\sin(\\angle\\text{BOM}) = \\frac{|\\boldsymbol{b} \\times \\boldsymbol{m}|}{|\\boldsymbol{b}||\\boldsymbol{m}|} = \\frac{\\sqrt{\\sin^2\\theta + 3}}{2} = 0.962818\\ldots$ [(M1)(A1)]; obtuse angle $180^\\circ - \\arcsin(0.962818\\ldots) = 105.673\\ldots^\\circ$ [(A1)]; arc length $= 11.1\\text{ thousand km}$ [(M1)A1]"
+          ],
+          "examinerNotes": "If using the cross product (Method 2), remember that $\\boldsymbol{b} \\cdot \\boldsymbol{m} < 0$ so $\\angle\\text{BOM}$ is obtuse ($180^\\circ - \\arcsin(\\ldots)$). Using the acute principal value gives $7.78\\text{ thousand km}$ and loses the final A1 marks. Notice how the spherical distance ($11\\,100\\text{ km}$) is substantially shorter than the flat-earth distance ($13\\,900\\text{ km}$) from part (a)(i)."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The bearing from $\\text{B}$ to $\\text{M}$ is defined as the angle at vertex $\\text{B}$ in the spherical triangle containing $\\text{B}$, $\\text{M}$ and $\\text{P}$. It is given that $\\boldsymbol{b} \\times \\boldsymbol{p} = \\begin{pmatrix} 36\\cos 120^\\circ \\\\ -36\\sin 120^\\circ \\\\ 0 \\end{pmatrix}$.",
+          "prompt": "Using the method from part (c), find the bearing from Bogotá to Moscow.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Compute the cross product b × m",
+              "explanation": "With $\\boldsymbol{b} = \\begin{pmatrix} 6\\sin 120^\\circ \\\\ 6\\cos 120^\\circ \\\\ 0 \\end{pmatrix}$ and $\\boldsymbol{m} = \\begin{pmatrix} 0 \\\\ 6\\cos\\theta \\\\ 6\\sin\\theta \\end{pmatrix}$ (using exact $\\theta = 1\\text{ rad} \\approx 57.2958^\\circ$):",
+              "math": "\\boldsymbol{b} \\times \\boldsymbol{m} = \\begin{pmatrix} 36\\cos 120^\\circ \\sin\\theta \\\\ -36\\sin 120^\\circ \\sin\\theta \\\\ 36\\sin 120^\\circ \\cos\\theta \\end{pmatrix} = \\begin{pmatrix} -15.1465\\ldots \\\\ -26.2345\\ldots \\\\ 16.8450\\ldots \\end{pmatrix}",
+              "markTag": "(M1) (A1)"
+            },
+            {
+              "label": "Set up the scalar product angle formula",
+              "explanation": "By the method of part (c), the angle $\\phi$ at vertex $\\text{B}$ is the angle between $\\boldsymbol{b} \\times \\boldsymbol{m}$ and $\\boldsymbol{b} \\times \\boldsymbol{p}$:",
+              "math": "\\cos\\phi = \\frac{(\\boldsymbol{b} \\times \\boldsymbol{m}) \\cdot (\\boldsymbol{b} \\times \\boldsymbol{p})}{|\\boldsymbol{b} \\times \\boldsymbol{m}||\\boldsymbol{b} \\times \\boldsymbol{p}|}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the numerator and denominator",
+              "explanation": "Using $\\boldsymbol{b} \\times \\boldsymbol{p} = \\begin{pmatrix} 36\\cos 120^\\circ \\\\ -36\\sin 120^\\circ \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} -18 \\\\ -31.1769\\ldots \\\\ 0 \\end{pmatrix}$, compute the dot product and both magnitudes:",
+              "math": "(\\boldsymbol{b} \\times \\boldsymbol{m}) \\cdot (\\boldsymbol{b} \\times \\boldsymbol{p}) = (-15.1465\\ldots)(-18) + (-26.2345\\ldots)(-31.1769\\ldots) + 0 = 1090.546\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the magnitudes and solve for the bearing",
+              "explanation": "Compute $|\\boldsymbol{b} \\times \\boldsymbol{m}| = 34.6614\\ldots$ and $|\\boldsymbol{b} \\times \\boldsymbol{p}| = 36$, then take $\\arccos$:",
+              "math": "\\cos\\phi = \\frac{1090.546\\ldots}{34.6614\\ldots \\times 36} = 0.873967\\ldots \\implies \\phi = 29.0771\\ldots^\\circ \\approx 029.1^\\circ \\text{ (or } 029^\\circ\\text{)}",
+              "markTag": "(A1) A1"
+            }
+          ],
+          "markscheme": [
+            "attempt to calculate $\\boldsymbol{b} \\times \\boldsymbol{m}$ [(M1)]",
+            "$\\boldsymbol{b} \\times \\boldsymbol{m} = \\begin{pmatrix} 36\\cos 120^\\circ \\sin 57.3^\\circ \\\\ -36\\sin 120^\\circ \\sin 57.3^\\circ \\\\ 36\\sin 120^\\circ \\cos 57.3^\\circ \\end{pmatrix} = \\begin{pmatrix} -15.1464\\ldots \\\\ -26.2344\\ldots \\\\ 16.8449\\ldots \\end{pmatrix}$ [(A1)]",
+            "attempt to use scalar product to find angle between vectors: $\\cos\\theta = \\frac{(\\boldsymbol{b} \\times \\boldsymbol{m}) \\cdot (\\boldsymbol{b} \\times \\boldsymbol{p})}{|\\boldsymbol{b} \\times \\boldsymbol{m}||\\boldsymbol{b} \\times \\boldsymbol{p}|}$ [(M1)]",
+            "numerator $= 1090.54\\ldots$ [(A1)], denominator $= 34.6614\\ldots \\times 36$ [(A1)]",
+            "bearing is $(0)29.1^\\circ$ ($29.0770\\ldots^\\circ$) [A1] (accept $029^\\circ$ or $0.507\\text{ rad}$)"
+          ],
+          "examinerNotes": "Order matters in the cross product: if you compute $\\boldsymbol{m} \\times \\boldsymbol{b}$ instead of $\\boldsymbol{b} \\times \\boldsymbol{m}$, the normal vector reverses direction and yields the supplementary angle ($150.9^\\circ$), losing the accuracy marks (Special Case: at most M1 A0 M1 A1 A1 A0). Notice the striking real-world result: on the curved Earth, a pilot flying from Bogotá to Moscow starts on a bearing of roughly $029.1^\\circ$ (much further north!) rather than the flat-map bearing of $064.4^\\circ$ from part (a)(ii)."
+        }
+      ]
+    }
+  ]
+}
