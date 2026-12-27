@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 2.4",
+  "topicTitle": "Key features of graphs and intersections",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — SL 2.4",
+  "questions": [
+    {
+      "id": "math-t2-2.4-q1",
+      "label": "Q1",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ2, Question 1 (calculator allowed)",
+      "subtopics": [
+        "Key features of graphs",
+        "Odd functions and symmetry",
+        "Quotient rule and parametric curves",
+        "Oblique asymptotes",
+        "Partial fractions",
+        "Homogeneous differential equations"
+      ],
+      "context": "The following question explores features of a family of curves. The family is then linked to a homogeneous differential equation.\n\nConsider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+      "parts": [
+        {
+          "id": "(a)(i)",
+          "marks": 1,
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -10,
+            "yMax": 10,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Inspect end behaviour and key features on GDC",
+              "explanation": "Plot $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ on your GDC with window $-10 \\le x \\le 10$. It passes through the origin $(0, 0)$, has $x$-intercepts at $x = -4, 0, 4$, rises smoothly to a local maximum near $(-1.94, 1.20)$, drops to a local minimum near $(1.94, -1.20)$, and grows nearly linearly toward the endpoints $(-10, -7.24)$ and $(10, 7.24)$.",
+              "math": "f(-10) \\approx -7.24, \\quad f(0) = 0, \\quad f(10) \\approx 7.24"
+            },
+            {
+              "label": "Draw the smooth curve through the origin",
+              "explanation": "Sketch a continuous smooth curve with the general shape shown, passing through $(0, 0)$ with a local maximum in Quadrant II and a local minimum in Quadrant IV.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-4-key-features-intersections/q1-a-i-sketch.svg",
+                  "alt": "Sketch of y = x(x^2 - 16)/(x^2 + 16) for -10 <= x <= 10 showing x-intercepts (-4, 0), (0, 0), (4, 0), local maximum (-1.94, 1.20), local minimum (1.94, -1.20), and endpoints (-10, -7.24) and (10, 7.24).",
+                  "caption": "Graph of $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ for $-10 \\le x \\le 10$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1: General shape of curve passing through $(0, 0)$."
+          ],
+          "examinerNotes": "Note that the denominator $x^2 + 16$ is strictly positive for all $x \\in \\mathbb{R}$, so there are no vertical asymptotes."
+        },
+        {
+          "id": "(a)(ii)",
+          "marks": 1,
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "steps": [
+            {
+              "label": "Set $y = 0$ and solve the numerator",
+              "explanation": "A rational function equals zero where its numerator is zero (since $x^2 + 16 > 0$ for all real $x$).",
+              "math": "x(x^2 - 16) = 0 \\implies x(x - 4)(x + 4) = 0 \\implies x = -4,\\; 0,\\; 4"
+            },
+            {
+              "label": "Write all three intersection points as coordinates",
+              "explanation": "The question asks for coordinates, so give all three points as ordered pairs.",
+              "math": "(-4, 0), \\quad (0, 0), \\quad (4, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $(-4, 0), (0, 0), (4, 0)$. Note: Award A0 if additional points are given."
+          ],
+          "examinerNotes": "Always check whether a question asks for $x$-intercepts as coordinates $(a, 0)$ versus values $x = a$. Here coordinates are required, and listing extra points forfeits the mark."
+        },
+        {
+          "id": "(a)(iii)",
+          "marks": 2,
+          "prompt": "State the coordinates of the local maximum point and the coordinates of the local minimum point.",
+          "steps": [
+            {
+              "label": "Find the stationary points using the GDC (or $f'(x) = 0$)",
+              "explanation": "On the GDC, use the local maximum and local minimum tools on $y = \\frac{x(x^2 - 16)}{x^2 + 16}$. Algebraically, setting the numerator of $f'(x)$ to zero gives $x^4 + 64x^2 - 256 = 0$, so $x^2 = 16(-2 + \\sqrt{5})$.",
+              "math": "x = \\pm\\sqrt{16(\\sqrt{5} - 2)} \\approx \\pm 1.94347"
+            },
+            {
+              "label": "State the local maximum point",
+              "explanation": "Evaluate $y$ at $x \\approx -1.94347$ to obtain the local maximum (rounded to 3 significant figures).",
+              "math": "\\text{Max: } (-1.94, 1.20) \\quad (-1.94347\\ldots, 1.20113\\ldots)",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the local minimum point",
+              "explanation": "Evaluate $y$ at $x \\approx 1.94347$ to obtain the local minimum (rounded to 3 significant figures).",
+              "math": "\\text{Min: } (1.94, -1.20) \\quad (1.94347\\ldots, -1.20113\\ldots)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: Max $(-1.94, 1.20)$ (exact GDC: $(-1.94347\\ldots, 1.20113\\ldots)$).",
+            "A1: Min $(1.94, -1.20)$ (exact GDC: $(1.94347\\ldots, -1.20113\\ldots)$)."
+          ],
+          "examinerNotes": "Because the function is odd, the local maximum and minimum are symmetric through the origin: if $(a, b)$ is a local minimum, then $(-a, -b)$ is a local maximum."
+        },
+        {
+          "id": "(b)",
+          "marks": 2,
+          "prompt": "State whether the function $f(x) = \\frac{x(x^2 - 16)}{x^2 + 16}$ is odd, even or neither. Justify your answer.",
+          "steps": [
+            {
+              "label": "Substitute $-x$ into $f(x)$",
+              "explanation": "To test parity algebraically, compute $f(-x)$ and compare it with $f(x)$ and $-f(x)$.",
+              "math": "f(-x) = \\frac{(-x)\\left((-x)^2 - 16\\right)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16}"
+            },
+            {
+              "label": "Compare with $-f(x)$ and conclude",
+              "explanation": "Since $f(-x) = -f(x)$ for all $x \\in \\mathbb{R}$, the function is **odd**. (Equivalently, the graph has rotational symmetry of order $2$ about $(0, 0)$, or reflection symmetry across the $x$-axis followed by the $y$-axis.)",
+              "math": "f(-x) = -f(x) \\implies f \\text{ is odd}",
+              "markTag": "A1R1"
+            }
+          ],
+          "markscheme": [
+            "A1: odd.",
+            "R1: Algebraic proof $f(-x) = \\frac{(-x)((-x)^2 - 16)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)$ (or equivalent symmetry argument: rotational symmetry of order 2 about $(0, 0)$, or reflection in the $x$-axis followed by reflection in the $y$-axis).",
+            "Note: Do not award A1R0."
+          ],
+          "examinerNotes": "Do not award A1R0: stating 'odd' without a valid algebraic or geometric justification scores zero marks."
+        },
+        {
+          "id": "(c)",
+          "marks": 4,
+          "context": "Now consider the general curve given by $y = \\frac{x(x^2 - A)}{x^2 + A}$, where $A$ is a positive constant and $x \\in \\mathbb{R}$.",
+          "prompt": "Given $f(x) = \\frac{x(x^2 - A)}{x^2 + A}$, prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "steps": [
+            {
+              "label": "Set up the quotient rule",
+              "explanation": "Expand the numerator as $u(x) = x^3 - Ax$ and let $v(x) = x^2 + A$. Using the Formula Booklet quotient rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{u}{v}\\right) = \\frac{v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}$:",
+              "math": "u'(x) = 3x^2 - A, \\qquad v'(x) = 2x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write out $f'(x)$",
+              "explanation": "Substitute $u, v, u', v'$ into the quotient rule.",
+              "math": "f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Evaluate $f'(\\sqrt{A})$",
+              "explanation": "Substitute $x = \\sqrt{A}$, so that $x^2 = A$ and $x^3 - Ax = A\\sqrt{A} - A\\sqrt{A} = 0$.",
+              "math": "f'(\\sqrt{A}) = \\frac{(A + A)(3A - A) - 2\\sqrt{A}(0)}{(A + A)^2} = \\frac{(2A)(2A)}{(2A)^2} = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the conclusion",
+              "explanation": "Since $f'(\\sqrt{A}) = 1$ is a constant containing no $A$ (for all $A > 0$), $f'(\\sqrt{A})$ is independent of $A$.",
+              "math": "f'(\\sqrt{A}) = 1 \\implies \\text{independent of } A",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to use quotient rule or product rule.",
+            "A1A1: Correct numerator and denominator in $f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}$ (or equivalent product rule form).",
+            "A1: $f'(\\sqrt{A}) = \\frac{(2A)(2A) - 0}{(2A)^2} = 1$.",
+            "AG: Hence independent of $A$."
+          ],
+          "examinerNotes": "Using $A = 16$ or any specific constant only earns (M1) for attempting the differentiation rule and no further marks."
+        },
+        {
+          "id": "(d)(i)",
+          "marks": 2,
+          "prompt": "Show that $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "steps": [
+            {
+              "label": "Combine the left-hand side over a common denominator",
+              "explanation": "Write $x$ with denominator $x^2 + A$ so both terms can be combined into a single fraction.",
+              "math": "x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A} \\equiv \\frac{x^3 + Ax - 2Ax}{x^2 + A}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factor the numerator",
+              "explanation": "Combine like terms $Ax - 2Ax = -Ax$ and factor out $x$ to match the required identity.",
+              "math": "\\equiv \\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "M1: Common denominator $\\frac{x(x^2 + A) - 2Ax}{x^2 + A}$ (or long division attempt on $\\frac{x^3 - Ax}{x^2 + A}$).",
+            "A1: Simplify to $\\frac{x^3 - Ax}{x^2 + A}$ (or quotient $x$ and remainder $-2Ax$).",
+            "AG: $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$.",
+            "Note: Award no marks for numerical approaches."
+          ],
+          "examinerNotes": "Both combining the LHS and performing polynomial long division on the RHS are fully accepted algebraic methods."
+        },
+        {
+          "id": "(d)(ii)",
+          "marks": 1,
+          "prompt": "Hence, determine the equation of the oblique asymptote to the curve.",
+          "steps": [
+            {
+              "label": "Consider the limit as $x \\to \\pm\\infty$",
+              "explanation": "From part (d)(i), $y = x - \\frac{2Ax}{x^2 + A}$. Since the denominator grows quadratically while the numerator grows linearly, $\\frac{2Ax}{x^2 + A} \\to 0$ as $x \\to \\pm\\infty$.",
+              "math": "\\lim_{x \\to \\pm\\infty} \\frac{2Ax}{x^2 + A} = 0"
+            },
+            {
+              "label": "Write the equation of the oblique asymptote",
+              "explanation": "The curve approaches the line $y = x$. Be sure to give the full equation.",
+              "math": "y = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $y = x$ (since $\\frac{2Ax}{x^2 + A} \\to 0$ as $x \\to \\pm\\infty$).",
+            "Note: Award A0 if not given as an equation."
+          ],
+          "examinerNotes": "Writing only '$x$' without '$y =$' loses the mark."
+        },
+        {
+          "id": "(d)(iii)",
+          "marks": 1,
+          "prompt": "Write down the coordinates of a point on the curve where the oblique asymptote is parallel to the tangent to the curve at that point.",
+          "steps": [
+            {
+              "label": "Match the gradient of the asymptote to part (c)",
+              "explanation": "The oblique asymptote $y = x$ has gradient $1$. From part (c), $f'(\\sqrt{A}) = 1$, and at $x = \\sqrt{A}$ we have $f(\\sqrt{A}) = \\frac{\\sqrt{A}(A - A)}{A + A} = 0$. By odd symmetry, $(-\\sqrt{A}, 0)$ also has gradient $1$.",
+              "math": "(\\sqrt{A}, 0) \\quad \\text{or} \\quad (-\\sqrt{A}, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $(\\sqrt{A}, 0)$ OR $(-\\sqrt{A}, 0)$."
+          ],
+          "examinerNotes": "Only one point is requested; this links directly back to the result $f'(\\sqrt{A}) = 1$ proven in part (c)."
+        },
+        {
+          "id": "(e)",
+          "marks": 5,
+          "context": "Now consider the differential equation $x^2 \\frac{\\mathrm{d}y}{\\mathrm{d}x} = x(x + y) - y^2$, where $x \\neq 0$, $y \\neq \\pm x$.\n\nUsing the substitution $y = vx$, the differential equation can be written as $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$.",
+          "prompt": "Using partial fractions, show that $\\int \\frac{1}{1 - v^2} \\, \\mathrm{d}v = \\frac{1}{2} \\ln \\left| \\frac{A(1 + v)}{1 - v} \\right|$, where $A$ is a positive constant.",
+          "steps": [
+            {
+              "label": "Decompose into partial fractions",
+              "explanation": "Factor the denominator as $(1 + v)(1 - v)$ and set up partial fractions.",
+              "math": "\\frac{1}{1 - v^2} \\equiv \\frac{B}{1 + v} + \\frac{C}{1 - v} \\implies 1 \\equiv B(1 - v) + C(1 + v)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find constants $B$ and $C$",
+              "explanation": "Substitute $v = -1$ to find $B$, and $v = 1$ to find $C$.",
+              "math": "v = -1: \\; 1 = 2B \\implies B = \\frac{1}{2}; \\qquad v = 1: \\; 1 = 2C \\implies C = \\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate both partial fractions with moduli",
+              "explanation": "Integrate each term carefully (note the minus sign from the chain rule on $\\int \\frac{1}{1 - v}\\,\\mathrm{d}v$).",
+              "math": "\\int \\left( \\frac{\\frac{1}{2}}{1 + v} + \\frac{\\frac{1}{2}}{1 - v} \\right) \\mathrm{d}v = \\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + c",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Express the constant of integration using $A > 0$",
+              "explanation": "Write $c = \\frac{1}{2}\\ln A$ (or equivalently $A = \\mathrm{e}^{2c} > 0$) and combine the logarithms using log laws.",
+              "math": "\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to write $\\frac{1}{1 - v^2}$ in the form $\\frac{B}{1 + v} + \\frac{C}{1 - v}$.",
+            "A1: $B = \\frac{1}{2}$ and $C = \\frac{1}{2}$.",
+            "(M1): Attempt to integrate their partial fractions.",
+            "A1: $\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v|$ (moduli must be present).",
+            "A1: $+ \\frac{1}{2}\\ln A$ (or $+ c$ with $\\mathrm{e}^{2c} = A$ and moduli present).",
+            "AG: $= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$.",
+            "Note: Award no marks for attempts at integration that do not involve partial fractions."
+          ],
+          "examinerNotes": "Modulus bars are strictly required inside the logarithms for full credit in both integration marks."
+        },
+        {
+          "id": "(f)",
+          "marks": 5,
+          "context": "Recall that $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$ with $v = \\frac{y}{x}$, $x \\neq 0$, $y \\neq \\pm x$.",
+          "prompt": "Hence, show that a solution to the original differential equation may be expressed in the form $x^2 = \\left| \\frac{A(x + y)}{x - y} \\right|$, where $A$ is a positive constant.",
+          "steps": [
+            {
+              "label": "Separate variables",
+              "explanation": "Divide both sides of $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$ by $x(1 - v^2)$ and integrate.",
+              "math": "\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the result from part (e)",
+              "explanation": "Integrate the left-hand side with modulus bars and substitute the integral from part (e) on the right-hand side (the single constant $A$ absorbs any constant from the left).",
+              "math": "\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use the power rule of logarithms and exponentiate",
+              "explanation": "Multiply both sides by $2$ and bring the factor of $2$ inside the logarithm, then exponentiate both sides (noting $|x|^2 = x^2$).",
+              "math": "\\ln|x|^2 = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right| \\implies x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $v = \\frac{y}{x}$ and simplify",
+              "explanation": "Replace $v$ with $\\frac{y}{x}$ and multiply numerator and denominator inside the modulus by $x$ (which leaves the ratio unchanged for $x \\neq 0$).",
+              "math": "x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| = \\left|\\frac{A(x + y)}{x - y}\\right|",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to separate variables and integrate $\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}$.",
+            "A1: $\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$.",
+            "(M1): Attempt to use power rule of logs.",
+            "A1: $|x| = \\left|\\frac{A(1 + v)}{1 - v}\\right|^{\\frac{1}{2}}$ OR $x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|$.",
+            "A1: $x^2 = \\left|\\frac{A(1 + y/x)}{1 - y/x}\\right|$ leading to $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$ (AG).",
+            "Note: Award at most (M1)A1(M1)A1A0 for incorrect use or omission of moduli."
+          ],
+          "examinerNotes": "Keeping the modulus bars consistent at every step is essential; dropping them before part (g) loses the final A1 mark."
+        },
+        {
+          "id": "(g)",
+          "marks": 4,
+          "context": "Now consider only the case where $\\frac{A(x + y)}{x - y} > 0$.",
+          "prompt": "Show that a solution to the original differential equation is $y = \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "steps": [
+            {
+              "label": "Remove the modulus bars",
+              "explanation": "Since $\\frac{A(x + y)}{x - y} > 0$, the absolute value equals the expression itself.",
+              "math": "x^2 = \\frac{A(x + y)}{x - y}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear the denominator and expand",
+              "explanation": "Multiply both sides by $(x - y)$ and expand both sides.",
+              "math": "x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay",
+              "markTag": "M1"
+            },
+            {
+              "label": "Collect $y$ terms and factor out $y$",
+              "explanation": "Move all $y$ terms to one side and all remaining terms to the other, then factor out $y$.",
+              "math": "x^3 - Ax = x^2 y + Ay \\implies x(x^2 - A) = y(x^2 + A)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $y$",
+              "explanation": "Divide both sides by $(x^2 + A)$, which is strictly positive since $A > 0$.",
+              "math": "y = \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(A1): $x^2 = \\frac{A(x + y)}{x - y}$.",
+            "M1: Attempt to clear denominator giving $x^3 - x^2 y = Ax + Ay$.",
+            "M1: Attempt to isolate $y$ giving $x^3 - Ax = x^2 y + Ay$.",
+            "A1: Factor out $y$: $x(x^2 - A) = y(x^2 + A)$ (or $x^3 - Ax = y(x^2 + A)$).",
+            "AG: $y = \\frac{x(x^2 - A)}{x^2 + A}$.",
+            "Note: The $y$ must be factored out for the final A1."
+          ],
+          "examinerNotes": "Make sure to explicitly show the factored line $y(x^2 + A) = x^3 - Ax$ before dividing through to obtain the given result."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.4-q2",
+      "label": "Q2",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2026, Paper 2, TZA, Question 4 (calculator allowed; no official mark scheme)",
+      "subtopics": [
+        "Key features of graphs",
+        "Local extrema using GDC",
+        "Equation of line through origin",
+        "Area between a curve and a line"
+      ],
+      "context": "Consider the function $g$ defined as $g(x) = x^3 - 3x + 2\\sin x$, where $x \\in \\mathbb{R}$.\n\nThe graph of $g$ has a local maximum at point $A$ and a local minimum at point $B$. The line $(AB)$ passes through the origin $O$ at $(0, 0)$.\n\nThe region $R$ is enclosed by the graph of $g$ and the line segment $[OB]$, as shown on the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-4-key-features-intersections/q2-stem-graph.svg",
+          "alt": "Graph of y = g(x) showing local maximum at A, local minimum at B, the line (AB) passing through the origin O(0, 0), and the region R enclosed between the graph of g and line segment [OB].",
+          "caption": "Graph of $y = g(x)$, line $(AB)$ through $O$, and enclosed region $R$."
+        }
+      ],
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 2,
+          "prompt": "Find the coordinates of point $A$ and the coordinates of point $B$.",
+          "steps": [
+            {
+              "label": "Locate the local extrema on your GDC (or set $g'(x) = 0$)",
+              "explanation": "Make sure your GDC is in **radians**. Graph $g(x) = x^3 - 3x + 2\\sin x$ and use the local max/min feature (or solve $g'(x) = 3x^2 - 3 + 2\\cos x = 0$).",
+              "math": "g'(x) = 3x^2 - 3 + 2\\cos x = 0 \\implies x \\approx \\pm 0.700108"
+            },
+            {
+              "label": "Write the coordinates of $A$ and $B$ to 3 significant figures",
+              "explanation": "Since $g(x)$ is odd, $A$ and $B$ are symmetric about the origin $O(0, 0)$. Evaluating $g(\\pm 0.700108)$ gives:",
+              "math": "A(-0.700,\\; 0.469), \\qquad B(0.700,\\; -0.469)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme published for May 2026 (phone scan). Expected IB marking:",
+            "A1: Local maximum $A(-0.700, 0.469)$ (more precisely $(-0.700108\\ldots, 0.468565\\ldots)$).",
+            "A1: Local minimum $B(0.700, -0.469)$ (more precisely $(0.700108\\ldots, -0.468565\\ldots)$)."
+          ],
+          "examinerNotes": "Always verify your GDC is set to **radians** whenever a trigonometric term like $2\\sin x$ appears in a calculus or graphing problem."
+        },
+        {
+          "id": "(b)",
+          "marks": 5,
+          "prompt": "Find the area of $R$.",
+          "steps": [
+            {
+              "label": "Find the equation of the line $(OB)$",
+              "explanation": "The line passes through $O(0, 0)$ and $B(x_B, y_B)$, so its equation is $y = mx$ with $m = \\frac{y_B}{x_B}$. Keep full unrounded precision from part (a) in your calculator.",
+              "math": "m = \\frac{-0.4685646\\ldots}{0.7001084\\ldots} \\approx -0.6692744 \\implies y = -0.6692744\\,x",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Determine which curve lies on top on $[0, x_B]$",
+              "explanation": "From the diagram, the line segment $[OB]$ lies **above** the curve $y = g(x)$ over the entire interval $0 < x < x_B$. Therefore, the integrand is $\\text{upper} - \\text{lower} = mx - g(x)$.",
+              "math": "\\text{Area}(R) = \\int_{0}^{x_B} \\big(mx - g(x)\\big)\\,\\mathrm{d}x",
+              "markTag": "(M1)",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-4-key-features-intersections/q2-b-region-r.svg",
+                  "alt": "Zoomed diagram of the shaded region R enclosed between the upper line segment [OB] (y = -0.669x) and the lower curve y = g(x) from x = 0 to x = 0.700.",
+                  "caption": "Region $R$ lies below $y = -0.669x$ and above $y = g(x)$ for $0 \\le x \\le 0.700$."
+                }
+              ]
+            },
+            {
+              "label": "Set up and evaluate the definite integral",
+              "explanation": "Substitute $g(x) = x^3 - 3x + 2\\sin x$ and evaluate on your GDC (or via the antiderivative $\\left[\\frac{m+3}{2}x^2 - \\frac{x^4}{4} + 2\\cos x\\right]_0^{x_B}$).",
+              "math": "\\text{Area}(R) = \\int_{0}^{0.700108\\ldots} \\big(-0.6692744\\,x - (x^3 - 3x + 2\\sin x)\\big)\\,\\mathrm{d}x \\approx 0.0406871",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round the final answer to 3 significant figures",
+              "explanation": "State the area clearly to 3 significant figures (retaining exact intermediate values avoids rounding error).",
+              "math": "\\text{Area}(R) = 0.0407 \\text{ (3 s.f.)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme published for May 2026 (phone scan). Expected IB marking:",
+            "(M1)(A1): Gradient $m = \\frac{y_B}{x_B} \\approx -0.66927$ and line equation $y = -0.669x$.",
+            "(M1): Correct integral setup $\\int_0^{x_B} (mx - g(x))\\,\\mathrm{d}x$ (or equivalent: $\\left|\\int_0^{x_B} g(x)\\,\\mathrm{d}x\\right| - \\frac{1}{2}x_B|y_B| = 0.20471 - 0.16402$).",
+            "(A1): Unrounded value $0.040687\\ldots$.",
+            "A1: Final answer $0.0407$ (to 3 s.f.)."
+          ],
+          "examinerNotes": "Rounding $x_B$, $y_B$, or $m$ too early to 3 s.f. can shift the tiny area $0.0407$ noticeably—always store full precision in your GDC variables. Alternatively, you can subtract the right triangle area $\\frac{1}{2}x_B|y_B| \\approx 0.16402$ from $\\left|\\int_0^{x_B} g(x)\\,\\mathrm{d}x\\right| \\approx 0.20471$ to cross-check $0.04069$."
+        }
+      ]
+    }
+  ]
+}

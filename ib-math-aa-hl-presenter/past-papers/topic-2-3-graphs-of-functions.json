@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 2.3",
+  "topicTitle": "Graphs of functions",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — SL 2.3",
+  "questions": [
+    {
+      "id": "math-t2-2.3-q1",
+      "label": "Graph, Inverse, and Reciprocal Trig Value",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 2, TZ1, Q6 (GDC)",
+      "subtopics": [
+        "graphs of functions",
+        "sketching graphs",
+        "x-intercept",
+        "inverse function",
+        "cotangent",
+        "secant",
+        "vertical asymptote"
+      ],
+      "context": "Consider the function $f(x) = 4\\cot x + \\sin x$, where $0 < x < \\pi$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write",
+          "prompt": "Write $f(x)$ in terms of $\\sin x$ and $\\cos x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Express cotangent in terms of sine and cosine",
+              "explanation": "From the definition of the reciprocal trigonometric ratio, $\\cot x = \\frac{\\cos x}{\\sin x}$ (for $\\sin x \\neq 0$, which holds on the domain $0 < x < \\pi$). Substitute this into $f(x)$.",
+              "math": "f(x) = \\frac{4\\cos x}{\\sin x} + \\sin x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(f(x) =) \\frac{4\\cos x}{\\sin x} + \\sin x$ **A1**"
+          ],
+          "examinerNotes": "Note that $\\cot x$ is not usually built into graphing calculators directly, so rewriting it as $\\frac{\\cos x}{\\sin x}$ prepares you to enter $f(x)$ into your GDC for part (a)(ii). Remember that part (a) carries [3 marks] in total across (i) and (ii)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Sketch",
+          "prompt": "Hence or otherwise, sketch the graph of $y = f(x)$, showing the value of the $x$-intercept.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 3.5,
+            "xStep": 0.5,
+            "yMin": -12,
+            "yMax": 12,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Determine asymptotic behaviour and shape on $(0, \\pi)$",
+              "explanation": "Enter $y = \\frac{4\\cos x}{\\sin x} + \\sin x$ into your GDC in radian mode with window $0 < x < \\pi$. As $x \\to 0^+$, $\\sin x \\to 0^+$ and $\\cos x \\to 1$, so $f(x) \\to +\\infty$. As $x \\to \\pi^-$, $\\sin x \\to 0^+$ and $\\cos x \\to -1$, so $f(x) \\to -\\infty$. The curve is strictly decreasing across a single smooth branch with vertical asymptotes at $x = 0$ and $x = \\pi$.",
+              "math": "\\lim_{x \\to 0^+} f(x) = +\\infty, \\qquad \\lim_{x \\to \\pi^-} f(x) = -\\infty",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the $x$-intercept using your GDC",
+              "explanation": "Solve $f(x) = 0$ on $0 < x < \\pi$ using your calculator root/zero finder (or equivalently solve $4\\cos x + \\sin^2 x = 0$).",
+              "math": "f(x) = 0 \\implies x = 1.80911\\ldots \\approx 1.81",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch the complete curve",
+              "explanation": "Draw a single strictly decreasing curve approaching the vertical asymptotes at $x = 0$ and $x = \\pi$, showing the inflection-like flattening near $x = \\frac{\\pi}{2}$ (where $f\\left(\\frac{\\pi}{2}\\right) = 1$) and clearly labelling the $x$-intercept at $1.81$ (or $(1.81, 0)$).",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-3-graphs-of-functions/q1-a-ii-graph-answer.svg",
+                  "alt": "Sketch of y = 4 cot x + sin x on 0 < x < pi showing vertical asymptotes at x = 0 and x = pi and x-intercept at 1.81",
+                  "caption": "Graph of $y = f(x)$ on $0 < x < \\pi$ with $x$-intercept at $x \\approx 1.81$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct domain and curvature (single strictly decreasing branch on $0 < x < \\pi$ with asymptotic behaviour at $x = 0$ and $x = \\pi$; absence of $\\pi$ label on $x$-axis is condoned; award **A0** if the graph is not a function) **A1**",
+            "Correct $x$-intercept at $x = 1.80911\\ldots = 1.81$ (accept coordinates $(1.81, 0)$; this mark is independent of the first **A1**) **A1**"
+          ],
+          "examinerNotes": "Make sure your GDC is set to **radians** since the domain is $0 < x < \\pi$. Even if you sketch the curve slightly off, marking the exact 3 s.f. intercept $1.81$ still earns the independent second **A1** mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $f^{-1}(2)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Relate the inverse value to an equation in $f(x)$",
+              "explanation": "By definition of an inverse function, $x = f^{-1}(2)$ means $f(x) = 2$ for $0 < x < \\pi$. Because $f$ is strictly decreasing on this domain, there is a unique solution.",
+              "math": "f^{-1}(2) = x \\iff f(x) = 2 \\iff \\frac{4\\cos x}{\\sin x} + \\sin x = 2"
+            },
+            {
+              "label": "Solve graphically with your GDC",
+              "explanation": "Find the intersection of $y = f(x)$ and $y = 2$ on $(0, \\pi)$ using your GDC, and round to three significant figures.",
+              "math": "x = 1.31837\\ldots \\approx 1.32",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f^{-1}(2) = 1.31837\\ldots = 1.32$ **A1**"
+          ],
+          "examinerNotes": "Do not try to find an algebraic formula for $f^{-1}(x)$. On Paper 2, you are expected to read off the intersection of $y = f(x)$ and the horizontal line $y = 2$ directly from your GDC."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "It is given that $\\sec \\alpha = 1.5$, where $0 < \\alpha < \\pi$.",
+          "prompt": "Find the value of $f(\\alpha)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the reciprocal definition of secant",
+              "explanation": "From the IB Math AA HL Formula Booklet (AHL 3.9), $\\sec x = \\frac{1}{\\cos x}$. Convert $1.5 = \\frac{3}{2}$ to find $\\cos \\alpha$.",
+              "math": "\\sec \\alpha = \\frac{1}{\\cos \\alpha} = \\frac{3}{2} \\implies \\cos \\alpha = \\frac{2}{3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Determine $\\sin \\alpha$ (or find $\\alpha$ directly)",
+              "explanation": "Since $\\cos \\alpha = \\frac{2}{3} > 0$ and $0 < \\alpha < \\pi$, $\\alpha$ lies in the first quadrant ($0 < \\alpha < \\frac{\\pi}{2}$), so $\\sin \\alpha > 0$. Using $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$ gives the exact value of $\\sin \\alpha$. (Alternatively, using your GDC, $\\alpha = \\arccos\\left(\\frac{2}{3}\\right) = 0.841068\\ldots$ radians.)",
+              "math": "\\sin \\alpha = \\sqrt{1 - \\left(\\frac{2}{3}\\right)^2} = \\sqrt{\\frac{5}{9}} = \\frac{\\sqrt{5}}{3} \\qquad (\\text{or } \\alpha = \\arccos\\tfrac{2}{3} = 0.841068\\ldots)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate $f(\\alpha)$",
+              "explanation": "Substitute $\\cos \\alpha = \\frac{2}{3}$ and $\\sin \\alpha = \\frac{\\sqrt{5}}{3}$ into $f(\\alpha) = \\frac{4\\cos \\alpha}{\\sin \\alpha} + \\sin \\alpha$, and simplify with a rationalised denominator. (Equivalently, evaluate $f(0.841068\\ldots)$ on your GDC.)",
+              "math": "f(\\alpha) = \\frac{4\\left(\\frac{2}{3}\\right)}{\\frac{\\sqrt{5}}{3}} + \\frac{\\sqrt{5}}{3} = \\frac{8}{\\sqrt{5}} + \\frac{\\sqrt{5}}{3} = \\frac{24 + 5}{3\\sqrt{5}} = \\frac{29}{3\\sqrt{5}} = \\frac{29\\sqrt{5}}{15} \\approx 4.32",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (GDC): Recognition that $\\sec x = \\frac{1}{\\cos x}$ **(M1)**; $\\cos \\alpha = \\frac{2}{3}$ and $\\alpha = \\arccos\\frac{2}{3} = 0.841068\\ldots$ **(A1)** (or $\\alpha = \\operatorname{arcsec} 1.5 = 0.841068\\ldots$ **(A2)**); $f(\\alpha) = f(0.841068\\ldots) = 4.32306\\ldots = 4.32$ (or $\\frac{29\\sqrt{5}}{15}$) **A1**",
+            "Method 2 (exact): Recognition that $\\sec x = \\frac{1}{\\cos x}$ **(M1)**; $\\cos \\alpha = \\frac{2}{3}$, $\\sin \\alpha = \\frac{\\sqrt{5}}{3}$ (or $\\cot \\alpha = \\frac{2}{\\sqrt{5}}$) **(A1)**; $f(\\alpha) = \\frac{4(2/3)}{\\sqrt{5}/3} + \\frac{\\sqrt{5}}{3} = \\frac{29\\sqrt{5}}{15}$ ($= 4.32306\\ldots = 4.32$) **A1**"
+          ],
+          "examinerNotes": "Keep full calculator precision for $\\alpha = 0.841068\\ldots$ if using the GDC method—rounding $\\alpha$ early to $0.841$ can introduce rounding error in $f(\\alpha)$. Notice how clean the exact method is too: $\\cos \\alpha = \\frac{2}{3}$ gives $\\frac{29\\sqrt{5}}{15}$ with no calculator rounding risk."
+        }
+      ]
+    }
+  ]
+}
