@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 2.11",
+  "topicTitle": "Transformations of graphs",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — SL 2.11",
+  "questions": [
+    {
+      "id": "math-t2-2.11-q1",
+      "label": "May 2025 P1 TZ2 Q10",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ2, Question 10 (no calculator)",
+      "subtopics": [
+        "transformations of graphs",
+        "inverse functions",
+        "exponentials and logarithms",
+        "composite functions",
+        "rational functions",
+        "definite integration",
+        "area under a curve"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 4^x$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $f^{-1}(8)$. Express your answer in the form $\\frac{p}{q}$ where $p, q \\in \\mathbb{Z}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate $f^{-1}(8)$ to $f(x) = 8$",
+              "explanation": "By definition of the inverse function, $f^{-1}(8) = x$ is equivalent to solving $f(x) = 8$ (or equivalently writing $f^{-1}(x) = \\log_4 x$ and evaluating $\\log_4 8$).",
+              "math": "4^x = 8 \\quad \\Longleftrightarrow \\quad f^{-1}(8) = \\log_4 8",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Express with a common base (or change base of logs)",
+              "explanation": "Write both $4$ and $8$ as powers of $2$ (using SL 1.5/1.7 index laws: $(a^m)^n = a^{mn}$), or apply the change-of-base formula $\\log_a b = \\frac{\\log_c b}{\\log_c a}$ with base $2$.",
+              "math": "(2^2)^x = 2^3 \\implies 2^{2x} = 2^3 \\qquad \\text{or} \\qquad \\log_4 8 = \\frac{\\log_2 8}{\\log_2 4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $x$",
+              "explanation": "Equating exponents gives $2x = 3$, so $f^{-1}(8) = \\frac{3}{2}$ (which matches $\\frac{3}{2}$ from the change-of-base method).",
+              "math": "2x = 3 \\implies f^{-1}(8) = \\frac{3}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$4^x = 8$ OR $f^{-1}(x) = \\log_4 x$ OR $f^{-1}(8) = \\log_4 8$ — **(A1)**",
+            "Attempt to use indices with the same base OR change of base of logs (e.g. $2^{2x} = 2^3$, $4^x = 4^{3/2}$, $\\log_4 4^{3/2}$, or $\\frac{\\log_2 8}{\\log_2 4}$) — **(M1)**",
+            "$f^{-1}(8) = \\frac{3}{2}$ — **A1**"
+          ],
+          "examinerNotes": "Expressing both sides in base $2$ is quick and avoids calculator use. Remember to check the final answer: $4^{3/2} = (\\sqrt{4})^3 = 2^3 = 8$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "The function $g$ is defined by $g(x) = 1 + \\log_2 x$, where $x \\in \\mathbb{R}^+$.",
+          "prompt": "Find an expression for $g^{-1}(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $y = g(x)$ and interchange $x$ and $y$",
+              "explanation": "To find the inverse of $g$, write $y = 1 + \\log_2 x$ and swap the variables $x$ and $y$.",
+              "math": "x = 1 + \\log_2 y",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Isolate $y$ using the definition of a logarithm",
+              "explanation": "Subtract $1$ from both sides, then rewrite in exponential form using $a^c = b \\iff \\log_a b = c$ (SL 1.5).",
+              "math": "x - 1 = \\log_2 y \\implies y = 2^{x-1} \\implies g^{-1}(x) = 2^{x-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Interchanging $x$ and $y$ (seen anywhere), e.g. $x = 1 + \\log_2 y$ or $y - 1 = \\log_2 x$ — **(M1)**",
+            "$x - 1 = \\log_2 y$ or $2^{y-1} = x$ leading to $g^{-1}(x) = 2^{x-1}$ (or equivalent, e.g. $\\frac{2^x}{2}$) — **A1**"
+          ],
+          "examinerNotes": "Isolate the logarithm term *before* exponentiating. Always state the final answer explicitly as $g^{-1}(x) = 2^{x-1}$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Describe",
+          "context": "Recall that $f(x) = 4^x$ and $g^{-1}(x) = 2^{x-1}$.",
+          "prompt": "Describe a sequence of transformations that transforms the graph of $y = g^{-1}(x)$ to the graph of $y = f(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite $f(x)$ with base $2$",
+              "explanation": "Express $f(x) = 4^x$ in the same base as $g^{-1}(x) = 2^{x-1}$ so the graph transformations are easy to identify.",
+              "math": "f(x) = 4^x = (2^2)^x = 2^{2x}",
+              "markTag": ""
+            },
+            {
+              "label": "Identify a valid sequence (Method 1: two horizontal transformations)",
+              "explanation": "First replace $x$ by $x + 1$ (a horizontal translation of $1$ unit to the left) to map $2^{x-1}$ to $2^{(x+1)-1} = 2^x$. Then replace $x$ by $2x$ (a horizontal stretch of scale factor $\\frac{1}{2}$) to map $2^x$ to $2^{2x}$. Order matters for two horizontal transformations.",
+              "math": "2^{x-1} \\xrightarrow{\\text{translate left } 1} 2^x \\xrightarrow{\\text{horiz. stretch factor } \\frac{1}{2}} 2^{2x} = 4^x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Alternative sequence (Method 2: one horizontal, one vertical)",
+              "explanation": "Equivalently, a horizontal stretch with scale factor $\\frac{1}{2}$ maps $2^{x-1}$ to $2^{2x-1} = \\frac{1}{2}\\cdot 2^{2x}$, and a vertical stretch with scale factor $2$ maps $2^{2x-1}$ to $2\\cdot 2^{2x-1} = 2^{2x}$. Because one transformation is horizontal and one is vertical, their order does not matter.",
+              "math": "2^{x-1} \\xrightarrow{\\text{horiz. stretch factor } \\frac{1}{2}} 2^{2x-1} \\xrightarrow{\\text{vert. stretch factor } 2} 2 \\cdot 2^{2x-1} = 2^{2x}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1**: A horizontal translation/shift by $1$ unit to the left (do not accept 'move'), followed by a horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (accept horizontal compression by a factor of $2$). One correct transformation: **A1**; two correct transformations in the correct order: **A1**.",
+            "**Method 2**: Horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (accept horizontal compression by a factor of $2$) — **A1**; vertical stretch/dilation with scale factor $2$ — **A1**. (A1s awarded independently as order is not important.)"
+          ],
+          "examinerNotes": "Watch the transformation direction and order carefully! Replacing $x$ by $x+1$ translates *left*, and reversing Method 1 gives $2^{2x-1} \\to 2^{2(x+1)-1} = 2^{2x+1} \\ne 2^{2x}$. Never use the word 'move'—use 'translation' or 'shift', and 'stretch' or 'dilation'."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Recall that $f(x) = 4^x$ and $g(x) = 1 + \\log_2 x$, where $x \\in \\mathbb{R}^+$.",
+          "prompt": "Show that $(f \\circ g)(x) = 4x^2$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $g(x)$ into $f(x)$",
+              "explanation": "By definition of composition of functions, $(f \\circ g)(x) = f(g(x))$.",
+              "math": "(f \\circ g)(x) = f(1 + \\log_2 x) = 4^{1 + \\log_2 x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Split the exponent and rewrite base $4$ as $2^2$",
+              "explanation": "Use $a^{m+n} = a^m a^n$ and $4 = 2^2$ so the base of the power matches the base of the logarithm.",
+              "math": "4^{1 + \\log_2 x} = 4 \\times 4^{\\log_2 x} = 4 \\times 2^{2\\log_2 x}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the power law and inverse property of logs",
+              "explanation": "Use $n\\log_a b = \\log_a b^n$ and then $a^{\\log_a u} = u$ to simplify to $4x^2$.",
+              "math": "4 \\times 2^{\\log_2 x^2} = 4x^2",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find composite function $f(1 + \\log_2 x) = 4^{1 + \\log_2 x}$ (in any order) — **M1**",
+            "$4 \\times 4^{\\log_2 x}$ OR $4 \\times 2^{2\\log_2 x}$ OR $4^{\\log_2 2x}$ OR $2^{2+2\\log_2 x}$ OR $4^{\\log_4 4 + 2\\log_4 x}$ — **(A1)**",
+            "$= 4 \\times 2^{\\log_2 x^2}$ OR $2^{\\log_2(2x)^2}$ OR $4^{\\log_4(4x^2)}$ — **A1**",
+            "$= 4x^2$ — **AG**"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, do not jump directly from $4 \\times 2^{2\\log_2 x}$ to $4x^2$. Show the intermediate step $2^{\\log_2 x^2}$ explicitly."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1}$, $x \\ne -\\frac{1}{2}$.",
+          "prompt": "Show that $2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator of $2x + 1$",
+              "explanation": "Write $2x - 1$ as $\\frac{(2x-1)(2x+1)}{2x+1}$ so all terms share the denominator $2x + 1$.",
+              "math": "2x - 1 + \\frac{1}{2x+1} = \\frac{(2x-1)(2x+1) + 1}{2x+1}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Expand the difference of two squares and simplify",
+              "explanation": "Apply $(a-b)(a+b) = a^2 - b^2$ to expand $(2x-1)(2x+1) = 4x^2 - 1$, then cancel $-1 + 1$.",
+              "math": "= \\frac{4x^2 - 1 + 1}{2x+1} = \\frac{4x^2}{2x+1}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "$2x - 1 + \\frac{1}{2x+1} = \\frac{(2x-1)(2x+1) + 1}{2x+1}$ — **(A1)**",
+            "$= \\frac{4x^2 - 1 + 1}{2x+1}$ — **A1**",
+            "$2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$ — **AG** (accept working from RHS to LHS)."
+          ],
+          "examinerNotes": "Working from the left-hand side to the right-hand side is usually cleaner and less error-prone than algebraic long division."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1}$, $x \\ne -\\frac{1}{2}$, and $2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$.\n\nThe following diagram shows part of the graph of $h$. Let $R$ be the region enclosed by the graph of $h$ and the $x$-axis, between the lines $x = 1$ and $x = 3$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-11-transformations-of-graphs/q1-graph.svg",
+              "alt": "Graph of h(x) = 4x^2/(2x+1) for x >= 0 showing the shaded region R bounded by the curve h, the x-axis, and the vertical lines x = 1 and x = 3.",
+              "caption": "Graph of $y = h(x)$ with shaded region $R$ between $x = 1$ and $x = 3$"
+            }
+          ],
+          "prompt": "Hence or otherwise, find the area of $R$, giving your answer in the form $p + q\\ln r$, where $p, q, r \\in \\mathbb{Q}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the definite integral using part (d)(i)",
+              "explanation": "Since $h(x) > 0$ on $[1, 3]$, the area of $R$ is $\\int_1^3 h(x)\\,\\mathrm{d}x$. Replace $h(x)$ with the decomposed form from part (d)(i).",
+              "math": "A = \\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Integrate $2x - 1$ to get $x^2 - x$. For $\\frac{1}{2x+1}$, use the chain rule in reverse: $\\int \\frac{1}{ax+b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax+b| + C$.",
+              "math": "= \\left[x^2 - x + \\frac{1}{2}\\ln|2x+1|\\right]_1^3",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Substitute the limits $x = 3$ and $x = 1$",
+              "explanation": "Evaluate the antiderivative at the upper limit $x = 3$ and subtract its value at the lower limit $x = 1$.",
+              "math": "= \\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify using logarithm laws",
+              "explanation": "Combine the constant terms and use $\\ln a - \\ln b = \\ln\\left(\\frac{a}{b}\\right)$ to express the answer in the required form $p + q\\ln r$.",
+              "math": "A = 6 + \\frac{1}{2}(\\ln 7 - \\ln 3) = 6 + \\frac{1}{2}\\ln\\frac{7}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Enclosed area is $\\int_1^3 \\left(2x - 1 + \\frac{1}{2x+1}\\right)\\,\\mathrm{d}x$; attempt to integrate (at least one correct term or $\\ln(2x+1)$ seen) — **(M1)**",
+            "$= x^2 - x + \\frac{1}{2}\\ln|2x+1|(+c)$ (award **A1** for $x^2 - x$ and **A1** for $\\frac{1}{2}\\ln|2x+1|$; accept $\\frac{1}{2}\\ln(2x+1)$) — **A1A1**",
+            "Substitute correct limits into their integrated expression and subtract: $\\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)$ — **(M1)**",
+            "$A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}$ (or equivalent in the form $p + q\\ln r$) — **A1**"
+          ],
+          "examinerNotes": "A very common error is forgetting the factor of $\\frac{1}{2}$ from the inner derivative of $2x+1$ when integrating $\\frac{1}{2x+1}$. Always differentiate your antiderivative mentally to check!"
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.11-q2",
+      "label": "November 2025 P1 TZ1 Q8",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "November 2025, Paper 1, TZ1, Question 8 (no calculator)",
+      "subtopics": [
+        "transformations of graphs",
+        "trigonometric identities",
+        "compound angle identities",
+        "double angle identities",
+        "horizontal stretch and translation"
+      ],
+      "context": "No calculator is permitted for this question.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\sin 3\\theta \\equiv 3\\sin\\theta - 4\\sin^3\\theta$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the compound angle identity (Method 1)",
+              "explanation": "Write $3\\theta = 2\\theta + \\theta$ and expand using the Formula Booklet identity $\\sin(A + B) = \\sin A \\cos B + \\cos A \\sin B$ (SL 3.6).",
+              "math": "\\sin 3\\theta = \\sin(2\\theta + \\theta) = \\sin 2\\theta \\cos\\theta + \\cos 2\\theta \\sin\\theta",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply double-angle identities",
+              "explanation": "Use $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ and $\\cos 2\\theta = 1 - 2\\sin^2\\theta$ (SL 3.6) to move toward an expression solely in $\\sin\\theta$.",
+              "math": "= 2\\sin\\theta\\cos^2\\theta + (1 - 2\\sin^2\\theta)\\sin\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Replace $\\cos^2\\theta$ using the Pythagorean identity",
+              "explanation": "Substitute $\\cos^2\\theta = 1 - \\sin^2\\theta$ so every term is expressed in terms of $\\sin\\theta$.",
+              "math": "= 2\\sin\\theta(1 - \\sin^2\\theta) + (1 - 2\\sin^2\\theta)\\sin\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand and collect like terms",
+              "explanation": "Multiply out the brackets and combine the $\\sin\\theta$ and $\\sin^3\\theta$ terms to obtain the required identity.",
+              "math": "= 2\\sin\\theta - 2\\sin^3\\theta + \\sin\\theta - 2\\sin^3\\theta = 3\\sin\\theta - 4\\sin^3\\theta",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**Method 1 (Angle sum formula)**: Attempt to use angle sum formula — **M1**; $\\sin 2\\theta\\cos\\theta + \\cos 2\\theta\\sin\\theta$ — **A1**; attempt to use a double angle identity or the Pythagorean identity ($2\\sin\\theta\\cos^2\\theta + (1-2\\sin^2\\theta)\\sin\\theta$ or $2\\sin\\theta(1-\\sin^2\\theta) + \\cos 2\\theta\\sin\\theta$) — **M1**; $2\\sin\\theta(1-\\sin^2\\theta) + (1-2\\sin^2\\theta)\\sin\\theta$ (or equivalent) — **A1**; $3\\sin\\theta - 4\\sin^3\\theta$ — **AG**.",
+            "**Method 2 (De Moivre's Theorem)**: $(\\cos\\theta + \\mathrm{i}\\sin\\theta)^3 = \\cos 3\\theta + \\mathrm{i}\\sin 3\\theta$ — **A1**; attempt to expand LHS giving $\\cos^3\\theta - 3\\cos\\theta\\sin^2\\theta + \\mathrm{i}(3\\cos^2\\theta\\sin\\theta - \\sin^3\\theta)$ — **M1**; comparing imaginary parts — **M1**; $\\sin 3\\theta = 3\\cos^2\\theta\\sin\\theta - \\sin^3\\theta$ — **A1**; $(\\sin 3\\theta =) 3\\sin\\theta - 4\\sin^3\\theta$ — **AG**."
+          ],
+          "examinerNotes": "Choosing $\\cos 2\\theta = 1 - 2\\sin^2\\theta$ immediately minimizes algebra because the target identity contains only $\\sin\\theta$. HL students may also use De Moivre's Theorem and compare imaginary parts."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Describe",
+          "context": "From part (a), $\\sin 3\\theta \\equiv 3\\sin\\theta - 4\\sin^3\\theta$.",
+          "prompt": "Hence, describe a sequence of transformations that maps the graph of $y = \\sin\\theta$ onto the graph of $y = 6\\sin\\left(\\theta + \\frac{\\pi}{6}\\right) - 8\\sin^3\\left(\\theta + \\frac{\\pi}{6}\\right)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Factor out $2$ and apply the result of part (a)",
+              "explanation": "Notice that the coefficients $6$ and $-8$ are twice $3$ and $-4$. Factor out $2$ and apply $\\sin 3u \\equiv 3\\sin u - 4\\sin^3 u$ with $u = \\theta + \\frac{\\pi}{6}$.",
+              "math": "y = 2\\left[3\\sin\\left(\\theta + \\frac{\\pi}{6}\\right) - 4\\sin^3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right] = 2\\sin\\left(3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right) = 2\\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the vertical transformation",
+              "explanation": "The leading coefficient $2$ multiplies the output of the sine function, producing a vertical stretch of scale factor $2$. (Because it is vertical, it can appear anywhere in the sequence.)",
+              "math": "y \\mapsto 2y \\quad \\text{(vertical stretch, scale factor } 2\\text{)}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Identify the horizontal transformations in the correct order",
+              "explanation": "Using the factored form $y = 2\\sin\\left(3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right)$: first apply a horizontal stretch of scale factor $\\frac{1}{3}$ ($\\sin\\theta \\to \\sin 3\\theta$), **followed by** a horizontal translation of $\\frac{\\pi}{6}$ units to the left ($\\sin 3\\theta \\to \\sin 3\\left(\\theta + \\frac{\\pi}{6}\\right)$). Equivalently, using the expanded form $y = 2\\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)$: first translate left by $\\frac{\\pi}{2}$ units ($\\sin\\theta \\to \\sin\\left(\\theta + \\frac{\\pi}{2}\\right)$), **followed by** a horizontal stretch of scale factor $\\frac{1}{3}$ ($\\sin\\left(\\theta + \\frac{\\pi}{2}\\right) \\to \\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)$).",
+              "math": "\\sin\\theta \\xrightarrow{\\text{horiz. stretch } \\frac{1}{3}} \\sin 3\\theta \\xrightarrow{\\text{left } \\frac{\\pi}{6}} \\sin\\left(3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right) \\xrightarrow{\\text{vert. stretch } 2} 2\\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "Attempt to rewrite expression using result of part (a): $y = 2\\sin 3\\left(\\theta + \\frac{\\pi}{6}\\right)$ or $y = 2\\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)$ — **(M1)**",
+            "Vertical stretch factor $2$ (seen anywhere) — **A1**",
+            "Horizontal stretch factor $\\frac{1}{3}$ followed by horizontal translation $\\frac{\\pi}{6}$ to the left — **A2**",
+            "OR horizontal translation $\\frac{\\pi}{2}$ to the left followed by horizontal stretch factor $\\frac{1}{3}$ — **A2**",
+            "Note: Award **A1A0** for correct horizontal transformations specified in the wrong order."
+          ],
+          "examinerNotes": "Order is critical when combining a horizontal stretch and a horizontal translation! Always substitute your transformations step by step back into $y = \\sin\\theta$ to verify that the final equation matches $2\\sin(3\\theta + \\frac{\\pi}{2})$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.11-q3",
+      "label": "November 2025 P1 TZ3 Q3",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "November 2025, Paper 1, TZ3, Question 3 (no calculator)",
+      "subtopics": [
+        "transformations of graphs",
+        "rational functions",
+        "simultaneous equations",
+        "asymptotes",
+        "reciprocal function"
+      ],
+      "context": "The following diagram shows the graph of $y = \\frac{Ax + B}{x - 4}$, where $x \\in \\mathbb{R}$, $x \\ne 4$ and $A, B \\in \\mathbb{Z}$.\n\nThe graph passes through the points $\\text{P}(-10, 1)$ and $\\text{Q}(3, -12)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-11-transformations-of-graphs/q3-graph.svg",
+          "alt": "Graph of the rational function y = (Ax + B)/(x - 4) with unlabeled vertical and horizontal dashed asymptotes, passing through P(-10, 1) on the left branch above the x-axis and Q(3, -12) on the left branch below the x-axis.",
+          "caption": "Graph of $y = \\frac{Ax + B}{x - 4}$ passing through $\\text{P}(-10, 1)$ and $\\text{Q}(3, -12)$"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $A$ and the value of $B$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $\\text{P}(-10, 1)$ and $\\text{Q}(3, -12)$ into the equation",
+              "explanation": "Since both points lie on the graph, their coordinates satisfy $y = \\frac{Ax + B}{x - 4}$. Clear the denominators to form two linear equations in $A$ and $B$.",
+              "math": "1 = \\frac{-10A + B}{-10 - 4} \\implies -14 = -10A + B \\qquad \\text{and} \\qquad -12 = \\frac{3A + B}{3 - 4} \\implies 12 = 3A + B",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Eliminate $B$ to solve for $A$",
+              "explanation": "Subtract the first equation from the second equation to eliminate $B$.",
+              "math": "(3A + B) - (-10A + B) = 12 - (-14) \\implies 13A = 26 \\implies A = 2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $A = 2$ back to find $B$",
+              "explanation": "Substitute $A = 2$ into $3A + B = 12$ and verify with the other equation: $-10(2) + 6 = -14$ (matches).",
+              "math": "3(2) + B = 12 \\implies B = 6 \\implies A = 2,\\; B = 6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute $\\text{P}(-10, 1)$ or $\\text{Q}(3, -12)$ into $y = \\frac{Ax+B}{x-4}$, giving $-14 = -10A + B$ and $12 = 3A + B$ (or equivalent) — **(M1)**",
+            "Attempt to solve their equations simultaneously — **(M1)**",
+            "$A = 2,\\; B = 6$ — **A1**"
+          ],
+          "examinerNotes": "Watch the negative signs when clearing the denominators: $-12 \\times (-1) = +12$ and $1 \\times (-14) = -14$. Quick check against the diagram: $y = \\frac{2x+6}{x-4}$ has horizontal asymptote $y = 2$, which lies just above $\\text{P}(-10, 1)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Describe",
+          "prompt": "Describe a sequence of transformations that would map the graph of $y = \\frac{1}{x}$ onto the graph of $y = \\frac{Ax + B}{x - 4}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Rewrite $y = \\frac{2x + 6}{x - 4}$ in transformation form $P + \\frac{Q}{x - 4}$",
+              "explanation": "Substitute $A = 2$ and $B = 6$ from part (a). Rewrite the numerator as a multiple of $(x - 4)$ plus a remainder (or use polynomial long division).",
+              "math": "y = \\frac{2x + 6}{x - 4} = \\frac{2(x - 4) + 14}{x - 4} = 2 + \\frac{14}{x - 4}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Identify both asymptotes",
+              "explanation": "From $y = 2 + \\frac{14}{x - 4}$ (or from $x - 4 = 0$ and the leading-coefficient ratio $y = \\frac{a}{c}$ in SL 2.8), the graph has a vertical asymptote at $x = 4$ and a horizontal asymptote at $y = 2$.",
+              "math": "\\text{Vertical asymptote: } x = 4, \\qquad \\text{Horizontal asymptote: } y = 2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "State the complete sequence of transformations",
+              "explanation": "Starting from $y = \\frac{1}{x}$, apply a vertical stretch of scale factor $14$ to get $y = \\frac{14}{x}$, followed by a translation by the vector $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ (i.e. $4$ units right and $2$ units up). Equivalently, state: horizontal translation $4$ units to the right; vertical stretch scale factor $14$ **followed by** vertical translation $2$ units up.",
+              "math": "\\frac{1}{x} \\xrightarrow{\\text{vert. stretch } 14} \\frac{14}{x} \\xrightarrow{\\text{translate } \\binom{4}{2}} 2 + \\frac{14}{x - 4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to express $y$ in the form $P + \\frac{Q}{x-4}$ OR attempt to find one or both asymptotes using $x - 4 = 0$ or $y = \\frac{a}{c}$ (dividing coefficients) — **(M1)**",
+            "Recognizing vertical asymptote at $x = 4$ (may be seen anywhere, including labeled on graph or in part (a)) OR horizontal shift $4$ units to the right — **A1**",
+            "Recognizing horizontal asymptote at $y = 2$ (may be seen anywhere, including labeled on graph or in part (a)) OR vertical shift $2$ units up — **A1**",
+            "$\\frac{2x+6}{x-4} = 2 + \\frac{14}{x-4}$ — **(A1)**",
+            "**Either**: horizontal translation $4$ units to the right; vertical stretch scale factor $14$ followed by vertical translation $2$ units up (horizontal translation may be seen anywhere; $y$-axis transformations must be in this order) — **A1**",
+            "**OR**: vertical stretch scale factor $14$; followed by translation (through/by) $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ — **A1**",
+            "Note: Use terms such as *translate* or *shift*, and *dilate* or *stretch*. Do not accept 'move' to describe a transformation."
+          ],
+          "examinerNotes": "Always check the order of the vertical transformations! Translating up by $2$ *before* stretching vertically by $14$ would give $14\\left(\\frac{1}{x} + 2\\right) = \\frac{14}{x} + 28 \\ne \\frac{14}{x} + 2$. Also never write 'move' instead of 'translate' or 'shift'."
+        }
+      ]
+    }
+  ]
+}

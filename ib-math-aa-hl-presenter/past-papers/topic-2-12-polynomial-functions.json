@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 2.12",
+  "topicTitle": "Polynomial functions",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — AHL 2.12",
+  "questions": [
+    {
+      "id": "math-t2-2.12-q1",
+      "label": "May 2025 P1 TZ2 Q5",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ2, Question 5 (no calculator)",
+      "subtopics": [
+        "discriminant",
+        "quadratic inequalities",
+        "product of roots",
+        "Vieta's formulas",
+        "sign of roots"
+      ],
+      "context": "The quadratic equation $x^2 + kx + 15 - k = 0$ has two distinct real roots.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the possible values of $k$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply the discriminant condition for two distinct real roots",
+              "explanation": "For a quadratic $ax^2 + bx + c = 0$ to have two distinct real roots, the discriminant $\\Delta = b^2 - 4ac$ must be strictly positive (SL 2.7).",
+              "math": "\\Delta > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $a = 1$, $b = k$, and $c = 15 - k$",
+              "explanation": "Compute and simplify the discriminant expression in terms of $k$.",
+              "math": "\\Delta = k^2 - 4(1)(15 - k) = k^2 + 4k - 60 > 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factorise to find the critical values",
+              "explanation": "Factorise the quadratic $k^2 + 4k - 60$ (or apply the quadratic formula) to determine where $\\Delta = 0$.",
+              "math": "(k - 6)(k + 10) > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the two roots of the boundary equation",
+              "explanation": "Setting each factor equal to zero gives the critical values separating the regions where $\\Delta$ is positive and negative.",
+              "math": "k = -10 \\quad \\text{and} \\quad k = 6",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the solution set for $k$",
+              "explanation": "Because the quadratic in $k$ opens upwards, $\\Delta > 0$ outside the roots.",
+              "math": "k < -10 \\quad \\text{or} \\quad k > 6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognising $\\Delta > 0$ (seen anywhere) — **(M1)**",
+            "$\\Delta = k^2 - 4(15 - k) \\; (= k^2 + 4k - 60)$ — **A1**",
+            "Valid attempt to solve quadratic (in)equality: $(k - 6)(k + 10)$ OR $k = \\frac{-4 \\pm \\sqrt{4^2 - 4(-60)}}{2}$ — **(M1)**",
+            "Two correct values $-10$ and $6$ (seen anywhere) — **A1**",
+            "$k < -10,\\; k > 6$ — **A1**"
+          ],
+          "examinerNotes": "Two *distinct* real roots require a strict inequality $\\Delta > 0$, not $\\Delta \\ge 0$. Double-check the sign when expanding $-4(15 - k) = -60 + 4k$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the possible values of $k$ in the case where the two distinct real roots are both positive or both negative.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the product of roots condition",
+              "explanation": "For a quadratic $ax^2 + bx + c = 0$ (AHL 2.12), the product of the two roots is $\\alpha\\beta = \\frac{c}{a}$. Two real roots share the same sign (both positive or both negative) if and only if their product is strictly positive.",
+              "math": "\\alpha\\beta = \\frac{15 - k}{1} > 0 \\implies 15 - k > 0 \\implies k < 15",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Intersect with the condition from part (a)",
+              "explanation": "Combine $k < 15$ with the distinct real roots condition $k < -10$ or $k > 6$. Note that if $k < -10$ then $k < 15$ is automatically satisfied; for $k > 6$ we must also restrict $k < 15$.",
+              "math": "k < -10 \\quad \\text{or} \\quad 6 < k < 15",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognising constant term or product of roots is positive: $15 - k > 0 \\implies k < 15$ — **(M1)**",
+            "$k < -10,\\; 6 < k < 15$ — **A1**"
+          ],
+          "examinerNotes": "If $k = 15$, one of the roots is $x = 0$, which is neither positive nor negative, so the upper bound must be strict ($k < 15$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.12-q2",
+      "label": "May 2025 P1 TZ2 Q7",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 1, TZ2, Question 7 (no calculator)",
+      "subtopics": [
+        "factor theorem",
+        "repeated root",
+        "polynomial division",
+        "comparing coefficients"
+      ],
+      "context": "It is given that $x^4 + px^3 - 2x^2 + qx - 3$ is exactly divisible by $(x + 1)^2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $p$ and the value of $q$, where $p, q \\in \\mathbb{R}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the quartic as a product of two quadratics",
+              "explanation": "Since $(x + 1)^2 = x^2 + 2x + 1$ divides $x^4 + px^3 - 2x^2 + qx - 3$ exactly, the quotient is a quadratic $ax^2 + bx + c$.",
+              "math": "x^4 + px^3 - 2x^2 + qx - 3 = (x^2 + 2x + 1)(ax^2 + bx + c)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Match the leading and constant terms",
+              "explanation": "The coefficient of $x^4$ is $1$, so $a = 1$. The constant term is $-3$, so $c = -3$.",
+              "math": "x^4 + px^3 - 2x^2 + qx - 3 = (x^2 + 2x + 1)(x^2 + bx - 3)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare the remaining coefficients",
+              "explanation": "Expand the right-hand side and equate the coefficients of $x^3$, $x^2$, and $x$.",
+              "math": "p = b + 2, \\qquad -2 = -3 + 2b + 1, \\qquad q = -6 + b",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $b$",
+              "explanation": "The $x^2$ equation depends only on $b$ and gives $b$ immediately.",
+              "math": "-2 = 2b - 2 \\implies b = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Deduce $p$ and $q$",
+              "explanation": "Substitute $b = 0$ into the expressions for $p$ and $q$. (Alternatively, using the repeated-root method $f(-1) = 0$ and $f'(-1) = 0$ gives $p + q = -4$ and $3p + q = 0$, yielding the same result.)",
+              "math": "p = 2, \\qquad q = -6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1 (product of quadratics): Write $(x^2 + 2x + 1)(ax^2 + bx + c)$ — **(M1)**",
+            "Deduce $(x^2 + 2x + 1)(x^2 + bx - 3)$ — **A1**",
+            "Attempt to compare coefficients: $p = b + 2$, $q = b - 6$, or $-2 = 2b + 1 - 3$ — **(M1)**",
+            "$b = 0$ — **(A1)**",
+            "$p = 2,\\; q = -6$ — **A1**",
+            "Method 2 (double root): $f(-1) = 0 \\implies p + q = -4$ — **(M1)A1**; $f'(-1) = 0 \\implies 3p + q = 0$ — **(M1)A1**; $p = 2,\\; q = -6$ — **A1**"
+          ],
+          "examinerNotes": "Both the quadratic-factor method and the double-root derivative method ($f(-1) = f'(-1) = 0$) are very fast. Check by multiplying out $(x^2 + 2x + 1)(x^2 - 3) = x^4 + 2x^3 - 2x^2 - 6x - 3$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.12-q3",
+      "label": "May 2025 P1 TZ2 Q12",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2025, Paper 1, TZ2, Question 12 (no calculator)",
+      "subtopics": [
+        "De Moivre's theorem",
+        "complex roots",
+        "Argand diagram",
+        "reciprocal roots transformation",
+        "polynomial equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Solve",
+          "prompt": "Solve $z^2 = -1 - \\sqrt{3}\\,\\mathrm{i}$, giving your answers in the form $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Convert $-1 - \\sqrt{3}\\,\\mathrm{i}$ to polar form",
+              "explanation": "Find the modulus $r = \\sqrt{(-1)^2 + (-\\sqrt{3})^2}$ and note that the point $(-1, -\\sqrt{3})$ lies in the third quadrant, so the argument is $-\\frac{2\\pi}{3}$ (or $\\frac{4\\pi}{3}$).",
+              "math": "z^2 = 2\\left(\\cos\\left(-\\frac{2\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{2\\pi}{3}\\right)\\right)",
+              "markTag": "A2"
+            },
+            {
+              "label": "Apply De Moivre's theorem for square roots",
+              "explanation": "Add $2k\\pi$ to the argument before taking the square root so that both distinct roots ($k = 0, 1$) are captured (AHL 1.14).",
+              "math": "z = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{3} + k\\pi\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{3} + k\\pi\\right)\\right), \\quad k = 0, 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate for $k = 0$ and $k = 1$",
+              "explanation": "Write out both roots in modulus-argument form.",
+              "math": "z = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{3}\\right)\\right), \\quad z = \\sqrt{2}\\left(\\cos\\left(\\frac{2\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(\\frac{2\\pi}{3}\\right)\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$z^2 = 2\\left(\\cos\\left(-\\frac{2\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{2\\pi}{3}\\right)\\right)$ OR $2\\left(\\cos\\frac{4\\pi}{3} + \\mathrm{i}\\sin\\frac{4\\pi}{3}\\right)$ (A1 for correct modulus or argument seen) — **A2**",
+            "Attempt to use De Moivre's theorem with $+2k\\pi$ — **M1**",
+            "$z = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{3}\\right)\\right)$; $z = \\sqrt{2}\\left(\\cos\\frac{2\\pi}{3} + \\mathrm{i}\\sin\\frac{2\\pi}{3}\\right)$ (accept $\\frac{5\\pi}{3}$ and $r\\operatorname{cis}\\theta$) — **A1**"
+          ],
+          "examinerNotes": "Do not forget the $+2k\\pi$ when applying De Moivre's theorem to find roots; otherwise you only obtain one of the two square roots."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Let $z_1$ and $z_2$ be the square roots of $-1 - \\sqrt{3}\\,\\mathrm{i}$, where $\\operatorname{Re}(z_1) > 0$.\n\nLet $z_3$ and $z_4$ be the square roots of $-1 + \\sqrt{3}\\,\\mathrm{i}$, where $\\operatorname{Re}(z_3) > 0$.\n\nExpressing your answers in the form $z = a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$,",
+          "prompt": "find $z_1$ and $z_2$;",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Convert $z_1$ (with $\\operatorname{Re}(z_1) > 0$) to Cartesian form",
+              "explanation": "Use $\\cos\\left(-\\frac{\\pi}{3}\\right) = \\frac{1}{2}$ and $\\sin\\left(-\\frac{\\pi}{3}\\right) = -\\frac{\\sqrt{3}}{2}$. This root has positive real part, so it is $z_1$.",
+              "math": "z_1 = \\sqrt{2}\\left(\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\mathrm{i}\\right) = \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\mathrm{i}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Convert $z_2 = -z_1$ to Cartesian form",
+              "explanation": "Evaluate $\\sqrt{2}\\left(\\cos\\frac{2\\pi}{3} + \\mathrm{i}\\sin\\frac{2\\pi}{3}\\right)$, which is simply $-z_1$.",
+              "math": "z_2 = -\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$z_1 = \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\mathrm{i}$ — **A1**",
+            "$z_2 = -\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\mathrm{i}$ — **A1**",
+            "Note: Award A1A0 if $z_1$ and $z_2$ are interchanged. Accept factorised form."
+          ],
+          "examinerNotes": "Always check the condition $\\operatorname{Re}(z_1) > 0$ before assigning labels to the two roots."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Deduce",
+          "prompt": "deduce $z_3$ and $z_4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Take complex conjugates of $z_1$ and $z_2$",
+              "explanation": "Since $-1 + \\sqrt{3}\\,\\mathrm{i} = (-1 - \\sqrt{3}\\,\\mathrm{i})^*$, the square roots of $-1 + \\sqrt{3}\\,\\mathrm{i}$ are the complex conjugates $z_1^*$ and $z_2^*$ (because $(z^*)^2 = (z^2)^*$). Keep $\\operatorname{Re}(z_3) > 0$.",
+              "math": "z_3 = z_1^* = \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\mathrm{i}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State $z_4 = z_2^*$",
+              "explanation": "Negate the imaginary part of $z_2$ (or take $-z_3$).",
+              "math": "z_4 = z_2^* = -\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$z_3 = \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{6}}{2}\\mathrm{i}$ — **A1**",
+            "$z_4 = -\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{6}}{2}\\mathrm{i}$ — **A1**",
+            "Note: Award A1FTA1FT for $z_3 = (z_1)^*$ with $\\operatorname{Re}(z_3) > 0$ and $z_4 = (z_2)^*$."
+          ],
+          "examinerNotes": "The command term 'deduce' signals you should reuse part (b)(i) via conjugation rather than starting over with De Moivre's theorem."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Plot",
+          "context": "The four roots $z_1, z_2, z_3$ and $z_4$ are represented by the points $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}$ and $\\mathrm{D}$ respectively on an Argand diagram.",
+          "prompt": "Plot the points $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}$ and $\\mathrm{D}$ on an Argand diagram.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re(z)",
+            "yLabel": "Im(z)",
+            "xMin": -2,
+            "xMax": 2,
+            "xStep": 1,
+            "yMin": -2,
+            "yMax": 2,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Locate each complex number in Cartesian coordinates",
+              "explanation": "Since $\\frac{\\sqrt{2}}{2} \\approx 0.71$ and $\\frac{\\sqrt{6}}{2} \\approx 1.22$, the four points are symmetric about both axes and form a tall rectangle (not a square).",
+              "math": "\\mathrm{A}\\!\\left(\\frac{\\sqrt{2}}{2}, -\\frac{\\sqrt{6}}{2}\\right),\\; \\mathrm{B}\\!\\left(-\\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{6}}{2}\\right),\\; \\mathrm{C}\\!\\left(\\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{6}}{2}\\right),\\; \\mathrm{D}\\!\\left(-\\frac{\\sqrt{2}}{2}, -\\frac{\\sqrt{6}}{2}\\right)",
+              "markTag": "A2",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-12-polynomial-functions/q3-c-i-solution.svg",
+                  "alt": "Argand diagram showing points A, B, C, and D plotted symmetrically at (±√2/2, ±√6/2), forming a vertical rectangle centred at the origin.",
+                  "caption": "Reference Argand diagram showing points $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}, \\mathrm{D}$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Argand diagram with all four points plotted in approximately correct positions forming a rectangle — **A2**",
+            "Note: Award A1 for any two points plotted correctly. Award A1A0 if the four points form a square."
+          ],
+          "examinerNotes": "Make sure $|\\operatorname{Im}(z)| > |\\operatorname{Re}(z)|$ is clearly visible so the figure reads unmistakably as a vertical rectangle rather than a square."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the polygon formed by these four points.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Determine the side lengths of rectangle $\\mathrm{ABCD}$",
+              "explanation": "The width is the horizontal distance between $x = -\\frac{\\sqrt{2}}{2}$ and $x = \\frac{\\sqrt{2}}{2}$, and the height is the vertical distance between $y = -\\frac{\\sqrt{6}}{2}$ and $y = \\frac{\\sqrt{6}}{2}$.",
+              "math": "\\text{width} = 2 \\times \\frac{\\sqrt{2}}{2} = \\sqrt{2}, \\qquad \\text{height} = 2 \\times \\frac{\\sqrt{6}}{2} = \\sqrt{6}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Multiply width by height",
+              "explanation": "Compute and simplify the exact area.",
+              "math": "\\text{Area} = \\sqrt{2} \\times \\sqrt{6} = \\sqrt{12} = 2\\sqrt{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the length OR the width of the rectangle: $2 \\times \\frac{\\sqrt{2}}{2}$ or $2 \\times \\frac{\\sqrt{6}}{2}$ (or area via triangles $4 \\times \\frac{1}{2} \\cdot \\sqrt{2} \\cdot \\sqrt{2} \\sin\\frac{\\pi}{3}$) — **(M1)**",
+            "Area $= 2\\sqrt{3}$ (accept $\\sqrt{12}$) — **A1**"
+          ],
+          "examinerNotes": "Look at the diagram in (c)(i) to see immediately that the vertices form a rectangle aligned with the axes."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The four roots $z_1, z_2, z_3$ and $z_4$ satisfy the equation $z^4 + 2z^2 + 4 = 0$.\n\nThe four roots $\\frac{1}{z_1}, \\frac{1}{z_2}, \\frac{1}{z_3}$ and $\\frac{1}{z_4}$ satisfy the equation $pw^4 + qw^2 + r = 0$ where $p, q, r \\in \\mathbb{Z}$.",
+          "prompt": "Find the value of $p$, $q$ and $r$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate $z$ and $w$ by reciprocal substitution",
+              "explanation": "If $w = \\frac{1}{z}$ is a root of the transformed polynomial, then $z = \\frac{1}{w}$ satisfies the original quartic $z^4 + 2z^2 + 4 = 0$.",
+              "math": "w = \\frac{1}{z} \\implies z = \\frac{1}{w}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $z = \\frac{1}{w}$ into the original equation",
+              "explanation": "Replace every $z$ with $\\frac{1}{w}$.",
+              "math": "\\left(\\frac{1}{w}\\right)^4 + 2\\left(\\frac{1}{w}\\right)^2 + 4 = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear fractions and read off $p, q, r$",
+              "explanation": "Multiply through by $w^4$ (valid since $w \\ne 0$) to obtain a polynomial equation with integer coefficients.",
+              "math": "4w^4 + 2w^2 + 1 = 0 \\implies p = 4,\\; q = 2,\\; r = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $z = \\frac{1}{w}$ — **(M1)**",
+            "$\\left(\\frac{1}{w}\\right)^4 + 2\\left(\\frac{1}{w}\\right)^2 + 4 = 0$ OR $\\frac{1 + 2w^2 + 4w^4}{w^4} = 0$ — **(A1)**",
+            "$4w^4 + 2w^2 + 1 = 0 \\implies p = 4,\\; q = 2,\\; r = 1$ — **A1**"
+          ],
+          "examinerNotes": "In general, replacing $z$ with $\\frac{1}{w}$ simply reverses the order of the coefficients of any polynomial equation!"
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "The four roots $\\frac{1}{z_1}, \\frac{1}{z_2}, \\frac{1}{z_3}$ and $\\frac{1}{z_4}$ are represented by the points $\\mathrm{E}, \\mathrm{F}, \\mathrm{G}$ and $\\mathrm{H}$ respectively on an Argand diagram.",
+          "prompt": "Find $\\frac{1}{z_1}$ in the form $z = a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply numerator and denominator by the complex conjugate",
+              "explanation": "Use $z_1 = \\frac{\\sqrt{2} - \\sqrt{6}\\,\\mathrm{i}}{2}$ and multiply top and bottom by $\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i}$ (or use De Moivre's theorem with $\\frac{1}{\\sqrt{2}}\\left(\\cos\\frac{\\pi}{3} + \\mathrm{i}\\sin\\frac{\\pi}{3}\\right)$).",
+              "math": "\\frac{1}{z_1} = \\frac{2}{\\sqrt{2} - \\sqrt{6}\\,\\mathrm{i}} \\times \\frac{\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i}}{\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the denominator and express in $a + b\\mathrm{i}$ form",
+              "explanation": "Since $(\\sqrt{2})^2 + (\\sqrt{6})^2 = 2 + 6 = 8$, divide each term by $8$.",
+              "math": "\\frac{1}{z_1} = \\frac{2(\\sqrt{2} + \\sqrt{6}\\,\\mathrm{i})}{8} = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to multiply by conjugate OR attempt to use De Moivre's theorem $\\frac{1}{\\sqrt{2}}\\left(\\cos\\frac{\\pi}{3} + \\mathrm{i}\\sin\\frac{\\pi}{3}\\right)$ — **M1**",
+            "$\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\mathrm{i}$ (or equivalent) — **A1**"
+          ],
+          "examinerNotes": "Notice that $\\frac{1}{z_1} = \\frac{1}{2}z_3$: taking the reciprocal multiplies the modulus by $\\frac{1}{2}$ and reflects the point across the real axis."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Deduce",
+          "prompt": "Hence, deduce the area of the polygon formed by these four points.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the linear scale factor from $\\mathrm{ABCD}$ to $\\mathrm{EFGH}$",
+              "explanation": "Each reciprocal root $\\frac{1}{z_k}$ has modulus $\\frac{1}{|z_k|} = \\frac{1}{2}|z_k|$ (since $|z_k|^2 = 2$) and the conjugate coordinates are simply scaled by $\\frac{1}{2}$ in both the real and imaginary directions.",
+              "math": "\\text{linear scale factor} = \\frac{1}{2} \\implies \\text{area scale factor} = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Scale the area from part (c)(ii)",
+              "explanation": "Multiply the area of $\\mathrm{ABCD}$ by $\\frac{1}{4}$.",
+              "math": "\\text{Area}(\\mathrm{EFGH}) = \\frac{1}{4} \\times 2\\sqrt{3} = \\frac{\\sqrt{3}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition of dilation/stretch by a scale factor of $\\frac{1}{2}$ for both dimensions — **(M1)**",
+            "Area of rectangle $= \\frac{\\sqrt{3}}{2}$ (accept $\\frac{\\sqrt{12}}{4}$, FT from part (c)(ii)) — **A1**"
+          ],
+          "examinerNotes": "Remember to *square* the linear scale factor when transforming a 2D area: a scale factor of $\\frac{1}{2}$ scales area by $\\frac{1}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.12-q4",
+      "label": "May 2025 P1 TZ3 Q12",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2025, Paper 1, TZ3, Question 12 (no calculator)",
+      "subtopics": [
+        "complex locus",
+        "modulus and argument",
+        "conjugate root theorem",
+        "sum of roots",
+        "Vieta's formulas"
+      ],
+      "context": "Consider the complex number $z = x + y\\mathrm{i}$, where $x, y \\in \\mathbb{R}$, such that $|z - (2 + \\mathrm{i})| = 3$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $x^2 + y^2 - 4x - 2y - 4 = 0$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $z = x + y\\mathrm{i}$ into the modulus equation",
+              "explanation": "Group the real and imaginary parts inside the modulus.",
+              "math": "|(x - 2) + (y - 1)\\mathrm{i}| = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the modulus formula and square both sides",
+              "explanation": "Use $|a + b\\mathrm{i}| = \\sqrt{a^2 + b^2}$.",
+              "math": "\\sqrt{(x - 2)^2 + (y - 1)^2} = 3 \\implies (x - 2)^2 + (y - 1)^2 = 9",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Expand and rearrange",
+              "explanation": "Expand both squares and move all terms to the left-hand side.",
+              "math": "x^2 - 4x + 4 + y^2 - 2y + 1 = 9 \\implies x^2 + y^2 - 4x - 2y - 4 = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting into modulus formula with either correct real part or correct imaginary part — **(M1)**",
+            "$\\sqrt{(x - 2)^2 + (y - 1)^2} = 3$ — **(A1)**",
+            "$x^2 - 4x + 4 + y^2 - 2y + 1 = 9 \\implies x^2 + y^2 - 4x - 2y - 4 = 0$ — **A1 AG**"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, display the intermediate expanded line $x^2 - 4x + 4 + y^2 - 2y + 1 = 9$ before collecting constants to obtain $-4$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The argument of $\\frac{z + p}{z - 1}$ is $\\frac{\\pi}{4}$, where $p \\in \\mathbb{R}$.",
+          "prompt": "Show that $x^2 + y^2 + (p - 1)x + (p + 1)y - p = 0$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Multiply numerator and denominator by the conjugate of $z - 1$",
+              "explanation": "Write $\\frac{z + p}{z - 1}$ in Cartesian form $a + b\\mathrm{i}$ by substituting $z = x + y\\mathrm{i}$ and multiplying by $\\frac{(x - 1) - y\\mathrm{i}}{(x - 1) - y\\mathrm{i}}$.",
+              "math": "\\frac{(x + p) + y\\mathrm{i}}{(x - 1) + y\\mathrm{i}} \\times \\frac{(x - 1) - y\\mathrm{i}}{(x - 1) - y\\mathrm{i}}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Expand numerator and denominator",
+              "explanation": "Collect the real and imaginary parts carefully.",
+              "math": "\\frac{(x + p)(x - 1) + y^2 + \\big((x - 1)y - (x + p)y\\big)\\mathrm{i}}{(x - 1)^2 + y^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the real and imaginary components",
+              "explanation": "Note that $(x - 1)y - (x + p)y = -(p + 1)y$.",
+              "math": "\\frac{x^2 + y^2 + (p - 1)x - p - (p + 1)y\\mathrm{i}}{x^2 + y^2 - 2x + 1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use $\\arg\\left(\\frac{z + p}{z - 1}\\right) = \\frac{\\pi}{4}$",
+              "explanation": "Since $\\tan\\left(\\frac{\\pi}{4}\\right) = 1$, the imaginary part equals the real part (with both positive).",
+              "math": "\\arctan\\!\\left(\\frac{-(p + 1)y}{x^2 + y^2 + (p - 1)x - p}\\right) = \\frac{\\pi}{4} \\implies \\frac{-(p + 1)y}{x^2 + y^2 + (p - 1)x - p} = 1",
+              "markTag": "(A1)(M1)"
+            },
+            {
+              "label": "Rearrange to the required equation",
+              "explanation": "Multiply through by the denominator and bring all terms to one side.",
+              "math": "-(p + 1)y = x^2 + y^2 + (p - 1)x - p \\implies x^2 + y^2 + (p - 1)x + (p + 1)y - p = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognising the need to express $\\frac{z + p}{z - 1}$ in the form $a + b\\mathrm{i}$ — **(M1)**",
+            "Multiplying by $\\frac{(x - 1) - y\\mathrm{i}}{(x - 1) - y\\mathrm{i}}$ (or $\\frac{z^* - 1}{z^* - 1}$) — **A1**",
+            "Expanding the product — **(M1)**",
+            "Obtaining $\\frac{x^2 + y^2 + (p - 1)x - p - (p + 1)y\\mathrm{i}}{x^2 + y^2 - 2x + 1}$ (or equivalent) — **A1**",
+            "Forming $\\arg = \\arctan\\!\\left(\\frac{-(p+1)y}{x^2 + y^2 + (p-1)x - p}\\right)$ — **(A1)**",
+            "Equating argument to $\\frac{\\pi}{4}$ (or imaginary part to real part) — **(M1)**",
+            "$-(p + 1)y = x^2 + y^2 + (p - 1)x - p \\implies x^2 + y^2 + (p - 1)x + (p + 1)y - p = 0$ — **A1 AG**"
+          ],
+          "examinerNotes": "Take care with the minus sign in $(x - 1)y - (x + p)y = -(1 + p)y$. Method 2 using $\\arg(z + p) - \\arg(z - 1) = \\frac{\\pi}{4}$ and the $\\tan(A - B)$ compound angle identity also earns full credit."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "Two roots of the equation $z^4 + az^3 + bz^2 + cz + d = 0$ are $z_1$ and $z_2$, where $z \\in \\mathbb{C}$ and $a, b, c, d \\in \\mathbb{R}$.\n\nBoth $z_1$ and $z_2$ satisfy the conditions $|z - (2 + \\mathrm{i})| = 3$ and $\\operatorname{Re}\\!\\left(\\frac{z + 4}{z - 1}\\right) = \\operatorname{Im}\\!\\left(\\frac{z + 4}{z - 1}\\right)$.",
+          "prompt": "Use the results from parts (a) and (b) to find $z_1$ and $z_2$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Substitute $p = 4$ into the result from part (b)",
+              "explanation": "The condition $\\operatorname{Re}\\!\\left(\\frac{z+4}{z-1}\\right) = \\operatorname{Im}\\!\\left(\\frac{z+4}{z-1}\\right)$ gives the same Cartesian equation as in part (b) with $p = 4$. (It corresponds to both $\\arg = \\frac{\\pi}{4}$ and $\\arg = -\\frac{3\\pi}{4}$.)",
+              "math": "x^2 + y^2 + 3x + 5y - 4 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Eliminate the quadratic terms by subtracting part (a)",
+              "explanation": "Subtract $x^2 + y^2 - 4x - 2y - 4 = 0$ from $x^2 + y^2 + 3x + 5y - 4 = 0$ to obtain a linear relation between $x$ and $y$.",
+              "math": "7x + 7y = 0 \\implies x = -y",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $y = -x$ into the circle equation",
+              "explanation": "Reduce the system to a quadratic equation in $x$.",
+              "math": "x^2 + (-x)^2 - 4x - 2(-x) - 4 = 0 \\implies 2x^2 - 2x - 4 = 0 \\implies x^2 - x - 2 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve the quadratic for $x$ and find the corresponding $y$ values",
+              "explanation": "Factorise $(x + 1)(x - 2) = 0$ and use $y = -x$.",
+              "math": "x = -1 \\; (y = 1) \\qquad \\text{and} \\qquad x = 2 \\; (y = -2)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Write $z_1$ and $z_2$ in Cartesian form",
+              "explanation": "State both complex roots clearly.",
+              "math": "z_1 = -1 + \\mathrm{i} \\qquad \\text{and} \\qquad z_2 = 2 - 2\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x^2 + y^2 + 3x + 5y - 4 = 0$ (seen anywhere) — **A1**",
+            "Solving simultaneously with part (a) — **(M1)**",
+            "$7x + 7y = 0 \\implies x = -y$ (or equivalent) — **A1**",
+            "Substituting to obtain $x^2 - x - 2 = 0$ OR $y^2 + y - 2 = 0$ — **(M1)**",
+            "Solving the quadratic — **(M1)**",
+            "$x = -1,\\; x = 2$ OR $y = -2,\\; y = 1$ — **A1**",
+            "$z_1 = -1 + \\mathrm{i}$ AND $z_2 = 2 - 2\\mathrm{i}$ (accept $x = -1, y = 1$ and $x = 2, y = -2$) — **A1**"
+          ],
+          "examinerNotes": "Notice why the question changed from $\\arg = \\frac{\\pi}{4}$ in (b) to $\\operatorname{Re} = \\operatorname{Im}$ in (c): $z_2 = 2 - 2\\mathrm{i}$ gives $\\frac{z_2+4}{z_2-1} = 2 + 2\\mathrm{i}$ ($\\arg = \\frac{\\pi}{4}$), while $z_1 = -1 + \\mathrm{i}$ gives $\\frac{z_1+4}{z_1-1} = -1 - \\mathrm{i}$ ($\\arg = -\\frac{3\\pi}{4}$)."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Relate $a$ to the sum of the four roots",
+              "explanation": "By Vieta's formulas (AHL 2.12), for a monic quartic $z^4 + az^3 + bz^2 + cz + d = 0$, the sum of the roots $z_1 + z_2 + z_3 + z_4$ equals $-a$.",
+              "math": "a = -(z_1 + z_2 + z_3 + z_4)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the Conjugate Root Theorem",
+              "explanation": "Since all coefficients $a, b, c, d$ are real, the non-real roots occur in complex conjugate pairs. Thus the other two roots $z_3$ and $z_4$ must be $z_1^*$ and $z_2^*$.",
+              "math": "z_1 = -1 + \\mathrm{i},\\quad z_3 = -1 - \\mathrm{i},\\quad z_2 = 2 - 2\\mathrm{i},\\quad z_4 = 2 + 2\\mathrm{i}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Sum the four roots and negate",
+              "explanation": "The imaginary parts cancel in each conjugate pair.",
+              "math": "a = -\\big((-1 + \\mathrm{i}) + (-1 - \\mathrm{i}) + (2 - 2\\mathrm{i}) + (2 + 2\\mathrm{i})\\big) = -(-2 + 4) = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$a = -(z_1 + z_2 + z_3 + z_4)$ OR expanding $(z - z_1)(z - z_2)(z - z_3)(z - z_4)$ to get the $z^3$ term — **(A1)**",
+            "Recognising that $z_3, z_4$ are conjugates of $z_1, z_2$ — **(M1)**",
+            "Roots are $-1 + \\mathrm{i},\\; -1 - \\mathrm{i},\\; 2 - 2\\mathrm{i},\\; 2 + 2\\mathrm{i}$ — **A1**",
+            "$a = -2$ — **A1**"
+          ],
+          "examinerNotes": "Watch the leading minus sign in Vieta's formula: the sum of roots is $-a$, not $+a$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.12-q5",
+      "label": "May 2025 P2 TZ3 Q2",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 2, TZ3, Question 2 (calculator allowed)",
+      "subtopics": [
+        "factor theorem",
+        "remainder theorem",
+        "simultaneous equations"
+      ],
+      "context": "Consider the function $f(x) = 2x^4 - 6x^3 + px^2 + qx - 2$, where $p, q \\in \\mathbb{R}$.\n\nA factor of $f(x)$ is $(x - 1)$, and when $f(x)$ is divided by $(x - 3)$ the remainder is $-2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $p$ and of $q$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up equations using the Factor and Remainder Theorems",
+              "explanation": "By the Factor Theorem (AHL 2.12), $(x - 1)$ is a factor implies $f(1) = 0$. By the Remainder Theorem, dividing by $(x - 3)$ leaving remainder $-2$ implies $f(3) = -2$.",
+              "math": "f(1) = 0 \\qquad \\text{and} \\qquad f(3) = -2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $f(1) = 0$",
+              "explanation": "Substitute $x = 1$ into $f(x)$ and simplify.",
+              "math": "2(1)^4 - 6(1)^3 + p(1)^2 + q(1) - 2 = 0 \\implies p + q = 6",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate $f(3) = -2$",
+              "explanation": "Substitute $x = 3$ into $f(x)$ and simplify.",
+              "math": "2(81) - 6(27) + 9p + 3q - 2 = -2 \\implies 9p + 3q = 0 \\implies 3p + q = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve the simultaneous linear equations",
+              "explanation": "Subtract $p + q = 6$ from $3p + q = 0$ to eliminate $q$, then substitute back.",
+              "math": "2p = -6 \\implies p = -3, \\qquad q = 6 - (-3) = 9",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Use of the remainder or factor theorem: $f(1) = 0$ OR $f(3) = -2$ (or synthetic/long division) — **(M1)**",
+            "$f(1) = 2 - 6 + p + q - 2 = 0 \\implies p + q = 6$ — **(A1)**",
+            "$f(3) = 162 - 162 + 9p + 3q - 2 = -2 \\implies 3p + q = 0$ — **(A1)**",
+            "Solving simultaneously their two equations in $p$ and $q$ — **(M1)**",
+            "$p = -3,\\; q = 9$ — **A1**"
+          ],
+          "examinerNotes": "Because $2(81) = 162$ and $6(27) = 162$ cancel cleanly, the second equation simplifies rapidly to $3p + q = 0$. You can also verify the system on your GDC."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.12-q6",
+      "label": "Nov 2025 P2 TZ3 Q6",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "November 2025, Paper 2, TZ3, Question 6 (calculator allowed)",
+      "subtopics": [
+        "remainder theorem",
+        "sum and product of roots",
+        "Vieta's formulas",
+        "discriminant",
+        "real roots"
+      ],
+      "context": "Consider the quadratic polynomial given by $P(x) = 2x^2 + qx + r$ where $q, r \\in \\mathbb{R}$.\n\nThe equation $P(x) = 0$ has roots $\\alpha$ and $\\beta$, where $\\alpha, \\beta \\in \\mathbb{R}$.\n\nWhen $P(x)$ is divided by $(x + 1)$, the remainder is $12$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\alpha^2 + \\beta^2 = \\frac{37}{4}$, find the value of $q$ and the value of $r$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Apply the Remainder Theorem for $(x + 1)$",
+              "explanation": "Since the remainder when dividing $P(x)$ by $(x + 1)$ is $12$, evaluate $P(-1) = 12$.",
+              "math": "2(-1)^2 + q(-1) + r = 12 \\implies 2 - q + r = 12 \\implies r - q = 10",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Write Vieta's formulas for the quadratic",
+              "explanation": "For $P(x) = 2x^2 + qx + r$ (AHL 2.12), the sum and product of the roots are $\\alpha + \\beta = -\\frac{b}{a}$ and $\\alpha\\beta = \\frac{c}{a}$.",
+              "math": "\\alpha + \\beta = -\\frac{q}{2}, \\qquad \\alpha\\beta = \\frac{r}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Express $\\alpha^2 + \\beta^2$ in terms of $q$ and $r$",
+              "explanation": "Use the identity $(\\alpha + \\beta)^2 = \\alpha^2 + \\beta^2 + 2\\alpha\\beta$.",
+              "math": "\\left(-\\frac{q}{2}\\right)^2 = \\frac{37}{4} + 2\\left(\\frac{r}{2}\\right) \\implies q^2 - 4r = 37",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve the simultaneous equations",
+              "explanation": "Substitute $r = q + 10$ into $q^2 - 4r = 37$ and solve the resulting quadratic in $q$.",
+              "math": "q^2 - 4(q + 10) = 37 \\implies q^2 - 4q - 77 = 0 \\implies (q + 7)(q - 11) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Check which pair gives real roots $\\alpha, \\beta \\in \\mathbb{R}$",
+              "explanation": "Test the discriminant $\\Delta = q^2 - 4(2)r = q^2 - 8r$ for both candidate pairs. For $(q, r) = (11, 21)$, $\\Delta = 121 - 168 = -47 < 0$ (no real roots — reject). For $(q, r) = (-7, 3)$, $\\Delta = 49 - 24 = 25 > 0$ (valid real roots).",
+              "math": "q = -7, \\qquad r = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use Remainder Theorem $P(-1) = 12$ or divide $P(x)$ by $(x + 1)$ — **(M1)**",
+            "$2 - q + r = 12$ (i.e. $r - q = 10$) — **A1**",
+            "$\\alpha + \\beta = -\\frac{q}{2}$ and $\\alpha\\beta = \\frac{r}{2}$ — **(A1)**",
+            "Attempt to use $(\\alpha + \\beta)^2 \\equiv \\alpha^2 + \\beta^2 + 2\\alpha\\beta$ — **(M1)**",
+            "$\\left(-\\frac{q}{2}\\right)^2 = \\frac{37}{4} + 2\\left(\\frac{r}{2}\\right) \\implies 37 = q^2 - 4r$ — **(A1)**",
+            "Attempt to solve two simultaneous equations in $q$ and $r$ — **(M1)**",
+            "$q = -7,\\; r = 3$ (rejecting $q = 11,\\; r = 21$ since $\\alpha, \\beta \\in \\mathbb{R}$ requires $\\Delta \\ge 0$) — **A1**"
+          ],
+          "examinerNotes": "This is a classic IB trap! The algebra produces two pairs: $(q, r) = (-7, 3)$ and $(11, 21)$. Because the problem states $\\alpha, \\beta \\in \\mathbb{R}$, you *must* check the discriminant (or note that for real roots, $\\Delta = q^2 - 8r \\ge 0$) and reject $(11, 21)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.12-q7",
+      "label": "Nov 2025 P3 TZ1 Q1",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 26,
+      "source": "November 2025, Paper 3, TZ1, Question 1 (calculator allowed)",
+      "subtopics": [
+        "normal lines",
+        "reciprocal function",
+        "sum and product of roots",
+        "Vieta's formulas",
+        "coordinate geometry proof"
+      ],
+      "context": "This question asks you to investigate lines normal to curves of the form $y = \\frac{k^2}{x}$.\n\nThe curve $H$ has equation $y = \\frac{1}{x}$ where $x \\in \\mathbb{R}$, $x \\ne 0$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "A line $N$ is normal to $H$ at $x = t$.",
+          "prompt": "Show that the gradient of $N$ is $t^2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $y = x^{-1}$",
+              "explanation": "Find the gradient function of the tangent to $H$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{1}{x^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate at $x = t$ and take the negative reciprocal",
+              "explanation": "The normal is perpendicular to the tangent, so $m_N m_T = -1$.",
+              "math": "m_T = -\\frac{1}{t^2} \\implies m_N = \\frac{-1}{-\\frac{1}{t^2}} = t^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ — **(M1)**",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{1}{t^2}$ AND $m_N = \\frac{-1}{-\\frac{1}{t^2}}$ (or $m_1 m_2 = -1$) leading to $t^2$ — **A1 AG**"
+          ],
+          "examinerNotes": "Note that $t \\ne 0$ since $x = 0$ is not in the domain of $H$, so dividing by $\\frac{1}{t^2}$ is always valid."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that the equation of $N$ is $y = t^2 x + \\frac{1}{t} - t^3$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use point-slope form at $\\left(t, \\frac{1}{t}\\right)$",
+              "explanation": "Substitute gradient $m_N = t^2$ and point $\\left(t, \\frac{1}{t}\\right)$ into $y - y_1 = m(x - x_1)$ and expand.",
+              "math": "y - \\frac{1}{t} = t^2(x - t) \\implies y = t^2 x + \\frac{1}{t} - t^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y - \\frac{1}{t} = t^2(x - t)$ (or $c = \\frac{1}{t} - t^3$) leading to $y = t^2 x + \\frac{1}{t} - t^3$ — **A1 AG**"
+          ],
+          "examinerNotes": "Keep working concise and show the explicit substitution of the point $\\left(t, \\frac{1}{t}\\right)$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "The equation for $N$ given in part (a)(ii) is of the form $y = mx + c$.",
+          "prompt": "Show that either $c = \\frac{1}{\\sqrt{m}}(1 - m^2)$ or $c = \\frac{1}{\\sqrt{m}}(m^2 - 1)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Match gradient $m$ and intercept $c$ with $y = t^2 x + \\frac{1}{t} - t^3$",
+              "explanation": "Identify $m$ and $c$ in terms of $t$.",
+              "math": "m = t^2 \\qquad \\text{and} \\qquad c = \\frac{1}{t} - t^3 = \\frac{1}{t}(1 - t^4)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $t$ in terms of $m$",
+              "explanation": "Remember to include both the positive and negative square roots.",
+              "math": "t = \\pm\\sqrt{m}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $t = \\pm\\sqrt{m}$ into $c$",
+              "explanation": "Since $t^4 = (t^2)^2 = m^2$, substitute into $c = \\frac{1}{t}(1 - t^4)$.",
+              "math": "c = \\pm\\frac{1}{\\sqrt{m}}(1 - m^2)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write both cases explicitly",
+              "explanation": "Distribute the minus sign in the second case.",
+              "math": "c = \\frac{1}{\\sqrt{m}}(1 - m^2) \\qquad \\text{or} \\qquad c = \\frac{1}{\\sqrt{m}}(m^2 - 1)",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "$m = t^2$ (or $m^2 = t^4$) OR $c = \\frac{1}{t} - t^3$ — **(A1)**",
+            "$t = \\pm\\sqrt{m}$ (seen anywhere) — **A1**",
+            "Substitutes $t = \\sqrt{m}$ OR $t = -\\sqrt{m}$ into $c$ — **M1**",
+            "$c = \\pm\\frac{1}{\\sqrt{m}}(1 - m^2)$, giving the two required forms — **A1 AG**"
+          ],
+          "examinerNotes": "Dropping the $\\pm$ sign when taking the square root of $t^2 = m$ loses the second branch of normal lines on $x < 0$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the set of values of $m$ for which there exists at least one line normal to $H$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Determine the domain of $c(m)$",
+              "explanation": "For $\\frac{1}{\\sqrt{m}}$ to be defined and real, we must have $m > 0$ (equivalently $m = t^2$ with $t \\in \\mathbb{R}, t \\ne 0$).",
+              "math": "m > 0 \\quad (\\text{or } m \\in \\mathbb{R}^+)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$m \\in \\mathbb{R}^+$ (or $m > 0$) — **A1**"
+          ],
+          "examinerNotes": "$m = 0$ is excluded because it would make $\\frac{1}{\\sqrt{m}}$ undefined (and $y = 1/x$ has no vertical tangent)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Determine",
+          "context": "Hence, or otherwise, determine the set of values of $m$ for which there exists exactly",
+          "prompt": "one line normal to $H$;",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Find when the two $y$-intercepts coincide",
+              "explanation": "The two expressions $\\frac{1}{\\sqrt{m}}(1 - m^2)$ and $\\frac{1}{\\sqrt{m}}(m^2 - 1)$ are negatives of each other, so they produce the same line if and only if $c = 0$.",
+              "math": "1 - m^2 = 0 \\text{ with } m > 0 \\implies m = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$m = 1$ — **A1**"
+          ],
+          "examinerNotes": "Geometrically, $m = 1$ corresponds to the single line $y = x$, which is normal to both branches of $y = \\frac{1}{x}$ at $(1, 1)$ and $(-1, -1)$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "two lines normal to $H$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Exclude $m = 1$ from the valid domain $m > 0$",
+              "explanation": "Whenever $m > 0$ and $m \\ne 1$, we have $c \\ne 0$, so the two values $\\pm\\frac{1}{\\sqrt{m}}(1 - m^2)$ are distinct non-zero $y$-intercepts, giving two distinct parallel normal lines.",
+              "math": "0 < m < 1 \\quad \\text{or} \\quad m > 1",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$m \\in \\mathbb{R}^+,\\; m \\ne 1$ (A1 for $0 < m < 1$ and A1 for $m > 1$) — **A1A1**"
+          ],
+          "examinerNotes": "Be careful not to forget the lower bound $m > 0$ when writing $m \\ne 1$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Sketch",
+          "context": "On the same set of axes, sketch",
+          "prompt": "the curve $H$;",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Sketch both branches of $y = \\frac{1}{x}$",
+              "explanation": "Draw smooth decreasing branches in quadrants I and III, symmetric about $y = x$ and $y = -x$, approaching both coordinate axes asymptotically.",
+              "math": "H: y = \\frac{1}{x}, \\quad x \\ne 0",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-12-polynomial-functions/q7-d-i-solution.svg",
+                  "alt": "Sketch of the rectangular hyperbola H: y = 1/x with symmetric branches in quadrants I and III approaching the x- and y-axes asymptotically.",
+                  "caption": "Reference sketch of $H: y = \\frac{1}{x}$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A correct sketch of $y = \\frac{1}{x}$ — **A1**"
+          ],
+          "examinerNotes": "Show clearly that neither branch touches or bends away from the axes."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Sketch",
+          "prompt": "for an appropriate value of $m$, two lines that satisfy the result found in part (c)(ii). Clearly indicate the point at which each line is normal to $H$.\n\nYou are not required to state the equations of these lines nor determine where they intersect $H$ or the coordinate axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Choose a specific gradient $m > 0$ with $m \\ne 1$",
+              "explanation": "Choosing $m = 2$ gives $t = \\pm\\sqrt{2}$ and two parallel normal lines with opposite non-zero $y$-intercepts $c = \\mp\\frac{3}{\\sqrt{2}}$.",
+              "math": "y = 2x - \\frac{3}{\\sqrt{2}} \\text{ at } \\left(\\sqrt{2}, \\frac{1}{\\sqrt{2}}\\right), \\quad y = 2x + \\frac{3}{\\sqrt{2}} \\text{ at } \\left(-\\sqrt{2}, -\\frac{1}{\\sqrt{2}}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Draw both parallel normal lines and mark the normal points",
+              "explanation": "Ensure the two lines are parallel, have non-zero $y$-intercepts equidistant from the origin, and meet $H$ perpendicularly at the marked points.",
+              "math": "c_1 = -c_2 \\ne 0",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-12-polynomial-functions/q7-d-ii-solution.svg",
+                  "alt": "Sketch of H: y = 1/x with two parallel normal lines of gradient m = 2 meeting the curve perpendicularly at (√2, 1/√2) and (−√2, −1/√2), with symmetric y-intercepts at ±3/√2.",
+                  "caption": "Reference sketch with two parallel normal lines ($m = 2$)"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A line normal to $H$ such that $c \\ne 0$ — **A1**",
+            "A second parallel line which is normal to $H$ such that $c \\ne 0$ — **A1**",
+            "Note: Award A1A0 if the $y$-intercepts are not approximately equidistant from $\\mathrm{O}$."
+          ],
+          "examinerNotes": "Both lines must have the *same* gradient $m$ (parallel!) and symmetric opposite $y$-intercepts."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "The curve $F$ has equation $y = \\frac{k^2}{x}$ where $x \\in \\mathbb{R}$, $x \\ne 0$ and $k \\in \\mathbb{R}$, $k \\ne 0$.\n\nThe point $\\mathrm{A}\\!\\left(kt, \\frac{k}{t}\\right)$, where $t \\in \\mathbb{R}$, $t \\ne \\pm 1$, lies on $F$.\n\nThe line normal to $F$ at $\\mathrm{A}$ intersects $F$ again at point $\\mathrm{B}$.\n\nThe line segment $[\\mathrm{AB}]$ is shown in the following diagram.\n\nThe equation of the line normal to $F$ at $\\mathrm{A}$ is given by $y = t^2 x - kt^3 + \\frac{k}{t}$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-12-polynomial-functions/q7-e-graph.svg",
+              "alt": "Diagram not to scale showing the curve F: y = k^2/x with point A(kt, k/t) in quadrant I and the normal line segment [AB] meeting the branch in quadrant III at point B.",
+              "caption": "Diagram not to scale: curve $F$ and normal segment $[\\mathrm{AB}]$"
+            }
+          ],
+          "prompt": "Show that the $x$-coordinates of $\\mathrm{A}$ and $\\mathrm{B}$ satisfy the quadratic equation $x^2 - k\\!\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate the curve and the normal line",
+              "explanation": "At points of intersection $\\mathrm{A}$ and $\\mathrm{B}$, the $y$-values of $F$ and the normal line are equal.",
+              "math": "\\frac{k^2}{x} = t^2 x - kt^3 + \\frac{k}{t}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Multiply through by $x$ to form a quadratic",
+              "explanation": "Move all terms to one side and group the coefficients of $x$.",
+              "math": "t^2 x^2 - k\\!\\left(t^3 - \\frac{1}{t}\\right)x - k^2 = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide through by $t^2$",
+              "explanation": "Simplify each coefficient to reach the given monic quadratic equation.",
+              "math": "x^2 - k\\!\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "$\\frac{k^2}{x} = t^2 x - kt^3 + \\frac{k}{t}$ — **(A1)**",
+            "Attempts to form a quadratic equation in $x$ — **M1**",
+            "Correct intermediate form such as $t^2 x^2 - k\\left(t^3 - \\frac{1}{t}\\right)x - k^2 = 0$ leading to $x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0$ — **A1 AG**"
+          ],
+          "examinerNotes": "Merely substituting $x = kt$ into the given quadratic only verifies that $\\mathrm{A}$ is a root and earns at most (A0)M1A0."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, by considering either the sum or product of the roots of this quadratic equation, or otherwise, determine the coordinates of $\\mathrm{B}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply Vieta's formula for the product (or sum) of roots",
+              "explanation": "Let $\\alpha = kt$ be the $x$-coordinate of $\\mathrm{A}$ and $\\beta$ be the $x$-coordinate of $\\mathrm{B}$. For $x^2 - k\\left(t - \\frac{1}{t^3}\\right)x - \\frac{k^2}{t^2} = 0$, the product of the roots is $\\alpha\\beta = -\\frac{k^2}{t^2}$ (equivalently, the sum is $\\alpha + \\beta = k\\left(t - \\frac{1}{t^3}\\right)$).",
+              "math": "(kt)\\beta = -\\frac{k^2}{t^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the $x$-coordinate of $\\mathrm{B}$",
+              "explanation": "Divide both sides by $kt$.",
+              "math": "\\beta = -\\frac{k}{t^3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the $y$-coordinate of $\\mathrm{B}$",
+              "explanation": "Substitute $x = -\\frac{k}{t^3}$ into the curve equation $y = \\frac{k^2}{x}$.",
+              "math": "y = \\frac{k^2}{-\\frac{k}{t^3}} = -kt^3 \\implies \\mathrm{B}\\!\\left(-\\frac{k}{t^3},\\; -kt^3\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises sum of roots is $k\\left(t - \\frac{1}{t^3}\\right)$ OR product of roots is $-\\frac{k^2}{t^2}$ (or factors $(x - kt)\\left(x + \\frac{k}{t^3}\\right) = 0$) — **(M1)**",
+            "$-\\frac{k}{t^3}$ is the other root — **A1**",
+            "$y = -kt^3$, giving $\\mathrm{B}\\left(-\\frac{k}{t^3}, -kt^3\\right)$ — **A1**"
+          ],
+          "examinerNotes": "Using the product of roots is slightly faster and less error-prone than the sum of roots here."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Prove that",
+          "context": "From $\\mathrm{A}$, the line passing through the origin $\\mathrm{O}$ intersects $F$ again at point $\\mathrm{C}$.\n\nPoints $\\mathrm{A}, \\mathrm{B}$ and $\\mathrm{C}$ form triangle $\\mathrm{ABC}$ as shown in the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-12-polynomial-functions/q7-f-graph.svg",
+              "alt": "Diagram not to scale showing curve F: y = k^2/x with triangle ABC formed by A(kt, k/t) in quadrant I, B in quadrant III, and C opposite A through the origin O.",
+              "caption": "Diagram not to scale: triangle $\\mathrm{ABC}$ on curve $F$"
+            }
+          ],
+          "prompt": "Prove that $\\mathrm{∠BCA}$ is a right angle.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Determine the coordinates of $\\mathrm{C}$ by symmetry",
+              "explanation": "Because $F: y = \\frac{k^2}{x}$ is an odd function (symmetric under a $180^\\circ$ rotation about the origin $\\mathrm{O}$), the line through $\\mathrm{A}$ and $\\mathrm{O}$ meets $F$ again at $-\\mathrm{A}$.",
+              "math": "\\mathrm{C}\\!\\left(-kt,\\; -\\frac{k}{t}\\right)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the gradient $m_{\\mathrm{AC}}$",
+              "explanation": "Find the gradient of segment $[\\mathrm{AC}]$ using $\\mathrm{A}\\left(kt, \\frac{k}{t}\\right)$ and $\\mathrm{C}\\left(-kt, -\\frac{k}{t}\\right)$.",
+              "math": "m_{\\mathrm{AC}} = \\frac{\\frac{k}{t} - \\left(-\\frac{k}{t}\\right)}{kt - (-kt)} = \\frac{\\frac{2k}{t}}{2kt} = \\frac{1}{t^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the gradient $m_{\\mathrm{BC}}$",
+              "explanation": "Find the gradient of segment $[\\mathrm{BC}]$ using $\\mathrm{B}\\left(-\\frac{k}{t^3}, -kt^3\\right)$ and $\\mathrm{C}\\left(-kt, -\\frac{k}{t}\\right)$. Note $t \\ne \\pm 1$ guarantees the denominator is non-zero.",
+              "math": "m_{\\mathrm{BC}} = \\frac{-\\frac{k}{t} - (-kt^3)}{-kt - \\left(-\\frac{k}{t^3}\\right)} = \\frac{k\\!\\left(t^3 - \\frac{1}{t}\\right)}{k\\!\\left(\\frac{1}{t^3} - t\\right)} = \\frac{t^2\\!\\left(t - \\frac{1}{t^3}\\right)}{-\\left(t - \\frac{1}{t^3}\\right)} = -t^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Multiply the two gradients",
+              "explanation": "Check the perpendicularity condition $m_{\\mathrm{AC}} \\times m_{\\mathrm{BC}} = -1$.",
+              "math": "m_{\\mathrm{AC}} \\times m_{\\mathrm{BC}} = \\frac{1}{t^2} \\times (-t^2) = -1",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Conclude the proof",
+              "explanation": "State clearly that negative reciprocal gradients imply perpendicular segments.",
+              "math": "[\\mathrm{BC}] \\perp [\\mathrm{CA}] \\implies \\mathrm{∠BCA} = 90^\\circ",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{C}\\left(-kt, -\\frac{k}{t}\\right)$ — **(A1)**",
+            "Attempts to find $m_{\\mathrm{AC}}$ or $m_{\\mathrm{BC}}$ — **(M1)**",
+            "$m_{\\mathrm{AC}} = \\frac{1}{t^2}$ AND $m_{\\mathrm{BC}} = -t^2$ (for $t \\ne \\pm 1$) — **A1**",
+            "Attempts to find $m_{\\mathrm{AC}} \\times m_{\\mathrm{BC}}$ (or shows $m_{\\mathrm{AC}} = -\\frac{1}{m_{\\mathrm{BC}}}$) — **(M1)**",
+            "$\\frac{1}{t^2} \\times (-t^2) = -1$ — **A1**",
+            "$[\\mathrm{BC}] \\perp [\\mathrm{CA}]$, hence $\\mathrm{∠BCA}$ is a right angle — **R1 AG**"
+          ],
+          "examinerNotes": "Alternative valid methods earning full marks include the scalar product $\\overrightarrow{\\mathrm{CA}} \\cdot \\overrightarrow{\\mathrm{CB}} = 0$, the converse of Pythagoras' theorem ($\\mathrm{AB}^2 = \\mathrm{AC}^2 + \\mathrm{BC}^2$), or showing $\\mathrm{B}$ lies on the perpendicular to $[\\mathrm{AC}]$ at $\\mathrm{C}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.12-q8",
+      "label": "May 2026 P1 TZA Q8",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2026, Paper 1, TZA, Question 8 (no calculator; no official mark scheme)",
+      "subtopics": [
+        "conjugate root theorem",
+        "sum and product of roots",
+        "Vieta's formulas",
+        "polynomial factorisation"
+      ],
+      "context": "Consider the polynomial $p(z) = 3z^5 - 7z^4 + cz^3 + dz^2 + ez - 26$, where $z \\in \\mathbb{C}$ and $c, d, e \\in \\mathbb{R}$.\n\nThree of the roots of $p(z)$ are $\\frac{1}{3}$, $a - \\mathrm{i}$, $2 + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$, $b > 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "By considering the sum and the product of the roots of $p(z)$, *(Note: May 2026 phone scan with no official mark scheme; the combined [5] marks for part (a) are split [2] + [3] here.)*",
+          "prompt": "show that $a = -1$;",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "List all five roots using the Conjugate Root Theorem",
+              "explanation": "Since all coefficients of $p(z)$ are real, non-real roots occur in complex conjugate pairs. Thus the five roots are $\\frac{1}{3}$, $a - \\mathrm{i}$, $a + \\mathrm{i}$, $2 + b\\mathrm{i}$, and $2 - b\\mathrm{i}$.",
+              "math": "z_1 = \\frac{1}{3},\\quad z_{2,3} = a \\mp \\mathrm{i},\\quad z_{4,5} = 2 \\pm b\\mathrm{i}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply Vieta's formula for the sum of roots",
+              "explanation": "For a degree-5 polynomial $a_5 z^5 + a_4 z^4 + \\dots + a_0$ (AHL 2.12), the sum of the roots equals $-\\frac{a_4}{a_5}$.",
+              "math": "\\frac{1}{3} + (a - \\mathrm{i}) + (a + \\mathrm{i}) + (2 + b\\mathrm{i}) + (2 - b\\mathrm{i}) = -\\frac{-7}{3} = \\frac{7}{3}",
+              "markTag": ""
+            },
+            {
+              "label": "Solve for $a$",
+              "explanation": "Simplify the left-hand side and isolate $a$.",
+              "math": "\\frac{1}{3} + 2a + 4 = \\frac{7}{3} \\implies 2a + 4 = 2 \\implies 2a = -2 \\implies a = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme available (May 2026).* Estimated breakdown:",
+            "Recognising all 5 roots $\\frac{1}{3},\\; a \\pm \\mathrm{i},\\; 2 \\pm b\\mathrm{i}$ via the Conjugate Root Theorem — **(M1)**",
+            "Equating sum of roots to $\\frac{7}{3}$ and showing $a = -1$ — **A1 AG**"
+          ],
+          "examinerNotes": "Note that the imaginary parts cancel cleanly within each conjugate pair, leaving a simple linear equation in $a$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "find the value of $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply Vieta's formula for the product of roots",
+              "explanation": "For a degree-5 (odd degree) polynomial $a_5 z^5 + \\dots + a_0$, the product of the roots is $(-1)^5 \\frac{a_0}{a_5} = -\\frac{a_0}{a_5}$.",
+              "math": "\\text{Product} = -\\frac{-26}{3} = \\frac{26}{3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the product of the five roots with $a = -1$",
+              "explanation": "Each conjugate pair multiplies as $(u + v\\mathrm{i})(u - v\\mathrm{i}) = u^2 + v^2$.",
+              "math": "\\frac{1}{3}\\big((-1)^2 + 1^2\\big)\\big(2^2 + b^2\\big) = \\frac{26}{3} \\implies 2(4 + b^2) = 26",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $b$ using $b > 1$",
+              "explanation": "Divide by $2$ and reject the negative root $b = -3$ because the problem specifies $b > 1$.",
+              "math": "4 + b^2 = 13 \\implies b^2 = 9 \\implies b = 3 \\quad (\\text{since } b > 1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme available (May 2026).* Estimated breakdown:",
+            "Equating product of the five roots to $\\frac{26}{3}$ — **(M1)**",
+            "Obtaining $\\frac{2}{3}(4 + b^2) = \\frac{26}{3}$ (i.e. $b^2 = 9$) — **A1**",
+            "Selecting $b = 3$ (rejecting $b = -3$ since $b > 1$) — **A1**"
+          ],
+          "examinerNotes": "Watch the sign in Vieta's product formula: because the polynomial has *odd* degree ($n = 5$), the product of roots is $(-1)^5 \\frac{-26}{3} = +\\frac{26}{3}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $p(z) = (Az + B)(z^2 + Cz + D)(z^2 + Ez + F)$, where $A, B, C, D, E, F$ are integers to be determined.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form the quadratic factor from $z = -1 \\pm \\mathrm{i}$",
+              "explanation": "Use $(z - (-1 - \\mathrm{i}))(z - (-1 + \\mathrm{i})) = (z + 1)^2 + 1$.",
+              "math": "(z + 1 + \\mathrm{i})(z + 1 - \\mathrm{i}) = z^2 + 2z + 2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Form the quadratic factor from $z = 2 \\pm 3\\mathrm{i}$",
+              "explanation": "Use $(z - (2 + 3\\mathrm{i}))(z - (2 - 3\\mathrm{i})) = (z - 2)^2 + 9$.",
+              "math": "(z - 2 - 3\\mathrm{i})(z - 2 + 3\\mathrm{i}) = z^2 - 4z + 13",
+              "markTag": "A1"
+            },
+            {
+              "label": "Include the linear factor with the leading coefficient $3$",
+              "explanation": "Since the leading term of $p(z)$ is $3z^5$ and both quadratic factors are monic, the linear factor corresponding to root $z = \\frac{1}{3}$ is $3\\left(z - \\frac{1}{3}\\right) = 3z - 1$.",
+              "math": "p(z) = (3z - 1)(z^2 + 2z + 2)(z^2 - 4z + 13)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme available (May 2026).* Estimated breakdown:",
+            "Forming a quadratic factor from a conjugate pair — **(M1)**",
+            "Obtaining both $z^2 + 2z + 2$ and $z^2 - 4z + 13$ — **A1**",
+            "Combining with linear factor $(3z - 1)$ to state $p(z) = (3z - 1)(z^2 + 2z + 2)(z^2 - 4z + 13)$ ($A=3, B=-1, C=2, D=2, E=-4, F=13$) — **A1**"
+          ],
+          "examinerNotes": "Quick sanity check: multiplying the constant terms gives $(-1)(2)(13) = -26$, and multiplying the leading terms gives $(3z)(z^2)(z^2) = 3z^5$ — both match $p(z)$!"
+        }
+      ]
+    }
+  ]
+}

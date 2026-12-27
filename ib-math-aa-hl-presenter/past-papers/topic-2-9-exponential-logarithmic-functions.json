@@ -1,0 +1,806 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 2.9",
+  "topicTitle": "Exponential and logarithmic functions",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — SL 2.9",
+  "questions": [
+    {
+      "id": "math-t2-2.9-q1",
+      "label": "Question 1",
+      "source": "May 2025, Paper 1, TZ1, Question 10",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "calculatorAllowed": false,
+      "totalMarks": 18,
+      "subtopics": [
+        "SL 2.9",
+        "quadratic vertex form",
+        "quadratic inequalities",
+        "composite functions",
+        "logarithmic inequalities",
+        "domain of composite function"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 5(x + 1)(x + 3)$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 4,
+          "prompt": "Write $f(x)$ in the form $a(x - h)^2 + k$, where $a, h, k \\in \\mathbb{Z}$.",
+          "steps": [
+            {
+              "label": "Identify the leading coefficient",
+              "explanation": "Comparing $f(x) = 5(x + 1)(x + 3)$ with the vertex form $a(x - h)^2 + k$, the vertical stretch factor is immediately $a = 5$.",
+              "math": "a = 5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the axis of symmetry using the roots",
+              "explanation": "The roots of $f(x) = 0$ are $x = -1$ and $x = -3$. By symmetry of a parabola, the $x$-coordinate $h$ of the vertex is the midpoint of the roots.",
+              "math": "h = \\frac{(-1) + (-3)}{2} = -2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find $k$ and write the vertex form",
+              "explanation": "Substitute $x = -2$ into $f(x)$ to find $k = f(-2) = 5(-1)(1) = -5$. (Equivalently, expand to $5x^2 + 20x + 15$ and complete the square: $5[(x+2)^2 - 4 + 3] = 5(x+2)^2 - 5$.)",
+              "math": "f(x) = 5(x + 2)^2 - 5 \\quad (a = 5,\\ h = -2,\\ k = -5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** $a = 5$",
+            "**(M1)** Attempt to use roots and symmetry to find $h$: $h = \\frac{(-1)+(-3)}{2}$ (or expand and complete the square / differentiate / use $h = -\\frac{b}{2a}$)",
+            "**(A1)** $h = -2$ (accept $x = -2$)",
+            "**A1** $f(x) = 5(x - (-2))^2 - 5 = 5(x + 2)^2 - 5$"
+          ],
+          "examinerNotes": "Using the midpoint of the roots is faster and less error-prone than expanding and completing the square. Either method earns full credit."
+        },
+        {
+          "id": "b",
+          "label": "(b)",
+          "marks": 4,
+          "prompt": "Sketch the graph of $y = f(x)$, showing the values of any intercepts with the axes and the coordinates of the vertex.",
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4.5,
+            "xMax": 1,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 20,
+            "yStep": 5
+          },
+          "steps": [
+            {
+              "label": "Determine the intercepts and vertex",
+              "explanation": "From the factored form, the $x$-intercepts are at $x = -3$ and $x = -1$. Setting $x = 0$ gives the $y$-intercept $f(0) = 5(1)(3) = 15$. From part (a), the vertex is $(-2, -5)$.",
+              "math": "x\\text{-intercepts: } -3, -1; \\quad y\\text{-intercept: } 15; \\quad \\text{vertex: } (-2, -5)",
+              "markTag": "A1A1A1"
+            },
+            {
+              "label": "Draw the concave-up parabola",
+              "explanation": "Since $a = 5 > 0$, the parabola opens upward and is symmetric about $x = -2$. Label both $x$-intercepts, the $y$-intercept, and the vertex coordinates clearly.",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "svg",
+                  "src": "past-papers/assets/topic-2-9-exponential-logarithmic-functions/q1-b-solution-graph.svg",
+                  "alt": "Graph of y = f(x) = 5(x+1)(x+3) showing x-intercepts at -3 and -1, y-intercept at 15, and vertex at (-2, -5)"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "**M1** Roughly symmetric curve which is concave up",
+            "**A1** $x$-intercepts at $-3$ and $-1$",
+            "**A1** $y$-intercept at $15$",
+            "**A1** Vertex at $(-2, -5)$"
+          ],
+          "examinerNotes": "Ensure the curve is clearly symmetric about $x = -2$ and label all required features directly on the axes or curve."
+        },
+        {
+          "id": "c",
+          "label": "(c)",
+          "marks": 4,
+          "prompt": "Solve the inequality $f(x) \\le 40$.",
+          "steps": [
+            {
+              "label": "Set up and simplify the inequality",
+              "explanation": "Using the vertex form from part (a), substitute $f(x) = 5(x + 2)^2 - 5$ into $f(x) \\le 40$ and isolate $(x + 2)^2$.",
+              "math": "5(x + 2)^2 - 5 \\le 40 \\implies 5(x + 2)^2 \\le 45 \\implies (x + 2)^2 \\le 9",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the critical values",
+              "explanation": "Take the square root of both sides to find the boundary values where equality holds (or expand to $x^2 + 4x - 5 \\le 0$ and factor as $(x + 5)(x - 1) \\le 0$).",
+              "math": "x + 2 = \\pm 3 \\implies x = -5 \\text{ or } x = 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the solution interval",
+              "explanation": "Since the parabola opens upward, $f(x) \\le 40$ holds between and including the two critical values.",
+              "math": "-5 \\le x \\le 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** $5(x+2)^2 - 5 \\le 40$ leading to $(x+2)^2 \\le 9$ (or $x^2 + 4x - 5 \\le 0$)",
+            "**(M1)** Valid attempt to find the critical values ($x+2 = \\pm 3$ or $(x+5)(x-1) = 0$)",
+            "**(A1)** $x = -5,\\ x = 1$",
+            "**A1** $-5 \\le x \\le 1$ (accept $x \\in [-5, 1]$)"
+          ],
+          "examinerNotes": "Always check the direction of the inequality: for a concave-up quadratic, $\\le$ corresponds to the closed interval between the roots."
+        },
+        {
+          "id": "d-i",
+          "label": "(d)(i)",
+          "marks": 1,
+          "context": "The function $g$ is defined by $g(x) = \\ln x$, where $x \\in \\mathbb{R},\\ x > 0$.",
+          "prompt": "Write down an expression for $(f \\circ g)(x)$.",
+          "steps": [
+            {
+              "label": "Substitute $g(x) = \\ln x$ into $f(x)$",
+              "explanation": "By definition of function composition, $(f \\circ g)(x) = f(g(x)) = f(\\ln x)$. Replace $x$ with $\\ln x$ in any form of $f(x)$.",
+              "math": "(f \\circ g)(x) = 5(\\ln x + 1)(\\ln x + 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** $(f \\circ g)(x) = 5(\\ln x + 1)(\\ln x + 3)$ OR $5(\\ln x + 2)^2 - 5$ OR $5(\\ln x)^2 + 20\\ln x + 15$"
+          ],
+          "examinerNotes": "Any of the three equivalent forms (factored, vertex, or expanded) is accepted."
+        },
+        {
+          "id": "d-ii",
+          "label": "(d)(ii)",
+          "marks": 2,
+          "prompt": "Solve the inequality $(f \\circ g)(x) \\le 40$.",
+          "steps": [
+            {
+              "label": "Apply the result from part (c)",
+              "explanation": "Since $(f \\circ g)(x) = f(\\ln x)$, replace $x$ with $\\ln x$ in the solution $-5 \\le x \\le 1$ from part (c).",
+              "math": "-5 \\le \\ln x \\le 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Exponentiate to isolate $x$",
+              "explanation": "Because $e^u$ is strictly increasing, exponentiating preserves the inequalities. Note that both bounds are positive, so the domain requirement $x > 0$ is automatically satisfied.",
+              "math": "\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Attempt to replace $x$ with $\\ln x$ using their solution to part (c): $-5 \\le \\ln x \\le 1$",
+            "**A1** $\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}$ (accept $x \\in [\\mathrm{e}^{-5}, \\mathrm{e}]$)"
+          ],
+          "examinerNotes": "Follow-through applies from part (c), provided the student correctly converts the $\\ln x$ inequality using base $\\mathrm{e}$."
+        },
+        {
+          "id": "e",
+          "label": "(e)",
+          "marks": 3,
+          "context": "Recall $f(x) = 5(x + 1)(x + 3)$ and $g(x) = \\ln x$ ($x > 0$).",
+          "prompt": "Find the domain of $g \\circ f$.",
+          "steps": [
+            {
+              "label": "State the domain condition",
+              "explanation": "We have $(g \\circ f)(x) = \\ln(f(x))$. Since the natural logarithm is only defined for strictly positive arguments, we require $f(x) > 0$.",
+              "math": "5(x + 1)(x + 3) > 0 \\implies (x + 1)(x + 3) > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the intervals where $f(x) > 0$",
+              "explanation": "From the graph in part (b) or the factored form, the parabola crosses the $x$-axis at $x = -3$ and $x = -1$ and opens upward, so it lies strictly above the $x$-axis outside the roots.",
+              "math": "x < -3 \\text{ or } x > -1",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Recognition that the domain requires $f(x) > 0$: $(x+1)(x+3) > 0$",
+            "**A1** Correct critical values $-3$ and $-1$",
+            "**A1** Correct strict inequalities $x < -3,\\ x > -1$ (accept $x \\in (-\\infty, -3) \\cup (-1, \\infty)$)"
+          ],
+          "examinerNotes": "Use strict inequalities ($<$ and $>$), not $\\le$ or $\\ge$, because $\\ln(0)$ is undefined."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.9-q2",
+      "label": "Question 2",
+      "source": "May 2025, Paper 1, TZ2, Question 10",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "calculatorAllowed": false,
+      "totalMarks": 17,
+      "subtopics": [
+        "SL 2.9",
+        "inverse functions",
+        "exponential and logarithmic functions",
+        "transformations of graphs",
+        "composite functions",
+        "integration yielding ln"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 4^x$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "id": "a",
+          "label": "(a)",
+          "marks": 3,
+          "prompt": "Find $f^{-1}(8)$. Express your answer in the form $\\frac{p}{q}$ where $p, q \\in \\mathbb{Z}$.",
+          "steps": [
+            {
+              "label": "Set up the equation for the inverse",
+              "explanation": "Finding $f^{-1}(8)$ means solving $f(x) = 8$ (equivalently evaluating $\\log_4 8$).",
+              "math": "4^x = 8",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Rewrite both sides with a common base",
+              "explanation": "Express both $4$ and $8$ as powers of $2$, then apply the index law $(a^m)^n = a^{mn}$.",
+              "math": "2^{2x} = 2^3 \\implies 2x = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $x$",
+              "explanation": "Divide by $2$ to obtain the exact rational answer.",
+              "math": "f^{-1}(8) = \\frac{3}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** $4^x = 8$ OR $f^{-1}(x) = \\log_4 x$ OR $f^{-1}(8) = \\log_4 8$",
+            "**(M1)** Attempt to use indices with the same base ($2^{2x} = 2^3$ or $4^x = 4^{3/2}$) OR change of base ($\\frac{\\log_2 8}{\\log_2 4}$)",
+            "**A1** $f^{-1}(8) = \\frac{3}{2}$"
+          ],
+          "examinerNotes": "Using base 2 or change-of-base formula both lead directly to $\\frac{3}{2}$ without a calculator."
+        },
+        {
+          "id": "b-i",
+          "label": "(b)(i)",
+          "marks": 2,
+          "context": "The function $g$ is defined by $g(x) = 1 + \\log_2 x$, where $x \\in \\mathbb{R}^+$.",
+          "prompt": "Find an expression for $g^{-1}(x)$.",
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$",
+              "explanation": "Write $y = 1 + \\log_2 x$, then interchange $x$ and $y$ to invert the function.",
+              "math": "x = 1 + \\log_2 y \\implies x - 1 = \\log_2 y",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert from logarithmic to exponential form",
+              "explanation": "Use the equivalence $\\log_a b = c \\iff a^c = b$ to isolate $y$.",
+              "math": "g^{-1}(x) = 2^{x - 1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Interchanging $x$ and $y$ (seen anywhere)",
+            "**A1** $g^{-1}(x) = 2^{x - 1}$ (or equivalent, e.g. $\\frac{1}{2} \\cdot 2^x$)"
+          ],
+          "examinerNotes": "Always state the final answer using $g^{-1}(x) = \\dots$ notation rather than leaving it as $y = \\dots$."
+        },
+        {
+          "id": "b-ii",
+          "label": "(b)(ii)",
+          "marks": 2,
+          "context": "Recall $f(x) = 4^x$.",
+          "prompt": "Describe a sequence of transformations that transforms the graph of $y = g^{-1}(x)$ to the graph of $y = f(x)$.",
+          "steps": [
+            {
+              "label": "Write both functions with base $2$",
+              "explanation": "Express $f(x)$ with base $2$ so it can be directly compared with $g^{-1}(x) = 2^{x-1}$.",
+              "math": "g^{-1}(x) = 2^{x-1} \\longrightarrow f(x) = 4^x = 2^{2x}",
+              "markTag": ""
+            },
+            {
+              "label": "Apply the transformations in the correct order",
+              "explanation": "Method 1: First translate horizontally by $1$ unit to the left ($x \\mapsto x + 1$) to get $2^{(x+1)-1} = 2^x$. Then apply a horizontal stretch with scale factor $\\frac{1}{2}$ ($x \\mapsto 2x$) to get $2^{2x} = 4^x$. (Alternatively, Method 2: rewrite $g^{-1}(x) = \\frac{1}{2} \\cdot 2^x$, then apply a horizontal stretch with scale factor $\\frac{1}{2}$ and a vertical stretch with scale factor $2$ in either order.)",
+              "math": "2^{x-1} \\xrightarrow{x \\mapsto x+1} 2^x \\xrightarrow{x \\mapsto 2x} 2^{2x} = 4^x",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1**: **A1** for one correct transformation, **A1** for two correct transformations in the correct order — a horizontal translation/shift by $1$ unit to the left (do not accept \"move\"), followed by a horizontal stretch/dilation with scale factor $\\frac{1}{2}$ (accept horizontal compression by a factor of $2$).",
+            "**Method 2**: **A1** horizontal stretch/dilation with scale factor $\\frac{1}{2}$, **A1** vertical stretch/dilation with scale factor $2$ (order is not important)."
+          ],
+          "examinerNotes": "Always specify \"translation\" or \"shift\" (never \"move\"), the direction, and the exact scale factor. For Method 1, reversing the order produces $2^{2(x+1)-1} = 2^{2x+1} \\neq 2^{2x}$."
+        },
+        {
+          "id": "c",
+          "label": "(c)",
+          "marks": 3,
+          "context": "Recall $f(x) = 4^x$ and $g(x) = 1 + \\log_2 x$ ($x \\in \\mathbb{R}^+$).",
+          "prompt": "Show that $(f \\circ g)(x) = 4x^2$.",
+          "steps": [
+            {
+              "label": "Form the composite function",
+              "explanation": "Substitute $g(x) = 1 + \\log_2 x$ into $f(x) = 4^x$.",
+              "math": "(f \\circ g)(x) = f(1 + \\log_2 x) = 4^{1 + \\log_2 x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Split the exponent using index laws",
+              "explanation": "Use $a^{m+n} = a^m \\cdot a^n$ and rewrite $4 = 2^2$.",
+              "math": "4^{1 + \\log_2 x} = 4 \\times 4^{\\log_2 x} = 4 \\times (2^2)^{\\log_2 x} = 4 \\times 2^{2\\log_2 x}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply log power law and inverse property",
+              "explanation": "Use $k \\log_2 x = \\log_2(x^k)$ and $2^{\\log_2 u} = u$ to simplify.",
+              "math": "4 \\times 2^{\\log_2(x^2)} = 4x^2",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** Attempt to find composite function: $f(1 + \\log_2 x) = 4^{1 + \\log_2 x}$",
+            "**(A1)** $4 \\times 4^{\\log_2 x}$ OR $4 \\times 2^{2\\log_2 x}$ OR $2^{2 + 2\\log_2 x}$ OR $4^{\\log_4 4 + 2\\log_4 x}$",
+            "**A1** $= 4 \\times 2^{\\log_2(x^2)}$ OR $2^{\\log_2(2x)^2}$ OR $4^{\\log_4(4x^2)}$",
+            "**AG** $= 4x^2$"
+          ],
+          "examinerNotes": "Because this is a \"Show that\" question, show every algebraic step clearly without skipping from $4^{1+\\log_2 x}$ straight to $4x^2$."
+        },
+        {
+          "id": "d-i",
+          "label": "(d)(i)",
+          "marks": 2,
+          "context": "The function $h$ is defined by $h(x) = \\frac{4x^2}{2x+1}$, $x \\neq -\\frac{1}{2}$.",
+          "prompt": "Show that $2x - 1 + \\frac{1}{2x+1} = \\frac{4x^2}{2x+1}$.",
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Write $2x - 1$ with the denominator $2x + 1$ so both terms can be added as a single fraction.",
+              "math": "2x - 1 + \\frac{1}{2x + 1} = \\frac{(2x - 1)(2x + 1) + 1}{2x + 1}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Expand using difference of squares and simplify",
+              "explanation": "Expand $(2x - 1)(2x + 1) = 4x^2 - 1$ and combine the constants.",
+              "math": "= \\frac{4x^2 - 1 + 1}{2x + 1} = \\frac{4x^2}{2x + 1}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** $\\frac{(2x - 1)(2x + 1) + 1}{2x + 1}$",
+            "**A1** $= \\frac{4x^2 - 1 + 1}{2x + 1}$",
+            "**AG** $2x - 1 + \\frac{1}{2x + 1} = \\frac{4x^2}{2x + 1}$ (accept working from RHS to LHS)"
+          ],
+          "examinerNotes": "Working from LHS to RHS via a common denominator is the quickest approach; polynomial long division from RHS to LHS is also accepted."
+        },
+        {
+          "id": "d-ii",
+          "label": "(d)(ii)",
+          "marks": 5,
+          "context": "The following diagram shows part of the graph of $h(x) = \\frac{4x^2}{2x+1}$. Let $R$ be the region enclosed by the graph of $h$ and the $x$-axis, between the lines $x = 1$ and $x = 3$.",
+          "media": [
+            {
+              "type": "svg",
+              "src": "past-papers/assets/topic-2-9-exponential-logarithmic-functions/q2-region-r.svg",
+              "alt": "Graph of h(x) = 4x^2 / (2x+1) with shaded region R between x = 1 and x = 3"
+            }
+          ],
+          "prompt": "Hence or otherwise, find the area of $R$, giving your answer in the form $p + q\\ln r$, where $p, q, r \\in \\mathbb{Q}^+$.",
+          "steps": [
+            {
+              "label": "Set up the definite integral",
+              "explanation": "On $[1, 3]$, $h(x) > 0$. Using the identity from part (d)(i), write the enclosed area as a definite integral.",
+              "math": "A = \\int_1^3 \\left(2x - 1 + \\frac{1}{2x + 1}\\right)\\mathrm{d}x",
+              "markTag": ""
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Use the power rule for $2x - 1$ and the Formula Booklet rule $\\int \\frac{1}{ax+b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax+b| + C$ for the rational term.",
+              "math": "= \\left[ x^2 - x + \\frac{1}{2}\\ln|2x + 1| \\right]_1^3",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Substitute the upper and lower limits",
+              "explanation": "Evaluate the antiderivative at $x = 3$ and $x = 1$, then subtract.",
+              "math": "= \\left(9 - 3 + \\frac{1}{2}\\ln 7\\right) - \\left(1 - 1 + \\frac{1}{2}\\ln 3\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify using log laws",
+              "explanation": "Combine the constant terms and use $\\ln a - \\ln b = \\ln\\left(\\frac{a}{b}\\right)$ to express the answer in the form $p + q\\ln r$.",
+              "math": "A = 6 + \\frac{1}{2}(\\ln 7 - \\ln 3) = 6 + \\frac{1}{2}\\ln\\left(\\frac{7}{3}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Attempt to integrate (at least one correct term or $\\ln(2x+1)$ seen)",
+            "**A1** $x^2 - x$",
+            "**A1** $\\frac{1}{2}\\ln|2x+1|$ (accept $\\frac{1}{2}\\ln(2x+1)$)",
+            "**(M1)** Substitute correct limits into their integrated expression and subtract",
+            "**A1** $A = 6 + \\frac{1}{2}\\ln\\frac{7}{3}$ (or equivalent with $p, q, r \\in \\mathbb{Q}^+$)"
+          ],
+          "examinerNotes": "Do not forget the factor of $\\frac{1}{2}$ from the chain rule when integrating $\\frac{1}{2x+1}$. Also verify the final answer uses a single logarithm $\\ln\\left(\\frac{7}{3}\\right)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.9-q3",
+      "label": "Question 3",
+      "source": "November 2025, Paper 3, TZ1, Question 2",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "calculatorAllowed": true,
+      "totalMarks": 29,
+      "subtopics": [
+        "SL 2.9",
+        "logistic growth model",
+        "Gompertz differential equation",
+        "separation of variables",
+        "logarithmic differentiation",
+        "Euler's method",
+        "modelling"
+      ],
+      "context": "In this question researchers are trying to find the most accurate model to use when modelling a population of wolves.\n\nHistorically, a population of wolves in an area had a stable size of $200$. After some years of disruption, the population was reduced to $40$ wolves. At this point, the area became a protected space and the population began to grow again.\n\nResearchers in the area wish to model the size of the wolf population, $x$, as a function of $t$, where $t$ is the time, in years, since the area became protected.",
+      "parts": [
+        {
+          "id": "a-i",
+          "label": "(a)(i)",
+          "marks": 1,
+          "context": "Initially, the researchers consider using the logistic model $x = \\dfrac{L}{1 + C\\mathrm{e}^{-kt}}$, where $L, C, k \\in \\mathbb{R}^+$. The researchers decide to let $L = 200$.",
+          "prompt": "State the assumption being made in assuming $L = 200$.",
+          "steps": [
+            {
+              "label": "Interpret the carrying capacity $L$",
+              "explanation": "As $t \\to \\infty$, $\\mathrm{e}^{-kt} \\to 0$ (since $k > 0$), so $x \\to L = 200$. Thus the model assumes the long-term stable population returns to its historical value.",
+              "math": "\\lim_{t \\to \\infty} x(t) = L = 200",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** That the stable / long-term population will be the same as before the reduction (condone \"the maximum value / carrying capacity of the population will be $200$\")."
+          ],
+          "examinerNotes": "Link the parameter $L$ to the context of the historical stable population of $200$ wolves."
+        },
+        {
+          "id": "a-ii",
+          "label": "(a)(ii)",
+          "marks": 2,
+          "context": "Using $x = \\dfrac{200}{1 + C\\mathrm{e}^{-kt}}$, at $t = 0$ the population of wolves is $40$.",
+          "prompt": "Find the value of $C$.",
+          "steps": [
+            {
+              "label": "Substitute the initial condition",
+              "explanation": "Set $t = 0$ and $x = 40$ in the logistic model.",
+              "math": "40 = \\frac{200}{1 + C\\mathrm{e}^{0}} = \\frac{200}{1 + C}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $C$",
+              "explanation": "Multiply both sides by $1 + C$ and isolate $C$.",
+              "math": "40 + 40C = 200 \\implies 40C = 160 \\implies C = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Attempt to substitute into logistic function: $40 = \\frac{200}{1 + C\\mathrm{e}^0}$",
+            "**A1** $C = 4$"
+          ],
+          "examinerNotes": "Remember $\\mathrm{e}^0 = 1$."
+        },
+        {
+          "id": "a-iii",
+          "label": "(a)(iii)",
+          "marks": 2,
+          "context": "Using $x = \\dfrac{200}{1 + 4\\mathrm{e}^{-kt}}$, at $t = 5$ the population of wolves is found to have increased to $70$.",
+          "prompt": "Find the value of $k$.",
+          "steps": [
+            {
+              "label": "Substitute $t = 5$ and $x = 70$",
+              "explanation": "Substitute the given point into the logistic model with $C = 4$.",
+              "math": "70 = \\frac{200}{1 + 4\\mathrm{e}^{-5k}}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Isolate the exponential and take natural logs",
+              "explanation": "Solve for $\\mathrm{e}^{-5k}$ and take $\\ln$ of both sides.",
+              "math": "1 + 4\\mathrm{e}^{-5k} = \\frac{200}{70} \\implies \\mathrm{e}^{-5k} = \\frac{130}{280} \\implies k = -\\frac{1}{5}\\ln\\left(\\frac{130}{280}\\right) \\approx 0.153",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** Correct substitution into their logistic function: $70 = \\frac{200}{1 + 4\\mathrm{e}^{-5k}}$",
+            "**A1** $k = 0.153$ ($0.153451\\ldots$, or $-\\frac{1}{5}\\ln\\left(\\frac{130}{280}\\right)$)"
+          ],
+          "examinerNotes": "Store the full unrounded value of $k = 0.153451\\ldots$ in your GDC for use in part (a)(iv)."
+        },
+        {
+          "id": "a-iv",
+          "label": "(a)(iv)",
+          "marks": 2,
+          "prompt": "Use your model to predict the size of the wolf population in the area $10$ years after it became protected. Give your answer correct to the nearest whole number.",
+          "steps": [
+            {
+              "label": "Substitute $t = 10$ into the logistic model",
+              "explanation": "Use the unrounded value $k = 0.153451\\ldots$ with $L = 200$ and $C = 4$.",
+              "math": "x(10) = \\frac{200}{1 + 4\\mathrm{e}^{-10 \\times 0.153451\\ldots}} = 107.397\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Since $107.397\\ldots$ is closer to $107$ than $108$, round down.",
+              "math": "x \\approx 107",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** Correct substitution into their logistic function: $x = \\frac{200}{1 + 4\\mathrm{e}^{-10 \\times 0.153451\\ldots}} = 107.397\\ldots$",
+            "**A1** $x = 107$"
+          ],
+          "examinerNotes": "Even using rounded $k = 0.153$ gives $107.17$, which also rounds to $107$, but always carry full precision in intermediate calculations."
+        },
+        {
+          "id": "b-i",
+          "label": "(b)(i)",
+          "marks": 1,
+          "context": "An alternative model for population growth is called the Gompertz model. When applied by the researchers to the wolf population, this model satisfies the differential equation\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = ax\\ln\\left(\\frac{200}{x}\\right),\\quad a \\in \\mathbb{R}^+.$$",
+          "prompt": "Write down the value of $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ when $x = 200$.",
+          "steps": [
+            {
+              "label": "Substitute $x = 200$",
+              "explanation": "Since $\\ln\\left(\\frac{200}{200}\\right) = \\ln 1 = 0$, the rate of change vanishes.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = a(200)\\ln(1) = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0$"
+          ],
+          "examinerNotes": "A \"Write down\" question worth 1 mark requires only the exact value."
+        },
+        {
+          "id": "b-ii",
+          "label": "(b)(ii)",
+          "marks": 1,
+          "prompt": "Interpret your answer to part (b)(i) in context.",
+          "steps": [
+            {
+              "label": "Interpret zero rate of change",
+              "explanation": "A derivative of zero means the population size is no longer changing when it reaches $200$ wolves.",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** The population is steady / stable (at $200$) OR this ($200$) is the equilibrium population (accept \"the rate of change of wolf population is zero\"; do NOT accept \"200 is the maximum\")."
+          ],
+          "examinerNotes": "A zero derivative alone indicates a stationary/equilibrium population, not necessarily a maximum."
+        },
+        {
+          "id": "b-iii",
+          "label": "(b)(iii)",
+          "marks": 2,
+          "context": "Consider the function $f(x) = \\ln(\\ln 200 - \\ln x)$, where $0 < x < 200$.",
+          "prompt": "Show that $f'(x) = \\dfrac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}$.",
+          "steps": [
+            {
+              "label": "Apply the chain rule",
+              "explanation": "Differentiate the outer natural logarithm $\\ln u$ to get $\\frac{1}{u}$, and multiply by the derivative of $u = \\ln 200 - \\ln x$.",
+              "math": "f'(x) = \\frac{1}{\\ln 200 - \\ln x} \\times \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln 200 - \\ln x) = \\frac{1}{\\ln 200 - \\ln x} \\times \\left(-\\frac{1}{x}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Rewrite using the log quotient law",
+              "explanation": "Since $\\ln 200 - \\ln x = \\ln\\left(\\frac{200}{x}\\right)$, combine into a single fraction.",
+              "math": "f'(x) = \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** $\\frac{1}{\\ln 200 - \\ln x} \\times$ an attempt to differentiate $\\ln 200 - \\ln x$ (or equivalent product of three expressions with two correct)",
+            "**A1** $f'(x) = \\frac{1}{\\ln 200 - \\ln x} \\times \\left(-\\frac{1}{x}\\right)$",
+            "**AG** $= \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}$"
+          ],
+          "examinerNotes": "Recall that $\\ln 200$ is a constant, so its derivative is $0$."
+        },
+        {
+          "id": "b-iv",
+          "label": "(b)(iv)",
+          "marks": 5,
+          "prompt": "Hence, use separation of variables to show that the general solution of\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = ax\\ln\\left(\\frac{200}{x}\\right),\\quad \\text{where } 0 < x < 200,$$\ncan be written as\n$$\\ln x = \\ln 200 - A\\mathrm{e}^{-at},$$\nwhere $A$ is an arbitrary positive constant.",
+          "steps": [
+            {
+              "label": "Separate the variables",
+              "explanation": "Move all $x$-terms to the left and $\\mathrm{d}t$ to the right. Including the negative sign on both sides matches $f'(x)$ from part (b)(iii) directly.",
+              "math": "\\int \\frac{-1}{x\\ln\\left(\\frac{200}{x}\\right)}\\,\\mathrm{d}x = \\int -a\\,\\mathrm{d}t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate both sides",
+              "explanation": "By part (b)(iii), the left-hand side integrates to $f(x) = \\ln(\\ln 200 - \\ln x)$. Note that $\\ln 200 - \\ln x > 0$ since $0 < x < 200$, so absolute value bars are not needed.",
+              "math": "\\ln(\\ln 200 - \\ln x) = -at + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Exponentiate and introduce the positive constant $A$",
+              "explanation": "Exponentiate both sides and let $A = \\mathrm{e}^c > 0$.",
+              "math": "\\ln 200 - \\ln x = \\mathrm{e}^{-at + c} = \\mathrm{e}^c \\mathrm{e}^{-at} = A\\mathrm{e}^{-at}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rearrange for $\\ln x$",
+              "explanation": "Isolate $\\ln x$ to obtain the required general solution.",
+              "math": "\\ln x = \\ln 200 - A\\mathrm{e}^{-at}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** Attempt to separate variables",
+            "**A1** $\\int \\frac{-1}{x\\ln(200/x)}\\,\\mathrm{d}x = \\int -a\\,\\mathrm{d}t$ (also accept positive signs on both sides)",
+            "**A1A1** $\\ln(\\ln 200 - \\ln x) = -at (+ c)$ (**A1** for LHS, **A1** for RHS)",
+            "**A1** $\\ln 200 - \\ln x = \\mathrm{e}^{-at+c}$ OR $\\ln 200 - \\ln x = A\\mathrm{e}^{-at}$ with $A = \\mathrm{e}^c$",
+            "**AG** $\\ln x = \\ln 200 - A\\mathrm{e}^{-at}$"
+          ],
+          "examinerNotes": "Show explicitly how $A = \\mathrm{e}^c$ arises so the positivity of $A$ is justified."
+        },
+        {
+          "id": "b-v",
+          "label": "(b)(v)",
+          "marks": 2,
+          "context": "At $t = 0$, the wolf population is $40$.",
+          "prompt": "Use the size of the wolf population at $t = 0$ to find the value of $A$. Give your answer in the form $A = \\ln p$, where $p \\in \\mathbb{Z}^+$.",
+          "steps": [
+            {
+              "label": "Substitute $t = 0$ and $x = 40$",
+              "explanation": "Substitute the initial condition into $\\ln x = \\ln 200 - A\\mathrm{e}^{-at}$.",
+              "math": "\\ln 40 = \\ln 200 - A\\mathrm{e}^{0} \\implies A = \\ln 200 - \\ln 40",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify using log quotient law",
+              "explanation": "Combine the two logarithms into a single exact logarithm.",
+              "math": "A = \\ln\\left(\\frac{200}{40}\\right) = \\ln 5 \\quad (p = 5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** Correct substitution: $\\ln 40 = \\ln 200 - A\\mathrm{e}^0$",
+            "**A1** $A = \\ln(5)$ ($p = 5$). Award **A1A0** for an unsupported decimal $1.61$."
+          ],
+          "examinerNotes": "Read the requested form carefully: the answer must be exact ($A = \\ln 5$), not a decimal."
+        },
+        {
+          "id": "b-vi",
+          "label": "(b)(vi)",
+          "marks": 2,
+          "context": "At $t = 5$, the wolf population is $70$.",
+          "prompt": "Use the size of the wolf population at $t = 5$, given in part (a), to show that $a = 0.0855$, correct to three significant figures.",
+          "steps": [
+            {
+              "label": "Substitute $t = 5$, $x = 70$, and $A = \\ln 5$",
+              "explanation": "Place the known values into the Gompertz general solution.",
+              "math": "\\ln 70 = \\ln 200 - (\\ln 5)\\mathrm{e}^{-5a}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $a$ and show unrounded precision",
+              "explanation": "Isolate $\\mathrm{e}^{-5a}$, take natural logs, and record at least four significant figures before rounding.",
+              "math": "\\mathrm{e}^{-5a} = \\frac{\\ln(200/70)}{\\ln 5} \\implies a = -\\frac{1}{5}\\ln\\left(\\frac{\\ln(200/70)}{\\ln 5}\\right) = 0.0854528\\ldots \\approx 0.0855",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**A1** Correct substitution: $\\ln 70 = \\ln 200 - \\ln 5 \\times \\mathrm{e}^{-5a}$",
+            "**A1** $a = 0.0854528\\ldots$ (at least 4 s.f. that rounds to $0.0855$, OR exact expression equivalent to $-0.2\\ln\\left(\\frac{\\ln(200/70)}{\\ln 5}\\right)$)",
+            "**AG** $a = 0.0855$ to $3$ significant figures"
+          ],
+          "examinerNotes": "In any \"show that\" rounding question, always write at least 4 significant figures before concluding the 3 s.f. answer."
+        },
+        {
+          "id": "b-vii",
+          "label": "(b)(vii)",
+          "marks": 3,
+          "prompt": "Use the Gompertz model to predict the size of the wolf population at $t = 10$. Give your answer correct to the nearest whole number.",
+          "steps": [
+            {
+              "label": "Substitute $t = 10$ into the Gompertz equation",
+              "explanation": "Use $A = \\ln 5$ and $a = 0.0854528\\ldots$ (or $0.0855$).",
+              "math": "\\ln x = \\ln 200 - (\\ln 5)\\mathrm{e}^{-10 \\times 0.0854528\\ldots}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Exponentiate to find $x$",
+              "explanation": "Compute the unrounded value of $x$ using your GDC.",
+              "math": "x = 100.839\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Round $100.839\\ldots$ (or $100.871\\ldots$ if using $a = 0.0855$) to the nearest integer.",
+              "math": "x \\approx 101",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(A1)** Correct substitution: $\\ln x = \\ln 200 - \\ln 5 \\times \\mathrm{e}^{-10 \\times 0.0854528\\ldots}$",
+            "**(A1)** $100.839\\ldots$ (accept $100.871\\ldots$ from use of 3 s.f. $0.0855$)",
+            "**A1** $101$ to the nearest whole number"
+          ],
+          "examinerNotes": "Both the unrounded and 3 s.f. values of $a$ round cleanly to $101$ wolves."
+        },
+        {
+          "id": "c",
+          "label": "(c)",
+          "marks": 1,
+          "context": "After $10$ years, the wolf population is measured and is found to be $85$.",
+          "prompt": "Comment on the predictions made by the two models.",
+          "steps": [
+            {
+              "label": "Compare both predictions with the actual value $85$",
+              "explanation": "Both $107$ and $101$ are greater than $85$, so both models overestimate the population. However, $101$ is closer to $85$ than $107$, so the Gompertz model is more accurate at $t = 10$.",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** Both are overestimates OR the Gompertz model is closer to the true value (follow-through applies if both values are positive and compared with $85$)."
+          ],
+          "examinerNotes": "State the comparison clearly relative to the measured value of $85$."
+        },
+        {
+          "id": "d-i",
+          "label": "(d)(i)",
+          "marks": 4,
+          "context": "By tracking individual wolves, the researchers find that about $3\\%$ of the wolf population emigrate from the protected area each year. They decide to adapt the Gompertz model to allow for this. The new model will satisfy the differential equation\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0.0855x\\ln\\left(\\frac{200}{x}\\right) - 0.03x.$$",
+          "prompt": "Use Euler’s method, with a step size of $0.5$ years and an initial value of $x_0 = 70$ when $t = 5$, to find an estimate for the size of the wolf population when $t = 10$. Give your answer correct to the nearest whole number.",
+          "steps": [
+            {
+              "label": "Write down the Euler recurrence relation",
+              "explanation": "From the Formula Booklet, $y_{n+1} = y_n + h f(x_n, y_n)$ with step size $h = 0.5$ and starting values $t_0 = 5,\\ x_0 = 70$.",
+              "math": "x_{n+1} = x_n + 0.5\\left(0.0855x_n\\ln\\left(\\frac{200}{x_n}\\right) - 0.03x_n\\right)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Iterate $10$ steps from $t = 5$ to $t = 10$",
+              "explanation": "Apply the recurrence repeatedly using your GDC sequence/table mode to reach $t_{10} = 10$. Showing intermediate values provides evidence of correct method. Key iterates: $t=5.5: 72.09$, $t=6.0: 74.15$, $t=6.5: 76.19$, $t=7.0: 78.19$, $t=7.5: 80.15$, $t=8.0: 82.09$, $t=8.5: 83.98$, $t=9.0: 85.84$, $t=9.5: 87.65$, $t=10.0: 89.43$.",
+              "math": "x_1 = 72.0916,\\ x_2 = 74.1549,\\ \\ldots,\\ x_{10} = 89.4280\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Rounding $89.42803\\ldots$ gives the estimated population after $10$ years.",
+              "math": "x(10) \\approx 89 \\text{ wolves}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** Attempt to use Euler's method",
+            "**(A1)** $x_{n+1} = x_n + 0.5\\left(0.0855x_n\\ln\\left(\\frac{200}{x_n}\\right) - 0.03x_n\\right)$",
+            "**(A1)** Evidence of correct use of Euler's method (any correct $x_{n+1}$ for $n = 2, 3, \\ldots$ seen)",
+            "**A1** After $10$ years the population will be $89$ wolves ($89.42803\\ldots$)"
+          ],
+          "examinerNotes": "Note that starting at $t = 5$ with $h = 0.5$ requires $10$ steps to reach $t = 10$. Always write down at least a few intermediate values to secure the method/evidence mark."
+        },
+        {
+          "id": "d-ii",
+          "label": "(d)(ii)",
+          "marks": 1,
+          "prompt": "Comment on your answer.",
+          "steps": [
+            {
+              "label": "Compare the adapted model to the actual value and previous models",
+              "explanation": "The estimate of $89$ wolves is still a slight overestimate of the measured $85$ wolves, but it is significantly closer and more realistic than both the original logistic ($107$) and Gompertz ($101$) models.",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** Correctly compare their result to the actual number of wolves ($85$) or to the other models ($107$, $101$) or both (e.g. \"it is more accurate / realistic than the other models\")."
+          ],
+          "examinerNotes": "A concise comparison citing the actual count of $85$ or noting improved accuracy earns the mark."
+        }
+      ]
+    }
+  ]
+}

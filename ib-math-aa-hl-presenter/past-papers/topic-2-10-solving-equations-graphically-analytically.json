@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "SL 2.10",
+  "topicTitle": "Solving equations graphically and analytically",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — SL 2.10",
+  "questions": [
+    {
+      "id": "math-t2-2.10-q1",
+      "label": "Tangent Gradient and Inclination Angle on a Cosine Curve",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 6,
+      "source": "May 2025, Paper 2, TZ1, Q5 (GDC)",
+      "subtopics": [
+        "solving equations graphically",
+        "trigonometric equations",
+        "chain rule",
+        "gradient of tangent",
+        "angle of inclination"
+      ],
+      "context": "Consider the function $h(x) = 15\\cos\\left(\\frac{\\pi x}{50}\\right) + 15$, where $0 \\le x \\le 50$.\n\nThe tangent, $T_k$, to the curve $y = h(x)$ at the point $(k, h(k))$ is shown on the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-10-solving-equations-graphically-analytically/q1-cosine-tangent.svg",
+          "alt": "Graph of y = h(x) from x = 0, y = 30 to x = 50, y = 0 with tangent line T_k touching the curve at (k, h(k))",
+          "caption": "Curve $y = h(x)$ for $0 \\le x \\le 50$ and tangent $T_k$ at $(k, h(k))$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the gradient of $T_k$ in terms of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recognize that the tangent gradient is the derivative",
+              "explanation": "The gradient of the tangent line $T_k$ to the curve $y = h(x)$ at $x = k$ is given by $h'(k)$. Differentiate $h(x)$ using the chain rule and the Formula Booklet derivative $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x) = -\\sin x$.",
+              "math": "h'(x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[15\\cos\\left(\\frac{\\pi x}{50}\\right) + 15\\right]",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the chain rule carefully",
+              "explanation": "Differentiate the outer cosine function to get $-15\\sin\\left(\\frac{\\pi x}{50}\\right)$, multiply by the inner derivative $\\frac{\\pi}{50}$, and note that the constant $+15$ differentiates to $0$.",
+              "math": "h'(x) = \\frac{\\pi}{50}\\left(-15\\sin\\left(\\frac{\\pi x}{50}\\right)\\right) = -\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi x}{50}\\right) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi x}{50}\\right)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Evaluate the derivative at $x = k$",
+              "explanation": "Substitute $x = k$ to express the gradient of $T_k$ in terms of $k$.",
+              "math": "h'(k) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right)"
+            }
+          ],
+          "markscheme": [
+            "Recognition of the need to differentiate **(M1)**",
+            "$h'(x) = \\frac{\\pi}{50}\\left(-15\\sin\\left(\\frac{\\pi x}{50}\\right)\\right) = -\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi x}{50}\\right) = -\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi x}{50}\\right)$ **A1A1**",
+            "$h'(k) = -\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi k}{50}\\right)$ (or $-\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right)$)",
+            "Note: Award **A1** for $-15\\sin\\left(\\frac{\\pi k}{50}\\right)$ and **A1** for the factor of $\\frac{\\pi}{50}$. Award **A1A0** for a correct expression with additional terms or additional factors."
+          ],
+          "examinerNotes": "Watch out for the chain rule factor $\\frac{\\pi}{50}$—forgetting it is the most common error on trigonometric differentiation. Leaving the answer as $-\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi k}{50}\\right)$ or simplifying to $-\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right)$ both receive full marks."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Consider the case where the angle between $T_k$ and the $x$-axis is $\\frac{\\pi}{8}$ radians.",
+          "prompt": "Find the possible values of $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Convert the angle between the tangent and the $x$-axis into a gradient",
+              "explanation": "On $0 \\le x \\le 50$, the curve $h(x)$ is decreasing (since $\\sin\\left(\\frac{\\pi x}{50}\\right) \\ge 0$), so the tangent slopes downward from left to right and has a **negative** gradient. The angle of $\\frac{\\pi}{8}$ with the $x$-axis therefore corresponds to an obtuse inclination angle of $\\pi - \\frac{\\pi}{8} = \\frac{7\\pi}{8}$ measured anticlockwise from the positive $x$-axis.",
+              "math": "m = -\\tan\\left(\\frac{\\pi}{8}\\right) = \\tan\\left(\\frac{7\\pi}{8}\\right) \\approx -0.414213\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Set up the equation in $k$",
+              "explanation": "Equate your derivative expression $h'(k)$ from part (a) to the negative gradient $-\\tan\\left(\\frac{\\pi}{8}\\right)$.",
+              "math": "-\\frac{3\\pi}{10}\\sin\\left(\\frac{\\pi k}{50}\\right) = -\\tan\\left(\\frac{\\pi}{8}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $k$ on $0 \\le k \\le 50$",
+              "explanation": "Using your GDC in radian mode (either graphing $y = h'(x)$ and $y = -\\tan\\left(\\frac{\\pi}{8}\\right)$ for $0 \\le x \\le 50$, or isolating $\\sin\\left(\\frac{\\pi k}{50}\\right) = \\frac{10}{3\\pi}\\tan\\left(\\frac{\\pi}{8}\\right) \\approx 0.439494\\ldots$ and taking both quadrant I and quadrant II solutions), find both values of $k$ and round to 3 significant figures.",
+              "math": "k = 7.24211\\ldots, \\quad k = 42.7578\\ldots \\implies k = 7.24, \\; k = 42.8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that gradient of tangent $= -\\tan\\left(\\frac{\\pi}{8}\\right)$ or $\\tan\\left(\\frac{7\\pi}{8}\\right)$ (accept $\\tan\\left(\\frac{\\pi}{8}\\right)$ or $-\\tan\\left(\\frac{7\\pi}{8}\\right)$ for the **(M1)**) **(M1)**",
+            "Setting their $h'(k)$ equal to $-\\tan\\left(\\frac{\\pi}{8}\\right)$ or $\\tan\\left(\\frac{7\\pi}{8}\\right) (= -0.414213\\ldots)$: $-\\frac{15\\pi}{50}\\sin\\left(\\frac{\\pi k}{50}\\right) = -\\tan\\left(\\frac{\\pi}{8}\\right)$ **(A1)**",
+            "$k = 7.24211\\ldots, \\; k = 42.7578\\ldots \\implies k = 7.24, \\; k = 42.8$ **A1**"
+          ],
+          "examinerNotes": "Ensure your GDC is in **radians**. By symmetry of the cosine curve about its point of inflection at $x = 25$, the two solutions satisfy $k_1 + k_2 = 50$ ($7.242\\ldots + 42.758\\ldots = 50$). Remember to state both values—students who only take $\\arcsin$ on their calculator miss the second solution $k = 42.8$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.10-q2",
+      "label": "Airplane and Car Kinematics on a Runway",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "November 2025, Paper 2, TZ1, Q10 (GDC)",
+      "subtopics": [
+        "solving equations graphically",
+        "kinematics",
+        "exponential functions",
+        "integration",
+        "initial condition",
+        "displacement"
+      ],
+      "context": "An airplane lands on a runway $100$ metres in front of a stationary car. At the instant the airplane lands, the car begins to travel in the same direction towards the airplane.\n\nLet $t$ represent the number of seconds after the airplane lands. For $t \\ge 0$, the velocities of the airplane and the car in $\\text{m s}^{-1}$, can be modelled by the following equations:\n\n$$v_{\\text{air}} = 60\\mathrm{e}^{-0.1t}$$\n\n$$v_{\\text{car}} = 5t$$",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-10-solving-equations-graphically-analytically/q2-runway-airplane-car.svg",
+          "alt": "Schematic runway showing a car on the left with a rightward motion arrow, an airplane on the right, and a 100 m separation between the front of the car and the back of the airplane",
+          "caption": "Initial position as the airplane lands $100\\text{ m}$ ahead of the car (diagram not to scale)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write",
+          "prompt": "When the airplane lands, write down the speed of the airplane.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $v_{\\text{air}}$ at $t = 0$",
+              "explanation": "The airplane lands at $t = 0$. Substitute $t = 0$ into $v_{\\text{air}} = 60\\mathrm{e}^{-0.1t}$.",
+              "math": "v_{\\text{air}}(0) = 60\\mathrm{e}^{0} = 60\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Speed of airplane $= 60\\text{ (m s}^{-1}\\text{)}$ **A1**"
+          ],
+          "examinerNotes": "Because the command term is *Write down*, no extended working is needed. Since $v_{\\text{air}}(0) > 0$, speed equals velocity here."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write",
+          "prompt": "When the airplane lands, write down the speed of the car.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $v_{\\text{car}}$ at $t = 0$",
+              "explanation": "The car is initially stationary (and $v_{\\text{car}}(0) = 5(0) = 0$).",
+              "math": "v_{\\text{car}}(0) = 0\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Speed of car $= 0\\text{ (m s}^{-1}\\text{)}$ **A1**"
+          ],
+          "examinerNotes": "This matches both the wording \"stationary car\" and evaluating $v_{\\text{car}}(0) = 5 \\times 0 = 0$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $t$ when the airplane and the car have the same speed.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the two velocity functions equal",
+              "explanation": "Both speeds are positive for $t > 0$, so the airplane and the car have the same speed when $v_{\\text{air}}(t) = v_{\\text{car}}(t)$.",
+              "math": "60\\mathrm{e}^{-0.1t} = 5t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve graphically with your GDC",
+              "explanation": "Plot $y_1 = 60\\mathrm{e}^{-0.1t}$ and $y_2 = 5t$ (or find the zero of $60\\mathrm{e}^{-0.1t} - 5t$) for $t \\ge 0$ and read off the intersection coordinate. Round to 3 significant figures.",
+              "math": "t = 6.35564\\ldots \\approx 6.36\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing $v_{\\text{air}} = v_{\\text{car}}$ when speeds are the same **(M1)**",
+            "$t = 6.35564\\ldots = 6.36\\text{ (s)}$ **A1**"
+          ],
+          "examinerNotes": "This equation mixes an exponential and a linear term, so it cannot be solved in elementary algebraic form—use your GDC intersect or solver feature. Store the unrounded value $6.35564\\ldots$ for part (b)(ii)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the speed at this time.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute the unrounded $t$-value into either velocity function",
+              "explanation": "Use $t = 6.35564\\ldots$ in $v_{\\text{car}}(t) = 5t$ (or read the $y$-coordinate of the intersection point directly from your GDC).",
+              "math": "v = 5(6.35564\\ldots) = 31.7782\\ldots \\approx 31.8\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$31.7782\\ldots$, speed $= 31.8\\text{ (m s}^{-1}\\text{)}$ **A1**"
+          ],
+          "examinerNotes": "Reading the $y$-coordinate of the GDC intersection avoids premature rounding error ($5 \\times 6.36 = 31.8$ happens to round identically here, but always carry full calculator precision between sub-parts)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "Let $d(t)$ represent the distance, in metres, between the car and the back of the airplane after $t$ seconds.",
+          "prompt": "If $d(0) = 100$, find $d(t)$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Relate displacement to the integral of velocity",
+              "explanation": "Let $s_{\\text{air}}(t)$ be the displacement of the back of the airplane and $s_{\\text{car}}(t)$ be the displacement of the front of the car at time $t$. Integrate each velocity function with respect to $t$.",
+              "math": "s_{\\text{air}}(t) = \\int 60\\mathrm{e}^{-0.1t}\\,\\mathrm{d}t, \\qquad s_{\\text{car}}(t) = \\int 5t\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compute both antiderivatives",
+              "explanation": "Using $\\int \\mathrm{e}^{kt}\\,\\mathrm{d}t = \\frac{1}{k}\\mathrm{e}^{kt} + C$ (with $k = -0.1$, so $\\frac{60}{-0.1} = -600$) and the power rule $\\int t\\,\\mathrm{d}t = \\frac{1}{2}t^2 + C$.",
+              "math": "s_{\\text{air}}(t) = -600\\mathrm{e}^{-0.1t} + C_1, \\qquad s_{\\text{car}}(t) = \\frac{5}{2}t^2 + C_2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Form the separation distance $d(t)$ by subtracting displacements",
+              "explanation": "Initially the airplane is ahead of the car, so the distance between them is $d(t) = s_{\\text{air}}(t) - s_{\\text{car}}(t)$ (combining the constants into a single constant $C = C_1 - C_2$).",
+              "math": "d(t) = -600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + C",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the initial condition $d(0) = 100$",
+              "explanation": "Substitute $t = 0$ and $d(0) = 100$ to solve for $C$.",
+              "math": "100 = -600\\mathrm{e}^{-0.1(0)} - \\frac{5}{2}(0)^2 + C \\implies 100 = -600 + C \\implies C = 700",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write the final expression for $d(t)$",
+              "explanation": "Substitute $C = 700$ back into $d(t)$.",
+              "math": "d(t) = -600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + 700",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing to integrate either velocity function: $\\int 60\\mathrm{e}^{-0.1t}\\,\\mathrm{d}t$, $\\int 5t\\,\\mathrm{d}t$ **(M1)**",
+            "Correct integration: $-600\\mathrm{e}^{-0.1t}$ and $\\frac{5}{2}t^2 (+ C)$ (award **A1** for each term) **(A1)(A1)**",
+            "Recognize to subtract displacements (seen anywhere) **(M1)**",
+            "Substituting initial condition into their $d(t)$: $100 = -600\\mathrm{e}^{-0.1(0)} - \\frac{5}{2}(0)^2 + C$ (or $-100 = 600\\mathrm{e}^{-0.1(0)} + \\frac{5}{2}(0)^2 + C$), OR into their $s_{\\text{air}}(t)$ with $s_{\\text{car}}(0) = 0 \\implies 100 = -600\\mathrm{e}^{-0.1(0)} + C$ **(M1)**",
+            "$C = 700$ (or $-700$) **(A1)**",
+            "$d(t) = -600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + 700$ (accept $d(t) = \\left|600\\mathrm{e}^{-0.1t} + \\frac{5}{2}t^2 - 700\\right|$) **A1**"
+          ],
+          "examinerNotes": "Always check your answer by differentiating back: $d'(t) = 60\\mathrm{e}^{-0.1t} - 5t = v_{\\text{air}} - v_{\\text{car}}$, and verify $d(0) = -600 + 700 = 100$. Using $s_{\\text{car}} - s_{\\text{air}}$ with $d(0) = -100$ leads to the exact same separation equation in part (d)."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find how long it takes for the car to reach the back of the airplane.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the separation distance equal to zero",
+              "explanation": "The car reaches the back of the airplane when the distance between them is $d(t) = 0$.",
+              "math": "-600\\mathrm{e}^{-0.1t} - \\frac{5}{2}t^2 + 700 = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $t > 0$ using your GDC",
+              "explanation": "Graph $y = d(t)$ for $t \\ge 0$ and find the positive $t$-intercept (zero). Round to 3 significant figures.",
+              "math": "t = 15.0586\\ldots \\approx 15.1\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing to solve their $d(t) = 0$ **(M1)**",
+            "$t = 15.0586\\ldots \\implies t = 15.1\\text{ (s)}$ **A1**"
+          ],
+          "examinerNotes": "Keep the unrounded value $t = 15.0586\\ldots$ stored in your GDC for part (e). Also check physically: since $t = 15.1 > 6.36$, the car reaches the plane well after overtaking the plane's speed, which makes complete sense."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance travelled by the car when it reaches the back of the airplane.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the displacement integral for the car",
+              "explanation": "Since $v_{\\text{car}}(t) = 5t \\ge 0$ for all $t \\ge 0$, the distance travelled by the car from $t = 0$ to $t = 15.0586\\ldots$ is the definite integral $\\int_0^{15.0586\\ldots} 5t\\,\\mathrm{d}t$.",
+              "math": "s_{\\text{car}} = \\int_0^{15.0586\\ldots} 5t\\,\\mathrm{d}t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate using the antiderivative $\\frac{5}{2}t^2$",
+              "explanation": "Substitute the unrounded time $t = 15.0586\\ldots$ into $\\frac{5}{2}t^2$ (or evaluate the definite integral directly on your GDC).",
+              "math": "s_{\\text{car}} = \\frac{5}{2}(15.0586\\ldots)^2 = 566.904\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Round to three significant figures",
+              "explanation": "Give the final distance in metres to 3 s.f. (Using the rounded $t = 15.1$ gives $\\frac{5}{2}(15.1)^2 = 570.025 \\approx 570\\text{ m}$, which is also accepted by the markscheme.)",
+              "math": "s_{\\text{car}} \\approx 567\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the distance travelled by the car **(M1)**",
+            "$\\int_0^{15.0586} 5t\\,\\mathrm{d}t$ or $\\frac{5}{2}(15.0586)^2$ **(A1)**",
+            "$566.904\\ldots \\implies 567\\text{ (m)}$ (accept $570\\text{ (m)}$ from 3 s.f. answer in (d)) **A1**",
+            "Note: Award **(M1)(A1FT)A0**, where appropriate, if the candidate has an incorrect $d(t)$ and/or incorrect value of $t$ which leads to their distance travelled by the car to be less than $100\\text{ (m)}$."
+          ],
+          "examinerNotes": "Sanity check: the airplane travels $600(1 - \\mathrm{e}^{-0.1(15.0586\\ldots)}) \\approx 466.9\\text{ m}$ after landing, and the car travels $566.9\\text{ m}$, which is exactly $100\\text{ m}$ more ($566.9 - 466.9 = 100.0\\text{ m}$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.10-q3",
+      "label": "Compound Interest Savings and Depreciating Boat Purchase",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 13,
+      "source": "May 2026, Paper 2, TZA, Q10 (GDC — no official mark scheme)",
+      "subtopics": [
+        "solving equations graphically",
+        "compound interest",
+        "depreciation",
+        "exponential equations",
+        "logarithms"
+      ],
+      "context": "At the start of 2026, Lavinia receives a gift of $\\$15\\,000$. She wants to buy a boat which costs $\\$28\\,000$ so she decides to invest her money.\n\nOn 1 January 2026 Lavinia invests her money in a bank account which pays interest at a nominal annual rate of $4.8\\%$, compounded **quarterly**. The interest is paid into her account on the last day of each quarter. She makes no further deposits to, or withdrawals from, the account.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the amount of money Lavinia will have in her bank account on 1 January 2031. Give your answer correct to the nearest dollar.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recall the compound interest formula",
+              "explanation": "From the IB Formula Booklet (Topic 1.4), the future value $FV$ of a present value $PV$ invested at a nominal annual rate $r\\%$ compounded $k$ times per year for $n$ years is:",
+              "math": "FV = PV\\left(1 + \\frac{r}{100k}\\right)^{kn}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute the given values",
+              "explanation": "Here $PV = 15\\,000$, $r = 4.8$, $k = 4$ (quarterly compounding), and from 1 January 2026 to 1 January 2031 is $n = 2031 - 2026 = 5$ years ($kn = 20$ quarters). Each quarter earns $\\frac{4.8\\%}{4} = 1.2\\%$.",
+              "math": "FV = 15\\,000\\left(1 + \\frac{4.8}{400}\\right)^{4 \\times 5} = 15\\,000(1.012)^{20}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute and round to the nearest dollar",
+              "explanation": "Evaluate using your GDC (or Finance Solver with $N = 20$, $I\\% = 4.8$, $PV = -15000$, $PMT = 0$, $P/Y = 4$, $C/Y = 4$) and round to the nearest whole dollar.",
+              "math": "FV = 19\\,041.5154\\ldots \\approx \\$19\\,042",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Unofficial mark scheme (May 2026 — no official MS available):*",
+            "Substitution into compound interest formula (or Finance Solver) with $r = 4.8$, $k = 4$, $n = 5$ **(M1)**",
+            "$15\\,000(1.012)^{20} = 19\\,041.5154\\ldots$ **(A1)**",
+            "$\\$19\\,042$ (correct to the nearest dollar) **A1**"
+          ],
+          "examinerNotes": "Note that this is a **May 2026** question with no official IB mark scheme released; the mark allocation and steps are derived from the paper. Always check the rounding instruction: *nearest dollar*, not 3 significant figures."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that Lavinia will first have more than $\\$28\\,000$ in her bank account during the year 2039.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the compound interest inequality",
+              "explanation": "Let $q$ be the number of completed quarters after 1 January 2026. Lavinia's balance exceeds $\\$28\\,000$ when:",
+              "math": "15\\,000(1.012)^q > 28\\,000",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $q$ using logarithms (or GDC)",
+              "explanation": "Divide both sides by $15\\,000$ and take the natural logarithm of both sides.",
+              "math": "(1.012)^q > \\frac{28}{15} \\implies q > \\frac{\\ln\\left(\\frac{28}{15}\\right)}{\\ln(1.012)} = 52.3243\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Interpret the number of quarters as a calendar year",
+              "explanation": "Interest is only paid on the last day of each quarter. After $q = 52$ quarters ($13$ full years, i.e. 1 January 2039), the balance is $15\\,000(1.012)^{52} = \\$27\\,891.89 < \\$28\\,000$. After $q = 53$ quarters (31 March 2039), the balance is $15\\,000(1.012)^{53} = \\$28\\,226.59 > \\$28\\,000$. Therefore she will first have more than $\\$28\\,000$ during the year **2039**.",
+              "math": "q = 52 \\implies \\$27\\,891.89; \\qquad q = 53 \\implies \\$28\\,226.59 \\; (\\text{31 March 2039})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Unofficial mark scheme (May 2026 — no official MS available):*",
+            "Setting up $15\\,000(1.012)^q > 28\\,000$ (or $15\\,000(1.012)^{4n} = 28\\,000$) **(M1)**",
+            "Finding $q = 52.3243\\ldots$ (or $n = 13.0811\\ldots$ years) **(A1)**",
+            "Showing clearly that $q = 52$ (start of 2039) gives $\\$27\\,891.89 < \\$28\\,000$ and $q = 53$ (31 March 2039) gives $\\$28\\,226.59 > \\$28\\,000$, concluding **2039** **A1**"
+          ],
+          "examinerNotes": "On a *Show that* question, showing both the exact crossing $q = 52.32$ and the explicit boundary check at $q = 52$ (still below $\\$28\\,000$) and $q = 53$ (first above $\\$28\\,000$, on 31 March 2039) makes your conclusion completely airtight."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The cost of the boat at the start of 2026 was $\\$28\\,000$, and it depreciates at a constant annual rate of $r\\%$. After one year the cost of the boat is $\\$26\\,222$.",
+          "prompt": "Find the value of $r$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the depreciation equation after 1 year",
+              "explanation": "If the boat depreciates by $r\\%$ in one year, its value after one year is multiplied by $\\left(1 - \\frac{r}{100}\\right)$.",
+              "math": "28\\,000\\left(1 - \\frac{r}{100}\\right) = 26\\,222",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $r$",
+              "explanation": "Divide both sides by $28\\,000$ and solve for $r$.",
+              "math": "1 - \\frac{r}{100} = \\frac{26\\,222}{28\\,000} = 0.9365 \\implies \\frac{r}{100} = 0.0635 \\implies r = 6.35",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Unofficial mark scheme (May 2026 — no official MS available):*",
+            "Setting up $28\\,000\\left(1 - \\frac{r}{100}\\right) = 26\\,222$ or calculating $\\frac{28\\,000 - 26\\,222}{28\\,000} \\times 100$ **(M1)**",
+            "$r = 6.35$ **A1**"
+          ],
+          "examinerNotes": "Note that $r = 6.35$ is **exact** (no rounding required). Check: $28\\,000 \\times 0.9365 = 26\\,222$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "Due to this depreciation, Lavinia will be able to buy the boat before 2039. She will buy the boat as soon as she has enough money in her bank account to pay for it.",
+          "prompt": "Determine the year during which Lavinia will buy the boat.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write models for the account balance and the boat price",
+              "explanation": "Let $t$ be the number of years after 1 January 2026. The bank balance is $A(t) = 15\\,000(1.012)^{4t}$ and the depreciated boat cost is $B(t) = 28\\,000(0.9365)^t$.",
+              "math": "A(t) = 15\\,000(1.012)^{4t}, \\qquad B(t) = 28\\,000(0.9365)^t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set the two expressions equal to find when they meet",
+              "explanation": "Lavinia has enough money to buy the boat once $A(t) \\ge B(t)$. First solve $A(t) = B(t)$.",
+              "math": "15\\,000(1.012)^{4t} = 28\\,000(0.9365)^t",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve graphically or analytically with logarithms",
+              "explanation": "Rearrange the powers of $t$ onto one side and take the natural logarithm (or plot $y_1 = A(t)$ and $y_2 = B(t)$ on your GDC and find their intersection).",
+              "math": "\\left(\\frac{1.012^4}{0.9365}\\right)^t = \\frac{28}{15} \\implies t = \\frac{\\ln\\left(\\frac{28}{15}\\right)}{\\ln\\left(\\frac{1.012^4}{0.9365}\\right)} = 5.50789\\ldots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Check the quarterly interest payment dates and state the year",
+              "explanation": "Since $t = 5.50789\\ldots$ lies just over halfway through the 6th year after 1 January 2026 ($2026 + 5.508 = 2031.508$), check the adjacent quarterly payment dates: at $q = 22$ ($t = 5.50$, 30 June 2031), $A = \\$19\\,501.25 < B = \\$19\\,518.70$; at $q = 23$ ($t = 5.75$, 30 September 2031), $A = \\$19\\,735.27 > B = \\$19\\,201.17$. Therefore Lavinia will buy the boat during **2031**.",
+              "math": "2026 + 5.50789\\ldots = 2031.508 \\implies \\text{year } 2031",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Unofficial mark scheme (May 2026 — no official MS available):*",
+            "Writing correct expressions for account value $15\\,000(1.012)^{4t}$ and boat value $28\\,000(0.9365)^t$ **(M1)(A1)**",
+            "Equating $15\\,000(1.012)^{4t} = 28\\,000(0.9365)^t$ (or equivalent graph/table approach) **(M1)**",
+            "Finding $t = 5.50789\\ldots$ (or $q = 22.03\\ldots$ quarters; verifying $q = 22$ vs $q = 23$) **(A1)**",
+            "Concluding correctly that Lavinia buys the boat during **2031** **A1**"
+          ],
+          "examinerNotes": "Note on the May 2026 question (no official mark scheme): this part is placed in **SL 2.10** (*Solving equations graphically and analytically*) because equating $15\\,000(1.012)^{4t} = 28\\,000(0.9365)^t$ yields $t = 5.508$ years, which falls between the June 2031 and September 2031 quarters—giving **2031**. (If depreciation were instead modelled discretely only at each year-end, the boat cost would remain $\\$20\\,169.58$ throughout 2031 while the account reaches $\\$19\\,972.09$ on 31 December 2031, shifting the purchase to 1 January 2032.)"
+        }
+      ]
+    }
+  ]
+}
