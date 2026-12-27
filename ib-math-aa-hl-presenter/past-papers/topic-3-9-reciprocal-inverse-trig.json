@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 3.9",
+  "topicTitle": "Reciprocal and inverse trigonometric functions",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — AHL 3.9",
+  "questions": [
+    {
+      "id": "math-t3-3.9-q1",
+      "label": "Q1",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2025, Paper 1, TZ2, Question 8 [No Calculator]",
+      "subtopics": [
+        "Inverse trigonometric functions",
+        "arccos graph",
+        "Compound angle identities",
+        "Solving inverse trig equations"
+      ],
+      "context": "Consider the function $f(x) = \\arccos x$ for $-1 \\le x \\le 1$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "marks": 2,
+          "prompt": "On a set of axes, sketch the graph of $y = f(x)$. On your sketch clearly indicate the $y$-intercept and coordinates of the end points.",
+          "drawCanvas": {
+            "mode": "graph"
+          },
+          "steps": [
+            {
+              "label": "Identify domain, range, and key points",
+              "explanation": "The principal inverse cosine function $y = \\arccos x$ is defined on $[-1, 1]$ with range $[0, \\pi]$ and is strictly decreasing.",
+              "math": "f(-1) = \\pi,\\quad f(0) = \\frac{\\pi}{2},\\quad f(1) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch the curve with vertical tangents at the endpoints",
+              "explanation": "Plot the endpoints $(-1, \\pi)$ and $(1, 0)$ and the $y$-intercept $\\frac{\\pi}{2}$. The curve decreases steeply near $x = -1$ and $x = 1$ (vertical tangents) and is concave up on $(-1, 0)$ and concave down on $(0, 1)$, matching the reflection of $y = \\cos x$ ($0 \\le x \\le \\pi$) in the line $y = x$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-3-9-reciprocal-inverse-trig/q1a-arccos-graph.svg",
+                  "alt": "Graph of y = arccos x from (-1, pi) through (0, pi/2) to (1, 0)",
+                  "caption": "Sketch of $y = \\arccos x$ showing end points $(-1, \\pi)$, $(1, 0)$ and $y$-intercept $\\frac{\\pi}{2}$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "**A2** for a curve with correct shape within the domain $[-1, 1]$, correctly labelled $y$-intercept $\\frac{\\pi}{2}$, and correctly labelled end points $(-1, \\pi)$ and $(1, 0)$.",
+            "*(Note: Award **A1** for any two of the three features provided a curve is seen.)*"
+          ],
+          "examinerNotes": "Make sure the endpoints are closed dots at $(-1, \\pi)$ and $(1, 0)$ and the curve approaches them vertically rather than curving back horizontally like a sine wave."
+        },
+        {
+          "label": "(b)",
+          "marks": 6,
+          "prompt": "Solve $\\arccos(x) + \\arccos(x\\sqrt{3}) = \\frac{3\\pi}{2}$, for $-\\frac{1}{\\sqrt{3}} \\le x \\le \\frac{1}{\\sqrt{3}}$.",
+          "steps": [
+            {
+              "label": "Apply the compound angle formula for cosine",
+              "explanation": "Let $A = \\arccos(x)$ and $B = \\arccos(x\\sqrt{3})$. Taking the cosine of both sides and applying the IB Math AA HL Formula Booklet identity $\\cos(A + B) = \\cos A \\cos B - \\sin A \\sin B$:",
+              "math": "\\cos\\bigl(\\arccos x + \\arccos(x\\sqrt{3})\\bigr) = \\cos(A)\\cos(B) - \\sin(A)\\sin(B) = \\cos\\frac{3\\pi}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Express sine terms in terms of x",
+              "explanation": "Since $A, B \\in [0, \\pi]$, both $\\sin A \\ge 0$ and $\\sin B \\ge 0$. Using the Pythagorean identity $\\sin^2\\theta + \\cos^2\\theta = 1$, we obtain $\\sin\\theta = \\sqrt{1 - \\cos^2\\theta}$:",
+              "math": "\\sin(\\arccos x) = \\sqrt{1 - x^2},\\qquad \\sin\\bigl(\\arccos(x\\sqrt{3})\\bigr) = \\sqrt{1 - 3x^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute into the equation and evaluate cos(3π/2)",
+              "explanation": "Substitute the cosine and sine expressions and note that $\\cos\\frac{3\\pi}{2} = 0$.",
+              "math": "x(x\\sqrt{3}) - \\sqrt{1 - x^2}\\sqrt{1 - 3x^2} = 0",
+              "markTag": "A1 A1"
+            },
+            {
+              "label": "Isolate the radicals and square both sides",
+              "explanation": "Rearrange and square both sides to eliminate the square roots. Note that the $3x^4$ terms cancel cleanly.",
+              "math": "x^2\\sqrt{3} = \\sqrt{(1 - x^2)(1 - 3x^2)} \\implies 3x^4 = 1 - 4x^2 + 3x^4 \\implies 4x^2 = 1 \\implies x = \\pm\\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Check for extraneous roots using part (a)",
+              "explanation": "Squaring introduced a potential extraneous root. From part (a), when $x > 0$ we have $0 \\le \\arccos(x) < \\frac{\\pi}{2}$ and $0 \\le \\arccos(x\\sqrt{3}) < \\frac{\\pi}{2}$, so their sum is strictly less than $\\pi$ (in fact, at $x = \\frac{1}{2}$, $\\arccos\\frac{1}{2} + \\arccos\\frac{\\sqrt{3}}{2} = \\frac{\\pi}{3} + \\frac{\\pi}{6} = \\frac{\\pi}{2} \\ne \\frac{3\\pi}{2}$). At $x = -\\frac{1}{2}$, $\\arccos\\left(-\\frac{1}{2}\\right) + \\arccos\\left(-\\frac{\\sqrt{3}}{2}\\right) = \\frac{2\\pi}{3} + \\frac{5\\pi}{6} = \\frac{3\\pi}{2}$, which satisfies the equation and lies in $-\\frac{1}{\\sqrt{3}} \\le x \\le \\frac{1}{\\sqrt{3}}$.",
+              "math": "x = -\\frac{1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** recognizing to use compound angle rule for $\\cos(A + B)$ (or $\\sin(A + B)$ in Method 2).",
+            "**(M1)** valid attempt to find $\\sin(\\arccos x)$ or $\\sin(\\arccos x\\sqrt{3})$ in terms of $x$ using $\\sin\\theta = \\sqrt{1 - \\cos^2\\theta}$ or a right-angled triangle.",
+            "**A1** $x\\cdot x\\sqrt{3} - \\sqrt{1 - x^2}\\sqrt{1 - 3x^2} = \\cos\\frac{3\\pi}{2}$.",
+            "**(A1)** $\\cos\\frac{3\\pi}{2} = 0$ (seen anywhere).",
+            "**(M1)** attempt to eliminate square roots: $3x^4 = 1 - 4x^2 + 3x^4 \\implies x = \\pm\\frac{1}{2}$.",
+            "**A1** rejecting $x = \\frac{1}{2}$ (using part (a) or direct check) and giving $x = -\\frac{1}{2}$ only."
+          ],
+          "examinerNotes": "Whenever you square both sides of an equation (or apply a non-injective function like $\\cos$ or $\\sin$), always check both candidate roots in the original equation. Here $\\arccos x$ and $\\arccos(x\\sqrt{3})$ are both less than $\\frac{\\pi}{2}$ when $x > 0$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.9-q2",
+      "label": "Q2",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 2, TZ1, Question 6 [Calculator Allowed]",
+      "subtopics": [
+        "Reciprocal trigonometric functions",
+        "cot and sec identities",
+        "Inverse function evaluation",
+        "GDC graphing"
+      ],
+      "context": "Consider the function $f(x) = 4\\cot x + \\sin x$, where $0 < x < \\pi$.",
+      "parts": [
+        {
+          "label": "(a)(i)",
+          "marks": 1,
+          "prompt": "Write $f(x)$ in terms of $\\sin x$ and $\\cos x$.",
+          "steps": [
+            {
+              "label": "Use the reciprocal identity for cotangent",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\cot x = \\frac{1}{\\tan x} = \\frac{\\cos x}{\\sin x}$.",
+              "math": "f(x) = \\frac{4\\cos x}{\\sin x} + \\sin x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** $(f(x) =) \\frac{4\\cos x}{\\sin x} + \\sin x$."
+          ],
+          "examinerNotes": "Keep the answer clean as $\\frac{4\\cos x}{\\sin x} + \\sin x$ (the combined form $\\frac{4\\cos x + \\sin^2 x}{\\sin x}$ is also equivalent)."
+        },
+        {
+          "label": "(a)(ii)",
+          "marks": 2,
+          "prompt": "Hence or otherwise, sketch the graph of $y = f(x)$, showing the value of the $x$-intercept.",
+          "drawCanvas": {
+            "mode": "graph"
+          },
+          "steps": [
+            {
+              "label": "Find the x-intercept and vertical asymptotes",
+              "explanation": "The function has vertical asymptotes at $x = 0$ and $x = \\pi$ (where $\\sin x = 0$). Using a GDC over $0 < x < \\pi$, or solving $4\\cos x + \\sin^2 x = 0 \\implies \\cos^2 x - 4\\cos x - 1 = 0$, the unique root in $(0, \\pi)$ is:",
+              "math": "\\cos x = 2 - \\sqrt{5} \\implies x = \\arccos(2 - \\sqrt{5}) = 1.80911\\ldots \\approx 1.81",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch the single decreasing branch",
+              "explanation": "Plot a single smooth, strictly decreasing curve between the vertical asymptotes $x = 0$ and $x = \\pi$, passing through $(1.81, 0)$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-3-9-reciprocal-inverse-trig/q2a-cot-sin-graph.svg",
+                  "alt": "Graph of y = 4 cot x + sin x on (0, pi) with x-intercept 1.81 and vertical asymptote at x = pi",
+                  "caption": "Graph of $y = 4\\cot x + \\sin x$ for $0 < x < \\pi$ with $x$-intercept at $x = 1.81$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "**A1** correct domain and curvature (a single branch between $0$ and $\\pi$). Condone the absence of $\\pi$ on the $x$-axis. Award **A0** if the graph is not a function.",
+            "**A1** correct $x$-intercept at $x = 1.80911\\ldots = 1.81$ (accept coordinates $(1.81, 0)$). This mark is independent of the first **A1**."
+          ],
+          "examinerNotes": "Because this is a calculator paper, remember to set your GDC to **radians** and restrict the window to $0 < x < \\pi$ so you do not sketch extra branches outside the stated domain."
+        },
+        {
+          "label": "(b)",
+          "marks": 1,
+          "prompt": "Find the value of $f^{-1}(2)$.",
+          "steps": [
+            {
+              "label": "Translate the inverse function value into an equation",
+              "explanation": "By definition of the inverse function, $f^{-1}(2) = a$ means $f(a) = 2$ for $a \\in (0, \\pi)$.",
+              "math": "\\frac{4\\cos a}{\\sin a} + \\sin a = 2",
+              "markTag": ""
+            },
+            {
+              "label": "Solve using GDC",
+              "explanation": "Find the intersection of $y = \\frac{4\\cos x}{\\sin x} + \\sin x$ and $y = 2$ on $(0, \\pi)$.",
+              "math": "f^{-1}(2) = 1.31837\\ldots \\approx 1.32",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1** $f^{-1}(2) = 1.31837\\ldots = 1.32$."
+          ],
+          "examinerNotes": "Do not confuse $f^{-1}(2)$ with $\\frac{1}{f(2)}$. To evaluate an inverse function graphically, intersect $y = f(x)$ with the horizontal line $y = 2$."
+        },
+        {
+          "label": "(c)",
+          "marks": 3,
+          "context": "It is given that $\\sec \\alpha = 1.5$, where $0 < \\alpha < \\pi$.",
+          "prompt": "Find the value of $f(\\alpha)$.",
+          "steps": [
+            {
+              "label": "Convert sec α into cos α",
+              "explanation": "Using the reciprocal definition $\\sec x = \\frac{1}{\\cos x}$ from the IB Math AA HL Formula Booklet:",
+              "math": "\\cos \\alpha = \\frac{1}{1.5} = \\frac{2}{3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find sin α (or α directly)",
+              "explanation": "Since $0 < \\alpha < \\pi$, $\\sin \\alpha > 0$. By the Pythagorean identity $\\sin^2\\alpha + \\cos^2\\alpha = 1$ (or directly $\\alpha = \\arccos\\frac{2}{3} = 0.841068\\ldots$ on GDC):",
+              "math": "\\sin \\alpha = \\sqrt{1 - \\left(\\frac{2}{3}\\right)^2} = \\frac{\\sqrt{5}}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into f(α)",
+              "explanation": "Using the form from part (a)(i), substitute $\\cos\\alpha = \\frac{2}{3}$ and $\\sin\\alpha = \\frac{\\sqrt{5}}{3}$:",
+              "math": "f(\\alpha) = \\frac{4\\left(\\frac{2}{3}\\right)}{\\frac{\\sqrt{5}}{3}} + \\frac{\\sqrt{5}}{3} = \\frac{8}{\\sqrt{5}} + \\frac{\\sqrt{5}}{3} = \\frac{24 + 5}{3\\sqrt{5}} = \\frac{29\\sqrt{5}}{15} \\approx 4.32",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** recognition that $\\sec x = \\frac{1}{\\cos x}$.",
+            "**(A1)** $\\alpha = \\arccos\\frac{2}{3} = 0.841068\\ldots$ (or **A2** for $\\alpha = \\operatorname{arcsec} 1.5 = 0.841068\\ldots$), OR **A1** for $\\cos\\alpha = \\frac{2}{3}$ and $\\sin\\alpha = \\frac{\\sqrt{5}}{3}$ ($\\cot\\alpha = \\frac{2}{\\sqrt{5}}$).",
+            "**A1** $f(\\alpha) = \\frac{29\\sqrt{5}}{15}$ (or $4.32306\\ldots = 4.32$)."
+          ],
+          "examinerNotes": "Both the exact value $\\frac{29\\sqrt{5}}{15}$ and the 3 s.f. decimal $4.32$ earn full marks on this Paper 2 question. Giving the exact value avoids any intermediate rounding errors."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.9-q3",
+      "label": "Q3",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "May 2025, Paper 2, TZ3, Question 9 [Calculator Allowed]",
+      "subtopics": [
+        "Inverse trigonometric functions",
+        "Derivative of arctan",
+        "Related rates",
+        "Chain rule"
+      ],
+      "context": "An airplane, $\\text{P}$, is flying over horizontal ground at a constant height of $6\\text{ km}$ and travelling at a constant speed. It is approaching a runway, $[\\text{AB}]$, which is $2\\text{ km}$ in length.\n\nLet $\\text{G}$ be the point on the ground directly below the airplane. When $\\text{GA} = x\\text{ km}$, the pilot's viewing angle of the runway, $\\text{A}\\hat{\\text{P}}\\text{B}$, is $\\theta$.\n\nThis is shown in the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-9-reciprocal-inverse-trig/q3-airplane-runway.svg",
+          "alt": "Airplane P at height 6 km above point G on the ground, viewing runway AB of length 2 km at distance GA = x km with viewing angle theta at P",
+          "caption": "Diagram not to scale."
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "marks": 2,
+          "prompt": "Show that $\\theta = \\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)$.",
+          "steps": [
+            {
+              "label": "Express θ as a difference of two angles",
+              "explanation": "Let $\\alpha = \\text{A}\\hat{\\text{P}}\\text{G}$. Then $\\text{B}\\hat{\\text{P}}\\text{G} = \\theta + \\alpha$, so:",
+              "math": "\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Use right-triangle trigonometry",
+              "explanation": "In right-angled triangles $\\triangle \\text{BPG}$ and $\\triangle \\text{APG}$, the adjacent side to $\\text{P}$ is $\\text{PG} = 6$, while the opposite sides are $\\text{GB} = x + 2$ and $\\text{GA} = x$ respectively.",
+              "math": "\\tan(\\theta + \\alpha) = \\frac{x+2}{6} \\implies \\theta + \\alpha = \\arctan\\left(\\frac{x+2}{6}\\right),\\qquad \\tan\\alpha = \\frac{x}{6} \\implies \\alpha = \\arctan\\left(\\frac{x}{6}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Subtract to obtain the given result",
+              "explanation": "Substituting $\\theta + \\alpha$ and $\\alpha$ into $\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G}$ yields the required expression.",
+              "math": "\\theta = \\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** letting $\\text{A}\\hat{\\text{P}}\\text{G} = \\alpha$ and writing $\\theta = \\text{B}\\hat{\\text{P}}\\text{G} - \\text{A}\\hat{\\text{P}}\\text{G}$ (may be seen in diagram).",
+            "**A1** $\\tan(\\theta + \\alpha) = \\frac{x+2}{6}$ AND $\\tan\\alpha = \\frac{x}{6}$ leading to the inverse tangent expressions.",
+            "**AG** $\\theta = \\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right)$."
+          ],
+          "examinerNotes": "In a 'Show that' question, explicitly show both $\\tan$ equations before taking $\\arctan$ and subtracting."
+        },
+        {
+          "label": "(b)",
+          "marks": 7,
+          "context": "When the viewing angle is $0.178$ radians, the rate at which the viewing angle is changing is $12.5$ radians per hour.",
+          "prompt": "Find the speed of the airplane.",
+          "steps": [
+            {
+              "label": "Solve for x when θ = 0.178",
+              "explanation": "Substitute $\\theta = 0.178$ into the result from part (a) and solve numerically on a GDC.",
+              "math": "\\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right) = 0.178 \\implies x = 4.63047\\ldots",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Differentiate θ with respect to x",
+              "explanation": "Using the IB Math AA HL Formula Booklet derivative $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\arctan u) = \\frac{1}{1+u^2}$ together with the chain rule:",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[\\arctan\\left(\\frac{x+2}{6}\\right)\\right] = \\frac{1}{1 + \\left(\\frac{x+2}{6}\\right)^2}\\cdot\\frac{1}{6} = \\frac{6}{(x+2)^2 + 36}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the chain rule with respect to time t",
+              "explanation": "Differentiating the entire expression for $\\theta$ with respect to $t$ using $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}$:",
+              "math": "\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\left(\\frac{6}{(x+2)^2 + 36} - \\frac{6}{x^2 + 36}\\right)\\frac{\\mathrm{d}x}{\\mathrm{d}t}",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Evaluate dθ/dx at x = 4.63047… and solve for dx/dt",
+              "explanation": "At $x = 4.63047\\ldots$, $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}x} = -0.0294199\\ldots$. Substituting $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 12.5$ (positive since the viewing angle increases as the plane approaches):",
+              "math": "12.5 = -0.0294199\\ldots\\times\\frac{\\mathrm{d}x}{\\mathrm{d}t} \\implies \\frac{\\mathrm{d}x}{\\mathrm{d}t} = -424.881\\ldots",
+              "markTag": "M1"
+            },
+            {
+              "label": "State the speed as a positive quantity",
+              "explanation": "The negative sign confirms that $x$ is decreasing as the airplane approaches the runway. Speed is the magnitude of the velocity.",
+              "math": "\\text{speed} = 425\\text{ km h}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** setting $\\theta = 0.178$: $\\arctan\\left(\\frac{x+2}{6}\\right) - \\arctan\\left(\\frac{x}{6}\\right) = 0.178$.",
+            "**(A1)** $x = 4.63047\\ldots$.",
+            "**(A1)** $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\left(\\frac{x+2}{6}\\right)\\right) = \\frac{6}{(x+2)^2 + 36}$ OR $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arctan\\left(\\frac{x}{6}\\right)\\right) = \\frac{6}{x^2 + 36}$ (seen anywhere).",
+            "**(M1)** attempt to use the chain rule to differentiate with respect to $t$.",
+            "**(A1)** $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\frac{6}{(x+2)^2 + 36}\\frac{\\mathrm{d}x}{\\mathrm{d}t} - \\frac{6}{x^2 + 36}\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ (or $-0.0294199\\ldots\\frac{\\mathrm{d}x}{\\mathrm{d}t}$).",
+            "**(M1)** substituting their $x$ and $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 12.5$.",
+            "**A1** $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = -424.881\\ldots \\implies \\text{speed} = 425\\text{ km h}^{-1}$."
+          ],
+          "examinerNotes": "Store the unrounded value $x = 4.63047\\ldots$ in your GDC memory before evaluating $\\frac{\\mathrm{d}\\theta}{\\mathrm{d}x}$. Because speed is always non-negative, drop the minus sign in the final answer."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.9-q4",
+      "label": "Q4",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 9,
+      "source": "November 2025, Paper 1, TZ3, Question 8 [No Calculator]",
+      "subtopics": [
+        "Reciprocal trigonometric functions",
+        "Derivative of sec and tan",
+        "Optimization",
+        "Exact trigonometric values"
+      ],
+      "context": "Astrid and Bronwyn are on vacation at Blackpool beach.\n\nAstrid is standing on the beach at point $\\text{R}$ and sees Bronwyn standing on the promenade at point $\\text{Q}$. $\\text{PR} = 400\\text{ m}$, $\\text{PQ} = 1000\\text{ m}$, $\\text{P}\\hat{\\text{R}}\\text{X} = \\theta$ where $0 < \\tan\\theta \\le \\frac{5}{2}$.\n\nAstrid walks in a straight line from $\\text{R}$ with speed $0.8\\text{ m s}^{-1}$ until reaching point $\\text{X}$ on the promenade. She then jogs along the promenade with speed $1.2\\text{ m s}^{-1}$.\n\nThis is shown in the following diagram.\n\nIt is given that $\\text{RX} = 400\\sec\\theta$ and $\\text{XQ} = 1000 - 400\\tan\\theta$.\n\nThe time, in seconds, for Astrid to reach Bronwyn is given by $T$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-9-reciprocal-inverse-trig/q4-blackpool-beach.svg",
+          "alt": "Promenade PQ of length 1000 m, vertical beach distance PR = 400 m, walk path RX at angle theta from PR with speed 0.8 m/s, and jog path XQ along promenade with speed 1.2 m/s",
+          "caption": "Astrid's route from $\\text{R}$ to $\\text{X}$ on the beach, then from $\\text{X}$ to $\\text{Q}$ along the promenade."
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "marks": 2,
+          "prompt": "Show that $T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}$.",
+          "steps": [
+            {
+              "label": "Sum the times for the two segments",
+              "explanation": "Use $\\text{time} = \\frac{\\text{distance}}{\\text{speed}}$ for both the walk across the beach ($\\text{RX}$ at $0.8\\text{ m s}^{-1}$) and the jog along the promenade ($\\text{XQ}$ at $1.2\\text{ m s}^{-1}$).",
+              "math": "T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Simplify the fractions",
+              "explanation": "Note that $\\frac{400}{0.8} = \\frac{4000}{8} = 500$ and $\\frac{1}{1.2} = \\frac{5}{6}$, so dividing numerator and denominator of the second fraction by $0.4$ gives:",
+              "math": "T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** attempt to sum times for both sections using $T = \\frac{D}{S}$.",
+            "**A1** $T = \\frac{400\\sec\\theta}{0.8} + \\frac{1000 - 400\\tan\\theta}{1.2}$.",
+            "**AG** $T = 500\\sec\\theta + \\frac{2500 - 1000\\tan\\theta}{3}$."
+          ],
+          "examinerNotes": "Converting decimals to fractions ($0.8 = \\frac{4}{5}$, $1.2 = \\frac{6}{5}$) makes simplifying exact coefficients fast and error-free on Paper 1."
+        },
+        {
+          "label": "(b)",
+          "marks": 3,
+          "prompt": "Find $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta}$.",
+          "steps": [
+            {
+              "label": "Recall the standard derivatives from the Formula Booklet",
+              "explanation": "From the IB Math AA HL Formula Booklet: $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\sec\\theta) = \\sec\\theta\\tan\\theta$ and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$.",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate T term by term",
+              "explanation": "The constant term $\\frac{2500}{3}$ differentiates to $0$.",
+              "math": "\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta",
+              "markTag": "A1 A1"
+            }
+          ],
+          "markscheme": [
+            "**M1** attempt to differentiate $T$ ($\\sec\\theta\\tan\\theta$ or $\\sec^2\\theta$ seen).",
+            "**A1 A1** $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 500\\sec\\theta\\tan\\theta - \\frac{1000}{3}\\sec^2\\theta$."
+          ],
+          "examinerNotes": "Keep $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta}$ in factored or unfactored form; noticing the common factor $\\sec\\theta$ makes part (c) very quick."
+        },
+        {
+          "label": "(c)",
+          "marks": 4,
+          "context": "Astrid chooses the angle $\\theta$ of her walk across the beach to point $\\text{X}$, in order to reach Bronwyn in the shortest time possible. You may assume that $T$ has exactly one minimum value.",
+          "prompt": "Show that in this case $\\text{PX} = 160\\sqrt{5}\\text{ m}$.",
+          "steps": [
+            {
+              "label": "Set dT/dθ = 0 and solve for sin θ",
+              "explanation": "Factor out $\\sec\\theta$ (note that $\\sec\\theta \\ne 0$ for all real $\\theta$), then rewrite $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$ and $\\sec\\theta = \\frac{1}{\\cos\\theta}$:",
+              "math": "\\sec\\theta\\left(500\\tan\\theta - \\frac{1000}{3}\\sec\\theta\\right) = 0 \\implies 500\\sin\\theta - \\frac{1000}{3} = 0 \\implies \\sin\\theta = \\frac{2}{3}",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Find tan θ using the Pythagorean identity",
+              "explanation": "Since $0 < \\theta < \\frac{\\pi}{2}$, $\\cos\\theta > 0$:",
+              "math": "\\cos\\theta = \\sqrt{1 - \\frac{4}{9}} = \\frac{\\sqrt{5}}{3} \\implies \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{2}{\\sqrt{5}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Calculate PX and rationalize the denominator",
+              "explanation": "In right-angled triangle $\\triangle \\text{PRX}$, $\\text{PX} = 400\\tan\\theta$.",
+              "math": "\\text{PX} = 400\\left(\\frac{2}{\\sqrt{5}}\\right) = \\frac{800}{\\sqrt{5}} = \\frac{800\\sqrt{5}}{5} = 160\\sqrt{5}\\text{ m}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** set their $\\frac{\\mathrm{d}T}{\\mathrm{d}\\theta} = 0$ and attempt to solve.",
+            "**A1** $\\sin\\theta = \\frac{2}{3}$.",
+            "**A1** $\\tan\\theta = \\frac{2}{\\sqrt{5}}$ OR $\\sec\\theta = \\frac{3}{\\sqrt{5}}$ (or equivalent).",
+            "**A1** $\\text{PX} = 400\\tan\\theta$ (seen anywhere) OR $\\text{PX} = \\frac{800}{\\sqrt{5}}$.",
+            "**AG** $= 160\\sqrt{5}$."
+          ],
+          "examinerNotes": "Note that $\\tan\\theta = \\frac{2}{\\sqrt{5}} \\approx 0.894$ lies safely inside the domain $0 < \\tan\\theta \\le \\frac{5}{2}$, confirming $\\text{X}$ lies strictly between $\\text{P}$ and $\\text{Q}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.9-q5",
+      "label": "Q5",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "November 2025, Paper 1, TZ3, Question 11 [No Calculator]",
+      "subtopics": [
+        "De Moivre's theorem",
+        "Complex roots",
+        "Tangent identities",
+        "Binomial expansion"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "label": "(a)(i)",
+          "marks": 2,
+          "context": "It is given that $w = 1 + \\mathrm{i}\\sqrt{3}$.",
+          "prompt": "Express $w$ in the form $w = r\\mathrm{e}^{\\mathrm{i}\\alpha}$, where $r > 0$ and $-\\pi < \\alpha \\le \\pi$.",
+          "steps": [
+            {
+              "label": "Compute modulus r",
+              "explanation": "Find the modulus using $r = |w| = \\sqrt{a^2 + b^2}$.",
+              "math": "r = \\sqrt{1^2 + (\\sqrt{3})^2} = \\sqrt{4} = 2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute argument α and write in Euler form",
+              "explanation": "Since $w$ lies in the first quadrant, $\\alpha = \\arctan\\left(\\frac{\\sqrt{3}}{1}\\right) = \\frac{\\pi}{3}$.",
+              "math": "w = 2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**A1 A1** $w = 2\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{3}}$ (award **A1** for $r = 2$ and **A1** for $\\alpha = \\frac{\\pi}{3}$)."
+          ],
+          "examinerNotes": "Always check the quadrant before writing the argument; here both real and imaginary parts are positive."
+        },
+        {
+          "label": "(a)(ii)",
+          "marks": 4,
+          "prompt": "Show that $(1 + \\mathrm{i}\\sqrt{3})^8 + (1 - \\mathrm{i}\\sqrt{3})^8 = -256$.",
+          "steps": [
+            {
+              "label": "Apply De Moivre's theorem to both terms",
+              "explanation": "Using part (a)(i) and noting that $1 - \\mathrm{i}\\sqrt{3} = w^* = 2\\mathrm{e}^{-\\mathrm{i}\\frac{\\pi}{3}}$, apply De Moivre's theorem $(r\\mathrm{e}^{\\mathrm{i}\\alpha})^n = r^n\\mathrm{e}^{\\mathrm{i}n\\alpha}$.",
+              "math": "(1 + \\mathrm{i}\\sqrt{3})^8 = 2^8\\mathrm{e}^{\\frac{8\\pi\\mathrm{i}}{3}},\\qquad (1 - \\mathrm{i}\\sqrt{3})^8 = 2^8\\mathrm{e}^{-\\frac{8\\pi\\mathrm{i}}{3}}",
+              "markTag": "M1 A1 A1"
+            },
+            {
+              "label": "Reduce the angle modulo 2π and evaluate",
+              "explanation": "Since $\\frac{8\\pi}{3} - 2\\pi = \\frac{2\\pi}{3}$ and $\\cos\\left(\\pm\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$, the imaginary parts cancel:",
+              "math": "2^8\\left(-\\frac{1}{2} + \\mathrm{i}\\frac{\\sqrt{3}}{2}\\right) + 2^8\\left(-\\frac{1}{2} - \\mathrm{i}\\frac{\\sqrt{3}}{2}\\right) = 256(-1) = -256",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** attempt to apply De Moivre's theorem.",
+            "**A1** $(1 + \\mathrm{i}\\sqrt{3})^8 = 2^8\\mathrm{e}^{\\frac{8\\pi\\mathrm{i}}{3}}$ (or $2^8\\operatorname{cis}\\frac{8\\pi}{3}$).",
+            "**A1** $(1 - \\mathrm{i}\\sqrt{3})^8 = 2^8\\mathrm{e}^{-\\frac{8\\pi\\mathrm{i}}{3}}$ (or $2^8\\operatorname{cis}\\left(-\\frac{8\\pi}{3}\\right)$).",
+            "**A1** $256\\left(-\\frac{1}{2} + \\frac{\\mathrm{i}\\sqrt{3}}{2}\\right) + 256\\left(-\\frac{1}{2} - \\frac{\\mathrm{i}\\sqrt{3}}{2}\\right)$ OR $2^8\\left(\\cos\\frac{2\\pi}{3} + \\cos\\left(-\\frac{2\\pi}{3}\\right)\\right)$.",
+            "**AG** $= -256$."
+          ],
+          "examinerNotes": "Equivalently, since the two terms are complex conjugates, their sum is $2\\operatorname{Re}(w^8) = 2\\cdot 256\\cos\\frac{8\\pi}{3} = 512\\left(-\\frac{1}{2}\right) = -256$."
+        },
+        {
+          "label": "(b)",
+          "marks": 3,
+          "context": "It is given that $(1 + \\mathrm{i}\\tan\\theta)^n \\equiv \\frac{\\cos n\\theta + \\mathrm{i}\\sin n\\theta}{\\cos^n\\theta}$ for $\\cos\\theta \\ne 0$, $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Show that $(1 + \\mathrm{i}\\tan\\theta)^4 + (1 - \\mathrm{i}\\tan\\theta)^4 \\equiv \\frac{2\\cos 4\\theta}{\\cos^4\\theta}$.",
+          "steps": [
+            {
+              "label": "Rewrite using the odd property of tangent",
+              "explanation": "Since $\\tan(-\\theta) = -\\tan\\theta$, we can write $1 - \\mathrm{i}\\tan\\theta = 1 + \\mathrm{i}\\tan(-\\theta)$.",
+              "math": "(1 + \\mathrm{i}\\tan\\theta)^4 + (1 - \\mathrm{i}\\tan\\theta)^4 \\equiv (1 + \\mathrm{i}\\tan\\theta)^4 + \\bigl(1 + \\mathrm{i}\\tan(-\\theta)\\bigr)^4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the given identity with n = 4",
+              "explanation": "Substitute $n = 4$ for both $\\theta$ and $-\\theta$:",
+              "math": "\\equiv \\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4\\theta} + \\frac{\\cos(-4\\theta) + \\mathrm{i}\\sin(-4\\theta)}{\\cos^4(-\\theta)}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use even/odd symmetries of cosine and sine",
+              "explanation": "Using $\\cos(-x) = \\cos x$ and $\\sin(-x) = -\\sin x$, the imaginary parts cancel and the numerators combine:",
+              "math": "\\equiv \\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4\\theta} + \\frac{\\cos 4\\theta - \\mathrm{i}\\sin 4\\theta}{\\cos^4\\theta} \\equiv \\frac{2\\cos 4\\theta}{\\cos^4\\theta}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** recognition that $1 - \\mathrm{i}\\tan\\theta = 1 + \\mathrm{i}\\tan(-\\theta)$.",
+            "**(A1)** $\\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4\\theta} + \\frac{\\cos(-4\\theta) + \\mathrm{i}\\sin(-4\\theta)}{\\cos^4(-\\theta)}$.",
+            "**A1** $\\frac{\\cos 4\\theta + \\mathrm{i}\\sin 4\\theta}{\\cos^4\\theta} + \\frac{\\cos 4\\theta - \\mathrm{i}\\sin 4\\theta}{\\cos^4\\theta}$.",
+            "**AG** $\\frac{2\\cos 4\\theta}{\\cos^4\\theta}$."
+          ],
+          "examinerNotes": "Using the given identity with $-\\theta$ is much faster than proving the identity from scratch with De Moivre's theorem, and explicitly shows why the denominators match since $\\cos(-\\theta) = \\cos\\theta$."
+        },
+        {
+          "label": "(c)",
+          "marks": 4,
+          "prompt": "Hence, determine the four roots of the equation $(1 + z)^4 + (1 - z)^4 = 0$, giving your answers in the form $z = \\mathrm{i}\\tan\\left(\\frac{k\\pi}{8}\\right)$, where $k \\in \\mathbb{Z}^+$.",
+          "steps": [
+            {
+              "label": "Substitute z = i tan θ and use part (b)",
+              "explanation": "With $z = \\mathrm{i}\\tan\\theta$ ($\\cos\\theta \\ne 0$), part (b) transforms the equation into:",
+              "math": "\\frac{2\\cos 4\\theta}{\\cos^4\\theta} = 0 \\implies \\cos 4\\theta = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find four consecutive positive solutions for 4θ",
+              "explanation": "To obtain $k \\in \\mathbb{Z}^+$ and four distinct values of $\\tan\\theta$, take the first four positive solutions for $4\\theta$:",
+              "math": "4\\theta = \\frac{\\pi}{2},\\; \\frac{3\\pi}{2},\\; \\frac{5\\pi}{2},\\; \\frac{7\\pi}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide by 4 to find θ",
+              "explanation": "Dividing each value by $4$ gives four angles in $(0, \\pi)$ with $\\theta \\ne \\frac{\\pi}{2}$, yielding distinct values of $\\tan\\theta$:",
+              "math": "\\theta = \\frac{\\pi}{8},\\; \\frac{3\\pi}{8},\\; \\frac{5\\pi}{8},\\; \\frac{7\\pi}{8}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the four roots",
+              "explanation": "Substitute each value of $\\theta$ into $z = \\mathrm{i}\\tan\\theta$. Since the polynomial has degree $4$, there are no other roots.",
+              "math": "z = \\mathrm{i}\\tan\\left(\\frac{k\\pi}{8}\\right),\\quad k = 1, 3, 5, 7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** considering $\\cos 4\\theta = 0$.",
+            "**(A1)** $4\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\frac{5\\pi}{2}, \\frac{7\\pi}{2}$ (or equivalent).",
+            "**A1** $\\theta = \\frac{\\pi}{8}, \\frac{3\\pi}{8}, \\frac{5\\pi}{8}, \\frac{7\\pi}{8}$ (or equivalent).",
+            "**A1** $z = \\mathrm{i}\\tan\\left(\\frac{k\\pi}{8}\\right)$ where $k = 1, 3, 5, 7$ (award **A0** for more than four solutions)."
+          ],
+          "examinerNotes": "Watch the condition $k \\in \\mathbb{Z}^+$! Using negative angles like $-\\frac{\\pi}{8}$ or $-\\frac{3\\pi}{8}$ loses the final marks because the prompt explicitly requires positive integer values of $k$."
+        },
+        {
+          "label": "(d)",
+          "marks": 7,
+          "prompt": "By considering the binomial expansion of $(1 + z)^4 + (1 - z)^4$, show that $\\tan\\frac{\\pi}{8} = \\sqrt{3 - 2\\sqrt{2}}$.",
+          "steps": [
+            {
+              "label": "Expand (1 + z)^4 + (1 - z)^4 using the binomial theorem",
+              "explanation": "Using Pascal's triangle row $1, 4, 6, 4, 1$, the odd-power terms cancel:",
+              "math": "(1 + 4z + 6z^2 + 4z^3 + z^4) + (1 - 4z + 6z^2 - 4z^3 + z^4) = 2 + 12z^2 + 2z^4",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Solve the quadratic in z²",
+              "explanation": "Setting $2z^4 + 12z^2 + 2 = 0 \\implies z^4 + 6z^2 + 1 = 0$, apply the quadratic formula (or complete the square) for $z^2$:",
+              "math": "z^2 = \\frac{-6 \\pm \\sqrt{36 - 4}}{2} = -3 \\pm 2\\sqrt{2}",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Substitute z = i tan(π/8)",
+              "explanation": "From part (c), $z = \\mathrm{i}\\tan\\frac{\\pi}{8}$ is a root. Since $\\mathrm{i}^2 = -1$:",
+              "math": "-\\tan^2\\left(\\frac{\\pi}{8}\\right) = -3 \\pm 2\\sqrt{2} \\implies \\tan^2\\left(\\frac{\\pi}{8}\\right) = 3 \\pm 2\\sqrt{2} \\implies \\tan\\left(\\frac{\\pi}{8}\\right) = \\pm\\sqrt{3 \\pm 2\\sqrt{2}}",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Select the correct sign with justification",
+              "explanation": "Since $0 < \\frac{\\pi}{8} < \\frac{3\\pi}{8} < \\frac{\\pi}{2}$ and $\\tan\\theta$ is positive and strictly increasing on $(0, \\frac{\\pi}{2})$, we have $0 < \\tan\\frac{\\pi}{8} < \\tan\\frac{3\\pi}{8}$. Therefore $\\tan\\frac{\\pi}{8}$ is the smallest positive root, taking the positive outer root and negative inner sign:",
+              "math": "\\tan\\frac{\\pi}{8} = \\sqrt{3 - 2\\sqrt{2}}",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "**(M1)** attempt to use binomial expansion on $(1 + z)^4 + (1 - z)^4$.",
+            "**A1** $= 2 + 12z^2 + 2z^4$.",
+            "**(M1)** attempt to solve $z^4 + 6z^2 + 1 = 0$ for $z^2$ using the quadratic formula or completing the square.",
+            "**A1** $z^2 = -3 \\pm 2\\sqrt{2}$ (or equivalent).",
+            "**M1** substituting $z = \\mathrm{i}\\tan\\frac{\\pi}{8}$ to get $-\\tan^2\\frac{\\pi}{8} = -3 \\pm 2\\sqrt{2}$ (or $\\tan^2\\frac{\\pi}{8} = 3 \\pm 2\\sqrt{2}$).",
+            "**A1** $\\tan\\frac{\\pi}{8} = \\pm\\sqrt{3 \\pm 2\\sqrt{2}}$.",
+            "**R1** justifying that $\\tan\\frac{\\pi}{8}$ is the smallest positive root (or $0 < \\tan\\frac{\\pi}{8} < \\tan\\frac{3\\pi}{8}$).",
+            "**AG** $\\tan\\frac{\\pi}{8} = \\sqrt{3 - 2\\sqrt{2}}$."
+          ],
+          "examinerNotes": "Always state the **R1** reason clearly: you must justify *both* why the outer sign is positive ($\\frac{\\pi}{8}$ is in Quadrant I) *and* why the inner sign is negative ($\\tan\\frac{\\pi}{8} < \\tan\\frac{3\\pi}{8}$)."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.9-q6",
+      "label": "Q6",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2026, Paper 1, TZA, Question 11 [No Calculator — Phone scan; no official mark scheme]",
+      "subtopics": [
+        "Reciprocal trigonometric identities",
+        "Double-angle formulas",
+        "Derivatives of cot and cosec",
+        "Solving trigonometric equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "label": "(a)",
+          "marks": 3,
+          "prompt": "Prove the identity $\\cot 2\\theta \\equiv \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$.",
+          "steps": [
+            {
+              "label": "Rewrite cot 2θ in terms of tan 2θ",
+              "explanation": "From the IB Math AA HL Formula Booklet, $\\cot 2\\theta \\equiv \\frac{1}{\\tan 2\\theta}$ and $\\tan 2\\theta \\equiv \\frac{2\\tan\\theta}{1 - \\tan^2\\theta}$.",
+              "math": "\\cot 2\\theta \\equiv \\frac{1 - \\tan^2\\theta}{2\\tan\\theta}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Split the fraction",
+              "explanation": "Divide each term in the numerator by $2\\tan\\theta$:",
+              "math": "\\equiv \\frac{1}{2}\\left(\\frac{1}{\\tan\\theta} - \\tan\\theta\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Convert back to cot θ",
+              "explanation": "Using $\\frac{1}{\\tan\\theta} = \\cot\\theta$ and $\\tan\\theta = \\frac{1}{\\cot\\theta}$ gives the required identity.",
+              "math": "\\equiv \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** using $\\cot 2\\theta \\equiv \\frac{1}{\\tan 2\\theta}$ and the double-angle formula $\\tan 2\\theta \\equiv \\frac{2\\tan\\theta}{1 - \\tan^2\\theta}$ (or equivalently $\\frac{\\cos 2\\theta}{\\sin 2\\theta} \\equiv \\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\sin\\theta\\cos\\theta}$).",
+            "**A1** splitting the fraction to get $\\frac{1}{2}\\left(\\frac{1}{\\tan\\theta} - \\tan\\theta\\right)$ (or $\\frac{1}{2}(\\cot\\theta - \\tan\\theta)$).",
+            "**A1 AG** completing the proof to $\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$."
+          ],
+          "examinerNotes": "Reconstructed solution (May 2026 phone scan, no official mark scheme). Starting from the LHS using $\\frac{\\cos 2\\theta}{\\sin 2\\theta} = \\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\sin\\theta\\cos\\theta} = \\frac{1}{2}\\left(\\frac{\\cos\\theta}{\\sin\\theta} - \\frac{\\sin\\theta}{\\cos\\theta}\\right)$ is an equally valid proof."
+        },
+        {
+          "label": "(b)",
+          "marks": 6,
+          "prompt": "Hence, solve the equation $\\cot 2\\theta = \\frac{3}{2}\\cot\\theta(\\cot^2\\theta - 1)$ for $0 < \\theta < \\pi$ where $\\theta \\ne \\frac{\\pi}{2}$.",
+          "steps": [
+            {
+              "label": "Substitute the identity from part (a)",
+              "explanation": "Replace $\\cot 2\\theta$ using part (a):",
+              "math": "\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right) = \\frac{3}{2}\\cot\\theta(\\cot^2\\theta - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Clear fractions and factorize",
+              "explanation": "Since $\\theta \\ne \\frac{\\pi}{2}$, $\\cot\\theta \\ne 0$, so multiplying both sides by $2\\cot\\theta$ is valid and introduces no extraneous roots:",
+              "math": "\\cot^2\\theta - 1 = 3\\cot^2\\theta(\\cot^2\\theta - 1) \\implies (\\cot^2\\theta - 1)(3\\cot^2\\theta - 1) = 0",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Solve for cot θ (or tan θ)",
+              "explanation": "Set each factor to zero (do **not** cancel $(\\cot^2\\theta - 1)$ or you will lose two solutions!):",
+              "math": "\\cot^2\\theta = 1 \\implies \\cot\\theta = \\pm 1,\\qquad \\cot^2\\theta = \\frac{1}{3} \\implies \\cot\\theta = \\pm\\frac{1}{\\sqrt{3}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find all solutions in (0, π) with θ ≠ π/2",
+              "explanation": "Converting to tangent: $\\tan\\theta = \\pm 1$ gives $\\theta = \\frac{\\pi}{4}, \\frac{3\\pi}{4}$, and $\\tan\\theta = \\pm\\sqrt{3}$ gives $\\theta = \\frac{\\pi}{3}, \\frac{2\\pi}{3}$. All four satisfy $0 < \\theta < \\pi$ and $\\theta \\ne \\frac{\\pi}{2}$.",
+              "math": "\\theta = \\frac{\\pi}{4},\\; \\frac{\\pi}{3},\\; \\frac{2\\pi}{3},\\; \\frac{3\\pi}{4}",
+              "markTag": "A1 A1"
+            }
+          ],
+          "markscheme": [
+            "**M1** substituting part (a) into the equation.",
+            "**M1** multiplying by $2\\cot\\theta$ and moving all terms to one side to factorize.",
+            "**A1** $(\\cot^2\\theta - 1)(3\\cot^2\\theta - 1) = 0$.",
+            "**A1** $\\cot\\theta = \\pm 1$ and $\\cot\\theta = \\pm\\frac{1}{\\sqrt{3}}$ (or $\\tan\\theta = \\pm 1, \\pm\\sqrt{3}$).",
+            "**A1 A1** $\\theta = \\frac{\\pi}{4}, \\frac{3\\pi}{4}$ and $\\theta = \\frac{\\pi}{3}, \\frac{2\\pi}{3}$."
+          ],
+          "examinerNotes": "Reconstructed solution (May 2026 phone scan, no official mark scheme). A classic trap is dividing both sides by $(\\cot^2\\theta - 1)$ instead of factoring — that loses $\\theta = \\frac{\\pi}{4}$ and $\\frac{3\\pi}{4}$. Also note $\\cot\\theta = \\pm\\frac{1}{\\sqrt{3}}$ corresponds to $\\tan\\theta = \\pm\\sqrt{3}$, giving $\\frac{\\pi}{3}$ and $\\frac{2\\pi}{3}$ (not $\\frac{\\pi}{6}$ and $\\frac{5\\pi}{6}$)."
+        },
+        {
+          "label": "(c)",
+          "marks": 5,
+          "prompt": "By differentiating both sides of the identity in part (a), show that $4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta$.",
+          "steps": [
+            {
+              "label": "Rewrite part (a) in terms of cot θ and tan θ",
+              "explanation": "Since $\\frac{1}{\\cot\\theta} \\equiv \\tan\\theta$, the identity in part (a) is:",
+              "math": "\\cot 2\\theta \\equiv \\frac{1}{2}(\\cot\\theta - \\tan\\theta)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate the left-hand side",
+              "explanation": "Using the IB Math AA HL Formula Booklet derivative $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\cot u) = -\\operatorname{cosec}^2 u$ and the chain rule:",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot 2\\theta) = -2\\operatorname{cosec}^2 2\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate the right-hand side",
+              "explanation": "Using $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot\\theta) = -\\operatorname{cosec}^2\\theta$ and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$:",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}\\left[\\frac{1}{2}(\\cot\\theta - \\tan\\theta)\\right] = \\frac{1}{2}\\left(-\\operatorname{cosec}^2\\theta - \\sec^2\\theta\\right)",
+              "markTag": "A1 A1"
+            },
+            {
+              "label": "Multiply both sides by −2",
+              "explanation": "Equating the derivatives and multiplying both sides by $-2$ yields the required identity.",
+              "math": "-2\\operatorname{cosec}^2 2\\theta \\equiv -\\frac{1}{2}(\\operatorname{cosec}^2\\theta + \\sec^2\\theta) \\implies 4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**M1** rewriting $\\frac{1}{\\cot\\theta} = \\tan\\theta$ (or applying the chain/quotient rule directly to $(\\cot\\theta)^{-1}$).",
+            "**A1** differentiating LHS to $-2\\operatorname{cosec}^2 2\\theta$.",
+            "**A1 A1** differentiating RHS terms to $-\\operatorname{cosec}^2\\theta$ and $-\\sec^2\\theta$ with factor $\\frac{1}{2}$.",
+            "**A1 AG** multiplying by $-2$ to obtain $4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta$."
+          ],
+          "examinerNotes": "Reconstructed solution (May 2026 phone scan, no official mark scheme). Remember the factor of $2$ from the chain rule when differentiating $\\cot 2\\theta$."
+        },
+        {
+          "label": "(d)",
+          "marks": 5,
+          "context": "Consider the right-angled triangle $\\triangle \\text{PQR}$, where $\\text{R}\\hat{\\text{P}}\\text{Q} = \\frac{\\pi}{2}$.\n\n$\\text{PR} = \\operatorname{cosec}\\theta$, $\\text{QR} = 2\\operatorname{cosec} 2\\theta$, where $0 < \\theta < \\frac{\\pi}{2}$ and all lengths are given in metres.\n\nThis is shown in the following diagram.\n\n$\\text{QR}$ has length $L$ metres and $\\triangle \\text{PQR}$ has area $A$ square metres.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-3-9-reciprocal-inverse-trig/q6-right-triangle-pqr.svg",
+              "alt": "Right-angled triangle PQR with right angle at P, base PR = cosec theta, and hypotenuse QR = 2 cosec 2theta",
+              "caption": "Diagram not to scale."
+            }
+          ],
+          "prompt": "Calculate the ratio $L : A$ in the form $n : 1$, where $n \\in \\mathbb{Z}^+$.",
+          "steps": [
+            {
+              "label": "Find side PQ using Pythagoras' theorem and part (c)",
+              "explanation": "Since $\\text{R}\\hat{\\text{P}}\\text{Q} = \\frac{\\pi}{2}$, $\\text{QR}$ is the hypotenuse. Applying Pythagoras' theorem and substituting the identity from part (c):",
+              "math": "\\text{PQ}^2 = \\text{QR}^2 - \\text{PR}^2 = 4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta = \\sec^2\\theta",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Take the positive square root",
+              "explanation": "Because $0 < \\theta < \\frac{\\pi}{2}$, $\\sec\\theta > 0$:",
+              "math": "\\text{PQ} = \\sec\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Express L and A in terms of sin θ and cos θ",
+              "explanation": "Using the double-angle identity $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$:",
+              "math": "L = 2\\operatorname{cosec} 2\\theta = \\frac{2}{2\\sin\\theta\\cos\\theta} = \\frac{1}{\\sin\\theta\\cos\\theta},\\qquad A = \\frac{1}{2}(\\text{PR})(\\text{PQ}) = \\frac{1}{2}\\operatorname{cosec}\\theta\\sec\\theta = \\frac{1}{2\\sin\\theta\\cos\\theta}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compute the ratio L : A",
+              "explanation": "Notice that $\\sin\\theta\\cos\\theta > 0$ cancels cleanly from both $L$ and $A$:",
+              "math": "\\frac{L}{A} = \\frac{\\frac{1}{\\sin\\theta\\cos\\theta}}{\\frac{1}{2\\sin\\theta\\cos\\theta}} = 2 \\implies L : A = 2 : 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**M1** applying Pythagoras' theorem: $\\text{PQ}^2 = (2\\operatorname{cosec} 2\\theta)^2 - (\\operatorname{cosec}\\theta)^2$.",
+            "**A1** using part (c) to obtain $\\text{PQ}^2 = \\sec^2\\theta$.",
+            "**A1** $\\text{PQ} = \\sec\\theta$ (noting $\\sec\\theta > 0$ for $0 < \\theta < \\frac{\\pi}{2}$).",
+            "**M1** expressing $L = \\frac{1}{\\sin\\theta\\cos\\theta}$ and $A = \\frac{1}{2\\sin\\theta\\cos\\theta}$ (or equivalent).",
+            "**A1** $L : A = 2 : 1$."
+          ],
+          "examinerNotes": "Reconstructed solution (May 2026 phone scan, no official mark scheme). Every part of Question 11 connects directly: part (c) immediately gives the missing side length $\\text{PQ} = \\sec\\theta$, making the ratio $L : A = 2 : 1$ independent of $\\theta$!"
+        }
+      ]
+    }
+  ]
+}

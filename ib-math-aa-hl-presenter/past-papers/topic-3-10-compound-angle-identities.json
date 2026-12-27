@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 3.10",
+  "topicTitle": "Compound angle identities",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — AHL 3.10",
+  "questions": [
+    {
+      "id": "math-t3-3.10-q1",
+      "label": "Angle Between Planes and Reflected Light Ray",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 17,
+      "source": "May 2025, Paper 1, TZ1, Q11",
+      "subtopics": [
+        "scalar product",
+        "angle between planes",
+        "vector product",
+        "Cartesian equation of a plane",
+        "compound angle identities",
+        "exact trigonometric values",
+        "sine rule",
+        "rationalising denominators"
+      ],
+      "context": "The plane $\\Pi_1$ has equation $x + 2y + z = 0$ and the plane $\\Pi_2$ has equation $x - y - 2z = 0$.\n\nThe acute angle between the planes $\\Pi_1$ and $\\Pi_2$ is $\\theta$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\theta = 60^\\circ$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Extract the normal vectors of $\\Pi_1$ and $\\Pi_2$",
+              "explanation": "For a plane with Cartesian equation $ax + by + cz = d$, a normal vector is $\\mathbf{n} = \\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}$. Read off the coefficients of $x$, $y$, and $z$ from each equation.",
+              "math": "\\mathbf{n}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}, \\qquad \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set up the scalar product angle formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3 — Vectors), the angle $\\theta$ between two vectors satisfies $\\mathbf{v} \\cdot \\mathbf{w} = |\\mathbf{v}||\\mathbf{w}|\\cos\\theta$. The angle between two planes equals the acute angle between their normal vectors.",
+              "math": "\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\left|\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}\\right| \\left|\\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}\\right| \\cos\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the scalar product and magnitudes",
+              "explanation": "Compute $\\mathbf{n}_1 \\cdot \\mathbf{n}_2 = (1)(1) + (2)(-1) + (1)(-2)$ and each magnitude $|\\mathbf{n}_i| = \\sqrt{a^2 + b^2 + c^2}$.",
+              "math": "-3 = \\sqrt{6}\\sqrt{6}\\cos\\theta \\implies -3 = 6\\cos\\theta",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Solve for $\\cos\\theta$ and find the acute angle",
+              "explanation": "Divide both sides by $6$ to find $\\cos\\theta = -\\frac{1}{2}$, which gives the obtuse angle $120^\\circ$ between the chosen normal vectors. Taking the supplement gives the acute angle between the planes.",
+              "math": "\\cos\\theta = -\\frac{1}{2} \\implies \\theta = 120^\\circ \\quad \\text{or} \\quad \\cos(180^\\circ - \\theta) = \\frac{1}{2} \\implies \\text{acute angle} = 60^\\circ",
+              "markTag": "A1A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Normals of $\\Pi_1$ and $\\Pi_2$ are $\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}$ and $\\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}$ **(A1)**",
+            "Attempt to use the scalar product for the angle between two vectors: $\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\left|\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}\\right|\\left|\\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix}\\right|\\cos\\theta$ **M1**",
+            "$-3 = \\sqrt{6}\\sqrt{6}\\cos\\theta$ (so $-3 = 6\\cos\\theta$) **A1A1** *(Award **A1** for correct scalar product and **A1** for correct magnitudes of normals and $\\cos\\theta$.)*",
+            "$\\cos\\theta = -\\frac{1}{2}$ **A1**",
+            "$\\theta = 120^\\circ$ OR $\\cos(180^\\circ - \\theta) = \\frac{1}{2}$ **A1**",
+            "Acute angle is $60^\\circ$ **AG**"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, you must explicitly show both $\\theta = 120^\\circ$ (or $\\cos(180^\\circ - \\theta) = \\frac{1}{2}$) and conclude that the acute angle is $60^\\circ$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "A third plane $\\Pi_3$ is perpendicular to both $\\Pi_1$ and $\\Pi_2$.\n\nThe unique point of intersection of all three planes is the point $R(5, -5, 5)$.",
+          "prompt": "Find the Cartesian equation of $\\Pi_3$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the vector product to find a normal to $\\Pi_3$",
+              "explanation": "Since $\\Pi_3$ is perpendicular to both $\\Pi_1$ and $\\Pi_2$, its normal vector $\\mathbf{n}_3$ is perpendicular to both $\\mathbf{n}_1$ and $\\mathbf{n}_2$. From the IB Math AA HL Formula Booklet (Topic 3 — Vectors), compute $\\mathbf{n}_3 = \\mathbf{n}_1 \\times \\mathbf{n}_2$ using $\\begin{pmatrix} v_2 w_3 - v_3 w_2 \\\\ v_3 w_1 - v_1 w_3 \\\\ v_1 w_2 - v_2 w_1 \\end{pmatrix}$.",
+              "math": "\\mathbf{n}_1 \\times \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -4 + 1 \\\\ 1 + 2 \\\\ -1 - 2 \\end{pmatrix}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the normal vector",
+              "explanation": "Evaluate each component and optionally factor out the scalar $3$.",
+              "math": "\\mathbf{n}_3 = \\begin{pmatrix} -3 \\\\ 3 \\\\ -3 \\end{pmatrix} = 3\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute the point $R(5, -5, 5)$ into the plane equation",
+              "explanation": "Write the Cartesian form $\\mathbf{r} \\cdot \\mathbf{n}_3 = d$, i.e. $-x + y - z = d$ (or $-3x + 3y - 3z = d$), and substitute $x = 5$, $y = -5$, $z = 5$.",
+              "math": "d = -(5) + (-5) - (5) = -15 \\qquad (\\text{or } -3(5) + 3(-5) - 3(5) = -45)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "State the Cartesian equation of $\\Pi_3$",
+              "explanation": "Write the final simplified Cartesian equation (any non-zero scalar multiple is equivalent).",
+              "math": "-x + y - z = -15 \\qquad (\\text{or } x - y + z = 15 \\text{ or } -3x + 3y - 3z = -45)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find vector product of their normal vectors: $\\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -1 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -4+1 \\\\ 1+2 \\\\ -1-2 \\end{pmatrix}$ **M1**",
+            "$= \\begin{pmatrix} -3 \\\\ 3 \\\\ -3 \\end{pmatrix} \\left(= 3\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}\\right)$ **(A1)**",
+            "Equation of $\\Pi_3$ is $-3x + 3y - 3z = d$ OR $-x + y - z = d$ (or equivalent); attempt to substitute $x = 5$, $y = -5$, $z = 5$ into their equation **(M1)**",
+            "Equation of $\\Pi_3$ is $-3x + 3y - 3z = -45$ (so $-x + y - z = -15$ or $x - y + z = 15$) **A1**"
+          ],
+          "examinerNotes": "The plane $\\Pi_3$ is perpendicular to both $\\Pi_1$ and $\\Pi_2$, so its normal lies parallel to the line of intersection of $\\Pi_1$ and $\\Pi_2$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "context": "Each of the planes $\\Pi_1$ and $\\Pi_2$ contains a mirror.\n\nA ray of light is directed towards the mirror in $\\Pi_1$. The ray of light forms an angle of $45^\\circ$ with $\\Pi_1$ and meets it at the point $P$.\n\nThe ray of light is then reflected towards the mirror in $\\Pi_2$, and meets $\\Pi_2$ at the point $Q$. The points $P$ and $Q$ are contained in $\\Pi_3$.\n\nIt is given that $PR = 5\\text{ cm}$.\n\nThis information is shown on the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-3-10-compound-angle-identities/q1-mirror-planes.svg",
+              "alt": "Two intersecting mirror planes Pi_1 and Pi_2 meeting at 60 degrees along a line through R, with a ray of light reflecting at P (45 degrees) to Q such that PR = 5 cm.",
+              "caption": "Mirror planes Π₁ and Π₂ with reflected light ray PQ in plane Π₃."
+            }
+          ],
+          "prompt": "Using an appropriate compound angle identity, show that $\\sin 75^\\circ = \\frac{\\sqrt{2} + \\sqrt{6}}{4}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Split $75^\\circ$ and apply the sine compound angle identity",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3 — AHL 3.10), the compound angle identity for sine is $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$. Write $75^\\circ = 30^\\circ + 45^\\circ$.",
+              "math": "\\sin(30^\\circ + 45^\\circ) = \\sin 30^\\circ\\cos 45^\\circ + \\cos 30^\\circ\\sin 45^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute exact trigonometric values",
+              "explanation": "Use the standard exact values $\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, and $\\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$.",
+              "math": "= \\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right) + \\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Multiply the fractions and combine over the denominator $4$ to obtain the required exact form.",
+              "math": "= \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4} = \\frac{\\sqrt{2} + \\sqrt{6}}{4}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use the identity for $\\sin(30^\\circ + 45^\\circ)$: $\\sin(30^\\circ + 45^\\circ) = \\sin(30^\\circ)\\cos(45^\\circ) + \\cos(30^\\circ)\\sin(45^\\circ)$ **(M1)**",
+            "$= \\left(\\frac{1}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right) + \\left(\\frac{\\sqrt{3}}{2}\\right)\\left(\\frac{\\sqrt{2}}{2}\\right)$ **A1A1** *(Award **A1** for each term; **A1A0** if denominator not rationalised, e.g. $\\frac{1}{2\\sqrt{2}} + \\frac{\\sqrt{3}}{2\\sqrt{2}}$.)*",
+            "$= \\frac{\\sqrt{2} + \\sqrt{6}}{4}$ **AG**"
+          ],
+          "examinerNotes": "Using the rationalised form $\\frac{\\sqrt{2}}{2}$ for $\\sin 45^\\circ$ and $\\cos 45^\\circ$ immediately gives denominator $4$ without extra algebraic steps."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $QR$, giving your answer in the form $p\\left(\\sqrt{q} - 1\\right)\\text{ cm}$ where $p, q \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the third angle of $\\triangle PQR$ and apply the sine rule",
+              "explanation": "Since $\\widehat{PRQ} = 60^\\circ$ and $\\widehat{RPQ} = 45^\\circ$, the interior angle at $Q$ is $\\widehat{PQR} = 180^\\circ - 60^\\circ - 45^\\circ = 75^\\circ$. Let $x = QR$. From the IB Math AA HL Formula Booklet (Topic 3), apply the sine rule $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$.",
+              "math": "\\frac{5}{\\sin 75^\\circ} = \\frac{x}{\\sin 45^\\circ}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute exact values and solve for $x$",
+              "explanation": "Substitute $\\sin 75^\\circ = \\frac{\\sqrt{2} + \\sqrt{6}}{4}$ from part (c)(i) and $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$.",
+              "math": "x = \\frac{5 \\cdot \\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{2} + \\sqrt{6}}{4}} = \\frac{10\\sqrt{2}}{\\sqrt{2} + \\sqrt{6}} = \\frac{10}{1 + \\sqrt{3}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rationalise the denominator",
+              "explanation": "Multiply numerator and denominator by the conjugate $1 - \\sqrt{3}$ (or equivalently $\\sqrt{2} - \\sqrt{6}$).",
+              "math": "x = \\frac{10(1 - \\sqrt{3})}{(1 + \\sqrt{3})(1 - \\sqrt{3})} = \\frac{10(1 - \\sqrt{3})}{1 - 3} = \\frac{10(1 - \\sqrt{3})}{-2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify to the required form",
+              "explanation": "Divide by $-2$ to write $QR$ in the form $p(\\sqrt{q} - 1)\\text{ cm}$.",
+              "math": "x = 5(\\sqrt{3} - 1)\\text{ cm} \\qquad (p = 5,\\ q = 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Let $x = QR$; attempt to use the sine rule with angles $75^\\circ, 45^\\circ$: $\\frac{5}{\\sin 75^\\circ} = \\frac{x}{\\sin 45^\\circ}$ **(M1)**",
+            "$x = \\frac{20}{\\sqrt{2}(\\sqrt{2}+\\sqrt{6})} \\left(= \\frac{20}{2(1+\\sqrt{3})}\\right)$ or equivalent **A1**",
+            "Attempt to rationalise a denominator of the form $(\\sqrt{a}+\\sqrt{b})$ by multiplying numerator and denominator by $\\pm(\\sqrt{a}-\\sqrt{b})$ **(M1)**",
+            "$x = 5(\\sqrt{3} - 1)\\text{ cm}$ ($p = 5$, $q = 3$) **A1**"
+          ],
+          "examinerNotes": "Cancelling the common factor $\\sqrt{2}$ before rationalising simplifies $\\frac{20}{\\sqrt{2}(\\sqrt{2}+\\sqrt{6})}$ directly to $\\frac{10}{1+\\sqrt{3}}$, reducing arithmetic mistakes."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.10-q2",
+      "label": "Inverse Cosine Graph and Compound Angle Equation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "May 2025, Paper 1, TZ2, Q8",
+      "subtopics": [
+        "inverse trigonometric functions",
+        "graph of arccos",
+        "compound angle identities",
+        "Pythagorean identity",
+        "extraneous solutions"
+      ],
+      "context": "Consider the function $f(x) = \\arccos x$ for $-1 \\le x \\le 1$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "On the set of axes below sketch the graph of $y = f(x)$.\n\nOn your sketch clearly indicate the $y$-intercept and coordinates of the end points.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -1.5,
+            "xMax": 1.5,
+            "xStep": 0.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "yStep": 1.57
+          },
+          "steps": [
+            {
+              "label": "Determine the key points and shape of $y = \\arccos x$",
+              "explanation": "The principal range of $y = \\arccos x$ is $[0, \\pi]$. Evaluate the endpoints and the $y$-intercept: at $x = -1$, $\\arccos(-1) = \\pi$; at $x = 0$, $\\arccos(0) = \\frac{\\pi}{2}$; at $x = 1$, $\\arccos(1) = 0$.",
+              "math": "(-1, \\pi), \\qquad \\left(0, \\frac{\\pi}{2}\\right), \\qquad (1, 0)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Sketch the strictly decreasing curve within $[-1, 1]$",
+              "explanation": "Draw a smooth, strictly decreasing curve connecting $(-1, \\pi)$ through $\\left(0, \\frac{\\pi}{2}\\right)$ to $(1, 0)$. The curve is concave up on $(-1, 0)$, concave down on $(0, 1)$, and approaches vertical tangents at both endpoints $x = \\pm 1$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-3-10-compound-angle-identities/q2a-arccos-solution.svg",
+                  "alt": "Graph of y = arccos x from (-1, pi) through y-intercept pi/2 to (1, 0).",
+                  "caption": "Answer sketch of y = arccos x with endpoints and y-intercept labelled."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "For a curve with correct shape within the domain, correctly labelled $y$-intercept $\\frac{\\pi}{2}$, and correctly labelled end points $(-1, \\pi)$ and $(1, 0)$ **A2**",
+            "*Note: Award **A1** for any two of the following provided a curve is seen: correct shape within the domain; correctly labelled $y$-intercept; correctly labelled end points.*"
+          ],
+          "examinerNotes": "Make sure the endpoints $(-1, \\pi)$ and $(1, 0)$ are drawn as exact points where the curve terminates—do not extend the curve beyond $-1 \\le x \\le 1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Solve $\\arccos(x) + \\arccos\\left(x\\sqrt{3}\\right) = \\frac{3\\pi}{2}$, for $-\\frac{1}{\\sqrt{3}} \\le x \\le \\frac{1}{\\sqrt{3}}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Apply cosine to both sides and expand using the compound angle rule",
+              "explanation": "Let $A = \\arccos(x)$ and $B = \\arccos(x\\sqrt{3})$, so $A + B = \\frac{3\\pi}{2}$. From the IB Math AA HL Formula Booklet (Topic 3 — AHL 3.10), use $\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B$.",
+              "math": "\\cos(\\arccos x)\\cos\\left(\\arccos(x\\sqrt{3})\\right) - \\sin(\\arccos x)\\sin\\left(\\arccos(x\\sqrt{3})\\right) = \\cos\\frac{3\\pi}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Express $\\sin A$ and $\\sin B$ in terms of $x$",
+              "explanation": "From part (a), the range of $\\arccos$ is $[0, \\pi]$, where sine is non-negative. Using the Pythagorean identity $\\sin^2\\theta + \\cos^2\\theta = 1$, we have $\\sin\\theta = +\\sqrt{1 - \\cos^2\\theta}$. Also evaluate $\\cos\\frac{3\\pi}{2} = 0$.",
+              "math": "x\\left(x\\sqrt{3}\\right) - \\sqrt{1 - x^2}\\sqrt{1 - 3x^2} = 0",
+              "markTag": "(M1)A1(A1)"
+            },
+            {
+              "label": "Eliminate the square roots and solve for $x$",
+              "explanation": "Isolate the radical product and square both sides.",
+              "math": "x^2\\sqrt{3} = \\sqrt{(1 - x^2)(1 - 3x^2)} \\implies 3x^4 = 1 - 4x^2 + 3x^4 \\implies 4x^2 = 1 \\implies x = \\pm\\frac{1}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Check both candidates against the original equation",
+              "explanation": "Using the graph from part (a), when $x > 0$ both $\\arccos(x)$ and $\\arccos(x\\sqrt{3})$ lie in $\\left(0, \\frac{\\pi}{2}\\right)$, so their sum is strictly less than $\\pi$ and cannot equal $\\frac{3\\pi}{2}$. Reject $x = \\frac{1}{2}$. For $x = -\\frac{1}{2}$, $\\arccos\\left(-\\frac{1}{2}\\right) + \\arccos\\left(-\\frac{\\sqrt{3}}{2}\\right) = \\frac{2\\pi}{3} + \\frac{5\\pi}{6} = \\frac{3\\pi}{2}$.",
+              "math": "x = -\\frac{1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognising to use compound angle rule for $\\cos(A + B)$: $\\cos(\\arccos x)\\cos(\\arccos x\\sqrt{3}) - \\sin(\\arccos x)\\sin(\\arccos x\\sqrt{3})$ **(M1)** *(OR Method 2 using $\\sin(A+B)$: $\\sqrt{1-x^2}(x\\sqrt{3}) + x\\sqrt{1-3x^2} = \\sin\\frac{3\\pi}{2} = -1$)*",
+            "Valid attempt to find $\\sin(\\arccos x)$ or $\\sin(\\arccos x\\sqrt{3})$ in terms of $x$ using $\\sin\\theta = \\sqrt{1 - \\cos^2\\theta}$ or a right-angled triangle **(M1)**",
+            "$x \\cdot x\\sqrt{3} - \\sqrt{1 - x^2}\\sqrt{1 - 3x^2} = \\cos\\frac{3\\pi}{2}$ **A1**",
+            "$\\cos\\frac{3\\pi}{2} = 0$ (seen anywhere) **(A1)**",
+            "Attempt to write an equation in $x$ without square roots: $3x^4 = 1 - 4x^2 + 3x^4 \\implies x = \\pm\\frac{1}{2}$ **(M1)**",
+            "Reject $x = \\frac{1}{2}$ (since $\\arccos\\frac{1}{2} + \\arccos\\frac{\\sqrt{3}}{2} < \\pi$) and conclude $x = -\\frac{1}{2}$ **A1**"
+          ],
+          "examinerNotes": "Squaring both sides introduces the extraneous root $x = +\\frac{1}{2}$, which actually satisfies $\\arccos(x) + \\arccos(x\\sqrt{3}) = \\frac{\\pi}{2}$. Always verify candidate solutions in the original inverse-trig equation."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.10-q3",
+      "label": "Triple Angle Identity and Graph Transformations",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "November 2025, Paper 1, TZ1, Q8",
+      "subtopics": [
+        "compound angle identities",
+        "double angle identities",
+        "Pythagorean identity",
+        "triple angle formula",
+        "transformations of trigonometric graphs"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\sin 3\\theta \\equiv 3\\sin\\theta - 4\\sin^3\\theta$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write $3\\theta = 2\\theta + \\theta$ and apply the sine sum identity",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3 — AHL 3.10), use $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$ with $A = 2\\theta$ and $B = \\theta$.",
+              "math": "\\sin 3\\theta = \\sin(2\\theta + \\theta) = \\sin 2\\theta\\cos\\theta + \\cos 2\\theta\\sin\\theta",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply double angle identities",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), substitute $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ and $\\cos 2\\theta = 1 - 2\\sin^2\\theta$.",
+              "math": "= (2\\sin\\theta\\cos\\theta)\\cos\\theta + (1 - 2\\sin^2\\theta)\\sin\\theta = 2\\sin\\theta\\cos^2\\theta + (1 - 2\\sin^2\\theta)\\sin\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Replace $\\cos^2\\theta$ using the Pythagorean identity",
+              "explanation": "Since $\\cos^2\\theta = 1 - \\sin^2\\theta$, rewrite the entire expression in terms of $\\sin\\theta$.",
+              "math": "= 2\\sin\\theta(1 - \\sin^2\\theta) + (1 - 2\\sin^2\\theta)\\sin\\theta = 2\\sin\\theta - 2\\sin^3\\theta + \\sin\\theta - 2\\sin^3\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Collect like terms",
+              "explanation": "Combine the $\\sin\\theta$ and $\\sin^3\\theta$ terms to establish the identity.",
+              "math": "\\sin 3\\theta \\equiv 3\\sin\\theta - 4\\sin^3\\theta",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "**Method 1 (Angle sum formula):** Attempt to use angle sum formula **M1**; $\\sin 2\\theta\\cos\\theta + \\cos 2\\theta\\sin\\theta$ **A1**",
+            "Attempt to use a double angle identity or the Pythagorean identity: $2\\sin\\theta\\cos^2\\theta + (1 - 2\\sin^2\\theta)\\sin\\theta$ OR $2\\sin\\theta(1 - \\sin^2\\theta) + \\cos 2\\theta\\sin\\theta$ **M1**",
+            "$2\\sin\\theta(1 - \\sin^2\\theta) + (1 - 2\\sin^2\\theta)\\sin\\theta$ (or equivalent) **A1**",
+            "$3\\sin\\theta - 4\\sin^3\\theta$ **AG**",
+            "*Alternative — Method 2 (de Moivre's Theorem):* $(\\cos\\theta + i\\sin\\theta)^3 = \\cos 3\\theta + i\\sin 3\\theta$ **A1**; expand LHS to $\\cos^3\\theta - 3\\cos\\theta\\sin^2\\theta + i(3\\cos^2\\theta\\sin\\theta - \\sin^3\\theta)$ **M1**; compare imaginary parts **M1**; $\\sin 3\\theta = 3\\cos^2\\theta\\sin\\theta - \\sin^3\\theta$ **A1**; $\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$ **AG**."
+          ],
+          "examinerNotes": "Choosing $\\cos 2\\theta = 1 - 2\\sin^2\\theta$ immediately eliminates $\\cos 2\\theta$ in favour of $\\sin\\theta$, keeping the algebra short."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence, describe",
+          "prompt": "Hence, describe a sequence of transformations that maps the graph of $y = \\sin\\theta$ onto the graph of $y = 6\\sin\\left(\\theta + \\frac{\\pi}{6}\\right) - 8\\sin^3\\left(\\theta + \\frac{\\pi}{6}\\right)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Factor out $2$ and apply the result from part (a)",
+              "explanation": "Notice that $6\\sin u - 8\\sin^3 u = 2(3\\sin u - 4\\sin^3 u) = 2\\sin(3u)$ with $u = \\theta + \\frac{\\pi}{6}$.",
+              "math": "y = 2\\left[3\\sin\\left(\\theta + \\frac{\\pi}{6}\\right) - 4\\sin^3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right] = 2\\sin\\left(3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right) = 2\\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the vertical transformation",
+              "explanation": "The leading coefficient $2$ stretches the graph vertically away from the $\\theta$-axis by scale factor $2$.",
+              "math": "\\text{Vertical stretch by scale factor } 2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Identify the ordered sequence of horizontal transformations",
+              "explanation": "The two forms $2\\sin\\left(3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right)$ and $2\\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)$ give two valid orders of horizontal transformations—order matters!",
+              "math": "\\text{Option 1: Horizontal stretch by scale factor } \\frac{1}{3},\\ \\text{followed by a horizontal translation } \\frac{\\pi}{6} \\text{ to the left.}",
+              "markTag": "A2"
+            },
+            {
+              "label": "Note the equivalent alternative order",
+              "explanation": "If you translate first (using the expanded form $3\\theta + \\frac{\\pi}{2}$), the translation distance is $\\frac{\\pi}{2}$ to the left before stretching horizontally by $\\frac{1}{3}$.",
+              "math": "\\text{Option 2: Horizontal translation } \\frac{\\pi}{2} \\text{ to the left, followed by a horizontal stretch by scale factor } \\frac{1}{3}.",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "Attempt to rewrite expression using result of part (a): $y = 2\\sin\\left(3\\left(\\theta + \\frac{\\pi}{6}\\right)\\right)$ or $y = 2\\sin\\left(3\\theta + \\frac{\\pi}{2}\\right)$ **(M1)**",
+            "Vertical stretch factor $2$ (seen anywhere) **A1**",
+            "Horizontal stretch factor $\\frac{1}{3}$ followed by horizontal translation $\\frac{\\pi}{6}$ to the left **A2**",
+            "*OR* Horizontal translation $\\frac{\\pi}{2}$ to the left followed by horizontal stretch factor $\\frac{1}{3}$ **A2**",
+            "*Note: Award **A1A0** for correct horizontal transformations specified in the wrong order.*"
+          ],
+          "examinerNotes": "Horizontal transformations do not commute: translating left by $\\frac{\\pi}{6}$ *then* stretching by $\\frac{1}{3}$ would give $\\sin(3\\theta + \\frac{\\pi}{6})$, not $\\sin(3\\theta + \\frac{\\pi}{2})$. Double-check by applying your sequence step by step to $y = \\sin\\theta$."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.10-q4",
+      "label": "Cotangent Double Angle Identity, Differentiation, and Right Triangle Ratio",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2026, Paper 1, TZA, Q11 (phone scan — no official mark scheme)",
+      "subtopics": [
+        "reciprocal trigonometric identities",
+        "double angle identities",
+        "trigonometric equations",
+        "differentiation of trigonometric functions",
+        "Pythagorean theorem",
+        "area of a triangle"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Prove",
+          "prompt": "Prove the identity $\\cot 2\\theta \\equiv \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite $\\cot 2\\theta$ using double angle identities",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\cot x = \\frac{\\cos x}{\\sin x}$, $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta$, and $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.",
+              "math": "\\text{LHS} = \\cot 2\\theta = \\frac{\\cos 2\\theta}{\\sin 2\\theta} = \\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\sin\\theta\\cos\\theta}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Split the fraction into two terms",
+              "explanation": "Divide each term in the numerator by $2\\sin\\theta\\cos\\theta$ and simplify.",
+              "math": "= \\frac{1}{2}\\left(\\frac{\\cos^2\\theta}{\\sin\\theta\\cos\\theta} - \\frac{\\sin^2\\theta}{\\sin\\theta\\cos\\theta}\\right) = \\frac{1}{2}\\left(\\frac{\\cos\\theta}{\\sin\\theta} - \\frac{\\sin\\theta}{\\cos\\theta}\\right)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Express in terms of $\\cot\\theta$",
+              "explanation": "Substitute $\\frac{\\cos\\theta}{\\sin\\theta} = \\cot\\theta$ and $\\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta = \\frac{1}{\\cot\\theta}$.",
+              "math": "= \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right) = \\text{RHS}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*(Unofficial IB-style marking guide — May 2026 paper has no official mark scheme.)*",
+            "Express $\\cot 2\\theta = \\frac{\\cos 2\\theta}{\\sin 2\\theta}$ and substitute $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta$ and $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ **(M1)**",
+            "Split into $\\frac{1}{2}\\left(\\frac{\\cos\\theta}{\\sin\\theta} - \\frac{\\sin\\theta}{\\cos\\theta}\\right)$ (or divide numerator and denominator by $\\sin^2\\theta$ to get $\\frac{\\cot^2\\theta - 1}{2\\cot\\theta}$) **(A1)**",
+            "Conclude $\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$ **A1**"
+          ],
+          "examinerNotes": "An equally clean alternative is to start from $\\cot 2\\theta = \\frac{1}{\\tan 2\\theta}$ and apply the double angle formula $\\tan 2\\theta = \\frac{2\\tan\\theta}{1 - \\tan^2\\theta}$, giving $\\frac{1 - \\tan^2\\theta}{2\\tan\\theta} = \\frac{1}{2}\\left(\\cot\\theta - \\tan\\theta\\right)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence, solve",
+          "prompt": "Hence, solve the equation\n\n$$\\cot 2\\theta = \\frac{3}{2}\\cot\\theta\\left(\\cot^2\\theta - 1\\right)$$\n\nfor $0 < \\theta < \\pi$ where $\\theta \\neq \\frac{\\pi}{2}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Substitute the identity from part (a)",
+              "explanation": "Replace $\\cot 2\\theta$ with $\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$.",
+              "math": "\\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right) = \\frac{3}{2}\\cot\\theta\\left(\\cot^2\\theta - 1\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Clear fractions and factorise completely",
+              "explanation": "Since $\\theta \\neq \\frac{\\pi}{2}$ and $0 < \\theta < \\pi$, $\\cot\\theta$ is finite and non-zero. Multiply both sides by $2\\cot\\theta$, move all terms to one side, and factor out $(\\cot^2\\theta - 1)$.",
+              "math": "\\cot^2\\theta - 1 = 3\\cot^2\\theta\\left(\\cot^2\\theta - 1\\right) \\implies \\left(\\cot^2\\theta - 1\\right)\\left(3\\cot^2\\theta - 1\\right) = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find all exact values of $\\cot\\theta$ (or $\\tan\\theta$)",
+              "explanation": "Set each factor equal to zero and take square roots (keeping both positive and negative roots).",
+              "math": "\\cot^2\\theta = 1 \\implies \\cot\\theta = \\pm 1 \\quad (\\tan\\theta = \\pm 1), \\qquad \\cot^2\\theta = \\frac{1}{3} \\implies \\cot\\theta = \\pm\\frac{1}{\\sqrt{3}} \\quad (\\tan\\theta = \\pm\\sqrt{3})",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $\\theta$ in $0 < \\theta < \\pi$, $\\theta \\neq \\frac{\\pi}{2}$",
+              "explanation": "Use exact angles in the first and second quadrants: $\\tan\\theta = 1 \\Rightarrow \\theta = \\frac{\\pi}{4}$; $\\tan\\theta = -1 \\Rightarrow \\theta = \\frac{3\\pi}{4}$; $\\tan\\theta = \\sqrt{3} \\Rightarrow \\theta = \\frac{\\pi}{3}$; $\\tan\\theta = -\\sqrt{3} \\Rightarrow \\theta = \\frac{2\\pi}{3}$.",
+              "math": "\\theta = \\frac{\\pi}{4},\\ \\frac{\\pi}{3},\\ \\frac{2\\pi}{3},\\ \\frac{3\\pi}{4}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "*(Unofficial IB-style marking guide — May 2026 paper has no official mark scheme.)*",
+            "Substitute $\\cot 2\\theta = \\frac{1}{2}\\left(\\cot\\theta - \\frac{1}{\\cot\\theta}\\right)$ **(M1)**",
+            "Multiply by $2\\cot\\theta$ and rearrange to factorise: $(\\cot^2\\theta - 1)(3\\cot^2\\theta - 1) = 0$ **M1A1**",
+            "Correct values $\\cot\\theta = \\pm 1$ and $\\cot\\theta = \\pm\\frac{1}{\\sqrt{3}}$ (or $\\tan\\theta = \\pm 1, \\pm\\sqrt{3}$) **A1**",
+            "Angles from $\\cot^2\\theta = 1$: $\\theta = \\frac{\\pi}{4}, \\frac{3\\pi}{4}$ **A1**",
+            "Angles from $\\cot^2\\theta = \\frac{1}{3}$: $\\theta = \\frac{\\pi}{3}, \\frac{2\\pi}{3}$ **A1**"
+          ],
+          "examinerNotes": "Do not cancel $(\\cot^2\\theta - 1)$ from both sides—doing so loses the two valid solutions $\\theta = \\frac{\\pi}{4}$ and $\\theta = \\frac{3\\pi}{4}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "By differentiating both sides of the identity in part (a), show that\n\n$$4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta.$$",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Rewrite the right-hand side in terms of $\\cot\\theta$ and $\\tan\\theta$",
+              "explanation": "Since $\\frac{1}{\\cot\\theta} = \\tan\\theta$, the identity from part (a) becomes $\\cot 2\\theta \\equiv \\frac{1}{2}(\\cot\\theta - \\tan\\theta)$, which differentiates cleanly using standard derivatives.",
+              "math": "\\cot 2\\theta \\equiv \\frac{1}{2}\\left(\\cot\\theta - \\tan\\theta\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Differentiate the left-hand side using the chain rule",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 5 — Calculus), $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot\\theta) = -\\operatorname{cosec}^2\\theta$. Apply the chain rule to $\\cot 2\\theta$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot 2\\theta) = -2\\operatorname{cosec}^2 2\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate the right-hand side",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 5 — Calculus), $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\cot\\theta) = -\\operatorname{cosec}^2\\theta$ and $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}(\\tan\\theta) = \\sec^2\\theta$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}\\left[\\frac{1}{2}(\\cot\\theta - \\tan\\theta)\\right] = \\frac{1}{2}\\left(-\\operatorname{cosec}^2\\theta - \\sec^2\\theta\\right)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Equate and multiply by $-2$",
+              "explanation": "Equate the two derivatives and multiply both sides by $-2$ to obtain the target identity.",
+              "math": "-2\\operatorname{cosec}^2 2\\theta = -\\frac{1}{2}\\left(\\operatorname{cosec}^2\\theta + \\sec^2\\theta\\right) \\implies 4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "*(Unofficial IB-style marking guide — May 2026 paper has no official mark scheme.)*",
+            "Rewrite $\\frac{1}{\\cot\\theta}$ as $\\tan\\theta$ (or prepare to differentiate $(\\cot\\theta)^{-1}$ by chain/quotient rule) **(M1)**",
+            "Correct derivative of LHS: $-2\\operatorname{cosec}^2 2\\theta$ **A1**",
+            "Correct derivative of $\\cot\\theta$: $-\\operatorname{cosec}^2\\theta$ **A1**",
+            "Correct derivative of $-\\tan\\theta$ (or $-(\\cot\\theta)^{-1}$): $-\\sec^2\\theta$ **A1**",
+            "Equate derivatives and multiply by $-2$ to conclude $4\\operatorname{cosec}^2 2\\theta \\equiv \\operatorname{cosec}^2\\theta + \\sec^2\\theta$ **A1 AG**"
+          ],
+          "examinerNotes": "If you differentiate $-(\\cot\\theta)^{-1}$ directly using the chain rule instead of writing $-\\tan\\theta$, you get $+(\\cot\\theta)^{-2}(-\\operatorname{cosec}^2\\theta) = -\\frac{\\sin^2\\theta}{\\cos^2\\theta} \\cdot \\frac{1}{\\sin^2\\theta} = -\\frac{1}{\\cos^2\\theta} = -\\sec^2\\theta$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Calculate",
+          "context": "Consider the right-angled triangle $\\triangle PQR$, where $R\\hat{P}Q = \\frac{\\pi}{2}$.\n\n$PR = \\operatorname{cosec}\\theta$, $QR = 2\\operatorname{cosec} 2\\theta$, where $0 < \\theta < \\frac{\\pi}{2}$ and all lengths are given in metres.\n\nThis is shown in the following diagram.\n\n$QR$ has length $L$ metres and $\\triangle PQR$ has area $A$ square metres.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-3-10-compound-angle-identities/q4d-triangle-pqr.svg",
+              "alt": "Right-angled triangle PQR with right angle at P, base PR = cosec theta, and hypotenuse QR = 2 cosec 2theta.",
+              "caption": "Right-angled triangle PQR (diagram not to scale)."
+            }
+          ],
+          "prompt": "Calculate the ratio $L : A$ in the form $n : 1$, where $n \\in \\mathbb{Z}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply Pythagoras' theorem to find $PQ$",
+              "explanation": "Since $R\\hat{P}Q = \\frac{\\pi}{2}$, $QR$ is the hypotenuse. Substitute $QR = 2\\operatorname{cosec} 2\\theta$ and $PR = \\operatorname{cosec}\\theta$.",
+              "math": "PQ^2 = QR^2 - PR^2 = \\left(2\\operatorname{cosec} 2\\theta\\right)^2 - \\operatorname{cosec}^2\\theta = 4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Use the identity from part (c) to simplify $PQ$",
+              "explanation": "From part (c), $4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta \\equiv \\sec^2\\theta$. Since $0 < \\theta < \\frac{\\pi}{2}$, $\\sec\\theta > 0$, so take the positive square root.",
+              "math": "PQ^2 = \\sec^2\\theta \\implies PQ = \\sec\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the area $A$ of $\\triangle PQR$",
+              "explanation": "Use $A = \\frac{1}{2} \\times PR \\times PQ$, rewrite in terms of $\\sin\\theta$ and $\\cos\\theta$, and apply the double angle identity $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.",
+              "math": "A = \\frac{1}{2}\\operatorname{cosec}\\theta\\sec\\theta = \\frac{1}{2\\sin\\theta\\cos\\theta} = \\frac{1}{\\sin 2\\theta} = \\operatorname{cosec} 2\\theta",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compute the ratio $L : A$",
+              "explanation": "Compare $L = QR = 2\\operatorname{cosec} 2\\theta$ and $A = \\operatorname{cosec} 2\\theta$. Since $\\operatorname{cosec} 2\\theta > 0$ on $0 < \\theta < \\frac{\\pi}{2}$, divide both parts by $\\operatorname{cosec} 2\\theta$.",
+              "math": "L : A = 2\\operatorname{cosec} 2\\theta : \\operatorname{cosec} 2\\theta = 2 : 1 \\qquad (n = 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*(Unofficial IB-style marking guide — May 2026 paper has no official mark scheme.)*",
+            "Apply Pythagoras' theorem: $PQ^2 = 4\\operatorname{cosec}^2 2\\theta - \\operatorname{cosec}^2\\theta$ **(M1)**",
+            "Substitute identity from (c) to obtain $PQ^2 = \\sec^2\\theta \\implies PQ = \\sec\\theta$ (noting $\\sec\\theta > 0$ for $0 < \\theta < \\frac{\\pi}{2}$) **A1**",
+            "Area $A = \\frac{1}{2}\\operatorname{cosec}\\theta\\sec\\theta = \\frac{1}{2\\sin\\theta\\cos\\theta}$ **(M1)**",
+            "Simplify using $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ to $A = \\operatorname{cosec} 2\\theta$ **A1**",
+            "Ratio $L : A = 2\\operatorname{cosec} 2\\theta : \\operatorname{cosec} 2\\theta = 2 : 1$ **A1**"
+          ],
+          "examinerNotes": "Notice how the problem threads part (c) directly into Pythagoras' theorem and then brings back $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ so that $\\operatorname{cosec} 2\\theta$ cancels completely from the ratio $L : A$, leaving the constant ratio $2 : 1$ independent of $\\theta$."
+        }
+      ]
+    }
+  ]
+}

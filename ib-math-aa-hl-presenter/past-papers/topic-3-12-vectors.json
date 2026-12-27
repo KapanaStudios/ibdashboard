@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 3.12",
+  "topicTitle": "Vectors",
+  "theme": "Topic 3 — Geometry and trigonometry",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 3 Geometry and trigonometry — AHL 3.12",
+  "questions": [
+    {
+      "id": "math-t3-3.12-q1",
+      "label": "Parallelogram, Planes, and Intersecting Line in 3D",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2025, Paper 1, TZ3, Q11",
+      "subtopics": [
+        "3D vectors",
+        "parallelogram",
+        "midpoint",
+        "cross product",
+        "area of parallelogram",
+        "Cartesian equation of a plane",
+        "angle between planes",
+        "line-plane intersection"
+      ],
+      "context": "The points $A(1, -4, 0)$, $B(-3, -6, 2)$, $C(-1, -2, 4)$ and $D$ form a parallelogram, $ABCD$, where $D$ is diagonally opposite $B$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of $D$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use opposite equal vectors of a parallelogram",
+              "explanation": "Since $ABCD$ is a parallelogram with $D$ diagonally opposite $B$, opposite sides are parallel and equal in length, so $\\overrightarrow{AD} = \\overrightarrow{BC}$ (equivalently $\\overrightarrow{CD} = \\overrightarrow{BA}$). Compute $\\overrightarrow{BC} = \\mathbf{c} - \\mathbf{b}$.",
+              "math": "\\overrightarrow{BC} = \\begin{pmatrix} -1 \\\\ -2 \\\\ 4 \\end{pmatrix} - \\begin{pmatrix} -3 \\\\ -6 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the position vector and coordinates of $D$",
+              "explanation": "Add $\\overrightarrow{BC}$ to the position vector $\\overrightarrow{OA}$ to obtain $\\overrightarrow{OD}$, then write the result as coordinates.",
+              "math": "\\overrightarrow{OD} = \\overrightarrow{OA} + \\overrightarrow{BC} = \\begin{pmatrix} 1 \\\\ -4 \\\\ 0 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 0 \\\\ 2 \\end{pmatrix} \\implies D(3, 0, 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{BC} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}$ **OR** $\\overrightarrow{BA} = \\begin{pmatrix} 4 \\\\ 2 \\\\ -2 \\end{pmatrix}$ **(A1)**",
+            "$(3, 0, 2)$ **A1**"
+          ],
+          "examinerNotes": "Sketching the vertex order $A \\to B \\to C \\to D$ around the perimeter prevents the common error of computing $\\overrightarrow{AB} + \\overrightarrow{AC}$ instead of $\\overrightarrow{AD} = \\overrightarrow{BC}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The diagonals of the parallelogram, $[AC]$ and $[BD]$, intersect at point $E$.",
+          "prompt": "Find the coordinates of $E$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Recognize that diagonals bisect each other",
+              "explanation": "The diagonals of a parallelogram bisect each other, so $E$ is the midpoint of $[AC]$ (and also of $[BD]$). From the IB Math AA HL Formula Booklet (Topic 3), the midpoint of $(x_1, y_1, z_1)$ and $(x_2, y_2, z_2)$ is $\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}, \\frac{z_1+z_2}{2}\\right)$.",
+              "math": "E = \\left(\\frac{1 + (-1)}{2},\\; \\frac{-4 + (-2)}{2},\\; \\frac{0 + 4}{2}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify to obtain the coordinates of $E$",
+              "explanation": "Evaluate each coordinate (you can double-check using the midpoint of $B(-3, -6, 2)$ and $D(3, 0, 2)$, which gives the same result).",
+              "math": "E(0, -3, 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing to find midpoint of $[AC]$ or $[BD]$: $\\left(\\frac{-1+1}{2}, \\frac{-2-4}{2}, \\frac{4-0}{2}\\right)$ **OR** $\\left(\\frac{-3+3}{2}, \\frac{-6+0}{2}, \\frac{2+2}{2}\\right)$ (or setting $\\overrightarrow{AE} = \\overrightarrow{EC}$ or $\\overrightarrow{AE} = \\frac{1}{2}\\overrightarrow{AC}$) **(M1)**",
+            "$(0, -3, 2)$ **A1**"
+          ],
+          "examinerNotes": "Using the midpoint of $[AC]$ is safer than $[BD]$ because $A$ and $C$ are given coordinates and do not carry forward any possible error from part (a)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\overrightarrow{AB} \\times \\overrightarrow{AD} = m\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$, where $m \\in \\mathbb{Z}^+$, find the value of $m$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write $\\overrightarrow{AB}$ and $\\overrightarrow{AD}$ in component form",
+              "explanation": "Compute the two adjacent edge vectors from $A(1, -4, 0)$ to $B(-3, -6, 2)$ and $D(3, 0, 2)$.",
+              "math": "\\overrightarrow{AB} = \\begin{pmatrix} -3 - 1 \\\\ -6 - (-4) \\\\ 2 - 0 \\end{pmatrix} = \\begin{pmatrix} -4 \\\\ -2 \\\\ 2 \\end{pmatrix}, \\quad \\overrightarrow{AD} = \\begin{pmatrix} 3 - 1 \\\\ 0 - (-4) \\\\ 2 - 0 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute the vector (cross) product",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\mathbf{v} \\times \\mathbf{w} = \\begin{pmatrix} v_2 w_3 - v_3 w_2 \\\\ v_3 w_1 - v_1 w_3 \\\\ v_1 w_2 - v_2 w_1 \\end{pmatrix}$.",
+              "math": "\\overrightarrow{AB} \\times \\overrightarrow{AD} = \\begin{pmatrix} (-2)(2) - (2)(4) \\\\ (2)(2) - (-4)(2) \\\\ (-4)(4) - (-2)(2) \\end{pmatrix} = \\begin{pmatrix} -4 - 8 \\\\ 4 + 8 \\\\ -16 + 4 \\end{pmatrix} = \\begin{pmatrix} -12 \\\\ 12 \\\\ -12 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Factor out $m$",
+              "explanation": "Compare with $m\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ to read off the positive integer $m$.",
+              "math": "\\begin{pmatrix} -12 \\\\ 12 \\\\ -12 \\end{pmatrix} = 12\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix} \\implies m = 12",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{AB} = \\begin{pmatrix} -4 \\\\ -2 \\\\ 2 \\end{pmatrix}$ **AND** $\\overrightarrow{AD} = \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix}$ **A1** *(Award A1 for finding both vectors, one of which may have been seen in (a).)*",
+            "$\\begin{pmatrix} -4 \\\\ -2 \\\\ 2 \\end{pmatrix} \\times \\begin{pmatrix} 2 \\\\ 4 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} -12 \\\\ 12 \\\\ -12 \\end{pmatrix} \\implies m = 12$ **A1**"
+          ],
+          "examinerNotes": "Watch the sign of the middle ($j$) component of a cross product carefully; it is $v_3 w_1 - v_1 w_3$, not $v_1 w_3 - v_3 w_1$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the area of parallelogram $ABCD$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Relate area to the magnitude of the cross product",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the area of a parallelogram with adjacent sides $\\overrightarrow{AB}$ and $\\overrightarrow{AD}$ is $A = |\\overrightarrow{AB} \\times \\overrightarrow{AD}|$.",
+              "math": "A = \\left|12\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}\\right| = 12\\sqrt{(-1)^2 + 1^2 + (-1)^2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify the exact area",
+              "explanation": "Since this is Paper 1 (no calculator), leave the answer in exact simplified surd form.",
+              "math": "A = 12\\sqrt{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\sqrt{(-12)^2 + 12^2 + (-12)^2}$ **OR** $12\\sqrt{(-1)^2 + 1^2 + (-1)^2}$ **(A1)**",
+            "$= 12\\sqrt{3}$ **A1**"
+          ],
+          "examinerNotes": "Do not include the factor of $\\frac{1}{2}$ here: $\\frac{1}{2}|\\mathbf{a} \\times \\mathbf{b}|$ is for a triangle, whereas $|\\mathbf{a} \\times \\mathbf{b}|$ is for a parallelogram."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The plane, $\\Pi_1$, contains the parallelogram $ABCD$.",
+          "prompt": "Find the Cartesian equation of $\\Pi_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the cross product as a normal vector",
+              "explanation": "Since $\\overrightarrow{AB} \\times \\overrightarrow{AD}$ is perpendicular to both $\\overrightarrow{AB}$ and $\\overrightarrow{AD}$, any non-zero scalar multiple is a normal to $\\Pi_1$. Take the simplest normal $\\mathbf{n}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$.",
+              "math": "\\mathbf{r} \\cdot \\mathbf{n}_1 = \\mathbf{a} \\cdot \\mathbf{n}_1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute a point in the plane",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the Cartesian equation of a plane is $ax + by + cz = d$ where $d = \\mathbf{a} \\cdot \\mathbf{n}_1$. Substitute $A(1, -4, 0)$.",
+              "math": "-x + y - z = -(1) + (-4) - 0 = -5 \\implies -x + y - z = -5 \\quad (\\text{or } x - y + z = 5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting cross product and a point into the equation of a plane **(M1)**",
+            "$-x + y - z = -5$ (or equivalent, e.g. $x - y + z = 5$) **A1**"
+          ],
+          "examinerNotes": "Always check that a second point, such as $C(-1, -2, 4)$, satisfies your plane equation: $-(-1) + (-2) - 4 = -5$. It takes two seconds and catches sign errors immediately."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "A second plane, $\\Pi_2$, has Cartesian equation $5x + y - 7z = 1$.\n\nThe acute angle between $\\Pi_1$ and $\\Pi_2$ is $\\theta$.",
+          "prompt": "Show that $\\cos\\theta = \\frac{1}{5}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify normal vectors and compute magnitudes",
+              "explanation": "The acute angle between two planes equals the acute angle between their normal vectors. Let $\\mathbf{n}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ and $\\mathbf{n}_2 = \\begin{pmatrix} 5 \\\\ 1 \\\\ -7 \\end{pmatrix}$.",
+              "math": "|\\mathbf{n}_1| = \\sqrt{(-1)^2 + 1^2 + (-1)^2} = \\sqrt{3}, \\quad |\\mathbf{n}_2| = \\sqrt{5^2 + 1^2 + (-7)^2} = \\sqrt{25 + 1 + 49} = \\sqrt{75}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the scalar product angle formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\cos\\theta = \\frac{|\\mathbf{n}_1 \\cdot \\mathbf{n}_2|}{|\\mathbf{n}_1|\\,|\\mathbf{n}_2|}$ for the acute angle between two planes.",
+              "math": "\\cos\\theta = \\frac{(-1)(5) + (1)(1) + (-1)(-7)}{\\sqrt{3}\\sqrt{75}} = \\frac{-5 + 1 + 7}{\\sqrt{225}} = \\frac{3}{15}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to the given result",
+              "explanation": "Simplify the fraction to complete the show-that proof.",
+              "math": "\\cos\\theta = \\frac{3}{15} = \\frac{1}{5}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Recognizing angle between $\\mathbf{n}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ and $\\mathbf{n}_2 = \\begin{pmatrix} 5 \\\\ 1 \\\\ -7 \\end{pmatrix}$ is required **(M1)**",
+            "$|\\mathbf{n}_2| = \\sqrt{75}$ **A1**",
+            "$\\cos\\theta = \\frac{-1\\times 5 + 1\\times 1 + (-1)\\times(-7)}{\\sqrt{3}\\times\\sqrt{75}} = \\frac{3}{\\sqrt{3}\\times\\sqrt{75}}$ **A1** *(Note: If the negative of $\\mathbf{n}_1$ is used, the minus sign must be explicitly dropped to obtain the acute angle.)*",
+            "$\\cos\\theta = \\frac{1}{5}$ **AG**"
+          ],
+          "examinerNotes": "Because $\\sqrt{3}\\sqrt{75} = \\sqrt{225} = 15$, you do not need to simplify $\\sqrt{75} = 5\\sqrt{3}$ first—multiplying under the radical is much faster on Paper 1."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The line $L$ passes through $E$ and is perpendicular to $\\Pi_1$.\n\nThe line $L$ intersects the plane $\\Pi_2$ at point $F$.",
+          "prompt": "Find the coordinates of $F$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the vector equation of line $L$",
+              "explanation": "Since $L$ is perpendicular to $\\Pi_1$, its direction vector is the normal $\\mathbf{n}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$. Using $E(0, -3, 2)$ and the Formula Booklet form $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$:",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 0 \\\\ -3 \\\\ 2 \\end{pmatrix} + \\lambda\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} -\\lambda \\\\ -3 + \\lambda \\\\ 2 - \\lambda \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute parametric coordinates into $\\Pi_2$",
+              "explanation": "At the intersection point $F$, the coordinates $x = -\\lambda$, $y = -3 + \\lambda$, $z = 2 - \\lambda$ must satisfy $5x + y - 7z = 1$.",
+              "math": "5(-\\lambda) + (-3 + \\lambda) - 7(2 - \\lambda) = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the parameter $\\lambda$",
+              "explanation": "Expand and collect like terms.",
+              "math": "-5\\lambda - 3 + \\lambda - 14 + 7\\lambda = 1 \\implies 3\\lambda - 17 = 1 \\implies 3\\lambda = 18 \\implies \\lambda = 6",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the coordinates of $F$",
+              "explanation": "Substitute $\\lambda = 6$ back into the equation of line $L$.",
+              "math": "F = (-(6),\\; -3 + 6,\\; 2 - 6) = (-6, 3, -4)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute normal to $\\Pi_1$ and their $E$ into vector equation of line **(M1)**",
+            "$(\\mathbf{r} =) \\begin{pmatrix} 0 \\\\ -3 \\\\ 2 \\end{pmatrix} + \\lambda\\begin{pmatrix} -1 \\\\ 1 \\\\ -1 \\end{pmatrix}$ **A1**",
+            "Substitutes for $\\lambda$ into $\\Pi_2$: $5(-\\lambda) + (-3 + \\lambda) - 7(2 - \\lambda) = 1$ **(M1)**",
+            "$\\lambda = 6$ **A1**",
+            "$(-6, 3, -4)$ **A1**"
+          ],
+          "examinerNotes": "Check your final point in $\\Pi_2$: $5(-6) + 3 - 7(-4) = -30 + 3 + 28 = 1$. Always verify intersection coordinates!"
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.12-q2",
+      "label": "Helicopter Velocity and Angle of Descent",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 5,
+      "source": "May 2025, Paper 2, TZ1, Q7",
+      "subtopics": [
+        "3D vector equation of a line",
+        "velocity and speed",
+        "magnitude of a vector",
+        "angle between line and plane",
+        "angle of descent"
+      ],
+      "context": "At 09:00 a helicopter is located at a point $(10, 3, 0.5)$ relative to a point $O$ on horizontal ground. The $x$-direction is due east, the $y$-direction is due north and the $z$-direction is vertically upwards.\n\nAll distances are measured in kilometres.\n\nThe helicopter is flying at a constant height.\n\nThe helicopter's position relative to the point $O$ is given by\n\n$$\\mathbf{r} = \\begin{pmatrix} 10 \\\\ 3 \\\\ 0.5 \\end{pmatrix} + 4t\\begin{pmatrix} 10 \\\\ -25 \\\\ 0 \\end{pmatrix},$$\n\nwhere $t$ represents the time in hours since 09:00.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the speed of the helicopter.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the velocity vector and recall the speed formula",
+              "explanation": "From $\\mathbf{r} = \\mathbf{r}_0 + t\\mathbf{v}$, the velocity vector is $\\mathbf{v} = 4\\begin{pmatrix} 10 \\\\ -25 \\\\ 0 \\end{pmatrix}$. Speed is the magnitude $|\\mathbf{v}|$ of the velocity vector.",
+              "math": "\\text{speed} = |\\mathbf{v}| = 4\\sqrt{10^2 + (-25)^2 + 0^2} = 4\\sqrt{725}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the speed in $\\text{km h}^{-1}$",
+              "explanation": "Simplify the exact surd and evaluate to 3 significant figures.",
+              "math": "\\text{speed} = 20\\sqrt{29} = 107.703\\ldots \\approx 108\\text{ km h}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that the speed is the magnitude of the velocity: $\\text{speed} = 4\\sqrt{10^2 + (-25)^2}$ **(M1)**",
+            "$= 107.703\\ldots = 108\\;(= 20\\sqrt{29})\\text{ (km/h)}$ **A1**"
+          ],
+          "examinerNotes": "Do not forget the scalar factor $4$ multiplying the direction vector $\\begin{pmatrix} 10 \\\\ -25 \\\\ 0 \\end{pmatrix}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "At 10:00 the helicopter begins to descend.\n\nDuring descent the helicopter's vertical height decreases at a constant rate of $16\\text{ km h}^{-1}$ and its horizontal velocity remains unchanged.\n\nThe angle of descent, $\\beta$, is defined as the angle between the helicopter's direction of travel and the horizontal.",
+          "prompt": "Find $\\beta$, giving your answer in degrees.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form a right-angled velocity triangle",
+              "explanation": "The horizontal speed is $v_h = 20\\sqrt{29}\\text{ km h}^{-1}$ (from part (a)), and the downward vertical speed is $v_z = 16\\text{ km h}^{-1}$. These form the adjacent and opposite sides of a right-angled triangle with angle $\\beta$ to the horizontal. (Alternatively, use the 3D velocity vector $\\mathbf{v}_d = \\begin{pmatrix} 40 \\\\ -100 \\\\ -16 \\end{pmatrix}$ and find its angle with the plane $z = 0$ via $\\sin\\beta = \\frac{|\\mathbf{v}_d \\cdot \\mathbf{n}|}{|\\mathbf{v}_d|\\,|\\mathbf{n}|}$ where $\\mathbf{n} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}$.)",
+              "math": "\\tan\\beta = \\frac{16}{20\\sqrt{29}} = \\frac{4}{5\\sqrt{29}}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve for $\\beta$ in degrees",
+              "explanation": "Take the inverse tangent in degree mode and round to 3 significant figures.",
+              "math": "\\beta = \\arctan\\left(\\frac{4}{5\\sqrt{29}}\\right) = 8.44984\\ldots^\\circ \\approx 8.45^\\circ",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "**Method 1 (Right-angled triangle):** Attempt to use right-angled triangle with horizontal speed from (a) **(M1)**; $\\tan\\beta = \\frac{16}{20\\sqrt{29}}\\left(=\\frac{4}{5\\sqrt{29}}\\right)$ **(A1)**; $\\beta = 8.44984^\\circ = 8.45^\\circ$ **A1** *(Award **M1A1A0** for $0.147$ radians.)*",
+            "**Method 2 (Vector angle):** Attempt to find angle between $\\begin{pmatrix} 10 \\\\ -25 \\\\ -4 \\end{pmatrix}$ and $\\begin{pmatrix} 10 \\\\ -25 \\\\ 0 \\end{pmatrix}$ **(M1)**; $\\cos\\beta = \\frac{725}{\\sqrt{741}\\sqrt{725}} = 0.989144\\ldots$ or $\\sin\\beta = \\frac{4}{\\sqrt{741}} = 0.146943\\ldots$ **(A1)**; $\\beta = 8.45^\\circ$ **A1**",
+            "**Method 3 (Line-plane angle):** Attempt to find angle between $\\begin{pmatrix} 10 \\\\ -25 \\\\ -4 \\end{pmatrix}$ and plane parallel to $z = 0$ **(M1)**; $\\sin\\beta = \\frac{4}{\\sqrt{741}} = 0.146943\\ldots$ **(A1)**; $\\beta = 8.45^\\circ$ **A1**"
+          ],
+          "examinerNotes": "Always check the requested angle unit. Giving the answer in radians ($0.147$) when degrees are asked loses the final accuracy mark."
+        }
+      ]
+    },
+    {
+      "id": "math-t3-3.12-q3",
+      "label": "Cone and Hemisphere Toy in 3D Space",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 19,
+      "source": "May 2026, Paper 2, TZA, Q11",
+      "subtopics": [
+        "line perpendicular to a plane",
+        "line-plane intersection",
+        "distance between points in 3D",
+        "surface area of cone and hemisphere",
+        "angle between vectors",
+        "Cartesian equation of a plane",
+        "cross product"
+      ],
+      "context": "A child's toy is made from a solid right cone and a solid hemisphere of equal radius. The circular faces of each solid are joined to form a single circle $C$. The point $P$ lies on the circumference of $C$, and the point $V$ is the vertex of the cone as shown in the following diagram.\n\nIn this question, all units are given in $\\text{cm}$.\n\nThe toy is positioned so that the circle $C$ lies completely within the plane defined by $x + 2y - z = 5$.\n\nThe point $P$ has coordinates $(-3, 6, 4)$ and the point $V$ has coordinates $(4, 16, -5)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-3-12-vectors/q3-cone-hemisphere-toy.svg",
+          "alt": "A child's toy formed by a solid hemisphere on the left joined to a solid right cone on the right along a common circle C, with point P on the circumference of C, vertex V of the cone, and a right angle between the axis VC and radius CP.",
+          "caption": "Diagram not to scale: composite toy with common circular face C, point P on C, and cone vertex V."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector equation for the line passing through $V$ and the centre of $C$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recognize that the axis is normal to the plane of $C$",
+              "explanation": "Because the cone is a right cone, the line through vertex $V$ and the centre of its base circle $C$ is perpendicular to the plane containing $C$.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the vector equation of the line",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), the vector equation of a line through position vector $\\mathbf{a}$ with direction vector $\\mathbf{b}$ is $\\mathbf{r} = \\mathbf{a} + \\lambda\\mathbf{b}$. Substitute $V(4, 16, -5)$ and $\\mathbf{n}$.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 16 \\\\ -5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing that the line is perpendicular to the plane $x + 2y - z = 5$ **(M1)**",
+            "Direction vector $\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ **(A1)**",
+            "$\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 16 \\\\ -5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ (accept any equivalent form with a vector equation including $\\mathbf{r} =$) **A1**"
+          ],
+          "examinerNotes": "Always write the full equation $\\mathbf{r} = \\ldots$ (not just the right-hand side expression). Any non-zero scalar multiple of $\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ is a valid direction vector."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of the centre of $C$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute parametric coordinates into the plane equation",
+              "explanation": "The centre of $C$ is the intersection of the line from part (a) with the plane $x + 2y - z = 5$. From the line, $x = 4 + \\lambda$, $y = 16 + 2\\lambda$, and $z = -5 - \\lambda$.",
+              "math": "(4 + \\lambda) + 2(16 + 2\\lambda) - (-5 - \\lambda) = 5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\lambda$",
+              "explanation": "Expand and collect terms carefully.",
+              "math": "4 + \\lambda + 32 + 4\\lambda + 5 + \\lambda = 5 \\implies 41 + 6\\lambda = 5 \\implies 6\\lambda = -36 \\implies \\lambda = -6",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $\\lambda = -6$ to get the centre",
+              "explanation": "Evaluate $(4 + \\lambda, 16 + 2\\lambda, -5 - \\lambda)$ at $\\lambda = -6$.",
+              "math": "\\text{Centre} = (4 - 6,\\; 16 - 12,\\; -5 + 6) = (-2, 4, 1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting parametric form of the line into $x + 2y - z = 5$: $(4 + \\lambda) + 2(16 + 2\\lambda) - (-5 - \\lambda) = 5$ **(M1)**",
+            "$\\lambda = -6$ **A1**",
+            "$(-2, 4, 1)$ **A1**"
+          ],
+          "examinerNotes": "Quick check: substitute $(-2, 4, 1)$ back into the plane equation: $-2 + 2(4) - 1 = 5$. *(May 2026 phone scan — no official markscheme available; mark allocation reconstructed from problem totals.)*"
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the radius of $C$ is $\\sqrt{14}\\text{ cm}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the radius vector from the centre of $C$ to $P$",
+              "explanation": "Let $M(-2, 4, 1)$ be the centre of $C$. Since $P(-3, 6, 4)$ lies on the circumference of $C$, the radius is the distance $|\\overrightarrow{MP}|$.",
+              "math": "\\overrightarrow{MP} = \\begin{pmatrix} -3 - (-2) \\\\ 6 - 4 \\\\ 4 - 1 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 2 \\\\ 3 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the magnitude",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2 + (z_1 - z_2)^2}$.",
+              "math": "r = |\\overrightarrow{MP}| = \\sqrt{(-1)^2 + 2^2 + 3^2} = \\sqrt{1 + 4 + 9} = \\sqrt{14}\\text{ cm}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Using the 3D distance formula between $(-2, 4, 1)$ and $(-3, 6, 4)$: $r = \\sqrt{(-3+2)^2 + (6-4)^2 + (4-1)^2}$ **(M1)**",
+            "$r = \\sqrt{1 + 4 + 9} = \\sqrt{14}\\text{ cm}$ **A1 AG**"
+          ],
+          "examinerNotes": "Note that $P$ lies in the plane $x + 2y - z = 5$ since $-3 + 2(6) - 4 = 5$, and $\\overrightarrow{MP} \\cdot \\mathbf{n} = (-1)(1) + (2)(2) + (3)(-1) = 0$, confirming the radius is perpendicular to the axis. *(No official May 2026 markscheme; reconstructed.)*"
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the total surface area of the toy.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the slant height $l$ of the cone",
+              "explanation": "Since $P$ lies on the base circle and $V$ is the vertex, the slant height is the distance $VP$.",
+              "math": "\\overrightarrow{VP} = \\begin{pmatrix} -3 - 4 \\\\ 6 - 16 \\\\ 4 - (-5) \\end{pmatrix} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix} \\implies l = |\\overrightarrow{VP}| = \\sqrt{(-7)^2 + (-10)^2 + 9^2} = \\sqrt{49 + 100 + 81} = \\sqrt{230}\\text{ cm}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compute the curved surface areas of the cone and hemisphere",
+              "explanation": "The circular faces are joined together inside the toy, so they do not contribute to the total surface area. From the IB Math AA HL Formula Booklet (Prior Learning / Topic 3), the curved surface area of a cone is $\\pi r l$, and the curved surface area of a hemisphere is $\\frac{1}{2}(4\\pi r^2) = 2\\pi r^2$.",
+              "math": "A_{\\text{cone}} = \\pi(\\sqrt{14})(\\sqrt{230}) = 2\\pi\\sqrt{805} \\approx 178.270\\text{ cm}^2, \\quad A_{\\text{hemi}} = 2\\pi(\\sqrt{14})^2 = 28\\pi \\approx 87.965\\text{ cm}^2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Sum both curved surface areas",
+              "explanation": "Add the curved surface areas and round to 3 significant figures.",
+              "math": "A_{\\text{total}} = 28\\pi + 2\\pi\\sqrt{805} \\approx 266.234\\ldots \\approx 266\\text{ cm}^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Finding slant height $l = |\\overrightarrow{VP}| = \\sqrt{(-7)^2 + (-10)^2 + 9^2} = \\sqrt{230}$ (or finding height $h = |\\overrightarrow{VM}| = 6\\sqrt{6}$ and using $l = \\sqrt{r^2 + h^2} = \\sqrt{14 + 216} = \\sqrt{230}$) **(M1)A1**",
+            "Setting up total surface area as curved surface area of cone plus curved surface area of hemisphere: $\\pi(\\sqrt{14})(\\sqrt{230}) + 2\\pi(\\sqrt{14})^2$ **(M1)**",
+            "$= 28\\pi + 2\\pi\\sqrt{805} = 266.234\\ldots \\approx 266\\text{ cm}^2$ **A1**"
+          ],
+          "examinerNotes": "Do NOT add the area of the circular base $\\pi r^2$—it is hidden inside the solid toy where the cone and hemisphere meet! *(No official May 2026 markscheme; reconstructed.)*"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The toy is rotated so that the position of the vertex is fixed at $V$ and the image $P'$ of the point $P$ has coordinates $(-9, 11, 1)$.",
+          "prompt": "Find angle $P\\widehat{V}P'$, giving your answer in degrees.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the vectors $\\overrightarrow{VP}$ and $\\overrightarrow{VP'}$",
+              "explanation": "Compute the direction vectors originating from the vertex $V(4, 16, -5)$ to $P(-3, 6, 4)$ and $P'(-9, 11, 1)$.",
+              "math": "\\overrightarrow{VP} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix}, \\quad \\overrightarrow{VP'} = \\begin{pmatrix} -9 - 4 \\\\ 11 - 16 \\\\ 1 - (-5) \\end{pmatrix} = \\begin{pmatrix} -13 \\\\ -5 \\\\ 6 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the scalar product angle formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 3), $\\cos\\theta = \\frac{\\mathbf{v} \\cdot \\mathbf{w}}{|\\mathbf{v}|\\,|\\mathbf{w}|}$. Note that $|\\overrightarrow{VP'}| = \\sqrt{169 + 25 + 36} = \\sqrt{230} = |\\overrightarrow{VP}|$ (consistent with a rotation about $V$).",
+              "math": "\\cos(P\\widehat{V}P') = \\frac{(-7)(-13) + (-10)(-5) + (9)(6)}{\\sqrt{230}\\sqrt{230}} = \\frac{91 + 50 + 54}{230} = \\frac{195}{230} = \\frac{39}{46}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the angle in degrees",
+              "explanation": "Take the inverse cosine in degree mode and round to 3 significant figures.",
+              "math": "P\\widehat{V}P' = \\arccos\\left(\\frac{39}{46}\\right) = 32.02399\\ldots^\\circ \\approx 32.0^\\circ",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{VP} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix}$ and $\\overrightarrow{VP'} = \\begin{pmatrix} -13 \\\\ -5 \\\\ 6 \\end{pmatrix}$ **(A1)**",
+            "$\\cos(P\\widehat{V}P') = \\frac{91 + 50 + 54}{230} = \\frac{195}{230} = \\frac{39}{46}$ **(M1)**",
+            "$P\\widehat{V}P' = 32.024^\\circ \\approx 32.0^\\circ$ **A1**"
+          ],
+          "examinerNotes": "Always check that both vectors originate at the vertex of the angle ($V$). Taking $\\overrightarrow{PV}$ and $\\overrightarrow{VP'}$ would yield the supplementary angle $148^\\circ$. *(No official May 2026 markscheme; reconstructed.)*"
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find an equation of the plane containing the points $P$, $V$ and $P'$, giving your answer in the form $ax + by + cz = d$, where $a, b, c, d \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute a normal vector via the cross product",
+              "explanation": "Since $\\overrightarrow{VP}$ and $\\overrightarrow{VP'}$ both lie in the plane, their cross product is normal to the plane.",
+              "math": "\\overrightarrow{VP} \\times \\overrightarrow{VP'} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix} \\times \\begin{pmatrix} -13 \\\\ -5 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} (-10)(6) - (9)(-5) \\\\ (9)(-13) - (-7)(6) \\\\ (-7)(-5) - (-10)(-13) \\end{pmatrix} = \\begin{pmatrix} -15 \\\\ -75 \\\\ -95 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify the normal vector",
+              "explanation": "Divide out the common factor of $-5$ to obtain the simplest integer normal vector.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} 3 \\\\ 15 \\\\ 19 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute a point on the plane to find $d$",
+              "explanation": "Substitute $V(4, 16, -5)$ into $3x + 15y + 19z = d$ (and verify with $P$ and $P'$).",
+              "math": "d = 3(4) + 15(16) + 19(-5) = 12 + 240 - 95 = 157 \\implies 3x + 15y + 19z = 157",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Computing cross product $\\overrightarrow{VP} \\times \\overrightarrow{VP'}$ **(M1)**",
+            "$\\overrightarrow{VP} \\times \\overrightarrow{VP'} = \\begin{pmatrix} -15 \\\\ -75 \\\\ -95 \\end{pmatrix}$ (or simplified normal $\\begin{pmatrix} 3 \\\\ 15 \\\\ 19 \\end{pmatrix}$) **A1**",
+            "Substituting $P$, $V$, or $P'$ into $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ **(M1)**",
+            "$3x + 15y + 19z = 157$ (accept integer multiples such as $15x + 75y + 95z = 785$ or $-3x - 15y - 19z = -157$) **A1**"
+          ],
+          "examinerNotes": "Double-check all three points in the final equation: $P(-3, 6, 4)$ gives $-9 + 90 + 76 = 157$, $V(4, 16, -5)$ gives $12 + 240 - 95 = 157$, and $P'(-9, 11, 1)$ gives $-27 + 165 + 19 = 157$. *(No official May 2026 markscheme; reconstructed.)*"
+        }
+      ]
+    }
+  ]
+}
