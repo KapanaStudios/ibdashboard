@@ -5,7 +5,7 @@
 - [x] **Remove Meta/Onboarding Notes**: Remove remaining helper/onboarding blurbs from UI pages (such as *"Attach any new Lesson PDF in an Antigravity chat..."* on `index.html` and similar notes in class libraries/empty states).
 - [x] **In-Viewer IB Data Booklet**: Add a quick-access **IB Data Booklet** modal/drawer inside the Past Paper Viewer (`/past-papers/`) containing official formulae, physical/chemical constants, unit conversions, and statistical tables per subject.
 - [x] **Unify Tag, Badge & Typography Styles**: Standardize pill/badge/tag styles, casing, font sizes, borders, and colors across the Past Paper Viewer and Hub (e.g., topic pills, paper badges, difficulty badges, marks badges, and `subtopics` concept tags) so they share one consistent minimalist design system.
-- [ ] **Complete End-User Check & Audit of All Past Papers**: Perform a full end-to-end QA pass across every past paper pack and subject from a student's perspective inside the Past Paper Viewer:
+- [x] **Complete End-User Check & Audit of All Past Papers**: Perform a full end-to-end QA pass across every past paper pack and subject from a student's perspective inside the Past Paper Viewer:
   - **LaTeX & Math/Chemistry Rendering**: Catch broken/unsupported KaTeX macros and escaped-backslash glitches (e.g., Chemistry HL `16spec TZ0 Q2` rendering `underlinehspace1em...` instead of blanks).
   - **Tables & Formatting**: Verify all tables use structured `table` fields (no raw Markdown pipe tables such as Chemistry HL `09w Q1`, HTML `<table>`, or `\begin{tabular}`).
   - **Diagrams & Media**: Check every SVG/PNG for clipping, misalignment, dark/light & Classic/Warm theme legibility, physical/mathematical accuracy, and zero spoiler diagrams in question stems.
