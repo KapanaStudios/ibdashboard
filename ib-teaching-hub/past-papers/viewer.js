@@ -457,6 +457,7 @@
   }
 
   const DAILY_NUDGE_DISMISS_KEY = 'ib-daily-nudge-dismissed';
+  const dismissedDailyBanners = new Set();
 
   function isDailyNudgeDismissedToday() {
     try {
@@ -483,34 +484,66 @@
     if (state.mode === 'daily' || isTodayDailyQ) {
       const done = isTodayDailyCompleted(state.classSlug);
       const dayChecked = Boolean(state.progress && state.progress.todayChecked);
+      const bannerKey = `${state.classSlug}:${state.today}:${done ? 'done' : 'todo'}`;
       pill.style.display = 'inline-flex';
       pill.className = 'mode-pill daily';
       pill.innerHTML = `${I ? I.svg('calendar', 'ib-icon-sm') : ''} Daily · ${M.escapeHtml(state.dailyDate || state.today)}`;
+
+      if (dismissedDailyBanners.has(bannerKey)) {
+        banner.style.display = 'none';
+        banner.innerHTML = '';
+        return;
+      }
 
       banner.style.display = 'flex';
       banner.className = `daily-banner${done ? ' done' : ''}`;
       if (done) {
         banner.innerHTML = `
-          <div>
-            <strong>Today's ${M.escapeHtml(state.classInfo.name)} daily question is complete.</strong>
-            ${dayChecked ? ' All active daily challenges finished.' : ' Finish your remaining class daily on the Hub to complete today.'}
+          <div class="daily-banner-body">
+            <span class="daily-banner-text daily-label-desktop">
+              <strong>Daily complete (${M.escapeHtml(state.classInfo.name)}):</strong>
+              ${dayChecked ? 'All active daily challenges finished.' : 'Finish your remaining class daily on the Hub.'}
+            </span>
+            <span class="daily-banner-text daily-label-phone">
+              <strong>Daily done</strong> · ${dayChecked ? 'All finished' : 'More on Hub'}
+            </span>
           </div>
-          <div style="display:flex;gap:8px;">
-            <a href="/" class="btn btn-primary" style="text-decoration:none;">Hub Calendar →</a>
-            <button type="button" class="btn" id="banner-random-btn">${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random Question</button>
+          <div class="daily-banner-actions">
+            <a href="/" class="btn btn-primary daily-banner-btn${dayChecked ? ' daily-desktop-only' : ''}" style="text-decoration:none;">Hub →</a>
+            <button type="button" class="btn daily-banner-btn${dayChecked ? '' : ' daily-desktop-only'}" id="banner-random-btn">${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random</button>
+            <button type="button" class="daily-nudge-close" id="banner-dismiss-daily-q" title="Dismiss" aria-label="Dismiss daily banner">
+              ${I ? I.svg('x', 'ib-icon-sm') : '✕'}
+            </button>
           </div>
         `;
       } else {
         banner.innerHTML = `
-          <div>
-            <strong>Daily Question (${M.escapeHtml(state.classInfo.name)}):</strong>
-            Mark solved below to check off today on the calendar.
+          <div class="daily-banner-body">
+            <span class="daily-banner-text daily-label-desktop">
+              <strong>Daily Question (${M.escapeHtml(state.classInfo.name)}):</strong>
+              Mark solved below to check off today.
+            </span>
+            <span class="daily-banner-text daily-label-phone">
+              <strong>Daily</strong> · Mark solved to check off
+            </span>
           </div>
-          <a href="/" class="btn" style="text-decoration:none;">Hub</a>
+          <div class="daily-banner-actions">
+            <a href="/" class="btn daily-banner-btn daily-desktop-only" style="text-decoration:none;">Hub</a>
+            <button type="button" class="daily-nudge-close" id="banner-dismiss-daily-q" title="Dismiss" aria-label="Dismiss daily banner">
+              ${I ? I.svg('x', 'ib-icon-sm') : '✕'}
+            </button>
+          </div>
         `;
       }
       const randBtn = document.getElementById('banner-random-btn');
       if (randBtn) randBtn.addEventListener('click', openRandomQuestion);
+      const dismissDailyBtn = document.getElementById('banner-dismiss-daily-q');
+      if (dismissDailyBtn) {
+        dismissDailyBtn.addEventListener('click', () => {
+          dismissedDailyBanners.add(bannerKey);
+          renderDailyBanner();
+        });
+      }
     } else if (state.mode === 'random') {
       pill.style.display = 'inline-flex';
       pill.className = 'mode-pill random';

@@ -670,21 +670,51 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .daily-banner {
-  padding: 10px 20px;
+  padding: 6px 16px;
+  min-height: 36px;
   background: var(--check-bg);
   border-bottom: 1px solid var(--check-border);
-  font-size: 13px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--muted);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 .daily-banner.done {
   background: var(--hl-bg);
   border-bottom-color: var(--hl-border);
 }
 .daily-banner strong { color: var(--text); }
+.daily-banner-body {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+.daily-banner-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.daily-label-phone {
+  display: none;
+}
+.daily-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.daily-banner .daily-banner-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  min-height: 26px;
+  white-space: nowrap;
+}
 
 .daily-banner.daily-nudge {
   padding: 5px 14px;
@@ -2259,9 +2289,22 @@ html[data-ui="phone"] .rail-item {
 
 /* Stage & Question Card */
 html[data-ui="phone"] .daily-banner {
-  padding: 8px 12px;
-  font-size: 12.5px;
-  gap: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  min-height: 32px;
+  gap: 6px;
+}
+html[data-ui="phone"] .daily-label-desktop,
+html[data-ui="phone"] .daily-desktop-only {
+  display: none;
+}
+html[data-ui="phone"] .daily-label-phone {
+  display: inline;
+}
+html[data-ui="phone"] .daily-banner-btn {
+  padding: 3px 8px;
+  font-size: 11.5px;
+  min-height: 24px;
 }
 html[data-ui="phone"] .daily-banner.daily-nudge {
   padding: 4px 10px;
