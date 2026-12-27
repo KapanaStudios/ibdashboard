@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 2.13",
+  "topicTitle": "Rational functions",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — AHL 2.13",
+  "questions": [
+    {
+      "id": "math-t2-2.13-q1",
+      "label": "May 2025 P1 TZ3 Q6",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ3, Question 6 (no calculator)",
+      "subtopics": [
+        "rational functions",
+        "oblique asymptotes",
+        "vertical asymptotes",
+        "modulus graph y = |f(x)|",
+        "reciprocal graph y = 1/f(x)",
+        "graph sketching"
+      ],
+      "context": "Consider the function $f$. The graph of $f$ has a local maximum at $A\\left(-1, -\\frac{5}{2}\\right)$, a local minimum at $B\\left(0, \\frac{15}{2}\\right)$, a vertical asymptote at $x = -\\frac{1}{2}$ and an oblique asymptote $y = 5x + 5$.\n\nThis information and part of the graph of $f$ is shown in the following diagram.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-2-13-rational-functions/q1-given-graph.svg",
+          "alt": "Graph of y = f(x) with local maximum A(-1, -5/2), local minimum B(0, 15/2), vertical asymptote x = -1/2, and oblique asymptote y = 5x + 5.",
+          "caption": "Given graph of $y = f(x)$ with asymptotes $x = -\\frac{1}{2}$ and $y = 5x + 5$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "On the grid below, sketch the graph of $y = |f(x)|$, clearly indicating any asymptotes.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -2.5,
+            "xMax": 2.2,
+            "xStep": 0.5,
+            "yMin": -8,
+            "yMax": 16,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Keep the positive branch unchanged",
+              "explanation": "For $x > -\\frac{1}{2}$, the graph of $y = f(x)$ lies entirely above the $x$-axis ($f(x) > 0$), so $|f(x)| = f(x)$. Copy this branch directly, keeping the local minimum at $B\\left(0, \\frac{15}{2}\\right)$ and approaching the oblique asymptote $y = 5x + 5$ as $x \\to +\\infty$.",
+              "math": "x > -\\frac{1}{2} \\implies y = |f(x)| = f(x), \\quad B\\left(0, \\frac{15}{2}\\right), \\quad y = 5x + 5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Preserve the vertical asymptote",
+              "explanation": "Since $f(x) \\to -\\infty$ as $x \\to -\\frac{1}{2}^-$ and $f(x) \\to +\\infty$ as $x \\to -\\frac{1}{2}^+$, taking the absolute value sends both sides to $+\\infty$. The vertical asymptote remains $x = -\\frac{1}{2}$.",
+              "math": "\\lim_{x \\to -\\frac{1}{2}^\\pm} |f(x)| = +\\infty \\implies \\text{VA: } x = -\\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Reflect the negative branch in the $x$-axis",
+              "explanation": "For $x < -\\frac{1}{2}$, $f(x) < 0$, so $|f(x)| = -f(x)$ reflects the entire left branch in the $x$-axis. The local maximum $A\\left(-1, -\\frac{5}{2}\\right)$ becomes a local minimum at $\\left(-1, \\frac{5}{2}\\right)$.",
+              "math": "A\\left(-1, -\\frac{5}{2}\\right) \\longmapsto \\left(-1, \\frac{5}{2}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reflect the oblique asymptote for the left branch",
+              "explanation": "As $x \\to -\\infty$, $f(x) \\approx 5x + 5 < 0$, so $|f(x)| \\approx -(5x + 5) = -5x - 5$. Draw the dashed asymptote $y = -5x - 5$ (meeting $y = 5x + 5$ at $(-1, 0)$) and sketch the complete graph of $y = |f(x)|$.",
+              "math": "y = -(5x + 5) = -5x - 5",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-13-rational-functions/q1a-sol.svg",
+                  "alt": "Complete sketch of y = |f(x)| showing vertical asymptote x = -1/2, oblique asymptotes y = 5x + 5 and y = -5x - 5, local minimum (-1, 5/2), and local minimum (0, 15/2).",
+                  "caption": "Sketch of $y = |f(x)|$ with all asymptotes and turning points."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Right branch with minimum in approximately correct position AND showing asymptotic behaviour to $y = 5x + 5$ — **A1**",
+            "Asymptotic behaviour on both branches at $x = -\\frac{1}{2}$ — **A1**",
+            "Left branch reflected in $x$-axis with minimum in approximately correct position — **M1**",
+            "Oblique asymptote ($y = -5x - 5$) drawn in approximately correct position (equation is not required) AND left branch with correct asymptotic behaviour — **A1**"
+          ],
+          "examinerNotes": "Do not forget to reflect the oblique asymptote itself! As $x \\to -\\infty$, $5x + 5$ is negative, so the reflected branch approaches $y = -5x - 5$, which intersects $y = 5x + 5$ on the $x$-axis at $(-1, 0)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "On the grid below, sketch the graph of $y = \\frac{15}{f(x)}$, clearly indicating any asymptotes and intercepts with the axes.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -2.5,
+            "xMax": 2.2,
+            "xStep": 0.5,
+            "yMin": -8,
+            "yMax": 8,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Transform intercepts and the vertical asymptote",
+              "explanation": "Since $f(x)$ has no $x$-intercepts, $y = \\frac{15}{f(x)}$ has no vertical asymptotes. At the vertical asymptote $x = -\\frac{1}{2}$ of $f$, $f(x) \\to \\pm\\infty$, so $\\frac{15}{f(x)} \\to 0$: this produces a removable discontinuity (open circle) at $\\left(-\\frac{1}{2}, 0\\right)$.",
+              "math": "\\text{VA } x = -\\frac{1}{2} \\text{ on } f \\implies \\text{open circle at } \\left(-\\frac{1}{2}, 0\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Transform the local extrema",
+              "explanation": "For $y = \\frac{15}{f(x)}$, local maxima become local minima and vice versa (since the reciprocal reverses order on regions of constant sign). Apply $y \\mapsto \\frac{15}{y}$ to both turning points.",
+              "math": "A\\left(-1, -\\frac{5}{2}\\right) \\mapsto \\left(-1, \\frac{15}{-5/2}\\right) = (-1, -6), \\qquad B\\left(0, \\frac{15}{2}\\right) \\mapsto \\left(0, \\frac{15}{15/2}\\right) = (0, 2)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Determine horizontal asymptotes and sketch",
+              "explanation": "As $x \\to \\pm\\infty$, $f(x) \\to \\pm\\infty$, so $y = \\frac{15}{f(x)} \\to 0^+$ as $x \\to +\\infty$ and $y \\to 0^-$ as $x \\to -\\infty$. Thus $y = 0$ is a horizontal asymptote on both sides. Note that $(0, 2)$ is both the $y$-intercept and a local maximum.",
+              "math": "\\lim_{x \\to \\pm\\infty} \\frac{15}{f(x)} = 0 \\implies \\text{HA: } y = 0",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-13-rational-functions/q1b-sol.svg",
+                  "alt": "Complete sketch of y = 15/f(x) with horizontal asymptote y = 0, open circle at (-1/2, 0), local minimum at (-1, -6), and local maximum/y-intercept at (0, 2).",
+                  "caption": "Sketch of $y = \\frac{15}{f(x)}$ showing the open circle at $\\left(-\\frac{1}{2}, 0\\right)$, extrema, and horizontal asymptote $y = 0$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Axes intercepts in approximately correct positions (including $y$-intercept $(0, 2)$ and open circle at $\\left(-\\frac{1}{2}, 0\\right)$) — **A1**",
+            "Local extrema in approximately correct positions: $(-1, -6)$ and $(0, 2)$ — **A1**",
+            "Asymptotic behaviour to $y = 0$ on both sides OR asymptote at $y = 0$ indicated on sketch (equation not required) — **A1**"
+          ],
+          "examinerNotes": "Because $f(x)$ is undefined at $x = -\\frac{1}{2}$, $\\frac{15}{f(x)}$ is also undefined there — show an open circle at $\\left(-\\frac{1}{2}, 0\\right)$ rather than passing solidly through it. Also remember to scale the vertical values by $15$, not just take $\\frac{1}{f(x)}$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.13-q2",
+      "label": "May 2025 P3 TZ2 Q1",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ2, Question 1 (calculator allowed)",
+      "subtopics": [
+        "rational functions",
+        "oblique asymptotes",
+        "odd and even functions",
+        "quotient rule",
+        "partial fractions",
+        "homogeneous differential equations",
+        "graph sketching"
+      ],
+      "context": "The following question explores features of a family of curves. The family is then linked to a homogeneous differential equation.\n\nConsider the curve given by $y = \\frac{x(x^2 - 16)}{x^2 + 16}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10.5,
+            "xMax": 10.5,
+            "xStep": 2,
+            "yMin": -10,
+            "yMax": 10,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Plot using GDC over $-10 \\le x \\le 10$",
+              "explanation": "Since $x^2 + 16 > 0$ for all $x \\in \\mathbb{R}$, the curve is continuous with no vertical asymptotes. It passes through $(0, 0)$, crosses the $x$-axis at $x = \\pm 4$, has a local maximum before $x = 0$ and a local minimum after $x = 0$, and rises/falls roughly along $y = x$ towards the ends of the domain.",
+              "math": "y = \\frac{x(x^2 - 16)}{x^2 + 16}, \\qquad -10 \\le x \\le 10",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-13-rational-functions/q2a-sol.svg",
+                  "alt": "Sketch of y = x(x^2 - 16)/(x^2 + 16) for -10 <= x <= 10 showing intercepts (-4, 0), (0, 0), (4, 0) and extrema (-1.94, 1.20), (1.94, -1.20).",
+                  "caption": "Graph of $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ for $-10 \\le x \\le 10$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "General shape of curve passing through $(0, 0)$ — **A1**"
+          ],
+          "examinerNotes": "Ensure the sketch clearly shows rotational symmetry about the origin and extends smoothly to $x = \\pm 10$ (where $y \\approx \\pm 7.24$)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator equal to zero",
+              "explanation": "The curve crosses the $x$-axis when $y = 0$. Since the denominator $x^2 + 16$ is never zero, we solve $x(x^2 - 16) = 0$.",
+              "math": "x(x - 4)(x + 4) = 0 \\implies (-4, 0),\\; (0, 0),\\; (4, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(-4, 0),\\; (0, 0),\\; (4, 0)$ — **A1** (Note: Award **A0** if additional points are given.)"
+          ],
+          "examinerNotes": "Give the answers as *coordinate pairs*, not just $x$-values, since the question asks for the coordinates of the points."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the local maximum point and the coordinates of the local minimum point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read the local maximum from the GDC",
+              "explanation": "Using the maximum feature on the GDC on the interval $(-4, 0)$ gives the local maximum point.",
+              "math": "\\text{Max: } (-1.94347\\ldots,\\; 1.20113\\ldots) \\approx (-1.94,\\; 1.20)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Read the local minimum from the GDC",
+              "explanation": "By symmetry (or the minimum feature on $(0, 4)$), the local minimum point is the negation of both coordinates.",
+              "math": "\\text{Min: } (1.94347\\ldots,\\; -1.20113\\ldots) \\approx (1.94,\\; -1.20)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Max $(-1.94, 1.20)$ (from $(-1.94347\\ldots, 1.20113\\ldots)$) — **A1**",
+            "Min $(1.94, -1.20)$ (from $(1.94347\\ldots, -1.20113\\ldots)$) — **A1**"
+          ],
+          "examinerNotes": "Round non-exact numerical answers to 3 significant figures: $(-1.94, 1.20)$ and $(1.94, -1.20)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State whether the function $f(x) = \\frac{x(x^2 - 16)}{x^2 + 16}$ is odd, even or neither. Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $f(-x)$",
+              "explanation": "Recall that a function is odd if $f(-x) = -f(x)$ for all $x$ in its domain, and even if $f(-x) = f(x)$. Substitute $-x$ into $f(x)$.",
+              "math": "f(-x) = \\frac{(-x)\\left((-x)^2 - 16\\right)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that $f$ is odd",
+              "explanation": "Since $f(-x) = -f(x)$ for all $x \\in \\mathbb{R}$, the function $f$ is odd. (Equivalently, its graph has rotational symmetry of order $2$ about $(0, 0)$.)",
+              "math": "f \\text{ is odd}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Odd — **A1**",
+            "Since $f(-x) = \\frac{(-x)((-x)^2 - 16)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)$ (OR rotational symmetry order $2$ / $180^\\circ$ about $(0, 0)$, OR reflection symmetry over the $x$-axis followed by reflection over the $y$-axis) — **R1** (Note: Do not award **A1R0**.)"
+          ],
+          "examinerNotes": "Stating 'odd' without a valid algebraic or geometric justification scores 0/2."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "context": "Now consider the general curve given by $y = \\frac{x(x^2 - A)}{x^2 + A}$, where $A$ is a positive constant and $x \\in \\mathbb{R}$.",
+          "prompt": "Given $f(x) = \\frac{x(x^2 - A)}{x^2 + A}$, prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the quotient rule",
+              "explanation": "Rewrite the numerator as $u(x) = x^3 - Ax$ with $u'(x) = 3x^2 - A$, and let $v(x) = x^2 + A$ with $v'(x) = 2x$. Apply the quotient rule (Formula Booklet SL 5.6): $\\left(\\frac{u}{v}\\right)' = \\frac{vu' - uv'}{v^2}$.",
+              "math": "f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Substitute $x = \\sqrt{A}$",
+              "explanation": "Since $x^2 = A$ when $x = \\sqrt{A}$, evaluate the numerator and denominator carefully. Note that $x^3 - Ax = x(x^2 - A) = 0$ at $x = \\sqrt{A}$.",
+              "math": "f'(\\sqrt{A}) = \\frac{(A + A)(3A - A) - 2\\sqrt{A}\\,(A\\sqrt{A} - A\\sqrt{A})}{(A + A)^2} = \\frac{(2A)(2A) - 0}{(2A)^2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify and conclude",
+              "explanation": "Since $A > 0$, $(2A)^2 \\neq 0$, so the fraction cancels cleanly to $1$, which does not depend on $A$.",
+              "math": "f'(\\sqrt{A}) = \\frac{4A^2}{4A^2} = 1 \\quad (\\text{independent of } A)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use quotient rule or product rule — **(M1)**",
+            "$f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}$ (or equivalent, e.g. product rule $\\frac{2x^2 + (x^2 - A)}{x^2 + A} - \\frac{2x^2(x^2 - A)}{(x^2 + A)^2}$) — **A1** (numerator) **A1** (denominator)",
+            "$f'(\\sqrt{A}) = \\frac{(2A)(2A) - 0}{(2A)^2} = 1$ — **A1**",
+            "Hence independent of $A$ — **AG**"
+          ],
+          "examinerNotes": "Do not substitute a specific value like $A = 16$: that only earns the initial (M1). Keeping $A$ general is required for the proof."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Start from the left-hand side and write $x$ with denominator $x^2 + A$, then combine the numerators.",
+              "math": "x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A} \\equiv \\frac{x^3 + Ax - 2Ax}{x^2 + A}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factor the numerator",
+              "explanation": "Combine like terms ($Ax - 2Ax = -Ax$) and factor out $x$ to match the right-hand side identically.",
+              "math": "\\equiv \\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "**Method 1**: $x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A}$ — **M1**; $\\equiv \\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}$ — **A1 AG**",
+            "**Method 2**: Polynomial long division of $\\frac{x^3 - Ax}{x^2 + A}$ — **M1**; quotient $x$ and remainder $-2Ax$ — **A1 AG**",
+            "Note: Award no marks for numerical approaches."
+          ],
+          "examinerNotes": "Working from the simpler LHS to the RHS with a common denominator is fast, error-free, and avoids long division slips."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, determine the equation of the oblique asymptote to the curve.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the limit of the remainder term as $x \to \\pm\\infty$",
+              "explanation": "Using the identity from (d)(i), the degree of the numerator ($1$) in $\\frac{2Ax}{x^2 + A}$ is less than the degree of the denominator ($2$), so that fraction tends to $0$ as $x \\to \\pm\\infty$. Therefore, the oblique asymptote is $y = x$.",
+              "math": "\\lim_{x \\to \\pm\\infty} \\frac{2Ax}{x^2 + A} = 0 \\implies y = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Oblique asymptote is $y = x$ (since $\\frac{2Ax}{x^2 + A} \\to 0$ as $x \\to \\pm\\infty$) — **A1** (Note: Award **A0** if not given as an equation.)"
+          ],
+          "examinerNotes": "Always write an asymptote as an *equation*: $y = x$, not just $x$."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the coordinates of a point on the curve where the oblique asymptote is parallel to the tangent to the curve at that point.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Connect parts (c) and (d)(ii)",
+              "explanation": "The oblique asymptote $y = x$ has gradient $1$. From part (c), $f'(\\sqrt{A}) = 1$, and at $x = \\sqrt{A}$ we have $f(\\sqrt{A}) = \\frac{\\sqrt{A}(A - A)}{A + A} = 0$. (By odd symmetry, $(-\\sqrt{A}, 0)$ is also valid.)",
+              "math": "f'(\\sqrt{A}) = 1 \\text{ and } f(\\sqrt{A}) = 0 \\implies (\\sqrt{A},\\; 0) \\text{ (or } (-\\sqrt{A},\\; 0)\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(\\sqrt{A}, 0)$ OR $(-\\sqrt{A}, 0)$ — **A1**"
+          ],
+          "examinerNotes": "Only one point is requested; either $(\\sqrt{A}, 0)$ or $(-\\sqrt{A}, 0)$ earns full credit."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "Now consider the differential equation $x^2 \\frac{\\mathrm{d}y}{\\mathrm{d}x} = x(x + y) - y^2$, where $x \\neq 0$, $y \\neq \\pm x$.\n\nUsing the substitution $y = vx$, the differential equation can be written as $x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$.",
+          "prompt": "Using partial fractions, show that $\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the partial fractions decomposition",
+              "explanation": "Factor the denominator as a difference of squares: $1 - v^2 = (1 + v)(1 - v)$. Write the integrand as a sum of two simple fractions.",
+              "math": "\\frac{1}{1 - v^2} \\equiv \\frac{B}{1 + v} + \\frac{C}{1 - v} \\implies 1 \\equiv B(1 - v) + C(1 + v)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $B$ and $C$",
+              "explanation": "Substitute $v = -1$ to find $B$, and $v = 1$ to find $C$.",
+              "math": "v = -1 \\implies 1 = 2B \\implies B = \\frac{1}{2}; \\qquad v = 1 \\implies 1 = 2C \\implies C = \\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate each partial fraction",
+              "explanation": "Integrate term by term using $\\int \\frac{1}{a + bv}\\,\\mathrm{d}v = \\frac{1}{b}\\ln|a + bv| + c$. Keep the absolute value signs and mind the minus sign from the derivative of $1 - v$.",
+              "math": "\\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\int \\left(\\frac{\\frac{1}{2}}{1 + v} + \\frac{\\frac{1}{2}}{1 - v}\\right)\\mathrm{d}v = \\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Combine using logarithm laws",
+              "explanation": "Factor out $\\frac{1}{2}$ and apply $\\ln p + \\ln q - \\ln r = \\ln\\left|\\frac{pq}{r}\\right|$ (with $A > 0$, so $|A| = A$).",
+              "math": "= \\frac{1}{2}\\left(\\ln A + \\ln|1 + v| - \\ln|1 - v|\\right) = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to write $\\frac{1}{1 - v^2}$ in the form $\\frac{B}{1 + v} + \\frac{C}{1 - v}$ — **(M1)**",
+            "$B = \\frac{1}{2}$ and $C = \\frac{1}{2}$ — **A1**",
+            "Attempt to integrate their partial fractions — **(M1)**",
+            "$\\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A$ (moduli required for first mark) — **A1A1** (OR $\\frac{1}{2}\\ln|1+v| - \\frac{1}{2}\\ln|1-v| (+ c) = \\frac{1}{2}\\ln\\left|\\frac{\\mathrm{e}^{2c}(1+v)}{1-v}\\right|$ where $\\mathrm{e}^{2c} = A$ — **A1A1**)",
+            "$= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ — **AG**"
+          ],
+          "examinerNotes": "Moduli are mandatory here because the domain does not restrict $v$ to $(-1, 1)$. Using $+\\frac{1}{2}\\ln A$ (with $A > 0$) instead of $+c$ simplifies combining the logs cleanly."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that a solution to the original differential equation may be expressed in the form $x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate variables and integrate",
+              "explanation": "From $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$, separate variables and substitute the result from part (e) on the right-hand side.",
+              "math": "\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2} \\implies \\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the power rule of logarithms and exponentiate",
+              "explanation": "Multiply both sides by $2$ and bring the factor $2$ inside the logarithm as a power: $2\\ln|x| = \\ln|x|^2 = \\ln(x^2)$.",
+              "math": "\\ln(x^2) = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right| \\implies x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute back $v = \\frac{y}{x}$ and simplify",
+              "explanation": "Replace $v$ with $\\frac{y}{x}$, then multiply numerator and denominator inside the modulus by $x$ (note $\\left|\\frac{x}{x}\\right| = 1$ for $x \\neq 0$).",
+              "math": "x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| = \\left|\\frac{A(x + y)}{x - y}\\right|",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to separate variables and integrate $\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}$ — **(M1)**",
+            "$\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|$ — **A1**",
+            "Attempt to use power rule of logs — **(M1)**",
+            "$|x| = \\left|\\frac{A(1 + v)}{1 - v}\\right|^{1/2}$ OR $x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|$ — **A1**",
+            "$x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| \\implies x^2 = \\left|\\frac{A(x + y)}{x - y}\\right|$ — **A1 AG**"
+          ],
+          "examinerNotes": "Keep the absolute value bars throughout; omitting or misusing them caps the score at (M1)A1(M1)A1A0."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Now consider only the case where $\\frac{A(x + y)}{x - y} > 0$.",
+          "prompt": "Show that a solution to the original differential equation is $y = \\frac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Drop the absolute value bars",
+              "explanation": "Because $\\frac{A(x + y)}{x - y} > 0$, the absolute value equals the expression itself.",
+              "math": "x^2 = \\frac{A(x + y)}{x - y}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear the denominator and expand",
+              "explanation": "Multiply both sides by $(x - y)$ and expand both sides.",
+              "math": "x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay",
+              "markTag": "M1"
+            },
+            {
+              "label": "Collect $y$-terms and factor",
+              "explanation": "Move all terms containing $y$ to one side and all remaining terms to the other, then factor out $y$ (and $x$ on the left).",
+              "math": "x^3 - Ax = x^2 y + Ay \\implies x(x^2 - A) = y(x^2 + A)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $y$",
+              "explanation": "Since $A > 0$, $x^2 + A > 0$ for all $x \\in \\mathbb{R}$, so we can safely divide both sides by $x^2 + A$.",
+              "math": "y = \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$x^2 = \\frac{A(x + y)}{x - y}$ — **(A1)**",
+            "Attempt to clear denominator: $x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay$ — **M1**",
+            "Attempt to isolate $y$: $x^3 - Ax = x^2 y + Ay$ — **M1**",
+            "$x(x^2 - A) = y(x^2 + A)$ (or $x^3 - Ax = y(x^2 + A)$) — **A1**",
+            "$y = \\frac{x(x^2 - A)}{x^2 + A}$ — **AG** (Note: $y$ must be factored out for the final **A1**.)"
+          ],
+          "examinerNotes": "This closes the full Paper 3 investigation loop, recovering the exact family of rational curves studied in parts (a)–(d)."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.13-q3",
+      "label": "May 2026 P2 TZA Q12",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2026, Paper 2, TZA, Question 12 (calculator allowed; no official mark scheme)",
+      "subtopics": [
+        "rational functions",
+        "removable discontinuities and limits",
+        "vertical asymptotes",
+        "oblique asymptotes",
+        "stationary points",
+        "modulus graph y = f(|x|)",
+        "solving inequalities graphically"
+      ],
+      "context": "The function $f$ is defined as $f(x) = \\frac{x^2 + ax + b}{x + 1}$, where $x \\neq -1$ and $a, b \\in \\mathbb{Z}$.\n\n*Note: May 2026 phone scan — no official mark scheme is published yet; worked solutions and indicative mark allocations below are verified mathematically.*",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "First consider the case where $\\lim_{x \\to -1} f(x)$ is finite.",
+          "prompt": "Show that $b = a - 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the numerator to zero at $x = -1$",
+              "explanation": "Since the denominator $x + 1 \\to 0$ as $x \\to -1$, the limit $\\lim_{x \\to -1} \\frac{x^2 + ax + b}{x + 1}$ can only be finite if the numerator also tends to $0$ as $x \\to -1$ (so $(x + 1)$ is a factor of the numerator).",
+              "math": "(-1)^2 + a(-1) + b = 0 \\implies 1 - a + b = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $b$",
+              "explanation": "Rearrange the equation to express $b$ in terms of $a$.",
+              "math": "b = a - 1",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Recognise that the numerator must vanish at $x = -1$: $(-1)^2 + a(-1) + b = 0$ — **(M1)**",
+            "$1 - a + b = 0 \\implies b = a - 1$ — **A1 AG**",
+            "*(Indicative breakdown; original exam pairs (a)(i) and (a)(ii) for [4] marks total.)*"
+          ],
+          "examinerNotes": "Without $1 - a + b = 0$, the limit would diverge to $\\pm\\infty$ (creating a vertical asymptote instead of a removable discontinuity)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to -1} f(x)$ in terms of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $b = a - 1$ and factor the numerator",
+              "explanation": "Replace $b$ with $a - 1$ and factor out $(x + 1)$ from the quadratic numerator.",
+              "math": "f(x) = \\frac{x^2 + ax + (a - 1)}{x + 1} = \\frac{(x + 1)(x + a - 1)}{x + 1} = x + a - 1 \\quad (x \\neq -1)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the limit as $x \to -1$",
+              "explanation": "After cancelling $(x + 1)$ (valid because the limit considers $x$ near, but not equal to, $-1$), substitute $x = -1$.",
+              "math": "\\lim_{x \\to -1} f(x) = (-1) + a - 1 = a - 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute $b = a - 1$ and factorise numerator as $(x + 1)(x + a - 1)$ (or apply L'Hôpital's rule $\\lim_{x \\to -1} (2x + a)$) — **(M1)**",
+            "$\\lim_{x \\to -1} f(x) = a - 2$ — **A1**"
+          ],
+          "examinerNotes": "You can also check quickly with L'Hôpital's rule: $\\lim_{x \\to -1} \\frac{2x + a}{1} = a - 2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where the graph of $f$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "prompt": "Write down the equation of the vertical asymptote.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "Given that $f$ has a vertical asymptote, it occurs where the denominator vanishes.",
+              "math": "x + 1 = 0 \\implies x = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = -1$ — **A1**"
+          ],
+          "examinerNotes": "Give the full equation $x = -1$, not just the number $-1$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = -3$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite $f(x)$ by polynomial division",
+              "explanation": "Divide $x^2 + ax + b$ by $x + 1$ (either by long division or by writing $x^2 + ax + b = (x + 1)(x + a - 1) + r$).",
+              "math": "f(x) = \\frac{(x + 1)(x + a - 1) + (b - a + 1)}{x + 1} = x + (a - 1) + \\frac{b - a + 1}{x + 1}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Equate to the oblique asymptote $y = x - 4$",
+              "explanation": "As $x \\to \\pm\\infty$, the remainder term $\\frac{b - a + 1}{x + 1} \\to 0$, so the oblique asymptote is $y = x + (a - 1)$. Equating this to $y = x - 4$ yields $a$.",
+              "math": "a - 1 = -4 \\implies a = -3",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt polynomial long division or synthetic division of $x^2 + ax + b$ by $x + 1$ — **(M1)**",
+            "Obtain quotient $x + (a - 1)$ (so oblique asymptote is $y = x + a - 1$) — **A1**",
+            "Equate $a - 1 = -4$ to obtain $a = -3$ — **A1 AG**"
+          ],
+          "examinerNotes": "Check by expanding $(x + 1)(x - 4) = x^2 - 3x - 4$, confirming $a = -3$ and remainder $b + 4$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $b \\ge -3$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write $f(x)$ using $a = -3$",
+              "explanation": "Substitute $a = -3$ into the divided form of $f(x)$ from part (c).",
+              "math": "f(x) = x - 4 + \\frac{b + 4}{x + 1}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Differentiate $f(x)$",
+              "explanation": "Differentiate with respect to $x$ (using either the divided form or the quotient rule).",
+              "math": "f'(x) = 1 - \\frac{b + 4}{(x + 1)^2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Solve $f'(x) = 0$ for real $x \\neq -1$",
+              "explanation": "Set $f'(x) = 0$. Since $(x + 1)^2 > 0$ for all real $x \\neq -1$, there is at least one real solution if and only if $b + 4 > 0$.",
+              "math": "1 - \\frac{b + 4}{(x + 1)^2} = 0 \\implies (x + 1)^2 = b + 4 > 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Use $b \\in \\mathbb{Z}$ to conclude $b \\ge -3$",
+              "explanation": "Note also that $b = -4$ would give $b + 4 = 0$, contradicting the existence of a vertical asymptote (it reduces $f(x)$ to $x - 4$ with a hole). Thus $b > -4$, and since $b$ is an integer, $b \\ge -3$.",
+              "math": "b > -4 \\text{ and } b \\in \\mathbb{Z} \\implies b \\ge -3",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Write $f(x) = x - 4 + \\frac{b + 4}{x + 1}$ (or use $f(x) = \\frac{x^2 - 3x + b}{x + 1}$) — **(A1)**",
+            "Attempt to differentiate $f(x)$ — **(M1)**",
+            "Obtain $f'(x) = 1 - \\frac{b + 4}{(x + 1)^2}$ (or equivalent quotient rule form $\\frac{x^2 + 2x - 3 - b}{(x + 1)^2}$) — **A1**",
+            "Set $f'(x) = 0$ and require a real solution with $x \\neq -1$: $(x + 1)^2 = b + 4 > 0$ (or discriminant $\\Delta = 4 + 4(3 + b) = 16 + 4b > 0$) — **(M1)A1**",
+            "Deduce $b > -4$, and because $b \\in \\mathbb{Z}$, conclude $b \\ge -3$ — **A1 AG**"
+          ],
+          "examinerNotes": "Catch the subtle strict inequality! If you used $\\Delta \\ge 0$, you would get $b \\ge -4$. You must rule out $b = -4$ because then $f(x) = x - 4$ has NO vertical asymptote (and no stationary point)."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Sketch",
+          "context": "In the case where $a = -3$ and $b = 1$, we have $f(x) = \\frac{x^2 - 3x + 1}{x + 1} = x - 4 + \\frac{5}{x + 1}$.",
+          "prompt": "Sketch the graph of $y = f(|x|)$, showing any asymptotes with their equations, the value of the intercept with the $y$-axis, and the coordinates of any local maximum or minimum points.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -6.5,
+            "xMax": 6.5,
+            "xStep": 2,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Determine domain, asymptotes, and symmetry",
+              "explanation": "Since $|x| + 1 \\ge 1 > 0$ for all $x \\in \\mathbb{R}$, $y = f(|x|)$ is defined everywhere and has **no vertical asymptote**. It is an even function, symmetric about the $y$-axis. For $x \\ge 0$, $f(|x|) = f(x) = x - 4 + \\frac{5}{x + 1}$ approaches $y = x - 4$ as $x \\to +\\infty$; by even symmetry, it approaches $y = -x - 4$ as $x \\to -\\infty$.",
+              "math": "\\text{Oblique asymptotes: } y = x - 4 \\;(x \\to +\\infty), \\quad y = -x - 4 \\;(x \\to -\\infty)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the $y$-intercept (sharp local maximum)",
+              "explanation": "Substitute $x = 0$: $f(0) = \\frac{1}{1} = 1$. Since $f'(0^+) = 1 - 5 = -4 < 0$ and by even symmetry the slope from the left is $+4 > 0$, the point $(0, 1)$ is a corner (cusp-like) local maximum.",
+              "math": "y\\text{-intercept / local max: } (0, 1)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the local minima for $x > 0$ and $x < 0$",
+              "explanation": "For $x > 0$, solve $f'(x) = 1 - \\frac{5}{(x + 1)^2} = 0$, giving $x = -1 + \\sqrt{5} \\approx 1.24$. Evaluate $f(-1 + \\sqrt{5}) = (-1 + \\sqrt{5}) - 4 + \\frac{5}{\\sqrt{5}} = -5 + 2\\sqrt{5} \\approx -0.528$. Reflect across the $y$-axis to get the symmetric local minimum.",
+              "math": "\\left(-1 + \\sqrt{5},\\; -5 + 2\\sqrt{5}\\right) \\approx (1.24, -0.528), \\qquad \\left(1 - \\sqrt{5},\\; -5 + 2\\sqrt{5}\\right) \\approx (-1.24, -0.528)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch the complete even curve",
+              "explanation": "Draw the branch of $f(x)$ for $x \\ge 0$, reflect it in the $y$-axis for $x < 0$, and label the two oblique asymptotes, the $y$-intercept $(0, 1)$, and both local minima.",
+              "math": "y = \\frac{x^2 - 3|x| + 1}{|x| + 1}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-13-rational-functions/q3e-sol.svg",
+                  "alt": "Complete sketch of y = f(|x|) showing even symmetry, y-intercept/cusp local max at (0, 1), local minima at (-1.24, -0.528) and (1.24, -0.528), and oblique asymptotes y = x - 4 and y = -x - 4.",
+                  "caption": "Sketch of $y = f(|x|)$ with asymptotes $y = x - 4$ and $y = -x - 4$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Even shape formed by keeping $x \\ge 0$ of $y = f(x)$ and reflecting in the $y$-axis (no vertical asymptote) — **A1**",
+            "Both oblique asymptotes shown and labelled: $y = x - 4$ and $y = -x - 4$ — **A1**",
+            "$y$-intercept $(0, 1)$ shown and labelled (sharp corner / local max) — **A1**",
+            "Both local minima shown and labelled: $(1.24, -0.528)$ and $(-1.24, -0.528)$ (exact: $\\pm(-1+\\sqrt{5}),\\, -5+2\\sqrt{5}$) — **A1**",
+            "*(Indicative breakdown; original exam pairs (e)(i) and (e)(ii) for [7] marks total.)*"
+          ],
+          "examinerNotes": "Remember the transformation rule: $y = f(|x|)$ discards the left half ($x < 0$) of $y = f(x)$ and reflects the right half ($x \\ge 0$) across the $y$-axis. That is why the vertical asymptote at $x = -1$ completely disappears!"
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Solve",
+          "prompt": "Solve $f(|x|) < f(x)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rule out $x \\ge 0$",
+              "explanation": "For all $x \\ge 0$, $|x| = x$, so $f(|x|) = f(x)$. The strict inequality $f(|x|) < f(x)$ has no solutions for $x \\ge 0$.",
+              "math": "x \\ge 0 \\implies f(|x|) = f(x) \\quad (\\text{no solution})",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set up the inequality for $x < 0$ ($x \\neq -1$)",
+              "explanation": "For $x < 0$, $|x| = -x$, so compare $f(-x)$ and $f(x)$ using the divided form $f(x) = x - 4 + \\frac{5}{x + 1}$.",
+              "math": "-x - 4 + \\frac{5}{1 - x} < x - 4 + \\frac{5}{1 + x} \\implies \\frac{5}{1 - x} - \\frac{5}{1 + x} < 2x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine and solve (reversing sign because $x < 0$)",
+              "explanation": "Combine the fractions on the left to get $\\frac{10x}{1 - x^2} < 2x$. Divide both sides by $2x$ (which is negative for $x < 0$, so **reverse the inequality sign**). Checking the sign of $1 - x^2$: if $-1 < x < 0$, $1 - x^2 > 0$ so $5 > 1 - x^2$ (always true!); if $x < -1$, $1 - x^2 < 0$ so $5 < 1 - x^2$ (impossible).",
+              "math": "\\frac{10x}{1 - x^2} < 2x \\xrightarrow{\\div\\, 2x < 0} \\frac{5}{1 - x^2} > 1 \\implies -1 < x < 0",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-13-rational-functions/q3eii-sol.svg",
+                  "alt": "Comparison of y = f(|x|) (solid blue) and y = f(x) (dashed) showing the shaded region -1 < x < 0 where f(|x|) < f(x).",
+                  "caption": "Graphical verification: $y = f(|x|)$ lies strictly below $y = f(x)$ only for $-1 < x < 0$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Compare graphs of $y = f(|x|)$ and $y = f(x)$ (or set up algebraic inequality for $x < 0$) — **(M1)**",
+            "Identify the boundary points $x = -1$ (vertical asymptote of $f$) and $x = 0$ (where $f(|0|) = f(0)$) — **(A1)**",
+            "$-1 < x < 0$ (strict inequalities on both sides) — **A1**"
+          ],
+          "examinerNotes": "This is very quick on a GDC! For $x < -1$, $f(x)$ lies far below $-9$ while $f(|x|) > -0.53$; for $-1 < x < 0$, $f(x)$ shoots up from $1$ to $+\\infty$ while $f(|x|)$ drops from $1$ to $-0.5$, so $f(|x|) < f(x)$ holds on $(-1, 0)$."
+        }
+      ]
+    }
+  ]
+}

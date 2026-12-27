@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 2.15",
+  "topicTitle": "Solving inequalities",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — AHL 2.15",
+  "questions": [
+    {
+      "id": "math-t2-2.15-q1",
+      "label": "Quadratic & Logarithmic Composite Inequalities",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 18,
+      "source": "May 2025, Paper 1, TZ1, Q10",
+      "subtopics": [
+        "completing the square",
+        "quadratic graphs",
+        "quadratic inequalities",
+        "composite functions",
+        "logarithmic inequalities",
+        "domain of composite function"
+      ],
+      "context": "The function $f$ is defined by $f(x) = 5(x + 1)(x + 3)$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write",
+          "prompt": "Write $f(x)$ in the form $a(x - h)^2 + k$, where $a, h, k \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify the leading coefficient $a$",
+              "explanation": "Expanding $5(x + 1)(x + 3)$ keeps the leading term $5x^2$, so the coefficient of $(x - h)^2$ is $a = 5$.",
+              "math": "a = 5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the axis of symmetry $h$ from the roots",
+              "explanation": "The roots of $f(x) = 5(x + 1)(x + 3) = 0$ are $x = -1$ and $x = -3$. By symmetry of a parabola, the vertex $x$-coordinate $h$ is the midpoint of the two roots. (Alternatively, expand to $5x^2 + 20x + 15$ and apply the Formula Booklet axis of symmetry $h = -\\frac{b}{2a} = -\\frac{20}{10} = -2$, or complete the square.)",
+              "math": "h = \\frac{(-1) + (-3)}{2} = -2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find $k = f(h)$ and write the vertex form",
+              "explanation": "Substitute $x = -2$ into $f(x)$ to find the $y$-coordinate of the vertex $k$.",
+              "math": "k = f(-2) = 5(-2 + 1)(-2 + 3) = 5(-1)(1) = -5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "State $f(x)$ in the required form",
+              "explanation": "Combine $a = 5$, $h = -2$, and $k = -5$ into $a(x - h)^2 + k$.",
+              "math": "f(x) = 5(x + 2)^2 - 5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Method 1 (Symmetry):* $a = 5$ **(A1)**; attempt to use roots and symmetry $h = \\frac{(-1)+(-3)}{2}$ (or half the distance between roots) **(M1)**; $h = -2$ (accept $x = -2$) **(A1)**; $f(x) = 5(x - (-2))^2 - 5 = 5(x + 2)^2 - 5$ **A1**.",
+            "*Method 2 (Completing the square):* $a = 5$ **(A1)**; expand to $x^2 + 4x + 3$ or $5x^2 + 20x + 15$; attempt to complete the square **(M1)**; $5[(x + 2)^2 - 2^2 + 3]$ or $(x + 2)^2 - 2^2 + 3$ **(A1)**; $f(x) = 5(x + 2)^2 - 5$ **A1**.",
+            "*Method 3 (Differentiation or $h = -\\frac{b}{2a}$):* Expand to $5x^2 + 20x + 15$; set $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 10x + 20 = 0$ or compute $h = -\\frac{20}{10}$ **(M1)**; $h = -2$ **(A1)**; $f(x) = 5(x + 2)^2 - 5$ **A1**."
+          ],
+          "examinerNotes": "Using the midpoint of the roots $(-1 + (-3))/2 = -2$ is the fastest and least error-prone method on a non-calculator paper. Note that $h = -2$, not $+2$, when matching $a(x - h)^2 + k$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$, showing the values of any intercepts with the axes and the coordinates of the vertex.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 2,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 20,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Determine the shape and axis intercepts",
+              "explanation": "Since $a = 5 > 0$, the parabola is concave up and symmetric about $x = -2$. From factored form $f(x) = 5(x + 1)(x + 3)$, the $x$-intercepts are $x = -3$ and $x = -1$. Setting $x = 0$ gives the $y$-intercept.",
+              "math": "f(0) = 5(0 + 1)(0 + 3) = 15",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Plot the vertex",
+              "explanation": "From part (a), $f(x) = 5(x + 2)^2 - 5$, so the minimum point (vertex) is at $(-2, -5)$.",
+              "math": "\\text{Vertex: } (-2, -5)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch the smooth symmetric parabola",
+              "explanation": "Draw a smooth concave-up curve symmetric about $x = -2$ passing through $(-3, 0)$, $(-2, -5)$, $(-1, 0)$, and $(0, 15)$, clearly labelling all intercepts and the vertex coordinates.",
+              "markTag": "M1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-15-solving-inequalities/q1-partb-parabola.svg",
+                  "alt": "Answer-key sketch of y = 5(x + 2)^2 - 5 showing x-intercepts at -3 and -1, y-intercept at 15, and vertex at (-2, -5)",
+                  "caption": "Graph of $y = f(x) = 5(x + 2)^2 - 5$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Roughly symmetric concave-up parabola **M1**",
+            "$x$-intercepts at $-3$ and $-1$ **A1**",
+            "$y$-intercept at $15$ **A1**",
+            "Vertex at $(-2, -5)$ **A1**"
+          ],
+          "examinerNotes": "Always check the vertical intercept explicitly at $x = 0$: many students forget to multiply by the leading factor $5$ and mistakenly write $3$ instead of $15$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the inequality $f(x) \\le 40$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute the vertex form of $f(x)$ into the inequality",
+              "explanation": "Using $f(x) = 5(x + 2)^2 - 5$ from part (a) makes isolating $x$ immediate. Add $5$ to both sides and divide by $5$.",
+              "math": "5(x + 2)^2 - 5 \\le 40 \\implies 5(x + 2)^2 \\le 45 \\implies (x + 2)^2 \\le 9",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the critical values",
+              "explanation": "Solve the boundary equation $(x + 2)^2 = 9$ by taking both square roots. (Equivalently, rearrange to $x^2 + 4x - 5 \\le 0$ and factor as $(x + 5)(x - 1) \\le 0$.)",
+              "math": "x + 2 = \\pm 3 \\implies x = -5 \\text{ or } x = 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Select the interval where the parabola lies at or below $y = 40$",
+              "explanation": "Since $f(x)$ is concave up ($a = 5 > 0$), $(x + 2)^2 \\le 9$ holds between and including the two critical values.",
+              "math": "-5 \\le x \\le 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$5(x + 2)^2 - 5 \\le 40$ (or $5(x + 1)(x + 3) \\le 40$ or $(x + 1)(x + 3) \\le 8$) leading to $(x + 2)^2 \\le 9$ (or $5x^2 + 20x - 25 \\le 0$ or $x^2 + 4x - 5 \\le 0$) **(A1)**",
+            "Valid attempt to find critical values, e.g. $x + 2 = \\pm 3$ or $(x + 5)(x - 1) = 0$ **(M1)**",
+            "Critical values $x = -5, x = 1$ **(A1)**",
+            "$-5 \\le x \\le 1$ (accept $x \\in [-5, 1]$ or equivalent) **A1**"
+          ],
+          "examinerNotes": "Watch the inequality sign: because the original inequality is $\\le$, the endpoints $-5$ and $1$ are included ($[-5, 1]$, not $(-5, 1)$)."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "context": "The function $g$ is defined by $g(x) = \\ln x$, where $x \\in \\mathbb{R},\\; x > 0$.",
+          "prompt": "Write down an expression for $(f \\circ g)(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $g(x) = \\ln x$ into $f$",
+              "explanation": "By definition of composition, $(f \\circ g)(x) = f(g(x)) = f(\\ln x)$. Replace every $x$ in $f(x)$ with $\\ln x$.",
+              "math": "(f \\circ g)(x) = 5(\\ln x + 1)(\\ln x + 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$5(\\ln x + 1)(\\ln x + 3)$ OR $5(\\ln x + 2)^2 - 5$ OR $5(\\ln x)^2 + 20\\ln x + 15$ **A1**"
+          ],
+          "examinerNotes": "Any of the three equivalent forms (factored, vertex, or expanded) earns the mark."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the inequality $(f \\circ g)(x) \\le 40$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Reuse the solution from part (c) with $\\ln x$ in place of $x$",
+              "explanation": "Because $(f \\circ g)(x) = f(\\ln x)$, the inequality $f(\\ln x) \\le 40$ directly mirrors $f(u) \\le 40$ from part (c), where $u = \\ln x$.",
+              "math": "-5 \\le \\ln x \\le 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Exponentiate all three parts to solve for $x$",
+              "explanation": "Since $t \\mapsto \\mathrm{e}^t$ is strictly increasing on $\\mathbb{R}$, applying $\\mathrm{e}^{(\\cdot)}$ preserves the inequality signs. Note that $\\mathrm{e}^{-5} > 0$, so the domain restriction $x > 0$ of $g$ is automatically satisfied.",
+              "math": "\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to replace $x$ with $\\ln x$ in their solution from part (c): $-5 \\le \\ln x \\le 1$ **(M1)**",
+            "$\\mathrm{e}^{-5} \\le x \\le \\mathrm{e}$ (accept $x \\in [\\mathrm{e}^{-5}, \\mathrm{e}]$ or equivalent) **A1**"
+          ],
+          "examinerNotes": "Do not evaluate $\\mathrm{e}^{-5}$ or $\\mathrm{e}$ as decimals on Paper 1—leave the final interval exact."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the domain of $g \\circ f$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the domain requirement of the logarithm",
+              "explanation": "We have $(g \\circ f)(x) = \\ln(f(x))$. Since $\\ln u$ is only defined for $u > 0$, the domain of $g \\circ f$ consists of all $x \\in \\mathbb{R}$ for which $f(x) > 0$.",
+              "math": "5(x + 1)(x + 3) > 0 \\implies (x + 1)(x + 3) > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Read the positive intervals from the parabola in part (b)",
+              "explanation": "The concave-up parabola $y = f(x)$ crosses the $x$-axis at $x = -3$ and $x = -1$, so it lies strictly above the $x$-axis to the left of $-3$ and to the right of $-1$.",
+              "math": "x < -3 \\text{ or } x > -1",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $(g \\circ f)(x) = \\ln(f(x))$ requires $f(x) > 0$, i.e. $(x + 1)(x + 3) > 0$ **(M1)**",
+            "Critical values $-3$ and $-1$ **A1** and correct strict inequalities $x < -3,\\; x > -1$ **A1** (accept $x \\in (-\\infty, -3) \\cup (-1, \\infty)$ or equivalent)"
+          ],
+          "examinerNotes": "Use strict inequalities ($<$ and $>$), not $\\le$ or $\\ge$, because $\\ln(0)$ is undefined. Also avoid writing $-3 > x > -1$, which is impossible—the two rays must be separated by 'or' or union $\\cup$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.15-q2",
+      "label": "Modulus Graph Transformations & Graphical Inequality",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "November 2025, Paper 1, TZ3, Q5",
+      "subtopics": [
+        "graph transformations",
+        "modulus functions",
+        "sketching f(|x|)",
+        "sketching |f(x)|",
+        "graphical inequalities"
+      ],
+      "context": "The graph of $y = f(x)$ for $-5 \\le x \\le 5$ is shown in the following diagram.\n\nThe curve passes through the points $(-4.93, 1)$, $(-4.27, -1)$, and $(0.292, -1)$.",
+      "media": [
+        {
+          "src": "past-papers/assets/topic-2-15-solving-inequalities/q2-given-graph.svg",
+          "alt": "Graph of y = f(x) for -5 <= x <= 5 passing through (-4.93, 1), (-4.27, -1), a local minimum at (-2.5, -3), y-intercept near -1.2, (0.292, -1), and x-intercept near 2.15",
+          "caption": "Graph of $y = f(x)$ for $-5 \\le x \\le 5$"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "On a set of axes, sketch the graph $y = f(|x|)$ showing the approximate intercepts with the axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -3,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Keep the branch for $x \\ge 0$ unchanged",
+              "explanation": "For $x \\ge 0$, $|x| = x$, so $f(|x|) = f(x)$. Keep the portion of the graph to the right of the $y$-axis, which has $y$-intercept near $(0, -1.2)$ and $x$-intercept between $2$ and $2.5$ (around $2.15$), rising to about $(5, 0.75)$.",
+              "math": "f(|x|) = f(x) \\quad \\text{for } x \\ge 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reflect the $x \\ge 0$ branch in the $y$-axis",
+              "explanation": "Since $f(|-x|) = f(|x|)$, the graph is even (symmetric about the $y$-axis). Discard the original $x < 0$ branch and reflect the $x \\ge 0$ branch across the $y$-axis, creating a clear cusp at the $y$-intercept and symmetric $x$-intercepts near $\\pm 2.15$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-15-solving-inequalities/q2-parta1-f-absx.svg",
+                  "alt": "Answer-key sketch of y = f(|x|) symmetric about the y-axis with cusp near (0, -1.2) and x-intercepts near -2.15 and 2.15",
+                  "caption": "Graph of $y = f(|x|)$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to reflect the graph for $x \\ge 0$ in the $y$-axis **M1**",
+            "Intercepts with $x$- and $y$-axes and a clear cusp on the $y$-axis in approximately the correct places (roots in $[2, 2.5]$ and $[-2.5, -2]$; $y$-intercept in $[-1.5, -1]$) **A1**"
+          ],
+          "examinerNotes": "Make sure the cusp on the $y$-axis is pointed rather than rounded off, and do not leave any part of the original $x < 0$ curve visible in your final sketch."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Sketch",
+          "prompt": "On a set of axes, sketch the graph $y = |f(x)|$ showing the approximate intercepts with the axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -3,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Keep all portions of $y = f(x)$ where $f(x) \\ge 0$",
+              "explanation": "Whenever $f(x) \\ge 0$, $|f(x)| = f(x)$. Thus the short left tail starting near $(-4.93, 1)$ down to the $x$-intercept near $-4.6$ and the right tail from $x \\approx 2.15$ to $(5, 0.75)$ stay unchanged.",
+              "math": "|f(x)| = f(x) \\quad \\text{when } f(x) \\ge 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reflect the portion where $f(x) < 0$ in the $x$-axis",
+              "explanation": "Flip the negative loop below the $x$-axis upward across the $x$-axis. The local minimum near $(-2.5, -3)$ becomes a local maximum near $(-2.5, 3)$, the $y$-intercept near $(0, -1.2)$ reflects to $(0, 1.2)$, and sharp cusps form at the two $x$-intercepts near $-4.6$ and $2.15$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-15-solving-inequalities/q2-parta2-abs-fx.svg",
+                  "alt": "Answer-key sketch of y = |f(x)| with cusps on the x-axis near -4.6 and 2.15, y-intercept near 1.2, and local maximum near (-2.5, 3)",
+                  "caption": "Graph of $y = |f(x)|$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to reflect the graph for $y \\le 0$ in the $x$-axis **M1**",
+            "$y$-intercept, maximum point, and two cusps on the $x$-axis in approximately the correct places (cusps in $[2, 2.5]$ and $[-5, -4]$; $y$-intercept in $[1, 1.5]$; maximum $x$-coordinate in $[-3, -2.5]$ with $y = 3$) **A1**"
+          ],
+          "examinerNotes": "Always check that the local minimum height reflects accurately: $(-2.5, -3) \\mapsto (-2.5, 3)$, and ensure both $x$-intercepts form sharp V-shaped cusps."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the inequality $|f(x)| \\ge (f(x))^2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite the inequality in terms of $u = |f(x)|$",
+              "explanation": "Since $(f(x))^2 = |f(x)|^2$ for every real number, let $u = |f(x)| \\ge 0$ and factor the quadratic inequality.",
+              "math": "u \\ge u^2 \\implies u^2 - u \\le 0 \\implies u(u - 1) \\le 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Translate back to a compound inequality for $f(x)$",
+              "explanation": "Since $u = |f(x)| \\ge 0$, the product $u(u - 1) \\le 0$ holds precisely when $0 \\le u \\le 1$.",
+              "math": "|f(x)| \\le 1 \\iff -1 \\le f(x) \\le 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Read the $x$-intervals where $-1 \\le f(x) \\le 1$ from the given graph",
+              "explanation": "Using the given points $(-4.93, 1)$, $(-4.27, -1)$, and $(0.292, -1)$, together with the domain $-5 \\le x \\le 5$, locate where the curve lies between the horizontal lines $y = -1$ and $y = 1$ (inclusive).",
+              "math": "-4.93 \\le x \\le -4.27 \\quad \\text{or} \\quad 0.292 \\le x \\le 5",
+              "markTag": "(A1)A1A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $|f(x)| \\ge (f(x))^2$ when $|f(x)| \\le 1$ (i.e. $-1 \\le f(x) \\le 1$) **(M1)**",
+            "$x \\ge -4.93$ OR $x \\le 5$, and $x \\le -4.27$ OR $x \\ge 0.292$ seen **(A1)**",
+            "$-4.93 \\le x \\le -4.27$ **A1** and $0.292 \\le x \\le 5$ **A1**"
+          ],
+          "examinerNotes": "Do not forget the domain upper bound $x \\le 5$! Also include the equality points $f(x) = 0$ (which automatically satisfy $-1 \\le f(x) \\le 1$) and avoid dividing by $|f(x)|$ without checking $f(x) = 0$ separately."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.15-q3",
+      "label": "Rational Function Asymptotes, Extrema & f(|x|) < f(x)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2026, Paper 2, TZA, Q12",
+      "subtopics": [
+        "rational functions",
+        "limits and removable discontinuities",
+        "vertical and oblique asymptotes",
+        "polynomial long division",
+        "stationary points",
+        "modulus graph transformations",
+        "rational inequalities"
+      ],
+      "context": "The function $f$ is defined as\n\n$$f(x) = \\frac{x^2 + ax + b}{x + 1}$$\n\nwhere $x \\neq -1$ and $a, b \\in \\mathbb{Z}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "First consider the case where $\\lim_{x \\to -1} f(x)$ is finite.",
+          "prompt": "Show that $b = a - 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Note that the denominator tends to $0$ as $x \\to -1$",
+              "explanation": "As $x \\to -1$, the denominator $x + 1 \\to 0$. For the limit $\\lim_{x \\to -1} \\frac{x^2 + ax + b}{x + 1}$ to be finite, the numerator must also tend to $0$ (otherwise the fraction diverges to $\\pm\\infty$).",
+              "math": "\\lim_{x \\to -1} (x^2 + ax + b) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $x = -1$ and solve for $b$",
+              "explanation": "Set the numerator equal to $0$ at $x = -1$ and rearrange.",
+              "math": "(-1)^2 + a(-1) + b = 0 \\implies 1 - a + b = 0 \\implies b = a - 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Note: No official mark scheme released for May 2026 (worked solution provided).* Recognition that numerator must equal $0$ when $x = -1$ **(M1)**",
+            "$(-1)^2 + a(-1) + b = 0 \\implies 1 - a + b = 0 \\implies b = a - 1$ **A1 AG**"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, explicitly state *why* the numerator must approach $0$ (since the denominator approaches $0$ and the limit is finite)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to -1} f(x)$ in terms of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $b = a - 1$ and factor the numerator",
+              "explanation": "Since $x = -1$ is a root of the numerator, $(x + 1)$ is a factor. Grouping or dividing gives the other linear factor $(x + a - 1)$.",
+              "math": "x^2 + ax + (a - 1) = (x + 1)(x + a - 1)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Cancel the common factor and evaluate the limit",
+              "explanation": "For $x \\neq -1$, cancel $(x + 1)$ and substitute $x = -1$. (Alternatively, apply L'Hôpital's rule: $\\lim_{x \\to -1} \\frac{2x + a}{1} = a - 2$.)",
+              "math": "\\lim_{x \\to -1} \\frac{(x + 1)(x + a - 1)}{x + 1} = \\lim_{x \\to -1} (x + a - 1) = a - 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Note: No official mark scheme released for May 2026 (worked solution provided).* Factor numerator as $(x + 1)(x + a - 1)$ (or apply L'Hôpital's rule $\\frac{2x+a}{1}$) **(M1)**",
+            "Cancel $(x + 1)$ and substitute $x = -1$ to obtain $a - 2$ **A1**"
+          ],
+          "examinerNotes": "Remember that factoring only justifies cancellation because the limit takes $x \\to -1$ with $x \\neq -1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where the graph of $f$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "prompt": "Write down the equation of the vertical asymptote.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "Because the graph has a vertical asymptote (so $b \\neq a - 1$ and the factor $x + 1$ does not cancel), the vertical asymptote occurs where the denominator is zero.",
+              "math": "x = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Note: No official mark scheme released for May 2026 (worked solution provided).* $x = -1$ **A1**"
+          ],
+          "examinerNotes": "Always write the asymptote as an equation ($x = -1$), not just the number $-1$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = -3$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Perform polynomial long division on $f(x)$",
+              "explanation": "Divide $x^2 + ax + b$ by $x + 1$. The first term of the quotient is $x$, leaving $(a - 1)x + b$; the second term is $a - 1$, leaving remainder $b - (a - 1) = b - a + 1$.",
+              "math": "f(x) = x + (a - 1) + \\frac{b - a + 1}{x + 1}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Equate to the given oblique asymptote $y = x - 4$",
+              "explanation": "As $x \\to \\pm\\infty$, $\\frac{b - a + 1}{x + 1} \\to 0$, so the oblique asymptote is $y = x + (a - 1)$. Matching this with $y = x - 4$ determines $a$.",
+              "math": "a - 1 = -4 \\implies a = -3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Note: No official mark scheme released for May 2026 (worked solution provided).* Attempt polynomial long division (or equate $x^2 + ax + b = (x - 4)(x + 1) + R$) **(M1)**",
+            "Correct quotient $x + (a - 1)$ (or $(x - 4)(x + 1) = x^2 - 3x - 4$) **(A1)**",
+            "Set $a - 1 = -4$ (or match $x$-coefficients) to obtain $a = -3$ **A1 AG**"
+          ],
+          "examinerNotes": "Check your division by multiplying back: $(x + a - 1)(x + 1) + (b - a + 1) = x^2 + ax + (a - 1) + b - a + 1 = x^2 + ax + b$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $b \\ge -3$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write $f(x)$ with $a = -3$ in quotient-plus-remainder form",
+              "explanation": "Substitute $a = -3$ into the result from part (c). Because the graph has a vertical asymptote, the remainder must be non-zero, so $b + 4 \\neq 0$ (i.e. $b \\neq -4$).",
+              "math": "f(x) = x - 4 + \\frac{b + 4}{x + 1}, \\qquad b \\neq -4",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Differentiate $f(x)$ with respect to $x$",
+              "explanation": "Differentiating term by term using the power/chain rule gives a very clean expression for $f'(x)$.",
+              "math": "f'(x) = 1 - \\frac{b + 4}{(x + 1)^2}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Set $f'(x) = 0$ and apply the condition for real solutions",
+              "explanation": "For at least one point of zero gradient, there must exist a real $x \\neq -1$ such that $(x + 1)^2 = b + 4$. Since the square of any non-zero real number is strictly positive, $b + 4$ must be strictly greater than $0$.",
+              "math": "(x + 1)^2 = b + 4 > 0 \\implies b > -4",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Apply the integer constraint $b \\in \\mathbb{Z}$",
+              "explanation": "The problem specifies that $b$ is an integer. The smallest integer strictly greater than $-4$ is $-3$.",
+              "math": "b \\in \\mathbb{Z} \\text{ and } b > -4 \\implies b \\ge -3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Note: No official mark scheme released for May 2026 (worked solution provided).* Express $f(x) = x - 4 + \\frac{b+4}{x+1}$ (noting $b \\neq -4$ for the vertical asymptote) **(A1)**",
+            "Differentiate $f(x)$: $f'(x) = 1 - \\frac{b+4}{(x+1)^2}$ (or quotient rule $f'(x) = \\frac{x^2 + 2x - b - 3}{(x+1)^2}$) **(M1)(A1)**",
+            "Set $f'(x) = 0$ and require real roots $x \\neq -1$: $(x+1)^2 = b+4 > 0$ (or discriminant $\\Delta = 4(b+4) \\ge 0$ and exclude $b = -4$) **(M1)(A1)**",
+            "Conclude $b > -4$, and since $b \\in \\mathbb{Z}$, $b \\ge -3$ **A1 AG**"
+          ],
+          "examinerNotes": "Watch the subtle jump from $b > -4$ to $b \\ge -3$: the condition $b = -4$ collapses $f(x)$ to the straight line $y = x - 4$ (with a hole at $x = -1$), which has no vertical asymptote and gradient $1$ everywhere. The integer condition $b \\in \\mathbb{Z}$ then turns $b > -4$ into $b \\ge -3$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Sketch",
+          "context": "In the case where $a = -3$ and $b = 1$, we have\n\n$$f(x) = \\frac{x^2 - 3x + 1}{x + 1} = x - 4 + \\frac{5}{x + 1}.$$",
+          "prompt": "Sketch the graph of $y = f(|x|)$, showing any asymptotes with their equations, the value of the intercept with the $y$-axis, and the coordinates of any local maximum or minimum points.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -6,
+            "xMax": 6,
+            "xStep": 2,
+            "yMin": -4,
+            "yMax": 3,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Determine the asymptotes and $y$-intercept of $y = f(|x|)$",
+              "explanation": "Keep $y = f(x)$ for $x \\ge 0$ and reflect it in the $y$-axis. Because the vertical asymptote $x = -1$ lies in $x < 0$, it is discarded—$y = f(|x|)$ has **no vertical asymptote**. Its oblique asymptotes are $y = x - 4$ (for $x \\ge 0$) and $y = -x - 4$ (for $x \\le 0$), meeting at $(0, -4)$. The $y$-intercept is $f(0) = 1$.",
+              "math": "f(0) = 1; \\quad \\text{oblique asymptotes: } y = x - 4 \\text{ and } y = -x - 4",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the local minimum on $x > 0$ and reflect it",
+              "explanation": "Differentiate $f(x) = x - 4 + \\frac{5}{x+1}$ and set $f'(x) = 0$ for $x > 0$.",
+              "math": "1 - \\frac{5}{(x + 1)^2} = 0 \\implies x + 1 = \\sqrt{5} \\implies x = \\sqrt{5} - 1 \\approx 1.24",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute exact coordinates of the turning points",
+              "explanation": "Evaluate $f(\\sqrt{5} - 1) = (\\sqrt{5} - 1) - 4 + \\frac{5}{\\sqrt{5}} = 2\\sqrt{5} - 5 \\approx -0.528$. By even symmetry, $(-\\sqrt{5} + 1, 2\\sqrt{5} - 5) \\approx (-1.24, -0.528)$ is also a local minimum. Moreover, the cusp at $(0, 1)$ is a local maximum (since $f'(0^+) = -4 < 0$ and $f'(0^-) = 4 > 0$).",
+              "math": "(\\pm(\\sqrt{5} - 1),\\; 2\\sqrt{5} - 5) \\approx (\\pm 1.24,\\; -0.528)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Sketch the symmetric curve with both oblique asymptotes",
+              "explanation": "Draw the even graph approaching $y = x - 4$ as $x \\to +\\infty$ and $y = -x - 4$ as $x \\to -\\infty$, with the sharp cusp (local maximum) at $(0, 1)$ and the two local minima at $(\\pm 1.24, -0.528)$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "src": "past-papers/assets/topic-2-15-solving-inequalities/q3-parte1-f-absx.svg",
+                  "alt": "Answer-key sketch of y = f(|x|) showing oblique asymptotes y = x - 4 and y = -x - 4, cusp local maximum at (0, 1), and two local minima at (-1.24, -0.53) and (1.24, -0.53)",
+                  "caption": "Graph of $y = f(|x|)$ with oblique asymptotes $y = x - 4$ and $y = -x - 4$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "*Note: No official mark scheme released for May 2026 (worked solution provided).* No vertical asymptote; oblique asymptotes $y = x - 4$ and $y = -x - 4$ clearly drawn and labelled **(A1)**",
+            "Shape symmetric about $y$-axis with clear cusp at $(0, 1)$ (local maximum) **(A1)**",
+            "Local minimum for $x > 0$ at $(\\sqrt{5} - 1, 2\\sqrt{5} - 5) \\approx (1.24, -0.528)$ **(M1)(A1)**",
+            "Reflected local minimum at $(1 - \\sqrt{5}, 2\\sqrt{5} - 5) \\approx (-1.24, -0.528)$ (implied by symmetry)"
+          ],
+          "examinerNotes": "Do not accidentally include $x = -1$ or $x = 1$ as vertical asymptotes—when constructing $y = f(|x|)$, everything on $x < 0$ is deleted first, and only $x \\ge 0$ is reflected."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Solve",
+          "prompt": "Solve $f(|x|) < f(x)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Restrict to $x < 0$",
+              "explanation": "For $x \\ge 0$, $|x| = x$, so $f(|x|) = f(x)$, which never satisfies the strict inequality $f(|x|) < f(x)$. Thus any solution must have $x < 0$ (and $x \\neq -1$), where $f(|x|) = f(-x)$.",
+              "math": "f(-x) < f(x), \\qquad x < 0,\\; x \\neq -1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify $f(-x) - f(x)$ using the quotient-remainder form",
+              "explanation": "Subtract $f(x) = x - 4 + \\frac{5}{x+1}$ from $f(-x) = -x - 4 + \\frac{5}{1-x}$. The $-4$ terms cancel cleanly.",
+              "math": "f(-x) - f(x) = -2x + 5\\left(\\frac{1}{1 - x} - \\frac{1}{1 + x}\\right) = -2x + \\frac{10x}{1 - x^2} = \\frac{2x(x^2 + 4)}{1 - x^2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Analyze the sign for $x < 0$",
+              "explanation": "For $x < 0$, we have $2x < 0$ and $x^2 + 4 > 0$ always. Therefore $\\frac{2x(x^2+4)}{1-x^2} < 0$ if and only if the denominator $1 - x^2 > 0$, i.e. $-1 < x < 1$. Intersecting with $x < 0$ gives the final solution.",
+              "math": "-1 < x < 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*Note: No official mark scheme released for May 2026 (worked solution provided).* Restrict to $x < 0$ (since $f(|x|) = f(x)$ for $x \\ge 0$) and solve $f(-x) < f(x)$ (or graphically compare $y = f(|x|)$ and $y = f(x)$ on $x < 0$) **(M1)**",
+            "Algebraic simplification $\\frac{2x(x^2 + 4)}{1 - x^2} < 0$ OR identifying vertical asymptote $x = -1$ and intersection at $x = 0$ **(A1)**",
+            "$-1 < x < 0$ (accept $x \\in (-1, 0)$) **A1**"
+          ],
+          "examinerNotes": "On Paper 2 you can also confirm graphically on your GDC: for $x < -1$, $f(x) < -9.47$ while $f(|x|) > -0.53$, so $f(|x|) > f(x)$; for $-1 < x < 0$, $f(x) > 1$ (heading to $+\\infty$ as $x \\to -1^+$) while $f(|x|) < 1$, so $f(|x|) < f(x)$ holds on the entire interval $(-1, 0)$."
+        }
+      ]
+    }
+  ]
+}

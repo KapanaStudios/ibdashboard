@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 2.16",
+  "topicTitle": "Modulus and reciprocal graph transformations",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — AHL 2.16",
+  "questions": [
+    {
+      "id": "math-t2-2.16-q1",
+      "label": "Question 1 (May 2025 P1 TZ3 Q6)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 7,
+      "source": "May 2025, Paper 1, TZ3, Question 6 [no calculator]",
+      "subtopics": [
+        "AHL 2.16",
+        "modulus transformation |f(x)|",
+        "reciprocal transformation k/f(x)",
+        "oblique asymptotes",
+        "vertical asymptotes"
+      ],
+      "context": "Consider the function $f$. The graph of $f$ has a local maximum at $A\\left(-1, -\\dfrac{5}{2}\\right)$, a local minimum at $B\\left(0, \\dfrac{15}{2}\\right)$, a vertical asymptote at $x = -\\dfrac{1}{2}$ and an oblique asymptote $y = 5x + 5$.\n\nThis information and part of the graph of $f$ is shown in the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-16-modulus-reciprocal-transformations/q1-stem-fx.svg",
+          "alt": "Graph of y = f(x) with local maximum A(-1, -5/2), local minimum B(0, 15/2), vertical asymptote x = -1/2, and oblique asymptote y = 5x + 5.",
+          "caption": "Graph of $y = f(x)$ showing $A\\left(-1, -\\frac{5}{2}\\right)$, $B\\left(0, \\frac{15}{2}\\right)$, $x = -\\frac{1}{2}$ and $y = 5x + 5$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "a",
+          "commandTerm": "Sketch",
+          "prompt": "On the following grid, sketch the graph of $y = |f(x)|$, clearly indicating any asymptotes.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -2,
+            "xMax": 2,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 16,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Keep the positive branch",
+              "explanation": "For $x > -\\frac{1}{2}$, the graph of $f(x)$ is already strictly above the $x$-axis, so $y = |f(x)|$ is identical to $y = f(x)$. It keeps its local minimum at $B\\left(0, \\frac{15}{2}\\right)$, its vertical asymptote at $x = -\\frac{1}{2}$, and its oblique asymptote $y = 5x + 5$.",
+              "math": "x > -\\frac{1}{2} \\implies |f(x)| = f(x), \\quad B\\left(0, \\frac{15}{2}\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Reflect the negative branch across the x-axis",
+              "explanation": "For $x < -\\frac{1}{2}$, $f(x) < 0$ everywhere. Reflecting this branch in the $x$-axis turns the local maximum at $A\\left(-1, -\\frac{5}{2}\\right)$ into a local minimum at $\\left(-1, \\frac{5}{2}\\right)$, and sends $y \\to +\\infty$ as $x \\to -\\frac{1}{2}^{-}$.",
+              "math": "x < -\\frac{1}{2} \\implies |f(x)| = -f(x), \\quad A'\\left(-1, \\frac{5}{2}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reflect the oblique asymptote and verify vertical asymptote",
+              "explanation": "The vertical asymptote $x = -\\frac{1}{2}$ remains unchanged, with both branches approaching $+\\infty$. Reflecting the oblique asymptote $y = 5x + 5$ across the $x$-axis gives the new oblique asymptote $y = -(5x + 5) = -5x - 5$ for $x < -\\frac{1}{2}$.",
+              "math": "x = -\\frac{1}{2}, \\quad y = -5x - 5 \\ (x < -\\frac{1}{2})",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-16-modulus-reciprocal-transformations/q1-a-abs-fx-sol.svg",
+                  "alt": "Solution sketch of y = |f(x)| with vertical asymptote x = -1/2, oblique asymptotes y = 5x + 5 and y = -5x - 5, and local minima at (-1, 5/2) and (0, 15/2).",
+                  "caption": "Graph of $y = |f(x)|$ with asymptotes $x = -\\frac{1}{2}$, $y = 5x + 5$, and $y = -5x - 5$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Right branch with minimum in approximately correct position AND showing asymptotic behaviour to $y = 5x + 5$. (A1)",
+            "Asymptotic behaviour on both branches at $x = -\\frac{1}{2}$. (A1)",
+            "Left branch reflected in $x$-axis with minimum in approximately correct position. (M1)",
+            "Oblique asymptote ($y = -5x - 5$) drawn in approximately correct position (equation is not required) AND left branch with correct asymptotic behaviour. (A1)"
+          ],
+          "examinerNotes": "Always reflect the oblique asymptote as well as the curve when sketching $y = |f(x)|$. Both branches must clearly approach $+\\infty$ near $x = -\\frac{1}{2}$."
+        },
+        {
+          "part": "b",
+          "commandTerm": "Sketch",
+          "prompt": "On the following grid, sketch the graph of $y = \\dfrac{15}{f(x)}$, clearly indicating any asymptotes and intercepts with the axes.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -2,
+            "xMax": 2,
+            "xStep": 1,
+            "yMin": -8,
+            "yMax": 8,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Transform the local extrema and y-intercept",
+              "explanation": "Since $g(x) = \\frac{15}{f(x)}$ preserves the sign of $f(x)$ and reverses monotonicity, local maxima become local minima and vice versa. Evaluate at $A$ and $B$:",
+              "math": "f(-1) = -\\frac{5}{2} \\implies g(-1) = \\frac{15}{-5/2} = -6 \\text{ (local min)}\n\\\\ f(0) = \\frac{15}{2} \\implies g(0) = \\frac{15}{15/2} = 2 \\text{ (local max and } y\\text{-intercept)}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Identify asymptotes and removable discontinuity",
+              "explanation": "As $x \\to \\pm\\infty$, $|f(x)| \\to \\infty$, so $y = \\frac{15}{f(x)} \\to 0$ (horizontal asymptote $y = 0$ on both sides, approaching from below as $x \\to -\\infty$ and from above as $x \\to +\\infty$). At $x = -\\frac{1}{2}$, $f(x) \\to \\pm\\infty$, so $y \\to 0$ with an open circle (hole) at $\\left(-\\frac{1}{2}, 0\\right)$. Since $f(x)$ has no zeros, $y = \\frac{15}{f(x)}$ has no vertical asymptotes and no $x$-intercepts.",
+              "math": "y = 0 \\text{ as } x \\to \\pm\\infty, \\quad \\text{hole at } \\left(-\\frac{1}{2}, 0\\right)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-16-modulus-reciprocal-transformations/q1-b-recip-fx-sol.svg",
+                  "alt": "Solution sketch of y = 15/f(x) with horizontal asymptote y = 0, open circle at (-1/2, 0), local minimum at (-1, -6), and local maximum/y-intercept at (0, 2).",
+                  "caption": "Graph of $y = \\frac{15}{f(x)}$ showing $(-1, -6)$, $(0, 2)$, hole at $\\left(-\\frac{1}{2}, 0\\right)$, and horizontal asymptote $y = 0$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Axes intercepts in approximately correct positions (through $(0, 2)$ and open circle at $(-\\frac{1}{2}, 0)$). (A1)",
+            "Local extrema in approximately correct positions: local minimum at $(-1, -6)$ and local maximum at $(0, 2)$. (A1)",
+            "Asymptotic behaviour to $y = 0$ on both sides OR asymptote at $y = 0$ indicated on sketch (by line or label etc., equation not required). (A1)"
+          ],
+          "examinerNotes": "Watch out for the common trap at $x = -\\frac{1}{2}$: a vertical asymptote of $f(x)$ becomes a point approaching $0$ (technically a removable discontinuity / open circle because $f$ is undefined there), NOT an $x$-intercept and NOT a vertical asymptote of $15/f(x)$."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.16-q2",
+      "label": "Question 2 (Nov 2025 P1 TZ3 Q5)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 8,
+      "source": "November 2025, Paper 1, TZ3, Question 5 [no calculator]",
+      "subtopics": [
+        "AHL 2.16",
+        "f(|x|) transformation",
+        "|f(x)| transformation",
+        "modulus inequalities"
+      ],
+      "context": "The graph of $y = f(x)$ for $-5 \\le x \\le 5$ is shown in the following diagram.\n\nThe curve passes through the points $(-4.93, 1)$, $(-4.27, -1)$ and $(0.292, -1)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/topic-2-16-modulus-reciprocal-transformations/q2-stem-fx.svg",
+          "alt": "Graph of y = f(x) for -5 <= x <= 5 passing through (-4.93, 1), (-4.27, -1), (0.292, -1), with local minimum near (-2.7, -3).",
+          "caption": "Graph of $y = f(x)$ for $-5 \\le x \\le 5$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "a(i)",
+          "commandTerm": "Sketch",
+          "prompt": "On the following set of axes, sketch the graph $y = f(|x|)$ showing the approximate intercepts with the axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -3,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Keep the branch for x ≥ 0",
+              "explanation": "Since $|x| = x$ for $x \\ge 0$, keep the exact portion of $y = f(x)$ on $[0, 5]$. It has a $y$-intercept between $-1.5$ and $-1$ (approximately $-1.25$) and an $x$-intercept between $2$ and $2.5$ (approximately $2.2$).",
+              "math": "x \\ge 0 \\implies f(|x|) = f(x)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reflect across the y-axis for x < 0",
+              "explanation": "Discard the original left-hand branch ($x < 0$) and reflect the $x \\ge 0$ branch across the $y$-axis. This creates an even graph with a clear cusp at the $y$-intercept and symmetric $x$-intercepts near $x \\approx -2.2$ and $x \\approx 2.2$.",
+              "math": "f(|-x|) = f(|x|), \\quad x\\text{-intercepts } \\approx \\pm 2.2, \\quad y\\text{-intercept } \\approx -1.25",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-16-modulus-reciprocal-transformations/q2-ai-f-abs-x-sol.svg",
+                  "alt": "Solution sketch of y = f(|x|) symmetric about the y-axis with cusp at (0, -1.25) and x-intercepts near -2.2 and 2.2.",
+                  "caption": "Graph of $y = f(|x|)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to reflect graph in $y$-axis for $x \\ge 0$. (M1)",
+            "Intercepts with $x$-axis and $y$-axis and clear cusp on $y$-axis in approximately the correct places (roots between $2$ to $2.5$, $-2.5$ to $-2$, and $y$-intercept from $-1.5$ to $-1$). (A1)"
+          ],
+          "examinerNotes": "Make sure the corner (cusp) at the $y$-axis is visibly sharp, not rounded, because the left- and right-hand derivatives have opposite non-zero signs at $x = 0$."
+        },
+        {
+          "part": "a(ii)",
+          "commandTerm": "Sketch",
+          "prompt": "On the following set of axes, sketch the graph $y = |f(x)|$ showing the approximate intercepts with the axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -3,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Keep the parts where f(x) ≥ 0",
+              "explanation": "Keep the portions of $y = f(x)$ already on or above the $x$-axis: the far-left segment up to the root near $x \\approx -4.6$ and the right segment from the root near $x \\approx 2.2$ to $x = 5$.",
+              "math": "f(x) \\ge 0 \\implies |f(x)| = f(x)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reflect the negative section across the x-axis",
+              "explanation": "Reflect the entire negative trough across the $x$-axis. The local minimum near $(-2.7, -3)$ becomes a local maximum near $(-2.7, 3)$, the $y$-intercept moves to approximately $(0, 1.25)$, and sharp cusps form at the two $x$-intercepts near $x \\approx -4.6$ and $x \\approx 2.2$.",
+              "math": "y\\text{-intercept } \\approx 1.25, \\quad \\text{cusps at } x \\approx -4.6, \\ 2.2, \\quad \\text{max at } (\\approx -2.7, 3)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-16-modulus-reciprocal-transformations/q2-aii-abs-fx-sol.svg",
+                  "alt": "Solution sketch of y = |f(x)| with cusps on the x-axis near -4.6 and 2.2, local maximum near (-2.7, 3), and y-intercept near 1.25.",
+                  "caption": "Graph of $y = |f(x)|$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to reflect graph in $x$-axis for $y \\le 0$. (M1)",
+            "Intercept with $y$-axis, maximum point and two cusps on $x$-axis in approximately the correct places (cusps between $2$ to $2.5$ and $-5$ to $-4$, $y$-intercept from $1$ to $1.5$, maximum $x$-coordinate between $-3$ to $-2.5$ with $y = 3$). (A1)"
+          ],
+          "examinerNotes": "Never leave any part of $y = |f(x)|$ below the $x$-axis. Clearly show the maximum reaching $y = 3$ and sharp V-shaped cusps at both $x$-intercepts."
+        },
+        {
+          "part": "b",
+          "commandTerm": "Solve",
+          "prompt": "Solve the inequality $|f(x)| \\ge (f(x))^2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite in terms of |f(x)|",
+              "explanation": "Use the identity $(f(x))^2 = |f(x)|^2$ and factor the inequality. Notice that $|f(x)| \\ge 0$ always holds.",
+              "math": "|f(x)| \\ge |f(x)|^2 \\iff |f(x)|\\bigl(1 - |f(x)|\\bigr) \\ge 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for |f(x)|",
+              "explanation": "Since $|f(x)| \\ge 0$, the product is non-negative precisely when $0 \\le |f(x)| \\le 1$, which means $-1 \\le f(x) \\le 1$.",
+              "math": "|f(x)| \\le 1 \\iff -1 \\le f(x) \\le 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Read off the intervals from the graph",
+              "explanation": "On the domain $-5 \\le x \\le 5$, use the three given points $(-4.93, 1)$, $(-4.27, -1)$, and $(0.292, -1)$ to identify where $f(x)$ lies between $y = -1$ and $y = 1$ inclusive:\n- Left interval: from $(-4.93, 1)$ down to $(-4.27, -1)$ gives $-4.93 \\le x \\le -4.27$.\n- Right interval: from $(0.292, -1)$ to the right endpoint $x = 5$ (where $f(5) < 1$) gives $0.292 \\le x \\le 5$.",
+              "math": "-4.93 \\le x \\le -4.27 \\quad \\text{or} \\quad 0.292 \\le x \\le 5",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $|f(x)| \\ge (f(x))^2$ when $|f(x)| \\le 1$. (M1)",
+            "$x \\ge -4.93$ OR $x \\le 5$; $x \\le -4.27$ OR $x \\ge 0.292$ seen. (A1)",
+            "$-4.93 \\le x \\le -4.27$, $0.292 \\le x \\le 5$. (A1A1)"
+          ],
+          "examinerNotes": "Do not forget that $f(x) = 0$ (the $x$-intercepts) IS included in the solution because $0 \\ge 0^2$ is true! Dividing both sides by $|f(x)|$ without checking $|f(x)| = 0$ is a common pitfall."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.16-q3",
+      "label": "Question 3 (May 2026 P2 TZA Q12)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 21,
+      "source": "May 2026, Paper 2, TZA, Question 12 [calculator allowed — no official mark scheme]",
+      "subtopics": [
+        "AHL 2.16",
+        "rational functions",
+        "oblique asymptotes",
+        "f(|x|) transformation",
+        "modulus inequalities",
+        "limits"
+      ],
+      "context": "The function $f$ is defined as $f(x) = \\dfrac{x^2 + ax + b}{x + 1}$, where $x \\neq -1$ and $a, b \\in \\mathbb{Z}$.",
+      "parts": [
+        {
+          "part": "a(i)",
+          "context": "First consider the case where $\\lim_{x \\to -1} f(x)$ is finite.",
+          "commandTerm": "Show that",
+          "prompt": "Show that $b = a - 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the condition for a finite limit",
+              "explanation": "As $x \\to -1$, the denominator $x + 1 \\to 0$. For the limit of the quotient $\\frac{x^2 + ax + b}{x + 1}$ to be finite, the numerator must also approach $0$ as $x \\to -1$ (so that $x + 1$ is a factor of the numerator).",
+              "math": "\\lim_{x \\to -1} (x^2 + ax + b) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute x = −1 and solve for b",
+              "explanation": "Evaluate the numerator at $x = -1$ and rearrange to isolate $b$.",
+              "math": "(-1)^2 + a(-1) + b = 0 \\implies 1 - a + b = 0 \\implies b = a - 1",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Recognise that the numerator must equal $0$ when $x = -1$ for the limit to be finite. (M1)",
+            "Substitute $x = -1$ to obtain $1 - a + b = 0$ and conclude $b = a - 1$. (A1/AG)"
+          ],
+          "examinerNotes": "No official mark scheme is available for May 2026; this solution uses standard IB AA HL mark allocation. For a 'Show that' question, explicitly state why the numerator must vanish before substituting."
+        },
+        {
+          "part": "a(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\lim_{x \\to -1} f(x)$ in terms of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute b = a − 1 and factorise",
+              "explanation": "Replace $b$ with $a - 1$ in the numerator and factor out $(x + 1)$.",
+              "math": "x^2 + ax + (a - 1) = (x + 1)(x + a - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Cancel and evaluate the limit",
+              "explanation": "Since $x \\neq -1$ in the limit process, cancel $(x + 1)$ and substitute $x = -1$.",
+              "math": "\\lim_{x \\to -1} \\frac{(x + 1)(x + a - 1)}{x + 1} = \\lim_{x \\to -1} (x + a - 1) = a - 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute $b = a - 1$ and factorise numerator as $(x + 1)(x + a - 1)$ (or apply L'Hôpital's rule to obtain $2x + a$). (M1)",
+            "Evaluate limit to get $a - 2$. (A1)"
+          ],
+          "examinerNotes": "L'Hôpital's rule also works cleanly here: $\\lim_{x \\to -1} \\frac{2x + a}{1} = a - 2$. Both methods earn full credit."
+        },
+        {
+          "part": "b",
+          "context": "Now consider the case where the graph of $f$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "commandTerm": "Write down",
+          "prompt": "Write down the equation of the vertical asymptote.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "Since the graph has a vertical asymptote and the denominator is $x + 1$, the vertical asymptote occurs where $x + 1 = 0$.",
+              "math": "x = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = -1$. (A1)"
+          ],
+          "examinerNotes": "Always write the asymptote as an equation ($x = -1$), not just the number $-1$."
+        },
+        {
+          "part": "c",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = -3$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Perform polynomial division",
+              "explanation": "Divide $x^2 + ax + b$ by $x + 1$ to write $f(x)$ in quotient-plus-remainder form.",
+              "math": "f(x) = \\frac{x^2 + ax + b}{x + 1} = (x + a - 1) + \\frac{b - a + 1}{x + 1}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Match the oblique asymptote",
+              "explanation": "As $x \\to \\pm\\infty$, the remainder term $\\frac{b - a + 1}{x + 1} \\to 0$, so the oblique asymptote is $y = x + (a - 1)$. Equating this to $y = x - 4$ gives $a$.",
+              "math": "a - 1 = -4 \\implies a = -3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Polynomial division (or equating $f(x) = x - 4 + \\frac{k}{x+1}$) to find quotient $x + (a - 1)$. (M1A1)",
+            "Compare constant term with $y = x - 4$: $a - 1 = -4 \\implies a = -3$. (A1/AG)"
+          ],
+          "examinerNotes": "Alternatively, multiply out $x - 4 + \\frac{k}{x+1} = \\frac{x^2 - 3x + (k - 4)}{x + 1}$ and compare the coefficient of $x$ directly to get $a = -3$."
+        },
+        {
+          "part": "d",
+          "commandTerm": "Show that",
+          "prompt": "Show that $b \\ge -3$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write f(x) using a = −3",
+              "explanation": "Substitute $a = -3$ into the quotient-remainder form from part (c).",
+              "math": "f(x) = x - 4 + \\frac{b + 4}{x + 1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate f(x)",
+              "explanation": "Differentiate term by term with respect to $x$ (or use the quotient rule on $\\frac{x^2 - 3x + b}{x + 1}$).",
+              "math": "f'(x) = 1 - \\frac{b + 4}{(x + 1)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set f'(x) = 0 for a point of zero gradient",
+              "explanation": "The graph has at least one point of zero gradient, so $f'(x) = 0$ must have at least one real solution with $x \\neq -1$.",
+              "math": "1 - \\frac{b + 4}{(x + 1)^2} = 0 \\implies (x + 1)^2 = b + 4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply domain and integer constraints",
+              "explanation": "Since $x \\neq -1$, we have $(x + 1)^2 > 0$ strictly (and note also that $b = -4$ would give $f(x) = x - 4$ with a hole at $x = -1$ and no vertical asymptote). Therefore $b + 4 > 0$, i.e. $b > -4$. Because $b \\in \\mathbb{Z}$, the smallest possible integer value is $-3$.",
+              "math": "(x + 1)^2 > 0 \\implies b + 4 > 0 \\implies b > -4 \\xrightarrow{b \\in \\mathbb{Z}} b \\ge -3",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "Write $f(x) = x - 4 + \\frac{b + 4}{x + 1}$ (or substitute $a = -3$ into original fraction). (A1)",
+            "Correct derivative $f'(x) = 1 - \\frac{b + 4}{(x+1)^2}$ (or $\\frac{x^2 + 2x - (b+3)}{(x+1)^2}$). (M1A1)",
+            "Set $f'(x) = 0$ to obtain $(x+1)^2 = b + 4$ (or discriminant $4(b + 4) \\ge 0$). (M1)",
+            "Explicitly rule out $b = -4$ using $x \\neq -1$ (or no vertical asymptote / $f'(x) = 1$). (R1)",
+            "Conclude using $b \\in \\mathbb{Z}$ that $b > -4 \\implies b \\ge -3$. (A1/AG)"
+          ],
+          "examinerNotes": "Key IB AA HL subtlety: getting $b \\ge -4$ alone loses the final marks. You must show why $b = -4$ is excluded (it cancels the $(x+1)$ factor, removing both the vertical asymptote and any stationary points) and then invoke $b \\in \\mathbb{Z}$ to jump from $b > -4$ to $b \\ge -3$."
+        },
+        {
+          "part": "e(i)",
+          "context": "In the case where $a = -3$ and $b = 1$, we have $f(x) = \\dfrac{x^2 - 3x + 1}{x + 1} = x - 4 + \\dfrac{5}{x + 1}$.",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(|x|)$, showing any asymptotes with their equations, the value of the intercept with the $y$-axis, and the coordinates of any local maximum or minimum points.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -6,
+            "xMax": 6,
+            "xStep": 2,
+            "yMin": -4,
+            "yMax": 3,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Analyse f(x) for x ≥ 0",
+              "explanation": "Find the $y$-intercept, stationary point, and oblique asymptote of $f(x) = x - 4 + \\frac{5}{x + 1}$ for $x \\ge 0$:\n- $y$-intercept: $f(0) = 1$.\n- Stationary point: $f'(x) = 1 - \\frac{5}{(x+1)^2} = 0 \\implies x + 1 = \\sqrt{5} \\implies x = \\sqrt{5} - 1 \\approx 1.24$.\n- Minimum value: $f(\\sqrt{5} - 1) = (\\sqrt{5} - 1) - 4 + \\frac{5}{\\sqrt{5}} = 2\\sqrt{5} - 5 \\approx -0.528$.\n- Oblique asymptote for $x > 0$: $y = x - 4$. (There is no vertical asymptote for $x \\ge 0$.)",
+              "math": "f(0) = 1, \\quad \\text{local min } \\bigl(\\sqrt{5} - 1,\\ 2\\sqrt{5} - 5\\bigr) \\approx (1.24, -0.528)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Reflect across the y-axis for x < 0",
+              "explanation": "To sketch $y = f(|x|)$, discard the original $x < 0$ branch (including the vertical asymptote at $x = -1$) and reflect the $x \\ge 0$ branch across the $y$-axis.\n- Oblique asymptotes: $y = x - 4$ (for $x > 0$) and $y = -x - 4$ (for $x < 0$).\n- Sharp cusp and local maximum at $(0, 1)$ (since $f'(0^+) = -4 < 0$).\n- Symmetric local minima at $\\bigl(\\pm(\\sqrt{5} - 1),\\ 2\\sqrt{5} - 5\\bigr) \\approx (\\pm 1.24, -0.528)$.\n- Optional $x$-intercepts: $\\pm\\frac{3 \\pm \\sqrt{5}}{2} \\approx \\pm 0.382, \\pm 2.62$.",
+              "math": "y = |x| - 4 \\text{ (oblique asymptotes)}, \\quad \\text{local max } (0, 1), \\quad \\text{local mins } (\\pm 1.24, -0.528)",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-16-modulus-reciprocal-transformations/q3-ei-f-abs-x-sol.svg",
+                  "alt": "Solution sketch of y = f(|x|) with oblique asymptotes y = x - 4 and y = -x - 4, cusp/local maximum at (0, 1), and local minima at (-1.24, -0.53) and (1.24, -0.53).",
+                  "caption": "Graph of $y = f(|x|)$ showing oblique asymptotes $y = x - 4$ and $y = -x - 4$, local maximum $(0, 1)$, and local minima $(\\pm 1.24, -0.528)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct shape for $x \\ge 0$ reflected symmetrically in the $y$-axis with NO vertical asymptote and clear cusp at $(0, 1)$. (M1)",
+            "Both oblique asymptotes drawn and labelled $y = x - 4$ and $y = -x - 4$ (or $y = |x| - 4$). (A1)",
+            "$y$-intercept / local maximum labelled $(0, 1)$. (A1)",
+            "Both local minima labelled $(\\sqrt{5} - 1, 2\\sqrt{5} - 5)$ and $(1 - \\sqrt{5}, 2\\sqrt{5} - 5)$ (or $(1.24, -0.528)$ and $(-1.24, -0.528)$). (A1)"
+          ],
+          "examinerNotes": "Because $y = f(|x|)$ discards everything to the left of the $y$-axis, the vertical asymptote at $x = -1$ completely disappears! Remember also to reflect the oblique asymptote $y = x - 4$ to $y = -x - 4$."
+        },
+        {
+          "part": "e(ii)",
+          "commandTerm": "Solve",
+          "prompt": "Solve $f(|x|) < f(x)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Split into x ≥ 0 and x < 0",
+              "explanation": "For $x \\ge 0$, $|x| = x$, so $f(|x|) = f(x)$, which has no solutions to the strict inequality. Therefore any solution must satisfy $x < 0$ (and $x \\neq -1$), where $f(|x|) = f(-x)$.",
+              "math": "x < 0, \\ x \\neq -1: \\quad f(-x) < f(x)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Set up and simplify the inequality",
+              "explanation": "Substitute $f(x) = x - 4 + \\frac{5}{x + 1}$ and $f(-x) = -x - 4 + \\frac{5}{-x + 1}$, then move all terms to one side.",
+              "math": "-x - 4 + \\frac{5}{1 - x} < x - 4 + \\frac{5}{1 + x}\n\\\\ \\frac{5}{1 - x} - \\frac{5}{1 + x} - 2x < 0\n\\\\ \\frac{10x}{1 - x^2} - 2x < 0 \\implies \\frac{x(x^2 + 4)}{1 - x^2} < 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Determine the valid interval",
+              "explanation": "Since $x < 0$ and $x^2 + 4 > 0$ for all real $x$, the numerator $x(x^2 + 4)$ is strictly negative. For the fraction to be negative, the denominator must be strictly positive: $1 - x^2 > 0 \\implies -1 < x < 1$. Intersecting with $x < 0$ gives the solution.",
+              "math": "-1 < x < 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognise no solutions for $x \\ge 0$ and set up $f(-x) < f(x)$ for $x < 0$ (or compare graphs of $y = f(|x|)$ and $y = f(x)$ using GDC). (M1)",
+            "Algebraic simplification to $\\frac{x(x^2 + 4)}{1 - x^2} < 0$ OR identify critical boundaries $x = -1$ (vertical asymptote) and $x = 0$ (intersection). (M1)",
+            "$-1 < x < 0$. (A1)"
+          ],
+          "examinerNotes": "On Paper 2 (calculator allowed), you can verify this quickly by graphing $y = f(|x|)$ and $y = f(x)$: for $x < -1$, $f(x)$ lies below its oblique asymptote $y = x - 4$ (and hence below $f(|x|)$); for $-1 < x < 0$, $f(x) \\to +\\infty$ near $x = -1$ so $f(|x|) < f(x)$; for $x \\ge 0$, the two graphs coincide."
+        }
+      ]
+    }
+  ]
+}

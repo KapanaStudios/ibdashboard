@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "AHL 2.14",
+  "topicTitle": "Odd, even, periodic and self-inverse functions",
+  "theme": "Topic 2 — Functions",
+  "section": "topic-practice",
+  "paper": "topic",
+  "source": "Topic 2 Functions — AHL 2.14",
+  "questions": [
+    {
+      "id": "math-t2-2.14-q1",
+      "label": "May 2025 P2 TZ1 Q12",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 20,
+      "source": "May 2025, Paper 2, TZ1, Question 12 [calculator allowed]",
+      "subtopics": [
+        "AHL 2.14 even functions",
+        "geometric series",
+        "infinite geometric series",
+        "inverse functions",
+        "area between curves"
+      ],
+      "context": "Consider the family of functions $f_n$ defined by\n$$f_n(x) = \\sum_{r=0}^{n} \\left(-2x^2\\right)^r$$\nwhere $x \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_n$ is an even function for all values of $n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recall the definition of an even function",
+              "explanation": "A function $f_n$ is even if $f_n(-x) = f_n(x)$ for all $x$ in its domain. Substitute $-x$ for $x$ in the formula for $f_n(x)$.",
+              "math": "f_n(-x) = \\sum_{r=0}^{n} \\left(-2(-x)^2\\right)^r",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify $(-x)^2$",
+              "explanation": "Since $(-x)^2 = x^2$ for all real $x$, each term inside the summation simplifies back to $\\left(-2x^2\\right)^r$.",
+              "math": "f_n(-x) = \\sum_{r=0}^{n} \\left(-2x^2\\right)^r = f_n(x)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude",
+              "explanation": "State clearly that $f_n(-x) = f_n(x)$ holds independently of $n$, proving the result.",
+              "math": "f_n(-x) = f_n(x) \\implies f_n \\text{ is an even function for all } n \\in \\mathbb{N}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1: Attempt to replace $x$ with $-x$.",
+            "A1: $f_n(-x) = \\sum_{r=0}^{n} (-2(-x)^2)^r$ or $-2(-x)^2 = -2x^2$ seen anywhere.",
+            "A1: $f_n(-x) = f_n(x)$, so $f_n$ is even for all values of $n$ (AG)."
+          ],
+          "examinerNotes": "To earn the final A1 in a 'Show that' proof, you must explicitly write $f_n(-x) = f_n(x)$ before concluding that $f_n$ is even."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f_3(x) = 1 - 2x^2 + 4x^4 - 8x^6$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Expand the sum from $r = 0$ to $r = 3$",
+              "explanation": "Substitute $r = 0, 1, 2, 3$ into $\\left(-2x^2\\right)^r$ and add the four terms.",
+              "math": "f_3(x) = (-2x^2)^0 + (-2x^2)^1 + (-2x^2)^2 + (-2x^2)^3 = 1 - 2x^2 + 4x^4 - 8x^6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $f_3(x) = 1 - 2x^2 + (-2x^2)^2 + (-2x^2)^3 = 1 - 2x^2 + 4x^4 - 8x^6$ (AG)."
+          ],
+          "examinerNotes": "Show each unsimplified power explicitly, especially $(-2x^2)^2$ and $(-2x^2)^3$, before stating the given result."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a similar expression for $f_4(x)$ in ascending powers of $x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Append the $r = 4$ term",
+              "explanation": "Add $(-2x^2)^4 = 16x^8$ to $f_3(x)$.",
+              "math": "f_4(x) = 1 - 2x^2 + 4x^4 - 8x^6 + 16x^8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $1 - 2x^2 + 4x^4 - 8x^6 + 16x^8$."
+          ],
+          "examinerNotes": "Since the powers alternate in sign, $(-2x^2)^4 = +16x^8$."
+        },
+        {
+          "part": "(c)(i)",
+          "context": "Consider the function $f(x) = \\lim_{n \\to \\infty} f_n(x)$ defined over the domain $-k < x < k$ where $k > 0$. The largest possible value of $k$ is $K$.",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $K$, giving your answer in exact form.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the geometric series and common ratio",
+              "explanation": "From part (b), $f_n(x)$ is the partial sum of a geometric series with first term $u_1 = 1$ and common ratio $r = -2x^2$.",
+              "math": "u_1 = 1, \\quad r = -2x^2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the condition for convergence",
+              "explanation": "From the Formula Booklet (SL 1.8), an infinite geometric series converges if and only if $|r| < 1$.",
+              "math": "\\left|-2x^2\\right| < 1 \\implies 2x^2 < 1 \\implies x^2 < \\frac{1}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $x$ and state $K$",
+              "explanation": "Take the square root to obtain the symmetric interval of convergence and identify the largest value $K > 0$.",
+              "math": "-\\frac{1}{\\sqrt{2}} < x < \\frac{1}{\\sqrt{2}} \\implies K = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Recognition of geometric series with common ratio $-2x^2$.",
+            "(A1): Converges for $|-2x^2| < 1$ (or $x^2 < \\frac{1}{2}$).",
+            "A1: Largest $K = \\frac{1}{\\sqrt{2}}$ (or $\\frac{\\sqrt{2}}{2}$)."
+          ],
+          "examinerNotes": "Both $\\frac{1}{\\sqrt{2}}$ and rationalised $\\frac{\\sqrt{2}}{2}$ are accepted as exact answers."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Express",
+          "prompt": "Express $f(x)$ as a rational function in the form $\\dfrac{1}{a + bx^2}$, where $a$ and $b$ are constants to be determined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the sum to infinity formula",
+              "explanation": "From the Formula Booklet (SL 1.8), $S_{\\infty} = \\dfrac{u_1}{1 - r}$ for $|r| < 1$. Substitute $u_1 = 1$ and $r = -2x^2$.",
+              "math": "f(x) = \\frac{1}{1 - (-2x^2)}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify and identify $a$ and $b$",
+              "explanation": "Simplify the double negative in the denominator and read off the constants $a$ and $b$.",
+              "math": "f(x) = \\frac{1}{1 + 2x^2} \\quad (a = 1,\\; b = 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Use of $S_{\\infty}$ formula for a geometric series with first term $1$ and common ratio $-2x^2$.",
+            "A1: $f(x) = \\frac{1}{1 + 2x^2}$ (with $a = 1$, $b = 2$)."
+          ],
+          "examinerNotes": "Watch the sign: $1 - (-2x^2) = 1 + 2x^2$, so $b = 2$ (not $-2$)."
+        },
+        {
+          "part": "(d)(i)",
+          "context": "The function $g$ is defined as $g(x) = f(x)$ for $0 \\le x < K$.",
+          "commandTerm": "Justify",
+          "prompt": "Justify that $g^{-1}$ exists.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "State the one-to-one criterion",
+              "explanation": "A function has an inverse if and only if it is one-to-one (passes the horizontal line test).",
+              "math": "g \\text{ is a one-to-one function}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Justify monotonicity on $0 \\le x < K$",
+              "explanation": "On $0 \\le x < \\frac{1}{\\sqrt{2}}$, as $x$ increases, $1 + 2x^2$ strictly increases, so $g(x) = \\frac{1}{1+2x^2}$ strictly decreases (equivalently, $g'(x) = \\frac{-4x}{(1+2x^2)^2} < 0$ for all $0 < x < K$, so there are no turning points).",
+              "math": "g'(x) = \\frac{-4x}{(1+2x^2)^2} < 0 \\text{ for } 0 < x < K \\implies g \\text{ is strictly decreasing}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "(A1): $g$ is a one-to-one function.",
+            "R1: Since $g$ is a (strictly) decreasing function OR $g$ has no points of zero gradient (turning points) on the restricted domain."
+          ],
+          "examinerNotes": "Notice how $f$ itself is even (so many-to-one on $-K < x < K$); restricting the domain to $0 \\le x < K$ makes $g$ strictly decreasing and hence one-to-one."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $g^{-1}(x)$, giving its domain.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$ and begin rearranging",
+              "explanation": "Write $y = \\frac{1}{1 + 2x^2}$, swap $x$ and $y$, and multiply both sides by $1 + 2y^2$.",
+              "math": "x = \\frac{1}{1 + 2y^2} \\implies x + 2xy^2 = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Isolate $y^2$",
+              "explanation": "Subtract $x$ from both sides and divide by $2x$.",
+              "math": "y^2 = \\frac{1 - x}{2x}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Choose the positive square root",
+              "explanation": "The domain of $g$ is $0 \\le x < K$, so the range of $g^{-1}$ must satisfy $y \\ge 0$. Reject the negative root and write $g^{-1}(x)$ explicitly.",
+              "math": "y = \\pm\\sqrt{\\frac{1 - x}{2x}} \\implies g^{-1}(x) = \\sqrt{\\frac{1 - x}{2x}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the domain of $g^{-1}$",
+              "explanation": "The domain of $g^{-1}$ equals the range of $g$. Evaluate $g$ at the endpoints of $0 \\le x < \\frac{1}{\\sqrt{2}}$: $g(0) = 1$ (included) and $g\\left(\\frac{1}{\\sqrt{2}}\\right) = \\frac{1}{1 + 2\\left(\\frac{1}{2}\\right)} = \\frac{1}{2}$ (excluded).",
+              "math": "\\frac{1}{2} < x \\le 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to rearrange and swap $x$ and $y$ (at any stage).",
+            "(A1): $y^2 = \\frac{1-x}{2x}$.",
+            "A1: $g^{-1}(x) = \\sqrt{\\frac{1-x}{2x}}$ (award A0 if $g^{-1}(x)$ is missing).",
+            "A1: Domain $\\frac{1}{2} < x \\le 1$ (can be awarded independently)."
+          ],
+          "examinerNotes": "Watch the strict vs. non-strict inequalities: $x = 0$ is included in the domain of $g$, so $1$ is included in the domain of $g^{-1}$, while $x = K$ is excluded from $g$, so $\\frac{1}{2}$ is excluded from $g^{-1}$."
+        },
+        {
+          "part": "(e)",
+          "context": "The region $R$ is completely enclosed by the curves $y = g(x)$, $y = g^{-1}(x)$ and the $x$- and $y$-axes, as shown on the following diagram.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/topic-2-14-odd-even-periodic-self-inverse/q1-region-r.svg",
+              "alt": "Shaded region R enclosed by y = g(x), y = g^-1(x), and the positive x- and y-axes in the first quadrant.",
+              "caption": "Region $R$ enclosed by $y = g(x)$, $y = g^{-1}(x)$, and the $x$- and $y$-axes"
+            }
+          ],
+          "commandTerm": "Find",
+          "prompt": "Find the area of $R$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the intersection of $y = g(x)$ and $y = g^{-1}(x)$",
+              "explanation": "Since $g$ is strictly decreasing and $g^{-1}$ is its reflection across $y = x$, they intersect on the line $y = x$. Solve $g(x) = x$ on the GDC.",
+              "math": "\\frac{1}{1 + 2x^2} = x \\implies 2x^3 + x - 1 = 0 \\implies x = 0.5897545\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set up the area integral using symmetry",
+              "explanation": "Split $R$ along the line $y = x$. By symmetry, the total area is twice the area between $y = g(x)$ and $y = x$ from $x = 0$ to $x = 0.5897545\\ldots$ (equivalently, $\\int_0^{0.58975\\ldots} g(x)\\,\\mathrm{d}x + \\int_{0.58975\\ldots}^{1} g^{-1}(x)\\,\\mathrm{d}x$).",
+              "math": "\\text{Area}(R) = 2 \\int_{0}^{0.5897545\\ldots} \\left(\\frac{1}{1 + 2x^2} - x\\right) \\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral on the GDC",
+              "explanation": "Compute the definite integral numerically, retaining full calculator precision before multiplying by $2$.",
+              "math": "\\int_{0}^{0.5897545\\ldots} \\left(\\frac{1}{1 + 2x^2} - x\\right) \\mathrm{d}x = 0.3176432\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Double and round to 3 significant figures",
+              "explanation": "Multiply by $2$ and round the final answer to three significant figures.",
+              "math": "\\text{Area}(R) = 2(0.3176432\\ldots) = 0.6352865\\ldots \\approx 0.635",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1: (A1) intersection $x = 0.5897545\\ldots$; (M1) $\\int_0^{0.589\\ldots} g(x)\\,\\mathrm{d}x + \\int_{0.589\\ldots}^1 g^{-1}(x)\\,\\mathrm{d}x$; (A1) $0.491548\\ldots + 0.143738\\ldots$ (one correct value); A1 $0.635$.",
+            "Method 2: (A1) intersection $x = 0.5897545\\ldots$; (M1) $\\int_0^{0.589\\ldots} (g(x) - x)\\,\\mathrm{d}x$; (A1) $0.317643\\ldots$; A1 $0.635$.",
+            "Method 3: A1 intersection $x = 0.5897545\\ldots$; (M1) $(0.589\\ldots)^2 + 2\\int_{0.589\\ldots}^1 g^{-1}(x)\\,\\mathrm{d}x$; A1 $0.347810\\ldots + 2(0.143738\\ldots)$; A1 $0.635$."
+          ],
+          "examinerNotes": "Using the symmetry across $y = x$ avoids integrating $g^{-1}(x)$ directly, and Method 2 works even if you made an error finding $g^{-1}(x)$ in part (d)(ii)."
+        }
+      ]
+    },
+    {
+      "id": "math-t2-2.14-q2",
+      "label": "May 2025 P3 TZ2 Q1",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "topic",
+      "section": "topic-practice",
+      "totalMarks": 28,
+      "source": "May 2025, Paper 3, TZ2, Question 1 [calculator allowed]",
+      "subtopics": [
+        "AHL 2.14 odd functions",
+        "rational functions",
+        "oblique asymptotes",
+        "quotient rule",
+        "partial fractions",
+        "homogeneous differential equations"
+      ],
+      "context": "The following question explores features of a family of curves. The family is then linked to a homogeneous differential equation.\n\nConsider the curve given by\n$$y = \\frac{x(x^2 - 16)}{x^2 + 16}.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve of $y$ for $-10 \\le x \\le 10$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -8,
+            "yMax": 8,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Plot key features on the GDC",
+              "explanation": "Graph $y = \\frac{x(x^2 - 16)}{x^2 + 16}$ on $-10 \\le x \\le 10$. Note the $x$-intercepts at $(-4, 0)$, $(0, 0)$, and $(4, 0)$, the local maximum near $(-1.94, 1.20)$, the local minimum near $(1.94, -1.20)$, and the odd symmetry approaching the line $y = x$ for large $|x|$.",
+              "math": "f(-10) \\approx -7.24, \\quad f(0) = 0, \\quad f(10) \\approx 7.24",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/topic-2-14-odd-even-periodic-self-inverse/q2-sketch-a-i.svg",
+                  "alt": "Answer-key sketch of y = x(x^2 - 16)/(x^2 + 16) on -10 <= x <= 10 showing intercepts at (-4, 0), (0, 0), (4, 0), local max (-1.94, 1.20), local min (1.94, -1.20), and oblique asymptote y = x.",
+                  "caption": "Graph of $y = \\dfrac{x(x^2 - 16)}{x^2 + 16}$ for $-10 \\le x \\le 10$ with oblique asymptote $y = x$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1: General shape of curve passing through $(0, 0)$ (cubic-like wave near the origin tending linearly outward in quadrants I and III)."
+          ],
+          "examinerNotes": "Show clearly that the curve is smooth with no vertical asymptotes (since $x^2 + 16 > 0$ for all $x \\in \\mathbb{R}$) and passes through the origin."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the points where the curve crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the numerator equal to zero",
+              "explanation": "A rational function equals zero when its numerator is zero (and its denominator is nonzero).",
+              "math": "x(x^2 - 16) = 0 \\implies x(x - 4)(x + 4) = 0 \\implies (-4,\\,0),\\; (0,\\,0),\\; (4,\\,0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $(-4, 0)$, $(0, 0)$, $(4, 0)$. Award A0 if additional points are given."
+          ],
+          "examinerNotes": "Write all three answers as coordinate pairs $(x, y)$, not just $x$-values."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "State the coordinates of the local maximum point and the coordinates of the local minimum point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the local maximum using GDC",
+              "explanation": "Use the GDC maximum feature on $-4 < x < 0$ (or solve $f'(x) = 0 \\iff x^4 + 64x^2 - 256 = 0$, giving $x = -4\\sqrt{\\sqrt{5}-2}$).",
+              "math": "\\text{Max: } (-1.94347\\ldots,\\, 1.20113\\ldots) \\approx (-1.94,\\, 1.20)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the local minimum using GDC or symmetry",
+              "explanation": "By odd symmetry about the origin, the local minimum is the negation of both coordinates of the local maximum.",
+              "math": "\\text{Min: } (1.94347\\ldots,\\, -1.20113\\ldots) \\approx (1.94,\\, -1.20)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: Max $(-1.94, 1.20)$ (from $(-1.94347\\ldots, 1.20113\\ldots)$).",
+            "A1: Min $(1.94, -1.20)$ (from $(1.94347\\ldots, -1.20113\\ldots)$)."
+          ],
+          "examinerNotes": "Give both coordinates to 3 significant figures: $(-1.94, 1.20)$ and $(1.94, -1.20)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State whether the function $f(x) = \\dfrac{x(x^2 - 16)}{x^2 + 16}$ is odd, even or neither. Justify your answer.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $-x$ into $f(x)$",
+              "explanation": "Test the algebraic condition for odd/even symmetry by computing $f(-x)$.",
+              "math": "f(-x) = \\frac{(-x)\\left((-x)^2 - 16\\right)}{(-x)^2 + 16} = \\frac{-x(x^2 - 16)}{x^2 + 16} = -f(x)",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the classification",
+              "explanation": "Since $f(-x) = -f(x)$ for all $x \\in \\mathbb{R}$, the function is odd.",
+              "math": "f(-x) = -f(x) \\implies f \\text{ is odd}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: odd.",
+            "R1: Since $f(-x) = \\frac{(-x)((-x)^2-16)}{(-x)^2+16} = \\frac{-x(x^2-16)}{x^2+16} = -f(x)$ (or equivalent geometric symmetry: rotational symmetry of order $2$ about $(0,0)$, or reflection in the $x$-axis followed by reflection in the $y$-axis). Note: Do not award A1R0."
+          ],
+          "examinerNotes": "No marks are awarded for simply writing 'odd' without a valid algebraic or geometric justification (A1R0 is not allowed)."
+        },
+        {
+          "part": "(c)",
+          "context": "Now consider the general curve given by\n$$y = \\frac{x(x^2 - A)}{x^2 + A}$$\nwhere $A$ is a positive constant and $x \\in \\mathbb{R}$.",
+          "commandTerm": "Prove that",
+          "prompt": "Given $f(x) = \\dfrac{x(x^2 - A)}{x^2 + A}$, prove that $f'(\\sqrt{A})$ is independent of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite numerator and apply the quotient rule",
+              "explanation": "Expand the numerator as $u = x^3 - Ax$ with denominator $v = x^2 + A$. Using the Formula Booklet quotient rule, $f'(x) = \\frac{vu' - uv'}{v^2}$.",
+              "math": "u' = 3x^2 - A, \\quad v' = 2x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write out $f'(x)$",
+              "explanation": "Substitute $u, v, u', v'$ into the quotient rule formula.",
+              "math": "f'(x) = \\frac{(x^2 + A)(3x^2 - A) - 2x(x^3 - Ax)}{(x^2 + A)^2}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Substitute $x = \\sqrt{A}$",
+              "explanation": "Evaluate each factor at $x = \\sqrt{A}$, noting that $x^2 = A$ and $x^3 - Ax = x(x^2 - A) = 0$.",
+              "math": "f'(\\sqrt{A}) = \\frac{(A + A)(3A - A) - 0}{(A + A)^2} = \\frac{(2A)(2A)}{(2A)^2} = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude independence of $A$",
+              "explanation": "Since $A > 0$, $(2A)^2 \\neq 0$, so the fraction cancels cleanly to the constant $1$.",
+              "math": "f'(\\sqrt{A}) = 1 \\implies \\text{independent of } A",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to use quotient rule or product rule.",
+            "A1A1: Correct numerator and correct denominator (or each correct term if product rule is used). Note: only (M1) if $A = 16$ or another constant is substituted.",
+            "A1: $f'(\\sqrt{A}) = \\frac{(2A)(2A) - 0}{(2A)^2} = 1$.",
+            "AG: Hence independent of $A$."
+          ],
+          "examinerNotes": "Keep $A$ general throughout the differentiation; substituting a specific number like $A = 16$ earns at most (M1)."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $x - \\dfrac{2Ax}{x^2 + A} \\equiv \\dfrac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Write $x$ with denominator $x^2 + A$ and combine the two fractions.",
+              "math": "x - \\frac{2Ax}{x^2 + A} \\equiv \\frac{x(x^2 + A) - 2Ax}{x^2 + A} \\equiv \\frac{x^3 + Ax - 2Ax}{x^2 + A}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factor the numerator",
+              "explanation": "Collect like terms and factor out $x$ to match the right-hand side.",
+              "math": "\\equiv \\frac{x^3 - Ax}{x^2 + A} \\equiv \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1: Combine over common denominator $\\frac{x(x^2+A) - 2Ax}{x^2+A}$ (or polynomial long division on $\\frac{x^3 - Ax}{x^2+A}$).",
+            "A1: Simplify to $\\frac{x^3 - Ax}{x^2+A}$ and factor to $\\frac{x(x^2-A)}{x^2+A}$ (AG). Award no marks for numerical approaches."
+          ],
+          "examinerNotes": "You can also perform polynomial long division of $x^3 - Ax$ by $x^2 + A$, obtaining quotient $x$ and remainder $-2Ax$."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, determine the equation of the oblique asymptote to the curve.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the limit as $x \\to \\pm\\infty$",
+              "explanation": "As $x \\to \\pm\\infty$, the remainder term $\\frac{2Ax}{x^2 + A} \\to 0$ because the degree of the denominator exceeds that of the numerator.",
+              "math": "\\lim_{x \\to \\pm\\infty} \\frac{2Ax}{x^2 + A} = 0 \\implies y = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: Oblique asymptote is $y = x$ (since $\\frac{2Ax}{x^2+A} \\to 0$ as $x \\to \\pm\\infty$). Award A0 if not given as an equation."
+          ],
+          "examinerNotes": "Always write asymptotes as equations: $y = x$, not just $x$."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the coordinates of a point on the curve where the oblique asymptote is parallel to the tangent to the curve at that point.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Match the gradient of the asymptote",
+              "explanation": "The oblique asymptote $y = x$ has gradient $1$. From part (c), $f'(\\sqrt{A}) = 1$, and at $x = \\sqrt{A}$, $f(\\sqrt{A}) = 0$. (By odd symmetry, $(-\\sqrt{A}, 0)$ also works.)",
+              "math": "f'(\\sqrt{A}) = 1 \\text{ and } f(\\sqrt{A}) = 0 \\implies (\\sqrt{A},\\, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1: $(\\sqrt{A}, 0)$ OR $(-\\sqrt{A}, 0)$."
+          ],
+          "examinerNotes": "Only one point is requested; either $(\\sqrt{A}, 0)$ or $(-\\sqrt{A}, 0)$ earns full credit."
+        },
+        {
+          "part": "(e)",
+          "context": "Now consider the differential equation\n$$x^2 \\frac{\\mathrm{d}y}{\\mathrm{d}x} = x(x + y) - y^2, \\quad x \\neq 0,\\; y \\neq \\pm x.$$\nUsing the substitution $y = vx$, the differential equation can be written as\n$$x \\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2.$$",
+          "commandTerm": "Show that",
+          "prompt": "Using partial fractions, show that $\\displaystyle \\int \\frac{1}{1 - v^2}\\,\\mathrm{d}v = \\frac{1}{2} \\ln \\left|\\frac{A(1 + v)}{1 - v}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the partial fractions decomposition",
+              "explanation": "Factor the denominator $1 - v^2 = (1 + v)(1 - v)$ and decompose into partial fractions.",
+              "math": "\\frac{1}{1 - v^2} \\equiv \\frac{B}{1 + v} + \\frac{C}{1 - v}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $B$ and $C$",
+              "explanation": "Multiply through by $(1+v)(1-v)$ to get $1 \\equiv B(1-v) + C(1+v)$. Setting $v = -1$ gives $2B = 1 \\implies B = \\frac{1}{2}$; setting $v = 1$ gives $2C = 1 \\implies C = \\frac{1}{2}$.",
+              "math": "B = \\frac{1}{2}, \\quad C = \\frac{1}{2} \\implies \\int \\frac{1}{1-v^2}\\,\\mathrm{d}v = \\int \\left(\\frac{\\frac{1}{2}}{1+v} + \\frac{\\frac{1}{2}}{1-v}\\right)\\mathrm{d}v",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate each term carefully",
+              "explanation": "Integrate both terms using $\\int \\frac{\\mathrm{d}u}{u} = \\ln|u| + c$, remembering the chain-rule factor of $-1$ on the second term.",
+              "math": "= \\frac{1}{2}\\ln|1 + v| - \\frac{1}{2}\\ln|1 - v| + \\frac{1}{2}\\ln A",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Combine using logarithm laws",
+              "explanation": "Factor out $\\frac{1}{2}$ and apply $\\ln p - \\ln q + \\ln r = \\ln\\left|\\frac{pr}{q}\\right|$ (with $A > 0$, or write $c = \\frac{1}{2}\\ln A$).",
+              "math": "= \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Note: Award no marks for attempts at integration that do not involve partial fractions.",
+            "(M1): Attempt to write $\\frac{1}{1-v^2}$ in the form $\\frac{B}{1+v} + \\frac{C}{1-v}$.",
+            "A1: $B = \\frac{1}{2}$ and $C = \\frac{1}{2}$.",
+            "(M1): Attempt to integrate their partial fractions.",
+            "A1A1: $\\frac{1}{2}\\ln|1+v| - \\frac{1}{2}\\ln|1-v|$ (with moduli!) and constant $+\\frac{1}{2}\\ln A$ (or $+c$ rewritten as $\\frac{1}{2}\\ln e^{2c}$ with $e^{2c} = A$).",
+            "AG: $= \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|$."
+          ],
+          "examinerNotes": "Absolute value bars $|\\cdots|$ are mandatory for both A1 marks. Writing $+\\frac{1}{2}\\ln A$ (since $A > 0$) makes combining the logarithms effortless."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that a solution to the original differential equation may be expressed in the form $x^2 = \\left|\\dfrac{A(x + y)}{x - y}\\right|$, where $A$ is a positive constant.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Separate variables",
+              "explanation": "From $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1 - v^2$, separate variables and integrate both sides.",
+              "math": "\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1 - v^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply part (e)",
+              "explanation": "Evaluate the left-hand side and substitute the result from part (e) on the right-hand side (the constant of integration is already absorbed into $A$).",
+              "math": "\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use the power rule of logarithms and exponentiate",
+              "explanation": "Multiply both sides by $2$, apply $2\\ln|x| = \\ln(x^2)$, and remove the logarithms by exponentiating.",
+              "math": "\\ln|x|^2 = \\ln\\left|\\frac{A(1 + v)}{1 - v}\\right| \\implies x^2 = \\left|\\frac{A(1 + v)}{1 - v}\\right|",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute back $v = \\frac{y}{x}$ and simplify",
+              "explanation": "Replace $v$ with $\\frac{y}{x}$, then multiply numerator and denominator inside the modulus by $x$.",
+              "math": "x^2 = \\left|\\frac{A\\left(1 + \\frac{y}{x}\\right)}{1 - \\frac{y}{x}}\\right| = \\left|\\frac{A(x + y)}{x - y}\\right|",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1): Attempt to separate variables and integrate $\\int \\frac{\\mathrm{d}x}{x} = \\int \\frac{\\mathrm{d}v}{1-v^2}$.",
+            "A1: $\\ln|x| = \\frac{1}{2}\\ln\\left|\\frac{A(1+v)}{1-v}\\right|$.",
+            "(M1): Attempt to use power rule of logs.",
+            "A1: $|x| = \\left|\\frac{A(1+v)}{1-v}\\right|^{1/2}$ or $x^2 = \\left|\\frac{A(1+v)}{1-v}\\right|$.",
+            "A1: $x^2 = \\left|\\frac{A(1+y/x)}{1-y/x}\\right| \\implies x^2 = \\left|\\frac{A(x+y)}{x-y}\\right|$ (AG). Award at most (M1)A1(M1)A1A0 for incorrect use or omission of moduli."
+          ],
+          "examinerNotes": "Note that $|x|^2 = x^2$ for real $x$, so the modulus bars on $x^2$ can be dropped while retaining the modulus bars on the fraction."
+        },
+        {
+          "part": "(g)",
+          "context": "Now consider only the case where $\\dfrac{A(x + y)}{x - y} > 0$.",
+          "commandTerm": "Show that",
+          "prompt": "Show that a solution to the original differential equation is $y = \\dfrac{x(x^2 - A)}{x^2 + A}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Drop the absolute value bars",
+              "explanation": "Because $\\frac{A(x+y)}{x-y} > 0$, the absolute value equals the expression itself.",
+              "math": "x^2 = \\frac{A(x + y)}{x - y}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Clear the denominator and expand",
+              "explanation": "Multiply both sides by $(x - y)$ and expand both sides.",
+              "math": "x^2(x - y) = A(x + y) \\implies x^3 - x^2 y = Ax + Ay",
+              "markTag": "M1"
+            },
+            {
+              "label": "Group and factor terms containing $y$",
+              "explanation": "Move all terms with $y$ to the right-hand side and all other terms to the left-hand side, then factor out $y$ (and $x$ on the left).",
+              "math": "x^3 - Ax = x^2 y + Ay \\implies x(x^2 - A) = y(x^2 + A)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide to isolate $y$",
+              "explanation": "Divide both sides by $x^2 + A$ (which is strictly positive since $A > 0$).",
+              "math": "y = \\frac{x(x^2 - A)}{x^2 + A}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(A1): $x^2 = \\frac{A(x+y)}{x-y}$.",
+            "M1: Attempt to clear denominator ($x^2(x-y) = A(x+y) \\implies x^3 - x^2y = Ax + Ay$).",
+            "M1: Attempt to isolate $y$ ($x^3 - Ax = x^2y + Ay$).",
+            "A1: $x(x^2 - A) = y(x^2 + A)$ (or $x^3 - Ax = y(x^2 + A)$). The $y$ must be factored out for the final A1.",
+            "AG: $y = \\frac{x(x^2 - A)}{x^2 + A}$."
+          ],
+          "examinerNotes": "Make sure you explicitly factor $y(x^2 + A)$ before dividing by $x^2 + A$ to earn the final A1."
+        }
+      ]
+    }
+  ]
+}
