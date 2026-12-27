@@ -124,7 +124,12 @@
     '\\$': '$',
     '\\{': '{',
     '\\}': '}',
-    '\\|': '‖'
+    '\\|': '‖',
+    '\\bullet': '•',
+    '\\triangle': '△',
+    '\\lvert': '|',
+    '\\rvert': '|',
+    '\\setminus': '∖'
   };
 
   const BLACKBOARD_BOLD = {
@@ -455,9 +460,42 @@
           const grp = readGroup(expr, i);
           i = grp.next;
           out += `<span class="math-accent math-tilde">${renderExpr(grp.content)}</span>`;
-        } else if (fullCmd === '\\displaystyle' || fullCmd === '\\textstyle') {
+        } else if (fullCmd === '\\displaystyle' || fullCmd === '\\textstyle' || fullCmd === '\\limits') {
           continue;
-        } else if (fullCmd === '\\left' || fullCmd === '\\right') {
+        } else if (fullCmd === '\\underline') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          out += `<span class="math-underline">${renderExpr(grp.content)}</span>`;
+        } else if (fullCmd === '\\hspace') {
+          const grp = readGroup(expr, i);
+          i = grp.next;
+          const rawLen = grp.content.trim();
+          const safeLen = /^-?\d+(?:\.\d+)?(?:em|ex|px|rem|ch|pt)$/.test(rawLen) ? rawLen : '1em';
+          out += `<span class="math-hspace" style="display:inline-block;width:${safeLen}"></span>`;
+        } else if (fullCmd === '\\xrightarrow' || fullCmd === '\\xleftarrow' || fullCmd === '\\xrightleftharpoons') {
+          let below = '';
+          if (expr[i] === '[') {
+            const close = expr.indexOf(']', i);
+            if (close !== -1) {
+              below = expr.slice(i + 1, close);
+              i = close + 1;
+            }
+          }
+          const above = readGroup(expr, i);
+          i = above.next;
+          const glyph = fullCmd === '\\xleftarrow' ? '←' : (fullCmd === '\\xrightleftharpoons' ? '⇌' : '→');
+          out += `<span class="math-xarrow"><span class="math-xarrow-top">${renderExpr(above.content)}</span><span class="math-xarrow-mid">${glyph}</span>${below ? `<span class="math-xarrow-bot">${renderExpr(below)}</span>` : ''}</span>`;
+        } else if (fullCmd === '\\underset') {
+          const annotation = readGroup(expr, i);
+          const base = readGroup(expr, annotation.next);
+          i = base.next;
+          out += `<span class="math-stack"><span class="math-stack-base">${renderExpr(base.content)}</span><span class="math-stack-sub">${renderExpr(annotation.content)}</span></span>`;
+        } else if (fullCmd === '\\overset') {
+          const annotation = readGroup(expr, i);
+          const base = readGroup(expr, annotation.next);
+          i = base.next;
+          out += `<span class="math-stack"><span class="math-stack-sup">${renderExpr(annotation.content)}</span><span class="math-stack-base">${renderExpr(base.content)}</span></span>`;
+        } else if (fullCmd === '\\left' || fullCmd === '\\right' || fullCmd === '\\bigl' || fullCmd === '\\bigr' || fullCmd === '\\big' || fullCmd === '\\Big') {
           while (i < len && expr[i] === ' ') i++;
           if (i < len) {
             let d = expr[i];

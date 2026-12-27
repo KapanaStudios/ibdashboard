@@ -584,9 +584,9 @@
         archBtn.style.display = 'block';
         archBtn.classList.toggle('active', state.filters.showArchived);
         archBtn.setAttribute('aria-pressed', state.filters.showArchived ? 'true' : 'false');
-        archLbl.textContent = state.filters.showArchived
-          ? `📦 Showing Archived Secondary (${totalArchivedInClass}) — Hide`
-          : `📦 Show Archived Secondary (${totalArchivedInClass})`;
+        archLbl.innerHTML = state.filters.showArchived
+          ? `${I ? I.svg('archive', 'ib-icon-sm') : ''} Showing Archived Secondary (${totalArchivedInClass}) — Hide`
+          : `${I ? I.svg('archive', 'ib-icon-sm') : ''} Show Archived Secondary (${totalArchivedInClass})`;
       } else {
         archBtn.style.display = 'none';
       }
@@ -598,7 +598,7 @@
         : 'No questions match these filters.';
       rail.innerHTML = `<div class="rail-empty">${emptyMsg}</div>` +
         (hiddenArchived > 0
-          ? `<button type="button" class="rail-archive-hint" id="rail-show-archived-btn">📦 ${hiddenArchived} archived secondary ${hiddenArchived === 1 ? 'question matches' : 'questions match'} — Click to show</button>`
+          ? `<button type="button" class="rail-archive-hint" id="rail-show-archived-btn">${I ? I.svg('archive', 'ib-icon-sm') : ''} ${hiddenArchived} archived secondary ${hiddenArchived === 1 ? 'question matches' : 'questions match'} — Click to show</button>`
           : '');
       const hintBtn = document.getElementById('rail-show-archived-btn');
       if (hintBtn) {
@@ -780,11 +780,11 @@
       <div class="draw-pad" data-draw-pad data-draw-key="${M.escapeHtml(padKey)}" data-draw-cfg="${cfgJson}">
         <div class="draw-toolbar">
           <div class="draw-tools-group">
-            <button type="button" class="draw-tool-btn active" data-tool="pen" title="Pen" aria-label="Pen">✏️<span class="draw-btn-label"> Pen</span></button>
-            <button type="button" class="draw-tool-btn" data-tool="line" title="Line" aria-label="Line">📏<span class="draw-btn-label"> Line</span></button>
+            <button type="button" class="draw-tool-btn active" data-tool="pen" title="Pen" aria-label="Pen">${I ? I.svg('pencil', 'ib-icon-sm') : ''}<span class="draw-btn-label"> Pen</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="line" title="Line" aria-label="Line">${I ? I.svg('ruler', 'ib-icon-sm') : ''}<span class="draw-btn-label"> Line</span></button>
             <button type="button" class="draw-tool-btn" data-tool="arrow" title="Arrow" aria-label="Arrow">↗<span class="draw-btn-label"> Arrow</span></button>
             <button type="button" class="draw-tool-btn" data-tool="point" title="Point" aria-label="Point">✕<span class="draw-btn-label"> Point</span></button>
-            <button type="button" class="draw-tool-btn" data-tool="label" title="Label" aria-label="Label">🅰<span class="draw-btn-label"> Label</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="label" title="Label" aria-label="Label"><span class="draw-btn-label">Label</span></button>
           </div>
           <div class="draw-tools-group">
             <button type="button" class="draw-color-dot active" data-color="#2563eb" style="background:#2563eb;" title="Blue" aria-label="Blue"></button>
@@ -793,7 +793,7 @@
             <button type="button" class="draw-color-dot" data-color="ink" style="background:#475569;" title="Ink" aria-label="Ink"></button>
             <button type="button" class="draw-tool-btn" data-draw-act="undo" title="Undo" aria-label="Undo">↩<span class="draw-btn-label"> Undo</span></button>
             <button type="button" class="draw-tool-btn" data-draw-act="redo" title="Redo" aria-label="Redo">↪<span class="draw-btn-label"> Redo</span></button>
-            <button type="button" class="draw-tool-btn" data-draw-act="clear" title="Clear canvas" aria-label="Clear canvas">🗑<span class="draw-btn-label"> Clear</span></button>
+            <button type="button" class="draw-tool-btn" data-draw-act="clear" title="Clear canvas" aria-label="Clear canvas">${I ? I.svg('trash', 'ib-icon-sm') : ''}<span class="draw-btn-label"> Clear</span></button>
           </div>
         </div>
         <div class="draw-canvas-wrap">
@@ -873,10 +873,10 @@
           hasMs
             ? `
           <div class="ms-wrap">
-            <button type="button" class="btn btn-accent" data-toggle-ms="ms-${pIdx}">📋 Official Markscheme &amp; Notes</button>
+            <button type="button" class="btn btn-accent" data-toggle-ms="ms-${pIdx}">${I ? I.svg('clipboard', 'ib-icon-sm') : ''} Official Markscheme &amp; Notes</button>
             <div class="ms-panel" id="ms-${pIdx}">
               ${msBullets ? `<div class="ms-title">Official Markscheme Points</div><ul class="ms-list">${msBullets}</ul>` : ''}
-              ${part.examinerNotes ? `<div class="examiner-note"><strong>💡 Examiner Tip:</strong> ${M.formatRichText(part.examinerNotes)}</div>` : ''}
+              ${part.examinerNotes ? `<div class="examiner-note"><strong>${I ? I.svg('lightbulb', 'ib-icon-sm') : ''} Examiner Tip:</strong> ${M.formatRichText(part.examinerNotes)}</div>` : ''}
             </div>
           </div>
         `
@@ -942,7 +942,7 @@
             ${q.totalMarks ? `<span class="q-meta-marks"><span aria-hidden="true">·</span> <span>${q.totalMarks} ${q.totalMarks === 1 ? 'mark' : 'marks'}</span></span>` : ''}
           </div>
           <div class="q-eyebrow-badges">
-            ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1))}</span>` : ''}
+            ${!q.pdfUrl && q.difficulty && q.difficulty !== 'unrated' ? `<span class="diff-badge ${M.escapeHtml(q.difficulty)}">${M.escapeHtml(q.difficulty === 'hl' ? 'HL' : q.difficulty === 'sl' ? 'SL' : q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1))}</span>` : ''}
             ${q.archived ? '<span class="diff-badge archived-tag">Archived</span>' : ''}
             ${solved ? '<span class="pill solved-pill">✓ Solved</span>' : ''}
             ${hasInlineParts || q.context || q.stem ? `<button type="button" class="q-copy-btn" id="btn-copy-question" title="Copy question as text" aria-label="Copy question as text">${I ? I.svg('copy', 'ib-icon-sm') : 'Copy'}</button>` : ''}
