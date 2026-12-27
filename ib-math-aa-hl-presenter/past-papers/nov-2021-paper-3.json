@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Investigation)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics: Analysis & Approaches HL — November 2021 Paper 3",
+  "questions": [
+    {
+      "id": "math-nov21-p3-q1",
+      "label": "Hyperbolic Functions, Complex Circular Identities, and Rotated Hyperbolas",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 25,
+      "source": "IB Math AA HL Paper 3 — November 2021 (Q1)",
+      "subtopics": [
+        "hyperbolic functions",
+        "exponential functions",
+        "Euler's formula",
+        "trigonometric identities",
+        "hyperbola sketching",
+        "rotations in the plane"
+      ],
+      "context": "In this question you will explore some of the properties of special functions $f$ and $g$ and their relationship with the trigonometric functions, sine and cosine.\n\nFunctions $f$ and $g$ are defined as $f(z) = \\dfrac{\\mathrm{e}^z + \\mathrm{e}^{-z}}{2}$ and $g(z) = \\dfrac{\\mathrm{e}^z - \\mathrm{e}^{-z}}{2}$, where $z \\in \\mathbb{C}$.\n\nConsider $t$ and $u$, such that $t, u \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Verify",
+          "prompt": "Verify that $u = f(t)$ satisfies the differential equation $\\dfrac{\\mathrm{d}^2 u}{\\mathrm{d}t^2} = u$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the first derivative $f'(t)$",
+              "explanation": "Differentiate $f(t) = \\frac{\\mathrm{e}^t + \\mathrm{e}^{-t}}{2}$ with respect to $t$ using $\\frac{\\mathrm{d}}{\\mathrm{d}t}(\\mathrm{e}^{-t}) = -\\mathrm{e}^{-t}$.",
+              "math": "\\frac{\\mathrm{d}u}{\\mathrm{d}t} = f'(t) = \\frac{\\mathrm{e}^t - \\mathrm{e}^{-t}}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the second derivative $f''(t)$",
+              "explanation": "Differentiate again with respect to $t$ to recover $f(t) = u$.",
+              "math": "\\frac{\\mathrm{d}^2 u}{\\mathrm{d}t^2} = f''(t) = \\frac{\\mathrm{e}^t + \\mathrm{e}^{-t}}{2} = f(t) = u",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "$f'(t) = \\frac{\\mathrm{e}^t - \\mathrm{e}^{-t}}{2}$ [A1]",
+            "$f''(t) = \\frac{\\mathrm{e}^t + \\mathrm{e}^{-t}}{2} = f(t)$ [A1 AG]"
+          ],
+          "examinerNotes": "Note that $f(t) = \\cosh t$ and $g(t) = \\sinh t$, and $f'(t) = g(t),\\ g'(t) = f(t)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $(f(t))^2 + (g(t))^2 = f(2t)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute the definitions of $f(t)$ and $g(t)$",
+              "explanation": "Write $(f(t))^2 + (g(t))^2$ in terms of $\\mathrm{e}^t$ and $\\mathrm{e}^{-t}$.",
+              "math": "(f(t))^2 + (g(t))^2 = \\left(\\frac{\\mathrm{e}^t + \\mathrm{e}^{-t}}{2}\\right)^2 + \\left(\\frac{\\mathrm{e}^t - \\mathrm{e}^{-t}}{2}\\right)^2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand both squares",
+              "explanation": "Use $(\\mathrm{e}^t \\pm \\mathrm{e}^{-t})^2 = \\mathrm{e}^{2t} \\pm 2\\mathrm{e}^t\\mathrm{e}^{-t} + \\mathrm{e}^{-2t} = \\mathrm{e}^{2t} \\pm 2 + \\mathrm{e}^{-2t}$.",
+              "math": "= \\frac{(\\mathrm{e}^{2t} + 2 + \\mathrm{e}^{-2t}) + (\\mathrm{e}^{2t} - 2 + \\mathrm{e}^{-2t})}{4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify and match $f(2t)$",
+              "explanation": "The $+2$ and $-2$ cancel, leaving $\\frac{2\\mathrm{e}^{2t} + 2\\mathrm{e}^{-2t}}{4}$.",
+              "math": "= \\frac{2(\\mathrm{e}^{2t} + \\mathrm{e}^{-2t})}{4} = \\frac{\\mathrm{e}^{2t} + \\mathrm{e}^{-2t}}{2} = f(2t)",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Substitute $f(t)$ and $g(t)$ into $(f(t))^2 + (g(t))^2$ [M1]",
+            "Expand: $\\frac{(\\mathrm{e}^{2t} + 2 + \\mathrm{e}^{-2t}) + (\\mathrm{e}^{2t} - 2 + \\mathrm{e}^{-2t})}{4}$ [(M1)]",
+            "Simplify to $\\frac{\\mathrm{e}^{2t} + \\mathrm{e}^{-2t}}{2} = f(2t)$ [A1 AG]"
+          ],
+          "examinerNotes": "This is the hyperbolic double-angle identity $\\cosh^2 t + \\sinh^2 t = \\cosh(2t)$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Using $\\mathrm{e}^{\\mathrm{i}u} = \\cos u + \\mathrm{i}\\sin u$, find an expression, in terms of $\\sin u$ and $\\cos u$, for $f(\\mathrm{i}u)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $\\mathrm{e}^{-\\mathrm{i}u}$ using even/odd properties",
+              "explanation": "Replace $u$ by $-u$ in Euler's formula, using $\\cos(-u) = \\cos u$ and $\\sin(-u) = -\\sin u$.",
+              "math": "\\mathrm{e}^{-\\mathrm{i}u} = \\cos(-u) + \\mathrm{i}\\sin(-u) = \\cos u - \\mathrm{i}\\sin u",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute into $f(\\mathrm{i}u)$ and simplify",
+              "explanation": "Substitute $\\mathrm{e}^{\\mathrm{i}u}$ and $\\mathrm{e}^{-\\mathrm{i}u}$ into $f(\\mathrm{i}u) = \\frac{\\mathrm{e}^{\\mathrm{i}u} + \\mathrm{e}^{-\\mathrm{i}u}}{2}$.",
+              "math": "f(\\mathrm{i}u) = \\frac{(\\cos u + \\mathrm{i}\\sin u) + (\\cos u - \\mathrm{i}\\sin u)}{2} = \\frac{2\\cos u}{2} = \\cos u",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute $\\mathrm{e}^{\\mathrm{i}u} = \\cos u + \\mathrm{i}\\sin u$ into $f$ [(M1)]",
+            "Obtain $\\mathrm{e}^{-\\mathrm{i}u} = \\cos u - \\mathrm{i}\\sin u$ [(A1)]",
+            "$f(\\mathrm{i}u) = \\cos u$ [A1]"
+          ],
+          "examinerNotes": "This establishes the classic link $\\cosh(\\mathrm{i}u) = \\cos u$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Using $\\mathrm{e}^{\\mathrm{i}u} = \\cos u + \\mathrm{i}\\sin u$, find an expression, in terms of $\\sin u$ and $\\cos u$, for $g(\\mathrm{i}u)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute into $g(\\mathrm{i}u)$ and simplify",
+              "explanation": "Substitute $\\mathrm{e}^{\\mathrm{i}u} = \\cos u + \\mathrm{i}\\sin u$ and $\\mathrm{e}^{-\\mathrm{i}u} = \\cos u - \\mathrm{i}\\sin u$ into $g(\\mathrm{i}u) = \\frac{\\mathrm{e}^{\\mathrm{i}u} - \\mathrm{e}^{-\\mathrm{i}u}}{2}$.",
+              "math": "g(\\mathrm{i}u) = \\frac{(\\cos u + \\mathrm{i}\\sin u) - (\\cos u - \\mathrm{i}\\sin u)}{2} = \\frac{2\\mathrm{i}\\sin u}{2} = \\mathrm{i}\\sin u",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute and attempt to simplify: $\\frac{\\cos u + \\mathrm{i}\\sin u - \\cos u + \\mathrm{i}\\sin u}{2}$ [(M1)]",
+            "$g(\\mathrm{i}u) = \\mathrm{i}\\sin u$ [A1]"
+          ],
+          "examinerNotes": "Watch the factor of $\\mathrm{i}$: $g(\\mathrm{i}u) = \\mathrm{i}\\sin u$, not $\\sin u$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find, and simplify, an expression for $(f(\\mathrm{i}u))^2 + (g(\\mathrm{i}u))^2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute part (c) results and simplify using $\\mathrm{i}^2 = -1$",
+              "explanation": "Use $f(\\mathrm{i}u) = \\cos u$, $g(\\mathrm{i}u) = \\mathrm{i}\\sin u$, and the IB Data Booklet double-angle identity $\\cos 2u = \\cos^2 u - \\sin^2 u$.",
+              "math": "(f(\\mathrm{i}u))^2 + (g(\\mathrm{i}u))^2 = (\\cos u)^2 + (\\mathrm{i}\\sin u)^2 = \\cos^2 u - \\sin^2 u = \\cos 2u",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute expressions found in part (c) [(M1)]",
+            "$\\cos^2 u - \\sin^2 u$ (or $\\cos 2u$, or equivalent with all imaginary parts removed) [A1]"
+          ],
+          "examinerNotes": "Notice how this matches part (b) with $t = \\mathrm{i}u$: $f(2\\mathrm{i}u) = \\cos(2u)$!"
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $(f(t))^2 - (g(t))^2 = (f(\\mathrm{i}u))^2 - (g(\\mathrm{i}u))^2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Evaluate the left-hand side $(f(t))^2 - (g(t))^2$",
+              "explanation": "Substitute the exponential definitions and expand both squares.",
+              "math": "(f(t))^2 - (g(t))^2 = \\frac{(\\mathrm{e}^t + \\mathrm{e}^{-t})^2 - (\\mathrm{e}^t - \\mathrm{e}^{-t})^2}{4} = \\frac{(\\mathrm{e}^{2t} + 2 + \\mathrm{e}^{-2t}) - (\\mathrm{e}^{2t} - 2 + \\mathrm{e}^{-2t})}{4} = \\frac{4}{4} = 1",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Evaluate the right-hand side $(f(\\mathrm{i}u))^2 - (g(\\mathrm{i}u))^2$",
+              "explanation": "Use $f(\\mathrm{i}u) = \\cos u$, $g(\\mathrm{i}u) = \\mathrm{i}\\sin u$, and the Pythagorean identity $\\cos^2 u + \\sin^2 u = 1$.",
+              "math": "(f(\\mathrm{i}u))^2 - (g(\\mathrm{i}u))^2 = \\cos^2 u - (\\mathrm{i}\\sin u)^2 = \\cos^2 u + \\sin^2 u = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Conclude equality",
+              "explanation": "Since both sides equal $1$ for all $t, u \\in \\mathbb{R}$, they are identically equal.",
+              "math": "(f(t))^2 - (g(t))^2 = 1 = (f(\\mathrm{i}u))^2 - (g(\\mathrm{i}u))^2",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Substitute $f(t)$ and $g(t)$ into $(f(t))^2 - (g(t))^2$ [M1]",
+            "$\\frac{(\\mathrm{e}^{2t} + \\mathrm{e}^{-2t} + 2) - (\\mathrm{e}^{2t} + \\mathrm{e}^{-2t} - 2)}{4}$ [A1]",
+            "$= \\frac{4}{4} = 1$ [A1]",
+            "$(f(\\mathrm{i}u))^2 - (g(\\mathrm{i}u))^2 = \\cos^2 u + \\sin^2 u = 1$, hence LHS $=$ RHS [M1 AG]"
+          ],
+          "examinerNotes": "Watch the sign on $-(\\mathrm{i}\\sin u)^2 = -(-\\sin^2 u) = +\\sin^2 u$!"
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Sketch",
+          "context": "The functions $\\cos x$ and $\\sin x$ are known as circular functions as the general point $(\\cos\\theta, \\sin\\theta)$ defines points on the unit circle with equation $x^2 + y^2 = 1$.\n\nThe functions $f(x)$ and $g(x)$ are known as hyperbolic functions, as the general point $(f(\\theta), g(\\theta))$ defines points on a curve known as a hyperbola with equation $x^2 - y^2 = 1$. This hyperbola has two asymptotes.",
+          "prompt": "Sketch the graph of $x^2 - y^2 = 1$, stating the coordinates of any axis intercepts and the equation of each asymptote.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Find the axis intercepts and asymptotes",
+              "explanation": "Setting $y = 0$ gives $x^2 = 1 \\implies x = \\pm 1$, so the $x$-intercepts are $(-1, 0)$ and $(1, 0)$ (no $y$-intercepts since $x^2 = 1 + y^2 \\ge 1$). Writing $y = \\pm\\sqrt{x^2 - 1} = \\pm|x|\\sqrt{1 - \\frac{1}{x^2}}$, as $|x| \\to \\infty$, the curve approaches the asymptotes $y = x$ and $y = -x$.",
+              "math": "\\text{Intercepts: } (-1, 0),\\ (1, 0); \\qquad \\text{Asymptotes: } y = x,\\ y = -x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Sketch both branches of the hyperbola",
+              "explanation": "Draw two symmetric branches opening left and right from $(-1, 0)$ and $(1, 0)$, approaching the dashed lines $y = x$ and $y = -x$ in all four quadrants.",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2021-paper-3/q1f-answer.svg",
+                  "alt": "Sketch of hyperbola x^2 - y^2 = 1 with x-intercepts (-1, 0) and (1, 0) and asymptotes y = x and y = -x",
+                  "caption": "Answer key sketch of $x^2 - y^2 = 1$ with vertices $(-1, 0)$, $(1, 0)$ and asymptotes $y = x$, $y = -x$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct curves in the upper quadrants [A1]",
+            "Correct curves in the lower quadrants [A1]",
+            "Correct $x$-intercepts $(-1, 0)$ and $(1, 0)$ [A1]",
+            "Correct asymptotes $y = x$ and $y = -x$ [A1]"
+          ],
+          "examinerNotes": "Note that $x^2 - y^2 = 1$ has NO points in the strip $-1 < x < 1$, and its branches lie strictly between the asymptotes on the $x$-axis side."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "context": "The hyperbola with equation $x^2 - y^2 = 1$ can be rotated to coincide with the curve defined by $xy = k$, $k \\in \\mathbb{R}$.",
+          "prompt": "Find the possible values of $k$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Determine the rotation angles needed",
+              "explanation": "The asymptotes of $x^2 - y^2 = 1$ are $y = x$ and $y = -x$ (at $\\pm 45^\\circ$ to the axes), whereas the asymptotes of $xy = k$ are the coordinate axes $x = 0$ and $y = 0$. Therefore, we must rotate $x^2 - y^2 = 1$ about the origin by $+45^\\circ$ (anticlockwise) or $-45^\\circ$ (clockwise).",
+              "math": "\\theta = \\pm 45^\\circ = \\pm\\frac{\\pi}{4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Rotate the vertex $(1, 0)$ by $\\pm 45^\\circ$",
+              "explanation": "Rotating $(1, 0)$ (which is at distance $1$ from the origin) by $\\pm 45^\\circ$ maps it to $(\\cos(\\pm 45^\\circ), \\sin(\\pm 45^\\circ))$.",
+              "math": "(1, 0) \\mapsto \\left(\\frac{1}{\\sqrt{2}},\\ \\pm\\frac{1}{\\sqrt{2}}\\right)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute into $xy = k$ to find both values of $k$",
+              "explanation": "Since the rotated vertex lies on $xy = k$, multiply its $x$- and $y$-coordinates.",
+              "math": "k = \\left(\\frac{1}{\\sqrt{2}}\\right)\\left(\\pm\\frac{1}{\\sqrt{2}}\\right) = \\pm\\frac{1}{2}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to rotate by $45^\\circ$ in either direction [(M1)]",
+            "Attempt to rotate a particular point, e.g. $(1, 0)$ [(M1)]",
+            "$(1, 0)$ rotates to $\\left(\\frac{1}{\\sqrt{2}}, \\pm\\frac{1}{\\sqrt{2}}\\right)$ (or similar) [(A1)]",
+            "$k = \\frac{1}{2}$ and $k = -\\frac{1}{2}$ [A1A1]"
+          ],
+          "examinerNotes": "Don't forget the clockwise rotation ($-45^\\circ$), which places the branches in Quadrants II and IV and gives the second value $k = -\\frac{1}{2}$!"
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p3-q2",
+      "label": "Solving a Coupled System of Linear Differential Equations",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 30,
+      "source": "IB Math AA HL Paper 3 — November 2021 (Q2)",
+      "subtopics": [
+        "differential equations",
+        "coupled systems",
+        "separation of variables",
+        "integrating factor",
+        "second-order linear ODEs",
+        "characteristic equation"
+      ],
+      "context": "In this question you will be exploring the strategies required to solve a system of linear differential equations.\n\nConsider the system of linear differential equations of the form:\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - y \\quad \\text{and} \\quad \\frac{\\mathrm{d}y}{\\mathrm{d}t} = ax + y,$$\nwhere $x, y, t \\in \\mathbb{R}^+$ and $a$ is a parameter.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "First consider the case where $a = 0$.",
+          "prompt": "By solving the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = y$, show that $y = A\\mathrm{e}^t$ where $A$ is a constant.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Separate variables and integrate",
+              "explanation": "Divide by $y > 0$ and integrate both sides with respect to $t$.",
+              "math": "\\int \\frac{1}{y}\\,\\mathrm{d}y = \\int 1\\,\\mathrm{d}t",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integrals and exponentiate",
+              "explanation": "Include the constant of integration $c$ and set $A = \\mathrm{e}^c$.",
+              "math": "\\ln y = t + c \\implies y = \\mathrm{e}^{t + c} = \\mathrm{e}^c \\mathrm{e}^t = A\\mathrm{e}^t",
+              "markTag": "A1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Separate variables: $\\int \\frac{\\mathrm{d}y}{y} = \\int \\mathrm{d}t$ [(M1)]",
+            "$\\ln y = t + c$ (A1 for $\\ln y$, A1 for $t + c$) [A1A1]",
+            "$y = A\\mathrm{e}^t$ [AG]"
+          ],
+          "examinerNotes": "Because $y \\in \\mathbb{R}^+$, $\\ln|y| = \\ln y$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} - x = -A\\mathrm{e}^t$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $y = A\\mathrm{e}^t$ into $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - y$",
+              "explanation": "Replace $y$ with $A\\mathrm{e}^t$ and move $x$ to the left-hand side.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - A\\mathrm{e}^t \\implies \\frac{\\mathrm{d}x}{\\mathrm{d}t} - x = -A\\mathrm{e}^t",
+              "markTag": "M1AG"
+            }
+          ],
+          "markscheme": [
+            "Substitute $y = A\\mathrm{e}^t$ into $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - y$ and rearrange to $\\frac{\\mathrm{d}x}{\\mathrm{d}t} - x = -A\\mathrm{e}^t$ [M1 AG]"
+          ],
+          "examinerNotes": "Show the substitution line $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - A\\mathrm{e}^t$ before rearranging."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the differential equation in part (a)(ii) to find $x$ as a function of $t$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute the integrating factor",
+              "explanation": "From the IB Data Booklet, for $\\frac{\\mathrm{d}x}{\\mathrm{d}t} + P(t)x = Q(t)$ with $P(t) = -1$, the integrating factor is $I(t) = \\mathrm{e}^{\\int -1\\,\\mathrm{d}t}$.",
+              "math": "I(t) = \\mathrm{e}^{\\int -1\\,\\mathrm{d}t} = \\mathrm{e}^{-t}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Multiply through by $\\mathrm{e}^{-t}$ and integrate",
+              "explanation": "The left-hand side becomes $\\frac{\\mathrm{d}}{\\mathrm{d}t}(x\\mathrm{e}^{-t})$, and on the right-hand side $\\mathrm{e}^t \\cdot \\mathrm{e}^{-t} = 1$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(x\\mathrm{e}^{-t}\\right) = -A \\implies x\\mathrm{e}^{-t} = -At + D",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Isolate $x(t)$",
+              "explanation": "Multiply both sides by $\\mathrm{e}^t$ (where $D$ is an arbitrary constant).",
+              "math": "x = (-At + D)\\mathrm{e}^t",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Integrating factor $I(t) = \\mathrm{e}^{\\int -1\\,\\mathrm{d}t} = \\mathrm{e}^{-t}$ [(M1)(A1)]",
+            "$x\\mathrm{e}^{-t} = -At + D$ [(A1)]",
+            "$x = (-At + D)\\mathrm{e}^t$ (first constant must be $A$, second can be any constant) [A1]"
+          ],
+          "examinerNotes": "Don't forget to multiply the constant of integration $D$ by $\\mathrm{e}^t$ as well!"
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "Now consider the case where $a = -1$.",
+          "prompt": "By differentiating $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = -x + y$ with respect to $t$, show that $\\dfrac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = 2\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -x + y$ with respect to $t$",
+              "explanation": "Apply $\\frac{\\mathrm{d}}{\\mathrm{d}t}$ to both sides.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = -\\frac{\\mathrm{d}x}{\\mathrm{d}t} + \\frac{\\mathrm{d}y}{\\mathrm{d}t}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - y$",
+              "explanation": "Use the first equation of the system to eliminate $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$, then recognize $-x + y = \\frac{\\mathrm{d}y}{\\mathrm{d}t}$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = -(x - y) + \\frac{\\mathrm{d}y}{\\mathrm{d}t} = (-x + y) + \\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}t} + \\frac{\\mathrm{d}y}{\\mathrm{d}t} = 2\\frac{\\mathrm{d}y}{\\mathrm{d}t}",
+              "markTag": "(M1)A1AG"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = -\\frac{\\mathrm{d}x}{\\mathrm{d}t} + \\frac{\\mathrm{d}y}{\\mathrm{d}t}$ [A1]",
+            "Substitute $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - y$: $= -(x - y) + \\frac{\\mathrm{d}y}{\\mathrm{d}t}$ [(M1)]",
+            "Recognise $-x + y = \\frac{\\mathrm{d}y}{\\mathrm{d}t}$ to get $\\frac{\\mathrm{d}y}{\\mathrm{d}t} + \\frac{\\mathrm{d}y}{\\mathrm{d}t} = 2\\frac{\\mathrm{d}y}{\\mathrm{d}t}$ [A1 AG]"
+          ],
+          "examinerNotes": "Eliminating $x$ turns a coupled first-order system into an uncoupled second-order ODE in $y$ alone."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "By substituting $Y = \\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$, show that $Y = B\\mathrm{e}^{2t}$ where $B$ is a constant.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite the ODE in terms of $Y$",
+              "explanation": "Since $Y = \\frac{\\mathrm{d}y}{\\mathrm{d}t}$, we have $\\frac{\\mathrm{d}Y}{\\mathrm{d}t} = \\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2}$.",
+              "math": "\\frac{\\mathrm{d}Y}{\\mathrm{d}t} = 2Y",
+              "markTag": "A1"
+            },
+            {
+              "label": "Separate variables and integrate",
+              "explanation": "Divide by $Y$ and integrate both sides with respect to $t$.",
+              "math": "\\int \\frac{1}{Y}\\,\\mathrm{d}Y = \\int 2\\,\\mathrm{d}t \\implies \\ln|Y| = 2t + c \\implies Y = B\\mathrm{e}^{2t}",
+              "markTag": "M1A1AG"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}Y}{\\mathrm{d}t} = 2Y$ [A1]",
+            "$\\int \\frac{\\mathrm{d}Y}{Y} = \\int 2\\,\\mathrm{d}t$ [M1]",
+            "$\\ln|Y| = 2t + c$ (or $\\ln Y = 2t + c$) $\\implies Y = B\\mathrm{e}^{2t}$ [A1 AG]"
+          ],
+          "examinerNotes": "Notice how the substitution $Y = \\frac{\\mathrm{d}y}{\\mathrm{d}t}$ reduces a second-order ODE with no $y$ term into a separable first-order ODE."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find $y$ as a function of $t$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = B\\mathrm{e}^{2t}$",
+              "explanation": "Integrate directly with respect to $t$, remembering to divide by $2$ and add a constant $C$.",
+              "math": "y = \\int B\\mathrm{e}^{2t}\\,\\mathrm{d}t = \\frac{B}{2}\\mathrm{e}^{2t} + C",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$y = \\int B\\mathrm{e}^{2t}\\,\\mathrm{d}t$ [M1]",
+            "$y = \\frac{B}{2}\\mathrm{e}^{2t} + C$ (first constant must be $B$, second can be any constant) [A1]"
+          ],
+          "examinerNotes": "Choosing $C$ as the integration constant here aligns directly with part (b)(iv)!"
+        },
+        {
+          "part": "(b)(iv)",
+          "commandTerm": "Hence show that",
+          "prompt": "Hence show that $x = -\\dfrac{B}{2}\\mathrm{e}^{2t} + C$, where $C$ is a constant.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rearrange $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -x + y$ for $x$",
+              "explanation": "Using the second equation of the system (with $a = -1$), we get $x = y - \\frac{\\mathrm{d}y}{\\mathrm{d}t}$ without needing any further integration!",
+              "math": "x = y - \\frac{\\mathrm{d}y}{\\mathrm{d}t}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $y$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}t}$",
+              "explanation": "Substitute $y = \\frac{B}{2}\\mathrm{e}^{2t} + C$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = B\\mathrm{e}^{2t}$.",
+              "math": "x = \\left(\\frac{B}{2}\\mathrm{e}^{2t} + C\\right) - B\\mathrm{e}^{2t} = -\\frac{B}{2}\\mathrm{e}^{2t} + C",
+              "markTag": "(M1)A1AG"
+            }
+          ],
+          "markscheme": [
+            "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = B\\mathrm{e}^{2t}$ and their $y = \\frac{B}{2}\\mathrm{e}^{2t} + C$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -x + y$ [M1(M1)]",
+            "$B\\mathrm{e}^{2t} = -x + \\frac{B}{2}\\mathrm{e}^{2t} + C$ [A1]",
+            "$x = -\\frac{B}{2}\\mathrm{e}^{2t} + C$ [AG]"
+          ],
+          "examinerNotes": "Using the algebraic relation $x = y - \\frac{\\mathrm{d}y}{\\mathrm{d}t}$ is much faster and cleaner than solving $\\frac{\\mathrm{d}x}{\\mathrm{d}t} - x = -y$ with an integrating factor."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "context": "Now consider the case where $a = -4$.",
+          "prompt": "Show that $\\dfrac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - 2\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} - 3y = 0$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -4x + y$ with respect to $t$",
+              "explanation": "With $a = -4$, the system is $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - y$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -4x + y$. Differentiate the second equation:",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = -4\\frac{\\mathrm{d}x}{\\mathrm{d}t} + \\frac{\\mathrm{d}y}{\\mathrm{d}t} = -4(x - y) + \\frac{\\mathrm{d}y}{\\mathrm{d}t} = -4x + 4y + \\frac{\\mathrm{d}y}{\\mathrm{d}t}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Eliminate $-4x$ using $-4x = \\frac{\\mathrm{d}y}{\\mathrm{d}t} - y$",
+              "explanation": "From $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -4x + y$, substitute $-4x = \\frac{\\mathrm{d}y}{\\mathrm{d}t} - y$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = \\left(\\frac{\\mathrm{d}y}{\\mathrm{d}t} - y\\right) + 4y + \\frac{\\mathrm{d}y}{\\mathrm{d}t} = 2\\frac{\\mathrm{d}y}{\\mathrm{d}t} + 3y",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Move all terms to the left-hand side",
+              "explanation": "Rearrange to the homogeneous second-order form.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - 2\\frac{\\mathrm{d}y}{\\mathrm{d}t} - 3y = 0",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -4x + y$ to obtain $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = -4\\frac{\\mathrm{d}x}{\\mathrm{d}t} + \\frac{\\mathrm{d}y}{\\mathrm{d}t}$ [M1]",
+            "Attempt to eliminate $x$ using $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = x - y$ and $x = \\frac{1}{4}\\left(y - \\frac{\\mathrm{d}y}{\\mathrm{d}t}\\right)$ [M1]",
+            "$\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = 2\\frac{\\mathrm{d}y}{\\mathrm{d}t} + 3y \\implies \\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - 2\\frac{\\mathrm{d}y}{\\mathrm{d}t} - 3y = 0$ [A1 AG]"
+          ],
+          "examinerNotes": "Substituting $-4x = \\frac{\\mathrm{d}y}{\\mathrm{d}t} - y$ directly avoids introducing fractions $\\frac{1}{4}$!"
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "context": "From previous cases, we might conjecture that a solution to this differential equation is $y = F\\mathrm{e}^{\\lambda t}$, $\\lambda \\in \\mathbb{R}$ and $F$ is a constant.",
+          "prompt": "Find the two values for $\\lambda$ that satisfy $\\dfrac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - 2\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} - 3y = 0$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $y = F\\mathrm{e}^{\\lambda t}$ twice",
+              "explanation": "Compute the first and second derivatives with respect to $t$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\lambda F\\mathrm{e}^{\\lambda t}, \\qquad \\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = \\lambda^2 F\\mathrm{e}^{\\lambda t}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute into the ODE and divide by $F\\mathrm{e}^{\\lambda t} \\ne 0$",
+              "explanation": "Assuming a non-trivial solution ($F \\ne 0$) and noting $\\mathrm{e}^{\\lambda t} > 0$, we obtain the characteristic quadratic equation.",
+              "math": "\\lambda^2 F\\mathrm{e}^{\\lambda t} - 2\\lambda F\\mathrm{e}^{\\lambda t} - 3F\\mathrm{e}^{\\lambda t} = 0 \\implies \\lambda^2 - 2\\lambda - 3 = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Factorise and solve for $\\lambda$",
+              "explanation": "Solve the quadratic equation.",
+              "math": "(\\lambda - 3)(\\lambda + 1) = 0 \\implies \\lambda = 3 \\quad \\text{or} \\quad \\lambda = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\lambda F\\mathrm{e}^{\\lambda t}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = \\lambda^2 F\\mathrm{e}^{\\lambda t}$ [(A1)]",
+            "$\\lambda^2 F\\mathrm{e}^{\\lambda t} - 2\\lambda F\\mathrm{e}^{\\lambda t} - 3F\\mathrm{e}^{\\lambda t} = 0$ [(M1)]",
+            "$\\lambda^2 - 2\\lambda - 3 = 0$ (since $\\mathrm{e}^{\\lambda t} \\ne 0$) [A1]",
+            "$\\lambda_1 = 3$ and $\\lambda_2 = -1$ (either order) [A1]"
+          ],
+          "examinerNotes": "Always state that $\\mathrm{e}^{\\lambda t} \\ne 0$ when cancelling it from the equation."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Verify",
+          "context": "Let the two values found in part (c)(ii) be $\\lambda_1$ and $\\lambda_2$.",
+          "prompt": "Verify that $y = F\\mathrm{e}^{\\lambda_1 t} + G\\mathrm{e}^{\\lambda_2 t}$ is a solution to the differential equation in (c)(i), where $G$ is a constant.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute the first and second derivatives of $y = F\\mathrm{e}^{3t} + G\\mathrm{e}^{-t}$",
+              "explanation": "With $\\lambda_1 = 3$ and $\\lambda_2 = -1$, differentiate $y = F\\mathrm{e}^{3t} + G\\mathrm{e}^{-t}$ twice with respect to $t$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}t} = 3F\\mathrm{e}^{3t} - G\\mathrm{e}^{-t}, \\qquad \\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = 9F\\mathrm{e}^{3t} + G\\mathrm{e}^{-t}",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Substitute into $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - 2\\frac{\\mathrm{d}y}{\\mathrm{d}t} - 3y$",
+              "explanation": "Substitute $y$, $\\frac{\\mathrm{d}y}{\\mathrm{d}t}$, and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2}$ into the left-hand side of the differential equation.",
+              "math": "\\text{LHS} = (9F\\mathrm{e}^{3t} + G\\mathrm{e}^{-t}) - 2(3F\\mathrm{e}^{3t} - G\\mathrm{e}^{-t}) - 3(F\\mathrm{e}^{3t} + G\\mathrm{e}^{-t})",
+              "markTag": "M1"
+            },
+            {
+              "label": "Collect like exponential terms to show LHS $= 0$",
+              "explanation": "Expand and group coefficients of $F\\mathrm{e}^{3t}$ and $G\\mathrm{e}^{-t}$.",
+              "math": "= (9 - 6 - 3)F\\mathrm{e}^{3t} + (1 + 2 - 3)G\\mathrm{e}^{-t} = 0 + 0 = 0",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}t} = 3F\\mathrm{e}^{3t} - G\\mathrm{e}^{-t}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = 9F\\mathrm{e}^{3t} + G\\mathrm{e}^{-t}$ (or general $\\lambda_1, \\lambda_2$) [(A1)(A1)]",
+            "Substitute into $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - 2\\frac{\\mathrm{d}y}{\\mathrm{d}t} - 3y$ [M1]",
+            "Expand cleanly to $9F\\mathrm{e}^{3t} + G\\mathrm{e}^{-t} - 6F\\mathrm{e}^{3t} + 2G\\mathrm{e}^{-t} - 3F\\mathrm{e}^{3t} - 3G\\mathrm{e}^{-t} = 0$ [A1 AG]"
+          ],
+          "examinerNotes": "This demonstrates the superposition principle for homogeneous linear differential equations: any linear combination of solutions is also a solution."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1221 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P1",
+  "topicTitle": "Paper 1 (Non-Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper1",
+  "source": "IB Mathematics HL — November 2020 Paper 1",
+  "questions": [
+    {
+      "id": "math-nov20-p1-q1",
+      "label": "Discrete Random Variable Probability Distribution",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q1)",
+      "subtopics": [
+        "discrete random variables",
+        "probability distribution",
+        "expected value",
+        "simultaneous equations"
+      ],
+      "context": "A discrete random variable $X$ has the probability distribution given by the following table.",
+      "table": {
+        "headers": [
+          "$x$",
+          "$0$",
+          "$1$",
+          "$2$",
+          "$3$"
+        ],
+        "rows": [
+          [
+            "$\\mathrm{P}(X = x)$",
+            "$p$",
+            "$\\dfrac{1}{4}$",
+            "$\\dfrac{1}{6}$",
+            "$q$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "Given that $\\mathrm{E}(X) = \\dfrac{19}{12}$, determine the value of $p$ and the value of $q$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the expected value formula from the Data Booklet",
+              "explanation": "From the IB Formula Booklet, the expected value of a discrete random variable is $\\mathrm{E}(X) = \\sum x \\,\\mathrm{P}(X = x)$. Substitute the table values and equate to $\\frac{19}{12}$.",
+              "math": "\\mathrm{E}(X) = (0 \\times p) + \\left(1 \\times \\frac{1}{4}\\right) + \\left(2 \\times \\frac{1}{6}\\right) + 3q = \\frac{19}{12}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $q$",
+              "explanation": "Notice that $0 \\times p = 0$, so this equation immediately yields $q$. Combine $\\frac{1}{4} + \\frac{1}{3} = \\frac{7}{12}$ and isolate $3q$.",
+              "math": "\\frac{1}{4} + \\frac{1}{3} + 3q = \\frac{19}{12} \\implies 3q = \\frac{19}{12} - \\frac{7}{12} = 1 \\implies q = \\frac{1}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use the total probability condition",
+              "explanation": "The sum of all probabilities in a valid probability distribution must equal $1$: $\\sum \\mathrm{P}(X = x) = 1$.",
+              "math": "p + \\frac{1}{4} + \\frac{1}{6} + q = 1 \\implies p + q = 1 - \\frac{5}{12} = \\frac{7}{12}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $p$",
+              "explanation": "Substitute $q = \\frac{1}{3} = \\frac{4}{12}$ into $p + q = \\frac{7}{12}$ to find $p$.",
+              "math": "p = \\frac{7}{12} - \\frac{4}{12} = \\frac{3}{12} = \\frac{1}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{E}(X) = (0 \\times p) + \\left(1 \\times \\frac{1}{4}\\right) + \\left(2 \\times \\frac{1}{6}\\right) + 3q = \\frac{19}{12}$ [(M1)]",
+            "$q = \\frac{1}{3}$ [A1]",
+            "$p + \\frac{1}{4} + \\frac{1}{6} + q = 1$ (so $p + q = \\frac{7}{12}$) [(M1)]",
+            "$p = \\frac{1}{4}$ [A1]"
+          ],
+          "examinerNotes": "Because $x = 0$ eliminates $p$ from the $\\mathrm{E}(X)$ equation, solving for $q$ first avoids solving a $2 \\times 2$ system and reduces arithmetic errors."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q2",
+      "label": "Equation of Tangent to an Exponential Curve",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q2)",
+      "subtopics": [
+        "differentiation",
+        "exponential functions",
+        "chain rule",
+        "equation of tangent"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the equation of the tangent to the curve $y = \\mathrm{e}^{2x} - 3x$ at the point where $x = 0$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the point of tangency",
+              "explanation": "Substitute $x = 0$ into $y = \\mathrm{e}^{2x} - 3x$ to find the $y$-coordinate of the point on the curve.",
+              "math": "y(0) = \\mathrm{e}^{0} - 3(0) = 1 \\implies \\text{point is } (0, 1)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Differentiate $y$ with respect to $x$",
+              "explanation": "Using the chain rule on $\\mathrm{e}^{2x}$ (since $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^u) = \\mathrm{e}^u \\frac{\\mathrm{d}u}{\\mathrm{d}x}$), find the gradient function $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2\\mathrm{e}^{2x} - 3",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Evaluate the gradient at $x = 0$",
+              "explanation": "Substitute $x = 0$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to find the slope $m$ of the tangent line.",
+              "math": "m = \\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=0} = 2\\mathrm{e}^{0} - 3 = 2 - 3 = -1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the equation of the tangent line",
+              "explanation": "Use point-slope form $y - y_1 = m(x - x_1)$ with $(x_1, y_1) = (0, 1)$ and $m = -1$.",
+              "math": "y - 1 = -1(x - 0) \\implies y = 1 - x \\quad (\\text{or } y = -x + 1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "At $x = 0$, $y = 1$ [(A1)]",
+            "Appreciate the need to find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ [(M1)]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2\\mathrm{e}^{2x} - 3$ [A1]",
+            "At $x = 0$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1$ [A1]",
+            "$\\frac{y - 1}{x - 0} = -1$ (or $y = 1 - x$) [A1]"
+          ],
+          "examinerNotes": "Do not forget the factor of $2$ from the chain rule when differentiating $\\mathrm{e}^{2x}$, and remember $\\mathrm{e}^0 = 1$ (not $0$)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q3",
+      "label": "Probability Tree Diagram and Conditional Probability",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q3)",
+      "subtopics": [
+        "probability",
+        "tree diagrams",
+        "law of total probability",
+        "conditional probability"
+      ],
+      "context": "At Nusaybah's Breakfast Diner, three types of omelette are available to order: chicken, vegetarian and steak. Each omelette is served with either a portion of fries or hash browns. It is known that $20\\%$ of customers choose a chicken omelette, $70\\%$ choose a vegetarian omelette and $10\\%$ choose a steak omelette.\n\nIt is also known that $65\\%$ of those ordering the chicken omelette, $70\\%$ of those ordering the vegetarian omelette and $60\\%$ of those ordering the steak omelette, order fries.\n\nThe following tree diagram represents the orders made by each customer.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2020-paper-1/q3-tree-stem.svg",
+          "alt": "Unfilled probability tree diagram showing Chicken, Vegetarian, and Steak branches each splitting into Fries and Hash browns",
+          "caption": "Tree diagram representing omelette and side orders at Nusaybah's Breakfast Diner."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Complete",
+          "prompt": "Complete the tree diagram by adding the respective probabilities to each branch.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "sketch"
+          },
+          "steps": [
+            {
+              "label": "Assign probabilities to the first stage (omelette choice)",
+              "explanation": "Convert the percentages for chicken ($20\\%$), vegetarian ($70\\%$), and steak ($10\\%$) to decimals (or fractions) and verify they sum to $1$: $0.2 + 0.7 + 0.1 = 1$.",
+              "math": "\\mathrm{P}(\\text{Chicken}) = 0.2, \\quad \\mathrm{P}(\\text{Vegetarian}) = 0.7, \\quad \\mathrm{P}(\\text{Steak}) = 0.1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Assign conditional probabilities to the second stage (side choice)",
+              "explanation": "Each pair of branches for Fries and Hash browns must sum to $1$, so $\\mathrm{P}(\\text{Hash browns} \\mid \\text{Omelette}) = 1 - \\mathrm{P}(\\text{Fries} \\mid \\text{Omelette})$.",
+              "math": "\\text{Chicken: } 0.65,\\ 0.35 \\qquad \\text{Vegetarian: } 0.7,\\ 0.3 \\qquad \\text{Steak: } 0.6,\\ 0.4",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2020-paper-1/q3-tree-solution.svg",
+                  "alt": "Completed probability tree diagram with all branch probabilities filled in",
+                  "caption": "Completed tree diagram with probabilities on every branch."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct probabilities for type of omelette: $0.2, 0.7, 0.1$ [A1]",
+            "Correct probabilities for fries / hash browns: $0.65 / 0.35$, $0.7 / 0.3$, $0.6 / 0.4$ [A1]"
+          ],
+          "examinerNotes": "Always check that every set of branches emerging from a node sums to $1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a randomly selected customer orders fries.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the law of total probability",
+              "explanation": "Sum the probabilities of the three mutually exclusive paths in the tree diagram that end in Fries.",
+              "math": "\\mathrm{P}(\\text{Fries}) = (0.2 \\times 0.65) + (0.7 \\times 0.7) + (0.1 \\times 0.6)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the sum",
+              "explanation": "Compute each product carefully and add them together.",
+              "math": "\\mathrm{P}(\\text{Fries}) = 0.13 + 0.49 + 0.06 = 0.68 = \\frac{17}{25}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(0.2 \\times 0.65) + (0.7 \\times 0.7) + (0.1 \\times 0.6)$ [(M1)]",
+            "$0.68$ (or $\\frac{17}{25}$) [A1]"
+          ],
+          "examinerNotes": "Multiply along each branch path and add across the three different paths leading to Fries."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a randomly selected customer orders fries, given that they do **not** order a chicken omelette.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "State the conditional probability formula",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{P}(A \\mid B) = \\dfrac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. Here $A$ is 'orders fries' and $B$ is 'does not order a chicken omelette' ($C'$).",
+              "math": "\\mathrm{P}(F \\mid C') = \\frac{\\mathrm{P}(F \\cap C')}{\\mathrm{P}(C')}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the numerator and denominator from the tree",
+              "explanation": "Customers who do not order chicken order either vegetarian ($0.7$) or steak ($0.1$). Sum the fries paths for those two omelette types and divide by $\\mathrm{P}(C') = 0.7 + 0.1 = 0.8$.",
+              "math": "\\mathrm{P}(F \\mid C') = \\frac{0.7 \\times 0.7 + 0.1 \\times 0.6}{0.7 + 0.1} = \\frac{0.49 + 0.06}{0.8} = \\frac{0.55}{0.8}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify the fraction",
+              "explanation": "Multiply numerator and denominator by $100$ and reduce to lowest terms.",
+              "math": "\\frac{0.55}{0.8} = \\frac{55}{80} = \\frac{11}{16} \\quad (= 0.6875)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\dfrac{\\mathrm{P}(\\text{ordered fries and did not order chicken omelette})}{\\mathrm{P}(\\text{did not order chicken omelette})}$ [(M1)]",
+            "$\\dfrac{0.7 \\times 0.7 + 0.1 \\times 0.6}{0.7 + 0.1} = \\dfrac{0.55}{0.8}$ [(A1)]",
+            "$\\dfrac{55}{80} = \\dfrac{11}{16}$ (or $0.6875$) [A1]"
+          ],
+          "examinerNotes": "You can also find $\\mathrm{P}(F \\cap C') = \\mathrm{P}(F) - \\mathrm{P}(F \\cap C) = 0.68 - 0.13 = 0.55$ directly from part (b)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q4",
+      "label": "Complex Number Equation Involving Conjugate",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q4)",
+      "subtopics": [
+        "complex numbers",
+        "complex conjugate",
+        "equating real and imaginary parts",
+        "simultaneous equations"
+      ],
+      "context": "Consider the equation $\\dfrac{2z}{3 - z^*} = \\mathrm{i}$, where $z = x + \\mathrm{i}y$ and $x, y \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $x$ and the value of $y$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute $z$ and $z^*$ and clear the denominator",
+              "explanation": "Since $z = x + \\mathrm{i}y$, its conjugate is $z^* = x - \\mathrm{i}y$. Substitute both into the equation and multiply both sides by $3 - z^*$.",
+              "math": "\\frac{2(x + \\mathrm{i}y)}{3 - (x - \\mathrm{i}y)} = \\mathrm{i} \\implies 2x + 2\\mathrm{i}y = \\mathrm{i}(3 - x + \\mathrm{i}y)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand the right-hand side into real and imaginary parts",
+              "explanation": "Use $\\mathrm{i}^2 = -1$ to separate the real and imaginary parts on the right-hand side.",
+              "math": "2x + 2\\mathrm{i}y = -y + \\mathrm{i}(3 - x)"
+            },
+            {
+              "label": "Equate real and imaginary parts",
+              "explanation": "Since $x, y \\in \\mathbb{R}$, two complex numbers are equal if and only if their real parts are equal and their imaginary parts are equal.",
+              "math": "2x = -y \\quad \\text{and} \\quad 2y = 3 - x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the simultaneous linear equations",
+              "explanation": "Substitute $y = -2x$ into $2y = 3 - x$ to find $x$, then find $y$.",
+              "math": "2(-2x) = 3 - x \\implies -4x = 3 - x \\implies -3x = 3 \\implies x = -1, \\quad y = 2",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting $z = x + \\mathrm{i}y$ and $z^* = x - \\mathrm{i}y$ into the equation [M1]",
+            "Equating real and imaginary parts [M1]",
+            "$y = -2x$ and $2y = 3 - x$ [A1]",
+            "$x = -1$, $y = 2$ (or $z = -1 + 2\\mathrm{i}$) [A1A1]"
+          ],
+          "examinerNotes": "Cross-multiplying by $(3 - z^*)$ is far quicker and less error-prone than multiplying numerator and denominator by the complex conjugate of $(3 - z^*)$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q5",
+      "label": "Arithmetic Sequence with Logarithms",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q5)",
+      "subtopics": [
+        "arithmetic sequences",
+        "logarithms",
+        "laws of logarithms"
+      ],
+      "context": "The first term in an arithmetic sequence is $4$ and the fifth term is $\\log_2 625$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the common difference of the sequence, expressing your answer in the form $\\log_2 p$, where $p \\in \\mathbb{Q}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Use the $n$-th term formula for an arithmetic sequence",
+              "explanation": "From the IB Formula Booklet, $u_n = u_1 + (n - 1)d$. Substitute $n = 5$, $u_1 = 4$, and $u_5 = \\log_2 625$.",
+              "math": "u_5 = 4 + 4d = \\log_2 625 \\implies 4d = \\log_2 625 - 4",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Express the integer $4$ as a base-$2$ logarithm",
+              "explanation": "Since $2^4 = 16$, write $4 = \\log_2 16$ so both terms have the same logarithmic base.",
+              "math": "4d = \\log_2 625 - \\log_2 16",
+              "markTag": "M1"
+            },
+            {
+              "label": "Combine the logarithms using the quotient rule",
+              "explanation": "Apply $\\log_a x - \\log_a y = \\log_a\\left(\\frac{x}{y}\\right)$ and divide both sides by $4$.",
+              "math": "4d = \\log_2\\left(\\frac{625}{16}\\right) \\implies d = \\frac{1}{4}\\log_2\\left(\\frac{625}{16}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the power rule for logarithms and simplify",
+              "explanation": "Use $k \\log_a x = \\log_a(x^k)$, noting that $625 = 5^4$ and $16 = 2^4$.",
+              "math": "d = \\log_2\\left(\\frac{625}{16}\\right)^{\\frac{1}{4}} = \\log_2\\left(\\frac{5}{2}\\right)",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$u_5 = 4 + 4d = \\log_2 625$ [(A1)]",
+            "Attempt to write an integer (e.g. $4$ or $1$) in terms of $\\log_2$ [M1]",
+            "Attempt to combine two logs into one: $4d = \\log_2\\left(\\frac{625}{16}\\right)$ [M1]",
+            "Attempt to use power rule for logs: $d = \\log_2\\left(\\frac{625}{16}\\right)^{1/4}$ [M1]",
+            "$d = \\log_2\\left(\\frac{5}{2}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Recognizing $625 = 5^4$ lets you also write $\\log_2 625 = 4\\log_2 5$, immediately giving $4d = 4\\log_2 5 - 4 \\implies d = \\log_2 5 - 1 = \\log_2\\left(\\frac{5}{2}\\right)$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q6",
+      "label": "Quadratic Equation with Trigonometric Roots",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q6)",
+      "subtopics": [
+        "quadratic equations",
+        "sum and product of roots",
+        "trigonometric identities",
+        "proof"
+      ],
+      "context": "Consider the equation $ax^2 + bx + c = 0$, where $a \\ne 0$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Show that",
+          "prompt": "Given that the roots of this equation are $x = \\sin\\theta$ and $x = \\cos\\theta$, show that $b^2 = a^2 + 2ac$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the sum and product of roots",
+              "explanation": "From the IB Formula Booklet (Vieta's formulas for a quadratic $ax^2 + bx + c = 0$), the sum of the roots is $-\\frac{b}{a}$ and the product of the roots is $\\frac{c}{a}$.",
+              "math": "\\sin\\theta + \\cos\\theta = -\\frac{b}{a} \\quad \\text{and} \\quad \\sin\\theta\\cos\\theta = \\frac{c}{a}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Square the sum of the roots",
+              "explanation": "Square both sides of $\\sin\\theta + \\cos\\theta = -\\frac{b}{a}$ and expand the left-hand side.",
+              "math": "(\\sin\\theta + \\cos\\theta)^2 = \\left(-\\frac{b}{a}\\right)^2 \\implies \\sin^2\\theta + \\cos^2\\theta + 2\\sin\\theta\\cos\\theta = \\frac{b^2}{a^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the Pythagorean identity and substitute the product of roots",
+              "explanation": "Use $\\sin^2\\theta + \\cos^2\\theta = 1$ and substitute $\\sin\\theta\\cos\\theta = \\frac{c}{a}$.",
+              "math": "1 + 2\\sin\\theta\\cos\\theta = \\frac{b^2}{a^2} \\implies 1 + \\frac{2c}{a} = \\frac{b^2}{a^2}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Clear the denominator to reach the required identity",
+              "explanation": "Multiply both sides by $a^2$ (valid since $a \\ne 0$).",
+              "math": "b^2 = a^2 + 2ac",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$\\sin\\theta\\cos\\theta = \\frac{c}{a}$ and $\\sin\\theta + \\cos\\theta = -\\frac{b}{a}$ [A1]",
+            "Attempt to square $\\sin\\theta + \\cos\\theta$ [M1]",
+            "$\\frac{b^2}{a^2} = (\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta$ [A1]",
+            "$\\frac{b^2}{a^2} = 1 + \\frac{2c}{a}$ [A1]",
+            "$b^2 = a^2 + 2ac$ [AG]"
+          ],
+          "examinerNotes": "Alternative method: substitute $x = \\sin\\theta$ and $x = \\cos\\theta$ directly into $ax^2 + bx + c = 0$, add the two equations to get $a + b(\\sin\\theta + \\cos\\theta) + 2c = 0$, and substitute $\\sin\\theta + \\cos\\theta = -\\frac{b}{a}$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q7",
+      "label": "Complex Numbers in Polar Form and Argand Diagram Triangle",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q7)",
+      "subtopics": [
+        "complex numbers",
+        "polar form",
+        "Argand diagram",
+        "area of a triangle"
+      ],
+      "context": "Consider the complex numbers $z_1 = \\cos\\dfrac{11\\pi}{12} + \\mathrm{i}\\sin\\dfrac{11\\pi}{12}$ and $z_2 = \\cos\\dfrac{\\pi}{6} + \\mathrm{i}\\sin\\dfrac{\\pi}{6}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\dfrac{z_1}{z_2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use division of complex numbers in modulus-argument form",
+              "explanation": "When dividing two complex numbers in polar form, divide their moduli ($1 \\div 1 = 1$) and subtract their arguments: $\\arg\\left(\\frac{z_1}{z_2}\\right) = \\arg(z_1) - \\arg(z_2)$.",
+              "math": "\\frac{z_1}{z_2} = \\cos\\left(\\frac{11\\pi}{12} - \\frac{\\pi}{6}\\right) + \\mathrm{i}\\sin\\left(\\frac{11\\pi}{12} - \\frac{\\pi}{6}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the angle",
+              "explanation": "Write $\\frac{\\pi}{6} = \\frac{2\\pi}{12}$ and subtract.",
+              "math": "\\frac{z_1}{z_2} = \\cos\\frac{9\\pi}{12} + \\mathrm{i}\\sin\\frac{9\\pi}{12} = \\cos\\frac{3\\pi}{4} + \\mathrm{i}\\sin\\frac{3\\pi}{4} \\quad \\left(= -\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\mathrm{i}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{z_1}{z_2} = \\cos\\left(\\frac{11\\pi}{12} - \\frac{\\pi}{6}\\right) + \\mathrm{i}\\sin\\left(\\frac{11\\pi}{12} - \\frac{\\pi}{6}\\right)$ [(M1)]",
+            "$\\cos\\frac{3\\pi}{4} + \\mathrm{i}\\sin\\frac{3\\pi}{4}$ (or equivalent, e.g. $\\mathrm{cis}\\frac{3\\pi}{4}$ or $\\mathrm{e}^{\\frac{3\\pi}{4}\\mathrm{i}}$ or $-\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\mathrm{i}$) [A1]"
+          ],
+          "examinerNotes": "Leaving the answer in modulus-argument form is accepted and makes part (b) immediate."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\dfrac{z_2}{z_1}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the reciprocal of $\\dfrac{z_1}{z_2}$",
+              "explanation": "Since $\\frac{z_2}{z_1} = \\left(\\frac{z_1}{z_2}\\right)^{-1}$ and the modulus is $1$, negate the argument (which equals the complex conjugate).",
+              "math": "\\frac{z_2}{z_1} = \\cos\\left(-\\frac{3\\pi}{4}\\right) + \\mathrm{i}\\sin\\left(-\\frac{3\\pi}{4}\\right) = \\cos\\frac{3\\pi}{4} - \\mathrm{i}\\sin\\frac{3\\pi}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\cos\\frac{3\\pi}{4} - \\mathrm{i}\\sin\\frac{3\\pi}{4}$ (or $\\mathrm{cis}\\left(-\\frac{3\\pi}{4}\\right)$ or $-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}\\mathrm{i}$) [A1]"
+          ],
+          "examinerNotes": "Because $|z_1/z_2| = 1$, its reciprocal is simply its conjugate."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "$0$, $\\dfrac{z_1}{z_2}$ and $\\dfrac{z_2}{z_1}$ are represented by three points $\\mathrm{O}$, $\\mathrm{A}$ and $\\mathrm{B}$ respectively on an Argand diagram. Determine the area of the triangle $\\mathrm{OAB}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify side lengths and included angle of $\\triangle \\mathrm{OAB}$",
+              "explanation": "The distances from the origin are $\\mathrm{OA} = \\left|\\frac{z_1}{z_2}\\right| = 1$ and $\\mathrm{OB} = \\left|\\frac{z_2}{z_1}\\right| = 1$. Point $\\mathrm{A}$ has argument $\\frac{3\\pi}{4}$ and point $\\mathrm{B}$ has argument $-\\frac{3\\pi}{4}$, so the angle between $\\mathrm{OA}$ and $\\mathrm{OB}$ (through the negative real axis) is $2\\pi - \\frac{3\\pi}{2} = \\frac{\\pi}{2}$.",
+              "math": "\\mathrm{OA} = 1, \\quad \\mathrm{OB} = 1, \\quad \\angle \\mathrm{AOB} = \\frac{\\pi}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Calculate the area of $\\triangle \\mathrm{OAB}$",
+              "explanation": "Using the Data Booklet area formula $A = \\frac{1}{2}ab\\sin C$:",
+              "math": "\\text{Area} = \\frac{1}{2}(1)(1)\\sin\\left(\\frac{\\pi}{2}\\right) = \\frac{1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to calculate the area of their triangle [(M1)]",
+            "Angle between $\\mathrm{OA}$ and $\\mathrm{OB}$ is $\\frac{\\pi}{2}$, giving $\\text{Area} = \\frac{1}{2} \\times 1 \\times 1 = \\frac{1}{2}$ [A1]"
+          ],
+          "examinerNotes": "Equivalently, in Cartesian form $\\mathrm{A}\\left(-\\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{2}}{2}\\right)$ and $\\mathrm{B}\\left(-\\frac{\\sqrt{2}}{2}, -\\frac{\\sqrt{2}}{2}\\right)$, so $\\mathrm{AB} = \\sqrt{2}$ vertically at horizontal distance $\\frac{\\sqrt{2}}{2}$ from $\\mathrm{O}$, giving $\\frac{1}{2} \\times \\sqrt{2} \\times \\frac{\\sqrt{2}}{2} = \\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q8",
+      "label": "Trigonometric Identity and Range of Values for No Real Solutions",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q8)",
+      "subtopics": [
+        "trigonometric identities",
+        "Pythagorean identity",
+        "range of trigonometric functions",
+        "inequalities"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\dfrac{\\sin x \\tan x}{1 - \\cos x} \\equiv 1 + \\dfrac{1}{\\cos x}$, $x \\ne 2n\\pi$, $n \\in \\mathbb{Z}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite $\\tan x$ in terms of $\\sin x$ and $\\cos x$",
+              "explanation": "Start from the left-hand side and substitute the Data Booklet identity $\\tan x = \\dfrac{\\sin x}{\\cos x}$.",
+              "math": "\\frac{\\sin x \\tan x}{1 - \\cos x} = \\frac{\\sin^2 x}{\\cos x(1 - \\cos x)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the Pythagorean identity and factorise",
+              "explanation": "Use $\\sin^2 x + \\cos^2 x = 1 \\implies \\sin^2 x = 1 - \\cos^2 x$, then factorise the difference of two squares.",
+              "math": "= \\frac{1 - \\cos^2 x}{\\cos x(1 - \\cos x)} = \\frac{(1 + \\cos x)(1 - \\cos x)}{\\cos x(1 - \\cos x)}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Cancel $(1 - \\cos x)$ and split the fraction",
+              "explanation": "Since $x \\ne 2n\\pi$, $\\cos x \\ne 1$, so $1 - \\cos x \\ne 0$ can be cancelled.",
+              "math": "= \\frac{1 + \\cos x}{\\cos x} = 1 + \\frac{1}{\\cos x}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to replace $\\tan x = \\frac{\\sin x}{\\cos x}$ [M1]",
+            "Attempt to use $\\sin^2 x + \\cos^2 x = 1$ [M1]",
+            "$\\frac{(1 + \\cos x)(1 - \\cos x)}{\\cos x(1 - \\cos x)}$ [A1]",
+            "$= 1 + \\frac{1}{\\cos x}$ [AG]"
+          ],
+          "examinerNotes": "Never work on both sides simultaneously in a 'Show that' identity proof; transform the LHS cleanly into the RHS."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Hence determine the range of values of $k$ for which $\\dfrac{\\sin x \\tan x}{1 - \\cos x} = k$ has no real solutions.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the identity from part (a) to isolate $\\cos x$",
+              "explanation": "Replace the left-hand side with $1 + \\frac{1}{\\cos x}$ and solve for $\\cos x$ (noting $k \\ne 1$ if we divide by $k - 1$).",
+              "math": "1 + \\frac{1}{\\cos x} = k \\implies \\frac{1}{\\cos x} = k - 1 \\implies \\cos x = \\frac{1}{k - 1}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Recall the range of $\\cos x$ and note the domain restriction",
+              "explanation": "For real $x$, $-1 \\le \\cos x \\le 1$ (and here $x \\ne 2n\\pi$ means $\\cos x \\ne 1$, though notice $k = 2$ gives $\\cos x = 1$ which has no valid solution either—wait: let's check the markscheme! For $1 + \\sec x$, $\\frac{1}{\\cos x} \\le -1$ or $\\frac{1}{\\cos x} \\ge 1$, so $1 + \\frac{1}{\\cos x} \\le 0$ or $1 + \\frac{1}{\\cos x} \\ge 2$).",
+              "math": "\\frac{1}{\\cos x} \\le -1 \\quad \\text{or} \\quad \\frac{1}{\\cos x} \\ge 1 \\implies 1 + \\frac{1}{\\cos x} \\le 0 \\quad \\text{or} \\quad 1 + \\frac{1}{\\cos x} \\ge 2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify the gap where no real solutions exist",
+              "explanation": "Equivalently, $\\cos x = \\frac{1}{k - 1}$ has no real solutions when $\\left|\\frac{1}{k - 1}\\right| > 1$ (or when $k = 1$), i.e., when $|k - 1| < 1$.",
+              "math": "|k - 1| < 1 \\iff -1 < k - 1 < 1 \\iff 0 < k < 2",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Consider $1 + \\frac{1}{\\cos x} = k$ leading to $\\cos x = \\frac{1}{k - 1}$ (or consider $-1 \\le \\cos x \\le 1$) [(M1)]",
+            "Consider the range of $\\cos x$ or graph of $y = 1 + \\sec x$ (or $\\frac{1}{\\cos x} \\le -1$ or $\\ge 1$) [(M1)]",
+            "Critical values $0$ and $2$ seen [A1]",
+            "Correct inequalities: $0 < k < 2$ (or $k > 0$ and $k < 2$) [A1]"
+          ],
+          "examinerNotes": "Sketching $y = 1 + \\sec x$ makes it immediately visual that the curve never enters the horizontal strip $0 < y < 2$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q9",
+      "label": "Definite Integration by Trigonometric Substitution",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q9)",
+      "subtopics": [
+        "integration by substitution",
+        "trigonometric substitution",
+        "double angle identities",
+        "definite integrals"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "By using the substitution $x = \\tan u$, find the value of $\\displaystyle\\int_0^1 \\frac{x^2}{(1 + x^2)^3}\\,\\mathrm{d}x$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Differentiate the substitution and change the limits",
+              "explanation": "Differentiate $x = \\tan u$ using the Data Booklet derivative $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\tan u) = \\sec^2 u$. Convert the $x$-limits $0$ and $1$ into $u$-limits.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}u} = \\sec^2 u \\implies \\mathrm{d}x = \\sec^2 u\\,\\mathrm{d}u; \\qquad x = 0 \\implies u = 0, \\quad x = 1 \\implies u = \\frac{\\pi}{4}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the integral and simplify using $1 + \\tan^2 u = \\sec^2 u$",
+              "explanation": "Replace $x$ and $\\mathrm{d}x$ in terms of $u$, apply the Data Booklet identity $1 + \\tan^2 u = \\sec^2 u$, and rewrite in terms of $\\sin u$ and $\\cos u$.",
+              "math": "\\int_0^{\\frac{\\pi}{4}} \\frac{\\tan^2 u \\sec^2 u}{(1 + \\tan^2 u)^3}\\,\\mathrm{d}u = \\int_0^{\\frac{\\pi}{4}} \\frac{\\tan^2 u \\sec^2 u}{\\sec^6 u}\\,\\mathrm{d}u = \\int_0^{\\frac{\\pi}{4}} \\frac{\\sin^2 u}{\\cos^2 u} \\cdot \\cos^4 u\\,\\mathrm{d}u = \\int_0^{\\frac{\\pi}{4}} \\sin^2 u \\cos^2 u\\,\\mathrm{d}u",
+              "markTag": "M1(A1)A1"
+            },
+            {
+              "label": "Apply double-angle identities to linearise the integrand",
+              "explanation": "From the Data Booklet, $\\sin 2u = 2\\sin u\\cos u \\implies \\sin u\\cos u = \\frac{1}{2}\\sin 2u$, and $\\cos 4u = 1 - 2\\sin^2 2u \\implies \\sin^2 2u = \\frac{1}{2}(1 - \\cos 4u)$.",
+              "math": "\\int_0^{\\frac{\\pi}{4}} \\sin^2 u \\cos^2 u\\,\\mathrm{d}u = \\frac{1}{4}\\int_0^{\\frac{\\pi}{4}} \\sin^2 2u\\,\\mathrm{d}u = \\frac{1}{8}\\int_0^{\\frac{\\pi}{4}} (1 - \\cos 4u)\\,\\mathrm{d}u",
+              "markTag": "M1M1"
+            },
+            {
+              "label": "Integrate and evaluate at the limits",
+              "explanation": "Find the antiderivative and substitute $u = \\frac{\\pi}{4}$ and $u = 0$.",
+              "math": "= \\frac{1}{8}\\left[u - \\frac{\\sin 4u}{4}\\right]_0^{\\frac{\\pi}{4}} = \\frac{1}{8}\\left[\\left(\\frac{\\pi}{4} - \\frac{\\sin\\pi}{4}\\right) - (0 - 0)\\right] = \\frac{\\pi}{32}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$x = \\tan u \\implies \\frac{\\mathrm{d}x}{\\mathrm{d}u} = \\sec^2 u$ (or $u = \\arctan x \\implies \\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\frac{1}{1+x^2}$) [A1]",
+            "Attempt to write the integral in terms of $u$ [M1]",
+            "$\\int_0^{\\pi/4} \\frac{\\tan^2 u \\sec^2 u}{(\\sec^2 u)^3}\\,\\mathrm{d}u$ [(A1)]",
+            "$= \\int_0^{\\pi/4} \\sin^2 u \\cos^2 u\\,\\mathrm{d}u$ [A1]",
+            "$= \\frac{1}{4}\\int_0^{\\pi/4} \\sin^2 2u\\,\\mathrm{d}u$ [M1]",
+            "$= \\frac{1}{8}\\int_0^{\\pi/4} (1 - \\cos 4u)\\,\\mathrm{d}u$ [M1]",
+            "$= \\frac{1}{8}\\left[u - \\frac{\\sin 4u}{4}\\right]_0^{\\pi/4}$ [A1]",
+            "$= \\frac{\\pi}{32}$ [A1]"
+          ],
+          "examinerNotes": "Always change the limits immediately when performing a trigonometric substitution so you never have to convert back to $x$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q10",
+      "label": "Cubic Function, Existence of Inverse, Transformations and Sketch",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 20,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q10)",
+      "subtopics": [
+        "cubic functions",
+        "inverse functions",
+        "discriminant",
+        "graph transformations",
+        "curve sketching"
+      ],
+      "context": "Consider the function $f(x) = ax^3 + bx^2 + cx + d$, where $x \\in \\mathbb{R}$ and $a, b, c, d \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an expression for $f'(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Differentiate term by term",
+              "explanation": "Apply the power rule to each term of $f(x) = ax^3 + bx^2 + cx + d$.",
+              "math": "f'(x) = 3ax^2 + 2bx + c",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f'(x) = 3ax^2 + 2bx + c$ [A1]"
+          ],
+          "examinerNotes": "Straightforward power-rule differentiation; check coefficients $3a$, $2b$, $c$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, given that $f^{-1}$ does not exist, show that $b^2 - 3ac > 0$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate non-existence of $f^{-1}$ to turning points",
+              "explanation": "A cubic function $f$ on $\\mathbb{R}$ fails to be one-to-one (so $f^{-1}$ does not exist) if and only if it is not strictly monotonic—that is, it must have two distinct turning points, meaning $f'(x) = 0$ has two distinct real roots.",
+              "math": "f'(x) = 3ax^2 + 2bx + c = 0 \\text{ has two distinct real roots}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Apply the discriminant condition $\\Delta > 0$",
+              "explanation": "From the IB Formula Booklet, a quadratic $Ax^2 + Bx + C = 0$ has two distinct real roots when $\\Delta = B^2 - 4AC > 0$. Here $A = 3a$, $B = 2b$, $C = c$.",
+              "math": "\\Delta = (2b)^2 - 4(3a)(c) > 0 \\implies 4b^2 - 12ac > 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Divide by $4$ to obtain the required inequality",
+              "explanation": "Dividing both sides by the positive constant $4$ preserves the inequality direction.",
+              "math": "b^2 - 3ac > 0",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Since $f^{-1}$ does not exist, there must be two turning points (so $f'(x) = 0$ has more than one solution) [R1]",
+            "Using the discriminant $\\Delta > 0$ [M1]",
+            "$4b^2 - 12ac > 0$ [A1]",
+            "$b^2 - 3ac > 0$ [AG]"
+          ],
+          "examinerNotes": "Note that $\\Delta = 0$ gives only a single stationary point of inflexion, where the cubic is still strictly monotonic and therefore invertible; hence the inequality is strictly $> 0$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider the function $g(x) = \\dfrac{1}{2}x^3 - 3x^2 + 6x - 8$, where $x \\in \\mathbb{R}$.",
+          "prompt": "Show that $g^{-1}$ exists.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $b^2 - 3ac$ for $g(x)$",
+              "explanation": "Identify $a = \\frac{1}{2}$, $b = -3$, $c = 6$ and test the condition from part (a)(ii).",
+              "math": "b^2 - 3ac = (-3)^2 - 3\\left(\\frac{1}{2}\\right)(6) = 9 - 9 = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Conclude that $g^{-1}$ exists",
+              "explanation": "Since $b^2 - 3ac = 0 \\not> 0$ (equivalently $g'(x) = \\frac{3}{2}(x-2)^2 \\ge 0$ for all $x \\in \\mathbb{R}$), $g$ is strictly increasing (one-to-one), so $g^{-1}$ exists.",
+              "math": "b^2 - 3ac = 0 \\implies g^{-1} \\text{ exists}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$b^2 - 3ac = (-3)^2 - 3 \\times \\frac{1}{2} \\times 6$ (or finding $g'(x) = \\frac{3}{2}x^2 - 6x + 6$ and $\\Delta = 0$) [M1]",
+            "$= 0$ (and concluding only one stationary point, a point of inflexion) [A1]",
+            "Hence $g^{-1}$ exists [AG]"
+          ],
+          "examinerNotes": "Using the contrapositive of part (a)(ii) via $b^2 - 3ac = 0$ is the fastest route."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "$g(x)$ can be written in the form $p(x - 2)^3 + q$, where $p, q \\in \\mathbb{R}$. Find the value of $p$ and the value of $q$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Match the leading coefficient to find $p$",
+              "explanation": "Expanding $p(x - 2)^3 + q$ gives a leading term of $px^3$. Comparing with $g(x) = \\frac{1}{2}x^3 - 3x^2 + 6x - 8$ immediately gives $p$.",
+              "math": "p = \\frac{1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand $\\frac{1}{2}(x - 2)^3$ and compare constant terms",
+              "explanation": "Expand $(x - 2)^3 = x^3 - 6x^2 + 12x - 8$ and multiply by $\\frac{1}{2}$.",
+              "math": "\\frac{1}{2}(x - 2)^3 = \\frac{1}{2}x^3 - 3x^2 + 6x - 4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Determine $q$",
+              "explanation": "Since $g(x) = \\frac{1}{2}x^3 - 3x^2 + 6x - 8 = \\left(\\frac{1}{2}x^3 - 3x^2 + 6x - 4\\right) - 4$, we obtain $q = -4$. (Check: $q = g(2) = 4 - 12 + 12 - 8 = -4$.)",
+              "math": "g(x) = \\frac{1}{2}(x - 2)^3 - 4 \\implies q = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$p = \\frac{1}{2}$ [A1]",
+            "$(x - 2)^3 = x^3 - 6x^2 + 12x - 8$ (or evaluating $g(2)$) [(M1)]",
+            "$q = -4$ [A1]"
+          ],
+          "examinerNotes": "Quick check: substituting $x = 2$ into $p(x - 2)^3 + q$ gives $g(2) = q = -4$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find $g^{-1}(x)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Interchange $x$ and $y$",
+              "explanation": "Write $y = \\frac{1}{2}(x - 2)^3 - 4$ and swap $x$ and $y$.",
+              "math": "x = \\frac{1}{2}(y - 2)^3 - 4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Isolate $(y - 2)^3$ and take the cube root",
+              "explanation": "Add $4$ to both sides, multiply by $2$, and take the real cube root.",
+              "math": "2(x + 4) = (y - 2)^3 \\implies y - 2 = \\sqrt[3]{2(x + 4)}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write $g^{-1}(x)$ explicitly",
+              "explanation": "Add $2$ to both sides and write the final answer in function notation $g^{-1}(x) = \\dots$",
+              "math": "g^{-1}(x) = \\sqrt[3]{2(x + 4)} + 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = \\frac{1}{2}(y - 2)^3 - 4$ (interchanging $x$ and $y$ at any stage) [(M1)]",
+            "$2(x + 4) = (y - 2)^3$ [(M1)]",
+            "$g^{-1}(x) = \\sqrt[3]{2(x + 4)} + 2$ (must include $g^{-1}(x) = \\dots$) [A1]"
+          ],
+          "examinerNotes": "Make sure to write '$g^{-1}(x) = \\dots$' explicitly—leaving it as '$y = \\dots$' loses the final A1 mark."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "State",
+          "context": "The graph of $y = g(x)$ may be obtained by transforming the graph of $y = x^3$ using a sequence of three transformations.",
+          "prompt": "State each of the transformations in the order in which they are applied.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the horizontal translation",
+              "explanation": "Replacing $x$ by $(x - 2)$ translates the graph $2$ units in the positive $x$-direction (this commutes with the vertical transformations, so it can appear first or last).",
+              "math": "y = x^3 \\xrightarrow{\\text{translation } \\binom{2}{0}} y = (x - 2)^3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Identify the vertical stretch and vertical translation in order",
+              "explanation": "To obtain $y = \\frac{1}{2}(x - 2)^3 - 4$, apply a vertical stretch by scale factor $\\frac{1}{2}$ parallel to the $y$-axis, followed by a vertical translation of $\\binom{0}{-4}$ (4 units downwards).",
+              "math": "y = (x - 2)^3 \\xrightarrow{\\text{vertical stretch, s.f. } \\frac{1}{2}} y = \\frac{1}{2}(x - 2)^3 \\xrightarrow{\\text{translation } \\binom{0}{-4}} y = \\frac{1}{2}(x - 2)^3 - 4",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "Translation through $\\binom{2}{0}$ (can appear anywhere in the sequence) [A1]",
+            "EITHER: vertical stretch scale factor $\\frac{1}{2}$ parallel to the $y$-axis, THEN translation through $\\binom{0}{-4}$ [A2]",
+            "OR: translation through $\\binom{0}{-8}$, THEN vertical stretch scale factor $\\frac{1}{2}$ parallel to the $y$-axis [A2]"
+          ],
+          "examinerNotes": "Use precise IB terminology: 'translation' (or 'shift', not 'move') and 'stretch parallel to the $y$-axis with scale factor $\\frac{1}{2}$'."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graphs of $y = g(x)$ and $y = g^{-1}(x)$ on the same set of axes, indicating the points where each graph crosses the coordinate axes.",
+          "marks": 5,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -10,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -10,
+            "yMax": 10,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Find the axis intercepts and inflexion point of $y = g(x)$",
+              "explanation": "Set $x = 0$ for the $y$-intercept and $g(x) = 0$ for the $x$-intercept. The stationary point of inflexion is at $(2, -4)$.",
+              "math": "g(0) = -8 \\implies (0, -8); \\qquad \\frac{1}{2}(x - 2)^3 - 4 = 0 \\implies (x - 2)^3 = 8 \\implies x = 4 \\implies (4, 0)",
+              "markTag": "A1A1A1"
+            },
+            {
+              "label": "Reflect $y = g(x)$ in the line $y = x$ to obtain $y = g^{-1}(x)$",
+              "explanation": "Swapping coordinates reflects every key point in $y = x$: the intercepts of $g^{-1}$ are $(-8, 0)$ and $(0, 4)$, and the vertical-tangent inflexion point is $(-4, 2)$.",
+              "math": "\\text{Intercepts of } g^{-1}: (-8, 0) \\text{ and } (0, 4); \\qquad \\text{inflexion at } (-4, 2)",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2020-paper-1/q10d-solution-sketch.svg",
+                  "alt": "Sketch of y = g(x) and y = g^-1(x) on the same axes with line y = x and all intercepts labelled",
+                  "caption": "Graphs of $y = g(x)$ (blue) and $y = g^{-1}(x)$ (amber) reflected across $y = x$, showing intercepts $(4, 0)$, $(0, -8)$, $(-8, 0)$, and $(0, 4)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct cubic shape of $g$ (horizontal inflexion at $(2, -4)$) [A1]",
+            "Correct $y$-intercept $(0, -8)$ and $x$-intercept $(4, 0)$ of $g$ [A1A1]",
+            "Attempt to reflect their graph of $g$ in the line $y = x$ [M1]",
+            "Completely correct sketch of $g^{-1}$ including intercepts $(-8, 0)$ and $(0, 4)$ [A1]"
+          ],
+          "examinerNotes": "Notice that $y = g(x)$ and $y = g^{-1}(x)$ intersect on the line $y = x$ (just above $(4, 4)$); drawing $y = x$ lightly dashed helps keep the reflection symmetric."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q11",
+      "label": "Implicit Differentiation and Stationary Points",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q11)",
+      "subtopics": [
+        "implicit differentiation",
+        "product rule",
+        "chain rule",
+        "stationary points",
+        "trigonometric equations"
+      ],
+      "context": "Consider the curve $C$ defined by $y^2 = \\sin(xy)$, $y \\ne 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{y\\cos(xy)}{2y - x\\cos(xy)}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate both sides implicitly with respect to $x$",
+              "explanation": "Use the chain rule on $y^2$ to get $2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, and use the chain rule together with the product rule on $\\sin(xy)$.",
+              "math": "2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos(xy)\\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)",
+              "markTag": "M1A1M1A1"
+            },
+            {
+              "label": "Expand and collect all $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ terms",
+              "explanation": "Expand the right-hand side and move the $x\\cos(xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ term to the left-hand side, then factorise $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} - x\\cos(xy)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = y\\cos(xy) \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x}\\bigl(2y - x\\cos(xy)\\bigr) = y\\cos(xy)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Divide to isolate $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Divide both sides by $2y - x\\cos(xy)$ to arrive at the required expression.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y\\cos(xy)}{2y - x\\cos(xy)}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt at implicit differentiation [M1]",
+            "LHS $= 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ [A1]",
+            "Attempt at chain rule and product rule on RHS [M1]",
+            "RHS $= \\cos(xy)\\left[x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right]$ [A1]",
+            "Collecting $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ terms and factorising: $\\frac{\\mathrm{d}y}{\\mathrm{d}x}(2y - x\\cos(xy)) = y\\cos(xy)$ [M1]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y\\cos(xy)}{2y - x\\cos(xy)}$ [AG]"
+          ],
+          "examinerNotes": "Show the explicit factorisation step $\\frac{\\mathrm{d}y}{\\mathrm{d}x}(2y - x\\cos(xy)) = y\\cos(xy)$ before writing the given answer."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Prove",
+          "prompt": "Prove that, when $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, $y = \\pm 1$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set the numerator of $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "For $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, the numerator must vanish: $y\\cos(xy) = 0$. Since $y \\ne 0$ is given, we must have $\\cos(xy) = 0$.",
+              "math": "y\\cos(xy) = 0 \\quad \\text{and} \\quad y \\ne 0 \\implies \\cos(xy) = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Deduce the possible values of $\\sin(xy)$",
+              "explanation": "Using the Pythagorean identity $\\sin^2(xy) + \\cos^2(xy) = 1$, when $\\cos(xy) = 0$ we have $\\sin(xy) = \\pm\\sqrt{1 - 0} = \\pm 1$.",
+              "math": "\\sin(xy) = \\pm 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Eliminate $\\sin(xy) = -1$ using $y^2 > 0$",
+              "explanation": "Because $y$ is real and $y \\ne 0$, $y^2 = \\sin(xy) > 0$. Therefore $\\sin(xy) = -1$ is impossible, leaving $y^2 = 1$.",
+              "math": "y^2 = \\sin(xy) > 0 \\implies y^2 = 1 \\implies y = \\pm 1",
+              "markTag": "R1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Setting $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0 \\implies y\\cos(xy) = 0$ [(M1)]",
+            "Since $y \\ne 0$, $\\cos(xy) = 0$ [A1]",
+            "$\\sin(xy) = \\pm 1$ (or $xy = (2n+1)\\frac{\\pi}{2}$ for $n \\in \\mathbb{Z}$) [A1]",
+            "$y^2 (= \\sin(xy)) > 0$ [R1]",
+            "$y^2 = 1$ [A1] $\\implies y = \\pm 1$ [AG]"
+          ],
+          "examinerNotes": "You must explicitly state why $\\sin(xy) = -1$ is rejected ($y^2 > 0$ for real $y \\ne 0$) to earn the R1 mark."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the coordinates of all points on $C$, for $0 < x < 4\\pi$, where $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute $y = 1$ and $y = -1$ into $y^2 = \\sin(xy)$",
+              "explanation": "From part (b), every stationary point has $y = 1$ or $y = -1$, and must satisfy the curve equation $y^2 = \\sin(xy)$, i.e., $1 = \\sin(\\pm x)$.",
+              "math": "y = 1 \\implies \\sin x = 1; \\qquad y = -1 \\implies \\sin(-x) = 1 \\iff \\sin x = -1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve $\\sin x = 1$ for $0 < x < 4\\pi$",
+              "explanation": "In the interval $0 < x < 4\\pi$ (two full periods), $\\sin x = 1$ at $x = \\frac{\\pi}{2}$ and $x = \\frac{5\\pi}{2}$, each paired with $y = 1$.",
+              "math": "\\sin x = 1 \\implies \\left(\\frac{\\pi}{2},\\, 1\\right), \\quad \\left(\\frac{5\\pi}{2},\\, 1\\right)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Solve $\\sin x = -1$ for $0 < x < 4\\pi$",
+              "explanation": "In the interval $0 < x < 4\\pi$, $\\sin x = -1$ at $x = \\frac{3\\pi}{2}$ and $x = \\frac{7\\pi}{2}$, each paired with $y = -1$.",
+              "math": "\\sin x = -1 \\implies \\left(\\frac{3\\pi}{2},\\, -1\\right), \\quad \\left(\\frac{7\\pi}{2},\\, -1\\right)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$y = \\pm 1 \\implies 1 = \\sin(\\pm x) \\implies \\sin x = \\pm 1$ [(M1)]",
+            "$\\left(\\frac{\\pi}{2}, 1\\right)$ and $\\left(\\frac{5\\pi}{2}, 1\\right)$ [A1A1]",
+            "$\\left(\\frac{3\\pi}{2}, -1\\right)$ and $\\left(\\frac{7\\pi}{2}, -1\\right)$ [A1A1]"
+          ],
+          "examinerNotes": "Watch the sign when $y = -1$: $\\sin(-x) = -\\sin x = 1 \\implies \\sin x = -1$, so $x = \\frac{3\\pi}{2}, \\frac{7\\pi}{2}$ pair with $y = -1$, NOT $y = +1$!"
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p1-q12",
+      "label": "Self-Inverse Rational Function, Graph Sketch and Volume of Revolution",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Mathematics HL Paper 1 — November 2020 (Q12)",
+      "subtopics": [
+        "rational functions",
+        "asymptotes",
+        "self-inverse functions",
+        "curve sketching",
+        "volume of revolution",
+        "integration"
+      ],
+      "context": "Consider the function defined by $f(x) = \\dfrac{kx - 5}{x - k}$, where $x \\in \\mathbb{R} \\setminus \\{k\\}$ and $k^2 \\ne 5$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "State the equation of the vertical asymptote on the graph of $y = f(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator to zero",
+              "explanation": "Since $k^2 \\ne 5$, the numerator $k^2 - 5 \\ne 0$ when $x = k$, so the denominator $x - k = 0$ gives the vertical asymptote.",
+              "math": "x = k",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = k$ [A1]"
+          ],
+          "examinerNotes": "An asymptote is a line, so always write the equation $x = k$ (not just $k$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State the equation of the horizontal asymptote on the graph of $y = f(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the ratio of leading coefficients",
+              "explanation": "As $x \\to \\pm\\infty$, $\\frac{kx - 5}{x - k} = \\frac{k - 5/x}{1 - k/x} \\to k$, giving the horizontal asymptote.",
+              "math": "y = k",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y = k$ [A1]"
+          ],
+          "examinerNotes": "Because both asymptotes are $x = k$ and $y = k$, the graph is symmetric about the line $y = x$—a geometric hint that $f$ is self-inverse!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Use an algebraic method to determine whether $f$ is a self-inverse function.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute the composition $(f \\circ f)(x)$",
+              "explanation": "A function $f$ is self-inverse if $(f \\circ f)(x) = x$ (equivalently $f^{-1}(x) = f(x)$). Substitute $f(x)$ into itself.",
+              "math": "(f \\circ f)(x) = \\frac{k\\left(\\dfrac{kx - 5}{x - k}\\right) - 5}{\\left(\\dfrac{kx - 5}{x - k}\\right) - k}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Multiply numerator and denominator by $(x - k)$ and simplify",
+              "explanation": "Clear the nested fractions and expand both numerator and denominator.",
+              "math": "= \\frac{k(kx - 5) - 5(x - k)}{(kx - 5) - k(x - k)} = \\frac{k^2 x - 5k - 5x + 5k}{kx - 5 - kx + k^2} = \\frac{k^2 x - 5x}{k^2 - 5}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Factorise and conclude",
+              "explanation": "Factor out $x$ in the numerator and cancel $k^2 - 5$ (valid since $k^2 \\ne 5$).",
+              "math": "= \\frac{x(k^2 - 5)}{k^2 - 5} = x \\implies f \\text{ is self-inverse}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to form $(f \\circ f)(x)$ or solve $x = \\frac{ky - 5}{y - k}$ for $y$ [M1]",
+            "$\\frac{k(kx - 5) - 5(x - k)}{kx - 5 - k(x - k)}$ (or $x(y - k) = ky - 5$) [A1]",
+            "$\\frac{k^2 x - 5x}{k^2 - 5}$ (or $y(x - k) = kx - 5$) [A1]",
+            "$(f \\circ f)(x) = x$ (or $f^{-1}(x) = f(x)$), hence $f$ is self-inverse [R1]"
+          ],
+          "examinerNotes": "You may alternatively swap $x$ and $y$ in $y = \\frac{kx-5}{x-k}$ and rearrange to show $f^{-1}(x) = \\frac{kx-5}{x-k} = f(x)$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Sketch",
+          "context": "Consider the case where $k = 3$.",
+          "prompt": "Sketch the graph of $y = f(x)$, stating clearly the equations of any asymptotes and the coordinates of any points of intersections with the coordinate axes.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -4,
+            "yMax": 10,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Identify asymptotes for $k = 3$",
+              "explanation": "With $k = 3$, $f(x) = \\dfrac{3x - 5}{x - 3}$. From parts (a) and (b), the asymptotes are $x = 3$ and $y = 3$.",
+              "math": "\\text{Vertical asymptote: } x = 3, \\qquad \\text{Horizontal asymptote: } y = 3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the axis intercepts",
+              "explanation": "Set $x = 0$ for the $y$-intercept and $3x - 5 = 0$ for the $x$-intercept.",
+              "math": "f(0) = \\frac{-5}{-3} = \\frac{5}{3} \\implies \\left(0, \\frac{5}{3}\\right); \\qquad 3x - 5 = 0 \\implies \\left(\\frac{5}{3}, 0\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch both branches of the rectangular hyperbola",
+              "explanation": "Since $f(x) = 3 + \\frac{4}{x - 3}$ has positive numerator $+4$, the branches lie in the top-right ($x > 3, y > 3$) and bottom-left ($x < 3, y < 3$) regions relative to the asymptote intersection $(3, 3)$.",
+              "math": "f(x) = 3 + \\frac{4}{x - 3}",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2020-paper-1/q12d-solution-sketch.svg",
+                  "alt": "Sketch of y = (3x - 5)/(x - 3) with dashed asymptotes x = 3 and y = 3 and intercepts (0, 5/3) and (5/3, 0)",
+                  "caption": "Graph of $y = \\frac{3x - 5}{x - 3}$ showing asymptotes $x = 3$, $y = 3$ and intercepts $\\left(0, \\frac{5}{3}\\right)$ and $\\left(\\frac{5}{3}, 0\\right)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to draw both branches of a rectangular hyperbola [M1]",
+            "Asymptotes clearly labelled as $x = 3$ and $y = 3$ [A1]",
+            "Intercepts clearly labelled as $\\left(0, \\frac{5}{3}\\right)$ and $\\left(\\frac{5}{3}, 0\\right)$ [A1]"
+          ],
+          "examinerNotes": "Because $f$ is self-inverse, the $x$- and $y$-intercepts must be reflections of each other across $y = x$: $\\left(\\frac{5}{3}, 0\\right)$ and $\\left(0, \\frac{5}{3}\\right)$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "Consider the case where $k = 3$, so $f(x) = \\dfrac{3x - 5}{x - 3}$.",
+          "prompt": "The region bounded by the $x$-axis, the curve $y = f(x)$, and the lines $x = 5$ and $x = 7$ is rotated through $2\\pi$ about the $x$-axis. Find the volume of the solid generated, giving your answer in the form $\\pi(a + b\\ln 2)$, where $a, b \\in \\mathbb{Z}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Set up the volume of revolution integral",
+              "explanation": "From the IB Formula Booklet, rotating $y = f(x)$ from $x = a$ to $x = b$ about the $x$-axis gives $V = \\pi \\int_a^b y^2\\,\\mathrm{d}x$.",
+              "math": "V = \\pi \\int_5^7 \\left(\\frac{3x - 5}{x - 3}\\right)^2 \\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Rewrite the rational function using polynomial division",
+              "explanation": "Express $\\frac{3x - 5}{x - 3}$ in the form $p + \\frac{q}{x - 3}$ so squaring produces easily integrable terms.",
+              "math": "\\frac{3x - 5}{x - 3} = \\frac{3(x - 3) + 4}{x - 3} = 3 + \\frac{4}{x - 3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Expand the square inside the integral",
+              "explanation": "Square $3 + \\frac{4}{x - 3}$ using $(A + B)^2 = A^2 + 2AB + B^2$.",
+              "math": "\\left(3 + \\frac{4}{x - 3}\\right)^2 = 9 + \\frac{24}{x - 3} + \\frac{16}{(x - 3)^2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Use $\\int \\frac{1}{x-3}\\,\\mathrm{d}x = \\ln|x - 3|$ and $\\int (x - 3)^{-2}\\,\\mathrm{d}x = -\\frac{1}{x - 3}$.",
+              "math": "V = \\pi \\left[9x + 24\\ln(x - 3) - \\frac{16}{x - 3}\\right]_5^7",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate at the limits and simplify to $\\pi(a + b\\ln 2)$",
+              "explanation": "Substitute $x = 7$ and $x = 5$, and use $\\ln 4 - \\ln 2 = \\ln 2$.",
+              "math": "V = \\pi\\bigl[(63 + 24\\ln 4 - 4) - (45 + 24\\ln 2 - 8)\\bigr] = \\pi\\bigl[59 - 37 + 24(\\ln 4 - \\ln 2)\\bigr] = \\pi(22 + 24\\ln 2)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$V = \\pi \\int_5^7 \\left(\\frac{3x - 5}{x - 3}\\right)^2 \\mathrm{d}x$ [(M1)]",
+            "Attempt to express $\\frac{3x - 5}{x - 3}$ in the form $p + \\frac{q}{x - 3}$ (or substitute $u = x - 3$) [M1]",
+            "$\\frac{3x - 5}{x - 3} = 3 + \\frac{4}{x - 3}$ [A1]",
+            "$\\left(\\frac{3x - 5}{x - 3}\\right)^2 = 9 + \\frac{24}{x - 3} + \\frac{16}{(x - 3)^2}$ [A1]",
+            "$\\pi\\left[9x + 24\\ln(x - 3) - \\frac{16}{x - 3}\\right]_5^7$ [A1]",
+            "$\\pi(22 + 24\\ln 2)$ [A1]"
+          ],
+          "examinerNotes": "Substituting $u = x - 3$ with limits $u = 2$ to $u = 4$ is an equally clean alternative: $\\pi \\int_2^4 \\left(\\frac{3u + 4}{u}\\right)^2 \\mathrm{d}u = \\pi(22 + 24\\ln 2)$."
+        }
+      ]
+    }
+  ]
+}

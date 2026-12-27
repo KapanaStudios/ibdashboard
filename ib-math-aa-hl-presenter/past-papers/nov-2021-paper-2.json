@@ -1,0 +1,1334 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics: Analysis & Approaches HL — November 2021 Paper 2",
+  "questions": [
+    {
+      "id": "math-nov21-p2-q1",
+      "label": "Linear Regression, Correlation, and Causation",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q1)",
+      "subtopics": [
+        "bivariate statistics",
+        "Pearson's correlation coefficient",
+        "linear regression",
+        "correlation vs causation",
+        "linear coding of data"
+      ],
+      "context": "In Lucy's music academy, eight students took their piano diploma examination and achieved scores out of $150$. For her records, Lucy decided to record the average number of hours per week each student reported practising in the weeks prior to their examination. These results are summarized in the table below.",
+      "table": {
+        "headers": [
+          "Variable",
+          "Student 1",
+          "Student 2",
+          "Student 3",
+          "Student 4",
+          "Student 5",
+          "Student 6",
+          "Student 7",
+          "Student 8"
+        ],
+        "rows": [
+          [
+            "Average weekly practice time ($h$)",
+            "28",
+            "13",
+            "45",
+            "33",
+            "17",
+            "29",
+            "39",
+            "36"
+          ],
+          [
+            "Diploma score ($D$)",
+            "115",
+            "82",
+            "120",
+            "116",
+            "79",
+            "101",
+            "110",
+            "121"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find Pearson's product-moment correlation coefficient, $r$, for these data.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Enter the bivariate data into a GDC",
+              "explanation": "Enter $h = \\{28, 13, 45, 33, 17, 29, 39, 36\\}$ in List 1 and $D = \\{115, 82, 120, 116, 79, 101, 110, 121\\}$ in List 2, then run Linear Regression (`LinReg(ax+b)`).",
+              "math": "r = 0.883529\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to three significant figures",
+              "explanation": "State Pearson's correlation coefficient to $3$ significant figures.",
+              "math": "r = 0.884",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Use of GDC to obtain $r = 0.883529\\dots$ (or any correct value of $a, b,$ or $r^2 = 0.780624\\dots$) [(M1)]",
+            "$r = 0.884$ [A1]"
+          ],
+          "examinerNotes": "Always check that Diagnostics are turned ON on your GDC so $r$ and $r^2$ are displayed alongside $a$ and $b$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "prompt": "The relationship between the variables can be modelled by the regression equation $D = ah + b$. Write down the value of $a$ and the value of $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read $a$ and $b$ from the GDC regression output",
+              "explanation": "Record the gradient $a$ and $y$-intercept $b$ from the GDC and round to $3$ significant figures (keeping full precision stored for part (c)).",
+              "math": "a = 1.36609\\dots \\approx 1.37, \\qquad b = 64.5171\\dots \\approx 64.5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$a = 1.37,\\ b = 64.5$ [A1]"
+          ],
+          "examinerNotes": "Both $a$ and $b$ must be correct to earn the single A1 mark."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "One of these eight students was disappointed with her result and wished she had practised more. Based on the given data, determine how her score could have been expected to alter had she practised an extra five hours per week.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Interpret the gradient $a$ as the expected change per extra hour",
+              "explanation": "In the regression model $D = ah + b$, increasing $h$ by $5$ hours increases the predicted score $D$ by $5a$.",
+              "math": "\\Delta D = a(h + 5) + b - (ah + b) = 5a = 5 \\times 1.36609\\dots = 6.83045\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "State the expected increase in context",
+              "explanation": "State clearly that her score would be expected to increase by $6.83$ (or approximately $7$) marks.",
+              "math": "\\text{Expected increase} \\approx 6.83\\text{ marks (or } 7\\text{ marks)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the difference: $5 \\times 1.36609\\dots$ [(M1)]",
+            "Expected score to increase by $6.83$ marks (accept increase of $6$, $6.83$, $6.85$, or $7$ marks) [A1]"
+          ],
+          "examinerNotes": "Be sure to state the direction ('increase'), not just the number $6.83$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Comment",
+          "prompt": "Lucy asserts that the number of hours a student practises has a direct effect on their final diploma result. Comment on the validity of Lucy's assertion.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Distinguish correlation from causation",
+              "explanation": "Although $r = 0.884$ shows a strong positive linear correlation, observational data alone cannot establish a direct causal link — correlation does not imply causation.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Lucy is incorrect in suggesting there is a causal relationship: while it may be true, the data can only indicate a correlation (accept 'correlation does not imply causation') [R1]"
+          ],
+          "examinerNotes": "In IB statistics, any claim of 'direct effect' or 'causes' from bivariate observational data should be challenged using 'correlation does not imply causation'."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "State",
+          "context": "Lucy suspected that each student had not been practising as much as they reported. In order to compensate for this, Lucy deducted a fixed number of hours per week from each of the students' recorded hours.",
+          "prompt": "State how, if at all, the value of $r$ would be affected.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply invariance of $r$ under linear translation",
+              "explanation": "Subtracting a constant $k$ from every $h$-value shifts both $h_i$ and $\\bar{h}$ by $-k$, leaving every deviation $(h_i - \\bar{h})$ unchanged. Therefore $r$ is completely unaffected.",
+              "math": "\\text{No effect on } r",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No effect (unchanged) [A1]"
+          ],
+          "examinerNotes": "Pearson's $r$ is invariant under any positive linear transformation $x' = px + q$ ($p > 0$)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q2",
+      "label": "Ambiguous Case of a Triangle and Minimum Perimeter",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q2)",
+      "subtopics": [
+        "trigonometry",
+        "cosine rule",
+        "sine rule",
+        "ambiguous case",
+        "triangle geometry"
+      ],
+      "context": "Consider a triangle $\\text{ABC}$, where $\\text{AC} = 12$, $\\text{CB} = 7$ and $\\text{B}\\hat{\\text{A}}\\text{C} = 25^\\circ$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the smallest possible perimeter of triangle $\\text{ABC}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply the cosine rule to form a quadratic in $\\text{AB}$",
+              "explanation": "From the IB Data Booklet, $a^2 = b^2 + c^2 - 2bc\\cos A$. Here $a = \\text{CB} = 7$, $b = \\text{AC} = 12$, $c = \\text{AB}$, and $A = 25^\\circ$.",
+              "math": "7^2 = 12^2 + \\text{AB}^2 - 2(12)(\\text{AB})\\cos 25^\\circ \\implies \\text{AB}^2 - (24\\cos 25^\\circ)\\text{AB} + 95 = 0",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve the quadratic equation on a GDC",
+              "explanation": "Because this is the ambiguous SSA case ($12\\sin 25^\\circ \\approx 5.07 < 7 < 12$), there are two positive solutions for $\\text{AB}$.",
+              "math": "\\text{AB}^2 - 21.7513\\dots\\text{AB} + 95 = 0 \\implies \\text{AB} = 6.05068\\dots \\quad \\text{or} \\quad \\text{AB} = 15.7007\\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the smallest possible perimeter",
+              "explanation": "Choose the smaller value $\\text{AB} = 6.05068\\dots$ and add the three side lengths.",
+              "math": "\\text{Minimum perimeter} = 12 + 7 + 6.05068\\dots = 25.0506\\dots \\approx 25.1",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use cosine rule $12^2 + \\text{AB}^2 - 2(12)\\text{AB}\\cos 25^\\circ = 7^2$ (or sine rule $\\frac{\\sin B}{12} = \\frac{\\sin 25^\\circ}{7}$) [(M1)]",
+            "Correct quadratic $\\text{AB}^2 - 21.7513\\dots\\text{AB} + 95 = 0$ (or $\\sin B = 0.724488\\dots$) [(A1)]",
+            "At least one correct value for $\\text{AB}$ ($6.05068\\dots$ or $15.7007\\dots$) or $\\hat{C}$ ($21.4263\\dots^\\circ$ or $108.573\\dots^\\circ$) [(A1)]",
+            "Use the smaller value of $\\text{AB}$ (or acute $\\hat{C}$) to find minimum perimeter: $12 + 7 + 6.05068\\dots$ [(M1)]",
+            "Minimum perimeter $= 25.1$ [A1]"
+          ],
+          "examinerNotes": "Whenever two sides and a non-included angle (SSA) are given, check for the ambiguous case! Using the cosine rule directly gives both possible side lengths without risking missing the obtuse angle $B = 133.6^\\circ$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q3",
+      "label": "Binomial Distribution and Conditional Probability",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q3)",
+      "subtopics": [
+        "binomial distribution",
+        "complementary events",
+        "conditional probability"
+      ],
+      "context": "A factory manufactures lamps. It is known that the probability that a lamp is found to be defective is $0.05$. A random sample of $30$ lamps is tested.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that there is at least one defective lamp in the sample.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Model with a binomial distribution",
+              "explanation": "Let $X$ be the number of defective lamps in the sample of $30$. Then $X \\sim \\mathrm{B}(30, 0.05)$.",
+              "math": "X \\sim \\mathrm{B}(30, 0.05)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Use the complement rule for $P(X \\ge 1)$",
+              "explanation": "Subtract the probability of zero defective lamps from $1$.",
+              "math": "P(X \\ge 1) = 1 - P(X = 0) = 1 - (0.95)^{30} = 1 - 0.214638\\dots = 0.785361\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to three significant figures",
+              "explanation": "State the final probability to $3$ significant figures (retaining full accuracy for part (b)).",
+              "math": "P(X \\ge 1) = 0.785",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognise binomial distribution $X \\sim \\mathrm{B}(30, 0.05)$ [(M1)]",
+            "Attempt to find $P(X \\ge 1) = 1 - P(X = 0) = 1 - 0.95^{30} = 0.785361\\dots$ [(M1)]",
+            "$P(X \\ge 1) = 0.785$ [A1]"
+          ],
+          "examinerNotes": "Store the full value $0.785361\\dots$ in your GDC so you don't lose accuracy in part (b)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Given that there is at least one defective lamp in the sample, find the probability that there are at most two defective lamps.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the conditional probability formula",
+              "explanation": "From the IB Data Booklet, $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$. Here $A = \\{X \\le 2\\}$ and $B = \\{X \\ge 1\\}$, so $A \\cap B = \\{1 \\le X \\le 2\\}$.",
+              "math": "P(X \\le 2 \\mid X \\ge 1) = \\frac{P(1 \\le X \\le 2)}{P(X \\ge 1)} = \\frac{P(X = 1) + P(X = 2)}{P(X \\ge 1)}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Compute the numerator using a GDC",
+              "explanation": "Evaluate $P(X = 1) + P(X = 2) = P(X \\le 2) - P(X = 0)$ on a GDC.",
+              "math": "P(1 \\le X \\le 2) = 0.338903\\dots + 0.258636\\dots = 0.597540\\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Divide and round to three significant figures",
+              "explanation": "Divide by $P(X \\ge 1) = 0.785361\\dots$.",
+              "math": "P(X \\le 2 \\mid X \\ge 1) = \\frac{0.597540\\dots}{0.785361\\dots} = 0.760847\\dots \\approx 0.761",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition of conditional probability $P(X \\le 2 \\mid X \\ge 1)$ in context [(M1)]",
+            "$\\frac{P(1 \\le X \\le 2)}{P(X \\ge 1)}$ or $\\frac{P(X=1) + P(X=2)}{P(X \\ge 1)}$ [(A1)]",
+            "$\\frac{0.597540\\dots}{0.785361\\dots}$ [(A1)]",
+            "$0.761$ [A1]"
+          ],
+          "examinerNotes": "A very common trap is using $P(X \\le 2)$ instead of $P(1 \\le X \\le 2)$ in the numerator, forgetting that $X = 0$ is excluded by the condition $X \\ge 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q4",
+      "label": "Circular Measure: Equal Segment and Triangle Areas",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q4)",
+      "subtopics": [
+        "radian measure",
+        "area of sector",
+        "area of segment",
+        "area of triangle",
+        "GDC equation solving"
+      ],
+      "context": "The following diagram shows a semicircle with centre $\\text{O}$ and radius $r$. Points $\\text{P}$, $\\text{Q}$ and $\\text{R}$ lie on the circumference of the circle, such that $\\text{PQ} = 2r$ and $\\text{R}\\hat{\\text{O}}\\text{Q} = \\theta$, where $0 < \\theta < \\pi$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2021-paper-2/q4-semicircle.svg",
+          "alt": "Semicircle with centre O, diameter PQ = 2r, point R on circumference, angle ROQ = theta, with triangle POR and circular segment RQ shaded",
+          "caption": "Semicircle with centre $\\text{O}$, diameter $\\text{PQ} = 2r$, and $\\text{R}\\hat{\\text{O}}\\text{Q} = \\theta$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Given that the areas of the two shaded regions are equal, show that $\\theta = 2\\sin\\theta$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the area of the shaded circular segment $\\text{RQ}$",
+              "explanation": "From the IB Data Booklet, the area of sector $\\text{ORQ}$ is $\\frac{1}{2}r^2\\theta$ and the area of $\\triangle\\text{ORQ}$ is $\\frac{1}{2}r^2\\sin\\theta$. Subtracting gives the segment area.",
+              "math": "\\text{Area of segment} = \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin\\theta",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the area of the shaded triangle $\\text{POR}$",
+              "explanation": "Since $\\text{PQ}$ is a straight line, $\\text{P}\\hat{\\text{O}}\\text{R} = \\pi - \\theta$. With $\\text{OP} = \\text{OR} = r$, apply the triangle area formula $\\frac{1}{2}ab\\sin C$.",
+              "math": "\\text{Area of } \\triangle\\text{POR} = \\frac{1}{2}r^2\\sin(\\pi - \\theta)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate the two areas and simplify",
+              "explanation": "Divide both sides by $\\frac{1}{2}r^2 > 0$ and use the supplementary angle identity $\\sin(\\pi - \\theta) = \\sin\\theta$.",
+              "math": "\\frac{1}{2}r^2(\\theta - \\sin\\theta) = \\frac{1}{2}r^2\\sin(\\pi - \\theta) \\implies \\theta - \\sin\\theta = \\sin\\theta \\implies \\theta = 2\\sin\\theta",
+              "markTag": "(A1)A1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the area of either shaded region in terms of $r$ and $\\theta$ [(M1)]",
+            "Area of segment $= \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin\\theta$ [A1]",
+            "Area of triangle $= \\frac{1}{2}r^2\\sin(\\pi - \\theta)$ (must be in radians) [A1]",
+            "Correct equation in $\\theta$ only: $\\theta - \\sin\\theta = \\sin(\\pi - \\theta)$ [(A1)]",
+            "$\\theta - \\sin\\theta = \\sin\\theta \\implies \\theta = 2\\sin\\theta$ [A1 AG]"
+          ],
+          "examinerNotes": "Work strictly in radians: writing $\\sin(180^\\circ - \\theta)$ loses the remaining accuracy marks because the sector formula $\\frac{1}{2}r^2\\theta$ is valid only in radians."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence determine",
+          "prompt": "Hence determine the value of $\\theta$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $\\theta = 2\\sin\\theta$ on a GDC in radian mode",
+              "explanation": "Graph $y = \\theta - 2\\sin\\theta$ (or intersect $y = \\theta$ and $y = 2\\sin\\theta$) for $0 < \\theta < \\pi$ in radian mode.",
+              "math": "\\theta = 1.89549\\dots \\approx 1.90",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\theta = 1.90$ (from $1.89549\\dots$; A0 if more than one solution or given in degrees) [A1]"
+          ],
+          "examinerNotes": "Exclude $\\theta = 0$ because the domain is $0 < \\theta < \\pi$, and verify your GDC is in radian mode."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q5",
+      "label": "Geometric Series in Sigma Notation and Convergence",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 9,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q5)",
+      "subtopics": [
+        "geometric sequences and series",
+        "sigma notation",
+        "sum to infinity",
+        "exponential inequalities"
+      ],
+      "context": "The sum of the first $n$ terms of a geometric sequence is given by $S_n = \\displaystyle\\sum_{r=1}^{n} \\frac{2}{3}\\left(\\frac{7}{8}\\right)^r$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the first term of the sequence, $u_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $r = 1$ into the summand",
+              "explanation": "The first term $u_1$ equals $S_1$, obtained by setting $r = 1$.",
+              "math": "u_1 = \\frac{2}{3}\\left(\\frac{7}{8}\\right)^1 = \\frac{14}{24} = \\frac{7}{12}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$u_1 = S_1 = \\frac{2}{3} \\times \\frac{7}{8}$ [(M1)]",
+            "$u_1 = \\frac{7}{12}$ (or $\\frac{14}{24}$ or $0.583$) [A1]"
+          ],
+          "examinerNotes": "Don't read the coefficient $\\frac{2}{3}$ as $u_1$ — always plug in the lower limit $r = 1$!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $S_\\infty$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the common ratio $r$",
+              "explanation": "Each successive term is multiplied by $\\frac{7}{8}$, and since $\\left|\\frac{7}{8}\\right| < 1$, the infinite geometric series converges.",
+              "math": "r = \\frac{7}{8} = 0.875",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the sum to infinity formula",
+              "explanation": "From the IB Data Booklet, $S_\\infty = \\frac{u_1}{1 - r}$ for $|r| < 1$.",
+              "math": "S_\\infty = \\frac{\\frac{7}{12}}{1 - \\frac{7}{8}} = \\frac{\\frac{7}{12}}{\\frac{1}{8}} = \\frac{56}{12} = \\frac{14}{3} \\approx 4.67",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Common ratio $r = \\frac{7}{8}$ ($0.875$) [(A1)]",
+            "Substitute their $u_1$ and $r$ into $S_\\infty = \\frac{u_1}{1 - r}$ [(M1)]",
+            "$S_\\infty = \\frac{14}{3}$ ($4.67$) [A1]"
+          ],
+          "examinerNotes": "Keeping exact fractions $\\frac{7}{12}$ and $\\frac{14}{3}$ makes part (c) much cleaner and completely avoids rounding error."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the least value of $n$ such that $S_\\infty - S_n < 0.001$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $S_\\infty - S_n$ using the geometric series formula",
+              "explanation": "From the IB Data Booklet, $S_n = \\frac{u_1(1 - r^n)}{1 - r} = S_\\infty(1 - r^n)$. Subtracting from $S_\\infty$ gives the tail $S_\\infty - S_n = S_\\infty r^n$.",
+              "math": "S_\\infty - S_n = \\frac{14}{3}\\left(\\frac{7}{8}\\right)^n < 0.001",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve the exponential inequality using logarithms (or GDC)",
+              "explanation": "Divide by $\\frac{14}{3}$ and take natural logarithms. Remember that $\\ln\\left(\\frac{7}{8}\\right) < 0$, so dividing by it reverses the inequality sign!",
+              "math": "\\left(\\frac{7}{8}\\right)^n < \\frac{0.003}{14} \\implies n > \\frac{\\ln\\left(\\frac{0.003}{14}\\right)}{\\ln\\left(\\frac{7}{8}\\right)} = 63.2675\\dots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Determine the least integer $n$",
+              "explanation": "Since $n$ must be a positive integer strictly greater than $63.2675\\dots$, round up to $64$.",
+              "math": "n = 64",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute values into $S_\\infty - S_n < 0.001$ [(M1)]",
+            "Attempt to solve exponential inequality using logarithms, graph, or table [(M1)]",
+            "Critical value $63.2675\\dots$ (or crossover values $S_\\infty - S_{63} = 0.001036\\dots$ and $S_\\infty - S_{64} = 0.000906\\dots$) [(A1)]",
+            "Least value is $n = 64$ [A1]"
+          ],
+          "examinerNotes": "Watch out for the sign of $\\ln\\left(\\frac{7}{8}\\right) < 0$ when dividing an inequality, and always verify $n = 63$ vs $n = 64$ on your GDC."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q6",
+      "label": "Cubic Identity and Sum/Product of Roots of a Quadratic",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q6)",
+      "subtopics": [
+        "algebraic identities",
+        "Vieta's formulas",
+        "sum and product of roots",
+        "quadratic equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Prove",
+          "prompt": "Prove the identity $(p + q)^3 - 3pq(p + q) \\equiv p^3 + q^3$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand $(p + q)^3$ and $-3pq(p + q)$",
+              "explanation": "Use the binomial expansion $(p + q)^3 = p^3 + 3p^2q + 3pq^2 + q^3$ and distribute $-3pq$.",
+              "math": "(p + q)^3 - 3pq(p + q) \\equiv (p^3 + 3p^2q + 3pq^2 + q^3) - (3p^2q + 3pq^2)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Cancel like terms",
+              "explanation": "The $+3p^2q$ and $+3pq^2$ terms cancel with $-3p^2q$ and $-3pq^2$.",
+              "math": "\\equiv p^3 + q^3",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to expand $(p + q)^3$ (or factorise LHS/RHS) [M1]",
+            "$p^3 + 3p^2q + 3pq^2 + q^3 - 3p^2q - 3pq^2 \\equiv p^3 + q^3$ [A1 AG]"
+          ],
+          "examinerNotes": "Show all intermediate terms clearly before cancelling to earn the accuracy mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "context": "The equation $2x^2 - 5x + 1 = 0$ has two real roots, $\\alpha$ and $\\beta$. Consider the equation $x^2 + mx + n = 0$, where $m, n \\in \\mathbb{Z}$ and which has roots $\\dfrac{1}{\\alpha^3}$ and $\\dfrac{1}{\\beta^3}$.",
+          "prompt": "Without solving $2x^2 - 5x + 1 = 0$, determine the values of $m$ and $n$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find the sum and product of $\\alpha$ and $\\beta$",
+              "explanation": "From the IB Data Booklet (Vieta's formulas for $ax^2 + bx + c = 0$): $\\alpha + \\beta = -\\frac{b}{a}$ and $\\alpha\\beta = \\frac{c}{a}$.",
+              "math": "\\alpha + \\beta = \\frac{5}{2}, \\qquad \\alpha\\beta = \\frac{1}{2}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find $n$ using the product of the new roots",
+              "explanation": "For $x^2 + mx + n = 0$, the product of roots equals $n$.",
+              "math": "n = \\frac{1}{\\alpha^3} \\cdot \\frac{1}{\\beta^3} = \\frac{1}{(\\alpha\\beta)^3} = \\frac{1}{\\left(\\frac{1}{2}\\right)^3} = 8",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find $m$ using the sum of the new roots and part (a)",
+              "explanation": "For $x^2 + mx + n = 0$, the sum of roots equals $-m$. Combine over $(\\alpha\\beta)^3$ and apply $\\alpha^3 + \\beta^3 = (\\alpha + \\beta)^3 - 3\\alpha\\beta(\\alpha + \\beta)$.",
+              "math": "-m = \\frac{1}{\\alpha^3} + \\frac{1}{\\beta^3} = \\frac{\\alpha^3 + \\beta^3}{(\\alpha\\beta)^3} = \\frac{(\\alpha + \\beta)^3 - 3\\alpha\\beta(\\alpha + \\beta)}{(\\alpha\\beta)^3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $\\alpha + \\beta = \\frac{5}{2}$ and $\\alpha\\beta = \\frac{1}{2}$",
+              "explanation": "Evaluate the numerator and denominator carefully to find $m$.",
+              "math": "-m = \\frac{\\left(\\frac{5}{2}\\right)^3 - 3\\left(\\frac{1}{2}\\right)\\left(\\frac{5}{2}\\right)}{\\left(\\frac{1}{2}\\right)^3} = \\frac{\\frac{125}{8} - \\frac{15}{4}}{\\frac{1}{8}} = 125 - 30 = 95 \\implies m = -95",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\alpha\\beta = \\frac{1}{2}$ [A1]",
+            "$n = \\frac{1}{(\\alpha\\beta)^3}$ [M1]",
+            "$n = 8$ [A1]",
+            "$\\alpha + \\beta = \\frac{5}{2}$ [A1]",
+            "$-m = \\frac{(\\alpha + \\beta)^3 - 3\\alpha\\beta(\\alpha + \\beta)}{(\\alpha\\beta)^3}$ [M1]",
+            "$m = -95$ [A1]"
+          ],
+          "examinerNotes": "Do not find numerical roots $\\alpha, \\beta$ with a GDC — the prompt explicitly says 'Without solving $2x^2 - 5x + 1 = 0$', which caps GDC-root solutions at 2/6 marks."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q7",
+      "label": "Continuous Probability Density Function: Median and Symmetric Interval",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q7)",
+      "subtopics": [
+        "continuous random variables",
+        "probability density function",
+        "median",
+        "inverse trigonometric functions",
+        "GDC integration"
+      ],
+      "context": "A continuous random variable $X$ has a probability density function given by\n$$f(x) = \\begin{cases} \\arccos x & 0 \\le x \\le 1 \\\\ 0 & \\text{otherwise.} \\end{cases}$$\nThe median of this distribution is $m$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $m$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the median integral equation",
+              "explanation": "From the IB Data Booklet, the median $m$ of a continuous PDF $f(x)$ satisfies $\\int_{-\\infty}^{m} f(x)\\,\\mathrm{d}x = 0.5$.",
+              "math": "\\int_0^m \\arccos x\\,\\mathrm{d}x = 0.5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $m$ using a GDC (or analytical antiderivative)",
+              "explanation": "Note that $\\int \\arccos x\\,\\mathrm{d}x = x\\arccos x - \\sqrt{1 - x^2} + C$ (by integration by parts), so $m\\arccos m - \\sqrt{1 - m^2} + 1 = 0.5$. Solving on a GDC in radian mode gives $m$.",
+              "math": "m = 0.360034\\dots \\approx 0.360",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognise that $\\int_0^m \\arccos x\\,\\mathrm{d}x = 0.5$ [(M1)]",
+            "$m = 0.360$ (from $0.360034\\dots$) [A1]"
+          ],
+          "examinerNotes": "Always ensure your GDC is in radian mode when integrating inverse trigonometric functions like $\\arccos x$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Given that $P(|X - m| \\le a) = 0.3$, determine the value of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Rewrite the absolute-value inequality as an interval",
+              "explanation": "$|X - m| \\le a$ is equivalent to $m - a \\le X \\le m + a$.",
+              "math": "P(m - a \\le X \\le m + a) = 0.3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set up the definite integral with unrounded $m$",
+              "explanation": "Use the full precision $m = 0.360034\\dots$ in the limits of integration.",
+              "math": "\\int_{0.360034\\dots - a}^{0.360034\\dots + a} \\arccos x\\,\\mathrm{d}x = 0.3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve for $a$ on a GDC",
+              "explanation": "Using the cumulative distribution function $F(x) = x\\arccos x - \\sqrt{1 - x^2} + 1$, solve $F(m + a) - F(m - a) = 0.3$ (or plot $y = \\int_{m-x}^{m+x} \\arccos t\\,\\mathrm{d}t - 0.3$) on a GDC.",
+              "math": "a = 0.124861\\dots \\approx 0.125",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find at least one endpoint in terms of $m$ and $a$: $P(m - a \\le X \\le m + a) = 0.3$ [(M1)]",
+            "$\\int_{m - a}^{m + a} \\arccos x\\,\\mathrm{d}x = 0.3$ [(A1)]",
+            "Attempt to solve their equation for $a$ [(M1)]",
+            "$a = 0.125$ (from $0.124861\\dots$) [A1]"
+          ],
+          "examinerNotes": "Because $f(x) = \\arccos x$ is NOT symmetric about $m$, you CANNOT assume $P(m \\le X \\le m + a) = 0.15$ — you must integrate across the full interval $[m - a, m + a]$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q8",
+      "label": "Implicit Differentiation and Horizontal Tangent Line",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q8)",
+      "subtopics": [
+        "implicit differentiation",
+        "product rule",
+        "chain rule",
+        "logarithmic differentiation",
+        "tangent lines"
+      ],
+      "context": "Consider the curve $C$ given by $y = x - xy\\ln(xy)$ where $x > 0,\\ y > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} + \\left(x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)(1 + \\ln(xy)) = 1$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate both sides implicitly with respect to $x$",
+              "explanation": "Let $w = xy$ so $\\frac{\\mathrm{d}w}{\\mathrm{d}x} = x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y$ by the product rule. Differentiating $y = x - w\\ln w$ using the product and chain rules gives:",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 - \\left[w \\cdot \\frac{1}{w}\\frac{\\mathrm{d}w}{\\mathrm{d}x} + \\frac{\\mathrm{d}w}{\\mathrm{d}x}\\ln w\\right] = 1 - \\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)(1 + \\ln(xy))",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Rearrange into the required form",
+              "explanation": "Add $\\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)(1 + \\ln(xy))$ to both sides.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)(1 + \\ln(xy)) = 1",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to differentiate implicitly including at least one application of the product rule [(M1)]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 - \\left[\\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\frac{xy}{xy} + \\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)\\ln(xy)\\right]$ [A1]",
+            "Factor to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 - \\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)(1 + \\ln(xy))$ [A1]",
+            "Rearrange to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\left(x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\right)(1 + \\ln(xy)) = 1$ [AG]"
+          ],
+          "examinerNotes": "Setting $w = xy$ makes the implicit differentiation super clean and prevents sign/chain-rule mistakes!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find the equation of the tangent to $C$ at the point where $x = 1$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the $y$-coordinate when $x = 1$",
+              "explanation": "Substitute $x = 1$ into $y = x - xy\\ln(xy)$ to obtain $y = 1 - y\\ln y$. Since $y > 0$ and $f(y) = y + y\\ln y$ is strictly increasing for $y > \\mathrm{e}^{-1}$ (or using a GDC), the unique positive solution is $y = 1$ (since $1 + 1\\cdot\\ln 1 = 1$).",
+              "math": "y = 1 - y\\ln y \\implies y = 1",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ at $(1, 1)$",
+              "explanation": "Substitute $x = 1$ and $y = 1$ into the implicit derivative from part (a), noting $\\ln(1) = 0$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\left(1 \\cdot \\frac{\\mathrm{d}y}{\\mathrm{d}x} + 1\\right)(1 + 0) = 1 \\implies 2\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 1 = 1 \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State the equation of the tangent line",
+              "explanation": "A tangent with gradient $0$ passing through $(1, 1)$ is a horizontal line.",
+              "math": "y = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute $x = 1$ into $y = x - xy\\ln(xy)$ [(M1)]",
+            "$y = 1$ [A1]",
+            "Substitute $x = 1$ and their non-zero $y$ into the result of part (a) [(M1)]",
+            "$2\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0 \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ [A1]",
+            "Equation of the tangent is $y = 1$ [A1]"
+          ],
+          "examinerNotes": "You can also confirm on your GDC that $y + y\\ln y = 1$ has no other solution for $y > 0$, because $y\\ln y \\ge -\\mathrm{e}^{-1}$ and $y + y\\ln y < 1$ for all $0 < y < 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q9",
+      "label": "Sinusoidal Modelling of Harbour Tides",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q9)",
+      "subtopics": [
+        "trigonometric modelling",
+        "sinusoidal functions",
+        "amplitude and period",
+        "phase shift",
+        "horizontal translations"
+      ],
+      "context": "The height of water, in metres, in Dungeness harbour is modelled by the function $H(t) = a\\sin(b(t - c)) + d$, where $t$ is the number of hours after midnight, and $a, b, c$ and $d$ are constants, where $a > 0$, $b > 0$ and $c > 0$.\n\nThe following graph shows the height of the water for $13$ hours, starting at midnight.\n\nThe first high tide occurs at $04\\text{:}30$ and the next high tide occurs $12$ hours later. Throughout the day, the height of the water fluctuates between $2.2\\text{ m}$ and $6.8\\text{ m}$.\n\nAll heights are given correct to one decimal place.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2021-paper-2/q9-tidal-height.svg",
+          "alt": "Graph of tidal water height H(t) against time t in hours after midnight for 0 <= t <= 13",
+          "caption": "Graph of water height $H(t)$ in Dungeness harbour for $0 \\le t \\le 13$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $b = \\dfrac{\\pi}{6}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Relate $b$ to the period $T = 12$",
+              "explanation": "Since consecutive high tides occur $12$ hours apart, the period is $T = 12$. Using $T = \\frac{2\\pi}{b}$:",
+              "math": "b = \\frac{2\\pi}{12} = \\frac{\\pi}{6}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{2\\pi}{b} = 12$ or $b = \\frac{2\\pi}{12}$ [A1]",
+            "$b = \\frac{\\pi}{6}$ [AG]"
+          ],
+          "examinerNotes": "Always show the unsimplified ratio $\\frac{2\\pi}{12}$ in a 1-mark 'Show that' question."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the amplitude from maximum and minimum heights",
+              "explanation": "The amplitude $a$ is half the difference between the maximum ($6.8\\text{ m}$) and minimum ($2.2\\text{ m}$) heights.",
+              "math": "a = \\frac{6.8 - 2.2}{2} = \\frac{4.6}{2} = 2.3",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$a = \\frac{6.8 - 2.2}{2}$ [(M1)]",
+            "$a = 2.3$ (m) [A1]"
+          ],
+          "examinerNotes": "Because $a > 0$, take the positive half-range."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $d$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the vertical shift (principal axis) $d$",
+              "explanation": "The midline $d$ is the average of the maximum and minimum heights.",
+              "math": "d = \\frac{6.8 + 2.2}{2} = \\frac{9.0}{2} = 4.5",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$d = \\frac{6.8 + 2.2}{2}$ [(M1)]",
+            "$d = 4.5$ (m) [A1]"
+          ],
+          "examinerNotes": "Quick check: $d + a = 4.5 + 2.3 = 6.8$ (max) and $d - a = 4.5 - 2.3 = 2.2$ (min)."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the smallest possible value of $c$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the high tide at $t = 4.5$ to find the phase shift",
+              "explanation": "For $y = a\\sin(b(t - c)) + d$ with $a > 0$, the curve reaches its first maximum one quarter-period ($\\frac{T}{4} = \\frac{12}{4} = 3\\text{ hours}$) after crossing the principal axis going upward at $t = c$.",
+              "math": "6.8 = 2.3\\sin\\left(\\frac{\\pi}{6}(4.5 - c)\\right) + 4.5 \\implies \\sin\\left(\\frac{\\pi}{6}(4.5 - c)\\right) = 1",
+              "markTag": "(A1)(M1)"
+            },
+            {
+              "label": "Solve for the smallest $c > 0$",
+              "explanation": "Set $\\frac{\\pi}{6}(4.5 - c) = \\frac{\\pi}{2}$ (equivalently $c = 4.5 - 3$).",
+              "math": "4.5 - c = 3 \\implies c = 1.5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute $(4.5, 6.8)$ into $H(t)$ OR use quarter-period shift $\\frac{12}{4} = 3$ [(A1)]",
+            "Attempt to solve for $c$ [(M1)]",
+            "$c = 1.5$ [A1]"
+          ],
+          "examinerNotes": "Check that $c = 1.5 > 0$ and that subtracting one full period ($1.5 - 12 = -10.5$) would violate $c > 0$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the height of the water at $12\\text{:}00$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $H(12)$",
+              "explanation": "Substitute $t = 12$ into $H(t) = 2.3\\sin\\left(\\frac{\\pi}{6}(t - 1.5)\\right) + 4.5$ (in radian mode).",
+              "math": "H(12) = 2.3\\sin\\left(\\frac{\\pi}{6}(12 - 1.5)\\right) + 4.5 = 2.3\\sin\\left(\\frac{7\\pi}{4}\\right) + 4.5 = 2.87365\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to three significant figures",
+              "explanation": "State the water height in metres.",
+              "math": "H(12) = 2.87\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $H(12)$ (or $H(0)$ by $12$-hour periodicity) [(M1)]",
+            "$H = 2.87\\text{ m}$ (from $2.87365\\dots$) [A1]"
+          ],
+          "examinerNotes": "Because the period is $12$ hours, $H(12) = H(0)$, which visually matches the $y$-intercept near $2.9\\text{ m}$ on the given graph!"
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the number of hours, over a $24$-hour period, for which the tide is higher than $5$ metres.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Solve $H(t) = 5$ in the first $12$-hour cycle",
+              "explanation": "Set $2.3\\sin\\left(\\frac{\\pi}{6}(t - 1.5)\\right) + 4.5 = 5$ and find the two intersections on $[0, 12]$ using a GDC.",
+              "math": "t_1 = 1.91852\\dots, \\qquad t_2 = 7.08147\\dots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Double the duration for a $24$-hour period",
+              "explanation": "Since there are exactly two complete $12$-hour tidal cycles in $24$ hours, multiply $(t_2 - t_1)$ by $2$.",
+              "math": "\\text{Total time} = 2(7.08147\\dots - 1.91852\\dots) = 10.3258\\dots \\approx 10.3\\text{ hours}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $5 = 2.3\\sin\\left(\\frac{\\pi}{6}(t - 1.5)\\right) + 4.5$ [(M1)]",
+            "$t = 1.91852\\dots$ and $t = 7.08147\\dots$ (or $13.9185\\dots, 19.0814\\dots$) [(A1)]",
+            "Total time $= 10.3$ hours (from $10.3258\\dots$; accept $10$) [A1]"
+          ],
+          "examinerNotes": "Do not forget to double the single-cycle duration — the question asks for a $24$-hour period, which contains TWO $12$-hour cycles."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "context": "A fisherman notes that the water height at nearby Folkestone harbour follows the same sinusoidal pattern as that of Dungeness harbour, with the exception that high tides (and low tides) occur $50$ minutes earlier than at Dungeness.",
+          "prompt": "Find a suitable equation that may be used to model the tidal height of water at Folkestone harbour.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Convert $50$ minutes to hours and shift the graph left",
+              "explanation": "Since $50\\text{ minutes} = \\frac{50}{60} = \\frac{5}{6}\\text{ hours}$ earlier, translate $H(t)$ horizontally to the left by $\\frac{5}{6}$ hours (replacing $t$ by $t + \\frac{5}{6}$, so the new $c$ is $1.5 - \\frac{5}{6} = \\frac{2}{3}$).",
+              "math": "c_{\\text{Folkestone}} = \\frac{3}{2} - \\frac{5}{6} = \\frac{9 - 5}{6} = \\frac{2}{3}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the tidal model for Folkestone harbour",
+              "explanation": "Keep $a = 2.3$, $b = \\frac{\\pi}{6}$, and $d = 4.5$ unchanged and substitute $c = \\frac{2}{3}$.",
+              "math": "H(t) = 2.3\\sin\\left(\\frac{\\pi}{6}\\left(t - \\frac{2}{3}\\right)\\right) + 4.5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Translate $H(t)$ left by $\\frac{5}{6}$ hours (or substitute $t = 4.5 - \\frac{5}{6} = \\frac{11}{3},\\ H = 6.8$ to find $c = \\frac{2}{3}$) [(M1)]",
+            "$H(t) = 2.3\\sin\\left(\\frac{\\pi}{6}\\left(t - \\frac{2}{3}\\right)\\right) + 4.5$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Sanity check: at Folkestone, high tide occurs $50$ min before $04\\text{:}30$, i.e. at $03\\text{:}40$ ($t = \\frac{11}{3}$). Plugging $t = \\frac{11}{3}$ into $\\frac{\\pi}{6}(t - \\frac{2}{3})$ gives $\\frac{\\pi}{6}(3) = \\frac{\\pi}{2}$, where $\\sin = 1$!"
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q10",
+      "label": "Rational Function with Oblique Asymptote and Partial Fractions Integration",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 18,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q10)",
+      "subtopics": [
+        "rational functions",
+        "oblique asymptotes",
+        "polynomial division",
+        "curve sketching",
+        "partial fractions",
+        "definite integrals"
+      ],
+      "context": "Consider the function $f(x) = \\dfrac{x^2 - x - 12}{2x - 15}$, $x \\in \\mathbb{R},\\ x \\ne \\dfrac{15}{2}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates where the graph of $f$ crosses the $x$-axis.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve $x^2 - x - 12 = 0$",
+              "explanation": "Set the numerator equal to zero and factorise.",
+              "math": "x^2 - x - 12 = (x + 3)(x - 4) = 0 \\implies x = -3,\\ x = 4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "State the coordinates",
+              "explanation": "Write both $x$-intercepts as ordered pairs.",
+              "math": "(-3, 0) \\quad \\text{and} \\quad (4, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $x^2 - x - 12 = 0$ [(M1)]",
+            "$(-3, 0)$ and $(4, 0)$ [A1]"
+          ],
+          "examinerNotes": "Always write intercepts as coordinates $(x, 0)$ when asked for 'coordinates'."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates where the graph of $f$ crosses the $y$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $f(0)$",
+              "explanation": "Substitute $x = 0$ into $f(x)$.",
+              "math": "f(0) = \\frac{-12}{-15} = \\frac{4}{5} \\implies \\left(0, \\frac{4}{5}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\left(0, \\frac{4}{5}\\right)$ (or $(0, 0.8)$) [A1]"
+          ],
+          "examinerNotes": "Remember to simplify $\\frac{-12}{-15} = \\frac{4}{5}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the equation of the vertical asymptote of the graph of $f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator to zero",
+              "explanation": "The denominator $2x - 15$ vanishes at $x = \\frac{15}{2}$ (where the numerator is non-zero).",
+              "math": "x = \\frac{15}{2} \\quad (\\text{or } x = 7.5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = \\frac{15}{2}$ (A0 for $x \\ne \\frac{15}{2}$) [A1]"
+          ],
+          "examinerNotes": "Write $x = \\frac{15}{2}$, never $x \\ne \\frac{15}{2}$, for the equation of the asymptote."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "The oblique asymptote of the graph of $f$ can be written as $y = ax + b$ where $a, b \\in \\mathbb{Q}$. Find the value of $a$ and the value of $b$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Perform polynomial long division",
+              "explanation": "Divide $x^2 - x - 12$ by $2x - 15$ to write $f(x) = ax + b + \\frac{R}{2x - 15}$. First, $\\frac{x^2}{2x} = \\frac{1}{2}x$.",
+              "math": "(x^2 - x - 12) - \\frac{1}{2}x(2x - 15) = \\frac{13}{2}x - 12 \\implies a = \\frac{1}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the constant term $b$",
+              "explanation": "Divide $\\frac{13}{2}x$ by $2x$ to get $\\frac{13}{4}$.",
+              "math": "\\left(\\frac{13}{2}x - 12\\right) - \\frac{13}{4}(2x - 15) = \\frac{147}{4} \\implies f(x) = \\frac{1}{2}x + \\frac{13}{4} + \\frac{147}{4(2x - 15)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "State $a$ and $b$",
+              "explanation": "As $x \\to \\pm\\infty$, the remainder term tends to $0$, so the oblique asymptote is $y = \\frac{1}{2}x + \\frac{13}{4}$.",
+              "math": "a = \\frac{1}{2}, \\qquad b = \\frac{13}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt polynomial division or equate coefficients in $(ax + b)(2x - 15) + R \\equiv x^2 - x - 12$ [M1]",
+            "$a = \\frac{1}{2}$ [A1]",
+            "Continue division or equate coefficients of $x$: $-1 = -\\frac{15}{2} + 2b$ [M1]",
+            "$b = \\frac{13}{4}$ [A1]"
+          ],
+          "examinerNotes": "Equating coefficients in $x^2 - x - 12 \\equiv (ax + b)(2x - 15) + c$ is often faster and less error-prone than long division with fractions."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $f$ for $-30 \\le x \\le 30$, clearly indicating the points of intersection with each axis and any asymptotes.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -30,
+            "xMax": 30,
+            "xStep": 10,
+            "yMin": -30,
+            "yMax": 30,
+            "yStep": 10
+          },
+          "steps": [
+            {
+              "label": "Draw the asymptotes and plot intercepts",
+              "explanation": "Draw dashed lines for $x = \\frac{15}{2}$ and $y = \\frac{1}{2}x + \\frac{13}{4}$ (which intersect at $(7.5, 7)$). Plot the intercepts $(-3, 0)$, $(0, \\frac{4}{5})$, and $(4, 0)$."
+            },
+            {
+              "label": "Sketch both branches on $-30 \\le x \\le 30$",
+              "explanation": "For $x < \\frac{15}{2}$, the curve lies below the oblique asymptote, rises through $(-3, 0)$ and $(0, \\frac{4}{5})$ to a local maximum near $(1.44, 0.94)$, then falls through $(4, 0)$ toward $-\\infty$ as $x \\to \\frac{15}{2}^-$. For $x > \\frac{15}{2}$, the curve lies above the oblique asymptote with a local minimum near $(13.56, 13.06)$.",
+              "markTag": "A1A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2021-paper-2/q10d-answer.svg",
+                  "alt": "Graph of f(x) = (x^2 - x - 12)/(2x - 15) for -30 <= x <= 30 with asymptotes x = 15/2 and y = x/2 + 13/4",
+                  "caption": "Answer key sketch of $y = \\frac{x^2 - x - 12}{2x - 15}$ on $-30 \\le x \\le 30$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Two branches with approximately correct shape for $-30 \\le x \\le 30$ [A1]",
+            "Vertical asymptote $x = \\frac{15}{2}$ and oblique asymptote $y = \\frac{1}{2}x + \\frac{13}{4}$ in approximately correct positions with correct asymptotic behaviour [A1]",
+            "Axes intercepts $(-3, 0)$, $(4, 0)$, and $(0, \\frac{4}{5})$ in approximately correct positions [A1]"
+          ],
+          "examinerNotes": "Use your GDC window $[-30, 30] \\times [-30, 30]$ to confirm the local minimum on the right branch and the slight hump above the $x$-axis between $x = -3$ and $x = 4$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Express",
+          "prompt": "Express $\\dfrac{1}{f(x)}$ in partial fractions.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write $\\frac{1}{f(x)}$ with factored denominator",
+              "explanation": "Invert $f(x)$ and factorise $x^2 - x - 12 = (x + 3)(x - 4)$.",
+              "math": "\\frac{1}{f(x)} = \\frac{2x - 15}{(x + 3)(x - 4)} \\equiv \\frac{A}{x + 3} + \\frac{B}{x - 4}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $A$ and $B$",
+              "explanation": "Multiply both sides by $(x + 3)(x - 4)$ to get $2x - 15 \\equiv A(x - 4) + B(x + 3)$, then substitute $x = -3$ and $x = 4$.",
+              "math": "x = -3: -21 = -7A \\implies A = 3; \\qquad x = 4: -7 = 7B \\implies B = -1",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Write the partial fraction decomposition",
+              "explanation": "Substitute $A = 3$ and $B = -1$.",
+              "math": "\\frac{1}{f(x)} = \\frac{3}{x + 3} - \\frac{1}{x - 4}"
+            }
+          ],
+          "markscheme": [
+            "Attempt to split into partial fractions: $\\frac{2x - 15}{(x+3)(x-4)} \\equiv \\frac{A}{x+3} + \\frac{B}{x-4}$ [(M1)]",
+            "$A = 3$ [A1]",
+            "$B = -1$, giving $\\frac{3}{x + 3} - \\frac{1}{x - 4}$ [A1]"
+          ],
+          "examinerNotes": "Quick check at $x = 0$: $\\frac{3}{3} - \\frac{1}{-4} = 1 + \\frac{1}{4} = \\frac{5}{4} = \\frac{-15}{-12}$. Exact match!"
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find the exact value of $\\displaystyle\\int_0^3 \\frac{1}{f(x)}\\,\\mathrm{d}x$, expressing your answer as a single logarithm.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Integrate the partial fractions term by term",
+              "explanation": "Use $\\int \\frac{1}{x + k}\\,\\mathrm{d}x = \\ln|x + k| + C$. Notice that on $[0, 3]$, $x - 4 < 0$, so $|x - 4| = 4 - x$!",
+              "math": "\\int_0^3 \\left(\\frac{3}{x + 3} - \\frac{1}{x - 4}\\right)\\mathrm{d}x = \\Big[3\\ln|x + 3| - \\ln|x - 4|\\Big]_0^3",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute the limits $x = 3$ and $x = 0$",
+              "explanation": "Evaluate at $x = 3$ and $x = 0$, remembering $\\ln 1 = 0$.",
+              "math": "= (3\\ln 6 - \\ln 1) - (3\\ln 3 - \\ln 4) = 3\\ln 6 - 3\\ln 3 + \\ln 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Combine into a single logarithm",
+              "explanation": "Apply logarithm laws: $3\\ln 6 - 3\\ln 3 = 3\\ln\\left(\\frac{6}{3}\\right) = 3\\ln 2 = \\ln 8$.",
+              "math": "= \\ln 8 + \\ln 4 = \\ln 32",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to integrate and obtain two terms involving $\\ln$ [(M1)]",
+            "$[3\\ln|x + 3| - \\ln|x - 4|]_0^3$ [A1]",
+            "$3\\ln 6 - \\ln 1 - 3\\ln 3 + \\ln 4$ [A1]",
+            "$\\ln 32$ (accept $5\\ln 2$ only if simplified to $\\ln 32$? MS accepts $\\ln 32$ or $5\\ln 2$, though single logarithm is $\\ln 32$) [A1]"
+          ],
+          "examinerNotes": "Absolute value signs in $\\ln|x - 4|$ are essential here because $x - 4$ is negative throughout $[0, 3]$. You can verify $\\ln 32 \\approx 3.4657$ numerically on your GDC!"
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p2-q11",
+      "label": "3D Vectors: Planes, Line of Intersection, and Reflection in a Plane",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 21,
+      "source": "IB Math AA HL Paper 2 — November 2021 (Q11)",
+      "subtopics": [
+        "3D vectors",
+        "cross product",
+        "equations of planes",
+        "intersection of two planes",
+        "line-plane intersection",
+        "reflection of a point and line in a plane"
+      ],
+      "context": "Three points $\\text{A}(3, 0, 0)$, $\\text{B}(0, -2, 0)$ and $\\text{C}(1, 1, -7)$ lie on the plane $\\Pi_1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the vector $\\overrightarrow{\\text{AB}}$ and the vector $\\overrightarrow{\\text{AC}}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Subtract position vectors",
+              "explanation": "Use $\\overrightarrow{\\text{AB}} = \\mathbf{b} - \\mathbf{a}$ and $\\overrightarrow{\\text{AC}} = \\mathbf{c} - \\mathbf{a}$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 0 - 3 \\\\ -2 - 0 \\\\ 0 - 0 \\end{pmatrix} = \\begin{pmatrix} -3 \\\\ -2 \\\\ 0 \\end{pmatrix}, \\qquad \\overrightarrow{\\text{AC}} = \\begin{pmatrix} 1 - 3 \\\\ 1 - 0 \\\\ -7 - 0 \\end{pmatrix} = \\begin{pmatrix} -2 \\\\ 1 \\\\ -7 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find either $\\overrightarrow{\\text{AB}}$ or $\\overrightarrow{\\text{AC}}$ [(M1)]",
+            "$\\overrightarrow{\\text{AB}} = \\begin{pmatrix} -3 \\\\ -2 \\\\ 0 \\end{pmatrix}$ and $\\overrightarrow{\\text{AC}} = \\begin{pmatrix} -2 \\\\ 1 \\\\ -7 \\end{pmatrix}$ [A1]"
+          ],
+          "examinerNotes": "Always check the direction: $\\overrightarrow{\\text{AB}} = \\overrightarrow{\\text{OB}} - \\overrightarrow{\\text{OA}}$, not $\\overrightarrow{\\text{OA}} - \\overrightarrow{\\text{OB}}$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find the equation of $\\Pi_1$, expressing your answer in the form $ax + by + cz = d$, where $a, b, c, d \\in \\mathbb{Z}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute a normal vector via the cross product",
+              "explanation": "From the IB Data Booklet, $\\mathbf{n} = \\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}}$ is perpendicular to both vectors in $\\Pi_1$.",
+              "math": "\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}} = \\begin{pmatrix} -3 \\\\ -2 \\\\ 0 \\end{pmatrix} \\times \\begin{pmatrix} -2 \\\\ 1 \\\\ -7 \\end{pmatrix} = \\begin{pmatrix} (-2)(-7) - (0)(1) \\\\ (0)(-2) - (-3)(-7) \\\\ (-3)(1) - (-2)(-2) \\end{pmatrix} = \\begin{pmatrix} 14 \\\\ -21 \\\\ -7 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify the normal vector and substitute a point on $\\Pi_1$",
+              "explanation": "Divide by $7$ to get $\\mathbf{n} = \\begin{pmatrix} 2 \\\\ -3 \\\\ -1 \\end{pmatrix}$. Using $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ with $\\text{A}(3, 0, 0)$:",
+              "math": "2x - 3y - z = 2(3) - 3(0) - 0 = 6",
+              "markTag": "(A1)M1A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}}$ [(M1)]",
+            "$\\overrightarrow{\\text{AB}} \\times \\overrightarrow{\\text{AC}} = \\begin{pmatrix} 14 \\\\ -21 \\\\ -7 \\end{pmatrix}$ [A1]",
+            "Plane of the form $14x - 21y - 7z = d$ (or $2x - 3y - z = d$) [(A1)]",
+            "Substitute a valid point (e.g. $(3, 0, 0)$) to find $d$ [M1]",
+            "$2x - 3y - z = 6$ (or $14x - 21y - 7z = 42$) [A1]"
+          ],
+          "examinerNotes": "Quick verification: plug $\\text{B}(0,-2,0)$ and $\\text{C}(1,1,-7)$ into $2x - 3y - z = 6$: $0 + 6 - 0 = 6$ and $2 - 3 + 7 = 6$. Both check out!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Verify",
+          "context": "Plane $\\Pi_2$ has equation $3x - y + 2z = 2$.",
+          "prompt": "The line $L$ is the intersection of $\\Pi_1$ and $\\Pi_2$. Verify that the vector equation of $L$ can be written as $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ -2 \\\\ 0 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the general point on $L$ into both planes",
+              "explanation": "A general point on $L$ is $(x, y, z) = (\\lambda, -2 + \\lambda, -\\lambda)$. Substitute this into both $\\Pi_1$ and $\\Pi_2$ for all $\\lambda \\in \\mathbb{R}$.",
+              "math": "\\Pi_1:\\quad 2(\\lambda) - 3(-2 + \\lambda) - (-\\lambda) = 2\\lambda + 6 - 3\\lambda + \\lambda = 6",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Verify $\\Pi_2$ as well",
+              "explanation": "Substitute $(\\lambda, -2 + \\lambda, -\\lambda)$ into $\\Pi_2$: $3x - y + 2z = 2$.",
+              "math": "\\Pi_2:\\quad 3(\\lambda) - (-2 + \\lambda) + 2(-\\lambda) = 3\\lambda + 2 - \\lambda - 2\\lambda = 2",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Substitute $\\mathbf{r} = \\begin{pmatrix} \\lambda \\\\ -2 + \\lambda \\\\ -\\lambda \\end{pmatrix}$ into both $\\Pi_1$ and $\\Pi_2$ (or show direction is perpendicular to both normals AND $(0, -2, 0)$ lies on both planes) [(M1)]",
+            "Both equations simplify identically to $6$ and $2$ respectively for all $\\lambda$ (M1A0 if only checked for one specific value of $\\lambda$) [A1 AG]"
+          ],
+          "examinerNotes": "Never check only a single value like $\\lambda = 0$ — you must verify the equation holds for general $\\lambda$ (or verify both the point and the direction vector)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "context": "The plane $\\Pi_3$ is given by $2x - 2z = 3$. The line $L$ and the plane $\\Pi_3$ intersect at the point $\\text{P}$.",
+          "prompt": "Show that at the point $\\text{P}$, $\\lambda = \\dfrac{3}{4}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the parametric equations of $L$ into $\\Pi_3$",
+              "explanation": "On $L$, $x = \\lambda$, $y = -2 + \\lambda$, and $z = -\\lambda$. Substitute $x$ and $z$ into $2x - 2z = 3$.",
+              "math": "2(\\lambda) - 2(-\\lambda) = 3 \\implies 4\\lambda = 3 \\implies \\lambda = \\frac{3}{4}",
+              "markTag": "(M1)A1AG"
+            }
+          ],
+          "markscheme": [
+            "Substitute the equation of $L$ into $\\Pi_3$ [(M1)]",
+            "$2\\lambda + 2\\lambda = 3 \\implies 4\\lambda = 3$ [A1]",
+            "$\\lambda = \\frac{3}{4}$ [AG]"
+          ],
+          "examinerNotes": "Watch the double negative $-2(-\\lambda) = +2\\lambda$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find the coordinates of $\\text{P}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $\\lambda = \\frac{3}{4}$ into $L$",
+              "explanation": "Evaluate $x = \\lambda$, $y = -2 + \\lambda$, $z = -\\lambda$ at $\\lambda = \\frac{3}{4}$.",
+              "math": "\\text{P}\\left(\\frac{3}{4},\\ -\\frac{5}{4},\\ -\\frac{3}{4}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\text{P}$ has coordinates $\\left(\\frac{3}{4}, -\\frac{5}{4}, -\\frac{3}{4}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Write the answer as coordinates, not a column vector."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Find",
+          "context": "The point $\\text{B}(0, -2, 0)$ lies on $L$.",
+          "prompt": "Find the reflection of the point $\\text{B}$ in the plane $\\Pi_3$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Write the line normal to $\\Pi_3$ passing through $\\text{B}$",
+              "explanation": "The normal vector to $\\Pi_3: 2x - 2z = 3$ is $\\mathbf{n}_3 = \\begin{pmatrix} 2 \\\\ 0 \\\\ -2 \\end{pmatrix}$ (or $\\begin{pmatrix} 1 \\\\ 0 \\\\ -1 \\end{pmatrix}$). The perpendicular line through $\\text{B}(0, -2, 0)$ is:",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 0 \\\\ -2 \\\\ 0 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 0 \\\\ -2 \\end{pmatrix}",
+              "markTag": "(A1)(M1)A1"
+            },
+            {
+              "label": "Find the foot of the perpendicular $\\text{M}$ on $\\Pi_3$",
+              "explanation": "Substitute $(2\\mu, -2, -2\\mu)$ into $2x - 2z = 3$ to solve for $\\mu$.",
+              "math": "2(2\\mu) - 2(-2\\mu) = 3 \\implies 8\\mu = 3 \\implies \\mu = \\frac{3}{8}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Double $\\mu$ to reach the reflected point $\\text{B}'$",
+              "explanation": "Since $\\text{M}$ is the midpoint of $\\text{BB}'$, the reflected point $\\text{B}'$ occurs at $2\\mu = \\frac{3}{4}$ along the normal line.",
+              "math": "\\overrightarrow{\\text{OB}'} = \\begin{pmatrix} 0 \\\\ -2 \\\\ 0 \\end{pmatrix} + \\frac{3}{4}\\begin{pmatrix} 2 \\\\ 0 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} \\frac{3}{2} \\\\ -2 \\\\ -\\frac{3}{2} \\end{pmatrix} \\implies \\text{B}'\\left(\\frac{3}{2},\\ -2,\\ -\\frac{3}{2}\\right)",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Normal to $\\Pi_3$ is $\\mathbf{n} = \\begin{pmatrix} 2 \\\\ 0 \\\\ -2 \\end{pmatrix}$ (or $\\begin{pmatrix} 1 \\\\ 0 \\\\ -1 \\end{pmatrix}$) [(A1)]",
+            "Consider line normal to $\\Pi_3$ through $\\text{B}(0, -2, 0)$: $\\mathbf{r} = \\begin{pmatrix} 0 \\\\ -2 \\\\ 0 \\end{pmatrix} + \\mu\\begin{pmatrix} 2 \\\\ 0 \\\\ -2 \\end{pmatrix}$ [(M1)A1]",
+            "Solve simultaneously with $2x - 2z = 3$ to find $\\mu = \\frac{3}{8}$ (or foot $\\left(\\frac{3}{4}, -2, -\\frac{3}{4}\\right)$) [(M1)A1]",
+            "Double the parameter ($2\\mu = \\frac{3}{4}$) to obtain $\\text{B}'$ [(A1)]",
+            "$\\text{B}'\\left(\\frac{3}{2}, -2, -\\frac{3}{2}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Quick check: the midpoint of $\\text{B}(0,-2,0)$ and $\\text{B}'(\\frac{3}{2},-2,-\\frac{3}{2})$ is $(\\frac{3}{4},-2,-\\frac{3}{4})$, which satisfies $2(\\frac{3}{4}) - 2(-\\frac{3}{4}) = 3$!"
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find the vector equation of the line formed when $L$ is reflected in the plane $\\Pi_3$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the direction vector from $\\text{P}$ to $\\text{B}'$",
+              "explanation": "Since $\\text{P}$ lies on $\\Pi_3$, $\\text{P}$ is fixed under the reflection, so the reflected line passes through both $\\text{P}\\left(\\frac{3}{4}, -\\frac{5}{4}, -\\frac{3}{4}\\right)$ and $\\text{B}'\\left(\\frac{3}{2}, -2, -\\frac{3}{2}\\right)$.",
+              "math": "\\overrightarrow{\\text{PB}'} = \\begin{pmatrix} \\frac{3}{2} - \\frac{3}{4} \\\\ -2 - \\left(-\\frac{5}{4}\\right) \\\\ -\\frac{3}{2} - \\left(-\\frac{3}{4}\\right) \\end{pmatrix} = \\begin{pmatrix} \\frac{3}{4} \\\\ -\\frac{3}{4} \\\\ -\\frac{3}{4} \\end{pmatrix} \\parallel \\begin{pmatrix} 1 \\\\ -1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the vector equation of the reflected line",
+              "explanation": "Use either $\\text{B}'$ or $\\text{P}$ as the position vector and $\\begin{pmatrix} 1 \\\\ -1 \\\\ -1 \\end{pmatrix}$ as the direction vector.",
+              "math": "\\mathbf{r} = \\begin{pmatrix} \\frac{3}{2} \\\\ -2 \\\\ -\\frac{3}{2} \\end{pmatrix} + t\\begin{pmatrix} 1 \\\\ -1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the direction vector using their $\\text{P}$ and $\\text{B}'$: $\\overrightarrow{\\text{PB}'} = \\begin{pmatrix} \\frac{3}{4} \\\\ -\\frac{3}{4} \\\\ -\\frac{3}{4} \\end{pmatrix}$ [(M1)]",
+            "$\\mathbf{r} = \\begin{pmatrix} \\frac{3}{2} \\\\ -2 \\\\ -\\frac{3}{2} \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ -1 \\\\ -1 \\end{pmatrix}$ (or equivalent using $\\text{P}$; must include '$\\mathbf{r} =$' or '$\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} =$'; A0 for '$L' =$') [A1]"
+          ],
+          "examinerNotes": "Always write '$\\mathbf{r} = \\dots$' for a vector equation of a line! Writing '$L' = \\dots$' or omitting '$\\mathbf{r} =$' forfeits the final A1 mark in IB exams."
+        }
+      ]
+    }
+  ]
+}

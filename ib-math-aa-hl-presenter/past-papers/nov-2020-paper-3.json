@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Calculus)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics HL — November 2020 Paper 3 (Calculus)",
+  "questions": [
+    {
+      "id": "math-nov20-p3-q1",
+      "label": "Evaluating an Indeterminate Limit via l'Hôpital's Rule",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Mathematics HL Paper 3 Calculus — November 2020 (Q1)",
+      "subtopics": [
+        "limits",
+        "l'Hôpital's rule",
+        "indeterminate forms",
+        "chain rule",
+        "product rule"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Use l'Hôpital's rule to find $\\displaystyle\\lim_{x \\to 1} \\frac{\\cos(x^2 - 1) - 1}{\\mathrm{e}^{x - 1} - x}$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Verify the $\\frac{0}{0}$ indeterminate form and apply l'Hôpital's rule",
+              "explanation": "At $x = 1$, numerator $= \\cos(0) - 1 = 0$ and denominator $= \\mathrm{e}^0 - 1 = 0$, giving the $\\frac{0}{0}$ indeterminate form. Differentiate numerator and denominator separately with respect to $x$.",
+              "math": "\\lim_{x \\to 1} \\frac{\\cos(x^2 - 1) - 1}{\\mathrm{e}^{x - 1} - x} = \\lim_{x \\to 1} \\frac{-2x\\sin(x^2 - 1)}{\\mathrm{e}^{x - 1} - 1}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Check the new limit at $x = 1$",
+              "explanation": "Substitute $x = 1$ into the differentiated quotient: numerator $= -2(1)\\sin(0) = 0$ and denominator $= \\mathrm{e}^0 - 1 = 0$. Since it is still $\\frac{0}{0}$, apply l'Hôpital's rule a second time.",
+              "math": "\\frac{-2(1)\\sin(0)}{\\mathrm{e}^0 - 1} = \\frac{0}{0} \\implies \\text{apply l'Hôpital's rule again}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Differentiate numerator (product rule) and denominator again",
+              "explanation": "Use the product rule on $-2x\\sin(x^2 - 1)$ and differentiate $\\mathrm{e}^{x - 1} - 1$.",
+              "math": "= \\lim_{x \\to 1} \\frac{-4x^2\\cos(x^2 - 1) - 2\\sin(x^2 - 1)}{\\mathrm{e}^{x - 1}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the limit at $x = 1$",
+              "explanation": "Substitute $x = 1$, using $\\cos(0) = 1$, $\\sin(0) = 0$, and $\\mathrm{e}^0 = 1$.",
+              "math": "= \\frac{-4(1)^2(1) - 2(0)}{1} = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use l'Hôpital's rule [M1]",
+            "$\\lim_{x \\to 1} \\frac{-2x\\sin(x^2 - 1)}{\\mathrm{e}^{x - 1} - 1}$ (A1 numerator, A1 denominator) [A1A1]",
+            "Substitution of $1$ giving $\\frac{0}{0}$, hence use l'Hôpital's rule again [(M1)]",
+            "Attempt to use product rule in numerator [M1]",
+            "$\\lim_{x \\to 1} \\frac{-4x^2\\cos(x^2 - 1) - 2\\sin(x^2 - 1)}{\\mathrm{e}^{x - 1}}$ [A1]",
+            "$-4$ [A1]"
+          ],
+          "examinerNotes": "Always state the indeterminate form $\\frac{0}{0}$ before each application of l'Hôpital's rule, and differentiate numerator and denominator separately (never use the quotient rule!)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p3-q2",
+      "label": "Interval of Convergence of a Power Series",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 10,
+      "source": "IB Mathematics HL Paper 3 Calculus — November 2020 (Q2)",
+      "subtopics": [
+        "power series",
+        "ratio test",
+        "interval of convergence",
+        "harmonic series",
+        "alternating series test"
+      ],
+      "context": "Consider the series $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(5 - 3x)^n}{n}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the series is convergent for $\\dfrac{4}{3} < x < 2$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the ratio test",
+              "explanation": "Let $a_n = \\dfrac{(5 - 3x)^n}{n}$ and form the ratio $\\left|\\dfrac{a_{n+1}}{a_n}\\right|$.",
+              "math": "\\frac{a_{n+1}}{a_n} = \\frac{(5 - 3x)^{n+1}}{n + 1} \\cdot \\frac{n}{(5 - 3x)^n} = \\frac{n}{n + 1}(5 - 3x)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Take the limit as $n \\to \\infty$",
+              "explanation": "Since $\\lim_{n \\to \\infty} \\frac{n}{n + 1} = 1$, evaluate $\\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$.",
+              "math": "\\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = |5 - 3x|",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the convergence condition $|L| < 1$ and solve for $x$",
+              "explanation": "By the ratio test, the series converges when $|5 - 3x| < 1$.",
+              "math": "|5 - 3x| < 1 \\iff -1 < 5 - 3x < 1 \\iff -6 < -3x < -4 \\iff \\frac{4}{3} < x < 2",
+              "markTag": "R1A1AG"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{a_{n+1}}{a_n} = \\frac{(5 - 3x)^{n+1}}{n + 1} \\cdot \\frac{n}{(5 - 3x)^n}$ [M1]",
+            "$= \\frac{n}{n+1}(5 - 3x)$ [A1]",
+            "$\\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = |5 - 3x|$ [(M1)]",
+            "For convergence, $|5 - 3x| < 1$ [R1]",
+            "$-1 < 5 - 3x < 1$ [A1] $\\implies \\frac{4}{3} < x < 2$ [AG]"
+          ],
+          "examinerNotes": "You must explicitly write the absolute value condition $|5 - 3x| < 1$ to earn the R1 mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the interval of convergence of the series.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Test the left endpoint $x = \\dfrac{4}{3}$",
+              "explanation": "Substitute $x = \\frac{4}{3}$ into $5 - 3x = 1$. The series becomes the harmonic series ($p$-series with $p = 1$), which diverges.",
+              "math": "\\text{At } x = \\frac{4}{3}: \\quad \\sum_{n=1}^{\\infty} \\frac{1^n}{n} = \\sum_{n=1}^{\\infty} \\frac{1}{n} \\quad (\\text{diverges: harmonic / } p\\text{-series with } p = 1)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Test the right endpoint $x = 2$",
+              "explanation": "Substitute $x = 2$ into $5 - 3x = -1$. The series becomes the alternating harmonic series.",
+              "math": "\\text{At } x = 2: \\quad \\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Justify convergence at $x = 2$ via the alternating series test",
+              "explanation": "The positive terms $b_n = \\frac{1}{n}$ are strictly decreasing ($\\frac{1}{n+1} < \\frac{1}{n}$) and satisfy $\\lim_{n \\to \\infty} \\frac{1}{n} = 0$, so the series converges at $x = 2$ by the alternating series test.",
+              "math": "\\frac{1}{n+1} < \\frac{1}{n} \\quad \\text{and} \\quad \\lim_{n \\to \\infty} \\frac{1}{n} = 0 \\implies \\text{converges at } x = 2",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the interval of convergence",
+              "explanation": "Combine the open interval from part (a) with the endpoint results.",
+              "math": "\\frac{4}{3} < x \\le 2 \\quad \\left(\\text{or } \\left(\\frac{4}{3},\\, 2\\right]\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Consider at least one of the endpoints [M1]",
+            "At $x = \\frac{4}{3}$, series is $\\sum_{n=1}^\\infty \\frac{1}{n}$, which diverges (harmonic or $p$-series) [A1]",
+            "At $x = 2$, series is $\\sum_{n=1}^\\infty \\frac{(-1)^n}{n}$ [A1]",
+            "Converges at $x = 2$ by alternating series test ($\\frac{1}{n}$ decreasing and $\\lim_{n \\to \\infty} \\frac{1}{n} = 0$) [R1]",
+            "Interval of convergence is $\\frac{4}{3} < x \\le 2$ [A1]"
+          ],
+          "examinerNotes": "Always write the summation symbol $\\sum_{n=1}^{\\infty}$ when stating the endpoint series, and clearly name or check the conditions of the alternating series test."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p3-q3",
+      "label": "First-Order Differential Equation, Isoclines and Integrating Factor",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 18,
+      "source": "IB Mathematics HL Paper 3 Calculus — November 2020 (Q3)",
+      "subtopics": [
+        "differential equations",
+        "isoclines",
+        "integrating factor",
+        "integration by parts",
+        "oblique asymptotes",
+        "curve sketching"
+      ],
+      "context": "The curve $y = f(x)$ has a gradient function given by\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x - y.$$\nThe curve passes through the point $(1, 1)$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "On the same set of axes, sketch and label isoclines for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = -1$, $0$ and $1$, and clearly indicate the value of each $y$-intercept.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Find the equation of each isocline",
+              "explanation": "An isocline for $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = c$ satisfies $x - y = c$, which rearranges to the straight line $y = x - c$ with gradient $1$ and $y$-intercept $-c$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1 \\implies y = x + 1; \\qquad \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0 \\implies y = x; \\qquad \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 \\implies y = x - 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Sketch the three parallel lines with their $y$-intercepts",
+              "explanation": "Draw three parallel lines of slope $+1$ crossing the $y$-axis at $1$, $0$, and $-1$, and label each line with its gradient value.",
+              "math": "y\\text{-intercepts: } (0, 1),\\ (0, 0),\\ (0, -1)",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2020-paper-3/q3ai-isoclines-solution.svg",
+                  "alt": "Three parallel isoclines y = x + 1, y = x, and y = x - 1 with y-intercepts 1, 0, and -1 clearly marked",
+                  "caption": "Isoclines for $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1$, $0$, and $1$ with $y$-intercepts $1$, $0$, and $-1$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to find equations of isoclines by setting $x - y = -1, 0, 1$ [M1]",
+            "Three parallel lines with positive gradient [A1]",
+            "$y$-intercept $= -c$ clearly indicated for $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = c$ (i.e., $1, 0, -1$) [A1]"
+          ],
+          "examinerNotes": "Do not confuse the gradient of the isocline line itself (which is $+1$ for all three lines) with the value of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ along that isocline."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Explain",
+          "prompt": "Hence or otherwise, explain why the point $(1, 1)$ is a local minimum.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Verify that $(1, 1)$ is a stationary point",
+              "explanation": "Substitute $(1, 1)$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x - y$: the point lies on the $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ isocline.",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{(1,1)} = 1 - 1 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Check the sign of the gradient on either side (or use the second derivative)",
+              "explanation": "From the isoclines: to the left of $(1, 1)$ (above $y = x$), $x - y < 0$ so the gradient is negative; to the right of $(1, 1)$ (below $y = x$), $x - y > 0$ so the gradient is positive. Alternatively, differentiate implicitly: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 1 - \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 > 0$ at $(1, 1)$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 1 - \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\implies \\left.\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\right|_{(1,1)} = 1 - 0 = 1 > 0 \\implies (1, 1) \\text{ is a local minimum}",
+              "markTag": "R1R1AG"
+            }
+          ],
+          "markscheme": [
+            "At $(1, 1)$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ [A1]",
+            "EITHER: to the left of $(1, 1)$ the gradient is negative [R1] and to the right of $(1, 1)$ the gradient is positive [R1]",
+            "OR: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 1 - \\frac{\\mathrm{d}y}{\\mathrm{d}x}$ [A1] and at $(1, 1)$, $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 1 (> 0)$ [A1]",
+            "Hence $(1, 1)$ is a local minimum [AG]"
+          ],
+          "examinerNotes": "If using the sign-change argument, explicitly refer to 'to the left of $(1, 1)$' and 'to the right of $(1, 1)$' (not just '$x < 1$' without referencing the point)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the solution of the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = x - y$, which passes through the point $(1, 1)$. Give your answer in the form $y = f(x)$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Rewrite in linear standard form and find the integrating factor",
+              "explanation": "Move $-y$ to the left-hand side to obtain $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + P(x)y = Q(x)$ with $P(x) = 1$. From the IB Formula Booklet, the integrating factor is $I(x) = \\mathrm{e}^{\\int P(x)\\,\\mathrm{d}x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y = x \\implies I(x) = \\mathrm{e}^{\\int 1\\,\\mathrm{d}x} = \\mathrm{e}^x",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Multiply through by $\\mathrm{e}^x$ and integrate both sides",
+              "explanation": "The left-hand side collapses to the exact derivative $\\frac{\\mathrm{d}}{\\mathrm{d}x}(y\\mathrm{e}^x)$.",
+              "math": "\\mathrm{e}^x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\mathrm{e}^x = x\\mathrm{e}^x \\implies y\\mathrm{e}^x = \\int x\\mathrm{e}^x\\,\\mathrm{d}x",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Evaluate $\\int x\\mathrm{e}^x\\,\\mathrm{d}x$ using integration by parts",
+              "explanation": "Set $u = x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^x$ in $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$.",
+              "math": "y\\mathrm{e}^x = x\\mathrm{e}^x - \\int \\mathrm{e}^x\\,\\mathrm{d}x = x\\mathrm{e}^x - \\mathrm{e}^x + c",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Use the initial condition $(1, 1)$ to find $c$ and isolate $y$",
+              "explanation": "Substitute $x = 1, y = 1$ to find $c$, then divide through by $\\mathrm{e}^x$.",
+              "math": "1 \\cdot \\mathrm{e} = 1 \\cdot \\mathrm{e} - \\mathrm{e} + c \\implies c = \\mathrm{e} \\implies y = x - 1 + \\mathrm{e}^{1 - x}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Integrating factor $= \\mathrm{e}^{\\int \\mathrm{d}x} = \\mathrm{e}^x$ [(M1)(A1)]",
+            "$\\mathrm{e}^x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + y\\mathrm{e}^x = x\\mathrm{e}^x$ [(M1)]",
+            "$y\\mathrm{e}^x = \\int x\\mathrm{e}^x\\,\\mathrm{d}x$ [A1]",
+            "Integration by parts: $= x\\mathrm{e}^x - \\int \\mathrm{e}^x\\,\\mathrm{d}x = x\\mathrm{e}^x - \\mathrm{e}^x (+ c)$ [(M1)A1]",
+            "Substituting $(1, 1)$ to get $\\mathrm{e} = \\mathrm{e} - \\mathrm{e} + c \\implies c = \\mathrm{e}$ [M1]",
+            "$y = x - 1 + \\mathrm{e}^{1 - x}$ [A1]"
+          ],
+          "examinerNotes": "Quick check: at $x = 1$, $y = 1 - 1 + \\mathrm{e}^0 = 1$, and $y' = 1 - \\mathrm{e}^{1-x} = x - (x - 1 + \\mathrm{e}^{1-x}) = x - y$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why the graph of $y = f(x)$ does not intersect the isocline $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate $f(x)$ to the isocline $y = x - 1$",
+              "explanation": "From part (a)(i), the isocline $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1$ is $y = x - 1$. Attempt to solve $f(x) = x - 1$.",
+              "math": "x - 1 + \\mathrm{e}^{1 - x} = x - 1 \\implies \\mathrm{e}^{1 - x} = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Conclude no intersection exists",
+              "explanation": "Because $\\mathrm{e}^{1 - x} > 0$ for all $x \\in \\mathbb{R}$, the equation $\\mathrm{e}^{1 - x} = 0$ has no real solutions (equivalently, $y = x - 1$ is an oblique asymptote to $y = f(x)$ as $x \\to +\\infty$).",
+              "math": "\\mathrm{e}^{1 - x} > 0 \\text{ for all } x \\in \\mathbb{R} \\implies \\text{no intersection}",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $x - 1 + \\mathrm{e}^{1-x} = x - 1$ (or find their difference) [(M1)]",
+            "$\\mathrm{e}^{1-x} > 0$ (or $\\ne 0$) for all $x$, therefore the curve does not intersect the isocline [R1AG]"
+          ],
+          "examinerNotes": "Alternative valid reasoning: $y = x - 1$ is an oblique asymptote of $y = x - 1 + \\mathrm{e}^{1-x}$ and the curve stays strictly above it."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$ on the same set of axes as part (a)(i).",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Identify key geometric features of $y = x - 1 + \\mathrm{e}^{1 - x}$",
+              "explanation": "The curve is strictly concave up ($f''(x) = \\mathrm{e}^{1-x} > 0$), has a local minimum at $(1, 1)$ on the $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ isocline, crosses the $y$-axis at $(0, \\mathrm{e} - 1) \\approx (0, 1.72)$, rises steeply as $x \\to -\\infty$, and approaches the isocline $y = x - 1$ asymptotically from above as $x \\to +\\infty$.",
+              "math": "\\text{Minimum at } (1, 1), \\quad y\\text{-intercept } (0, \\mathrm{e} - 1), \\quad \\text{oblique asymptote } y = x - 1 \\text{ as } x \\to +\\infty",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2020-paper-3/q3cii-curve-solution.svg",
+                  "alt": "Graph of y = x - 1 + e^(1-x) sketched on the same axes as the three isoclines, with minimum at (1, 1) and oblique asymptote y = x - 1",
+                  "caption": "Solution curve $y = x - 1 + \\mathrm{e}^{1 - x}$ (blue) with local minimum at $(1, 1)$ and oblique asymptote $y = x - 1$ (red dashed)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Concave up curve with minimum at approximately $(1, 1)$ [A1]",
+            "Asymptote of curve is the isocline $y = x - 1$ [A1]"
+          ],
+          "examinerNotes": "Make sure the curve clearly touches $(1, 1)$ horizontally on $y = x$ and stays strictly above $y = x - 1$ as it approaches it for large $x$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p3-q4",
+      "label": "Maclaurin Series and Lagrange Error Bound",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Mathematics HL Paper 3 Calculus — November 2020 (Q4)",
+      "subtopics": [
+        "Maclaurin series",
+        "differentiation of power series",
+        "Lagrange error bound",
+        "Taylor remainder",
+        "approximation error"
+      ],
+      "context": "The function $f$ is defined by $f(x) = \\ln(1 + x^2)$ where $-1 < x < 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Use the Maclaurin series for $\\ln(1 + x)$ to write down the first three non-zero terms of the Maclaurin series for $f(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Recall the Data Booklet Maclaurin series for $\\ln(1 + x)$",
+              "explanation": "From the IB Formula Booklet, $\\ln(1 + x) = x - \\dfrac{x^2}{2} + \\dfrac{x^3}{3} - \\dots$ for $-1 < x \\le 1$.",
+              "math": "\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $x^2$ in place of $x$",
+              "explanation": "Since $-1 < x < 1 \\implies 0 \\le x^2 < 1$, replace every $x$ with $x^2$.",
+              "math": "\\ln(1 + x^2) = x^2 - \\frac{x^4}{2} + \\frac{x^6}{3} - \\dots \\implies x^2 - \\frac{x^4}{2} + \\frac{x^6}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitution of $x^2$ into $\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$ [(M1)]",
+            "$x^2 - \\frac{x^4}{2} + \\frac{x^6}{3}$ [A1]"
+          ],
+          "examinerNotes": "Never compute derivatives from scratch when the question says 'Use the Maclaurin series for $\\ln(1+x)$'—direct substitution is fast and exact."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the first three non-zero terms of the Maclaurin series for $\\dfrac{x}{1 + x^2}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $f(x) = \\ln(1 + x^2)$",
+              "explanation": "Apply the chain rule to link $f'(x)$ to $\\dfrac{x}{1 + x^2}$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\bigl(\\ln(1 + x^2)\\bigr) = \\frac{2x}{1 + x^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Differentiate the series from part (a)(i) term by term",
+              "explanation": "Equate $\\dfrac{2x}{1 + x^2}$ to the term-by-term derivative of $x^2 - \\frac{x^4}{2} + \\frac{x^6}{3}$.",
+              "math": "\\frac{2x}{1 + x^2} = 2x - \\frac{4x^3}{2} + \\frac{6x^5}{3} - \\dots = 2x - 2x^3 + 2x^5 - \\dots",
+              "markTag": "(M1)M1"
+            },
+            {
+              "label": "Divide both sides by $2$",
+              "explanation": "Divide through by $2$ to obtain the first three non-zero terms for $\\dfrac{x}{1 + x^2}$.",
+              "math": "\\frac{x}{1 + x^2} = x - x^3 + x^5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln(1 + x^2)) = \\frac{2x}{1 + x^2}$ [(M1)]",
+            "Attempt to differentiate their answer in part (a)(i) [(M1)]",
+            "Equating derivatives: $\\frac{2x}{1 + x^2} = 2x - \\frac{4x^3}{2} + \\frac{6x^5}{3}$ [M1]",
+            "$\\frac{x}{1 + x^2} = x - x^3 + x^5$ [A1]"
+          ],
+          "examinerNotes": "Because the command term is 'Hence', you must differentiate part (a)(i) rather than using the geometric series for $(1+x^2)^{-1}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "prompt": "Use your answer to part (a)(i) to write down an estimate for $f(0.4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = 0.4$ into the degree-$6$ Maclaurin polynomial",
+              "explanation": "Evaluate $P_6(0.4) = (0.4)^2 - \\frac{(0.4)^4}{2} + \\frac{(0.4)^6}{3}$.",
+              "math": "f(0.4) \\approx 0.16 - 0.0128 + 0.00136533\\dots = 0.14856533\\dots \\approx 0.149",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f(0.4) \\approx 0.149$ (accept any answer that rounds correctly to 2 s.f. or better) [A1]"
+          ],
+          "examinerNotes": "For comparison, the exact value is $\\ln(1.16) = 0.148420\\dots$, which is very close to $0.148565\\dots$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "The seventh derivative of $f$ is given by $f^{(7)}(x) = \\dfrac{1440x(x^6 - 21x^4 + 35x^2 - 7)}{(1 + x^2)^7}$.",
+          "prompt": "Use the Lagrange form of the error term to find an upper bound for the absolute value of the error in calculating $f(0.4)$, using the first three non-zero terms of the Maclaurin series for $f(x)$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write the Lagrange form of the error term from the Data Booklet",
+              "explanation": "The first three non-zero terms form the degree-$6$ Maclaurin polynomial ($n = 6$, $a = 0$). From the IB Formula Booklet, the Lagrange remainder is $R_n(x) = \\dfrac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}$ for some $c$ between $0$ and $x$.",
+              "math": "R_6(0.4) = \\frac{f^{(7)}(c)}{7!}(0.4)^7 \\quad \\text{for some } c \\in (0, 0.4)",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Maximise $\\left|f^{(7)}(c)\\right|$ on $c \\in [0, 0.4]$ using a GDC",
+              "explanation": "Graph $y = \\left|\\dfrac{1440x(x^6 - 21x^4 + 35x^2 - 7)}{(1 + x^2)^7}\\right|$ on $[0, 0.4]$ on a GDC and find its maximum value.",
+              "math": "\\max_{c \\in [0, 0.4]} \\left|f^{(7)}(c)\\right| = 1232.974\\dots \\quad \\text{at } c \\approx 0.199",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Compute the upper bound for $|R_6(0.4)|$",
+              "explanation": "Substitute $\\left|f^{(7)}(c)\\right| \\le 1232.974\\dots$, $x = 0.4$, and $7! = 5040$.",
+              "math": "|R_6(0.4)| < \\frac{1232.974\\dots \\times (0.4)^7}{7!} = 0.00040081\\dots \\approx 0.000401 \\quad (= 4.01 \\times 10^{-4})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find the maximum of $|f^{(7)}(c)|$ for $c \\in [0, 0.4]$ [(M1)]",
+            "Maximum occurs at $c = 0.199$ [(A1)]",
+            "$|f^{(7)}(c)| < 1232.97\\dots$ for all $c \\in (0, 0.4)$ [(A1)]",
+            "Use of $x = 0.4$ [(M1)]",
+            "Substitution of $n = 6$, $a = 0$, $x = 0.4$, and their max $|f^{(7)}(c)|$ into Lagrange error term [(M1)]",
+            "Upper bound $= 0.000401$ (or $4.01 \\times 10^{-4}$; accept 1 s.f. or better) [A1]"
+          ],
+          "examinerNotes": "Do not assume the maximum of $|f^{(7)}(c)|$ occurs at the endpoint $c = 0.4$—always graph $|f^{(7)}(x)|$ on $[0, 0.4]$ on your GDC; here it peaks at an interior point $c \\approx 0.199$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Explain",
+          "prompt": "With reference to the Lagrange form of the error term, explain whether your answer to part (b) is an overestimate or an underestimate for $f(0.4)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Determine the sign of $f^{(7)}(c)$ and $R_6(0.4)$ on $(0, 0.4)$",
+              "explanation": "From the GDC graph of $f^{(7)}(c)$ on $(0, 0.4)$ (or by noting $c^6 - 21c^4 + 35c^2 - 7 < 0$ for all $c \\in (0, 0.4)$), $f^{(7)}(c) < 0$ everywhere on $(0, 0.4)$. Since $(0.4)^7 > 0$ and $7! > 0$, the remainder $R_6(0.4)$ is strictly negative.",
+              "math": "f^{(7)}(c) < 0 \\text{ for all } c \\in (0, 0.4) \\implies R_6(0.4) = \\frac{f^{(7)}(c)}{7!}(0.4)^7 < 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude overestimate vs. underestimate",
+              "explanation": "Since $f(0.4) = P_6(0.4) + R_6(0.4)$ and $R_6(0.4) < 0$, we have $f(0.4) < P_6(0.4)$, meaning the estimate in part (b) is an overestimate.",
+              "math": "f(0.4) = P_6(0.4) + R_6(0.4) < P_6(0.4) \\implies \\text{the answer in (b) is an overestimate}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f^{(7)}(c) < 0$ for all $c \\in (0, 0.4)$ (or $R_6(0.4) < 0$, i.e. the error term is negative) [R1]",
+            "The answer in (b) is an overestimate (dependent on R1) [A1]"
+          ],
+          "examinerNotes": "Recall $f(x) = P_n(x) + R_n(x)$: a negative remainder $R_n < 0$ means the true value is smaller than the approximation, so $P_n$ is an overestimate."
+        }
+      ]
+    }
+  ]
+}

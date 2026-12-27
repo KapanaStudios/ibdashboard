@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics HL — November 2019 Paper 2",
+  "questions": [
+    {
+      "id": "math-nov19-p2-q1",
+      "label": "Finding a Term in a Geometric Sequence",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — November 2019 (Q1)",
+      "subtopics": [
+        "geometric sequences",
+        "common ratio",
+        "nth term formula"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "A geometric sequence has $u_4 = -70$ and $u_7 = 8.75$. Find the second term of the sequence.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet $n^{\\text{th}}$ term formula",
+              "explanation": "From the IB Data Booklet, $u_n = u_1 r^{n-1}$. Write equations for $u_4$ and $u_7$.",
+              "math": "u_4 = u_1 r^3 = -70, \\qquad u_7 = u_1 r^6 = 8.75",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the common ratio $r$",
+              "explanation": "Divide $u_7$ by $u_4$ to eliminate $u_1$, then take the real cube root.",
+              "math": "r^3 = \\frac{u_7}{u_4} = \\frac{8.75}{-70} = -0.125 = -\\frac{1}{8} \\implies r = -0.5",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Find the second term $u_2$",
+              "explanation": "Since $u_4 = u_2 r^2$ (or first finding $u_1 = \\frac{-70}{-0.125} = 560$ and then $u_2 = u_1 r$), divide $u_4$ by $r^2$.",
+              "math": "u_2 = \\frac{u_4}{r^2} = \\frac{-70}{(-0.5)^2} = \\frac{-70}{0.25} = -280",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$u_1 r^3 = -70$ and $u_1 r^6 = 8.75$ [(M1)]",
+            "$r^3 = \\frac{8.75}{-70} = -0.125$ [(A1)]",
+            "$r = -0.5$ [(A1)]",
+            "Valid attempt to find $u_2$ (e.g. $u_1 = 560$, $u_2 = 560 \\times (-0.5)$) [(M1)]",
+            "$u_2 = -280$ [A1]"
+          ],
+          "examinerNotes": "Watch the alternating signs: because $r = -0.5 < 0$, $u_1 = 560$, $u_2 = -280$, $u_3 = 140$, $u_4 = -70$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q2",
+      "label": "Poisson & Binomial Probability Models",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2019 (Q2)",
+      "subtopics": [
+        "Poisson distribution",
+        "binomial distribution",
+        "complementary probability"
+      ],
+      "context": "The number of marathons that Audrey runs in any given year can be modelled by a Poisson distribution with mean $1.3$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the probability that Audrey will run at least two marathons in a particular year.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Define the Poisson variable and use the complement",
+              "explanation": "Let $X \\sim \\mathrm{Po}(1.3)$. Using the complement rule, $\\mathrm{P}(X \\ge 2) = 1 - \\mathrm{P}(X \\le 1)$.",
+              "math": "\\mathrm{P}(X \\ge 2) = 1 - \\mathrm{P}(X \\le 1) = 1 - \\mathrm{e}^{-1.3}(1 + 1.3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "Compute the probability to three significant figures (keeping full precision for part (b)).",
+              "math": "\\mathrm{P}(X \\ge 2) = 0.373176\\ldots \\approx 0.373",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Using $X \\sim \\mathrm{Po}(1.3)$ and $\\mathrm{P}(X \\ge 2) = 1 - \\mathrm{P}(X \\le 1)$ [(M1)]",
+            "$\\mathrm{P}(X \\ge 2) = 0.373$ [A1]"
+          ],
+          "examinerNotes": "Store the unrounded value $0.373176\\ldots$ in your GDC for use in part (b) to avoid premature rounding error."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that she will run at least two marathons in exactly four out of the following five years.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Model the number of qualifying years with a binomial distribution",
+              "explanation": "Each of the $5$ independent years has probability $p = \\mathrm{P}(X \\ge 2) = 0.373176\\ldots$ of Audrey running at least two marathons. Let $V$ be the number of such years.",
+              "math": "V \\sim \\mathrm{B}(5,\\ 0.373176\\ldots)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the binomial probability formula",
+              "explanation": "From the IB Data Booklet, $\\mathrm{P}(V = r) = \\binom{n}{r} p^r (1 - p)^{n - r}$. Substitute $n = 5$ and $r = 4$.",
+              "math": "\\mathrm{P}(V = 4) = \\binom{5}{4}(0.373176\\ldots)^4 (1 - 0.373176\\ldots)^1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate to three significant figures",
+              "explanation": "Compute using your GDC.",
+              "math": "\\mathrm{P}(V = 4) = 0.06078\\ldots \\approx 0.0608",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition of binomial distribution [(M1)]",
+            "Correct parameters $V \\sim \\mathrm{B}(5, 0.373\\ldots)$ [A1]",
+            "Attempt to calculate $\\mathrm{P}(V = 4)$ [(M1)]",
+            "$\\mathrm{P}(V = 4) = 0.0608$ [A1]"
+          ],
+          "examinerNotes": "Always state the distribution and its parameters clearly in mathematical notation ($V \\sim \\mathrm{B}(5, 0.373\\ldots)$), never GDC syntax like `binomPdf`."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q3",
+      "label": "Composite Functions, Inverses & Graph Transformations",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2019 (Q3)",
+      "subtopics": [
+        "composite functions",
+        "inverse functions",
+        "transformations of graphs",
+        "domain and range"
+      ],
+      "context": "The following diagram shows the graph of $y = f(x)$, $-3 \\le x \\le 5$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2019-paper-2/q3-graph.svg",
+          "alt": "Piecewise linear graph of y = f(x) on [-3, 5] passing through (-3,-3), (-1,-2), (2,1), (3,4), and (5,5)",
+          "caption": "Graph of y = f(x) for −3 ≤ x ≤ 5"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $(f \\circ f)(1)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read $f(1)$ from the graph",
+              "explanation": "Locate $x = 1$ on the $x$-axis and read off the corresponding $y$-value on the graph of $y = f(x)$.",
+              "math": "f(1) = 0",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate $f(f(1)) = f(0)$",
+              "explanation": "Now read the $y$-intercept at $x = 0$ from the graph.",
+              "math": "(f \\circ f)(1) = f(f(1)) = f(0) = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f(1) = 0$ [(A1)]",
+            "$f(0) = -1$ [A1]"
+          ],
+          "examinerNotes": "Work from the inside out: $(f \\circ f)(1)$ means $f(f(1))$, not $(f(1))^2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Given that $f^{-1}(a) = 3$, determine the value of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite using the definition of an inverse function",
+              "explanation": "By definition of $f^{-1}$, $f^{-1}(a) = 3$ is equivalent to $a = f(3)$.",
+              "math": "f^{-1}(a) = 3 \\iff a = f(3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Read $f(3)$ from the graph",
+              "explanation": "At $x = 3$, the graph reaches the corner point $(3, 4)$.",
+              "math": "a = f(3) = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$a = f(3)$ [(M1)]",
+            "$a = 4$ [A1]"
+          ],
+          "examinerNotes": "Don't confuse $f^{-1}(3)$ with $f^{-1}(a) = 3$: here $3$ is the *output* of $f^{-1}$, meaning $3$ is the *input* of $f$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Given that $g(x) = 2f(x - 1)$, find the domain and range of $g$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Transform the domain of $f$",
+              "explanation": "The domain of $f$ is $-3 \\le x \\le 5$. In $g(x) = 2f(x - 1)$, the horizontal translation $x \\mapsto x - 1$ shifts the graph $1$ unit to the right, so $-3 \\le x - 1 \\le 5$.",
+              "math": "\\text{Domain of } g: \\quad -2 \\le x \\le 6",
+              "markTag": "A1"
+            },
+            {
+              "label": "Transform the range of $f$",
+              "explanation": "From the graph, the range of $f$ is $-3 \\le y \\le 5$. The vertical stretch by scale factor $2$ multiplies all $y$-values by $2$.",
+              "math": "\\text{Range of } g: \\quad -6 \\le y \\le 10",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Domain: $-2 \\le x \\le 6$ (or $[-2, 6]$) [A1]",
+            "Range: $-6 \\le y \\le 10$ (or $[-6, 10]$) [A1]"
+          ],
+          "examinerNotes": "Remember: $f(x - 1)$ shifts the domain $+1$ (right), whereas $2f(\\cdot)$ stretches the range by a factor of $2$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q4",
+      "label": "Perimeter & Area of a Reuleaux Triangle",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — November 2019 (Q4)",
+      "subtopics": [
+        "arc length",
+        "area of a sector",
+        "equilateral triangle",
+        "radians",
+        "Reuleaux triangle"
+      ],
+      "context": "The following shape consists of three arcs of a circle, each with centre at the opposite vertex of an equilateral triangle as shown in the diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2019-paper-2/q4-reuleaux.svg",
+          "alt": "Reuleaux triangle with dashed equilateral triangle inside and total vertical height 6 cm between parallel guide lines",
+          "caption": "Shape formed by three circular arcs centred at the vertices of an equilateral triangle (height 6 cm)"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Calculate",
+          "prompt": "For this shape, calculate the perimeter.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Determine the radius and central angle of each arc",
+              "explanation": "The vertical distance of $6\\text{ cm}$ from the top vertex to the bottom arc is the radius $r$ of the bottom circular arc (which is centred at the top vertex). Each interior angle of an equilateral triangle is $\\theta = \\frac{\\pi}{3}\\text{ rad}$.",
+              "math": "r = 6\\text{ cm}, \\qquad \\theta = \\frac{\\pi}{3}"
+            },
+            {
+              "label": "Apply the arc length formula to all three arcs",
+              "explanation": "From the IB Data Booklet, arc length $l = r\\theta$. Multiply by $3$ for the three congruent arcs.",
+              "math": "l = 6 \\times \\frac{\\pi}{3} = 2\\pi \\implies \\text{Perimeter} = 3(2\\pi) = 6\\pi \\approx 18.8\\text{ cm}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Each arc has length $r\\theta = 6 \\times \\frac{\\pi}{3} = 2\\pi$ ($= 6.283\\ldots$) [(M1)]",
+            "Perimeter $= 6\\pi$ ($= 18.8\\text{ cm}$) [A1]"
+          ],
+          "examinerNotes": "A key geometric insight of a Reuleaux triangle is that its width in every direction equals the radius $r$ of each arc, which is also the side length of the equilateral triangle."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "For this shape, calculate the area.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the area of one circular sector",
+              "explanation": "From the IB Data Booklet, sector area $A_{\\text{sector}} = \\frac{1}{2}r^2\\theta$ with $r = 6$ and $\\theta = \\frac{\\pi}{3}$.",
+              "math": "A_{\\text{sector}} = \\frac{1}{2}(6)^2\\left(\\frac{\\pi}{3}\\right) = 6\\pi \\approx 18.8496\\text{ cm}^2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the area of the equilateral triangle",
+              "explanation": "From the IB Data Booklet, triangle area $A_{\\text{triangle}} = \\frac{1}{2}ab\\sin C$ with $a = b = 6$ and $C = \\frac{\\pi}{3}$.",
+              "math": "A_{\\text{triangle}} = \\frac{1}{2}(6)(6)\\sin\\left(\\frac{\\pi}{3}\\right) = 18\\left(\\frac{\\sqrt{3}}{2}\\right) = 9\\sqrt{3} \\approx 15.5885\\text{ cm}^2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Combine sectors and triangle without double-counting",
+              "explanation": "The three sectors overlap on the central equilateral triangle (counting it $3$ times instead of $1$), so $\\text{Area} = 3A_{\\text{sector}} - 2A_{\\text{triangle}}$ (equivalently, $A_{\\text{triangle}} + 3A_{\\text{segment}}$).",
+              "math": "\\text{Area} = 3(6\\pi) - 2(9\\sqrt{3}) = 18\\pi - 18\\sqrt{3} \\approx 25.4\\text{ cm}^2",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Area of sector $s = \\frac{1}{2}(6)^2\\left(\\frac{\\pi}{3}\\right) = 6\\pi$ ($18.84\\ldots$) [(A1)]",
+            "Area of triangle $t = \\frac{1}{2}(6)(6)\\sin 60^\\circ = 9\\sqrt{3}$ ($15.58\\ldots$) [(M1)(A1)]",
+            "Combining as $3s - 2t$ or $t + 3(s - t)$ [(M1)]",
+            "Area $= 18\\pi - 18\\sqrt{3} \\approx 25.4\\text{ cm}^2$ [A1]"
+          ],
+          "examinerNotes": "Avoid the common mistake of computing $3A_{\\text{sector}} - A_{\\text{triangle}}$: since all three sectors contain the triangle, you must subtract it *twice* so it is counted once."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q5",
+      "label": "Binomial Expansion Coefficient Equation",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2019 (Q5)",
+      "subtopics": [
+        "binomial theorem",
+        "binomial coefficients",
+        "factorials"
+      ],
+      "context": "Consider the expansion of $(2 + x)^n$, where $n \\ge 3$ and $n \\in \\mathbb{Z}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "The coefficient of $x^3$ is four times the coefficient of $x^2$. Find the value of $n$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write the general term from the IB Data Booklet",
+              "explanation": "In $(a + b)^n$, the term containing $b^r$ is $\\binom{n}{r}a^{n-r}b^r$. Here $a = 2$ and $b = x$.",
+              "math": "\\text{Coeff of } x^2: \\binom{n}{2} 2^{n-2}, \\qquad \\text{Coeff of } x^3: \\binom{n}{3} 2^{n-3}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Set up the equation relating the two coefficients",
+              "explanation": "Translate 'the coefficient of $x^3$ is four times the coefficient of $x^2$' into an equation.",
+              "math": "\\binom{n}{3} 2^{n-3} = 4 \\binom{n}{2} 2^{n-2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify powers of $2$ and binomial coefficients",
+              "explanation": "Divide both sides by $2^{n-3}$ (noting $4 \\cdot 2^{n-2} = 4 \\cdot 2 \\cdot 2^{n-3} = 8 \\cdot 2^{n-3}$) and expand the factorials.",
+              "math": "\\binom{n}{3} = 8\\binom{n}{2} \\implies \\frac{n(n - 1)(n - 2)}{6} = 8 \\cdot \\frac{n(n - 1)}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $n$",
+              "explanation": "Since $n \\ge 3$, $n(n - 1) \\neq 0$, so cancel $n(n - 1)$ from both sides.",
+              "math": "\\frac{n - 2}{6} = 4 \\implies n - 2 = 24 \\implies n = 26",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find coefficients in binomial expansion [(M1)]",
+            "Coefficient of $x^2$: $\\binom{n}{2}2^{n-2}$; coefficient of $x^3$: $\\binom{n}{3}2^{n-3}$ [A1A1]",
+            "$\\binom{n}{3}2^{n-3} = 4\\binom{n}{2}2^{n-2}$ [(A1)]",
+            "Attempt to solve equation algebraically or via GDC [(M1)]",
+            "$n = 26$ [A1]"
+          ],
+          "examinerNotes": "Watch the ratio of powers of $2$: $\\frac{2^{n-2}}{2^{n-3}} = 2$, so multiplying by $4$ gives $8$, not $4$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q6",
+      "label": "Complex Conjugate Roots of a Real Cubic Polynomial",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2019 (Q6)",
+      "subtopics": [
+        "complex conjugate root theorem",
+        "polynomials",
+        "Vieta's formulas",
+        "cubic equations"
+      ],
+      "context": "Let $P(z) = az^3 - 37z^2 + 66z - 10$, where $z \\in \\mathbb{C}$ and $a \\in \\mathbb{Z}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "One of the roots of $P(z) = 0$ is $3 + \\mathrm{i}$. Find the value of $a$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Apply the Complex Conjugate Root Theorem",
+              "explanation": "Because $a \\in \\mathbb{Z}$, all coefficients of $P(z)$ are real, so the complex conjugate of $3 + \\mathrm{i}$ must also be a root.",
+              "math": "z_1 = 3 + \\mathrm{i}, \\qquad z_2 = 3 - \\mathrm{i}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Form the quadratic factor or use Vieta's formulas",
+              "explanation": "Let the third (real) root be $\\alpha$. Using the IB Data Booklet sum and product of roots of a polynomial $a_3 z^3 + a_2 z^2 + a_1 z + a_0 = 0$:",
+              "math": "\\begin{aligned} \\text{Sum of roots: } & (3 + \\mathrm{i}) + (3 - \\mathrm{i}) + \\alpha = \\frac{37}{a} \\implies 6 + \\alpha = \\frac{37}{a} \\\\ \\text{Product of roots: } & (3 + \\mathrm{i})(3 - \\mathrm{i})\\alpha = \\frac{10}{a} \\implies 10\\alpha = \\frac{10}{a} \\end{aligned}",
+              "markTag": "(M1)(M1)A1A1"
+            },
+            {
+              "label": "Solve for $\\alpha$ and $a$",
+              "explanation": "From the product of roots, $\\alpha = \\frac{1}{a}$. Substitute into the sum of roots equation.",
+              "math": "6 + \\frac{1}{a} = \\frac{37}{a} \\implies 6 = \\frac{36}{a} \\implies a = 6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Other root is $3 - \\mathrm{i}$ [A1]",
+            "Let third root be $\\alpha$ (or form quadratic factor $z^2 - 6z + 10$) [(M1)]",
+            "Considering sum and product of roots (or polynomial factorisation) [(M1)]",
+            "$6 + \\alpha = \\frac{37}{a}$ [A1]",
+            "$10\\alpha = \\frac{10}{a}$ [A1]",
+            "$a = 6$ [A1]"
+          ],
+          "examinerNotes": "Alternatively, form the quadratic factor $(z - 3 - \\mathrm{i})(z - 3 + \\mathrm{i}) = z^2 - 6z + 10$, write $P(z) = (z^2 - 6z + 10)(az - 1)$, and equate the $z^2$ coefficient: $-1 - 6a = -37 \\implies a = 6$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q7",
+      "label": "Conditional Probability with a Normal Distribution",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2019 (Q7)",
+      "subtopics": [
+        "normal distribution",
+        "conditional probability"
+      ],
+      "context": "Runners in an athletics club have season's best times for the $100\\text{ m}$, which can be modelled by a normal distribution with mean $11.6$ seconds and standard deviation $0.8$ seconds.\n\nTo qualify for a particular competition a runner must have a season's best time of under $11$ seconds. A runner from this club who has qualified for the competition is selected at random.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that he has a season's best time of under $10.7$ seconds.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Define the normal distribution and conditional probability",
+              "explanation": "Let $T \\sim \\mathrm{N}(11.6,\\ 0.8^2)$. We need the conditional probability $\\mathrm{P}(T < 10.7 \\mid T < 11)$. From the IB Data Booklet, $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$.",
+              "math": "\\mathrm{P}(T < 10.7 \\mid T < 11) = \\frac{\\mathrm{P}(T < 10.7 \\cap T < 11)}{\\mathrm{P}(T < 11)}",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Simplify the intersection event",
+              "explanation": "Since every time under $10.7$ seconds is automatically under $11$ seconds, $(T < 10.7) \\cap (T < 11) = (T < 10.7)$.",
+              "math": "\\mathrm{P}(T < 10.7 \\mid T < 11) = \\frac{\\mathrm{P}(T < 10.7)}{\\mathrm{P}(T < 11)}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate numerator and denominator using GDC",
+              "explanation": "Compute both normal cumulative probabilities with $\\mu = 11.6$ and $\\sigma = 0.8$ (keeping full precision).",
+              "math": "\\mathrm{P}(T < 10.7) = 0.1302945\\ldots, \\qquad \\mathrm{P}(T < 11) = 0.2266273\\ldots",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Divide to obtain the final probability",
+              "explanation": "Divide the two unrounded probabilities and round to three significant figures.",
+              "math": "\\mathrm{P}(T < 10.7 \\mid T < 11) = \\frac{0.1302945\\ldots}{0.2266273\\ldots} = 0.574928\\ldots \\approx 0.575",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognizing conditional probability $\\mathrm{P}(T < 10.7 \\mid T < 11)$ [(M1)]",
+            "$\\frac{\\mathrm{P}(T < 10.7 \\cap T < 11)}{\\mathrm{P}(T < 11)}$ [(M1)]",
+            "Simplifying to $\\frac{\\mathrm{P}(T < 10.7)}{\\mathrm{P}(T < 11)}$ [(M1)]",
+            "$\\mathrm{P}(T < 10.7) = 0.13029\\ldots$ [(A1)]",
+            "$\\mathrm{P}(T < 11) = 0.22662\\ldots$ [(A1)]",
+            "$0.575$ (accept only $0.575$) [A1]"
+          ],
+          "examinerNotes": "Note that using rounded intermediate values ($0.130 / 0.227 = 0.573$) loses the final A1 mark—always store full calculator precision before dividing."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q8",
+      "label": "Permutations with Restrictions (Bench Seating)",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — November 2019 (Q8)",
+      "subtopics": [
+        "permutations",
+        "counting principles",
+        "restricted arrangements"
+      ],
+      "context": "Eight boys and two girls sit on a bench.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the number of possible arrangements, given that the girls do not sit together.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Subtract 'girls together' from total arrangements (or use the gap method)",
+              "explanation": "There are $10!$ unrestricted arrangements of all $10$ people. Treating the $2$ girls as a single block gives $9!$ arrangements of the $9$ units, and $2!$ ways to order the girls inside the block.",
+              "math": "\\text{Arrangements} = 10! - 2 \\times 9!",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Evaluate the result",
+              "explanation": "Factor out $9!$ or evaluate directly on the GDC: $10! - 2 \\times 9! = 8 \\times 9!$.",
+              "math": "10! - 2 \\times 9! = 3\\,628\\,800 - 725\\,760 = 2\\,903\\,040",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$10!$ (or $9 \\times 8$ by gap method) [(A1)]",
+            "$- 2 \\times 9!$ (or $\\times 8!$ by gap method) [(A1)]",
+            "$2\\,903\\,040$ [A1]"
+          ],
+          "examinerNotes": "Using the gap method gives the same result directly: arrange the $8$ boys in $8!$ ways, creating $9$ gaps; place the $2$ girls in $9 \\times 8$ ways $\\implies 9 \\times 8 \\times 8! = 2\\,903\\,040$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the number of possible arrangements, given that the girls do not sit on either end.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Fill the two end seats with boys first",
+              "explanation": "Choose a boy for the left end ($8$ choices) and a boy for the right end ($7$ choices). Then arrange the remaining $8$ people ($6$ boys and $2$ girls) in the $8$ middle seats in $8!$ ways.",
+              "math": "\\text{Arrangements} = 8 \\times 7 \\times 8!",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate the result",
+              "explanation": "Compute $56 \\times 40\\,320$ on the GDC.",
+              "math": "8 \\times 7 \\times 8! = 2\\,257\\,920",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$8 \\times 7 \\times 8!$ [(A1)]",
+            "$2\\,257\\,920$ [A1]"
+          ],
+          "examinerNotes": "Filling the most restricted positions (the two ends) first is the cleanest way to avoid overcounting."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the number of possible arrangements, given that the girls do not sit on either end and do not sit together.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Place boys at both ends, then separate the girls in the middle",
+              "explanation": "Place two boys on the ends in $8 \\times 7$ ways. Among the remaining $8$ middle seats ($6$ boys and $2$ girls), the number of ways where the girls do *not* sit together is $8! - 2 \\times 7!$.",
+              "math": "\\text{Arrangements} = 8 \\times 7 \\times (8! - 2 \\times 7!)",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Evaluate the result",
+              "explanation": "Note that $8! - 2 \\times 7! = 6 \\times 7! = 30\\,240$, then multiply by $56$.",
+              "math": "56 \\times (40\\,320 - 10\\,080) = 56 \\times 30\\,240 = 1\\,693\\,440",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$8 \\times 7$ for the two ends [(A1)]",
+            "$(8! - 2 \\times 7!)$ or $6 \\times 7!$ for the middle $8$ seats (or subtracting $2 \\times 7 \\times 8!$ from part (b)) [(A1)]",
+            "$1\\,693\\,440$ [A1]"
+          ],
+          "examinerNotes": "Equivalently, arrange all $8$ boys in $8!$ ways and place the $2$ girls into the $7$ *interior* gaps between boys: $8! \\times 7 \\times 6 = 1\\,693\\,440$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q9",
+      "label": "Kinematics with Trigonometric Velocity Function",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 14,
+      "source": "IB Math HL Paper 2 — November 2019 (Q9)",
+      "subtopics": [
+        "kinematics",
+        "velocity-time graph",
+        "distance travelled",
+        "acceleration",
+        "GDC calculus"
+      ],
+      "context": "A body moves in a straight line such that its velocity, $v\\text{ m s}^{-1}$, after $t$ seconds is given by\n$$v = 2\\sin\\left(\\frac{t}{10} + \\frac{\\pi}{5}\\right)\\csc\\left(\\frac{t}{30} + \\frac{\\pi}{4}\\right) \\quad \\text{for } 0 \\le t \\le 60.$$\nThe following diagram shows the graph of $v$ against $t$. Point $\\mathrm{A}$ is a local maximum and point $\\mathrm{B}$ is a local minimum.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2019-paper-2/q9-velocity.svg",
+          "alt": "Velocity-time graph for 0 <= t <= 60 showing local maximum A and local minimum B",
+          "caption": "Graph of velocity v against time t for 0 ≤ t ≤ 60"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the coordinates of point $\\mathrm{A}$ and the coordinates of point $\\mathrm{B}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Enter $v(t)$ on the GDC in radian mode",
+              "explanation": "Rewrite $\\csc\\left(\\frac{t}{30} + \\frac{\\pi}{4}\\right)$ as $\\frac{1}{\\sin\\left(\\frac{t}{30} + \\frac{\\pi}{4}\\right)}$ and plot for $0 \\le t \\le 60$.",
+              "math": "v(t) = \\frac{2\\sin\\left(\\frac{t}{10} + \\frac{\\pi}{5}\\right)}{\\sin\\left(\\frac{t}{30} + \\frac{\\pi}{4}\\right)}"
+            },
+            {
+              "label": "Use GDC maximum and minimum features",
+              "explanation": "Locate the local maximum $\\mathrm{A}$ and local minimum $\\mathrm{B}$ and round each coordinate to $3$ significant figures.",
+              "math": "\\mathrm{A}(7.47,\\ 2.28), \\qquad \\mathrm{B}(43.4,\\ -2.45)",
+              "markTag": "A1A1A1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{A}(7.47,\\ 2.28)$ [A1A1]",
+            "$\\mathrm{B}(43.4,\\ -2.45)$ [A1A1]"
+          ],
+          "examinerNotes": "Ensure your GDC is in **radian** mode before graphing any trigonometric function involving $\\pi$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Hence, write down the maximum speed of the body.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare $|v|$ at $\\mathrm{A}$, $\\mathrm{B}$, and endpoints",
+              "explanation": "Speed is the magnitude of velocity, $|v|$. Comparing $|2.28|$ and $|-2.45|$ (and noting $|v(0)| \\approx 1.66$, $|v(60)| \\approx 1.92$), the greatest speed occurs at $\\mathrm{B}$.",
+              "math": "\\text{Maximum speed} = |-2.45| = 2.45\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$2.45\\text{ m s}^{-1}$ [A1]"
+          ],
+          "examinerNotes": "Speed is always non-negative ($|v|$): never give $-2.45\\text{ m s}^{-1}$ as a speed."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "The body first comes to rest at time $t = t_1$.",
+          "prompt": "Find the value of $t_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve $v(t) = 0$ for the first positive root",
+              "explanation": "The body is at rest when $v = 0$, i.e., when $\\sin\\left(\\frac{t}{10} + \\frac{\\pi}{5}\\right) = 0$. The first solution for $t > 0$ satisfies $\\frac{t_1}{10} + \\frac{\\pi}{5} = \\pi$.",
+              "math": "\\frac{t_1}{10} = \\frac{4\\pi}{5} \\implies t_1 = 8\\pi = 25.1327\\ldots \\approx 25.1\\text{ s}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Setting $v(t) = 0$ [(M1)]",
+            "$t_1 = 25.1\\text{ s}$ (or exact $8\\pi$) [A1]"
+          ],
+          "examinerNotes": "Store the exact value $t_1 = 8\\pi \\approx 25.13274$ in your GDC for parts (b)(ii) and (b)(iii)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance travelled between $t = 0$ and $t = t_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate $v(t)$ from $0$ to $t_1$",
+              "explanation": "Since $v(t) \\ge 0$ on $[0, t_1]$, the distance travelled equals $\\int_0^{t_1} v(t)\\,\\mathrm{d}t$.",
+              "math": "\\text{Distance} = \\int_0^{8\\pi} v(t)\\,\\mathrm{d}t = 40.9835\\ldots \\approx 41.0\\text{ m}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\int_0^{t_1} v(t)\\,\\mathrm{d}t$ [(M1)]",
+            "$41.0\\text{ m}$ [A1]"
+          ],
+          "examinerNotes": "Write the integral setup explicitly before stating the GDC answer to secure the (M1) mark."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the acceleration when $t = t_1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $a(t_1) = v'(t_1)$ using GDC",
+              "explanation": "From the IB Data Booklet, acceleration is $a = \\frac{\\mathrm{d}v}{\\mathrm{d}t}$. Evaluate the numerical derivative at $t_1 = 8\\pi$.",
+              "math": "a(t_1) = \\left.\\frac{\\mathrm{d}v}{\\mathrm{d}t}\\right|_{t = 8\\pi} = -0.2003\\ldots \\approx -0.200\\text{ m s}^{-2}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$a = \\frac{\\mathrm{d}v}{\\mathrm{d}t}$ at $t = t_1$ [(M1)]",
+            "$a = -0.200\\text{ m s}^{-2}$ (accept $-0.2$) [A1]"
+          ],
+          "examinerNotes": "You can check the sign from the graph: at $t = t_1 \\approx 25.1$, the velocity curve is sloping downward, so acceleration must be negative."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance travelled in the first $30$ seconds.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the Data Booklet total distance formula",
+              "explanation": "Because $v(t)$ changes sign at $t_1 = 8\\pi \\approx 25.13$, total distance is $\\int_0^{30} |v(t)|\\,\\mathrm{d}t$ (equivalently $\\int_0^{t_1} v(t)\\,\\mathrm{d}t - \\int_{t_1}^{30} v(t)\\,\\mathrm{d}t$).",
+              "math": "\\text{Distance} = \\int_0^{30} |v(t)|\\,\\mathrm{d}t = 40.9835\\ldots - \\int_{8\\pi}^{30} v(t)\\,\\mathrm{d}t",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate on GDC",
+              "explanation": "Compute the integral of $|v(t)|$ from $0$ to $30$.",
+              "math": "\\text{Distance} = 40.9835\\ldots + 2.3545\\ldots = 43.338\\ldots \\approx 43.3\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to integrate between $0$ and $30$ [(M1)]",
+            "$\\int_0^{30} |v(t)|\\,\\mathrm{d}t$ or $41.0 - \\int_{t_1}^{30} v(t)\\,\\mathrm{d}t$ [(A1)]",
+            "$43.3\\text{ m}$ [A1]"
+          ],
+          "examinerNotes": "Integrating $v(t)$ without absolute value signs gives *displacement* ($38.6\\text{ m}$), not *distance* ($43.3\\text{ m}$)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q10",
+      "label": "Piecewise Continuous Probability Density Function",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 19,
+      "source": "IB Math HL Paper 2 — November 2019 (Q10)",
+      "subtopics": [
+        "continuous random variables",
+        "probability density function",
+        "expected value",
+        "median",
+        "curve sketching"
+      ],
+      "context": "A random variable $X$ has probability density function\n$$f(x) = \\begin{cases} 3a, & 0 \\le x < 2 \\\\ a(x - 5)(1 - x), & 2 \\le x \\le b \\\\ 0, & \\text{otherwise} \\end{cases}$$\nwhere $a, b \\in \\mathbb{R}^+$ and $3 < b \\le 5$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find, in terms of $a$, the probability that $X$ lies between $1$ and $3$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Split the integral at $x = 2$",
+              "explanation": "Since $3 < b \\le 5$, the interval $[1, 3]$ splits into $[1, 2]$ (first branch) and $[2, 3]$ (second branch). Expand $(x - 5)(1 - x) = -x^2 + 6x - 5$.",
+              "math": "\\mathrm{P}(1 < X < 3) = \\int_1^2 3a\\,\\mathrm{d}x + a\\int_2^3 (-x^2 + 6x - 5)\\,\\mathrm{d}x",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Evaluate both integrals and combine",
+              "explanation": "Evaluate $\\int_1^2 3a\\,\\mathrm{d}x = 3a$ and $\\int_2^3 (-x^2 + 6x - 5)\\,\\mathrm{d}x = \\left[-\\frac{x^3}{3} + 3x^2 - 5x\\right]_2^3 = 3 - \\left(-\\frac{2}{3}\\right) = \\frac{11}{3}$.",
+              "math": "\\mathrm{P}(1 < X < 3) = 3a + \\frac{11}{3}a = \\frac{20}{3}a \\quad (\\approx 6.67a)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Splitting integral at $x = 2$ [(M1)]",
+            "$\\int_1^2 3a\\,\\mathrm{d}x$ and $a\\int_2^3 (-x^2 + 6x - 5)\\,\\mathrm{d}x$ [(A1)(A1)]",
+            "$\\frac{20}{3}a$ (or $6.67a$) [A1]"
+          ],
+          "examinerNotes": "You can also compute $\\int_2^3 (x - 5)(1 - x)\\,\\mathrm{d}x = \\frac{11}{3}$ directly on your GDC after factoring out the constant $a$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "context": "Consider the case where $b = 5$.",
+          "prompt": "Sketch the graph of $f$. State the coordinates of the end points and any local maximum or minimum points, giving your answers in terms of $a$.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "f(x) / a",
+            "xMin": 0,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": 0,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Determine endpoints and check continuity at $x = 2$",
+              "explanation": "On $0 \\le x < 2$, $f(x) = 3a$ is horizontal from $(0, 3a)$ to $(2, 3a)$. On $2 \\le x \\le 5$, $f(2) = a(2 - 5)(1 - 2) = 3a$ (continuous at $(2, 3a)$) and $f(5) = 0$, giving endpoint $(5, 0)$.",
+              "math": "\\text{Endpoints: } (0,\\ 3a) \\text{ and } (5,\\ 0); \\qquad \\text{Join point: } (2,\\ 3a)",
+              "markTag": "A1A1A1"
+            },
+            {
+              "label": "Find the local maximum of the quadratic branch and sketch",
+              "explanation": "The downward parabola $a(x - 5)(1 - x)$ has roots at $x = 1$ and $x = 5$, so its vertex is midway at $x = 3$, with value $f(3) = a(-2)(-2) = 4a$.",
+              "math": "\\text{Local maximum: } (3,\\ 4a)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2019-paper-2/q10-b-sketch.svg",
+                  "alt": "Sketch of piecewise PDF f(x) from (0,3a) to (2,3a) horizontally, then parabola through (3,4a) to (5,0)",
+                  "caption": "Answer key sketch of y = f(x) for b = 5"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Endpoint $(0, 3a)$ [A1]",
+            "Continuity at $(2, 3a)$ [A1]",
+            "Local maximum at $(3, 4a)$ [A1]",
+            "Endpoint $(5, 0)$ joined by horizontal line on $[0, 2]$ and quadratic curve on $[2, 5]$ [A1]"
+          ],
+          "examinerNotes": "Always check whether piecewise branches meet continuously at the boundary $x = 2$: here both pieces give $3a$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Continuing with the case $b = 5$:",
+          "prompt": "Find the value of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set the total area under the PDF equal to $1$",
+              "explanation": "From the IB Data Booklet, $\\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm{d}x = 1$. Integrate over $[0, 2]$ and $[2, 5]$.",
+              "math": "\\int_0^2 3a\\,\\mathrm{d}x + a\\int_2^5 (-x^2 + 6x - 5)\\,\\mathrm{d}x = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral in terms of $a$ and solve",
+              "explanation": "The rectangle on $[0, 2]$ has area $6a$, and $\\int_2^5 (-x^2 + 6x - 5)\\,\\mathrm{d}x = 9$, so the total area is $15a$.",
+              "math": "6a + 9a = 15a = 1 \\implies a = \\frac{1}{15} \\quad (\\approx 0.0667)",
+              "markTag": "(A1)(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(0 \\le X \\le 5) = 6a + a\\int_2^5 (-x^2 + 6x - 5)\\,\\mathrm{d}x$ [(M1)]",
+            "$= 15a$ [(A1)]",
+            "$15a = 1$ [(M1)]",
+            "$a = \\frac{1}{15}$ ($= 0.0667$) [A1]"
+          ],
+          "examinerNotes": "Keep the exact fraction $a = \\frac{1}{15}$ for parts (c)(ii) and (c)(iii) so your expectation and median are completely accurate."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\mathrm{E}(X)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet formula for continuous expectation",
+              "explanation": "From the IB Data Booklet, $\\mathrm{E}(X) = \\int_{-\\infty}^{\\infty} x f(x)\\,\\mathrm{d}x$. Substitute $a = \\frac{1}{15}$ (so $3a = \\frac{1}{5}$).",
+              "math": "\\mathrm{E}(X) = \\int_0^2 \\frac{1}{5}x\\,\\mathrm{d}x + \\frac{1}{15}\\int_2^5 x(-x^2 + 6x - 5)\\,\\mathrm{d}x",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "The first integral is $\\frac{2}{5} = 0.4$ and the second is $\\frac{1}{15}(29.25) = 1.95$.",
+              "math": "\\mathrm{E}(X) = 0.4 + 1.95 = 2.35",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{E}(X) = \\frac{1}{5}\\int_0^2 x\\,\\mathrm{d}x + \\frac{1}{15}\\int_2^5 (-x^3 + 6x^2 - 5x)\\,\\mathrm{d}x$ [(M1)(A1)]",
+            "$\\mathrm{E}(X) = 2.35$ [A1]"
+          ],
+          "examinerNotes": "Sanity check: $2.35$ lies nicely near the centre of mass of the PDF on $[0, 5]$."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the median of $X$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Locate which branch contains the median $m$",
+              "explanation": "Check the cumulative probability up to $x = 2$: $\\mathrm{P}(0 \\le X \\le 2) = 6a = \\frac{6}{15} = 0.4 < 0.5$. Therefore the median $m$ lies in $[2, 5]$.",
+              "math": "\\int_0^m f(x)\\,\\mathrm{d}x = 0.5 \\implies 0.4 + \\frac{1}{15}\\int_2^m (-x^2 + 6x - 5)\\,\\mathrm{d}x = 0.5",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Integrate to form a cubic equation in $m$",
+              "explanation": "Subtract $0.4$ from both sides and evaluate the antiderivative.",
+              "math": "\\frac{1}{15}\\left[-\\frac{x^3}{3} + 3x^2 - 5x\\right]_2^m = 0.1 \\implies -\\frac{m^3}{3} + 3m^2 - 5m + \\frac{2}{3} = 1.5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve on GDC for $m \\in [2, 5]$",
+              "explanation": "Solve $-\\frac{m^3}{3} + 3m^2 - 5m - \\frac{5}{6} = 0$ numerically on your GDC.",
+              "math": "m = 2.4440\\ldots \\approx 2.44",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use $\\int_0^m f(x)\\,\\mathrm{d}x = 0.5$ [(M1)]",
+            "$0.4 + \\frac{1}{15}\\int_2^m (-x^2 + 6x - 5)\\,\\mathrm{d}x = 0.5$ [(A1)]",
+            "Attempt to solve the resulting equation using GDC or analytically [(M1)]",
+            "$m = 2.44$ [A1]"
+          ],
+          "examinerNotes": "Always check $\\mathrm{P}(X < 2) = 0.4$ first so you know immediately that $m > 2$ and don't waste time solving on the wrong branch."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p2-q11",
+      "label": "Implicit Differentiation, Area & Volume of Revolution about the $y$-Axis",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 17,
+      "source": "IB Math HL Paper 2 — November 2019 (Q11)",
+      "subtopics": [
+        "implicit differentiation",
+        "tangent lines",
+        "area bounded by curve and y-axis",
+        "volume of revolution",
+        "trigonometric integration"
+      ],
+      "context": "The following diagram shows part of the graph of $2x^2 = \\sin^3 y$ for $0 \\le y \\le \\pi$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2019-paper-2/q11-curve.svg",
+          "alt": "Symmetric closed curve 2x^2 = sin^3(y) for 0 <= y <= pi with right half R shaded",
+          "caption": "Graph of 2x² = sin³(y) for 0 ≤ y ≤ π with shaded region R"
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Using implicit differentiation, find an expression for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate both sides with respect to $x$",
+              "explanation": "Apply the chain rule to $\\sin^3 y$: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin^3 y) = 3\\sin^2 y \\cos y \\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "4x = 3\\sin^2 y \\cos y \\frac{\\mathrm{d}y}{\\mathrm{d}x}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Isolate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Divide both sides by $3\\sin^2 y \\cos y$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4x}{3\\sin^2 y \\cos y}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to differentiate implicitly [(M1)]",
+            "$4x = 3\\sin^2 y \\cos y \\frac{\\mathrm{d}y}{\\mathrm{d}x}$ [A1A1]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4x}{3\\sin^2 y \\cos y}$ [A1]"
+          ],
+          "examinerNotes": "Don't forget both chain-rule factors on the right-hand side: differentiating $\\sin^3 y$ gives $3\\sin^2 y \\cdot \\cos y \\cdot \\frac{\\mathrm{d}y}{\\mathrm{d}x}$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the equation of the tangent to the curve at the point $\\left(\\frac{1}{4},\\ \\frac{5\\pi}{6}\\right)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Evaluate the gradient at $\\left(\\frac{1}{4}, \\frac{5\\pi}{6}\\right)$",
+              "explanation": "Substitute $x = \\frac{1}{4}$ and $y = \\frac{5\\pi}{6}$ (where $\\sin\\frac{5\\pi}{6} = \\frac{1}{2}$ and $\\cos\\frac{5\\pi}{6} = -\\frac{\\sqrt{3}}{2}$) into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4\\left(\\frac{1}{4}\\right)}{3\\left(\\frac{1}{2}\\right)^2\\left(-\\frac{\\sqrt{3}}{2}\\right)} = \\frac{1}{-\\frac{3\\sqrt{3}}{8}} = -\\frac{8}{3\\sqrt{3}} \\approx -1.54",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Write the equation of the tangent line",
+              "explanation": "Use point-slope form $y - y_1 = m(x - x_1)$ and simplify if desired.",
+              "math": "y - \\frac{5\\pi}{6} = -\\frac{8}{3\\sqrt{3}}\\left(x - \\frac{1}{4}\\right) \\quad \\text{or} \\quad y = -1.54x + 3.00",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting $\\left(\\frac{1}{4}, \\frac{5\\pi}{6}\\right)$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ [(M1)]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{8}{3\\sqrt{3}}$ ($= -1.54$) [A1]",
+            "Tangent equation $y - \\frac{5\\pi}{6} = -1.54\\left(x - \\frac{1}{4}\\right)$ or $y = -1.54x + 3.00$ [(M1)A1]"
+          ],
+          "examinerNotes": "Watch the sign of $\\cos\\left(\\frac{5\\pi}{6}\\right) = -\\frac{\\sqrt{3}}{2}$ (Quadrant II); you can verify from the diagram that the curve slopes downward at $y = \\frac{5\\pi}{6} \\approx 2.62$ in the first quadrant."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The shaded region $R$ is the area bounded by the curve, the $y$-axis and the lines $y = 0$ and $y = \\pi$.",
+          "prompt": "Find the area of $R$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $x$ in terms of $y$ for the right-hand branch",
+              "explanation": "Since region $R$ lies in $x \\ge 0$, take the positive square root of $x^2 = \\frac{1}{2}\\sin^3 y$.",
+              "math": "x = \\sqrt{\\frac{1}{2}\\sin^3 y}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set up and evaluate the definite integral with respect to $y$",
+              "explanation": "Integrate $x$ from $y = 0$ to $y = \\pi$ using your GDC.",
+              "math": "\\text{Area of } R = \\int_0^{\\pi} \\sqrt{\\frac{1}{2}\\sin^3 y}\\,\\mathrm{d}y = 1.23605\\ldots \\approx 1.24",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "$x = \\sqrt{\\frac{1}{2}\\sin^3 y}$ [(M1)]",
+            "$\\int_0^{\\pi} \\sqrt{\\frac{1}{2}\\sin^3 y}\\,\\mathrm{d}y$ [(A1)]",
+            "$1.24$ [A1]"
+          ],
+          "examinerNotes": "When integrating with respect to $y$ on your GDC, you can enter `x` as the dummy integration variable: $\\int_0^\\pi \\sqrt{0.5(\\sin x)^3}\\,\\mathrm{d}x$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "The region $R$ is now rotated about the $y$-axis, through $2\\pi$ radians, to form a solid.",
+          "prompt": "By writing $\\sin^3 y$ as $(1 - \\cos^2 y)\\sin y$, show that the volume of the solid formed is $\\dfrac{2\\pi}{3}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Set up the Data Booklet volume of revolution integral about the $y$-axis",
+              "explanation": "From the IB Data Booklet, $V = \\pi \\int_a^b x^2\\,\\mathrm{d}y$. Substitute $x^2 = \\frac{1}{2}\\sin^3 y$.",
+              "math": "V = \\pi \\int_0^{\\pi} x^2\\,\\mathrm{d}y = \\frac{\\pi}{2}\\int_0^{\\pi} \\sin^3 y\\,\\mathrm{d}y",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Rewrite $\\sin^3 y$ and integrate analytically",
+              "explanation": "Expand $(1 - \\cos^2 y)\\sin y = \\sin y - \\cos^2 y \\sin y$. Using reverse chain rule (or $u = \\cos y$, $\\mathrm{d}u = -\\sin y\\,\\mathrm{d}y$), $\\int (-\\cos^2 y \\sin y)\\,\\mathrm{d}y = \\frac{1}{3}\\cos^3 y$.",
+              "math": "V = \\frac{\\pi}{2}\\int_0^{\\pi} (\\sin y - \\cos^2 y \\sin y)\\,\\mathrm{d}y = \\frac{\\pi}{2}\\left[-\\cos y + \\frac{1}{3}\\cos^3 y\\right]_0^{\\pi}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Substitute limits $y = \\pi$ and $y = 0$",
+              "explanation": "Use $\\cos\\pi = -1$ and $\\cos 0 = 1$.",
+              "math": "V = \\frac{\\pi}{2}\\left[\\left(1 - \\frac{1}{3}\\right) - \\left(-1 + \\frac{1}{3}\\right)\\right] = \\frac{\\pi}{2}\\left(\\frac{2}{3} + \\frac{2}{3}\\right) = \\frac{2\\pi}{3}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Use of $V = \\pi \\int x^2\\,\\mathrm{d}y$ [(M1)]",
+            "$V = \\frac{\\pi}{2}\\int_0^\\pi \\sin^3 y\\,\\mathrm{d}y$ [A1]",
+            "Reasonable attempt to integrate $\\sin y - \\cos^2 y \\sin y$ [(M1)]",
+            "Correct antiderivative $-\\cos y + \\frac{1}{3}\\cos^3 y$ and limits $0$ to $\\pi$ [A1A1]",
+            "Correct substitution $\\frac{\\pi}{2}\\left(1 - \\frac{1}{3}\\right) - \\frac{\\pi}{2}\\left(-1 + \\frac{1}{3}\\right)$ leading to $\\frac{2\\pi}{3}$ [A1][AG]"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question asking for an exact answer, GDC numerical integration receives no credit for the evaluation—show the antiderivative and limit substitution explicitly."
+        }
+      ]
+    }
+  ]
+}

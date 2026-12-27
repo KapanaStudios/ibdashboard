@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Calculus)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics HL — November 2019 Paper 3 (Calculus)",
+  "questions": [
+    {
+      "id": "math-nov19-p3-q1",
+      "label": "Continuity & Differentiability of a Piecewise Function",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 3 Calculus — November 2019 (Q1)",
+      "subtopics": [
+        "continuity",
+        "differentiability",
+        "one-sided limits",
+        "piecewise functions"
+      ],
+      "context": "The function $f$ is defined by\n$$f(x) = \\begin{cases} \\dfrac{x - 3}{x - 5}, & x < 3 \\\\[8pt] \\ln(x - 2), & x \\ge 3 \\end{cases}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f$ is continuous at $x = 3$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the left-hand limit as $x \\to 3^-$",
+              "explanation": "For $x < 3$, $f(x) = \\frac{x - 3}{x - 5}$. Substitute $x = 3$ into the left-hand branch.",
+              "math": "\\lim_{x \\to 3^-} f(x) = \\lim_{x \\to 3^-} \\frac{x - 3}{x - 5} = \\frac{3 - 3}{3 - 5} = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compute the right-hand limit and function value at $x = 3$",
+              "explanation": "For $x \\ge 3$, $f(x) = \\ln(x - 2)$. Evaluate $\\lim_{x \\to 3^+} f(x)$ and $f(3)$.",
+              "math": "\\lim_{x \\to 3^+} f(x) = f(3) = \\ln(3 - 2) = \\ln 1 = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude continuity at $x = 3$",
+              "explanation": "Since the left-hand limit, right-hand limit, and function value all agree, $f$ is continuous at $x = 3$.",
+              "math": "\\lim_{x \\to 3^-} f(x) = \\lim_{x \\to 3^+} f(x) = f(3) = 0 \\implies f \\text{ is continuous at } x = 3.",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute $x = 3$ into both branches [(M1)]",
+            "$\\lim_{x \\to 3^-} f(x) = \\frac{3 - 3}{3 - 5} = 0$ [A1]",
+            "$\\lim_{x \\to 3^+} f(x) = \\ln(3 - 2) = 0$ [A1]",
+            "Conclusion that since both limits equal $f(3) = 0$, $f$ is continuous at $x = 3$ [AG]"
+          ],
+          "examinerNotes": "Always write explicit one-sided limits $\\lim_{x \\to 3^-} f(x)$ and $\\lim_{x \\to 3^+} f(x)$ rather than merely evaluating both formulas at $x = 3$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f$ is not differentiable at $x = 3$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate the left-hand branch ($x < 3$) and take the limit as $x \\to 3^-$",
+              "explanation": "Apply the quotient rule to $\\frac{x - 3}{x - 5}$: $\\frac{(x - 5)(1) - (x - 3)(1)}{(x - 5)^2} = \\frac{-2}{(x - 5)^2}$.",
+              "math": "\\text{For } x < 3: \\quad f'(x) = \\frac{-2}{(x - 5)^2} \\implies \\lim_{x \\to 3^-} f'(x) = \\frac{-2}{(3 - 5)^2} = -\\frac{1}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate the right-hand branch ($x > 3$) and take the limit as $x \\to 3^+$",
+              "explanation": "Differentiate $\\ln(x - 2)$ using the chain rule.",
+              "math": "\\text{For } x > 3: \\quad f'(x) = \\frac{1}{x - 2} \\implies \\lim_{x \\to 3^+} f'(x) = \\frac{1}{3 - 2} = 1",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare the one-sided derivatives",
+              "explanation": "Because the left-hand and right-hand derivatives are unequal, $f'(3)$ does not exist.",
+              "math": "-\\frac{1}{2} \\neq 1 \\implies f \\text{ is not differentiable at } x = 3.",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "For $x < 3$, $f'(x) = \\frac{-2}{(x - 5)^2}$ [M1]",
+            "$\\lim_{x \\to 3^-} f'(x) = -\\frac{1}{2}$ (do not award A1 for writing $f'(3) = -\\frac{1}{2}$) [A1]",
+            "For $x > 3$, $f'(x) = \\frac{1}{x - 2}$ [M1]",
+            "$\\lim_{x \\to 3^+} f'(x) = 1$ (do not award A1 for writing $f'(3) = 1$) [A1]",
+            "Since $-\\frac{1}{2} \\neq 1$, $f$ is not differentiable at $x = 3$ [AG]"
+          ],
+          "examinerNotes": "Never write '$f'(3) = -\\frac{1}{2}$' and '$f'(3) = 1$'—since $f'(3)$ does not exist, you MUST use one-sided limit notation $\\lim_{x \\to 3^-} f'(x)$ and $\\lim_{x \\to 3^+} f'(x)$ (or the limit definition of derivative) to earn the A1 marks."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p3-q2",
+      "label": "Convergence & Divergence of Infinite Series",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 10,
+      "source": "IB Math HL Paper 3 Calculus — November 2019 (Q2)",
+      "subtopics": [
+        "infinite series",
+        "limit comparison test",
+        "integral test",
+        "ratio test",
+        "harmonic series"
+      ],
+      "context": "Determine whether each of the following infinite series converges or diverges.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "$\\displaystyle \\sum_{n=1}^{\\infty} \\frac{3n}{2n^2 + 5}$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose a comparison series for the Limit Comparison Test",
+              "explanation": "For large $n$, $\\frac{3n}{2n^2 + 5} \\sim \\frac{3}{2n}$, so compare $a_n = \\frac{3n}{2n^2 + 5}$ with the harmonic series $b_n = \\frac{1}{n}$ (both positive for $n \\ge 1$).",
+              "math": "a_n = \\frac{3n}{2n^2 + 5}, \\qquad b_n = \\frac{1}{n}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the limit of $\\frac{a_n}{b_n}$ as $n \\to \\infty$",
+              "explanation": "Divide numerator and denominator by $n^2$ and take the limit.",
+              "math": "\\lim_{n \\to \\infty} \\frac{a_n}{b_n} = \\lim_{n \\to \\infty} \\frac{3n^2}{2n^2 + 5} = \\lim_{n \\to \\infty} \\frac{3}{2 + \\frac{5}{n^2}} = \\frac{3}{2} > 0",
+              "markTag": "(A1)A1"
+            },
+            {
+              "label": "State the conclusion using the Limit Comparison Test",
+              "explanation": "Since the limit is finite and positive, both series share the same convergence behaviour. The harmonic series diverges.",
+              "math": "\\text{Since } \\sum_{n=1}^{\\infty} \\frac{1}{n} \\text{ diverges, } \\sum_{n=1}^{\\infty} \\frac{3n}{2n^2 + 5} \\text{ also diverges by the limit comparison test.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use limit comparison test (or integral/direct comparison test) with an appropriate $b_n = \\frac{1}{n}$ [M1]",
+            "$\\lim_{n \\to \\infty} \\frac{3n/(2n^2+5)}{1/n}$ [(A1)]",
+            "$\\lim = \\frac{3}{2}$ ($> 0$) [A1]",
+            "Since $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ diverges, $\\sum_{n=1}^{\\infty} \\frac{3n}{2n^2+5}$ diverges by the limit comparison test (must include $\\sum$) [R1]"
+          ],
+          "examinerNotes": "Always include the summation symbol $\\sum$ when stating that the harmonic series $\\sum \\frac{1}{n}$ diverges; writing '$\\frac{1}{n}$ diverges' loses the R1 mark! The integral test $\\int_1^\\infty \\frac{3x}{2x^2+5}\\,\\mathrm{d}x = \\lim_{R\\to\\infty}\\left[\\frac{3}{4}\\ln(2x^2+5)\\right]_1^R = \\infty$ also earns full marks."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "$\\displaystyle \\sum_{n=1}^{\\infty} \\frac{(2n)!}{3^n (n!)^2}$",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Set up the Ratio Test expression $\\frac{a_{n+1}}{a_n}$",
+              "explanation": "Because the general term involves factorials and exponentials, apply the Ratio Test with $a_n = \\frac{(2n)!}{3^n (n!)^2} > 0$.",
+              "math": "\\frac{a_{n+1}}{a_n} = \\frac{(2n + 2)!}{3^{n+1}((n + 1)!)^2} \\times \\frac{3^n (n!)^2}{(2n)!}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the factorials and powers of $3$",
+              "explanation": "Use $(2n+2)! = (2n+2)(2n+1)(2n)!$, $(n+1)! = (n+1)n!$, and $\\frac{3^n}{3^{n+1}} = \\frac{1}{3}$.",
+              "math": "\\frac{a_{n+1}}{a_n} = \\frac{(2n + 2)(2n + 1)}{3(n + 1)^2} = \\frac{4n^2 + 6n + 2}{3n^2 + 6n + 3}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Evaluate the limit as $n \\to \\infty$",
+              "explanation": "Divide numerator and denominator by $n^2$ and let $n \\to \\infty$.",
+              "math": "\\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n} = \\lim_{n \\to \\infty} \\frac{4 + \\frac{6}{n} + \\frac{2}{n^2}}{3 + \\frac{6}{n} + \\frac{3}{n^2}} = \\frac{4}{3}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Conclude divergence by the Ratio Test",
+              "explanation": "Compare the limit to $1$: when $L > 1$, the series diverges.",
+              "math": "\\text{Since } \\frac{4}{3} > 1,\\ \\sum_{n=1}^{\\infty} \\frac{(2n)!}{3^n (n!)^2} \\text{ diverges by the ratio test.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use ratio test: $\\frac{(2n+2)!}{3^{n+1}((n+1)!)^2} \\times \\frac{3^n (n!)^2}{(2n)!}$ [(M1)]",
+            "Attempt to simplify factorials [(M1)]",
+            "$\\frac{(2n+2)(2n+1)}{3(n+1)^2}$ (or $\\frac{4n^2+6n+2}{3n^2+6n+3}$) [A1]",
+            "Evaluating $\\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n}$ [(M1)]",
+            "Limit $= \\frac{4}{3}$ [A1]",
+            "Since $\\frac{4}{3} > 1$, the series diverges by the ratio test [R1]"
+          ],
+          "examinerNotes": "Watch the substitution of $n + 1$ into $(2n)!$: it becomes $(2(n+1))! = (2n + 2)!$, NOT $(2n + 1)!$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p3-q3",
+      "label": "Maclaurin Series for $\\arcsin(2x)$ & Limit Evaluation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 11,
+      "source": "IB Math HL Paper 3 Calculus — November 2019 (Q3)",
+      "subtopics": [
+        "Maclaurin series",
+        "inverse trigonometric derivatives",
+        "chain rule",
+        "limits",
+        "L'Hôpital's rule"
+      ],
+      "context": "The function $f$ is defined by $f(x) = \\arcsin(2x)$, where $-\\frac{1}{2} \\le x \\le \\frac{1}{2}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "By finding a suitable number of derivatives of $f$, find the first two non-zero terms in the Maclaurin series for $f$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Find the first derivative $f'(x)$",
+              "explanation": "From the IB Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}u}(\\arcsin u) = \\frac{1}{\\sqrt{1 - u^2}}$. Apply the chain rule with $u = 2x$.",
+              "math": "f'(x) = \\frac{2}{\\sqrt{1 - 4x^2}} = 2(1 - 4x^2)^{-\\frac{1}{2}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the second derivative $f''(x)$",
+              "explanation": "Differentiate $2(1 - 4x^2)^{-1/2}$ using the chain rule.",
+              "math": "f''(x) = 2\\left(-\\frac{1}{2}\\right)(1 - 4x^2)^{-\\frac{3}{2}}(-8x) = 8x(1 - 4x^2)^{-\\frac{3}{2}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the third derivative $f'''(x)$",
+              "explanation": "Apply the product rule and chain rule to $f''(x) = 8x(1 - 4x^2)^{-3/2}$.",
+              "math": "\\begin{aligned} f'''(x) &= 8(1 - 4x^2)^{-\\frac{3}{2}} + 8x\\left(-\\frac{3}{2}\\right)(1 - 4x^2)^{-\\frac{5}{2}}(-8x) \\\\ &= 8(1 - 4x^2)^{-\\frac{3}{2}} + 96x^2(1 - 4x^2)^{-\\frac{5}{2}} \\end{aligned}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate $f$ and its derivatives at $x = 0$",
+              "explanation": "Substitute $x = 0$ into $f$, $f'$, $f''$, and $f'''$.",
+              "math": "f(0) = 0, \\qquad f'(0) = 2, \\qquad f''(0) = 0, \\qquad f'''(0) = 8",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute into the Data Booklet Maclaurin series formula",
+              "explanation": "From the IB Data Booklet, $f(x) = f(0) + f'(0)x + \\frac{f''(0)}{2!}x^2 + \\frac{f'''(0)}{3!}x^3 + \\cdots$.",
+              "math": "f(x) = 2x + \\frac{8}{3!}x^3 + \\cdots = 2x + \\frac{4}{3}x^3 + \\cdots",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$f'(x) = \\frac{2}{\\sqrt{1 - 4x^2}}$ [M1A1]",
+            "$f''(x) = \\frac{8x}{(1 - 4x^2)^{3/2}}$ [A1]",
+            "$f'''(x) = 8(1 - 4x^2)^{-3/2} + 96x^2(1 - 4x^2)^{-5/2}$ (or equivalent quotient rule form) [A1]",
+            "Substituting $x = 0$ into $f$ and its derivatives [(M1)]",
+            "$f(0) = 0,\\ f'(0) = 2,\\ f''(0) = 0,\\ f'''(0) = 8$ [A1]",
+            "Applying Maclaurin series formula [(M1)]",
+            "$2x + \\frac{4}{3}x^3$ [A1]"
+          ],
+          "examinerNotes": "Writing $f'(x) = 2(1 - 4x^2)^{-1/2}$ with negative fractional powers makes computing $f''(x)$ and $f'''(x)$ far cleaner than using the quotient rule."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find $\\displaystyle \\lim_{x \\to 0} \\frac{\\arcsin(2x) - 2x}{(2x)^3}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute the Maclaurin expansion from part (a)",
+              "explanation": "Replace $\\arcsin(2x)$ with $2x + \\frac{4}{3}x^3 + O(x^5)$ and note $(2x)^3 = 8x^3$.",
+              "math": "\\lim_{x \\to 0} \\frac{\\left(2x + \\frac{4}{3}x^3 + \\cdots\\right) - 2x}{8x^3} = \\lim_{x \\to 0} \\frac{\\frac{4}{3}x^3 + \\cdots}{8x^3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Cancel $x^3$ and evaluate the limit",
+              "explanation": "Divide numerator and denominator by $x^3$; all higher-order terms vanish as $x \\to 0$.",
+              "math": "= \\lim_{x \\to 0} \\left(\\frac{4/3}{8} + \\text{terms in } x^2, x^4, \\ldots\\right) = \\frac{4}{24} = \\frac{1}{6}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting Maclaurin series (or applying L'Hôpital's rule to $\\frac{0}{0}$) [M1]",
+            "Cancelling $x^3$ (or second application of L'Hôpital's rule) [(M1)]",
+            "$\\frac{1}{6}$ [A1]"
+          ],
+          "examinerNotes": "Watch the denominator: $(2x)^3 = 8x^3$, not $2x^3$! Using the Maclaurin series from part (a) is much faster than applying L'Hôpital's rule twice."
+        }
+      ]
+    },
+    {
+      "id": "math-nov19-p3-q4",
+      "label": "Homogeneous Differential Equation, Euler's Method, Isoclines & Curvature",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 22,
+      "source": "IB Math HL Paper 3 Calculus — November 2019 (Q4)",
+      "subtopics": [
+        "differential equations",
+        "Euler's method",
+        "isoclines",
+        "homogeneous differential equations",
+        "separation of variables",
+        "concavity and error analysis"
+      ],
+      "context": "Consider the differential equation\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4x^2 + y^2 - xy}{x^2}, \\quad \\text{with } y = 2 \\text{ when } x = 1.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use Euler's method, with step length $h = 0.1$, to find an approximate value of $y$ when $x = 1.4$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "State Euler's method recurrence from the IB Data Booklet",
+              "explanation": "From the IB Data Booklet, $y_{n+1} = y_n + h f(x_n, y_n)$ and $x_{n+1} = x_n + h$, where $h = 0.1$ and $f(x, y) = \\frac{4x^2 + y^2 - xy}{x^2}$. Start at $(x_0, y_0) = (1, 2)$.",
+              "math": "f(1, 2) = \\frac{4(1)^2 + 2^2 - (1)(2)}{1^2} = 6 \\implies y_1 = 2 + 0.1(6) = 2.6",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Compute Step 2 ($x_1 = 1.1 \\to x_2 = 1.2$)",
+              "explanation": "Evaluate the slope at $(1.1, 2.6)$ and advance to $x_2 = 1.2$.",
+              "math": "f(1.1, 2.6) = \\frac{4(1.1)^2 + 2.6^2 - (1.1)(2.6)}{1.1^2} = 7.22314\\ldots \\implies y_2 = 2.6 + 0.1(7.22314\\ldots) = 3.32231\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute Step 3 ($x_2 = 1.2 \\to x_3 = 1.3$)",
+              "explanation": "Using unrounded $y_2 = 3.322314\\ldots$, evaluate the slope at $x_2 = 1.2$ and advance to $x_3 = 1.3$.",
+              "math": "f(1.2, 3.32231\\ldots) = 8.89652\\ldots \\implies y_3 = 3.32231\\ldots + 0.1(8.89652\\ldots) = 4.21197\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute Step 4 ($x_3 = 1.3 \\to x_4 = 1.4$)",
+              "explanation": "Evaluate the slope at $(1.3, 4.21197\\ldots)$ and advance to $x_4 = 1.4$, rounding the final answer to $3$ significant figures.",
+              "math": "f(1.3, 4.21197\\ldots) = 11.25746\\ldots \\implies y_4 = 4.21197\\ldots + 0.1(11.25746\\ldots) = 5.3377\\ldots \\approx 5.34",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = 1, y = 2, \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6$ [(M1)]",
+            "$x = 1.1, y = 2.6$ ($\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 7.22$) [(A1)]",
+            "$x = 1.2, y = 3.32$ ($\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 8.89652$) [(A1)]",
+            "$x = 1.3, y = 4.21$ ($\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 11.26$) [(A1)]",
+            "$x = 1.4, y(1.4) \\approx 5.34$ [A1]"
+          ],
+          "examinerNotes": "Keep full calculator precision in intermediate steps so your final $y(1.4)$ rounds accurately to $5.34$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the isoclines for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 4$.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -3,
+            "xMax": 3,
+            "xStep": 1,
+            "yMin": -3,
+            "yMax": 3,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Set $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4$ and solve for $y$ in terms of $x$",
+              "explanation": "Equate the right-hand side of the differential equation to $4$ (for $x \\neq 0$) and factorise.",
+              "math": "\\frac{4x^2 + y^2 - xy}{x^2} = 4 \\implies 4x^2 + y^2 - xy = 4x^2 \\implies y^2 - xy = 0 \\implies y(y - x) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify and sketch the two straight-line isoclines",
+              "explanation": "The isoclines are the two lines $y = 0$ (the $x$-axis) and $y = x$. Sketch and label both lines clearly.",
+              "math": "y = 0 \\quad \\text{or} \\quad y = x",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2019-paper-3/q4-b-isoclines.svg",
+                  "alt": "Sketch of isoclines y = 0 and y = x on coordinate axes",
+                  "caption": "Answer key sketch of the isoclines y = 0 and y = x for dy/dx = 4"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $\\frac{4x^2 + y^2 - xy}{x^2} = 4$ [(M1)]",
+            "Sketch and label line $y = 0$ [A1]",
+            "Sketch and label line $y = x$ [A1]"
+          ],
+          "examinerNotes": "Don't divide by $y$ when solving $y^2 - xy = 0$—that would lose the horizontal isocline $y = 0$!"
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Express",
+          "prompt": "Express $m^2 - 2m + 4$ in the form $(m - a)^2 + b$, where $a, b \\in \\mathbb{Z}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Complete the square",
+              "explanation": "Half the coefficient of $m$ is $-1$, so write $(m - 1)^2 = m^2 - 2m + 1$ and adjust the constant term.",
+              "math": "m^2 - 2m + 4 = (m - 1)^2 + 3 \\qquad (a = 1,\\ b = 3)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(m - 1)^2 + 3$ ($a = 1, b = 3$) [A1]"
+          ],
+          "examinerNotes": "This completed-square form is a direct hint for the $\\arctan$ integral in part (c)(ii)."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the differential equation, for $x > 0$, giving your answer in the form $y = f(x)$.",
+          "marks": 10,
+          "steps": [
+            {
+              "label": "Substitute $y = vx$ for a homogeneous differential equation",
+              "explanation": "Divide numerator and denominator by $x^2$ to see $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4 + \\left(\\frac{y}{x}\\right)^2 - \\frac{y}{x}$. Let $y = vx$, so by the product rule $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+              "math": "v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 4 + v^2 - v \\implies x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = v^2 - 2v + 4",
+              "markTag": "M1(A1)"
+            },
+            {
+              "label": "Separate variables and apply part (c)(i)",
+              "explanation": "Rewrite $v^2 - 2v + 4 = (v - 1)^2 + 3$ and separate the $v$ and $x$ variables.",
+              "math": "\\int \\frac{1}{(v - 1)^2 + 3}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x",
+              "markTag": "M1M1"
+            },
+            {
+              "label": "Integrate using the Data Booklet $\\arctan$ formula",
+              "explanation": "From the IB Data Booklet, $\\int \\frac{1}{u^2 + a^2}\\,\\mathrm{d}u = \\frac{1}{a}\\arctan\\left(\\frac{u}{a}\\right) + C$. Here $u = v - 1$, $a = \\sqrt{3}$, and $x > 0$.",
+              "math": "\\frac{1}{\\sqrt{3}}\\arctan\\left(\\frac{v - 1}{\\sqrt{3}}\\right) = \\ln x + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Use the initial condition $x = 1, y = 2$ to find $c$",
+              "explanation": "When $x = 1$ and $y = 2$, $v = \\frac{y}{x} = 2$. Substitute into the general solution.",
+              "math": "\\frac{1}{\\sqrt{3}}\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\ln 1 + c \\implies c = \\frac{\\pi}{6\\sqrt{3}} \\quad (\\approx 0.302)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve explicitly for $y = f(x)$",
+              "explanation": "Multiply by $\\sqrt{3}$, take $\\tan$ of both sides, and substitute $v = \\frac{y}{x}$.",
+              "math": "\\begin{aligned} \\arctan\\left(\\frac{v - 1}{\\sqrt{3}}\\right) &= \\sqrt{3}\\ln x + \\frac{\\pi}{6} \\\\ \\frac{y}{x} - 1 &= \\sqrt{3}\\tan\\left(\\sqrt{3}\\ln x + \\frac{\\pi}{6}\\right) \\\\ y &= x\\left(\\sqrt{3}\\tan\\left(\\sqrt{3}\\ln x + \\frac{\\pi}{6}\\right) + 1\\right) \\end{aligned}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition of homogeneous DE, letting $y = vx$ [M1]",
+            "$v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 4 + v^2 - v \\implies x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = v^2 - 2v + 4$ [(A1)]",
+            "Separating variables: $\\int \\frac{1}{v^2 - 2v + 4}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x$ [M1]",
+            "Using part (c)(i): $\\int \\frac{1}{(v - 1)^2 + 3}\\,\\mathrm{d}v = \\int \\frac{1}{x}\\,\\mathrm{d}x$ [M1]",
+            "$\\frac{1}{\\sqrt{3}}\\arctan\\left(\\frac{v - 1}{\\sqrt{3}}\\right) = \\ln x + c$ [A1A1]",
+            "Substituting initial condition $x = 1, y = 2$ ($v = 2$) [M1]",
+            "$c = \\frac{\\pi}{6\\sqrt{3}}$ ($= 0.302$) [A1]",
+            "Substituting back $v = \\frac{y}{x}$ [M1]",
+            "$y = x\\left(\\sqrt{3}\\tan\\left(\\sqrt{3}\\ln x + \\frac{\\pi}{6}\\right) + 1\\right)$ [A1]"
+          ],
+          "examinerNotes": "Quick check: at $x = 1$, $\\ln 1 = 0$, $\\tan\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{\\sqrt{3}}$, so $y(1) = 1\\left(\\sqrt{3}\\cdot\\frac{1}{\\sqrt{3}} + 1\\right) = 2$. Matches the initial condition!"
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$ for $1 \\le x \\le 1.4$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 1,
+            "xMax": 1.4,
+            "xStep": 0.1,
+            "yMin": 0,
+            "yMax": 7,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Plot $y = f(x)$ on GDC over $1 \\le x \\le 1.4$ and sketch",
+              "explanation": "The curve starts at $(1, 2)$ and rises steeply, curving upward (concave up) to $(1.4, 6.24)$ over the interval $1 \\le x \\le 1.4$.",
+              "math": "f(1) = 2, \\qquad f(1.4) \\approx 6.24, \\qquad f'(x) > 0,\\ f''(x) > 0",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2019-paper-3/q4-ciii-sketch.svg",
+                  "alt": "Concave-up increasing curve of y = f(x) from (1, 2) to (1.4, 6.24)",
+                  "caption": "Answer key sketch of y = f(x) over 1 ≤ x ≤ 1.4"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Increasing, concave-up curve drawn cleanly over the domain $1 \\le x \\le 1.4$ [A1]"
+          ],
+          "examinerNotes": "Make sure the upward concavity is clearly visible in your sketch, as part (c)(iv) directly references it."
+        },
+        {
+          "part": "(c)(iv)",
+          "commandTerm": "Explain",
+          "prompt": "With reference to the curvature of your sketch in part (c)(iii), and without further calculation, explain whether you conjecture $f(1.4)$ will be less than, equal to, or greater than your answer in part (a).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "State the concavity of the curve on $1 \\le x \\le 1.4$",
+              "explanation": "From the sketch in part (c)(iii), the graph of $y = f(x)$ is concave up ($f'(x)$ is increasing) throughout $1 \\le x \\le 1.4$.",
+              "math": "f''(x) > 0 \\text{ (concave up on } [1, 1.4]\\text{)}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Relate concavity to Euler's tangent-line approximation",
+              "explanation": "Because the curve is concave up, every tangent line used in Euler's method lies *below* the actual solution curve, producing an underestimate at each step.",
+              "math": "f(1.4) > \\text{Euler's estimate } (5.34)",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "The sketch shows that $f$ is concave up (or $f'$ is increasing) [A1]",
+            "Therefore tangent lines used in Euler's method lie below the curve and give an underestimate, so $f(1.4) > 5.34$ (dependent on A1) [R1]"
+          ],
+          "examinerNotes": "Never justify your conjecture by computing $f(1.4) = 6.24$—the prompt explicitly says 'without further calculation' and requires a concavity/tangent-line argument."
+        }
+      ]
+    }
+  ]
+}

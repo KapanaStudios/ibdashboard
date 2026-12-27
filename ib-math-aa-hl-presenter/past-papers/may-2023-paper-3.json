@@ -1,0 +1,1299 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Investigation)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics: Analysis & Approaches HL — May 2023 Paper 3 (TZ1 & TZ2)",
+  "questions": [
+    {
+      "id": "math-may23-p3-tz1-q1",
+      "label": "Family of Functions f_n(x) = x^n e^{-x} & Mathematical Induction",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 25,
+      "source": "IB Math AA HL Paper 3 — May 2023 TZ1 (Q1)",
+      "subtopics": [
+        "Curve sketching",
+        "Local extrema",
+        "Integration by parts",
+        "Improper integrals",
+        "L'Hopital's rule",
+        "Limits",
+        "Mathematical induction",
+        "Factorials"
+      ],
+      "context": "In this question, you will be investigating the family of functions of the form $f(x) = x^n\\mathrm{e}^{-x}$.\n\nConsider the family of functions $f_n(x) = x^n\\mathrm{e}^{-x}$, where $x \\ge 0$ and $n \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "context": "When $n = 1$, the function is $f_1(x) = x\\mathrm{e}^{-x}$, where $x \\ge 0$.",
+          "prompt": "Sketch the graph of $y = f_1(x)$, stating the coordinates of the local maximum point.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 6,
+            "xStep": 1,
+            "yMin": 0,
+            "yMax": 0.5,
+            "yStep": 0.1
+          },
+          "steps": [
+            {
+              "label": "Determine the endpoint and domain behaviour",
+              "explanation": "The domain is restricted to $x \\ge 0$. At $x = 0$, $f_1(0) = 0\\cdot\\mathrm{e}^0 = 0$, so the graph starts at the origin $(0, 0)$. Since $x > 0$ and $\\mathrm{e}^{-x} > 0$ for all $x > 0$, the graph stays strictly above the $x$-axis and approaches $y = 0$ asymptotically as $x \\to \\infty$.",
+              "math": "f_1(0) = 0, \\quad \\lim_{x \\to \\infty} x\\mathrm{e}^{-x} = 0",
+              "markTag": "A1 A1"
+            },
+            {
+              "label": "Find the local maximum using the product rule (Data Booklet)",
+              "explanation": "From the IB Data Booklet, the product rule is $\\frac{\\mathrm{d}}{\\mathrm{d}x}(uv) = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$. Differentiating $f_1(x) = x\\mathrm{e}^{-x}$ and setting $f_1'(x) = 0$ locates the stationary point.",
+              "math": "f_1'(x) = (1)\\mathrm{e}^{-x} + x(-\\mathrm{e}^{-x}) = (1 - x)\\mathrm{e}^{-x} = 0 \\implies x = 1"
+            },
+            {
+              "label": "Evaluate the maximum $y$-coordinate and sketch the curve",
+              "explanation": "Substituting $x = 1$ gives $f_1(1) = \\mathrm{e}^{-1} = \\frac{1}{\\mathrm{e}} \\approx 0.368$. The graph rises steeply from $(0,0)$ to a single local maximum at $\\left(1, \\frac{1}{\\mathrm{e}}\\right) \\approx (1, 0.368)$, passes through an inflexion point at $\\left(2, \\frac{2}{\\mathrm{e}^2}\\right)$, and decays asymptotically toward the positive $x$-axis.",
+              "math": "\\text{Local maximum: } \\left(1,\\, \\frac{1}{\\mathrm{e}}\\right) \\approx (1,\\, 0.368)",
+              "markTag": "A1 A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2023-paper-3/tz1-q1a-sketch-sol.svg",
+                  "alt": "Sketch of y = x e^{-x} for x >= 0 showing origin (0, 0), local maximum (1, 1/e), and horizontal asymptote y = 0",
+                  "caption": "Completed sketch of $y = x\\mathrm{e}^{-x}$ for $x \\ge 0$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 for $(1, 0.368)$ or $\\left(1, \\frac{1}{\\mathrm{e}}\\right)$ labelled at the local maximum (accept correct coordinates written away from the graph).",
+            "A1 for graph clearly starting at, or passing through, the origin $(0, 0)$.",
+            "A1 for correct domain ($x \\ge 0$ only, not extending to $x < 0$).",
+            "A1 for correct shape: single maximum and asymptotic behaviour toward the positive $x$-axis (equation of asymptote not required)."
+          ],
+          "examinerNotes": "Make sure the curve does not extend into the region $x < 0$ since the domain is $x \\ge 0$. Also ensure the tail approaches the positive $x$-axis without touching or turning upward."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "With $f_1(x) = x\\mathrm{e}^{-x}$ for $x \\ge 0$:",
+          "prompt": "Show that the area of the region bounded by the graph $y = f_1(x)$, the $x$-axis and the line $x = b$, where $b > 0$, is given by $\\dfrac{\\mathrm{e}^b - b - 1}{\\mathrm{e}^b}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Set up the definite integral for the area",
+              "explanation": "Because $f_1(x) \\ge 0$ on $[0, b]$, the enclosed area is the definite integral of $x\\mathrm{e}^{-x}$ from $x = 0$ to $x = b$.",
+              "math": "A = \\int_0^b x\\mathrm{e}^{-x}\\,\\mathrm{d}x",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply integration by parts (Data Booklet)",
+              "explanation": "From the IB Data Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Choose $u = x$ (so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 1$) and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^{-x}$ (so $v = -\\mathrm{e}^{-x}$).",
+              "math": "\\int_0^b x\\mathrm{e}^{-x}\\,\\mathrm{d}x = \\Big[-x\\mathrm{e}^{-x}\\Big]_0^b - \\int_0^b (-\\mathrm{e}^{-x})(1)\\,\\mathrm{d}x = \\Big[-x\\mathrm{e}^{-x}\\Big]_0^b + \\int_0^b \\mathrm{e}^{-x}\\,\\mathrm{d}x",
+              "markTag": "A1 A1"
+            },
+            {
+              "label": "Evaluate the remaining integral",
+              "explanation": "Integrate $\\mathrm{e}^{-x}$ to obtain $-\\mathrm{e}^{-x}$.",
+              "math": "= \\Big[-x\\mathrm{e}^{-x} - \\mathrm{e}^{-x}\\Big]_0^b",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute limits and combine over $\\mathrm{e}^b$",
+              "explanation": "Substitute the upper limit $x = b$ and subtract the value at the lower limit $x = 0$, then write with a common denominator of $\\mathrm{e}^b$.",
+              "math": "= (-b\\mathrm{e}^{-b} - \\mathrm{e}^{-b}) - (0 - \\mathrm{e}^0) = 1 - b\\mathrm{e}^{-b} - \\mathrm{e}^{-b} = \\frac{\\mathrm{e}^b - b - 1}{\\mathrm{e}^b}",
+              "markTag": "M1 A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Correct integral $\\int_0^b x\\mathrm{e}^{-x}\\,\\mathrm{d}x$ (correct integrand and limits).",
+            "A1 A1 Integration by parts: $[-x\\mathrm{e}^{-x}]_0^b + \\int_0^b \\mathrm{e}^{-x}\\,\\mathrm{d}x$ (A1 for each part with correct sign).",
+            "A1 Correct integration of second term: $[-x\\mathrm{e}^{-x} - \\mathrm{e}^{-x}]_0^b$.",
+            "M1 Attempt to substitute limits $b$ and $0$.",
+            "A1 $-b\\mathrm{e}^{-b} - \\mathrm{e}^{-b} + 1$.",
+            "AG $= \\frac{\\mathrm{e}^b - b - 1}{\\mathrm{e}^b}$."
+          ],
+          "examinerNotes": "Watch the double negative when subtracting the lower limit $x = 0$: $-(-\\mathrm{e}^0) = +1$. Show $-b\\mathrm{e}^{-b} - \\mathrm{e}^{-b} + 1$ explicitly before rewriting over the common denominator $\\mathrm{e}^b$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "You may assume that the total area, $A_n$, of the region between the graph $y = f_n(x)$ and the $x$-axis can be written as $A_n = \\displaystyle\\int_0^{\\infty} f_n(x)\\,\\mathrm{d}x$ and is given by $\\displaystyle\\lim_{b \\to \\infty} \\int_0^b f_n(x)\\,\\mathrm{d}x$.",
+          "prompt": "Use l'Hôpital's rule to find $\\displaystyle\\lim_{b \\to \\infty} \\frac{\\mathrm{e}^b - b - 1}{\\mathrm{e}^b}$. You may assume that the condition for applying l'Hôpital's rule has been met.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply l'Hôpital's rule",
+              "explanation": "Differentiate the numerator and denominator separately with respect to $b$: $\\frac{\\mathrm{d}}{\\mathrm{d}b}(\\mathrm{e}^b - b - 1) = \\mathrm{e}^b - 1$ and $\\frac{\\mathrm{d}}{\\mathrm{d}b}(\\mathrm{e}^b) = \\mathrm{e}^b$.",
+              "math": "\\lim_{b \\to \\infty} \\frac{\\mathrm{e}^b - b - 1}{\\mathrm{e}^b} = \\lim_{b \\to \\infty} \\frac{\\mathrm{e}^b - 1}{\\mathrm{e}^b}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the limit",
+              "explanation": "Apply l'Hôpital's rule a second time (or split the fraction as $1 - \\mathrm{e}^{-b}$) to evaluate the limit as $b \\to \\infty$.",
+              "math": "= \\lim_{b \\to \\infty} \\frac{\\mathrm{e}^b}{\\mathrm{e}^b} = \\lim_{b \\to \\infty} 1 = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\lim_{b \\to \\infty} \\frac{\\mathrm{e}^b - 1}{\\mathrm{e}^b}$ (condone absence of limit notation on intermediate step).",
+            "A1 $= 1$ (e.g., via $\\lim_{b \\to \\infty} \\frac{\\mathrm{e}^b}{\\mathrm{e}^b} = 1$ or $\\lim_{b \\to \\infty}(1 - \\mathrm{e}^{-b}) = 1$)."
+          ],
+          "examinerNotes": "Be careful not to apply the quotient rule when using l'Hôpital's rule—differentiate the numerator and denominator independently."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Hence write down the value of $A_1$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Connect the limit to $A_1$",
+              "explanation": "From part (b), $\\int_0^b f_1(x)\\,\\mathrm{d}x = \\frac{\\mathrm{e}^b - b - 1}{\\mathrm{e}^b}$, and from part (c)(i) its limit as $b \\to \\infty$ is $1$.",
+              "math": "A_1 = \\lim_{b \\to \\infty} \\int_0^b x\\mathrm{e}^{-x}\\,\\mathrm{d}x = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $A_1 = 1$."
+          ],
+          "examinerNotes": "The command term 'Hence write down' confirms no additional integration is needed—simply read off the limit from part (c)(i)."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Determine",
+          "context": "You are given that $A_2 = 2$ and $A_3 = 6$.",
+          "prompt": "Use your graphic display calculator, and an appropriate value for the upper limit, to determine the value of $A_4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the definite integral with a large upper limit",
+              "explanation": "Since $f_4(x) = x^4\\mathrm{e}^{-x}$ decays rapidly to $0$ as $x \\to \\infty$, choose a sufficiently large upper limit (e.g. $b = 50$ or $b = 100$) on the GDC.",
+              "math": "A_4 = \\int_0^{\\infty} x^4\\mathrm{e}^{-x}\\,\\mathrm{d}x \\approx \\int_0^{100} x^4\\mathrm{e}^{-x}\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate numerically on the GDC",
+              "explanation": "Evaluating $\\int_0^{100} x^4\\mathrm{e}^{-x}\\,\\mathrm{d}x$ on the GDC gives $24$ (to full calculator precision).",
+              "math": "A_4 = 24",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Correct integral $\\int_0^{b} x^4\\mathrm{e}^{-x}\\,\\mathrm{d}x$ with $0$ as lower limit and a sufficiently large upper limit.",
+            "A1 $A_4 = 24$."
+          ],
+          "examinerNotes": "Choosing too small an upper limit (such as $b = 10$) will underestimate $A_4$ because $x^4\\mathrm{e}^{-x}$ peaks at $x = 4$. Use $b = 50$ or $b = 100$ and check that increasing $b$ no longer changes the value."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Use your graphic display calculator, and an appropriate value for the upper limit, to determine the value of $A_5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $\\int_0^{100} x^5\\mathrm{e}^{-x}\\,\\mathrm{d}x$ on the GDC",
+              "explanation": "Use the GDC with $f_5(x) = x^5\\mathrm{e}^{-x}$ and a large upper limit such as $b = 100$.",
+              "math": "A_5 = \\int_0^{\\infty} x^5\\mathrm{e}^{-x}\\,\\mathrm{d}x \\approx \\int_0^{100} x^5\\mathrm{e}^{-x}\\,\\mathrm{d}x = 120",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $A_5 = 120$."
+          ],
+          "examinerNotes": "Verify on your GDC that $b = 50$ and $b = 100$ both give $120.0000\\dots$, confirming convergence."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Suggest",
+          "prompt": "Suggest an expression for $A_n$ in terms of $n$, where $n \\in \\mathbb{Z}^+$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify the pattern in $A_1, A_2, A_3, A_4, A_5$",
+              "explanation": "Comparing the values $A_1 = 1$, $A_2 = 2$, $A_3 = 6$, $A_4 = 24$, and $A_5 = 120$, each term is the factorial of $n$.",
+              "math": "A_n = n!",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $A_n = n!$."
+          ],
+          "examinerNotes": "Recognising the sequence $1, 2, 6, 24, 120$ as $1!, 2!, 3!, 4!, 5!$ immediately yields the Gamma-function identity $\\int_0^{\\infty} x^n\\mathrm{e}^{-x}\\,\\mathrm{d}x = n!$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Prove",
+          "context": "You may assume that, for any value of $m$, $\\displaystyle\\lim_{x \\to \\infty} x^m\\mathrm{e}^{-x} = 0$.",
+          "prompt": "Use mathematical induction to prove your conjecture from part (e).",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Check that the statement $P(n): A_n = \\int_0^{\\infty} x^n\\mathrm{e}^{-x}\\,\\mathrm{d}x = n!$ holds for $n = 1$. From part (c)(ii), $A_1 = 1$, and $1! = 1$.",
+              "math": "\\text{For } n = 1:\\quad A_1 = 1 \\text{ and } 1! = 1 \\implies P(1) \\text{ is true.}",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Assume that the statement is true for some positive integer $n = k$ ($k \\in \\mathbb{Z}^+$).",
+              "math": "\\text{Assume } A_k = \\int_0^{\\infty} x^k\\mathrm{e}^{-x}\\,\\mathrm{d}x = k!",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step ($n = k + 1$) using integration by parts",
+              "explanation": "Consider $A_{k+1} = \\int_0^{\\infty} x^{k+1}\\mathrm{e}^{-x}\\,\\mathrm{d}x$. Apply integration by parts (Data Booklet) with $u = x^{k+1}$ ($\\frac{\\mathrm{d}u}{\\mathrm{d}x} = (k+1)x^k$) and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^{-x}$ ($v = -\\mathrm{e}^{-x}$).",
+              "math": "A_{k+1} = \\int_0^{\\infty} x^{k+1}\\mathrm{e}^{-x}\\,\\mathrm{d}x = \\Big[-x^{k+1}\\mathrm{e}^{-x}\\Big]_0^{\\infty} + (k+1)\\int_0^{\\infty} x^k\\mathrm{e}^{-x}\\,\\mathrm{d}x",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Evaluate the boundary term and substitute the inductive hypothesis",
+              "explanation": "Using the given limit $\\lim_{x \\to \\infty} x^{k+1}\\mathrm{e}^{-x} = 0$ and $0^{k+1}\\mathrm{e}^0 = 0$, the boundary term vanishes. Substitute the inductive hypothesis $\\int_0^{\\infty} x^k\\mathrm{e}^{-x}\\,\\mathrm{d}x = k!$.",
+              "math": "A_{k+1} = (0 - 0) + (k+1)\\cdot k! = (k+1)!",
+              "markTag": "A1 A1"
+            },
+            {
+              "label": "Conclusion by mathematical induction",
+              "explanation": "State the formal induction conclusion linking the base case and inductive step.",
+              "math": "\\text{Since } P(1) \\text{ is true, and } P(k) \\text{ true} \\implies P(k+1) \\text{ true, by mathematical induction } A_n = n! \\text{ for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "M1 A1 Base case $n = 1$: clearly shows both $A_1 = 1$ and $1! = 1$, so true for $n = 1$ (also accept starting at $n = 0$).",
+            "M1 Inductive hypothesis: assume true for $n = k$, i.e. $A_k = \\int_0^{\\infty} x^k\\mathrm{e}^{-x}\\,\\mathrm{d}x = k!$ (do not award for 'let $n = k$').",
+            "M1 Attempts integration by parts on $A_{k+1} = \\int_0^{\\infty} x^{k+1}\\mathrm{e}^{-x}\\,\\mathrm{d}x$.",
+            "A1 Correct integration by parts: $[-x^{k+1}\\mathrm{e}^{-x}]_0^{\\infty} + (k+1)\\int_0^{\\infty} x^k\\mathrm{e}^{-x}\\,\\mathrm{d}x$.",
+            "A1 Simplifies $(k+1)\\int_0^{\\infty} x^k\\mathrm{e}^{-x}\\,\\mathrm{d}x$ to $(k+1)k!$.",
+            "A1 Obtains $(k+1)!$ (condone omission of the $0$ boundary term).",
+            "R1 Clear induction conclusion: if true for $n = k$, then true for $n = k + 1$; since true for $n = 1$, true for all $n \\in \\mathbb{Z}^+$ (awarded provided at least 4 of the previous marks are gained)."
+          ],
+          "examinerNotes": "Always phrase the inductive hypothesis as 'Assume true for $n = k$'—writing 'Let $n = k$' loses the M1 mark in IB marking. Explicitly show $(k+1)k! = (k+1)!$."
+        }
+      ]
+    },
+    {
+      "id": "math-may23-p3-tz1-q2",
+      "label": "Maximum Product of Positive Real Numbers with Given Sum",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 30,
+      "source": "IB Math AA HL Paper 3 — May 2023 TZ1 (Q2)",
+      "subtopics": [
+        "Optimization",
+        "Quadratic functions",
+        "AM-GM inequality",
+        "Mathematical proof",
+        "Implicit differentiation",
+        "Logarithmic differentiation",
+        "Product rule",
+        "Standard form"
+      ],
+      "context": "In this question, you will investigate the maximum product of positive real numbers with a given sum.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "Consider the two numbers $x_1, x_2 \\in \\mathbb{R}^+$, such that $x_1 + x_2 = 12$.",
+          "prompt": "Find the product of $x_1$ and $x_2$ as a function, $f$, of $x_1$ only.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Express $x_2$ in terms of $x_1$",
+              "explanation": "Rearrange the sum constraint $x_1 + x_2 = 12$ to isolate $x_2$.",
+              "math": "x_2 = 12 - x_1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the product as a function of $x_1$",
+              "explanation": "Substitute $x_2 = 12 - x_1$ into the product $x_1 x_2$.",
+              "math": "f(x_1) = x_1(12 - x_1) = 12x_1 - x_1^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) $x_2 = 12 - x_1$.",
+            "A1 $f(x_1) = x_1(12 - x_1)$ (or $12x_1 - x_1^2$)."
+          ],
+          "examinerNotes": "Use the exact variable name $x_1$ requested in the prompt rather than switching to $x$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $x_1$ for which the function $f(x_1)$ is maximum.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Locate the vertex of the downward-opening parabola",
+              "explanation": "Using the axis of symmetry formula $x = -\\frac{b}{2a}$ from the IB Data Booklet (or setting $f'(x_1) = 12 - 2x_1 = 0$), find the maximum point.",
+              "math": "f'(x_1) = 12 - 2x_1 = 0 \\implies x_1 = 6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $x_1 = 6$."
+          ],
+          "examinerNotes": "Because $f(x_1) = 12x_1 - x_1^2$ is a concave-down quadratic with roots $0$ and $12$, the maximum occurs halfway between the roots at $x_1 = 6$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence show that the maximum product of $x_1$ and $x_2$ is $36$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x_1 = 6$ into $f(x_1)$",
+              "explanation": "Evaluate $f(6)$ (or note that $x_2 = 12 - 6 = 6$ and compute $6 \\times 6$).",
+              "math": "f(6) = 6(12 - 6) = 6 \\times 6 = 36",
+              "markTag": "M1 AG"
+            }
+          ],
+          "markscheme": [
+            "M1 Evaluates $f(6) = 6(12 - 6)$ (or $x_2 = 6$, or graph with maximum at $(6, 36)$).",
+            "AG $= 36$."
+          ],
+          "examinerNotes": "Even for a 1-mark 'Show that', show the explicit substitution $6(12 - 6)$ or $6 \\times 6$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Verify",
+          "context": "Consider $M_n(S)$ to be the maximum product of $n$ positive real numbers with a sum of $S$, where $n \\in \\mathbb{Z}^+$ and $S \\in \\mathbb{R}^+$.\n\nFor $n = 2$, the maximum product can be expressed as $M_2(S) = \\left(\\dfrac{S}{2}\\right)^2$.",
+          "prompt": "Verify that $M_2(S) = \\left(\\dfrac{S}{2}\\right)^2$ is true for $S = 12$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $S = 12$ and compare with part (b)(ii)",
+              "explanation": "Evaluate $M_2(12)$ using the formula and explicitly link it to the maximum product found in part (b)(ii).",
+              "math": "M_2(12) = \\left(\\frac{12}{2}\\right)^2 = 6^2 = 36",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $M_2(12) = \\left(\\frac{12}{2}\\right)^2 = 36$, which equals the maximum product found in part (b)(ii)."
+          ],
+          "examinerNotes": "To earn the verification mark, you must show BOTH the calculation giving $36$ AND an explicit statement linking it to the maximum product from part (b)(ii)."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider $n$ positive real numbers, $x_1, x_2, \\dots, x_n$.\n\nThe geometric mean is defined as $(x_1 \\times x_2 \\times \\dots \\times x_n)^{\\frac{1}{n}}$. It is given that the geometric mean is always less than or equal to the arithmetic mean, so\n\n$$(x_1 \\times x_2 \\times \\dots \\times x_n)^{\\frac{1}{n}} \\le \\frac{x_1 + x_2 + \\dots + x_n}{n}.$$",
+          "prompt": "Show that the geometric mean and arithmetic mean are equal when $x_1 = x_2 = \\dots = x_n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Represent the common value by a general symbol",
+              "explanation": "Let $x_1 = x_2 = \\dots = x_n = x$ (where $x > 0$). Do not substitute a specific number for $x$ or $n$.",
+              "math": "x_1 = x_2 = \\dots = x_n = x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate both means and compare",
+              "explanation": "Substitute $x$ into both the geometric mean and the arithmetic mean expressions.",
+              "math": "\\text{Geometric mean} = (x \\times x \\times \\dots \\times x)^{\\frac{1}{n}} = (x^n)^{\\frac{1}{n}} = x, \\qquad \\text{Arithmetic mean} = \\frac{nx}{n} = x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Lets all $x_i$ be represented by a single general symbol (e.g. $x$, $x_1$, or $x_n$). Do not accept numerical examples.",
+            "A1 Shows $(x^n)^{\\frac{1}{n}} = x$ AND $\\frac{nx}{n} = x$, hence both means are equal."
+          ],
+          "examinerNotes": "Never verify a general algebraic 'Show that' by plugging in specific numbers like $x = 2$ or $n = 3$—keep both $x$ and $n$ general."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Prove",
+          "prompt": "Use this result to prove that $M_n(S) = \\left(\\dfrac{S}{n}\\right)^n$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute the sum $S$ into the AM-GM inequality",
+              "explanation": "Since the $n$ positive real numbers sum to $S$, we have $x_1 + x_2 + \\dots + x_n = S$. Substitute this into the given inequality.",
+              "math": "(x_1 \\times x_2 \\times \\dots \\times x_n)^{\\frac{1}{n}} \\le \\frac{S}{n}",
+              "markTag": "(A1) M1"
+            },
+            {
+              "label": "Raise both sides to the $n$th power",
+              "explanation": "Because both sides are strictly positive and $n \\in \\mathbb{Z}^+$, raising both sides to the power $n$ preserves the inequality.",
+              "math": "x_1 \\times x_2 \\times \\dots \\times x_n \\le \\left(\\frac{S}{n}\\right)^n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Establish attainability of the upper bound",
+              "explanation": "From part (d)(i), equality holds when all $n$ numbers are equal, i.e. $x_1 = x_2 = \\dots = x_n = \\frac{S}{n}$. Therefore the upper bound $\\left(\\frac{S}{n}\\right)^n$ is actually attained and is the maximum product.",
+              "math": "M_n(S) = \\left(\\frac{S}{n}\\right)^n",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Uses $x_1 + x_2 + \\dots + x_n = S$.",
+            "M1 Applies the AM-GM inequality: $(x_1 x_2 \\cdots x_n)^{\\frac{1}{n}} \\le \\frac{S}{n}$.",
+            "M1 Raises both sides to the power $n$: $x_1 x_2 \\cdots x_n \\le \\left(\\frac{S}{n}\\right)^n$ (valid as both sides are positive).",
+            "R1 States that equality is achieved when all $x_i$ are equal (to $\\frac{S}{n}$).",
+            "AG $M_n(S) = \\left(\\frac{S}{n}\\right)^n$."
+          ],
+          "examinerNotes": "Showing that a quantity is $\\le U$ only proves $U$ is an upper bound; the R1 mark requires explicitly stating that equality is attained when $x_1 = x_2 = \\dots = x_n = \\frac{S}{n}$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Hence determine the value of $M_3(12)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 3$ and $S = 12$",
+              "explanation": "Use $M_n(S) = \\left(\\frac{S}{n}\\right)^n$ with $n = 3$ and $S = 12$.",
+              "math": "M_3(12) = \\left(\\frac{12}{3}\\right)^3 = 4^3 = 64",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $M_3(12) = 4^3 = 64$."
+          ],
+          "examinerNotes": "Simple direct substitution into the proved formula."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence determine the value of $M_4(12)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 4$ and $S = 12$",
+              "explanation": "Use $M_n(S) = \\left(\\frac{S}{n}\\right)^n$ with $n = 4$ and $S = 12$.",
+              "math": "M_4(12) = \\left(\\frac{12}{4}\\right)^4 = 3^4 = 81",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $M_4(12) = 3^4 = 81$."
+          ],
+          "examinerNotes": "Notice that $M_4(12) = 81 > M_3(12) = 64$."
+        },
+        {
+          "part": "(e)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence determine the value of $M_5(12)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 5$ and $S = 12$",
+              "explanation": "Use $M_n(S) = \\left(\\frac{S}{n}\\right)^n$ with $n = 5$ and $S = 12$ and give the exact value or round to 3 significant figures.",
+              "math": "M_5(12) = \\left(\\frac{12}{5}\\right)^5 = 2.4^5 = 79.62624 \\approx 79.6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $M_5(12) = 2.4^5 = 79.6$ ($79.6262\\dots$)."
+          ],
+          "examinerNotes": "Notice that $M_5(12) < M_4(12)$—the maximum product has started to decrease after $n = 4$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Write down",
+          "context": "For $n \\in \\mathbb{Z}^+$, let $P(S)$ denote the maximum value of $M_n(S)$ across all possible values of $n$.",
+          "prompt": "Write down the value of $P(12)$ and the value of $n$ at which it occurs.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare $M_n(12)$ across positive integers $n$",
+              "explanation": "We have $M_1(12) = 12$, $M_2(12) = 36$, $M_3(12) = 64$, $M_4(12) = 81$, $M_5(12) \\approx 79.6$, and $M_n(12)$ continues to decrease for $n \\ge 5$.",
+              "math": "P(12) = 81 \\quad \\text{at } n = 4",
+              "markTag": "A1 A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $P(12) = 81$.",
+            "A1 $n = 4$. (Award A0A0 for continuous maximum $82.6$ at $n = 4.41$.)"
+          ],
+          "examinerNotes": "Remember that $n \\in \\mathbb{Z}^+$ must be a positive integer! Do not report the continuous maximum $n \\approx 4.41$."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $P(20)$ and the value of $n$ at which it occurs.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Tabulate $M_n(20) = \\left(\\frac{20}{n}\\right)^n$ near its peak on the GDC",
+              "explanation": "Use a GDC table or graph of $y = \\left(\\frac{20}{x}\\right)^x$ for integer values of $n$ around the peak.",
+              "math": "M_6(20) = \\left(\\frac{20}{6}\\right)^6 \\approx 1371.74, \\quad M_7(20) = \\left(\\frac{20}{7}\\right)^7 \\approx 1554.26, \\quad M_8(20) = \\left(\\frac{20}{8}\\right)^8 \\approx 1525.88",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "State the integer $n$ and the maximum value $P(20)$",
+              "explanation": "The largest value among positive integers occurs at $n = 7$, giving $P(20) = \\left(\\frac{20}{7}\\right)^7 \\approx 1550$ (to 3 s.f.).",
+              "math": "n = 7, \\qquad P(20) = \\left(\\frac{20}{7}\\right)^7 \\approx 1550 \\; (1554.26\\dots)",
+              "markTag": "A1 A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Considers a graph or table of $\\left(\\frac{20}{n}\\right)^n$ including integer values on either side of $7$.",
+            "A1 Maximum occurs when $n = 7$.",
+            "A1 $P(20) = \\left(\\frac{20}{7}\\right)^7 = 1550$ ($1554.260\\dots$)."
+          ],
+          "examinerNotes": "Always check the two integers straddling the continuous peak ($n = 7$ and $n = 8$, since $20/\\mathrm{e} \\approx 7.36$) to justify which integer produces the larger product."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "context": "Consider the function $g$, defined by $\\ln(g(x)) = x\\ln\\left(\\dfrac{S}{x}\\right)$, where $x \\in \\mathbb{R}^+$.\n\nA sketch of the graph of $y = g(x)$ is shown in the following diagram. Point $\\text{A}$ is the maximum point on this graph.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2023-paper-3/tz1-q2h-graph.svg",
+              "alt": "Sketch of y = g(x) for x > 0 with maximum point A",
+              "caption": "Graph of $y = g(x)$ showing maximum point $\\text{A}$."
+            }
+          ],
+          "prompt": "Find, in terms of $S$, the $x$-coordinate of point $\\text{A}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Rewrite the right-hand side using log laws (Data Booklet)",
+              "explanation": "From the IB Data Booklet, $\\ln\\left(\\frac{a}{b}\\right) = \\ln a - \\ln b$. Expanding makes differentiation simpler.",
+              "math": "\\ln(g(x)) = x(\\ln S - \\ln x)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate implicitly with respect to $x$ (Data Booklet)",
+              "explanation": "Use the chain rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}[\\ln(g(x))] = \\frac{g'(x)}{g(x)}$ on the left-hand side and the product rule on the right-hand side (treating $S$ as a constant).",
+              "math": "\\frac{g'(x)}{g(x)} = (1)(\\ln S - \\ln x) + x\\left(-\\frac{1}{x}\\right) = \\ln S - \\ln x - 1 = \\ln\\left(\\frac{S}{x}\\right) - 1",
+              "markTag": "M1 M1 A1"
+            },
+            {
+              "label": "Set $g'(x) = 0$ to locate maximum point $\\text{A}$",
+              "explanation": "Multiply both sides by $g(x)$. Since $g(x) = \\mathrm{e}^{x\\ln(S/x)} > 0$ for all $x > 0$, $g'(x) = 0$ if and only if $\\ln\\left(\\frac{S}{x}\\right) - 1 = 0$.",
+              "math": "g'(x) = g(x)\\left[\\ln\\left(\\frac{S}{x}\\right) - 1\\right] = 0 \\implies \\ln\\left(\\frac{S}{x}\\right) = 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $x$ in terms of $S$",
+              "explanation": "Exponentiate both sides to isolate $x$.",
+              "math": "\\frac{S}{x} = \\mathrm{e}^1 = \\mathrm{e} \\implies x = \\frac{S}{\\mathrm{e}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Rewrites $\\ln(g(x)) = x(\\ln S - \\ln x)$ (or applies chain rule directly to $\\ln(S/x)$, or writes $g(x) = \\mathrm{e}^{x\\ln(S/x)}$).",
+            "M1 M1 Attempts implicit differentiation (or chain rule) and product rule.",
+            "A1 Correct derivative: $\\frac{g'(x)}{g(x)} = \\ln S - \\ln x - 1$ (or equivalent).",
+            "M1 Sets $g'(x) = 0 \\implies \\ln\\left(\\frac{S}{x}\\right) - 1 = 0$ (noting $g(x) \\ne 0$).",
+            "A1 $x = \\frac{S}{\\mathrm{e}}$ (also accept $0.368S$)."
+          ],
+          "examinerNotes": "Splitting $\\ln(S/x) = \\ln S - \\ln x$ before differentiating avoids quotient/chain-rule sign errors. Remember $S$ is a constant, so $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln S) = 0$."
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Verify",
+          "context": "Recall that $\\ln(g(x)) = x\\ln\\left(\\dfrac{S}{x}\\right)$ for $x \\in \\mathbb{R}^+$, and $M_n(S) = \\left(\\dfrac{S}{n}\\right)^n$ for $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Verify that $g(x) = M_x(S)$, when $x \\in \\mathbb{Z}^+$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the power law of logarithms (Data Booklet)",
+              "explanation": "From the IB Data Booklet, $k\\ln a = \\ln(a^k)$. Bring the factor $x$ inside the logarithm as an exponent.",
+              "math": "\\ln(g(x)) = x\\ln\\left(\\frac{S}{x}\\right) = \\ln\\left(\\left(\\frac{S}{x}\\right)^x\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Exponentiate both sides and match to $M_x(S)$",
+              "explanation": "Since $\\ln$ is one-to-one, equating the arguments gives $g(x) = \\left(\\frac{S}{x}\\right)^x$, which equals $M_x(S)$ when $x \\in \\mathbb{Z}^+$.",
+              "math": "g(x) = \\left(\\frac{S}{x}\\right)^x = M_x(S) \\quad \\text{for } x \\in \\mathbb{Z}^+",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "M1 Uses power rule of logarithms: $\\ln(g(x)) = \\ln\\left(\\left(\\frac{S}{x}\\right)^x\\right)$.",
+            "A1 $g(x) = \\left(\\frac{S}{x}\\right)^x$.",
+            "AG $= M_x(S)$ for $x \\in \\mathbb{Z}^+$."
+          ],
+          "examinerNotes": "Show the intermediate step $\\ln(g(x)) = \\ln\\left(\\left(\\frac{S}{x}\\right)^x\\right)$ clearly before dropping the logarithms."
+        },
+        {
+          "part": "(j)",
+          "commandTerm": "Find",
+          "prompt": "Use your answer to part (h) to find the largest possible product of positive numbers whose sum is $100$. Give your answer in the form $a \\times 10^k$, where $1 \\le a < 10$ and $k \\in \\mathbb{Z}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Locate the continuous maximum for $S = 100$",
+              "explanation": "From part (h), the continuous maximum of $g(x)$ occurs at $x = \\frac{S}{\\mathrm{e}}$. Substitute $S = 100$.",
+              "math": "x = \\frac{100}{\\mathrm{e}} \\approx 36.7879",
+              "markTag": "M1"
+            },
+            {
+              "label": "Compare the two adjacent integers $n = 36$ and $n = 37$",
+              "explanation": "Because the number of positive numbers $n$ must be a positive integer and $g(x)$ is unimodal (single peak), the integer maximum must occur at either $n = 36$ or $n = 37$.",
+              "math": "M_{36}(100) = \\left(\\frac{100}{36}\\right)^{36} \\approx 9.3996 \\times 10^{15}, \\qquad M_{37}(100) = \\left(\\frac{100}{37}\\right)^{37} \\approx 9.4741 \\times 10^{15}",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the largest possible product in standard form",
+              "explanation": "Since $M_{37}(100) > M_{36}(100)$, the maximum product occurs at $n = 37$. Round to 3 significant figures in standard form.",
+              "math": "P(100) = 9.47 \\times 10^{15}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 Evaluates $x = \\frac{100}{\\mathrm{e}} \\approx 36.8$.",
+            "R1 Evaluates and compares BOTH $\\left(\\frac{100}{36}\\right)^{36} = 9.3996\\dots \\times 10^{15}$ AND $\\left(\\frac{100}{37}\\right)^{37} = 9.47406\\dots \\times 10^{15}$.",
+            "A1 Largest possible product is $9.47 \\times 10^{15}$ (accept $9.47406\\dots \\times 10^{15}$)."
+          ],
+          "examinerNotes": "Always show BOTH $n = 36$ and $n = 37$ explicitly to earn the R1 reasoning mark, and do not forget to express the final answer in scientific notation $a \\times 10^k$."
+        }
+      ]
+    },
+    {
+      "id": "math-may23-p3-tz2-q1",
+      "label": "Intersections of y = log_a x and y = x",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 24,
+      "source": "IB Math AA HL Paper 3 — May 2023 TZ2 (Q1)",
+      "subtopics": [
+        "Logarithmic functions",
+        "Curve sketching",
+        "Optimization",
+        "Second derivative test",
+        "Inequalities",
+        "Tangent lines",
+        "Change of base formula"
+      ],
+      "context": "This question asks you to examine the number and nature of intersection points of the graph of $y = \\log_a x$ where $a \\in \\mathbb{R}^+,\\ a \\ne 1$ and the line $y = x$ for particular sets of values of $a$.\n\nIn this question you may either use the change of logarithm base formula $\\log_a x = \\dfrac{\\ln x}{\\ln a}$ or a graphic display calculator \"logarithm to any base feature\".\n\nThe function $f$ is defined by $f(x) = \\log_a x$, where $x \\in \\mathbb{R}^+$ and $a \\in \\mathbb{R}^+,\\ a \\ne 1$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "context": "Consider the cases $a = 2$ and $a = 10$.",
+          "prompt": "On the same set of axes, sketch the following three graphs:\n\n$$y = \\log_2 x, \\qquad y = \\log_{10} x, \\qquad y = x.$$\n\nClearly label each graph with its equation and state the value of any non-zero $x$-axis intercepts.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -3,
+            "yMax": 3,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Identify domain, asymptote, and $x$-intercept of the logarithm curves",
+              "explanation": "Both $y = \\log_2 x$ and $y = \\log_{10} x$ have domain $x > 0$, a vertical asymptote along the negative $y$-axis ($x = 0$), concave-down shape, and pass through the common $x$-intercept $(1, 0)$ since $\\log_a 1 = 0$.",
+              "math": "\\log_2(1) = \\log_{10}(1) = 0 \\implies \\text{non-zero } x\\text{-intercept is } (1, 0)",
+              "markTag": "A1 A1"
+            },
+            {
+              "label": "Compare the relative positions of $y = \\log_2 x$ and $y = \\log_{10} x$",
+              "explanation": "Since $\\ln 2 < \\ln 10$, we have $\\frac{1}{\\ln 2} > \\frac{1}{\\ln 10}$. For $x > 1$ (where $\\ln x > 0$), $\\log_2 x > \\log_{10} x$ (so $y = \\log_2 x$ lies above $y = \\log_{10} x$). For $0 < x < 1$ (where $\\ln x < 0$), $\\log_2 x < \\log_{10} x$ (so $y = \\log_2 x$ lies below $y = \\log_{10} x$).",
+              "math": "x > 1: \\log_2 x > \\log_{10} x; \\qquad 0 < x < 1: \\log_2 x < \\log_{10} x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Include the line $y = x$ and verify no intersections",
+              "explanation": "Draw $y = x$ through the origin with gradient $1$. Notice that both logarithm graphs stay strictly below $y = x$ everywhere on $x > 0$.",
+              "math": "\\text{All three graphs clearly labelled, with } (1, 0) \\text{ indicated.}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2023-paper-3/tz2-q1a-sketch-sol.svg",
+                  "alt": "Sketches of y = log_2(x), y = log_10(x), and y = x on the same set of axes showing x-intercept (1, 0)",
+                  "caption": "Completed sketch of $y = \\log_2 x$, $y = \\log_{10} x$, and $y = x$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 Clearly labelled graphs of $y = \\log_2 x$ and $y = \\log_{10} x$ with correct domain ($x > 0$), vertical asymptotic behaviour, and concave-down shape.",
+            "A1 Correct relative positions of the two logarithm graphs both above ($x > 1$) and below ($0 < x < 1$) the $x$-axis.",
+            "A1 $(1, 0)$ indicated (coordinates not required if $1$ is clearly marked on the $x$-axis).",
+            "A1 Correct graph of $y = x$ passing through $(0, 0)$ with gradient $1$ and not intersecting either log curve."
+          ],
+          "examinerNotes": "A very common mistake is failing to show the two log curves crossing at $(1, 0)$—make sure $y = \\log_2 x$ is ABOVE $y = \\log_{10} x$ for $x > 1$ and BELOW $y = \\log_{10} x$ for $0 < x < 1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "In parts (b) and (c), consider the case where $a = \\mathrm{e}$. Note that $\\ln x \\equiv \\log_{\\mathrm{e}} x$.",
+          "prompt": "Use calculus to find the minimum value of the expression $x - \\ln x$, justifying that this value is a minimum.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate $h(x) = x - \\ln x$ (Data Booklet)",
+              "explanation": "From the IB Data Booklet, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x}$. Differentiate $h(x) = x - \\ln x$ with respect to $x$.",
+              "math": "h'(x) = 1 - \\frac{1}{x}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the stationary point and evaluate the minimum value",
+              "explanation": "Set $h'(x) = 0$ to find the stationary point $x = 1$, then substitute $x = 1$ back into $x - \\ln x$.",
+              "math": "1 - \\frac{1}{x} = 0 \\implies x = 1 \\implies h(1) = 1 - \\ln 1 = 1",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Justify that this value is a minimum using the second derivative",
+              "explanation": "Differentiate $h'(x) = 1 - x^{-1}$ again to find $h''(x)$. Since $h''(x) = \\frac{1}{x^2} > 0$ for all $x > 0$ (and specifically $h''(1) = 1 > 0$), the curve is concave up and $h(1) = 1$ is a minimum.",
+              "math": "h''(x) = \\frac{1}{x^2} > 0 \\text{ at } x = 1 \\implies \\text{minimum value is } 1",
+              "markTag": "A1 R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x - \\ln x) = 1 - \\frac{1}{x}$.",
+            "(M1) Attempts to solve $1 - \\frac{1}{x} = 0$ for $x$, giving $x = 1$.",
+            "A1 Minimum value $1 - \\ln 1 = 1$.",
+            "A1 $h''(x) = \\frac{1}{x^2}$ (or sign-change table for $h'(x)$: $h'(x) < 0$ for $0 < x < 1$ and $h'(x) > 0$ for $x > 1$).",
+            "R1 $\\frac{1}{x^2} > 0$ (when $x = 1$), hence $x - \\ln x$ has a minimum value of $1$."
+          ],
+          "examinerNotes": "The question asks for the minimum VALUE of the expression (which is $1$), not just the $x$-coordinate where it occurs. Symbolic derivatives must be shown to earn full marks."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Deduce",
+          "prompt": "Hence deduce that $x > \\ln x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the minimum value from part (b)",
+              "explanation": "Since the minimum value of $x - \\ln x$ for all $x \\in \\mathbb{R}^+$ is $1$, we have $x - \\ln x \\ge 1 > 0$ for all $x > 0$.",
+              "math": "x - \\ln x \\ge 1 > 0 \\implies x > \\ln x \\quad (\\text{for all } x \\in \\mathbb{R}^+)",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "R1 States $x - \\ln x \\ge 1$ (or $x - \\ln x > 0$) for $x \\in \\mathbb{R}^+$.",
+            "AG Hence $x > \\ln x$."
+          ],
+          "examinerNotes": "Writing $x - \\ln x \\ge 1$ directly connects to part (b) and immediately proves $x > \\ln x$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Write down",
+          "context": "There exist values of $a$ for which the graph of $y = \\log_a x$ and the line $y = x$ do have intersection points. The following table gives three intervals for the value of $a$.",
+          "table": {
+            "headers": [
+              "Interval",
+              "Number of intersection points"
+            ],
+            "rows": [
+              [
+                "$0 < a < 1$",
+                "$p$"
+              ],
+              [
+                "$1 < a < 1.4$",
+                "$q$"
+              ],
+              [
+                "$1.5 < a < 2$",
+                "$r$"
+              ]
+            ]
+          },
+          "prompt": "By investigating the graph of $y = \\log_a x$ for different values of $a$, write down the values of $p$, $q$ and $r$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Investigate $0 < a < 1$ (e.g. $a = 0.5$)",
+              "explanation": "When $0 < a < 1$, $\\ln a < 0$, so $y = \\log_a x = \\frac{\\ln x}{\\ln a}$ is strictly decreasing from $+\\infty$ to $-\\infty$ on $x > 0$. A strictly decreasing continuous curve intersects the strictly increasing line $y = x$ at exactly $1$ point.",
+              "math": "p = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Investigate $1 < a < 1.4$ (e.g. $a = 1.2$)",
+              "explanation": "Plot $y = \\frac{\\ln x}{\\ln(1.2)}$ and $y = x$ on the GDC (zooming out to $x \\approx 20$). Because $\\ln(1.2)$ is small, the log curve rises above $y = x$ near $x \\approx 1.25$ and then falls back below $y = x$ near $x \\approx 14.8$, giving $2$ intersection points.",
+              "math": "q = 2",
+              "markTag": "A2"
+            },
+            {
+              "label": "Investigate $1.5 < a < 2$ (e.g. $a = 1.6$)",
+              "explanation": "Plot $y = \\frac{\\ln x}{\\ln(1.6)}$ and $y = x$ on the GDC. The logarithm curve remains strictly below $y = x$ for all $x > 0$, so there are $0$ intersection points.",
+              "math": "r = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $p = 1$.",
+            "A2 $q = 2$.",
+            "A1 $r = 0$."
+          ],
+          "examinerNotes": "When testing $a = 1.2$ or $a = 1.3$ on your GDC, zoom out on the $x$-axis! The second intersection can occur well beyond $x = 10$, which is why $q = 2$ carries 2 marks."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "In parts (e) and (f), consider $a \\in \\mathbb{R}^+,\\ a \\ne 1$.\n\nFor $1.4 \\le a \\le 1.5$, a value of $a$ exists such that the line $y = x$ is a tangent to the graph of $y = \\log_a x$ at a point $\\text{P}$.",
+          "prompt": "Find the exact coordinates of $\\text{P}$ and the exact value of $a$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Differentiate $y = \\log_a x$ (Data Booklet)",
+              "explanation": "From the IB Data Booklet, $\\log_a x = \\frac{\\ln x}{\\ln a}$, so $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\log_a x) = \\frac{1}{x\\ln a}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{x\\ln a}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Equate the gradient of the curve to the gradient of $y = x$",
+              "explanation": "At the point of tangency $\\text{P}$, the gradient of $y = \\log_a x$ must equal the gradient of the tangent line $y = x$, which is $1$.",
+              "math": "\\frac{1}{x\\ln a} = 1 \\implies x = \\frac{1}{\\ln a}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Use the intersection condition $\\log_a x = x$ to find the coordinates of $\\text{P}$",
+              "explanation": "At $\\text{P}$, the curve and line meet, so $\\frac{\\ln x}{\\ln a} = x$. Substituting $\\frac{1}{\\ln a} = x$ (from the gradient condition) immediately isolates $\\ln x$.",
+              "math": "\\frac{\\ln x}{\\ln a} = x \\implies x\\ln x = x \\implies \\ln x = 1 \\implies x = \\mathrm{e}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "State the exact coordinates of $\\text{P}$ and solve for $a$",
+              "explanation": "Since $\\text{P}$ lies on $y = x$, its coordinates are $(\\mathrm{e}, \\mathrm{e})$. Substitute $x = \\mathrm{e}$ into $x = \\frac{1}{\\ln a}$ (or $\\log_a \\mathrm{e} = \\mathrm{e}$) to find the exact value of $a$.",
+              "math": "\\text{P} = (\\mathrm{e},\\, \\mathrm{e}); \\qquad \\ln a = \\frac{1}{\\mathrm{e}} \\implies a = \\mathrm{e}^{\\frac{1}{\\mathrm{e}}}",
+              "markTag": "A1 (M1) A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{x\\ln a}$.",
+            "(M1) Attempts to solve $\\frac{1}{x\\ln a} = 1$ for $x$.",
+            "A1 $x = \\frac{1}{\\ln a}$ (or $x\\ln a = 1$).",
+            "(M1) Substitutes into $\\log_a x = x$ and attempts to solve $\\ln x = 1$ (or equivalent) for $x$.",
+            "A1 A1 Exact coordinates of $\\text{P}$ are $(\\mathrm{e}, \\mathrm{e})$ (accept $x = \\mathrm{e}, y = \\mathrm{e}$).",
+            "(M1) Attempts to solve $\\ln a = \\frac{1}{\\mathrm{e}}$ (or $\\log_a \\mathrm{e} = \\mathrm{e}$) analytically for $a$.",
+            "A1 $a = \\mathrm{e}^{\\frac{1}{\\mathrm{e}}}$ (exact value required; note $\\mathrm{e}^{1/\\mathrm{e}} \\approx 1.445$)."
+          ],
+          "examinerNotes": "Both conditions for tangency are essential: (1) equal $y$-values ($\\log_a x = x$) and (2) equal gradients ($\\frac{1}{x\\ln a} = 1$). Note how substituting $\\frac{1}{\\ln a} = x$ into $\\frac{\\ln x}{\\ln a} = x$ gives $\\ln x = 1$ cleanly in one line."
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the exact set of values for $a$ such that the graphs of $y = \\log_a x$ and $y = x$ have two intersection points.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Combine parts (d) and (e)",
+              "explanation": "From part (d), there is $1$ intersection for $0 < a < 1$, $2$ intersections for $1 < a < \\mathrm{e}^{1/\\mathrm{e}}$, $1$ tangent intersection at $a = \\mathrm{e}^{1/\\mathrm{e}}$, and $0$ intersections for $a > \\mathrm{e}^{1/\\mathrm{e}}$.",
+              "math": "1 < a < \\mathrm{e}^{\\frac{1}{\\mathrm{e}}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $1 < a < \\mathrm{e}^{\\frac{1}{\\mathrm{e}}}$ (do not award for $a < \\mathrm{e}^{\\frac{1}{\\mathrm{e}}}$)."
+          ],
+          "examinerNotes": "Do not forget the lower bound $a > 1$! For $0 < a < 1$ there is only ONE intersection, not two."
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the exact set of values for $a$ such that the graphs of $y = \\log_a x$ and $y = x$ have no intersection points.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State the interval above the tangency threshold",
+              "explanation": "For any base $a$ strictly greater than the critical tangency value $\\mathrm{e}^{1/\\mathrm{e}}$, the curve $y = \\log_a x$ lies strictly below $y = x$ for all $x > 0$.",
+              "math": "a > \\mathrm{e}^{\\frac{1}{\\mathrm{e}}}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $a > \\mathrm{e}^{\\frac{1}{\\mathrm{e}}}$."
+          ],
+          "examinerNotes": "Use strict inequality ($>$) because at $a = \\mathrm{e}^{1/\\mathrm{e}}$ there is $1$ point of tangency."
+        }
+      ]
+    },
+    {
+      "id": "math-may23-p3-tz2-q2",
+      "label": "AS-Linear and AS-Quadratic Functions",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 31,
+      "source": "IB Math AA HL Paper 3 — May 2023 TZ2 (Q2)",
+      "subtopics": [
+        "Arithmetic sequences",
+        "Linear functions",
+        "Quadratic functions",
+        "Sum and product of roots",
+        "Simultaneous equations",
+        "Diophantine equations",
+        "Quadratic formula"
+      ],
+      "context": "This question asks you to examine linear and quadratic functions constructed in systematic ways using arithmetic sequences.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "Consider the function $L(x) = mx + c$ for $x \\in \\mathbb{R}$ where $m, c \\in \\mathbb{R}$ and $m, c \\ne 0$.\n\nLet $r \\in \\mathbb{R}$ be the root of $L(x) = 0$.\n\nIf $m$, $r$ and $c$, in that order, are in arithmetic sequence then $L(x)$ is said to be an **AS-linear** function.",
+          "prompt": "Show that $L(x) = 2x - 1$ is an AS-linear function.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify $m$, $c$, and the root $r$",
+              "explanation": "For $L(x) = 2x - 1$, we have $m = 2$ and $c = -1$. Solve $2r - 1 = 0$ to find the root $r$.",
+              "math": "m = 2, \\quad c = -1, \\quad 2r - 1 = 0 \\implies r = \\frac{1}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Verify the common difference",
+              "explanation": "Check that the consecutive differences $r - m$ and $c - r$ are equal (equivalently, $r = \\frac{m+c}{2}$).",
+              "math": "r - m = \\frac{1}{2} - 2 = -\\frac{3}{2}, \\qquad c - r = -1 - \\frac{1}{2} = -\\frac{3}{2}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $r = \\frac{1}{2}$ (with $m = 2$ and $c = -1$).",
+            "A1 Shows $r - m = c - r = -\\frac{3}{2}$ (or states common difference is $-\\frac{3}{2}$, or that the arithmetic mean of $2$ and $-1$ is $\\frac{1}{2}$).",
+            "AG Hence $L(x) = 2x - 1$ is an AS-linear function."
+          ],
+          "examinerNotes": "Always check both consecutive differences explicitly (or the arithmetic mean condition) in a 'Show that' question."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider $L(x) = mx + c$ ($m, c \\in \\mathbb{R},\\ m, c \\ne 0$) with root $r$ of $L(x) = 0$.",
+          "prompt": "Show that $r = -\\dfrac{c}{m}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $L(r) = 0$ for $r$",
+              "explanation": "Substitute $x = r$ into $L(x) = 0$ and rearrange (valid since $m \\ne 0$).",
+              "math": "mr + c = 0 \\implies mr = -c \\implies r = -\\frac{c}{m}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $mr + c = 0$.",
+            "AG $r = -\\frac{c}{m}$."
+          ],
+          "examinerNotes": "Do not verify numerically using part (a)—use the general equation $mr + c = 0$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Given that $L(x)$ is an AS-linear function, show that $L(x) = mx - \\dfrac{m^2}{m + 2}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the arithmetic sequence condition",
+              "explanation": "Since $m, r, c$ are in arithmetic sequence, the middle term is the average of the outer two terms: $r = \\frac{m + c}{2}$ (equivalently, $r - m = c - r$).",
+              "math": "r = \\frac{m + c}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute $r = -\\frac{c}{m}$ from part (b)(i)",
+              "explanation": "Replace $r$ with $-\\frac{c}{m}$ to form an equation in $m$ and $c$ only.",
+              "math": "-\\frac{c}{m} = \\frac{m + c}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Clear denominators and solve for $c$ in terms of $m$",
+              "explanation": "Multiply both sides by $2m$, collect all terms containing $c$, and factor.",
+              "math": "-2c = m^2 + mc \\implies c(m + 2) = -m^2 \\implies c = -\\frac{m^2}{m + 2}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Substitute $c$ into $L(x) = mx + c$",
+              "explanation": "Replace $c$ in $L(x) = mx + c$ to obtain the required form.",
+              "math": "L(x) = mx - \\frac{m^2}{m + 2}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to use $r = \\frac{m+c}{2}$ or $r - m = c - r$ or $c = m + 2d$.",
+            "A1 Correct equation in $m$ and $c$, e.g. $-\\frac{c}{m} = \\frac{m+c}{2}$.",
+            "(M1) Removes denominator $m$ to get $m^2 + cm + 2c = 0$ (or equivalent).",
+            "A1 Convincingly solves to $c = -\\frac{m^2}{m+2}$.",
+            "AG $L(x) = mx - \\frac{m^2}{m+2}$."
+          ],
+          "examinerNotes": "Do not work backwards from the given answer; start from the arithmetic sequence property and solve algebraically for $c$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "State",
+          "prompt": "State any further restrictions on the value of $m$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check the denominator of $L(x)$",
+              "explanation": "We already know $m \\ne 0$ from the problem statement. From $c = -\\frac{m^2}{m+2}$, the denominator $m + 2$ cannot be zero.",
+              "math": "m \\ne -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $m \\ne -2$ (condone restating $m \\ne 0$ as well)."
+          ],
+          "examinerNotes": "Check for division by zero whenever a rational expression is derived."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "context": "There are only three **integer** sets of values of $m$, $r$ and $c$, that form an AS-linear function. One of these is $L(x) = -x - 1$.",
+          "prompt": "Use part (b) to determine the other two AS-linear functions with integer values of $m$, $r$ and $c$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $r$ in terms of $m$ and apply polynomial division",
+              "explanation": "From parts (b)(i) and (b)(ii), $r = -\\frac{c}{m} = \\frac{m}{m+2}$. Rewrite $\\frac{m}{m+2}$ so that $m$ appears only in the denominator.",
+              "math": "r = \\frac{m}{m + 2} = \\frac{(m + 2) - 2}{m + 2} = 1 - \\frac{2}{m + 2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find all integer values of $m$ making $r$ (and $c$) an integer",
+              "explanation": "For $r \\in \\mathbb{Z}$, $(m + 2)$ must divide $2$, so $m + 2 \\in \\{-2, -1, 1, 2\\}$. Excluding $m = 0$ (since $m \\ne 0$) gives $m \\in \\{-4, -3, -1\\}$.",
+              "math": "m + 2 = -2 \\implies m = -4; \\quad m + 2 = -1 \\implies m = -3; \\quad m + 2 = 1 \\implies m = -1",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute $c = -\\frac{m^2}{m+2}$ and write the two functions",
+              "explanation": "The case $m = -1$ gives $L(x) = -x - 1$ (already given). For $m = -4$: $r = 2, c = 8$ (AP: $-4, 2, 8$). For $m = -3$: $r = 3, c = 9$ (AP: $-3, 3, 9$).",
+              "math": "L(x) = -4x + 8 \\quad \\text{and} \\quad L(x) = -3x + 9",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to find integer values of $m$ (e.g. $m + 2$ divides $2$, table/graph of $r = \\frac{m}{m+2}$ or $c = -\\frac{m^2}{m+2}$).",
+            "(A1) $m = -4$ or $m = -3$ (with corresponding sequences $-4, 2, 8$ or $-3, 3, 9$).",
+            "A1 $L(x) = -4x + 8$ and $L(x) = -3x + 9$ (must include '$L(x) =$' for full marks)."
+          ],
+          "examinerNotes": "Write the answers as full function equations $L(x) = -4x + 8$ and $L(x) = -3x + 9$, not just expressions $-4x + 8$ and $-3x + 9$—the markscheme deducts the final A1 if '$L(x) =$' is omitted!"
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "context": "Consider the function $Q(x) = ax^2 + bx + c$ for $x \\in \\mathbb{R}$ where $a \\in \\mathbb{R},\\ a \\ne 0$ and $b, c \\in \\mathbb{R}$.\n\nLet $r_1, r_2 \\in \\mathbb{R}$ be the roots of $Q(x) = 0$.",
+          "prompt": "Write down an expression for the sum of roots, $r_1 + r_2$, in terms of $a$ and $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply Vieta's formula (Data Booklet)",
+              "explanation": "From the IB Data Booklet (AHL 1.12, sum and product of roots of a polynomial), for $ax^2 + bx + c = 0$, the sum of the roots is $-\\frac{b}{a}$.",
+              "math": "r_1 + r_2 = -\\frac{b}{a}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $r_1 + r_2 = -\\frac{b}{a}$."
+          ],
+          "examinerNotes": "Don't forget the negative sign in the sum of roots $-\\frac{b}{a}$."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an expression for the product of roots, $r_1 r_2$, in terms of $a$ and $c$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply Vieta's formula (Data Booklet)",
+              "explanation": "From the IB Data Booklet, for $ax^2 + bx + c = 0$, the product of the roots is $\\frac{c}{a}$.",
+              "math": "r_1 r_2 = \\frac{c}{a}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $r_1 r_2 = \\frac{c}{a}$."
+          ],
+          "examinerNotes": "The product of roots for a quadratic is $+\\frac{c}{a}$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Write down",
+          "context": "If $a, r_1, b, r_2$ and $c$, in that order, are in arithmetic sequence, then $Q(x)$ is said to be an **AS-quadratic** function.",
+          "prompt": "Given that $Q(x)$ is an AS-quadratic function, write down an expression for $r_2 - r_1$ in terms of $a$ and $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare two-step jumps in the arithmetic sequence",
+              "explanation": "In the arithmetic sequence $a, r_1, b, r_2, c$ with common difference $d$, both $b - a$ and $r_2 - r_1$ span exactly two steps ($2d$).",
+              "math": "r_2 - r_1 = 2d = b - a",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $r_2 - r_1 = b - a$."
+          ],
+          "examinerNotes": "Because $a, r_1, b, r_2, c$ are equally spaced, $u_4 - u_2 = 2d = u_3 - u_1 = b - a$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Use your answers to parts (d)(i) and (e)(i) to show that $r_1 = \\dfrac{a^2 - ab - b}{2a}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Eliminate $r_2$ from the two linear equations",
+              "explanation": "Subtract $r_2 - r_1 = b - a$ from $r_1 + r_2 = -\\frac{b}{a}$ to eliminate $r_2$.",
+              "math": "(r_1 + r_2) - (r_2 - r_1) = -\\frac{b}{a} - (b - a) \\implies 2r_1 = a - b - \\frac{b}{a}",
+              "markTag": "M1 A1"
+            },
+            {
+              "label": "Combine over a common denominator and divide by $2$",
+              "explanation": "Write the right-hand side over the common denominator $a$ and divide by $2$.",
+              "math": "2r_1 = \\frac{a^2 - ab - b}{a} \\implies r_1 = \\frac{a^2 - ab - b}{2a}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 Attempts to eliminate $r_2$ using $r_1 + r_2 = -\\frac{b}{a}$ and $r_2 - r_1 = b - a$.",
+            "A1 Correct unsimplified form of $\\pm r_1$ or $\\pm 2r_1$, e.g. $2r_1 = -\\frac{b}{a} - (b - a)$.",
+            "AG $r_1 = \\frac{a^2 - ab - b}{2a}$."
+          ],
+          "examinerNotes": "Show the unsimplified step $2r_1 = -\\frac{b}{a} - (b - a)$ clearly before combining over $2a$."
+        },
+        {
+          "part": "(e)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Use the result from part (e)(ii) to show that $b = 0$ or $a = -\\dfrac{1}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write a second expression for $r_1$ from the arithmetic sequence",
+              "explanation": "Because $a, r_1, b$ are consecutive terms of an arithmetic sequence, $r_1$ is the arithmetic mean of $a$ and $b$.",
+              "math": "r_1 = \\frac{a + b}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Equate the two expressions for $r_1$",
+              "explanation": "Set $\\frac{a + b}{2}$ equal to $\\frac{a^2 - ab - b}{2a}$ and multiply both sides by $2a$ (since $a \\ne 0$).",
+              "math": "\\frac{a + b}{2} = \\frac{a^2 - ab - b}{2a} \\implies a^2 + ab = a^2 - ab - b",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and factor",
+              "explanation": "Cancel $a^2$ from both sides, collect all terms on one side, and factor out $b$.",
+              "math": "2ab + b = 0 \\implies b(2a + 1) = 0 \\implies b = 0 \\text{ or } a = -\\frac{1}{2}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $r_1 = \\frac{a+b}{2}$ (or $b - r_1 = r_1 - a$, or $r_1 = a + d$ with $d = \\frac{b-a}{2}$).",
+            "M1 Equates their two expressions for $r_1$ (or $2r_1$).",
+            "A1 Simplifies and factors to $b(2a + 1) = 0$ (or $2b(2a + 1) = 0$).",
+            "AG Hence $b = 0$ or $a = -\\frac{1}{2}$."
+          ],
+          "examinerNotes": "Never divide both sides of $2ab + b = 0$ by $b$—that would lose the solution $b = 0$. Always factor instead!"
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "context": "Consider the case where $b = 0$.",
+          "prompt": "Determine the two AS-quadratic functions that satisfy this condition.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express all five terms of the arithmetic sequence in terms of $a$",
+              "explanation": "With $b = 0$, the first three terms are $a, r_1, 0$, so $r_1 = \\frac{a}{2}$ and the common difference is $d = -\\frac{a}{2}$. Continuing the sequence gives $r_2 = -\\frac{a}{2}$ and $c = -a$.",
+              "math": "r_1 = \\frac{a}{2}, \\quad b = 0, \\quad r_2 = -\\frac{a}{2}, \\quad c = -a",
+              "markTag": "(A1) (A1)"
+            },
+            {
+              "label": "Use the product of roots $r_1 r_2 = \\frac{c}{a}$ to find $a$",
+              "explanation": "Substitute $r_1 = \\frac{a}{2}$, $r_2 = -\\frac{a}{2}$, and $c = -a$ into $r_1 r_2 = \\frac{c}{a}$ (or substitute $x = \\frac{a}{2}$ into $ax^2 - a = 0$).",
+              "math": "\\left(\\frac{a}{2}\\right)\\left(-\\frac{a}{2}\\right) = \\frac{-a}{a} \\implies -\\frac{a^2}{4} = -1 \\implies a^2 = 4 \\implies a = \\pm 2",
+              "markTag": "(M1) (A1)"
+            },
+            {
+              "label": "Write both AS-quadratic functions",
+              "explanation": "For $a = 2$, $c = -2$ (AP: $2, 1, 0, -1, -2$). For $a = -2$, $c = 2$ (AP: $-2, -1, 0, 1, 2$).",
+              "math": "Q(x) = 2x^2 - 2 \\quad \\text{and} \\quad Q(x) = -2x^2 + 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $r_1 = \\frac{a}{2}$ (or $r_2 = -\\frac{a}{2}$ or $d = -\\frac{a}{2}$).",
+            "(A1) $c = -a$.",
+            "(M1) Attempts to find values of $a$ using $r_1 r_2 = \\frac{c}{a}$ or substituting a root into $ax^2 - a = 0$.",
+            "(A1) $a = \\pm 2$.",
+            "A1 $Q(x) = 2x^2 - 2$ and $Q(x) = -2x^2 + 2$ (must include '$Q(x) =$' for full marks)."
+          ],
+          "examinerNotes": "Remember to include BOTH $a = 2$ and $a = -2$, and write each answer as a complete function $Q(x) = \\dots$ to avoid losing the final A1 mark."
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Find",
+          "context": "Now consider the case where $a = -\\dfrac{1}{2}$.",
+          "prompt": "Find an expression for $r_1$ in terms of $b$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $a = -\\frac{1}{2}$ into $r_1 = \\frac{a + b}{2}$",
+              "explanation": "Use $r_1 = \\frac{a + b}{2}$ (or $r_1 = \\frac{a^2 - ab - b}{2a}$ from part (e)(ii)) with $a = -\\frac{1}{2}$.",
+              "math": "r_1 = \\frac{-\\frac{1}{2} + b}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the expression",
+              "explanation": "Write $r_1$ cleanly as a single fraction or separated terms.",
+              "math": "r_1 = \\frac{2b - 1}{4} = \\frac{b}{2} - \\frac{1}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to substitute $a = -\\frac{1}{2}$ into $r_1 = \\frac{a+b}{2}$ or $r_1 = \\frac{a^2 - ab - b}{2a}$.",
+            "A1 $r_1 = \\frac{2b - 1}{4}$ (equivalent: $\\frac{b}{2} - \\frac{1}{4}$)."
+          ],
+          "examinerNotes": "Watch the sign of $a = -\\frac{1}{2}$—substituting $+\\frac{1}{2}$ loses both marks."
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence or otherwise, determine the exact values of $b$ and $c$ such that AS-quadratic functions are formed. Give your answers in the form $\\dfrac{-p \\pm q\\sqrt{s}}{2}$ where $p, q, s \\in \\mathbb{Z}^+$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express $r_2$ and $c$ in terms of $b$",
+              "explanation": "The common difference is $d = r_1 - a = \\left(\\frac{2b-1}{4}\\right) - \\left(-\\frac{1}{2}\\right) = \\frac{2b+1}{4}$. Adding $d$ to $b$ gives $r_2$, and adding $2d$ to $b$ gives $c$.",
+              "math": "r_2 = b + \\frac{2b + 1}{4} = \\frac{6b + 1}{4}, \\qquad c = b + 2\\left(\\frac{2b + 1}{4}\\right) = 2b + \\frac{1}{2} = \\frac{4b + 1}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use the product of roots $r_1 r_2 = \\frac{c}{a}$ to form a quadratic in $b$",
+              "explanation": "Substitute $a = -\\frac{1}{2}$, $r_1 = \\frac{2b - 1}{4}$, $r_2 = \\frac{6b + 1}{4}$, and $c = \\frac{4b + 1}{2}$ into $r_1 r_2 = \\frac{c}{a}$ (equivalently, substitute $x = r_1$ into $Q(x) = 0$).",
+              "math": "\\left(\\frac{2b - 1}{4}\\right)\\left(\\frac{6b + 1}{4}\\right) = \\frac{\\frac{4b + 1}{2}}{-\\frac{1}{2}} = -(4b + 1)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and simplify to standard quadratic form",
+              "explanation": "Multiply both sides by $16$ and collect all terms on the left-hand side.",
+              "math": "12b^2 - 4b - 1 = -64b - 16 \\implies 12b^2 + 60b + 15 = 0 \\implies 4b^2 + 20b + 5 = 0"
+            },
+            {
+              "label": "Solve for $b$ using the quadratic formula (Data Booklet)",
+              "explanation": "From the IB Data Booklet, $b = \\frac{-B \\pm \\sqrt{B^2 - 4AC}}{2A}$ with $A = 4, B = 20, C = 5$.",
+              "math": "b = \\frac{-20 \\pm \\sqrt{400 - 80}}{8} = \\frac{-20 \\pm \\sqrt{320}}{8} = \\frac{-20 \\pm 8\\sqrt{5}}{8} = \\frac{-5 \\pm 2\\sqrt{5}}{2}",
+              "markTag": "(M1) A1"
+            },
+            {
+              "label": "Find the corresponding exact values of $c$",
+              "explanation": "Substitute $b = \\frac{-5 \\pm 2\\sqrt{5}}{2}$ into $c = 2b + \\frac{1}{2} = \\frac{4b + 1}{2}$.",
+              "math": "c = 2\\left(\\frac{-5 \\pm 2\\sqrt{5}}{2}\\right) + \\frac{1}{2} = -5 \\pm 2\\sqrt{5} + \\frac{1}{2} = \\frac{-9 \\pm 4\\sqrt{5}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Substitutes their $r_1$ (and/or $r_2$) with $a = -\\frac{1}{2}$ into $Q(x) = 0$ or $r_1 r_2 = \\frac{c}{a}$.",
+            "A1 $c = \\frac{4b + 1}{2}$ (or $2b + \\frac{1}{2}$) seen anywhere.",
+            "(M1) Forms $4b^2 + 20b + 5 = 0$ and attempts to solve their quadratic in $b$.",
+            "A1 $b = \\frac{-5 \\pm 2\\sqrt{5}}{2}$.",
+            "A1 $c = \\frac{-9 \\pm 4\\sqrt{5}}{2}$. (Award A0A0 for decimal answers.)"
+          ],
+          "examinerNotes": "Notice the required exact format $\\frac{-p \\pm q\\sqrt{s}}{2}$ with $p, q, s \\in \\mathbb{Z}^+$: simplify $\\sqrt{320} = 8\\sqrt{5}$ and reduce the fraction completely so the denominator is $2$."
+        }
+      ]
+    }
+  ]
+}

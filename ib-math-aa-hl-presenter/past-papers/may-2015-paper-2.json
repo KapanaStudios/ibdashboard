@@ -1,0 +1,2727 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics HL — May 2015 Paper 2 (TZ1 & TZ2)",
+  "questions": [
+    {
+      "id": "math-may15-p2-tz1-q1",
+      "label": "Volume of Revolution of an Exponential Curve",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q1)",
+      "subtopics": [
+        "Volume of Revolution",
+        "Definite Integrals",
+        "Exponential Functions",
+        "GDC Integration"
+      ],
+      "context": "The region $R$ is enclosed by the graph of $y = \\mathrm{e}^{-x^2}$, the $x$-axis and the lines $x = -1$ and $x = 1$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the volume of the solid of revolution that is formed when $R$ is rotated through $2\\pi$ about the $x$-axis.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Recall the Data Booklet volume of revolution formula",
+              "explanation": "From the IB Mathematics Data Booklet, the volume formed by rotating the region under $y = f(x)$ from $x = a$ to $x = b$ through $2\\pi$ about the $x$-axis is:",
+              "math": "V = \\pi \\int_{a}^{b} y^2\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute the curve equation and limits",
+              "explanation": "Substitute $y = \\mathrm{e}^{-x^2}$, $a = -1$, and $b = 1$, and simplify $\\left(\\mathrm{e}^{-x^2}\\right)^2 = \\mathrm{e}^{-2x^2}$.",
+              "math": "V = \\pi \\int_{-1}^{1} \\left(\\mathrm{e}^{-x^2}\\right)^2\\,\\mathrm{d}x = \\pi \\int_{-1}^{1} \\mathrm{e}^{-2x^2}\\,\\mathrm{d}x",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Evaluate the integral using a GDC",
+              "explanation": "Since $\\mathrm{e}^{-2x^2}$ has no elementary antiderivative, compute the definite integral numerically on a GDC and round to 3 significant figures.",
+              "math": "V = 3.758249\\dots \\approx 3.76",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to use volume of revolution integral involving $\\mathrm{e}^{-x^2}$ [(M1)]",
+            "Correct limits $x = -1$ to $x = 1$ (or $2\\pi\\int_0^1 \\dots$) [(A1)]",
+            "Correct integrand with $\\pi$ and $\\left(\\mathrm{e}^{-x^2}\\right)^2 = \\mathrm{e}^{-2x^2}$ [(A1)]",
+            "$V = 3.758249\\dots = 3.76$ [A1]"
+          ],
+          "examinerNotes": "Be careful not to forget the factor of $\\pi$ or the square on $y$. Note that $(\\mathrm{e}^{-x^2})^2 = \\mathrm{e}^{-2x^2}$, not $\\mathrm{e}^{-x^4}$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q2",
+      "label": "Marathon Finishing Times — Normal Distribution",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q2)",
+      "subtopics": [
+        "Normal Distribution",
+        "Inverse Normal",
+        "Unit Conversion"
+      ],
+      "context": "The finishing times in a marathon race follow a normal distribution with mean $210$ minutes and standard deviation $22$ minutes.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a runner finishes the race in under three hours.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Define the random variable and convert units",
+              "explanation": "Let $X$ be the finishing time in minutes, so $X \\sim \\mathrm{N}(210, 22^2)$. Convert three hours to minutes: $3 \\times 60 = 180$ minutes.",
+              "math": "X \\sim \\mathrm{N}(210, 22^2), \\quad \\mathrm{P}(X < 180)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the probability on a GDC",
+              "explanation": "Use the normal cumulative distribution function (`normalcdf`) with $\\mu = 210$ and $\\sigma = 22$.",
+              "math": "\\mathrm{P}(X < 180) = 0.086341\\dots \\approx 0.0863",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises $X \\sim \\mathrm{N}(210, 22^2)$ and sets up $\\mathrm{P}(X < 180)$ [(M1)]",
+            "$0.0863$ [A1]"
+          ],
+          "examinerNotes": "Always check units: the distribution parameters are in minutes, so 3 hours must be converted to 180 minutes."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The fastest $90\\%$ of the finishers receive a certificate.",
+          "prompt": "Find the time, below which a competitor has to complete the race, in order to gain a certificate.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Translate 'fastest 90%' into a lower-tail probability",
+              "explanation": "Faster runners have smaller finishing times, so the fastest $90\\%$ finish in less than some time $T$.",
+              "math": "\\mathrm{P}(X < T) = 0.90",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the inverse normal function on a GDC",
+              "explanation": "Use `invNorm(0.90, 210, 22)` to find $T$ in minutes and round to 3 significant figures.",
+              "math": "T = 238.194\\dots \\approx 238\\text{ minutes}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up $\\mathrm{P}(X < T) = 0.9$ [(M1)]",
+            "$T = 238$ (minutes) [A1]"
+          ],
+          "examinerNotes": "A common error is using $\\mathrm{P}(X < T) = 0.10$ instead of $0.90$. Remember that 'fastest' corresponds to the smallest times, so 90% of runners are below $T$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q3",
+      "label": "Mosaic Tiles — Binomial Distribution",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q3)",
+      "subtopics": [
+        "Binomial Distribution",
+        "Expected Value",
+        "Cumulative Probability"
+      ],
+      "context": "A mosaic is going to be created by randomly selecting $1000$ small tiles, each of which is either black or white. The probability that a tile is white is $0.1$. Let the random variable $W$ be the number of white tiles.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "State",
+          "prompt": "State the distribution of $W$, including the values of any parameters.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the distribution type",
+              "explanation": "There is a fixed number of independent trials ($n = 1000$), each with two outcomes (white or black) and a constant probability of success ($p = 0.1$), so $W$ follows a binomial distribution.",
+              "math": "W \\sim \\mathrm{B}(n, p)",
+              "markTag": "A1"
+            },
+            {
+              "label": "State both parameters explicitly",
+              "explanation": "Substitute $n = 1000$ and $p = 0.1$.",
+              "math": "W \\sim \\mathrm{B}(1000, 0.1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises binomial distribution [A1]",
+            "Both parameters $n = 1000$ and $p = 0.1$ stated explicitly, i.e. $W \\sim \\mathrm{B}(1000, 0.1)$ [A1]"
+          ],
+          "examinerNotes": "Both the name/symbol of the distribution and both parameters ($n = 1000, p = 0.1$) must be stated explicitly for full marks."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the mean of $W$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet formula for the binomial mean",
+              "explanation": "From the Data Booklet, for $W \\sim \\mathrm{B}(n, p)$, the expected value (mean) is $\\mathrm{E}(W) = np$.",
+              "math": "\\mu = np = 1000 \\times 0.1 = 100",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mu = 100$ [A1]"
+          ],
+          "examinerNotes": "The command term 'Write down' indicates a single direct calculation with no lengthy derivation needed."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{P}(W > 89)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite using the discrete complement",
+              "explanation": "Because $W$ is discrete, $W > 89$ means $W \\ge 90$, which is the complement of $W \\le 89$.",
+              "math": "\\mathrm{P}(W > 89) = \\mathrm{P}(W \\ge 90) = 1 - \\mathrm{P}(W \\le 89)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using a GDC",
+              "explanation": "Compute $1 - \\text{binomcdf}(1000, 0.1, 89)$ and round to 3 significant figures.",
+              "math": "\\mathrm{P}(W > 89) = 1 - 0.133404\\dots = 0.866596\\dots \\approx 0.867",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Writes $\\mathrm{P}(W > 89) = \\mathrm{P}(W \\ge 90) = 1 - \\mathrm{P}(W \\le 89)$ [(M1)]",
+            "$0.867$ [A1]"
+          ],
+          "examinerNotes": "Watch the strict inequality: $1 - \\mathrm{P}(W \\le 88) = 0.889$ is a common off-by-one error and receives 0 marks."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q4",
+      "label": "Ambiguous Case of the Sine Rule & Triangle Area",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q4)",
+      "subtopics": [
+        "Sine Rule",
+        "Ambiguous Case",
+        "Area of a Triangle",
+        "Cosine Rule"
+      ],
+      "context": "A triangle $ABC$ has $\\hat{A} = 50^\\circ$, $AB = 7\\text{ cm}$ and $BC = 6\\text{ cm}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the triangle given that it is smaller than $10\\text{ cm}^2$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet Sine Rule to find angle $C$",
+              "explanation": "From the Data Booklet, $\\frac{a}{\\sin A} = \\frac{c}{\\sin C}$. With $a = BC = 6$, $c = AB = 7$, and $A = 50^\\circ$:",
+              "math": "\\frac{6}{\\sin 50^\\circ} = \\frac{7}{\\sin C} \\implies \\sin C = \\frac{7 \\sin 50^\\circ}{6} = 0.893718\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Identify both possible values of angle $C$ (ambiguous case)",
+              "explanation": "Since $a < c$ ($6 < 7$), there are two valid triangles: an acute angle $C_1$ and its obtuse supplement $C_2 = 180^\\circ - C_1$.",
+              "math": "C_1 = 63.3443\\dots^\\circ \\quad \\text{or} \\quad C_2 = 180^\\circ - 63.3443\\dots^\\circ = 116.6557\\dots^\\circ",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Find the corresponding angle $B$ for each case",
+              "explanation": "Use $A + B + C = 180^\\circ$. To get the smaller area, we need the smaller angle $B$ (from the obtuse angle $C_2$).",
+              "math": "B_2 = 180^\\circ - 50^\\circ - 116.6557\\dots^\\circ = 13.3443\\dots^\\circ \\quad (\\text{or } B_1 = 66.6557\\dots^\\circ)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the area using the Data Booklet formula",
+              "explanation": "Use $\\text{Area} = \\frac{1}{2}ac\\sin B$ with $a = 6$, $c = 7$, and check which triangle has area $< 10\\text{ cm}^2$.",
+              "math": "\\text{Area}_2 = \\frac{1}{2}(6)(7)\\sin(13.3443\\dots^\\circ) = 4.8468\\dots \\approx 4.85\\text{ cm}^2 \\quad (\\text{Area}_1 \\approx 19.3\\text{ cm}^2 > 10)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Applies Sine Rule: $\\frac{6}{\\sin 50^\\circ} = \\frac{7}{\\sin C}$ [(M1)]",
+            "$C = 63.344\\dots^\\circ$ [(A1)]",
+            "Recognises ambiguous case: $C = 116.655\\dots^\\circ$ [(A1)]",
+            "$B = 13.344\\dots^\\circ$ (or $B = 66.656\\dots^\\circ$) [(A1)]",
+            "Applies area formula $\\frac{1}{2} \\times 6 \\times 7 \\times \\sin(13.344\\dots^\\circ)$ [(M1)]",
+            "$4.85\\text{ cm}^2$ [A1]"
+          ],
+          "examinerNotes": "Whenever SSA is given and the side opposite the given angle is shorter than the adjacent side ($6 < 7$), always check the obtuse supplement $180^\\circ - C$. Alternatively, the Cosine Rule $6^2 = 7^2 + b^2 - 14b\\cos 50^\\circ$ yields both side lengths $b = 1.808\\text{ cm}$ and $b = 7.191\\text{ cm}$ directly."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q5",
+      "label": "Related Rates — Inflating a Bicycle Inner Tube",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q5)",
+      "subtopics": [
+        "Related Rates",
+        "Chain Rule",
+        "Volume of a Cylinder"
+      ],
+      "context": "A bicycle inner tube can be considered as a joined up cylinder of fixed length $200\\text{ cm}$ and radius $r\\text{ cm}$. The radius $r$ increases as the inner tube is pumped up. Air is being pumped into the inner tube so that the volume of air in the tube increases at a constant rate of $30\\text{ cm}^3\\text{ s}^{-1}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the rate at which the radius of the inner tube is increasing when $r = 2\\text{ cm}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the cylinder volume formula from the Data Booklet",
+              "explanation": "From the Data Booklet, the volume of a cylinder is $V = \\pi r^2 h$. With fixed length $h = 200\\text{ cm}$:",
+              "math": "V = 200\\pi r^2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Differentiate with respect to time $t$ using the chain rule",
+              "explanation": "Use $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}r} \\cdot \\frac{\\mathrm{d}r}{\\mathrm{d}t}$:",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 400\\pi r \\frac{\\mathrm{d}r}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute the known values and solve for $\\frac{\\mathrm{d}r}{\\mathrm{d}t}$",
+              "explanation": "Substitute $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 30$ and $r = 2$, then isolate $\\frac{\\mathrm{d}r}{\\mathrm{d}t}$.",
+              "math": "30 = 400\\pi(2)\\frac{\\mathrm{d}r}{\\mathrm{d}t} \\implies \\frac{\\mathrm{d}r}{\\mathrm{d}t} = \\frac{30}{800\\pi} = \\frac{3}{80\\pi} \\approx 0.0119\\text{ cm s}^{-1}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$V = 200\\pi r^2$ [(A1)]",
+            "Differentiates with respect to $t$ (or uses chain rule $\\frac{\\mathrm{d}r}{\\mathrm{d}t} = \\frac{\\mathrm{d}V/\\mathrm{d}t}{\\mathrm{d}V/\\mathrm{d}r}$) [M1]",
+            "$\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 400\\pi r \\frac{\\mathrm{d}r}{\\mathrm{d}t}$ (or $\\frac{\\mathrm{d}V}{\\mathrm{d}r} = 400\\pi r$) [A1]",
+            "Substitutes $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 30$ and $r = 2$: $30 = 800\\pi \\frac{\\mathrm{d}r}{\\mathrm{d}t}$ [M1]",
+            "$\\frac{\\mathrm{d}r}{\\mathrm{d}t} = \\frac{3}{80\\pi} \\approx 0.0119\\text{ cm s}^{-1}$ [A1]"
+          ],
+          "examinerNotes": "Both exact ($\\frac{3}{80\\pi}$) and 3 s.f. ($0.0119$) answers are accepted. Make sure not to substitute $r = 2$ before differentiating."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q6",
+      "label": "Proving a Function is One-to-One via Its Derivative",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q6)",
+      "subtopics": [
+        "Differentiation",
+        "One-to-One Functions",
+        "Strictly Increasing Functions"
+      ],
+      "context": "A function $f$ is defined by $f(x) = x^3 + \\mathrm{e}^x + 1$, $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "By considering $f'(x)$ determine whether $f$ is a one-to-one or a many-to-one function.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $f(x)$",
+              "explanation": "Use standard derivatives from the Data Booklet: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^x) = \\mathrm{e}^x$.",
+              "math": "f'(x) = 3x^2 + \\mathrm{e}^x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Determine the sign of $f'(x)$ for all $x \\in \\mathbb{R}$",
+              "explanation": "For all real $x$, $3x^2 \\ge 0$ and $\\mathrm{e}^x > 0$, so their sum is strictly positive everywhere.",
+              "math": "3x^2 \\ge 0 \\text{ and } \\mathrm{e}^x > 0 \\implies f'(x) > 0 \\quad \\forall x \\in \\mathbb{R}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude monotonicity and one-to-one property",
+              "explanation": "Because $f'(x) > 0$ for all $x \\in \\mathbb{R}$, $f$ is strictly increasing (and has no turning points) across its entire domain. Therefore, each output corresponds to at most one input, so $f$ is a one-to-one function.",
+              "math": "f \\text{ is strictly increasing} \\implies f \\text{ is a one-to-one function}",
+              "markTag": "R1A1"
+            }
+          ],
+          "markscheme": [
+            "$f'(x) = 3x^2 + \\mathrm{e}^x$ [A1]",
+            "States $f'(x) > 0$ for all $x \\in \\mathbb{R}$ [R1]",
+            "Therefore $f$ is strictly increasing (or has no turning points) [R1]",
+            "Thus $f$ is a one-to-one function [A1]"
+          ],
+          "examinerNotes": "The question explicitly instructs 'By considering $f'(x)$' — sketching $y = f(x)$ and citing the horizontal line test without analysing $f'(x)$ will not earn full marks."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q7",
+      "label": "Poisson Distribution Parameter & Conditional Probability",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q7)",
+      "subtopics": [
+        "Poisson Distribution",
+        "Conditional Probability",
+        "Algebraic Proof"
+      ],
+      "context": "The random variable $X$ follows a Poisson distribution with mean $m \\neq 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Given that $2\\mathrm{P}(X = 4) = \\mathrm{P}(X = 5)$, show that $m = 10$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute the Data Booklet Poisson PMF",
+              "explanation": "From the Data Booklet, for $X \\sim \\mathrm{Po}(m)$, $\\mathrm{P}(X = x) = \\frac{m^x \\mathrm{e}^{-m}}{x!}$. Substitute $x = 4$ and $x = 5$ into $2\\mathrm{P}(X = 4) = \\mathrm{P}(X = 5)$:",
+              "math": "2 \\cdot \\frac{m^4 \\mathrm{e}^{-m}}{4!} = \\frac{m^5 \\mathrm{e}^{-m}}{5!}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Cancel common non-zero factors and solve for $m$",
+              "explanation": "Since $\\mathrm{e}^{-m} > 0$ and $m \\neq 0$, divide both sides by $m^4 \\mathrm{e}^{-m}$ and simplify $\\frac{5!}{4!} = 5$.",
+              "math": "\\frac{2}{4!} = \\frac{m}{5!} \\implies m = 2 \\cdot \\frac{5!}{4!} = 2 \\times 5 = 10",
+              "markTag": "M1AG"
+            }
+          ],
+          "markscheme": [
+            "Substitutes Poisson PMF into $2\\mathrm{P}(X=4) = \\mathrm{P}(X=5)$: $2\\frac{m^4 \\mathrm{e}^{-m}}{4!} = \\frac{m^5 \\mathrm{e}^{-m}}{5!}$ [M1A1]",
+            "Simplifies to $\\frac{2}{4!} = \\frac{m}{5!}$ (or equivalent) [M1]",
+            "$m = 10$ [AG]"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question, do not simply substitute $m = 10$ to verify; derive $m = 10$ algebraically from the given equation."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Given that $X \\le 11$, find the probability that $X = 6$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet conditional probability formula",
+              "explanation": "From the Data Booklet, $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. Since the event $(X = 6) \\cap (X \\le 11)$ is simply $(X = 6)$:",
+              "math": "\\mathrm{P}(X = 6 \\mid X \\le 11) = \\frac{\\mathrm{P}(X = 6)}{\\mathrm{P}(X \\le 11)}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Compute the numerator and denominator with $X \\sim \\mathrm{Po}(10)$",
+              "explanation": "Use a GDC (`poissonpdf(10, 6)` and `poissoncdf(10, 11)`) to evaluate both probabilities to full precision.",
+              "math": "\\mathrm{P}(X = 6) = 0.063055\\dots, \\quad \\mathrm{P}(X \\le 11) = 0.696776\\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Divide and round to 3 significant figures",
+              "explanation": "Take the ratio using unrounded values:",
+              "math": "\\mathrm{P}(X = 6 \\mid X \\le 11) = \\frac{0.063055\\dots}{0.696776\\dots} = 0.090496\\dots \\approx 0.0905",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up conditional probability $\\mathrm{P}(X = 6 \\mid X \\le 11) = \\frac{\\mathrm{P}(X = 6)}{\\mathrm{P}(X \\le 11)}$ [(M1)(A1)]",
+            "$\\frac{0.063055\\dots}{0.696776\\dots}$ [(A1)]",
+            "$0.0905$ [A1]"
+          ],
+          "examinerNotes": "Notice that $\\{X = 6\\}$ is a subset of $\\{X \\le 11\\}$, so their intersection is simply $\\{X = 6\\}$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q8",
+      "label": "Parallel, Perpendicular, and Angle Between 3D Vectors",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q8)",
+      "subtopics": [
+        "3D Vectors",
+        "Dot Product",
+        "Parallel & Perpendicular Vectors",
+        "Angle Between Vectors"
+      ],
+      "context": "Let $\\boldsymbol{v} = \\begin{pmatrix} 2 \\\\ 3 \\\\ 5 \\end{pmatrix}$ and $\\boldsymbol{w} = \\begin{pmatrix} 4 \\\\ \\lambda \\\\ 10 \\end{pmatrix}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\lambda$ for $\\boldsymbol{v}$ and $\\boldsymbol{w}$ to be parallel.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the scalar multiple condition",
+              "explanation": "Two non-zero vectors are parallel if $\\boldsymbol{w} = s\\boldsymbol{v}$ for some scalar $s \\in \\mathbb{R}$.",
+              "math": "\\begin{pmatrix} 4 \\\\ \\lambda \\\\ 10 \\end{pmatrix} = s \\begin{pmatrix} 2 \\\\ 3 \\\\ 5 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $s$ and $\\lambda$",
+              "explanation": "From the first (and third) component, $2s = 4 \\implies s = 2$. Substituting into the second component:",
+              "math": "\\lambda = 3s = 3(2) = 6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\boldsymbol{w} = s\\boldsymbol{v}$ (or equates component ratios) [(M1)]",
+            "$\\lambda = 6$ [A1]"
+          ],
+          "examinerNotes": "Always check that the same scalar $s = 2$ works for both known components ($4/2 = 10/5 = 2$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\lambda$ for $\\boldsymbol{v}$ and $\\boldsymbol{w}$ to be perpendicular.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the dot product equal to zero",
+              "explanation": "From the Data Booklet, two vectors are perpendicular when $\\boldsymbol{v} \\cdot \\boldsymbol{w} = 0$.",
+              "math": "\\boldsymbol{v} \\cdot \\boldsymbol{w} = (2)(4) + (3)(\\lambda) + (5)(10) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $\\lambda$",
+              "explanation": "Simplify $8 + 3\\lambda + 50 = 0$:",
+              "math": "58 + 3\\lambda = 0 \\implies \\lambda = -\\frac{58}{3} \\approx -19.3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\boldsymbol{v} \\cdot \\boldsymbol{w} = 2(4) + 3\\lambda + 5(10) = 0$ [M1]",
+            "$\\lambda = -\\frac{58}{3}$ (or $-19.3$) [A1]"
+          ],
+          "examinerNotes": "Exact fractional answers like $-\\frac{58}{3}$ are always clean and avoid any rounding ambiguity."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the two values of $\\lambda$ if the angle between $\\boldsymbol{v}$ and $\\boldsymbol{w}$ is $10^\\circ$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet angle-between-vectors formula",
+              "explanation": "From the Data Booklet, $\\boldsymbol{v} \\cdot \\boldsymbol{w} = |\\boldsymbol{v}||\\boldsymbol{w}|\\cos\\theta$. Compute each magnitude and the dot product:",
+              "math": "|\\boldsymbol{v}| = \\sqrt{2^2 + 3^2 + 5^2} = \\sqrt{38}, \\quad |\\boldsymbol{w}| = \\sqrt{4^2 + \\lambda^2 + 10^2} = \\sqrt{116 + \\lambda^2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into the dot product equation",
+              "explanation": "With $\\theta = 10^\\circ$ and $\\boldsymbol{v} \\cdot \\boldsymbol{w} = 58 + 3\\lambda$:",
+              "math": "58 + 3\\lambda = \\sqrt{38}\\sqrt{116 + \\lambda^2}\\cos 10^\\circ",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve using a GDC (in degree mode)",
+              "explanation": "Graph $y = 58 + 3\\lambda - \\sqrt{38(116 + \\lambda^2)}\\cos 10^\\circ$ or use the numerical solver on a GDC (checking degree mode) to find both roots around $\\lambda = 6$.",
+              "math": "\\lambda = 3.7341\\dots \\approx 3.73 \\quad \\text{or} \\quad \\lambda = 8.7595\\dots \\approx 8.76",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Applies $\\boldsymbol{v} \\cdot \\boldsymbol{w} = |\\boldsymbol{v}||\\boldsymbol{w}|\\cos 10^\\circ$ [(M1)]",
+            "$58 + 3\\lambda = \\sqrt{38}\\sqrt{116 + \\lambda^2}\\cos 10^\\circ$ [(A1)]",
+            "$\\lambda = 3.73$ [A1]",
+            "$\\lambda = 8.76$ [A1]"
+          ],
+          "examinerNotes": "Make sure your GDC is in DEGREE mode! Since $\\lambda = 6$ gives $\\theta = 0^\\circ$, it makes geometric sense that the two solutions for $\\theta = 10^\\circ$ bracket $\\lambda = 6$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q9",
+      "label": "Equation of a Normal Line Using GDC Differentiation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q9)",
+      "subtopics": [
+        "Normal Lines",
+        "GDC Differentiation",
+        "Tangents and Normals"
+      ],
+      "context": "Consider the curve $y = \\dfrac{\\mathrm{e}^x \\cos x \\ln(x + \\mathrm{e})}{(x^{17} + 1)^5}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the equation of the normal to the curve $y = \\dfrac{\\mathrm{e}^x \\cos x \\ln(x + \\mathrm{e})}{(x^{17} + 1)^5}$ at the point where $x = 0$.\n\nIn your answer give the value of the gradient, of the normal, to three decimal places.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Find the $y$-coordinate at $x = 0$",
+              "explanation": "Substitute $x = 0$ into the curve equation. Recall $\\mathrm{e}^0 = 1$, $\\cos 0 = 1$, and $\\ln(\\mathrm{e}) = 1$.",
+              "math": "y(0) = \\frac{\\mathrm{e}^0 \\cos(0) \\ln(0 + \\mathrm{e})}{(0^{17} + 1)^5} = \\frac{1 \\times 1 \\times 1}{1^5} = 1",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the gradient of the tangent $y'(0)$",
+              "explanation": "Evaluate $\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=0}$ directly on a GDC (ensure radian mode for $\\cos x$). Note that analytically, $y'(0) = 1 + \\frac{1}{\\mathrm{e}} = \\frac{\\mathrm{e}+1}{\\mathrm{e}}$.",
+              "math": "y'(0) = 1.367879\\dots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find the gradient of the normal",
+              "explanation": "The normal is perpendicular to the tangent, so $m_{\\text{normal}} = -\\frac{1}{y'(0)}$.",
+              "math": "m_{\\text{normal}} = -\\frac{1}{1.367879\\dots} = -0.731058\\dots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the equation of the normal to 3 decimal places",
+              "explanation": "Use $y - y_0 = m_{\\text{normal}}(x - x_0)$ at $(0, 1)$, rounding the gradient to 3 decimal places as requested.",
+              "math": "y - 1 = -0.731(x - 0) \\implies y = -0.731x + 1",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$x = 0 \\implies y = 1$ [(A1)]",
+            "$y'(0) = 1.367879\\dots$ (exact: $1 + \\frac{1}{\\mathrm{e}}$) [(M1)(A1)]",
+            "Gradient of normal $= -\\frac{1}{1.367879\\dots} = -0.731058\\dots$ [(M1)(A1)]",
+            "Substitutes $(0, 1)$ into $y = mx + c$ [(M1)]",
+            "$y = -0.731x + 1$ [A1]"
+          ],
+          "examinerNotes": "On Paper 2, do NOT waste 10 minutes differentiating this complicated fraction by hand—use your GDC numerical derivative feature! Also check that the question asks for 3 decimal places ($-0.731$)."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q10",
+      "label": "Solving Modulus and Reciprocal Function Inequalities",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 10,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q10)",
+      "subtopics": [
+        "Inequalities",
+        "Modulus Functions",
+        "Reciprocal Functions",
+        "GDC Graphing"
+      ],
+      "context": "This question explores graphical and algebraic inequalities involving polynomial, modulus, and reciprocal functions.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "A function $f$ is defined by $f(x) = (x + 1)(x - 1)(x - 5)$, $x \\in \\mathbb{R}$.",
+          "prompt": "Find the values of $x$ for which $f(x) < |f(x)|$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Interpret the modulus inequality",
+              "explanation": "If $f(x) \\ge 0$, then $|f(x)| = f(x)$, so $f(x) < |f(x)|$ is false. If $f(x) < 0$, then $|f(x)| = -f(x) > 0 > f(x)$, so the inequality holds precisely when $f(x) < 0$.",
+              "math": "f(x) < |f(x)| \\iff f(x) < 0",
+              "markTag": "(M1)",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz1-q10a-cubic-abs.svg",
+                  "alt": "Graph of y = f(x) and y = |f(x)| showing f(x) < 0 on x < -1 and 1 < x < 5",
+                  "caption": "Comparing $y = f(x)$ (solid blue) and $y = |f(x)|$ (dashed red); $f(x) < |f(x)|$ precisely where $f(x) < 0$."
+                }
+              ]
+            },
+            {
+              "label": "Determine where the cubic is negative",
+              "explanation": "The roots of $f(x) = (x+1)(x-1)(x-5) = 0$ are $x = -1, 1, 5$. Since the leading coefficient is positive, $f(x) \\to -\\infty$ as $x \\to -\\infty$, and the sign alternates at each simple root.",
+              "math": "x < -1 \\quad \\text{or} \\quad 1 < x < 5 \\quad \\bigl(\\text{i.e. } ]-\\infty, -1[ \\cup ]1, 5[\\bigr)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Identifies roots of $f(x) = 0$ as $-1, 1, 5$ (or sketches $f(x)$ and $|f(x)|$) [(M1)]",
+            "$x < -1$ [A1]",
+            "$1 < x < 5$ (award A1A0 for closed intervals) [A1]"
+          ],
+          "examinerNotes": "Use strict inequalities ($<$) rather than $\\le$, since at the roots $f(x) = |f(x)| = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "A function $g$ is defined by $g(x) = x^2 + x - 6$, $x \\in \\mathbb{R}$.",
+          "prompt": "Find the values of $x$ for which $g(x) < \\dfrac{1}{g(x)}$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Find the vertical asymptotes of $\\frac{1}{g(x)}$",
+              "explanation": "Factor $g(x) = x^2 + x - 6 = (x + 3)(x - 2)$. The roots are $x = -3$ and $x = 2$, which are vertical asymptotes of $y = \\frac{1}{g(x)}$ (excluded from the domain).",
+              "math": "g(x) = (x + 3)(x - 2) = 0 \\implies x = -3, \\; x = 2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find the intersection points of $y = g(x)$ and $y = \\frac{1}{g(x)}$",
+              "explanation": "Set $g(x) = \\frac{1}{g(x)} \\implies [g(x)]^2 = 1 \\implies g(x) = 1$ or $g(x) = -1$. Solve both quadratics (or find the 4 intersections on a GDC):",
+              "math": "x^2 + x - 7 = 0 \\implies x = \\frac{-1 \\pm \\sqrt{29}}{2} \\approx -3.19, \\; 2.19 \\\\ x^2 + x - 5 = 0 \\implies x = \\frac{-1 \\pm \\sqrt{21}}{2} \\approx -2.79, \\; 1.79",
+              "markTag": "(M1)(A1)",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz1-q10b-reciprocal.svg",
+                  "alt": "Graphs of y = g(x) and y = 1/g(x) showing vertical asymptotes at x = -3 and x = 2 and four intersection points",
+                  "caption": "Graphs of $y = g(x)$ (blue) and $y = \\frac{1}{g(x)}$ (red), showing asymptotes $x = -3, 2$ and intersections at $x \\approx -3.19, -2.79, 1.79, 2.19$."
+                }
+              ]
+            },
+            {
+              "label": "Read off the intervals where $g(x) < \\frac{1}{g(x)}$",
+              "explanation": "From the graph (where the blue curve lies strictly below the red curve), or by testing sign intervals of $g(x) - \\frac{1}{g(x)} < 0$, identify all three open intervals.",
+              "math": "-3.19 < x < -3 \\quad \\text{or} \\quad -2.79 < x < 1.79 \\quad \\text{or} \\quad 2 < x < 2.19",
+              "markTag": "A1A1A1"
+            }
+          ],
+          "markscheme": [
+            "Finds roots of $g(x) = 0$ / asymptotes at $x = -3$ and $x = 2$ [(M1)(A1)]",
+            "Finds intersections of $g(x)$ and $1/g(x)$: $-3.19, -2.79, 1.79, 2.19$ [(M1)(A1)]",
+            "$-3.19 < x < -3$ [A1]",
+            "$-2.79 < x < 1.79$ [A1]",
+            "$2 < x < 2.19$ (award A1A1A0 if closed intervals used) [A1]"
+          ],
+          "examinerNotes": "Never multiply both sides of an inequality by $g(x)$ without considering its sign! Graphing $y = g(x)$ and $y = 1/g(x)$ (or $y = g(x) - 1/g(x)$) on a GDC prevents missing the sign flips across the vertical asymptotes $x = -3$ and $x = 2$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q11",
+      "label": "Piecewise Continuous Probability Density Function",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 20,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q11)",
+      "subtopics": [
+        "Continuous Random Variables",
+        "Probability Density Function",
+        "Mean & Variance",
+        "Median",
+        "Conditional Probability"
+      ],
+      "context": "The probability density function of a continuous random variable $X$ is given by\n$$f(x) = \\begin{cases} 0, & x < 0 \\\\ \\dfrac{\\sin x}{4}, & 0 \\le x \\le \\pi \\\\ a(x - \\pi), & \\pi < x \\le 2\\pi \\\\ 0, & 2\\pi < x. \\end{cases}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 6.5,
+            "xStep": 1,
+            "yMin": 0,
+            "yMax": 0.4,
+            "yStep": 0.1
+          },
+          "steps": [
+            {
+              "label": "Analyse each piecewise branch",
+              "explanation": "On $[0, \\pi]$, $y = \\frac{\\sin x}{4}$ is a positive sine arch starting at $(0, 0)$, peaking at $(\\frac{\\pi}{2}, \\frac{1}{4})$, and returning to $(\\pi, 0)$. On $(\\pi, 2\\pi]$, $y = a(x - \\pi)$ is a straight line segment with positive gradient $a$ (since $f(x) \\ge 0$) from $(\\pi, 0)$ up to $(2\\pi, a\\pi)$. Elsewhere $f(x) = 0$.",
+              "math": "f(0) = 0, \\quad f\\!\\left(\\frac{\\pi}{2}\\right) = \\frac{1}{4}, \\quad f(\\pi) = 0, \\quad f(2\\pi) = a\\pi",
+              "markTag": "A1"
+            },
+            {
+              "label": "Draw the complete sketch",
+              "explanation": "Sketch both non-zero pieces cleanly on $0 \\le x \\le 2\\pi$, marking $\\pi$ and $2\\pi$ on the $x$-axis.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz1-q11a-pdf-sketch.svg",
+                  "alt": "Sketch of piecewise PDF y = f(x) showing sine arch on [0, pi] and straight line segment on (pi, 2pi]",
+                  "caption": "Answer-key sketch of $y = f(x)$, showing the sine arch on $[0, \\pi]$ and straight line on $(\\pi, 2\\pi]$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Sine curve arch from $0$ to $\\pi$ [A1]",
+            "Straight line with positive slope from $(\\pi, 0)$ to $x = 2\\pi$ [A1]"
+          ],
+          "examinerNotes": "Even before finding $a$ in part (c), we know $a > 0$ because a probability density function must satisfy $f(x) \\ge 0$ everywhere."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{P}(X \\le \\pi)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the definite integral",
+              "explanation": "Integrate $f(x)$ over $0 \\le x \\le \\pi$:",
+              "math": "\\mathrm{P}(X \\le \\pi) = \\int_{0}^{\\pi} \\frac{\\sin x}{4}\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral",
+              "explanation": "Use $\\int \\sin x\\,\\mathrm{d}x = -\\cos x$:",
+              "math": "\\mathrm{P}(X \\le \\pi) = \\left[-\\frac{\\cos x}{4}\\right]_{0}^{\\pi} = \\frac{-(-1) - (-1)}{4} = \\frac{2}{4} = \\frac{1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up $\\int_{0}^{\\pi} \\frac{\\sin x}{4}\\,\\mathrm{d}x$ [(M1)]",
+            "$\\frac{1}{2}$ (or $0.5$) [A1]"
+          ],
+          "examinerNotes": "Remember that $\\mathrm{P}(X \\le \\pi) = \\frac{1}{2}$ immediately gives the median in part (d)!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = \\dfrac{1}{\\pi^2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the total probability condition",
+              "explanation": "For a valid PDF, $\\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm{d}x = 1$. Using $\\mathrm{P}(X \\le \\pi) = \\frac{1}{2}$ from part (b):",
+              "math": "\\frac{1}{2} + \\int_{\\pi}^{2\\pi} a(x - \\pi)\\,\\mathrm{d}x = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral exactly",
+              "explanation": "Integrate $a(x - \\pi)$ analytically (or compute the area of the right triangle of base $\\pi$ and height $a\\pi$):",
+              "math": "\\frac{1}{2} + a\\left[\\frac{(x - \\pi)^2}{2}\\right]_{\\pi}^{2\\pi} = 1 \\implies \\frac{1}{2} + \\frac{a\\pi^2}{2} = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $a$",
+              "explanation": "Isolate $a$ exactly:",
+              "math": "\\frac{a\\pi^2}{2} = \\frac{1}{2} \\implies a = \\frac{1}{\\pi^2}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\frac{1}{2} + \\int_{\\pi}^{2\\pi} a(x-\\pi)\\,\\mathrm{d}x = 1$ (or triangle area $= 0.5$) [(M1)]",
+            "Evaluates $\\frac{1}{2} + a\\left[\\frac{(x-\\pi)^2}{2}\\right]_{\\pi}^{2\\pi} = 1$ [A1]",
+            "$\\frac{a\\pi^2}{2} = \\frac{1}{2}$ [A1]",
+            "$a = \\frac{1}{\\pi^2}$ [AG]"
+          ],
+          "examinerNotes": "Because this is an exact 'Show that' question, you must obtain $a = \\frac{1}{\\pi^2}$ algebraically—numerical GDC approximations are not accepted."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the median of $X$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the definition of the median",
+              "explanation": "The median $m$ satisfies $\\mathrm{P}(X \\le m) = \\frac{1}{2}$. From part (b), $\\mathrm{P}(X \\le \\pi) = \\frac{1}{2}$, so:",
+              "math": "m = \\pi",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Median is $\\pi$ [A1]"
+          ],
+          "examinerNotes": "Always check previous parts when you see a 1-mark 'Write down' question!"
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the mean of $X$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the Data Booklet formula for the mean of a continuous RV",
+              "explanation": "From the Data Booklet, $\\mu = \\mathrm{E}(X) = \\int_{-\\infty}^{\\infty} x f(x)\\,\\mathrm{d}x$. Split the integral over the two non-zero branches:",
+              "math": "\\mu = \\int_{0}^{\\pi} x \\cdot \\frac{\\sin x}{4}\\,\\mathrm{d}x + \\int_{\\pi}^{2\\pi} x \\cdot \\frac{x - \\pi}{\\pi^2}\\,\\mathrm{d}x",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate using a GDC (or exact integration)",
+              "explanation": "Evaluating both integrals gives $\\frac{\\pi}{4} + \\frac{5\\pi}{6} = \\frac{13\\pi}{12}$.",
+              "math": "\\mu = \\frac{13\\pi}{12} = 3.40339\\dots \\approx 3.40",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up $\\mu = \\int_{0}^{\\pi} x \\frac{\\sin x}{4}\\,\\mathrm{d}x + \\int_{\\pi}^{2\\pi} x \\frac{x-\\pi}{\\pi^2}\\,\\mathrm{d}x$ [(M1)(A1)]",
+            "$\\mu = 3.40$ (or $\\frac{13\\pi}{12}$) [A1]"
+          ],
+          "examinerNotes": "Store the exact value $\\mu = \\frac{13\\pi}{12} = 3.40339\\dots$ in your GDC for use in the variance calculation in part (f)."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the variance of $X$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the Data Booklet formula for variance",
+              "explanation": "From the Data Booklet, $\\mathrm{Var}(X) = \\mathrm{E}(X^2) - \\mu^2 = \\int x^2 f(x)\\,\\mathrm{d}x - \\mu^2$:",
+              "math": "\\sigma^2 = \\int_{0}^{\\pi} x^2 \\cdot \\frac{\\sin x}{4}\\,\\mathrm{d}x + \\int_{\\pi}^{2\\pi} x^2 \\cdot \\frac{x - \\pi}{\\pi^2}\\,\\mathrm{d}x - \\mu^2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate on a GDC using the unrounded mean",
+              "explanation": "Using $\\mu = 3.403392\\dots$, compute $\\mathrm{E}(X^2) = 15.44934\\dots$ and subtract $\\mu^2 = 11.58308\\dots$.",
+              "math": "\\sigma^2 = 15.44934\\dots - (3.40339\\dots)^2 = 3.86626\\dots \\approx 3.87",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up $\\sigma^2 = \\int_{0}^{\\pi} x^2 \\frac{\\sin x}{4}\\,\\mathrm{d}x + \\int_{\\pi}^{2\\pi} x^2 \\frac{x-\\pi}{\\pi^2}\\,\\mathrm{d}x - \\mu^2$ (or $\\int (x-\\mu)^2 f(x)\\,\\mathrm{d}x$) [(M1)(A1)]",
+            "$\\sigma^2 = 3.87$ [A1]"
+          ],
+          "examinerNotes": "Using the rounded $\\mu = 3.40$ gives $3.889$, which loses the accuracy mark—always store the unrounded mean."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{P}\\!\\left(\\dfrac{\\pi}{2} \\le X \\le \\dfrac{3\\pi}{2}\\right)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Split the integral at $x = \\pi$",
+              "explanation": "The piecewise definition changes at $x = \\pi$, so integrate each branch separately:",
+              "math": "\\mathrm{P}\\!\\left(\\frac{\\pi}{2} \\le X \\le \\frac{3\\pi}{2}\\right) = \\int_{\\pi/2}^{\\pi} \\frac{\\sin x}{4}\\,\\mathrm{d}x + \\int_{\\pi}^{3\\pi/2} \\frac{x - \\pi}{\\pi^2}\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate each integral",
+              "explanation": "The first integral is $\\frac{1}{4}$ (half of the symmetric sine arch) and the second is $\\frac{1}{8}$ (triangle of base $\\frac{\\pi}{2}$ and height $\\frac{1}{2\\pi}$).",
+              "math": "\\mathrm{P}\\!\\left(\\frac{\\pi}{2} \\le X \\le \\frac{3\\pi}{2}\\right) = \\frac{1}{4} + \\frac{1}{8} = \\frac{3}{8} = 0.375",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Splits integral at $\\pi$: $\\int_{\\pi/2}^{\\pi} \\frac{\\sin x}{4}\\,\\mathrm{d}x + \\int_{\\pi}^{3\\pi/2} \\frac{x-\\pi}{\\pi^2}\\,\\mathrm{d}x$ [(M1)]",
+            "$\\frac{3}{8}$ (or $0.375$) [A1]"
+          ],
+          "examinerNotes": "Notice how geometry confirms the integrals: the sine arch is symmetric about $x = \\frac{\\pi}{2}$ (area $0.25$ on each half), and the triangle from $\\pi$ to $\\frac{3\\pi}{2}$ has one-quarter the area of the full triangle ($0.5/4 = 0.125$)."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\dfrac{\\pi}{2} \\le X \\le \\dfrac{3\\pi}{2}$ find the probability that $\\pi \\le X \\le 2\\pi$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the conditional probability formula",
+              "explanation": "From the Data Booklet, $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. The intersection of $\\pi \\le X \\le 2\\pi$ and $\\frac{\\pi}{2} \\le X \\le \\frac{3\\pi}{2}$ is $\\pi \\le X \\le \\frac{3\\pi}{2}$.",
+              "math": "\\mathrm{P}\\!\\left(\\pi \\le X \\le 2\\pi \\;\\middle|\\; \\frac{\\pi}{2} \\le X \\le \\frac{3\\pi}{2}\\right) = \\frac{\\mathrm{P}\\!\\left(\\pi \\le X \\le \\frac{3\\pi}{2}\\right)}{\\mathrm{P}\\!\\left(\\frac{\\pi}{2} \\le X \\le \\frac{3\\pi}{2}\\right)}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute the numerator and denominator probabilities",
+              "explanation": "From part (g), the numerator is $\\int_{\\pi}^{3\\pi/2} \\frac{x-\\pi}{\\pi^2}\\,\\mathrm{d}x = \\frac{1}{8} = 0.125$ and the denominator is $\\frac{3}{8} = 0.375$.",
+              "math": "= \\frac{1/8}{3/8} = \\frac{1}{3} \\approx 0.333",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up conditional probability with intersection $\\pi \\le X \\le \\frac{3\\pi}{2}$ [(M1)(A1)]",
+            "Evaluates $\\frac{0.125}{0.375}$ (or $\\frac{1/8}{3/8}$) [(M1)]",
+            "$\\frac{1}{3}$ (or $0.333$) [A1]"
+          ],
+          "examinerNotes": "Always find the intersection of the two intervals carefully before integrating—here $[\\pi, 2\\pi] \\cap [\\frac{\\pi}{2}, \\frac{3\\pi}{2}] = [\\pi, \\frac{3\\pi}{2}]$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q12",
+      "label": "De Moivre's Theorem, Fifth Roots of Unity & Exact Value of sin 72°",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 19,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q12)",
+      "subtopics": [
+        "De Moivre's Theorem",
+        "Binomial Theorem",
+        "Roots of Unity",
+        "Exact Trigonometric Values"
+      ],
+      "context": "This question uses the binomial theorem and De Moivre's theorem to find an exact radical expression for $\\sin 72^\\circ$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Use",
+          "prompt": "Use the binomial theorem to expand $(\\cos\\theta + \\mathrm{i}\\sin\\theta)^5$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet Binomial Theorem with $n = 5$",
+              "explanation": "The binomial coefficients for $n = 5$ are $1, 5, 10, 10, 5, 1$. Expand $(\\cos\\theta + \\mathrm{i}\\sin\\theta)^5$:",
+              "math": "(\\cos\\theta + \\mathrm{i}\\sin\\theta)^5 = \\cos^5\\theta + 5\\mathrm{i}\\cos^4\\theta\\sin\\theta + 10\\mathrm{i}^2\\cos^3\\theta\\sin^2\\theta + 10\\mathrm{i}^3\\cos^2\\theta\\sin^3\\theta + 5\\mathrm{i}^4\\cos\\theta\\sin^4\\theta + \\mathrm{i}^5\\sin^5\\theta",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify powers of $\\mathrm{i}$",
+              "explanation": "Using $\\mathrm{i}^2 = -1$, $\\mathrm{i}^3 = -\\mathrm{i}$, $\\mathrm{i}^4 = 1$, and $\\mathrm{i}^5 = \\mathrm{i}$:",
+              "math": "= \\cos^5\\theta + 5\\mathrm{i}\\cos^4\\theta\\sin\\theta - 10\\cos^3\\theta\\sin^2\\theta - 10\\mathrm{i}\\cos^2\\theta\\sin^3\\theta + 5\\cos\\theta\\sin^4\\theta + \\mathrm{i}\\sin^5\\theta",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct binomial coefficients $1, 5, 10, 10, 5, 1$ [A1]",
+            "Correct full expansion with powers of $\\mathrm{i}$ (simplified or unsimplified) [A1]"
+          ],
+          "examinerNotes": "Writing out the unsimplified powers of $\\mathrm{i}$ first helps prevent sign errors when simplifying $\\mathrm{i}^2 = -1$ and $\\mathrm{i}^3 = -\\mathrm{i}$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Prove",
+          "prompt": "Hence use De Moivre's theorem to prove\n$$\\sin 5\\theta = 5\\cos^4\\theta\\sin\\theta - 10\\cos^2\\theta\\sin^3\\theta + \\sin^5\\theta.$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply De Moivre's theorem from the Data Booklet",
+              "explanation": "By De Moivre's theorem, $(\\cos\\theta + \\mathrm{i}\\sin\\theta)^5 = \\cos 5\\theta + \\mathrm{i}\\sin 5\\theta$. Group the real and imaginary parts from (a)(i):",
+              "math": "\\cos 5\\theta + \\mathrm{i}\\sin 5\\theta = (\\cos^5\\theta - 10\\cos^3\\theta\\sin^2\\theta + 5\\cos\\theta\\sin^4\\theta) + \\mathrm{i}(5\\cos^4\\theta\\sin\\theta - 10\\cos^2\\theta\\sin^3\\theta + \\sin^5\\theta)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Equate imaginary parts",
+              "explanation": "Comparing the imaginary parts on both sides gives the required identity:",
+              "math": "\\sin 5\\theta = 5\\cos^4\\theta\\sin\\theta - 10\\cos^2\\theta\\sin^3\\theta + \\sin^5\\theta",
+              "markTag": "M1AG"
+            }
+          ],
+          "markscheme": [
+            "Applies De Moivre's theorem: $(\\cos\\theta + \\mathrm{i}\\sin\\theta)^5 = \\cos 5\\theta + \\mathrm{i}\\sin 5\\theta$ [M1]",
+            "Correctly simplifies powers of $\\mathrm{i}$ and separates real/imaginary parts [A1]",
+            "Equates imaginary parts to obtain the given identity [M1AG]"
+          ],
+          "examinerNotes": "Always state explicitly that you are 'equating imaginary parts' to earn the reasoning/method mark."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "State",
+          "prompt": "State a similar expression for $\\cos 5\\theta$ in terms of $\\cos\\theta$ and $\\sin\\theta$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Equate real parts",
+              "explanation": "Comparing the real parts of the expansion from (a)(ii):",
+              "math": "\\cos 5\\theta = \\cos^5\\theta - 10\\cos^3\\theta\\sin^2\\theta + 5\\cos\\theta\\sin^4\\theta",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\cos 5\\theta = \\cos^5\\theta - 10\\cos^3\\theta\\sin^2\\theta + 5\\cos\\theta\\sin^4\\theta$ [A1]"
+          ],
+          "examinerNotes": "Notice you do not need to convert $\\sin^2\\theta$ to $1 - \\cos^2\\theta$ because the question asks for $\\cos 5\\theta$ in terms of $\\cos\\theta$ and $\\sin\\theta$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "Let $z = r(\\cos\\alpha + \\mathrm{i}\\sin\\alpha)$, where $\\alpha$ is measured in degrees, be the solution of $z^5 - 1 = 0$ which has the smallest positive argument.",
+          "prompt": "Find the value of $r$ and the value of $\\alpha$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $z^5 = 1$ in modulus-argument form",
+              "explanation": "By De Moivre's theorem, $z^5 = r^5(\\cos 5\\alpha + \\mathrm{i}\\sin 5\\alpha) = 1(\\cos 0^\\circ + \\mathrm{i}\\sin 0^\\circ)$.",
+              "math": "r^5(\\cos 5\\alpha + \\mathrm{i}\\sin 5\\alpha) = 1\\operatorname{cis}(0^\\circ + 360^\\circ k), \\quad k \\in \\mathbb{Z}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the modulus $r$",
+              "explanation": "Since $r > 0$ and $r^5 = 1$:",
+              "math": "r = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the smallest positive argument $\\alpha$ in degrees",
+              "explanation": "Equate arguments: $5\\alpha = 360^\\circ k \\implies \\alpha = 72^\\circ k$. The smallest positive value occurs at $k = 1$.",
+              "math": "\\alpha = 72^\\circ",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Writes $r^5 \\operatorname{cis} 5\\alpha = 1 \\operatorname{cis} 0^\\circ$ [M1]",
+            "$r^5 = 1 \\implies r = 1$ [A1]",
+            "$5\\alpha = 360^\\circ k \\implies \\alpha = 72^\\circ k$ [(M1)]",
+            "$\\alpha = 72^\\circ$ (in degrees) [A1]"
+          ],
+          "examinerNotes": "Pay close attention to the prompt: '$\\alpha$ is measured in degrees'. Giving $\\frac{2\\pi}{5}$ loses the final accuracy mark."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Using (a)(ii) and your answer from (b) show that $16\\sin^4\\alpha - 20\\sin^2\\alpha + 5 = 0$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set $\\sin 5\\alpha = 0$",
+              "explanation": "Since $\\alpha = 72^\\circ$, $5\\alpha = 360^\\circ$, so $\\sin 5\\alpha = \\sin 360^\\circ = 0$. Substitute $\\theta = \\alpha$ into (a)(ii):",
+              "math": "5\\cos^4\\alpha\\sin\\alpha - 10\\cos^2\\alpha\\sin^3\\alpha + \\sin^5\\alpha = 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Divide by $\\sin\\alpha$ and replace $\\cos^2\\alpha$ with $1 - \\sin^2\\alpha$",
+              "explanation": "Since $\\alpha = 72^\\circ$, $\\sin\\alpha \\neq 0$, so we may divide through by $\\sin\\alpha$ and apply the Pythagorean identity $\\cos^2\\alpha = 1 - \\sin^2\\alpha$:",
+              "math": "5(1 - \\sin^2\\alpha)^2 - 10(1 - \\sin^2\\alpha)\\sin^2\\alpha + \\sin^4\\alpha = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand and collect like terms",
+              "explanation": "Expand carefully:",
+              "math": "5(1 - 2\\sin^2\\alpha + \\sin^4\\alpha) - 10\\sin^2\\alpha + 10\\sin^4\\alpha + \\sin^4\\alpha = 0 \\\\ 16\\sin^4\\alpha - 20\\sin^2\\alpha + 5 = 0",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Uses $\\sin(5 \\times 72^\\circ) = 0$ [(M1)]",
+            "$5\\cos^4\\alpha\\sin\\alpha - 10\\cos^2\\alpha\\sin^3\\alpha + \\sin^5\\alpha = 0$ [A1]",
+            "Divides by $\\sin\\alpha \\neq 0$ and substitutes $\\cos^2\\alpha = 1 - \\sin^2\\alpha$ [M1]",
+            "Expands to $5(1 - 2\\sin^2\\alpha + \\sin^4\\alpha) - 10\\sin^2\\alpha + 10\\sin^4\\alpha + \\sin^4\\alpha = 0$ [A1]",
+            "$16\\sin^4\\alpha - 20\\sin^2\\alpha + 5 = 0$ [AG]"
+          ],
+          "examinerNotes": "Always state that $\\sin\\alpha \\neq 0$ (since $\\alpha = 72^\\circ$) when dividing through by $\\sin\\alpha$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Express",
+          "prompt": "Hence express $\\sin 72^\\circ$ in the form $\\dfrac{\\sqrt{a + b\\sqrt{c}}}{d}$ where $a, b, c, d \\in \\mathbb{Z}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Solve the quadratic in $\\sin^2\\alpha$",
+              "explanation": "Apply the Data Booklet quadratic formula to $16(\\sin^2\\alpha)^2 - 20(\\sin^2\\alpha) + 5 = 0$:",
+              "math": "\\sin^2 72^\\circ = \\frac{20 \\pm \\sqrt{(-20)^2 - 4(16)(5)}}{32} = \\frac{20 \\pm \\sqrt{80}}{32} = \\frac{20 \\pm 4\\sqrt{5}}{32} = \\frac{5 \\pm \\sqrt{5}}{8}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Take the square root and write with an integer denominator",
+              "explanation": "Rewrite $\\frac{5 \\pm \\sqrt{5}}{8} = \\frac{10 \\pm 2\\sqrt{5}}{16}$ so the denominator is a perfect square, then take square roots:",
+              "math": "\\sin 72^\\circ = \\pm \\frac{\\sqrt{10 \\pm 2\\sqrt{5}}}{4}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Justify the choice of both positive signs",
+              "explanation": "First, $0^\\circ < 72^\\circ < 180^\\circ \\implies \\sin 72^\\circ > 0$, so the outer sign is $+$. Second, $72^\\circ > 60^\\circ \\implies \\sin 72^\\circ > \\sin 60^\\circ = \\frac{\\sqrt{3}}{2} \\approx 0.866$ (whereas $\\frac{\\sqrt{10 - 2\\sqrt{5}}}{4} \\approx 0.588 = \\sin 36^\\circ$). Hence we must choose the $+$ sign inside the radical as well.",
+              "math": "\\sin 72^\\circ = \\frac{\\sqrt{10 + 2\\sqrt{5}}}{4}",
+              "markTag": "R1A1"
+            }
+          ],
+          "markscheme": [
+            "Applies quadratic formula to solve for $\\sin^2\\alpha$: $\\frac{20 \\pm \\sqrt{400 - 320}}{32}$ [M1A1]",
+            "Simplifies to $\\sin\\alpha = \\pm \\frac{\\sqrt{10 \\pm 2\\sqrt{5}}}{4}$ (or equivalent with integer denominator) [A1]",
+            "Justifies choosing both positive signs (e.g. $72^\\circ > 60^\\circ \\implies \\sin 72^\\circ > \\frac{\\sqrt{3}}{2}$, or GDC verification clearly stated) [R1]",
+            "$\\sin 72^\\circ = \\frac{\\sqrt{10 + 2\\sqrt{5}}}{4}$ [A1]"
+          ],
+          "examinerNotes": "Never skip the reasoning step [R1] explaining why the $+$ sign (not $-$) is chosen inside the square root; the $-$ sign corresponds to $\\sin 36^\\circ$ (since $144^\\circ$ is also a root of $\\sin 5\\theta = 0$)."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz1-q13",
+      "label": "Parachutist Kinematics & Separable Differential Equation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 21,
+      "source": "IB Math HL Paper 2 — May 2015 TZ1 (Q13)",
+      "subtopics": [
+        "Kinematics",
+        "Differential Equations",
+        "Separation of Variables",
+        "Logarithmic Integration"
+      ],
+      "context": "Richard, a marine soldier, steps out of a stationary helicopter, $1000\\text{ m}$ above the ground, at time $t = 0$. Let his height, in metres, above the ground be given by $s(t)$. For the first $10$ seconds his velocity, $v(t)\\text{ m s}^{-1}$, is given by $v(t) = -10t$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find his acceleration $a(t)$ for $t < 10$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Differentiate velocity with respect to time",
+              "explanation": "From the Data Booklet, $a(t) = \\frac{\\mathrm{d}v}{\\mathrm{d}t}$:",
+              "math": "a(t) = \\frac{\\mathrm{d}}{\\mathrm{d}t}(-10t) = -10\\text{ m s}^{-2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$a(t) = -10\\text{ m s}^{-2}$ [A1]"
+          ],
+          "examinerNotes": "The negative sign reflects downward acceleration since height $s(t)$ is measured upwards from the ground."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate $v(10)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $t = 10$ into $v(t)$",
+              "explanation": "Evaluate $v(t) = -10t$ at $t = 10$:",
+              "math": "v(10) = -10(10) = -100\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$v(10) = -100\\text{ m s}^{-1}$ [A1]"
+          ],
+          "examinerNotes": "This value $v(10) = -100$ serves as the initial condition for the second stage ($t \\ge 10$)."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $s(10) = 500$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Integrate velocity to find height $s(t)$",
+              "explanation": "Since $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$, integrate $v(t) = -10t$:",
+              "math": "s(t) = \\int (-10t)\\,\\mathrm{d}t = -5t^2 + c",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the constant of integration using $s(0) = 1000$",
+              "explanation": "At $t = 0$, Richard is $1000\\text{ m}$ above the ground:",
+              "math": "s(0) = 1000 \\implies c = 1000 \\implies s(t) = -5t^2 + 1000",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Evaluate at $t = 10$",
+              "explanation": "Substitute $t = 10$:",
+              "math": "s(10) = -5(10)^2 + 1000 = -500 + 1000 = 500\\text{ m}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Integrates $v(t)$: $s(t) = \\int -10t\\,\\mathrm{d}t = -5t^2 + c$ [M1A1]",
+            "Uses $s(0) = 1000$ to find $c = 1000$ and writes $s(t) = -5t^2 + 1000$ [(M1)A1]",
+            "Substitutes $t = 10$ to get $s(10) = 500$ [AG]"
+          ],
+          "examinerNotes": "You can also write $s(10) = 1000 + \\int_0^{10} (-10t)\\,\\mathrm{d}t = 1000 - 500 = 500$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "At $t = 10$ his parachute opens and his acceleration $a(t)$ is subsequently given by $a(t) = -10 - 5v$, $t \\ge 10$.",
+          "prompt": "Given that $\\dfrac{\\mathrm{d}t}{\\mathrm{d}v} = \\dfrac{1}{\\frac{\\mathrm{d}v}{\\mathrm{d}t}}$, write down $\\dfrac{\\mathrm{d}t}{\\mathrm{d}v}$ in terms of $v$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the reciprocal of $a(t) = \\frac{\\mathrm{d}v}{\\mathrm{d}t}$",
+              "explanation": "Since $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = -10 - 5v$:",
+              "math": "\\frac{\\mathrm{d}t}{\\mathrm{d}v} = \\frac{1}{-10 - 5v}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}t}{\\mathrm{d}v} = \\frac{1}{-10 - 5v}$ [A1]"
+          ],
+          "examinerNotes": "Keep the sign carefully: $-10 - 5v = 5(-2 - v)$ is positive because $v < -2$ for $t \\ge 10$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "You are told that Richard's acceleration, $a(t) = -10 - 5v$, is always positive, for $t \\ge 10$.",
+          "prompt": "Hence show that $t = 10 + \\dfrac{1}{5}\\ln\\!\\left(\\dfrac{98}{-2 - v}\\right)$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Integrate $\\frac{\\mathrm{d}t}{\\mathrm{d}v}$ with respect to $v$",
+              "explanation": "Since $-10 - 5v > 0$ for all $t \\ge 10$, we can integrate directly without losing the sign inside the logarithm:",
+              "math": "t = \\int \\frac{1}{-10 - 5v}\\,\\mathrm{d}v = -\\frac{1}{5}\\ln(-10 - 5v) + c",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Determine the constant of integration $c$",
+              "explanation": "At $t = 10$, $v = -100$, so $-10 - 5(-100) = 490$:",
+              "math": "10 = -\\frac{1}{5}\\ln(490) + c \\implies c = 10 + \\frac{1}{5}\\ln(490)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Combine logarithms and simplify",
+              "explanation": "Use $\\ln A - \\ln B = \\ln(A/B)$ and divide numerator and denominator by $5$:",
+              "math": "t = 10 + \\frac{1}{5}\\ln(490) - \\frac{1}{5}\\ln(-10 - 5v) = 10 + \\frac{1}{5}\\ln\\!\\left(\\frac{490}{-10 - 5v}\\right) = 10 + \\frac{1}{5}\\ln\\!\\left(\\frac{98}{-2 - v}\\right)",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Integrates: $t = -\\frac{1}{5}\\ln(-10 - 5v) + c$ (or $-\\frac{1}{5}\\ln|2+v| + c$) [M1A1]",
+            "Substitutes $t = 10, v = -100$ to find $c = 10 + \\frac{1}{5}\\ln 490$ (or $10 + \\frac{1}{5}\\ln 98$) [M1A1]",
+            "Combines logs: $t = 10 + \\frac{1}{5}\\ln 490 - \\frac{1}{5}\\ln(-10-5v)$ [A1]",
+            "Simplifies to $t = 10 + \\frac{1}{5}\\ln\\left(\\frac{98}{-2 - v}\\right)$ [AG]"
+          ],
+          "examinerNotes": "Never write $\\ln(-98)$! Because $a(t) = -10 - 5v > 0$, we have $-2 - v > 0$, which guarantees the logarithm argument is strictly positive."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Hence find an expression for the velocity, $v$, for $t \\ge 10$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Isolate the logarithm and exponentiate",
+              "explanation": "Rearrange $t = 10 + \\frac{1}{5}\\ln\\left(\\frac{98}{-2 - v}\\right)$:",
+              "math": "5(t - 10) = \\ln\\!\\left(\\frac{98}{-2 - v}\\right) \\implies \\frac{98}{-2 - v} = \\mathrm{e}^{5(t - 10)}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $v$",
+              "explanation": "Invert and isolate $v$:",
+              "math": "-2 - v = 98\\mathrm{e}^{-5(t - 10)} \\implies v = -2 - 98\\mathrm{e}^{-5(t - 10)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Rearranges and exponentiates: $-2 - v = 98\\mathrm{e}^{-5(t-10)}$ [(M1)]",
+            "$v = -2 - 98\\mathrm{e}^{-5(t - 10)}$ [A1]"
+          ],
+          "examinerNotes": "Sanity check: at $t = 10$, $v(10) = -2 - 98(1) = -100$, and as $t \\to \\infty$, $v \\to -2\\text{ m s}^{-1}$ (terminal velocity)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for his height, $s$, above the ground for $t \\ge 10$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Integrate $v(t)$ with respect to $t$",
+              "explanation": "Integrate $\\frac{\\mathrm{d}s}{\\mathrm{d}t} = -2 - 98\\mathrm{e}^{-5(t - 10)}$:",
+              "math": "s(t) = \\int \\left(-2 - 98\\mathrm{e}^{-5(t - 10)}\\right)\\mathrm{d}t = -2t + \\frac{98}{5}\\mathrm{e}^{-5(t - 10)} + k",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find $k$ using $s(10) = 500$",
+              "explanation": "Substitute $t = 10$ and $s = 500$ from part (a)(iii):",
+              "math": "500 = -2(10) + \\frac{98}{5}\\mathrm{e}^{0} + k \\implies 500 = -20 + 19.6 + k \\implies k = 500.4",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write the final expression for $s(t)$",
+              "explanation": "Substitute $k = 500.4$ (or $\\frac{2502}{5}$):",
+              "math": "s(t) = -2t + \\frac{98}{5}\\mathrm{e}^{-5(t - 10)} + 500.4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Integrates $v(t)$: $s(t) = -2t + \\frac{98}{5}\\mathrm{e}^{-5(t-10)} + k$ [M1A1]",
+            "Substitutes $t = 10, s = 500$ to get $k = 500.4$ [M1A1]",
+            "$s(t) = -2t + \\frac{98}{5}\\mathrm{e}^{-5(t-10)} + 500.4$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Watch the sign when integrating $-98\\mathrm{e}^{-5(t-10)}$: dividing by $-5$ turns the minus sign into a plus sign ($+\\frac{98}{5}$)."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $t$ when Richard lands on the ground.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set height $s(t) = 0$",
+              "explanation": "Richard lands on the ground when $s(t) = 0$:",
+              "math": "-2t + \\frac{98}{5}\\mathrm{e}^{-5(t - 10)} + 500.4 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve using a GDC",
+              "explanation": "For $t \\approx 250$, $\\mathrm{e}^{-5(240)} \\approx 0$, so $-2t + 500.4 = 0 \\implies t = 250.2 \\approx 250\\text{ s}$.",
+              "math": "t = 250.2 \\approx 250\\text{ seconds}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $s(t) = 0$ [(M1)]",
+            "$t = 250$ (accept $250.2$) [A1]"
+          ],
+          "examinerNotes": "Because $\\mathrm{e}^{-1200}$ is unimaginably tiny ($< 10^{-520}$), the solution is $t = 250.2\\text{ s}$ to over 500 decimal places, which rounds to $250$ to 3 significant figures."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q1",
+      "label": "Area of a Triangle and the Cosine Rule",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q1)",
+      "subtopics": [
+        "Area of a Triangle",
+        "Cosine Rule",
+        "Trigonometry"
+      ],
+      "context": "In triangle $ABC$, $AB = 5\\text{ cm}$, $BC = 12\\text{ cm}$ and $A\\hat{B}C = 100^\\circ$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the triangle.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet triangle area formula",
+              "explanation": "From the Data Booklet, $\\text{Area} = \\frac{1}{2}ac\\sin B$ where $c = AB = 5\\text{ cm}$, $a = BC = 12\\text{ cm}$, and $B = 100^\\circ$.",
+              "math": "A = \\frac{1}{2} \\times 5 \\times 12 \\times \\sin 100^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using a GDC (degree mode)",
+              "explanation": "Compute $30\\sin 100^\\circ$ and round to 3 significant figures.",
+              "math": "A = 29.5442\\dots \\approx 29.5\\text{ cm}^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$A = \\frac{1}{2} \\times 5 \\times 12 \\times \\sin 100^\\circ$ [(M1)]",
+            "$29.5\\text{ cm}^2$ [A1]"
+          ],
+          "examinerNotes": "Ensure your GDC is in DEGREE mode before evaluating $\\sin 100^\\circ$ and $\\cos 100^\\circ$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $AC$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet Cosine Rule",
+              "explanation": "From the Data Booklet, $b^2 = a^2 + c^2 - 2ac\\cos B$:",
+              "math": "AC^2 = 5^2 + 12^2 - 2(5)(12)\\cos 100^\\circ = 169 - 120\\cos 100^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Take the positive square root",
+              "explanation": "Since $\\cos 100^\\circ < 0$, $AC^2 = 189.8377\\dots$, so:",
+              "math": "AC = \\sqrt{189.8377\\dots} = 13.778\\dots \\approx 13.8\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$AC^2 = 5^2 + 12^2 - 2 \\times 5 \\times 12 \\times \\cos 100^\\circ$ [(M1)]",
+            "$AC = 13.8\\text{ cm}$ [A1]"
+          ],
+          "examinerNotes": "Because $A\\hat{B}C = 100^\\circ > 90^\\circ$, $AC$ must be longer than the right-triangle hypotenuse $\\sqrt{5^2 + 12^2} = 13\\text{ cm}$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q2",
+      "label": "Combinatorics — Selecting Committees",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q2)",
+      "subtopics": [
+        "Combinations",
+        "Counting Principles",
+        "Complementary Counting"
+      ],
+      "context": "From a group of five males and six females, four people are chosen.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine how many possible groups can be chosen.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use the Data Booklet combination formula",
+              "explanation": "There are $5 + 6 = 11$ people in total, and order does not matter, so we choose $4$ from $11$ using $\\binom{n}{r} = \\frac{n!}{r!(n-r)!}$:",
+              "math": "\\binom{11}{4} = \\frac{11 \\times 10 \\times 9 \\times 8}{4 \\times 3 \\times 2 \\times 1}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate",
+              "explanation": "Simplify the fraction (or evaluate `11 nCr 4` on a GDC):",
+              "math": "\\binom{11}{4} = 330",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up $\\binom{11}{4}$ [(M1)]",
+            "$330$ [A1]"
+          ],
+          "examinerNotes": "Order of selection does not matter when forming a group, so use combinations ($\\binom{n}{r}$), not permutations."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Determine how many groups can be formed consisting of two males and two females.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Choose males and females independently and multiply",
+              "explanation": "Choose $2$ males from $5$ in $\\binom{5}{2}$ ways and $2$ females from $6$ in $\\binom{6}{2}$ ways:",
+              "math": "\\binom{5}{2} \\times \\binom{6}{2} = 10 \\times 15",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the product",
+              "explanation": "Multiply the two counts:",
+              "math": "10 \\times 15 = 150",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\binom{5}{2} \\times \\binom{6}{2}$ [M1]",
+            "$150$ [A1]"
+          ],
+          "examinerNotes": "Use the multiplication principle because both selections ('2 males AND 2 females') must occur together."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Determine how many groups can be formed consisting of at least one female.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use complementary counting",
+              "explanation": "The complement of 'at least one female' is 'no females' (all $4$ chosen from the $5$ males), which can happen in $\\binom{5}{4} = 5$ ways.",
+              "math": "\\text{Groups with at least 1 female} = \\binom{11}{4} - \\binom{5}{4} = 330 - 5",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate",
+              "explanation": "Subtract the all-male groups from the total:",
+              "math": "330 - 5 = 325",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Subtracts all-male groups $\\binom{5}{4} = 5$ from $330$ (or sums $\\binom{6}{1}\\binom{5}{3} + \\binom{6}{2}\\binom{5}{2} + \\binom{6}{3}\\binom{5}{1} + \\binom{6}{4}$) [M1]",
+            "$325$ [A1]"
+          ],
+          "examinerNotes": "Complementary counting ($\\text{Total} - \\text{None}$) is much faster and less error-prone than summing four separate cases."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q3",
+      "label": "Sketching and Solving a Modulus-Quadratic Equation",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q3)",
+      "subtopics": [
+        "Modulus Functions",
+        "Curve Sketching",
+        "Symmetry",
+        "GDC Graphing"
+      ],
+      "context": "Consider the function $y = (x - 5)^2 - 2|x - 5| - 9$ for $0 \\le x \\le 10$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = (x - 5)^2 - 2|x - 5| - 9$, for $0 \\le x \\le 10$.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -12,
+            "yMax": 8,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Identify symmetry, endpoints, and turning points",
+              "explanation": "Let $u = |x - 5| \\ge 0$. Then $y = u^2 - 2u - 9 = (u - 1)^2 - 10$, which is symmetric about $x = 5$. Endpoints: at $x = 0$ and $x = 10$ ($u = 5$), $y = 25 - 10 - 9 = 6$. Minima occur when $u = 1$, i.e. $x = 4$ and $x = 6$, giving $(4, -10)$ and $(6, -10)$. At $x = 5$ ($u = 0$), there is a sharp cusp (local maximum) at $(5, -9)$.",
+              "math": "\\text{Endpoints: } (0, 6), (10, 6); \\quad \\text{Minima: } (4, -10), (6, -10); \\quad \\text{Cusp: } (5, -9)",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Draw the complete W-shaped symmetric curve on $0 \\le x \\le 10$",
+              "explanation": "Plot the two parabolic branches meeting at the cusp $(5, -9)$, strictly restricted to the domain $0 \\le x \\le 10$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz2-q3a-modulus-sketch.svg",
+                  "alt": "Sketch of y = (x-5)^2 - 2|x-5| - 9 on [0, 10] showing symmetry about x = 5, two minima at (4, -10) and (6, -10), and cusp at (5, -9)",
+                  "caption": "Answer-key sketch of $y = (x-5)^2 - 2|x-5| - 9$ for $0 \\le x \\le 10$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "General shape showing two local minima and a sharp cusp at $x = 5$ [A1A1]",
+            "Correct domain $0 \\le x \\le 10$ and symmetrical about $x = 5$ [A1]"
+          ],
+          "examinerNotes": "Zoom in near $x = 5$ on your GDC if needed—many students miss the subtle cusp at $(5, -9)$ between the two minima at $(4, -10)$ and $(6, -10)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Hence, or otherwise, solve the equation $(x - 5)^2 - 2|x - 5| - 9 = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve for $|x - 5|$ (or read the $x$-intercepts from the GDC)",
+              "explanation": "Let $u = |x - 5| \\ge 0$. From $(u - 1)^2 - 10 = 0$, we get $u = 1 \\pm \\sqrt{10}$. Since $u \\ge 0$, reject $1 - \\sqrt{10} < 0$, so $|x - 5| = 1 + \\sqrt{10}$.",
+              "math": "|x - 5| = 1 + \\sqrt{10} \\implies x = 5 \\pm (1 + \\sqrt{10})",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write both solutions to 3 significant figures",
+              "explanation": "Evaluate $x = 6 + \\sqrt{10}$ and $x = 4 - \\sqrt{10}$:",
+              "math": "x = 0.8377\\dots \\approx 0.838 \\quad \\text{or} \\quad x = 9.1622\\dots \\approx 9.16",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = 0.838$ (or $4 - \\sqrt{10}$) [A1]",
+            "$x = 9.16$ (or $6 + \\sqrt{10}$) [A1]"
+          ],
+          "examinerNotes": "Both exact forms ($4 - \\sqrt{10}, 6 + \\sqrt{10}$) and 3 s.f. GDC roots ($0.838, 9.16$) are accepted."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q4",
+      "label": "Daily and Weekly Text Messages — Poisson Distribution",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q4)",
+      "subtopics": [
+        "Poisson Distribution",
+        "Expected Value",
+        "Scaling Poisson Mean"
+      ],
+      "context": "Emma acquires a new cell phone for her birthday and receives texts from her friends. It is assumed that the daily number of texts Emma receives follows a Poisson distribution with mean $m = 5$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that on a certain day Emma receives more than $7$ texts.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite the strict inequality using the complement",
+              "explanation": "Let $X \\sim \\mathrm{Po}(5)$ be the daily number of texts. Since $X$ is discrete, $X > 7 \\iff X \\ge 8$:",
+              "math": "\\mathrm{P}(X > 7) = \\mathrm{P}(X \\ge 8) = 1 - \\mathrm{P}(X \\le 7)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate on a GDC",
+              "explanation": "Compute $1 - \\text{poissoncdf}(5, 7)$:",
+              "math": "\\mathrm{P}(X > 7) = 0.133372\\dots \\approx 0.133",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises $X \\sim \\mathrm{Po}(5)$ and computes $\\mathrm{P}(X \\ge 8) = 1 - \\mathrm{P}(X \\le 7)$ [(M1)]",
+            "$0.133$ [A1]"
+          ],
+          "examinerNotes": "Keep the unrounded probability $0.133372\\dots$ in your GDC for part (a)(ii)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the expected number of days in a week on which Emma receives more than $7$ texts.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply by $7$ days in a week",
+              "explanation": "The number of such days in a 7-day week follows $\\mathrm{B}(7, p)$ with $p = \\mathrm{P}(X > 7) = 0.133372\\dots$, so the expected number of days is $7p$:",
+              "math": "\\mathrm{E}(\\text{days}) = 7 \\times 0.133372\\dots = 0.93360\\dots \\approx 0.934\\text{ days}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$7 \\times 0.133372\\dots$ [M1]",
+            "$0.934$ days (also accept $1$ day) [A1]"
+          ],
+          "examinerNotes": "Expected values do not need to be integers—always give 3 significant figures ($0.934$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that Emma receives fewer than $30$ texts during a week.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Scale the Poisson mean to one week",
+              "explanation": "Let $Y$ be the number of texts received in a 7-day week. Since independent Poisson variables add, the weekly mean is $7 \\times 5 = 35$:",
+              "math": "Y \\sim \\mathrm{Po}(35)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Convert 'fewer than 30' to $Y \\le 29$ and evaluate",
+              "explanation": "Because $Y$ is discrete, $\\mathrm{P}(Y < 30) = \\mathrm{P}(Y \\le 29)$. Evaluate `poissoncdf(35, 29)` on a GDC:",
+              "math": "\\mathrm{P}(Y < 30) = \\mathrm{P}(Y \\le 29) = 0.177045\\dots \\approx 0.177",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$Y \\sim \\mathrm{Po}(35)$ [(A1)]",
+            "Evaluates $\\mathrm{P}(Y \\le 29)$ [(M1)]",
+            "$0.177$ [A1]"
+          ],
+          "examinerNotes": "'Fewer than 30' strictly excludes 30, so use $Y \\le 29$, not $Y \\le 30$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q5",
+      "label": "Vector Cross Product and Cartesian Equation of a Plane",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q5)",
+      "subtopics": [
+        "Vector Cross Product",
+        "Cartesian Equation of a Plane",
+        "3D Vectors"
+      ],
+      "context": "Consider the vectors given by $\\boldsymbol{u} = \\boldsymbol{i} + 2\\boldsymbol{j} - 2\\boldsymbol{k}$ and $\\boldsymbol{v} = a\\boldsymbol{i} + b\\boldsymbol{j}$, where $a$ and $b$ are constants.\n\nIt is given that $\\boldsymbol{u} \\times \\boldsymbol{v} = 4\\boldsymbol{i} + b\\boldsymbol{j} + c\\boldsymbol{k}$, where $c$ is a constant.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of each of the constants $a$, $b$ and $c$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Compute $\\boldsymbol{u} \\times \\boldsymbol{v}$ using the Data Booklet cross product formula",
+              "explanation": "With $\\boldsymbol{u} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix}$ and $\\boldsymbol{v} = \\begin{pmatrix} a \\\\ b \\\\ 0 \\end{pmatrix}$:",
+              "math": "\\boldsymbol{u} \\times \\boldsymbol{v} = \\begin{pmatrix} 2(0) - (-2)(b) \\\\ (-2)(a) - 1(0) \\\\ 1(b) - 2(a) \\end{pmatrix} = \\begin{pmatrix} 2b \\\\ -2a \\\\ b - 2a \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Equate components with $4\\boldsymbol{i} + b\\boldsymbol{j} + c\\boldsymbol{k}$",
+              "explanation": "Match the $\\boldsymbol{i}$, $\\boldsymbol{j}$, and $\\boldsymbol{k}$ components:",
+              "math": "\\begin{pmatrix} 2b \\\\ -2a \\\\ b - 2a \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ b \\\\ c \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve sequentially for $b$, $a$, and $c$",
+              "explanation": "From component 1: $2b = 4 \\implies b = 2$. From component 2: $-2a = b = 2 \\implies a = -1$. From component 3: $c = b - 2a = 2 - 2(-1) = 4$.",
+              "math": "a = -1, \\quad b = 2, \\quad c = 4",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "Computes $\\boldsymbol{u} \\times \\boldsymbol{v} = \\begin{pmatrix} 2b \\\\ -2a \\\\ b - 2a \\end{pmatrix}$ [(M1)(A1)]",
+            "Equates to $\\begin{pmatrix} 4 \\\\ b \\\\ c \\end{pmatrix}$ [(M1)]",
+            "$a = -1, b = 2, c = 4$ (award A1 for two correct) [A2]"
+          ],
+          "examinerNotes": "Quick check: $\\boldsymbol{u} \\cdot (\\boldsymbol{u} \\times \\boldsymbol{v}) = 1(4) + 2(2) + (-2)(4) = 0$ and $\\boldsymbol{v} \\cdot (\\boldsymbol{u} \\times \\boldsymbol{v}) = (-1)(4) + 2(2) + 0(4) = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the Cartesian equation of the plane containing the vectors $\\boldsymbol{u}$ and $\\boldsymbol{v}$ and passing through the point $(0, 0, 0)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the normal vector to the plane",
+              "explanation": "Since $\\boldsymbol{u} \\times \\boldsymbol{v}$ is perpendicular to both $\\boldsymbol{u}$ and $\\boldsymbol{v}$, it is a normal vector $\\boldsymbol{n}$ to the plane:",
+              "math": "\\boldsymbol{n} = \\begin{pmatrix} 4 \\\\ 2 \\\\ 4 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Write the Cartesian equation using $\\boldsymbol{r} \\cdot \\boldsymbol{n} = \\boldsymbol{a} \\cdot \\boldsymbol{n}$",
+              "explanation": "Since the plane passes through $(0, 0, 0)$, $\\boldsymbol{a} \\cdot \\boldsymbol{n} = 0$:",
+              "math": "4x + 2y + 4z = 0 \\quad (\\text{or } 2x + y + 2z = 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Identifies normal vector $\\boldsymbol{n} = \\begin{pmatrix} 4 \\\\ 2 \\\\ 4 \\end{pmatrix}$ [(A1)]",
+            "$4x + 2y + 4z = 0$ (or $2x + y + 2z = 0$) [A1]"
+          ],
+          "examinerNotes": "Both $4x + 2y + 4z = 0$ and the simplified form $2x + y + 2z = 0$ earn full marks."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q6",
+      "label": "Logarithmic Transformations and Volume of Revolution",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q6)",
+      "subtopics": [
+        "Graph Transformations",
+        "Logarithm Laws",
+        "Volume of Revolution"
+      ],
+      "context": "The graph of $y = \\ln(5x + 10)$ is obtained from the graph of $y = \\ln x$ by a translation of $a$ units in the direction of the $x$-axis followed by a translation of $b$ units in the direction of the $y$-axis.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Factor inside the logarithm and apply logarithm laws",
+              "explanation": "Factor $5$ out of $5x + 10$ and use the Data Booklet law $\\ln(pq) = \\ln p + \\ln q$:",
+              "math": "y = \\ln\\bigl(5(x + 2)\\bigr) = \\ln(x + 2) + \\ln 5",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Match with the standard translation form",
+              "explanation": "A translation of $a$ units in the $x$-direction and $b$ units in the $y$-direction transforms $y = \\ln x$ into $y = \\ln(x - a) + b$. Comparing $\\ln(x - a) + b = \\ln(x + 2) + \\ln 5$:",
+              "math": "a = -2, \\quad b = \\ln 5 \\; (\\approx 1.61)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Factors $y = \\ln(5(x+2))$ (or writes $y = \\ln(x-a) + b$) [(M1)]",
+            "Applies log law $y = \\ln 5 + \\ln(x+2)$ [(M1)]",
+            "$a = -2$ [A1]",
+            "$b = \\ln 5$ (or $1.61$) [A1]"
+          ],
+          "examinerNotes": "Notice how a horizontal stretch of $y = \\ln x$ by factor $\\frac{1}{5}$ is algebraically identical to a vertical translation upward by $\\ln 5$!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "The region bounded by the graph of $y = \\ln(5x + 10)$, the $x$-axis and the lines $x = \\mathrm{e}$ and $x = 2\\mathrm{e}$, is rotated through $2\\pi$ radians about the $x$-axis. Find the volume generated.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the Data Booklet volume of revolution integral",
+              "explanation": "Use $V = \\pi \\int_{a}^{b} y^2\\,\\mathrm{d}x$ with $y = \\ln(5x + 10)$, $a = \\mathrm{e}$, and $b = 2\\mathrm{e}$:",
+              "math": "V = \\pi \\int_{\\mathrm{e}}^{2\\mathrm{e}} \\bigl[\\ln(5x + 10)\\bigr]^2\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using a GDC",
+              "explanation": "Compute the definite integral numerically on a GDC and round to 3 significant figures:",
+              "math": "V = 99.1879\\dots \\approx 99.2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$V = \\pi \\int_{\\mathrm{e}}^{2\\mathrm{e}} [\\ln(5x+10)]^2\\,\\mathrm{d}x$ [(M1)]",
+            "$V = 99.2$ [A1]"
+          ],
+          "examinerNotes": "Be sure to square the entire logarithm $[\\ln(5x+10)]^2$ rather than writing $\\ln((5x+10)^2)$."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q7",
+      "label": "System of Three Linear Equations & Cartesian Line of Intersection",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 9,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q7)",
+      "subtopics": [
+        "Systems of Linear Equations",
+        "Row Reduction",
+        "Planes in 3D",
+        "Cartesian Equation of a Line"
+      ],
+      "context": "Consider the following system of equations:\n$$2x + y + 6z = 0$$\n$$4x + 3y + 14z = 4$$\n$$2x - 2y + (\\alpha - 2)z = \\beta - 12.$$",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find conditions on $\\alpha$ and $\\beta$ for which the system has no solutions.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Eliminate $x$ from equations 2 and 3",
+              "explanation": "Perform row operations $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 - R_1$:",
+              "math": "2x + y + 6z = 0 \\\\ y + 2z = 4 \\\\ -3y + (\\alpha - 8)z = \\beta - 12",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Eliminate $y$ from equation 3",
+              "explanation": "Perform $R_3 \\leftarrow R_3 + 3R_2$:",
+              "math": "2x + y + 6z = 0 \\\\ y + 2z = 4 \\\\ (\\alpha - 2)z = \\beta",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the condition for no solutions",
+              "explanation": "The third equation $(\\alpha - 2)z = \\beta$ is inconsistent ($0z = \\beta \\neq 0$) when:",
+              "math": "\\alpha = 2 \\quad \\text{and} \\quad \\beta \\neq 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts row reduction (e.g. $R_2 - 2R_1$ and $R_3 - R_1$) [M1]",
+            "Obtains $y + 2z = 4$ and $-3y + (\\alpha - 8)z = \\beta - 12$ [A1]",
+            "Reduces third equation to $(\\alpha - 2)z = \\beta$ [A1]",
+            "No solutions if $\\alpha = 2$ and $\\beta \\neq 0$ [A1]"
+          ],
+          "examinerNotes": "Keeping the augmented matrix neat during row reduction makes all three cases in part (a) immediately transparent."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find conditions on $\\alpha$ and $\\beta$ for which the system has only one solution.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Require a unique value of $z$",
+              "explanation": "From $(\\alpha - 2)z = \\beta$, there is a unique solution for $z$ (and hence unique $x, y$) whenever the coefficient of $z$ is non-zero, regardless of $\\beta$:",
+              "math": "\\alpha \\neq 2 \\quad (\\beta \\in \\mathbb{R})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "One solution if $\\alpha \\neq 2$ [A1]"
+          ],
+          "examinerNotes": "There is no restriction on $\\beta$ when $\\alpha \\neq 2$."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find conditions on $\\alpha$ and $\\beta$ for which the system has an infinite number of solutions.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Require the third equation to reduce to $0 = 0$",
+              "explanation": "From $(\\alpha - 2)z = \\beta$, the system is consistent with a free parameter $z$ when both sides vanish:",
+              "math": "\\alpha = 2 \\quad \\text{and} \\quad \\beta = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Infinite solutions if $\\alpha = 2$ and $\\beta = 0$ [A1]"
+          ],
+          "examinerNotes": "Geometrically, this means the three planes intersect along a common straight line."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "In the case where the number of solutions is infinite, find the general solution of the system of equations in Cartesian form.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $y$ and $x$ in terms of the free parameter $z$",
+              "explanation": "From the reduced system $y + 2z = 4$ and $2x + y + 6z = 0$:",
+              "math": "y = 4 - 2z \\\\ 2x = -y - 6z = -(4 - 2z) - 6z = -4 - 4z \\implies x = -2 - 2z",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Convert parametric equations to Cartesian form",
+              "explanation": "Solve each equation for $z$: $z = \\frac{x + 2}{-2}$ and $z = \\frac{y - 4}{-2}$. Equating them gives the Cartesian equation of the line:",
+              "math": "\\frac{x + 2}{-2} = \\frac{y - 4}{-2} = \\frac{z}{1} \\quad \\left(\\text{or } \\frac{x + 2}{2} = \\frac{y - 4}{2} = -z\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y = 4 - 2z$ [A1]",
+            "$x = -2 - 2z$ [A1]",
+            "Cartesian equation $\\frac{x + 2}{-2} = \\frac{y - 4}{-2} = \\frac{z}{1}$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Make sure to give the final answer in Cartesian form (as requested), not just vector or parametric form."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q8",
+      "label": "Goat Grazing Area — Circular Sector & GDC Equation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 10,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q8)",
+      "subtopics": [
+        "Circular Sectors",
+        "Right-Angled Trigonometry",
+        "Area of Composite Shapes",
+        "GDC Equation Solving"
+      ],
+      "context": "Farmer Bill owns a rectangular field, $10\\text{ m}$ by $4\\text{ m}$. Bill attaches a rope to a wooden post at one corner of his field, and attaches the other end to his goat Gruff.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Calculate",
+          "prompt": "Given that the rope is $5\\text{ m}$ long, calculate the percentage of Bill's field that Gruff is able to graze. Give your answer correct to the nearest integer.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Decompose the grazed region into a right triangle and a circular sector",
+              "explanation": "Since the rope length $5\\text{ m}$ exceeds the $4\\text{ m}$ width of the field, the circular arc meets the opposite $10\\text{ m}$ edge at distance $\\sqrt{5^2 - 4^2} = 3\\text{ m}$ from the corner. The grazed region splits into a $3\\text{ m} \\times 4\\text{ m}$ right triangle and a circular sector of radius $5\\text{ m}$ and central angle $\\theta = \\arcsin\\!\\left(\\frac{4}{5}\\right)$ radians.",
+              "math": "A_{\\text{triangle}} = \\frac{1}{2} \\times 3 \\times 4 = 6\\text{ m}^2, \\quad \\theta = \\arcsin\\!\\left(\\frac{4}{5}\\right)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz2-q8a-goat-grazing.svg",
+                  "alt": "Diagram of 10 m by 4 m rectangular field with 5 m rope anchored at bottom-left corner, splitting grazed region into a 3-4-5 right triangle and a circular sector",
+                  "caption": "Decomposition of Gruff's grazed area for a $5\\text{ m}$ rope into a right triangle ($6\\text{ m}^2$) and a circular sector of radius $5\\text{ m}$."
+                }
+              ]
+            },
+            {
+              "label": "Find the area of the circular sector",
+              "explanation": "Using the Data Booklet formula $A = \\frac{1}{2}r^2\\theta$ (with $\\theta$ in radians):",
+              "math": "A_{\\text{sector}} = \\frac{1}{2}(5)^2 \\arcsin\\!\\left(\\frac{4}{5}\\right) = 11.59119\\dots\\text{ m}^2",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the total grazed area and percentage of the field",
+              "explanation": "The total field area is $10 \\times 4 = 40\\text{ m}^2$. Sum the two regions and divide by $40$:",
+              "math": "A_{\\text{total}} = 6 + 11.59119\\dots = 17.59119\\dots\\text{ m}^2 \\\\ \\text{Percentage} = \\frac{17.59119\\dots}{40} \\times 100\\% = 43.978\\dots\\% \\approx 44\\%",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Area of triangle $= \\frac{1}{2} \\times 3 \\times 4 = 6$ [A1]",
+            "Area of sector $= \\frac{1}{2}(5)^2 \\arcsin\\left(\\frac{4}{5}\\right) = 11.5911\\dots$ (or $\\int_0^4 \\sqrt{25 - x^2}\\,\\mathrm{d}x$ [M1A1]) [A1]",
+            "Total area $= 17.5911\\dots\\text{ m}^2$ [(A1)]",
+            "Percentage $= 44\\%$ (nearest integer) [A1]"
+          ],
+          "examinerNotes": "Make sure $\\arcsin(4/5)$ is evaluated in RADIANS when using $A = \\frac{1}{2}r^2\\theta$!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "Bill replaces Gruff's rope with another, this time of length $a$, $4 < a < 10$, so that Gruff can now graze exactly one half of Bill's field.",
+          "prompt": "Show that $a$ satisfies the equation\n$$a^2\\arcsin\\!\\left(\\dfrac{4}{a}\\right) + 4\\sqrt{a^2 - 16} = 40.$$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express the triangle and sector areas in terms of $a$",
+              "explanation": "By Pythagoras, the horizontal leg of the right triangle is $\\sqrt{a^2 - 4^2} = \\sqrt{a^2 - 16}$, and the sector angle is $\\theta = \\arcsin\\!\\left(\\frac{4}{a}\\right)$.",
+              "math": "A_{\\text{triangle}} = \\frac{1}{2} \\times 4 \\times \\sqrt{a^2 - 16} = 2\\sqrt{a^2 - 16}, \\quad A_{\\text{sector}} = \\frac{1}{2}a^2\\arcsin\\!\\left(\\frac{4}{a}\\right)",
+              "markTag": "A1(A1)A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz2-q8b-goat-general.svg",
+                  "alt": "General diagram for rope length a (4 < a < 10) showing right triangle with base sqrt(a^2 - 16) and sector with angle theta = arcsin(4/a)",
+                  "caption": "General grazed region for rope length $a$ ($4 < a < 10$)."
+                }
+              ]
+            },
+            {
+              "label": "Set total grazed area equal to half the field ($20\\text{ m}^2$) and rearrange",
+              "explanation": "Half of $40\\text{ m}^2$ is $20\\text{ m}^2$. Equate and multiply through by $2$:",
+              "math": "\\frac{1}{2}a^2\\arcsin\\!\\left(\\frac{4}{a}\\right) + 2\\sqrt{a^2 - 16} = 20 \\implies a^2\\arcsin\\!\\left(\\frac{4}{a}\\right) + 4\\sqrt{a^2 - 16} = 40",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Area of triangle $= \\frac{1}{2} \\times 4 \\times \\sqrt{a^2 - 16}$ [A1]",
+            "$\\theta = \\arcsin\\left(\\frac{4}{a}\\right)$ [(A1)]",
+            "Area of sector $= \\frac{1}{2}a^2\\arcsin\\left(\\frac{4}{a}\\right)$ [A1]",
+            "Sets sum equal to $20$: $2\\sqrt{a^2 - 16} + \\frac{1}{2}a^2\\arcsin\\left(\\frac{4}{a}\\right) = 20$ [A1]",
+            "Rearranges to $a^2\\arcsin\\left(\\frac{4}{a}\\right) + 4\\sqrt{a^2 - 16} = 40$ [AG]"
+          ],
+          "examinerNotes": "You can also derive this by evaluating $\\int_0^4 \\sqrt{a^2 - x^2}\\,\\mathrm{d}x = 20$ with the trigonometric substitution $x = a\\sin\\theta$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve the equation numerically on a GDC (radian mode)",
+              "explanation": "Graph $y = a^2\\arcsin\\!\\left(\\frac{4}{a}\\right) + 4\\sqrt{a^2 - 16} - 40$ on $4 < a < 10$ (in radian mode) and find the root.",
+              "math": "a = 5.52978\\dots \\approx 5.53\\text{ m}",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "$a = 5.53$ (m) [A2]"
+          ],
+          "examinerNotes": "Since $a = 5\\text{ m}$ gave $44\\%$ of the field in part (a), a slightly longer rope $a \\approx 5.53\\text{ m}$ to reach $50\\%$ is completely consistent."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q9",
+      "label": "Conditional Probability & Tree Diagram — Natasha's Trips",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q9)",
+      "subtopics": [
+        "Tree Diagrams",
+        "Law of Total Probability",
+        "Conditional Probability",
+        "Bayes' Theorem"
+      ],
+      "context": "Natasha lives in Chicago and has relatives in Nashville and St. Louis. Each time she visits her relatives, she either flies or drives.\n\nWhen travelling to Nashville, the probability that she drives is $\\dfrac{4}{5}$, and when travelling to St. Louis, the probability that she flies is $\\dfrac{1}{3}$.\n\nGiven that the probability that she drives when visiting her relatives is $\\dfrac{13}{18}$, find the probability that for a particular trip,",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "she travels to Nashville;",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Define an unknown probability $x$ and draw a tree diagram",
+              "explanation": "Let $x = \\mathrm{P}(\\text{Nashville})$, so $\\mathrm{P}(\\text{St. Louis}) = 1 - x$. For St. Louis, $\\mathrm{P}(\\text{Drive} \\mid \\text{St. Louis}) = 1 - \\frac{1}{3} = \\frac{2}{3}$.",
+              "math": "\\mathrm{P}(N) = x, \\quad \\mathrm{P}(S) = 1 - x, \\quad \\mathrm{P}(D \\mid N) = \\frac{4}{5}, \\quad \\mathrm{P}(D \\mid S) = \\frac{2}{3}",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz2-q9a-tree-diagram.svg",
+                  "alt": "Probability tree diagram with branches Nashville (x) to Drive (4/5), Fly (1/5) and St. Louis (1-x) to Drive (2/3), Fly (1/3)",
+                  "caption": "Tree diagram modelling Natasha's destination and mode of travel."
+                }
+              ]
+            },
+            {
+              "label": "Apply the law of total probability for driving",
+              "explanation": "Set $\\mathrm{P}(D) = \\mathrm{P}(N)\\mathrm{P}(D \\mid N) + \\mathrm{P}(S)\\mathrm{P}(D \\mid S) = \\frac{13}{18}$:",
+              "math": "\\frac{4}{5}x + \\frac{2}{3}(1 - x) = \\frac{13}{18}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve for $x$",
+              "explanation": "Collect $x$ terms on the left and constants on the right:",
+              "math": "\\left(\\frac{4}{5} - \\frac{2}{3}\\right)x = \\frac{13}{18} - \\frac{2}{3} \\implies \\frac{2}{15}x = \\frac{1}{18} \\implies x = \\frac{15}{36} = \\frac{5}{12}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up tree diagram or equation with unknown $x = \\mathrm{P}(\\text{Nashville})$ [M1]",
+            "$\\frac{4}{5}x + \\frac{2}{3}(1 - x) = \\frac{13}{18}$ [A1]",
+            "$x = \\frac{5}{12}$ (or $0.417$) [A1]"
+          ],
+          "examinerNotes": "Watch carefully: for Nashville we are given $\\mathrm{P}(\\text{Drive}) = \\frac{4}{5}$, whereas for St. Louis we are given $\\mathrm{P}(\\text{Fly}) = \\frac{1}{3}$, so $\\mathrm{P}(\\text{Drive} \\mid \\text{St. Louis}) = \\frac{2}{3}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "she is on her way to Nashville, given that she is flying.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet conditional probability / Bayes' theorem formula",
+              "explanation": "We want $\\mathrm{P}(N \\mid F) = \\frac{\\mathrm{P}(N \\cap F)}{\\mathrm{P}(F)}$. Note that $\\mathrm{P}(F) = 1 - \\mathrm{P}(D) = 1 - \\frac{13}{18} = \\frac{5}{18}$ and $\\mathrm{P}(F \\mid N) = 1 - \\frac{4}{5} = \\frac{1}{5}$.",
+              "math": "\\mathrm{P}(N \\mid F) = \\frac{\\mathrm{P}(N)\\,\\mathrm{P}(F \\mid N)}{\\mathrm{P}(F)} = \\frac{\\frac{5}{12} \\times \\frac{1}{5}}{1 - \\frac{13}{18}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify the fraction",
+              "explanation": "Evaluate numerator $\\frac{1}{12}$ divided by denominator $\\frac{5}{18}$:",
+              "math": "\\mathrm{P}(N \\mid F) = \\frac{1/12}{5/18} = \\frac{18}{60} = \\frac{3}{10} = 0.3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts conditional probability $\\mathrm{P}(N \\mid F) = \\frac{\\mathrm{P}(N \\cap F)}{\\mathrm{P}(F)}$ [M1]",
+            "$\\frac{\\frac{5}{12} \\times \\frac{1}{5}}{1 - \\frac{13}{18}}$ (or $\\frac{\\frac{5}{12} \\times \\frac{1}{5}}{\\frac{1}{12} + \\frac{7}{36}}$) [A1]",
+            "$\\frac{3}{10}$ (or $0.3$) [A1]"
+          ],
+          "examinerNotes": "Using $\\mathrm{P}(F) = 1 - \\frac{13}{18} = \\frac{5}{18}$ directly from the given information is faster than summing the two flying branches."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q10",
+      "label": "Turnip Weights — Normal, Binomial & Conditional Probability",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 12,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q10)",
+      "subtopics": [
+        "Normal Distribution",
+        "Binomial Distribution",
+        "Inverse Normal",
+        "Conditional Probability"
+      ],
+      "context": "This question models the weights of turnips grown by two farmers using normal, binomial, and conditional distributions.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Calculate",
+          "context": "Farmer Suzie grows turnips and the weights of her turnips are normally distributed with a mean of $122\\text{ g}$ and standard deviation of $14.7\\text{ g}$.",
+          "prompt": "Calculate the percentage of Suzie's turnips that weigh between $110\\text{ g}$ and $130\\text{ g}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $\\mathrm{P}(110 < X < 130)$ on a GDC",
+              "explanation": "Let $X \\sim \\mathrm{N}(122, 14.7^2)$. Use `normalcdf(110, 130, 122, 14.7)`:",
+              "math": "\\mathrm{P}(110 < X < 130) = 0.499697\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Convert to a percentage to 3 significant figures",
+              "explanation": "Multiply by $100\\%$:",
+              "math": "49.9697\\dots\\% \\approx 50.0\\%",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Computes $\\mathrm{P}(110 < X < 130) = 0.49969\\dots$ [(M1)]",
+            "$50.0\\%$ (accept $50\\%$; award M1A0 for $0.500$) [A1]"
+          ],
+          "examinerNotes": "Read carefully: the question asks for a PERCENTAGE, so giving $0.500$ instead of $50.0\\%$ loses the accuracy mark."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Suzie has $100$ turnips to take to market. Find the expected number weighing more than $130\\text{ g}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the probability a single turnip weighs more than $130\\text{ g}$",
+              "explanation": "Using $X \\sim \\mathrm{N}(122, 14.7^2)$ on a GDC:",
+              "math": "\\mathrm{P}(X > 130) = 1 - \\mathrm{P}(X \\le 130) = 1 - 0.706854\\dots = 0.293146\\dots",
+              "markTag": "M1"
+            },
+            {
+              "label": "Multiply by $n = 100$",
+              "explanation": "Expected number $= np = 100 \\times 0.293146\\dots$:",
+              "math": "\\mathrm{E}(Y) = 29.3146\\dots \\approx 29.3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X > 130) = 0.2931\\dots$ [M1]",
+            "Expected number $= 29.3$ (also accept $29$) [A1]"
+          ],
+          "examinerNotes": "Store the full unrounded probability $p = 0.293146\\dots$ for part (a)(iii)."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that at least $30$ of the $100$ turnips weigh more than $130\\text{ g}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Model with a binomial distribution",
+              "explanation": "Let $Y$ be the number of turnips out of $100$ weighing more than $130\\text{ g}$. Then $Y \\sim \\mathrm{B}(100, 0.293146\\dots)$.",
+              "math": "\\mathrm{P}(Y \\ge 30) = 1 - \\mathrm{P}(Y \\le 29)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate on a GDC",
+              "explanation": "Compute $1 - \\text{binomcdf}(100, 0.293146\\dots, 29)$:",
+              "math": "\\mathrm{P}(Y \\ge 30) = 0.477714\\dots \\approx 0.478",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises $Y \\sim \\mathrm{B}(100, 0.293\\dots)$ [M1]",
+            "$\\mathrm{P}(Y \\ge 30) = 0.478$ [A1]"
+          ],
+          "examinerNotes": "'At least 30' means $Y \\ge 30 = 1 - \\mathrm{P}(Y \\le 29)$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Farmer Ray also grows turnips and the weights of his turnips are normally distributed with a mean of $144\\text{ g}$. Ray only takes to market turnips that weigh more than $130\\text{ g}$. Over a period of time, Ray finds he has to reject $1$ in $15$ turnips due to their being underweight.",
+          "prompt": "Find the standard deviation of the weights of Ray's turnips.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Standardize the rejection probability",
+              "explanation": "Let $W \\sim \\mathrm{N}(144, \\sigma^2)$ be the weight of Ray's turnips. Rejecting $1$ in $15$ means $\\mathrm{P}(W \\le 130) = \\frac{1}{15}$. Using the Data Booklet $z$-score formula $z = \\frac{x - \\mu}{\\sigma}$:",
+              "math": "\\mathrm{P}\\!\\left(Z \\le \\frac{130 - 144}{\\sigma}\\right) = \\frac{1}{15} = 0.066667\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Find the inverse standard normal $z$-value and solve for $\\sigma$",
+              "explanation": "From `invNorm(1/15, 0, 1)`, $z = -1.501086\\dots$:",
+              "math": "\\frac{-14}{\\sigma} = -1.501086\\dots \\implies \\sigma = \\frac{14}{1.501086\\dots} = 9.32658\\dots \\approx 9.33\\text{ g}",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\mathrm{P}(W \\le 130) = \\frac{1}{15}$ [(M1)]",
+            "Standardizes: $\\frac{14}{\\sigma} = 1.501\\dots$ [(A1)]",
+            "$\\sigma = 9.33\\text{ g}$ [A1]"
+          ],
+          "examinerNotes": "Store the unrounded $\\sigma = 9.32658\\dots$ in your GDC for part (b)(ii)."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Ray has $200$ turnips to take to market. Find the expected number weighing more than $150\\text{ g}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Recognise the conditional probability (market turnips already weigh $> 130\\text{ g}$)",
+              "explanation": "Ray ONLY takes turnips weighing more than $130\\text{ g}$ to market, so we need $\\mathrm{P}(W > 150 \\mid W > 130)$:",
+              "math": "\\mathrm{P}(W > 150 \\mid W > 130) = \\frac{\\mathrm{P}(W > 150)}{\\mathrm{P}(W > 130)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the conditional probability",
+              "explanation": "Using $W \\sim \\mathrm{N}(144, 9.32658\\dots^2)$, $\\mathrm{P}(W > 150) = 0.260008\\dots$ and $\\mathrm{P}(W > 130) = 1 - \\frac{1}{15} = \\frac{14}{15} = 0.93333\\dots$:",
+              "math": "\\mathrm{P}(W > 150 \\mid W > 130) = \\frac{0.260008\\dots}{14/15} = 0.278579\\dots \\approx 0.279",
+              "markTag": "A1"
+            },
+            {
+              "label": "Multiply by $200$ market turnips",
+              "explanation": "Find the expected number out of $200$:",
+              "math": "\\text{Expected number} = 200 \\times 0.278579\\dots = 55.7159\\dots \\approx 55.7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up conditional probability $\\mathrm{P}(W > 150 \\mid W > 130) = \\frac{\\mathrm{P}(W > 150)}{\\mathrm{P}(W > 130)}$ [M1]",
+            "Evaluates $\\frac{0.2600\\dots}{14/15} = 0.27858\\dots$ ($0.279$) [A1]",
+            "Expected number $= 55.7$ [A1]"
+          ],
+          "examinerNotes": "Classic IB trap: 'turnips to take to market' means they have already passed the $W > 130\\text{ g}$ filter, so you must divide by $\\mathrm{P}(W > 130) = \\frac{14}{15}$!"
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q11",
+      "label": "Implicit Differentiation, Normal Line & Parallel Tangents",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q11)",
+      "subtopics": [
+        "Implicit Differentiation",
+        "Normal Lines",
+        "Parallel Tangents",
+        "Coordinate Geometry"
+      ],
+      "context": "A curve is defined by $x^2 - 5xy + y^2 = 7$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{5y - 2x}{2y - 5x}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate both sides implicitly with respect to $x$",
+              "explanation": "Apply the product rule to $-5xy$ and the chain rule to $y^2$:",
+              "math": "2x - \\left(5y + 5x\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Factor and isolate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Group all $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ terms on the left and remaining terms on the right:",
+              "math": "(2y - 5x)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 5y - 2x \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{5y - 2x}{2y - 5x}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempts implicit differentiation [M1]",
+            "Correctly differentiates $x^2 - 5xy$: $2x - 5y - 5x\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ [A1]",
+            "Correctly differentiates $y^2 = 7$: $+ 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ [A1]",
+            "Rearranges to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{5y - 2x}{2y - 5x}$ [AG]"
+          ],
+          "examinerNotes": "Watch the negative sign when distributing over the product rule for $-5xy$: it produces $-5y - 5x\\frac{\\mathrm{d}y}{\\mathrm{d}x}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the equation of the normal to the curve at the point $(6, 1)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the tangent gradient at $(6, 1)$",
+              "explanation": "Substitute $x = 6$ and $y = 1$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$:",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{(6,1)} = \\frac{5(1) - 2(6)}{2(1) - 5(6)} = \\frac{-7}{-28} = \\frac{1}{4}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the normal gradient",
+              "explanation": "The normal is perpendicular to the tangent, so take the negative reciprocal:",
+              "math": "m_{\\text{normal}} = -\\frac{1}{1/4} = -4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the equation of the normal line",
+              "explanation": "Use point-slope form through $(6, 1)$:",
+              "math": "y - 1 = -4(x - 6) \\implies y = -4x + 25",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{4}$ at $(6, 1)$ [A1]",
+            "Gradient of normal $= -4$ [A1]",
+            "Substitutes $(6, 1)$ into line equation [M1]",
+            "$y = -4x + 25$ (accept $y - 1 = -4(x - 6)$) [A1]"
+          ],
+          "examinerNotes": "Check that $(6, 1)$ lies on the curve: $6^2 - 5(6)(1) + 1^2 = 36 - 30 + 1 = 7$. Everything checks out!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the distance between the two points on the curve where each tangent is parallel to the line $y = x$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Set the tangent gradient equal to $1$",
+              "explanation": "The line $y = x$ has gradient $1$, so set $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1$:",
+              "math": "\\frac{5y - 2x}{2y - 5x} = 1 \\implies 5y - 2x = 2y - 5x \\implies 3y = -3x \\implies y = -x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $y = -x$ into the curve equation",
+              "explanation": "Substitute $y = -x$ into $x^2 - 5xy + y^2 = 7$:",
+              "math": "x^2 - 5x(-x) + (-x)^2 = 7 \\implies 7x^2 = 7 \\implies x = \\pm 1",
+              "markTag": "M1(A1)A1"
+            },
+            {
+              "label": "Identify both points on the curve",
+              "explanation": "Using $y = -x$, the two points are:",
+              "math": "(1, -1) \\quad \\text{and} \\quad (-1, 1)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Calculate the distance between the two points",
+              "explanation": "Use the distance formula $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$:",
+              "math": "d = \\sqrt{(1 - (-1))^2 + (-1 - 1)^2} = \\sqrt{2^2 + (-2)^2} = \\sqrt{8} = 2\\sqrt{2} \\; (\\approx 2.83)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\frac{5y - 2x}{2y - 5x} = 1$ [M1]",
+            "Simplifies to $y = -x$ [A1]",
+            "Substitutes into $x^2 - 5xy + y^2 = 7$ to get $7x^2 = 7$ [M1(A1)]",
+            "$x = \\pm 1$ [A1]",
+            "Points $(1, -1)$ and $(-1, 1)$ [(A1)]",
+            "Distance $= \\sqrt{8} = 2\\sqrt{2}$ [(M1)A1]"
+          ],
+          "examinerNotes": "Always check that $2y - 5x \\neq 0$ at the found points: at $(1, -1)$, $2(-1) - 5(1) = -7 \\neq 0$, confirming the gradient is well-defined."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q12",
+      "label": "Piecewise Kinematics — Displacement-Time Graph & Cosine Model",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q12)",
+      "subtopics": [
+        "Kinematics",
+        "Integration of Velocity",
+        "Curve Sketching",
+        "Piecewise Continuity",
+        "Trigonometric Equations"
+      ],
+      "context": "A particle moves in a straight line; its velocity $v\\text{ m s}^{-1}$ at time $t$ seconds is given by\n$$v = 9t - 3t^2, \\quad 0 \\le t \\le 5.$$\nAt time $t = 0$, the displacement $s$ of the particle from an origin $O$ is $3\\text{ m}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the displacement of the particle when $t = 4$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Integrate velocity to find $s(t)$",
+              "explanation": "Since $s(t) = \\int v(t)\\,\\mathrm{d}t$, integrate $9t - 3t^2$:",
+              "math": "s(t) = \\int (9t - 3t^2)\\,\\mathrm{d}t = \\frac{9}{2}t^2 - t^3 + c",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply $s(0) = 3$ and evaluate at $t = 4$",
+              "explanation": "At $t = 0$, $s = 3 \\implies c = 3$, so $s(t) = 3 + \\frac{9}{2}t^2 - t^3$. Substitute $t = 4$:",
+              "math": "s(4) = 3 + \\frac{9}{2}(16) - 64 = 3 + 72 - 64 = 11\\text{ m}",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Integrates $v$: $s = \\frac{9}{2}t^2 - t^3 + c$ (or $s(4) = 3 + \\int_0^4 (9t - 3t^2)\\,\\mathrm{d}t$) [(M1)]",
+            "Uses $s(0) = 3$ to get $c = 3$ [(A1)]",
+            "$s = 11\\text{ m}$ [A1]"
+          ],
+          "examinerNotes": "Finding the explicit expression $s(t) = 3 + \\frac{9}{2}t^2 - t^3$ here also directly prepares you for part (b)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch a displacement/time graph for the particle, $0 \\le t \\le 5$, showing clearly where the curve meets the axes and the coordinates of the points where the displacement takes greatest and least values.",
+          "marks": 5,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "t",
+            "yLabel": "s",
+            "xMin": 0,
+            "xMax": 5.5,
+            "xStep": 1,
+            "yMin": -12,
+            "yMax": 20,
+            "yStep": 5
+          },
+          "steps": [
+            {
+              "label": "Find the intercepts and extreme values on $0 \\le t \\le 5$",
+              "explanation": "From $s(t) = 3 + \\frac{9}{2}t^2 - t^3$: the $s$-intercept is $(0, 3)$. Setting $v(t) = 3t(3 - t) = 0$ gives stationary points at $t = 0$ and $t = 3$, where $s(3) = 3 + 40.5 - 27 = 16.5$ (global maximum). At the right endpoint $t = 5$, $s(5) = 3 + 112.5 - 125 = -9.5$ (global minimum). Using a GDC, the $t$-intercept is $t = 4.639\\dots \\approx 4.64$.",
+              "math": "s\\text{-intercept: } (0, 3), \\quad \\text{Max: } (3, 16.5), \\quad t\\text{-intercept: } (4.64, 0), \\quad \\text{Min: } (5, -9.5)",
+              "markTag": "(A1)A1A1A1"
+            },
+            {
+              "label": "Draw the complete labelled sketch on $0 \\le t \\le 5$",
+              "explanation": "Plot the smooth cubic curve starting with horizontal tangent at $(0, 3)$, rising to $(3, 16.5)$, crossing the $t$-axis at $(4.64, 0)$, and ending at $(5, -9.5)$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2015-paper-2/tz2-q12b-displacement-sketch.svg",
+                  "alt": "Displacement-time graph s(t) = 3 + 4.5t^2 - t^3 for 0 <= t <= 5 showing (0, 3), Max (3, 16.5), t-intercept (4.64, 0), and Min (5, -9.5)",
+                  "caption": "Answer-key displacement–time graph for $0 \\le t \\le 5$ with all required intercepts and extrema labelled."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Uses $s = 3 + \\frac{9}{2}t^2 - t^3$ [(A1)]",
+            "Correct cubic shape over $0 \\le t \\le 5$ [A1]",
+            "Maximum labelled at $(3, 16.5)$ [A1]",
+            "$t$-intercept at $4.64$ and $s$-intercept at $3$ [A1]",
+            "Minimum labelled at $(5, -9.5)$ [A1]"
+          ],
+          "examinerNotes": "Always check BOTH stationary points and endpoints on a closed interval $[0, 5]$ when finding greatest and least values."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "For $t > 5$, the displacement of the particle is given by $s = a + b\\cos\\!\\left(\\dfrac{2\\pi t}{5}\\right)$ such that $s$ is continuous for all $t \\ge 0$.",
+          "prompt": "Given further that $s = 16.5$ when $t = 7.5$, find the values of $a$ and $b$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form two simultaneous equations using continuity at $t = 5$ and the point $(7.5, 16.5)$",
+              "explanation": "Continuity at $t = 5$ requires $\\lim_{t \\to 5^+} s(t) = s(5) = -9.5$. Substitute $t = 5$ ($\\cos 2\\pi = 1$) and $t = 7.5$ ($\\cos 3\\pi = -1$):",
+              "math": "a + b\\cos(2\\pi) = -9.5 \\implies a + b = -9.5 \\\\ a + b\\cos(3\\pi) = 16.5 \\implies a - b = 16.5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve simultaneously for $a$ and $b$",
+              "explanation": "Add the two equations to find $2a = 7$, then substitute to find $b$:",
+              "math": "a = \\frac{7}{2} = 3.5, \\quad b = -9.5 - 3.5 = -13",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Forms simultaneous equations $a + b\\cos(2\\pi) = -9.5$ and $a + b\\cos(3\\pi) = 16.5$ [(M1)]",
+            "$a = \\frac{7}{2}$ (or $3.5$) [A1]",
+            "$b = -13$ [A1]"
+          ],
+          "examinerNotes": "Continuity of $s(t)$ at $t = 5$ means the two pieces must meet at the same displacement $s(5) = -9.5$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the times $t_1$ and $t_2$ ($0 < t_1 < t_2 < 8$) when the particle returns to its starting point.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find $t_1$ on $0 < t \\le 5$ where $s(t) = 3$",
+              "explanation": "The starting point is $s(0) = 3$. Set $3 + \\frac{9}{2}t^2 - t^3 = 3$:",
+              "math": "\\frac{9}{2}t^2 - t^3 = 0 \\implies t^2\\!\\left(\\frac{9}{2} - t\\right) = 0 \\implies t_1 = \\frac{9}{2} = 4.5\\text{ s}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find $t_2$ on $5 < t < 8$ where $s(t) = 3$",
+              "explanation": "Set $3.5 - 13\\cos\\!\\left(\\frac{2\\pi t}{5}\\right) = 3$ and solve on a GDC (in radian mode) for $5 < t < 8$:",
+              "math": "\\cos\\!\\left(\\frac{2\\pi t}{5}\\right) = \\frac{0.5}{13} = \\frac{1}{26} \\implies t_2 = 5 + \\frac{5}{2\\pi}\\arccos\\!\\left(\\frac{1}{26}\\right) = 6.21938\\dots \\approx 6.22\\text{ s}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $3 + \\frac{9}{2}t^2 - t^3 = 3$ [(M1)]",
+            "$t_1 = \\frac{9}{2}$ (or $4.5$) [A1]",
+            "Sets $\\frac{7}{2} - 13\\cos\\left(\\frac{2\\pi t}{5}\\right) = 3$ [(M1)]",
+            "$t_2 = 6.22$ [A1]"
+          ],
+          "examinerNotes": "Notice that 'returns to its starting point' means $s = 3$ (NOT $s = 0$, which is the origin $O$)."
+        }
+      ]
+    },
+    {
+      "id": "math-may15-p2-tz2-q13",
+      "label": "Skew Lines, Acute Angle & Common Perpendicular Line",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 18,
+      "source": "IB Math HL Paper 2 — May 2015 TZ2 (Q13)",
+      "subtopics": [
+        "3D Vector Lines",
+        "Skew Lines",
+        "Angle Between Lines",
+        "Cross Product",
+        "Common Perpendicular"
+      ],
+      "context": "The equations of the lines $L_1$ and $L_2$ are\n$$L_1 : \\boldsymbol{r}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix} + \\lambda \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$$\n$$L_2 : \\boldsymbol{r}_2 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 4 \\end{pmatrix} + \\mu \\begin{pmatrix} 2 \\\\ 1 \\\\ 6 \\end{pmatrix}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the lines $L_1$ and $L_2$ are skew.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Show the lines are not parallel",
+              "explanation": "Compare their direction vectors $\\boldsymbol{d}_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix}$ and $\\boldsymbol{d}_2 = \\begin{pmatrix} 2 \\\\ 1 \\\\ 6 \\end{pmatrix}$. Since $\\frac{2}{-1} = -2 \\neq \\frac{1}{1} = 1$, $\\boldsymbol{d}_2 \\neq k\\boldsymbol{d}_1$, so $L_1$ and $L_2$ are not parallel.",
+              "math": "\\begin{pmatrix} 2 \\\\ 1 \\\\ 6 \\end{pmatrix} \\neq k \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix} \\implies L_1 \\text{ and } L_2 \\text{ are not parallel}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Assume they intersect and solve the first two component equations",
+              "explanation": "Equate $\\boldsymbol{r}_1 = \\boldsymbol{r}_2$ for the $x$ and $y$ components:",
+              "math": "1 - \\lambda = 1 + 2\\mu \\implies \\lambda = -2\\mu \\\\ 2 + \\lambda = 2 + \\mu \\implies \\lambda = \\mu \\implies \\lambda = 0, \\; \\mu = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Check the $z$-component to obtain a contradiction",
+              "explanation": "Substitute $\\lambda = 0$ and $\\mu = 0$ into the $z$-component equation $2 + 2\\lambda = 4 + 6\\mu$:",
+              "math": "2 + 2(0) = 2 \\neq 4 = 4 + 6(0) \\implies \\text{no intersection}",
+              "markTag": "R1AG"
+            }
+          ],
+          "markscheme": [
+            "Shows direction vectors are not scalar multiples (not parallel) [R1]",
+            "Equates $x$ and $y$ components: $1 - \\lambda = 1 + 2\\mu$ and $2 + \\lambda = 2 + \\mu$ [M1]",
+            "Solves simultaneously to get $\\lambda = 0, \\mu = 0$ [A1]",
+            "Substitutes into $z$-component: $2 \\neq 4$, contradiction, hence lines do not intersect and are skew [R1AG]"
+          ],
+          "examinerNotes": "To prove two lines are skew, you MUST show BOTH that they are not parallel AND that they do not intersect."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the acute angle between the lines $L_1$ and $L_2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the Data Booklet angle-between-lines formula",
+              "explanation": "Using $\\cos\\theta = \\frac{|\\boldsymbol{d}_1 \\cdot \\boldsymbol{d}_2|}{|\\boldsymbol{d}_1||\\boldsymbol{d}_2|}$:",
+              "math": "\\boldsymbol{d}_1 \\cdot \\boldsymbol{d}_2 = (-1)(2) + (1)(1) + (2)(6) = -2 + 1 + 12 = 11",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the magnitudes and $\\cos\\theta$",
+              "explanation": "Calculate $|\\boldsymbol{d}_1| = \\sqrt{(-1)^2 + 1^2 + 2^2} = \\sqrt{6}$ and $|\\boldsymbol{d}_2| = \\sqrt{2^2 + 1^2 + 6^2} = \\sqrt{41}$:",
+              "math": "\\cos\\theta = \\frac{11}{\\sqrt{6}\\sqrt{41}} = \\frac{11}{\\sqrt{246}}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate $\\theta$",
+              "explanation": "Take the inverse cosine:",
+              "math": "\\theta = \\arccos\\!\\left(\\frac{11}{\\sqrt{246}}\\right) = 45.4658\\dots^\\circ \\approx 45.5^\\circ \\quad (\\text{or } 0.794\\text{ radians})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Applies dot product formula with $\\boldsymbol{d}_1$ and $\\boldsymbol{d}_2$ [M1A1]",
+            "$\\cos\\theta = \\frac{11}{\\sqrt{246}}$ [(A1)]",
+            "$\\theta = 45.5^\\circ$ (or $0.794$ radians) [A1]"
+          ],
+          "examinerNotes": "Because $\\boldsymbol{d}_1 \\cdot \\boldsymbol{d}_2 = 11 > 0$, $\\arccos(11/\\sqrt{246})$ is already acute."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector perpendicular to both lines.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the cross product $\\boldsymbol{d}_1 \\times \\boldsymbol{d}_2$",
+              "explanation": "From the Data Booklet, $\\boldsymbol{d}_1 \\times \\boldsymbol{d}_2$ is perpendicular to both direction vectors:",
+              "math": "\\boldsymbol{d}_1 \\times \\boldsymbol{d}_2 = \\begin{pmatrix} -1 \\\\ 1 \\\\ 2 \\end{pmatrix} \\times \\begin{pmatrix} 2 \\\\ 1 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} 1(6) - 2(1) \\\\ 2(2) - (-1)(6) \\\\ (-1)(1) - 1(2) \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 10 \\\\ -3 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts cross product $\\boldsymbol{d}_1 \\times \\boldsymbol{d}_2$ [(M1)]",
+            "$\\begin{pmatrix} 4 \\\\ 10 \\\\ -3 \\end{pmatrix}$ (or any non-zero scalar multiple, e.g. $4\\boldsymbol{i} + 10\\boldsymbol{j} - 3\\boldsymbol{k}$) [A1]"
+          ],
+          "examinerNotes": "Always check your cross product with dot products: $(-1)(4) + 1(10) + 2(-3) = 0$ and $2(4) + 1(10) + 6(-3) = 0$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence determine an equation of the line $L_3$ that is perpendicular to both $L_1$ and $L_2$ and intersects both lines.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Define the intersection points $P \\in L_1$ and $Q \\in L_2$ and form $\\overrightarrow{PQ}$",
+              "explanation": "Let $P$ be the point where $L_3$ meets $L_1$ (parameter $\\lambda$) and $Q$ be the point where $L_3$ meets $L_2$ (parameter $\\mu$). Then $\\overrightarrow{PQ} = \\overrightarrow{OQ} - \\overrightarrow{OP}$:",
+              "math": "\\overrightarrow{OP} = \\begin{pmatrix} 1 - \\lambda \\\\ 2 + \\lambda \\\\ 2 + 2\\lambda \\end{pmatrix}, \\quad \\overrightarrow{OQ} = \\begin{pmatrix} 1 + 2\\mu \\\\ 2 + \\mu \\\\ 4 + 6\\mu \\end{pmatrix} \\implies \\overrightarrow{PQ} = \\begin{pmatrix} 2\\mu + \\lambda \\\\ \\mu - \\lambda \\\\ 2 + 6\\mu - 2\\lambda \\end{pmatrix}",
+              "markTag": "M1M1A1"
+            },
+            {
+              "label": "Set $\\overrightarrow{PQ}$ parallel to the common perpendicular vector",
+              "explanation": "Since $L_3$ has direction $\\begin{pmatrix} 4 \\\\ 10 \\\\ -3 \\end{pmatrix}$, we must have $\\overrightarrow{PQ} = t\\begin{pmatrix} 4 \\\\ 10 \\\\ -3 \\end{pmatrix}$ for some scalar $t$:",
+              "math": "\\begin{cases} 2\\mu + \\lambda - 4t = 0 \\\\ \\mu - \\lambda - 10t = 0 \\\\ 6\\mu - 2\\lambda + 3t = -2 \\end{cases}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve the $3 \\times 3$ linear system using a GDC",
+              "explanation": "Enter the augmented matrix into the GDC polynomial/linear solver (or solve algebraically) to obtain exact values for $\\lambda$, $\\mu$, and $t$:",
+              "math": "\\lambda = \\frac{32}{125} = 0.256, \\quad \\mu = -\\frac{28}{125} = -0.224, \\quad t = -\\frac{6}{125} = -0.048",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the position vector of $P$ (or $Q$) and write the equation of $L_3$",
+              "explanation": "Substitute $\\lambda = 0.256$ into $\\overrightarrow{OP}$ (or $\\mu = -0.224$ into $\\overrightarrow{OQ}$):",
+              "math": "\\overrightarrow{OP} = \\begin{pmatrix} 1 - 0.256 \\\\ 2 + 0.256 \\\\ 2 + 2(0.256) \\end{pmatrix} = \\begin{pmatrix} 0.744 \\\\ 2.256 \\\\ 2.512 \\end{pmatrix} \\implies L_3 : \\boldsymbol{r}_3 = \\begin{pmatrix} 0.744 \\\\ 2.256 \\\\ 2.512 \\end{pmatrix} + \\alpha \\begin{pmatrix} 4 \\\\ 10 \\\\ -3 \\end{pmatrix}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Writes general points $\\overrightarrow{OP}$ on $L_1$ and $\\overrightarrow{OQ}$ on $L_2$ [M1]",
+            "Forms $\\overrightarrow{PQ} = \\overrightarrow{OQ} - \\overrightarrow{OP} = \\begin{pmatrix} 2\\mu + \\lambda \\\\ \\mu - \\lambda \\\\ 2 + 6\\mu - 2\\lambda \\end{pmatrix}$ [M1A1]",
+            "Sets $\\overrightarrow{PQ} = t\\begin{pmatrix} 4 \\\\ 10 \\\\ -3 \\end{pmatrix}$ [M1]",
+            "Solves linear system simultaneously [(M1)]",
+            "$\\lambda = \\frac{32}{125} = 0.256$ or $\\mu = -\\frac{28}{125} = -0.224$ [A1]",
+            "Finds $\\overrightarrow{OP} = \\begin{pmatrix} 0.744 \\\\ 2.256 \\\\ 2.512 \\end{pmatrix}$ (or $\\overrightarrow{OQ} = \\begin{pmatrix} 0.552 \\\\ 1.776 \\\\ 2.656 \\end{pmatrix}$) [A1]",
+            "Writes equation $L_3 : \\boldsymbol{r}_3 = \\begin{pmatrix} 0.744 \\\\ 2.256 \\\\ 2.512 \\end{pmatrix} + \\alpha \\begin{pmatrix} 4 \\\\ 10 \\\\ -3 \\end{pmatrix}$ (or using $\\overrightarrow{OQ}$, exact fractions or decimals) [A1]"
+          ],
+          "examinerNotes": "Using the GDC simultaneous linear equation solver (`rref` or `PolySmlt2`) for the $3 \\times 3$ system saves valuable time and guarantees exact terminating decimals ($0.744, 2.256, 2.512$)."
+        }
+      ]
+    }
+  ]
+}

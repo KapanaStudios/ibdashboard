@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics HL — November 2020 Paper 2",
+  "questions": [
+    {
+      "id": "math-nov20-p2-q1",
+      "label": "Area of a Circular Segment",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q1)",
+      "subtopics": [
+        "circular measure",
+        "radians",
+        "area of sector",
+        "cosine rule",
+        "area of segment"
+      ],
+      "context": "The following diagram shows a sector $\\mathrm{OAB}$ of radius $15\\text{ cm}$. The length of $[\\mathrm{AB}]$ is $11\\text{ cm}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2020-paper-2/q1-sector-stem.svg",
+          "alt": "Sector OAB of radius 15 cm with chord AB of length 11 cm and shaded circular segment below AB",
+          "caption": "Sector $\\mathrm{OAB}$ with radius $15\\text{ cm}$ and chord $\\mathrm{AB} = 11\\text{ cm}$ (diagram not to scale)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the shaded region.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the central angle $\\angle\\mathrm{AOB}$ in radians",
+              "explanation": "Use the cosine rule from the IB Formula Booklet, $\\cos C = \\dfrac{a^2 + b^2 - c^2}{2ab}$, on isosceles triangle $\\mathrm{OAB}$ (or right-angled trigonometry on half the triangle: $\\sin\\frac{\\theta}{2} = \\frac{5.5}{15}$).",
+              "math": "\\theta = \\angle\\mathrm{AOB} = \\arccos\\left(\\frac{15^2 + 15^2 - 11^2}{2 \\times 15 \\times 15}\\right) = \\arccos\\left(\\frac{329}{450}\\right) \\approx 0.750847\\text{ rad}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Express the shaded segment area from Data Booklet formulas",
+              "explanation": "From the IB Formula Booklet, the area of a sector is $A_{\\text{sector}} = \\frac{1}{2}r^2\\theta$ (with $\\theta$ in radians) and the area of a triangle is $A_{\\triangle} = \\frac{1}{2}r^2\\sin\\theta$. Subtract to get the shaded segment.",
+              "math": "A_{\\text{shaded}} = A_{\\text{sector}} - A_{\\triangle\\mathrm{OAB}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute values and evaluate to 3 significant figures",
+              "explanation": "Substitute $r = 15$ and the unrounded value of $\\theta = 0.750847\\dots$ radians.",
+              "math": "A_{\\text{shaded}} = \\frac{1}{2}(15)^2(0.750847\\dots - \\sin(0.750847\\dots)) = 7.71624\\dots \\approx 7.72\\text{ cm}^2",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $\\angle\\mathrm{AOB}$ by right-angled trigonometry or the cosine rule [(M1)]",
+            "$\\angle\\mathrm{AOB} = 2\\arcsin\\left(\\frac{5.5}{15}\\right)$ or $\\arccos\\left(\\frac{15^2+15^2-11^2}{2\\times 15\\times 15}\\right) = 0.750847\\dots$ ($43.0204\\dots^\\circ$) [A1]",
+            "Shaded area $= \\text{area of sector} - \\text{area of triangle} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$ [(M1)]",
+            "$\\frac{1}{2} \\times 15^2 \\times (0.750847\\dots - \\sin 0.750847\\dots)$ [(A1)]",
+            "$7.72\\text{ cm}^2$ [A1]"
+          ],
+          "examinerNotes": "Keep your GDC in radian mode and retain full calculator precision for $\\theta$ until the final 3 s.f. rounding."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q2",
+      "label": "Poisson Distribution and Expected Number of Weeks",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q2)",
+      "subtopics": [
+        "Poisson distribution",
+        "expected value",
+        "probability",
+        "GDC"
+      ],
+      "context": "Jenna is a keen book reader. The number of books she reads during one week can be modelled by a Poisson distribution with mean $2.6$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "Determine the expected number of weeks in one year, of $52$ weeks, during which Jenna reads at least four books.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Define the Poisson random variable",
+              "explanation": "Let $X$ be the number of books Jenna reads in one week. Then $X \\sim \\mathrm{Po}(2.6)$.",
+              "math": "X \\sim \\mathrm{Po}(2.6)"
+            },
+            {
+              "label": "Find $\\mathrm{P}(X \\ge 4)$ using a GDC",
+              "explanation": "Use the complement rule $\\mathrm{P}(X \\ge 4) = 1 - \\mathrm{P}(X \\le 3)$ on a GDC (Poisson CDF with $\\lambda = 2.6$).",
+              "math": "\\mathrm{P}(X \\ge 4) = 1 - \\mathrm{P}(X \\le 3) = 0.263998\\dots \\approx 0.264",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Multiply by $52$ weeks to find the expected number of weeks",
+              "explanation": "For $n = 52$ weeks each with probability $p = \\mathrm{P}(X \\ge 4)$, the expected number of weeks is $np$.",
+              "math": "52 \\times 0.263998\\dots = 13.7279\\dots \\approx 13.7\\text{ weeks}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Let $X \\sim \\mathrm{Po}(2.6)$ and find $\\mathrm{P}(X \\ge 4) = 0.264$ ($0.263998\\dots$) [(M1)(A1)]",
+            "$0.263998\\dots \\times 52$ [(M1)]",
+            "$13.7$ (accept $14$ weeks) [A1]"
+          ],
+          "examinerNotes": "Note that $\\mathrm{P}(X \\ge 4) = 1 - \\mathrm{P}(X \\le 3)$, NOT $1 - \\mathrm{P}(X \\le 4)$. Always use the unrounded probability when multiplying by $52$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q3",
+      "label": "Sinusoidal Function Parameters and Area Below the x-Axis",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q3)",
+      "subtopics": [
+        "trigonometric functions",
+        "sinusoidal graphs",
+        "amplitude and period",
+        "definite integrals",
+        "area under a curve"
+      ],
+      "context": "The following diagram shows part of the graph of $y = p + q\\sin(rx)$. The graph has a local maximum point at $\\left(-\\dfrac{9\\pi}{4}, 5\\right)$ and a local minimum point at $\\left(-\\dfrac{3\\pi}{4}, -1\\right)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2020-paper-2/q3-sinusoid-stem.svg",
+          "alt": "Graph of y = p + q sin(rx) showing local maximum at (-9pi/4, 5), local minimum at (-3pi/4, -1), and shaded region below the x-axis",
+          "caption": "Graph of $y = p + q\\sin(rx)$ with shaded region below the $x$-axis."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the values of $p$, $q$ and $r$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the principal axis $p$ and amplitude $q$",
+              "explanation": "The principal axis is the midpoint of the maximum ($5$) and minimum ($-1$), and the amplitude is half the vertical distance between them.",
+              "math": "p = \\frac{5 + (-1)}{2} = 2, \\qquad q = \\frac{5 - (-1)}{2} = 3",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find the period from adjacent maximum and minimum",
+              "explanation": "The horizontal distance from a local maximum to the next local minimum is half a period.",
+              "math": "\\text{Period } T = 2\\left(-\\frac{3\\pi}{4} - \\left(-\\frac{9\\pi}{4}\\right)\\right) = 2\\left(\\frac{6\\pi}{4}\\right) = 3\\pi",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $r$ and verify the sign of $q$",
+              "explanation": "Using $T = \\dfrac{2\\pi}{r}$, solve for $r$. Checking at $x = -\\frac{3\\pi}{4}$ gives $2 + 3\\sin\\left(-\\frac{\\pi}{2}\\right) = -1$, confirming $q = 3, r = \\frac{2}{3}$ (or equivalently $q = -3, r = -\\frac{2}{3}$).",
+              "math": "\\frac{2\\pi}{r} = 3\\pi \\implies r = \\frac{2}{3} \\implies y = 2 + 3\\sin\\left(\\frac{2x}{3}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Principal axis $p = \\frac{5 + (-1)}{2} = 2$ [A1]",
+            "Amplitude $q = \\frac{5 - (-1)}{2} = 3$ [A1]",
+            "Period $= 2\\left(-\\frac{3\\pi}{4} - \\left(-\\frac{9\\pi}{4}\\right)\\right) = 3\\pi \\implies \\frac{2\\pi}{r} = 3\\pi$ [(M1)]",
+            "$r = \\frac{2}{3}$ (note: $q = -3$ and $r = -\\frac{2}{3}$ also awarded full marks) [A1]"
+          ],
+          "examinerNotes": "Always check your final equation at one of the given turning points (e.g., $x = -\\frac{3\\pi}{4}$) to make sure the sign of $q$ matches the graph."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the area of the shaded region.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the $x$-intercepts bounding the shaded region",
+              "explanation": "Using a GDC (or solving $2 + 3\\sin\\left(\\frac{2x}{3}\\right) = 0$ around $x = -\\frac{3\\pi}{4} \\approx -2.356$), find the two roots enclosing the negative lobe.",
+              "math": "x_1 = -3.617797\\dots, \\qquad x_2 = -1.094591\\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set up the definite integral for the shaded region",
+              "explanation": "Integrate $y = 2 + 3\\sin\\left(\\frac{2x}{3}\\right)$ from $x_1$ to $x_2$. Because the curve lies below the $x$-axis, the signed integral is negative, so take its absolute value (or integrate $-y$).",
+              "math": "\\int_{-3.617797\\dots}^{-1.094591\\dots} \\left(2 + 3\\sin\\left(\\frac{2x}{3}\\right)\\right)\\mathrm{d}x = -1.66179\\dots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "State the positive area to 3 significant figures",
+              "explanation": "Area is positive, so take the magnitude of the signed integral.",
+              "math": "\\text{Area} = 1.66\\text{ units}^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Roots are $x = -3.617797\\dots$ and $x = -1.09459\\dots$ [(A1)]",
+            "$\\int_{-3.617797\\dots}^{-1.09459\\dots} \\left(2 + 3\\sin\\left(\\frac{2x}{3}\\right)\\right)\\mathrm{d}x$ [(M1)]",
+            "$= -1.66179\\dots$ [(A1)]",
+            "Area $= 1.66$ [A1]"
+          ],
+          "examinerNotes": "Never report a negative area; because the shaded region lies below the $x$-axis, negate the definite integral."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q4",
+      "label": "Binomial Expansion Term Independent of x",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q4)",
+      "subtopics": [
+        "binomial theorem",
+        "binomial expansion",
+        "constant term",
+        "index laws"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the term independent of $x$ in the expansion of $\\dfrac{1}{x^3}\\left(\\dfrac{1}{3x^2} - \\dfrac{x}{2}\\right)^9$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Write the general term of the binomial expansion",
+              "explanation": "From the IB Formula Booklet, the general term in $(a + b)^n$ is $\\binom{n}{r} a^{n-r} b^r$. Include the outside factor $\\frac{1}{x^3} = x^{-3}$.",
+              "math": "T_{r+1} = x^{-3} \\binom{9}{r} \\left(\\frac{1}{3x^2}\\right)^{9-r} \\left(-\\frac{x}{2}\\right)^r",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Collect the total power of $x$ and set it equal to $0$",
+              "explanation": "Combine all exponents of $x$ using index laws and solve for $r$ so the term is independent of $x$ ($x^0$).",
+              "math": "-3 - 2(9 - r) + r = 0 \\implies -21 + 3r = 0 \\implies r = 7 \\quad (\\text{so } 9 - r = 2)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate the coefficient for $r = 7$",
+              "explanation": "Substitute $r = 7$ (noting $\\binom{9}{7} = \\binom{9}{2} = 36$) and compute the exact fraction.",
+              "math": "\\binom{9}{7}\\left(\\frac{1}{3}\\right)^2\\left(-\\frac{1}{2}\\right)^7 = 36 \\times \\frac{1}{9} \\times \\left(-\\frac{1}{128}\\right) = -\\frac{4}{128} = -\\frac{1}{32} \\quad (= -0.03125)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Use of Binomial expansion to write a general term in $\\left(\\frac{1}{3x^2} - \\frac{x}{2}\\right)^9$ (or equivalent form) [(M1)(A1)]",
+            "Finding the required powers to be $2$ and $7$ [(M1)(A1)]",
+            "Constant term is $\\binom{9}{2}\\left(\\frac{1}{3}\\right)^2\\left(-\\frac{1}{2}\\right)^7$ [(M1)]",
+            "$-\\frac{1}{32}$ (or $-0.03125$) [A1]"
+          ],
+          "examinerNotes": "Watch the negative sign on $\\left(-\\frac{1}{2}\\right)^7$—an odd power keeps the minus sign."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q5",
+      "label": "Binomial Distribution Modelling and Sample Size Inequality",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q5)",
+      "subtopics": [
+        "binomial distribution",
+        "modelling assumptions",
+        "logarithms",
+        "inequalities"
+      ],
+      "context": "A survey of British holidaymakers found that $15\\%$ of those surveyed took a holiday in the Lake District in 2019.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "State",
+          "context": "A random sample of $16$ British holidaymakers was taken. The number of people in the sample who took a holiday in the Lake District in 2019 can be modelled by a binomial distribution.",
+          "prompt": "State two assumptions made in order for this model to be valid.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "State the independence assumption in context",
+              "explanation": "Trials must be independent: whether one holidaymaker visited the Lake District does not affect whether another did (e.g., they are not travelling together as a family/group).",
+              "math": "\\text{1. People's holidays are independent of each other.}",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the constant probability assumption in context",
+              "explanation": "Each person in the sample must have the same probability of having holidayed in the Lake District.",
+              "math": "\\text{2. The probability (proportion) is constant at } p = 0.15 \\text{ for each person.}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "People's holidays are independent of each other [R1]",
+            "The proportion/probability is constant (at $0.15$) [R1]"
+          ],
+          "examinerNotes": "Always phrase binomial assumptions in the context of the problem (people's holidays, constant probability $0.15$)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that at least three people from the sample of $16$ holidaymakers took a holiday in the Lake District in 2019.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the binomial distribution",
+              "explanation": "Let $X$ be the number of holidaymakers in the sample of $16$ who holidayed in the Lake District. Then $X \\sim \\mathrm{B}(16, 0.15)$.",
+              "math": "X \\sim \\mathrm{B}(16,\\, 0.15)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $\\mathrm{P}(X \\ge 3)$ using a GDC",
+              "explanation": "Use $\\mathrm{P}(X \\ge 3) = 1 - \\mathrm{P}(X \\le 2)$ on a GDC.",
+              "math": "\\mathrm{P}(X \\ge 3) = 1 - \\mathrm{P}(X \\le 2) = 0.438621\\dots \\approx 0.439",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$X \\sim \\mathrm{B}(16, 0.15)$ [(M1)]",
+            "$\\mathrm{P}(X \\ge 3) = 0.439$ [A1]"
+          ],
+          "examinerNotes": "Remember 'at least three' is $X \\ge 3$, so its complement is $X \\le 2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "context": "From a random sample of $n$ holidaymakers, the probability that at least one of them took a holiday in the Lake District in 2019 is greater than $0.999$.",
+          "prompt": "Determine the least possible value of $n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inequality using the complement",
+              "explanation": "Let $Y \\sim \\mathrm{B}(n, 0.15)$. The probability of at least one is $1 - \\mathrm{P}(Y = 0) = 1 - 0.85^n$.",
+              "math": "1 - 0.85^n > 0.999 \\iff 0.85^n < 0.001",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve the inequality using logarithms",
+              "explanation": "Take natural logarithms of both sides. Since $\\ln(0.85) < 0$, dividing by $\\ln(0.85)$ reverses the inequality sign.",
+              "math": "n\\ln(0.85) < \\ln(0.001) \\implies n > \\frac{\\ln(0.001)}{\\ln(0.85)} = 42.5043\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round up to the least integer",
+              "explanation": "Since $n$ must be a positive integer strictly greater than $42.5043\\dots$, the least possible value is $43$.",
+              "math": "n = 43",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$1 - 0.85^n > 0.999$ or $0.85^n < 0.001$ [(A1)]",
+            "Attempt to solve inequality, obtaining $n > 42.504\\dots$ [(M1)]",
+            "Least possible $n = 43$ [A1]"
+          ],
+          "examinerNotes": "Always check that dividing by $\\ln(0.85) < 0$ flips the inequality sign, and round UP to the next integer."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q6",
+      "label": "Mathematical Induction for the n-th Derivative",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q6)",
+      "subtopics": [
+        "mathematical induction",
+        "higher derivatives",
+        "product rule",
+        "exponential functions"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Prove",
+          "prompt": "Use mathematical induction to prove that $\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}\\left(x\\mathrm{e}^{px}\\right) = p^{n-1}(px + n)\\mathrm{e}^{px}$ for $n \\in \\mathbb{Z}^+$, $p \\in \\mathbb{Q}$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Differentiate $x\\mathrm{e}^{px}$ once using the product rule and compare with the RHS at $n = 1$.",
+              "math": "\\text{LHS} = \\frac{\\mathrm{d}}{\\mathrm{d}x}(x\\mathrm{e}^{px}) = x \\cdot p\\mathrm{e}^{px} + 1 \\cdot \\mathrm{e}^{px} = (px + 1)\\mathrm{e}^{px}; \\qquad \\text{RHS} = p^{1-1}(px + 1)\\mathrm{e}^{px} = (px + 1)\\mathrm{e}^{px}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Assume the statement is true for some positive integer $n = k$ (explicitly using $k$, not $n$).",
+              "math": "\\text{Assume } \\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}\\left(x\\mathrm{e}^{px}\\right) = p^{k-1}(px + k)\\mathrm{e}^{px} \\text{ for some } k \\in \\mathbb{Z}^+.",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step ($n = k + 1$): differentiate the $k$-th derivative",
+              "explanation": "Express the $(k+1)$-th derivative as the derivative of the $k$-th derivative, substitute the inductive hypothesis, and apply the product rule.",
+              "math": "\\frac{\\mathrm{d}^{k+1}}{\\mathrm{d}x^{k+1}}\\left(x\\mathrm{e}^{px}\\right) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[p^{k-1}(px + k)\\mathrm{e}^{px}\\right] = p^{k-1}\\bigl[(px + k)p\\mathrm{e}^{px} + p\\mathrm{e}^{px}\\bigr]",
+              "markTag": "(M1)M1A1"
+            },
+            {
+              "label": "Factorise into the target $(k+1)$ form",
+              "explanation": "Factor out $p^k \\mathrm{e}^{px}$ and rewrite the exponent as $(k + 1) - 1$.",
+              "math": "= p^k(px + k)\\mathrm{e}^{px} + p^k\\mathrm{e}^{px} = p^k\\bigl(px + (k + 1)\\bigr)\\mathrm{e}^{px} = p^{(k+1)-1}\\bigl(px + (k + 1)\\bigr)\\mathrm{e}^{px}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude by mathematical induction",
+              "explanation": "Write the formal concluding statement linking the base case and inductive step.",
+              "math": "\\text{True for } n = 1, \\text{ and true for } n = k \\implies \\text{true for } n = k + 1; \\text{ hence true for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Base case $n = 1$: $\\text{LHS} = (px + 1)\\mathrm{e}^{px} = \\text{RHS}$, so true for $n = 1$ [A1]",
+            "Assume proposition true for $n = k$: $\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}(x\\mathrm{e}^{px}) = p^{k-1}(px + k)\\mathrm{e}^{px}$ (must use $k$ and state assumption of truth) [M1]",
+            "$\\frac{\\mathrm{d}^{k+1}}{\\mathrm{d}x^{k+1}}(x\\mathrm{e}^{px}) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}(x\\mathrm{e}^{px})\\right)$ [(M1)]",
+            "Applying product rule to $\\frac{\\mathrm{d}}{\\mathrm{d}x}(p^{k-1}(px + k)\\mathrm{e}^{px})$ [M1]",
+            "Correct derivative $p^k(px + k)\\mathrm{e}^{px} + p^k\\mathrm{e}^{px}$ [A1]",
+            "$p^k(px + k + 1)\\mathrm{e}^{px}$ (or $p^{(k+1)-1}(px + (k+1))\\mathrm{e}^{px}$) [A1]",
+            "Formal induction conclusion: true for $n = 1$ and $n = k \\implies n = k + 1$, hence true for all $n \\in \\mathbb{Z}^+$ [R1]"
+          ],
+          "examinerNotes": "Never write 'assume true for $n$'—always switch to a dummy index $k$, and always include the complete final R1 conclusion sentence."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q7",
+      "label": "Combinatorics: Selecting a Group of Teachers",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q7)",
+      "subtopics": [
+        "combinatorics",
+        "combinations",
+        "counting principles",
+        "complementary counting"
+      ],
+      "context": "At a gathering of $12$ teachers, seven are male and five are female. A group of five of these teachers go out for a meal together. Determine the possible number of groups in each of the following situations:",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "There are more males than females in the group.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "List all valid gender compositions",
+              "explanation": "For a group of $5$ teachers to have more males than females, the group must contain either $5$ males and $0$ females, $4$ males and $1$ female, or $3$ males and $2$ females.",
+              "math": "(5\\text{M}, 0\\text{F}), \\quad (4\\text{M}, 1\\text{F}), \\quad (3\\text{M}, 2\\text{F})",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the combination expression for each case",
+              "explanation": "From the IB Formula Booklet, $\\binom{n}{r} = \\frac{n!}{r!(n-r)!}$. Multiply choices for males and females within each case and sum the three disjoint cases.",
+              "math": "\\binom{7}{5}\\binom{5}{0} + \\binom{7}{4}\\binom{5}{1} + \\binom{7}{3}\\binom{5}{2}",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Evaluate the total",
+              "explanation": "Compute each binomial coefficient and sum.",
+              "math": "21 + (35 \\times 5) + (35 \\times 10) = 21 + 175 + 350 = 546",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Identifying two or three possible cases [(M1)]",
+            "$\\binom{7}{5} + \\binom{7}{4}\\binom{5}{1} + \\binom{7}{3}\\binom{5}{2}$ [(A1)(A1)]",
+            "$546$ [A1]"
+          ],
+          "examinerNotes": "Check that the chosen counts in every term sum to $5$: $5+0$, $4+1$, $3+2$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Two of the teachers, Gary and Gerwyn, refuse to go out for a meal together.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use complementary counting",
+              "explanation": "Count all unrestricted groups of $5$ from $12$ teachers, then subtract the invalid groups where both Gary and Gerwyn are included (which leaves $3$ spots to fill from the remaining $10$ teachers).",
+              "math": "\\binom{12}{5} - \\binom{10}{3}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate the difference",
+              "explanation": "Compute $\\binom{12}{5} = 792$ and $\\binom{10}{3} = 120$.",
+              "math": "792 - 120 = 672",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Identifying total groups and groups with both Gary and Gerwyn (or direct cases: Gary only, Gerwyn only, neither) [(M1)]",
+            "$\\binom{12}{5} - \\binom{10}{3}$ (or $\\binom{10}{5} + \\binom{10}{4} + \\binom{10}{4}$) [(A1)]",
+            "$672$ [A1]"
+          ],
+          "examinerNotes": "Direct casework gives the exact same result: $\\binom{10}{5} + 2\\binom{10}{4} = 252 + 420 = 672$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q8",
+      "label": "Related Rates of Change Along a Curve",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q8)",
+      "subtopics": [
+        "differentiation",
+        "chain rule",
+        "quotient rule",
+        "related rates of change"
+      ],
+      "context": "A small bead is free to move along a smooth wire in the shape of the curve $y = \\dfrac{10}{3 - 2\\mathrm{e}^{-0.5x}}$ ($x \\ge 0$).",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite using a negative exponent",
+              "explanation": "Express $y$ as $10(3 - 2\\mathrm{e}^{-0.5x})^{-1}$ so the chain rule can be applied directly (the quotient rule also works).",
+              "math": "y = 10\\left(3 - 2\\mathrm{e}^{-0.5x}\\right)^{-1}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the chain rule carefully",
+              "explanation": "Differentiate the outer power and multiply by the derivative of the inner function: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(3 - 2\\mathrm{e}^{-0.5x}) = -2(-0.5)\\mathrm{e}^{-0.5x} = \\mathrm{e}^{-0.5x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -10\\left(3 - 2\\mathrm{e}^{-0.5x}\\right)^{-2} \\cdot \\mathrm{e}^{-0.5x} = \\frac{-10\\mathrm{e}^{-0.5x}}{\\left(3 - 2\\mathrm{e}^{-0.5x}\\right)^2}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to use chain rule or quotient rule [(M1)]",
+            "Correct numerator $-10\\mathrm{e}^{-0.5x}$ and correct denominator $(3 - 2\\mathrm{e}^{-0.5x})^2$ [A1A1]"
+          ],
+          "examinerNotes": "Watch the triple negative signs: $-1$ from the power, $-2$ from the coefficient, and $-0.5$ from the exponent, giving $(-1)(-2)(-0.5) = -1$ overall."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "At the point on the curve where $x = 4$, it is given that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = -0.1\\text{ m s}^{-1}$.",
+          "prompt": "Find the value of $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ at this exact same instant.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Relate the rates using the chain rule",
+              "explanation": "From the IB Formula Booklet, the chain rule connects the time derivatives: $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = \\dfrac{\\mathrm{d}y}{\\mathrm{d}x} \\cdot \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{\\mathrm{d}y/\\mathrm{d}t}{\\mathrm{d}y/\\mathrm{d}x}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ at $x = 4$",
+              "explanation": "Substitute $x = 4$ into the derivative from part (a).",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=4} = \\frac{-10\\mathrm{e}^{-2}}{\\left(3 - 2\\mathrm{e}^{-2}\\right)^2} = -0.181676\\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$ to 3 significant figures",
+              "explanation": "Divide $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -0.1$ by $-0.181676\\dots$.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{-0.1}{-0.181676\\dots} = 0.550428\\dots \\approx 0.550\\text{ m s}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to use chain rule $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t}$ [(M1)]",
+            "$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = -0.1 \\div \\frac{-10\\mathrm{e}^{-2}}{(3 - 2\\mathrm{e}^{-2})^2}$ ($= -0.1 \\div -0.181676\\dots$) [(A1)]",
+            "$0.550\\text{ m s}^{-1}$ [A1]"
+          ],
+          "examinerNotes": "Because $y$ is decreasing as $x$ increases ($\\frac{\\mathrm{d}y}{\\mathrm{d}x} < 0$) and $\\frac{\\mathrm{d}y}{\\mathrm{d}t} < 0$, $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ must be positive."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q9",
+      "label": "Normal Distribution, Conditional Probability and Binomial Batches",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 14,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q9)",
+      "subtopics": [
+        "normal distribution",
+        "inverse normal",
+        "conditional probability",
+        "binomial distribution",
+        "expected value"
+      ],
+      "context": "The weights, in grams, of individual packets of coffee can be modelled by a normal distribution, with mean $102\\text{ g}$ and standard deviation $8\\text{ g}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a randomly selected packet has a weight less than $100\\text{ g}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Define the normal distribution and evaluate via GDC",
+              "explanation": "Let $X$ be the weight of a packet in grams, so $X \\sim \\mathrm{N}(102, 8^2)$. Use normal CDF on a GDC to compute $\\mathrm{P}(X < 100)$.",
+              "math": "X \\sim \\mathrm{N}(102, 8^2) \\implies \\mathrm{P}(X < 100) = 0.401294\\dots \\approx 0.401",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$X \\sim \\mathrm{N}(102, 8^2)$ [(M1)]",
+            "$\\mathrm{P}(X < 100) = 0.401$ [A1]"
+          ],
+          "examinerNotes": "Write standard mathematical notation ($X \\sim \\mathrm{N}(102, 8^2)$ and $\\mathrm{P}(X < 100)$), never GDC syntax like `normalcdf` as a final answer."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "The probability that a randomly selected packet has a weight greater than $w$ grams is $0.444$. Find the value of $w$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Convert to a left-tail probability",
+              "explanation": "Since $\\mathrm{P}(X > w) = 0.444$, the cumulative probability to the left of $w$ is $1 - 0.444 = 0.556$.",
+              "math": "\\mathrm{P}(X < w) = 1 - 0.444 = 0.556",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Use the inverse normal function on a GDC",
+              "explanation": "Apply inverse normal with area $0.556$, $\\mu = 102$, and $\\sigma = 8$.",
+              "math": "w = 103.1267\\dots \\approx 103\\text{ g}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X > w) = 0.444$ [(M1)]",
+            "$w = 103\\text{ g}$ [A1]"
+          ],
+          "examinerNotes": "Sanity check: since $0.444 < 0.5$, $w$ must be slightly above the mean of $102\\text{ g}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "A packet is randomly selected. Given that the packet has a weight greater than $105\\text{ g}$, find the probability that it has a weight greater than $110\\text{ g}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the conditional probability formula",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{P}(A \\mid B) = \\dfrac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. Notice that $(X > 110) \\cap (X > 105)$ simplifies to $X > 110$.",
+              "math": "\\mathrm{P}(X > 110 \\mid X > 105) = \\frac{\\mathrm{P}(X > 110 \\cap X > 105)}{\\mathrm{P}(X > 105)} = \\frac{\\mathrm{P}(X > 110)}{\\mathrm{P}(X > 105)}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate numerator and denominator on a GDC and divide",
+              "explanation": "Compute both upper-tail probabilities using full calculator precision.",
+              "math": "= \\frac{0.158655\\dots}{0.353830\\dots} = 0.448394\\dots \\approx 0.448",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X > 110 \\mid X > 105) = \\frac{\\mathrm{P}(X > 110 \\cap X > 105)}{\\mathrm{P}(X > 105)}$ [(M1)]",
+            "$= \\frac{\\mathrm{P}(X > 110)}{\\mathrm{P}(X > 105)}$ [(A1)]",
+            "$= 0.448$ [A1]"
+          ],
+          "examinerNotes": "Keep full GDC precision for both $\\mathrm{P}(X > 110)$ and $\\mathrm{P}(X > 105)$ before dividing."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "From a random sample of $500$ packets, determine the number of packets that would be expected to have a weight lying within $1.5$ standard deviations of the mean.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the probability of lying within $1.5$ standard deviations of the mean",
+              "explanation": "Using the standard normal $Z \\sim \\mathrm{N}(0, 1)$, we need $\\mathrm{P}(-1.5 < Z < 1.5)$ (equivalently $\\mathrm{P}(90 < X < 114)$ since $102 \\pm 1.5(8) = 102 \\pm 12$).",
+              "math": "\\mathrm{P}(-1.5 < Z < 1.5) = \\mathrm{P}(90 < X < 114) = 0.866385\\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Multiply by $500$ to find the expected count",
+              "explanation": "Multiply the unrounded probability by $500$.",
+              "math": "500 \\times 0.866385\\dots = 433.192\\dots \\approx 433",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(90 < X < 114) = 0.866\\dots$ or $\\mathrm{P}(-1.5 < Z < 1.5) = 0.866\\dots$ [(A1)]",
+            "$0.866\\dots \\times 500$ [(M1)]",
+            "$433$ [A1]"
+          ],
+          "examinerNotes": "Both $433$ and $433.2$ round to $433$ to 3 significant figures."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Determine",
+          "prompt": "Packets are delivered to supermarkets in batches of $80$. Determine the probability that at least $20$ packets from a randomly selected batch have a weight less than $95\\text{ g}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the single-packet probability $p = \\mathrm{P}(X < 95)$",
+              "explanation": "Use normal CDF for $X \\sim \\mathrm{N}(102, 8^2)$.",
+              "math": "p = \\mathrm{P}(X < 95) = 0.190787\\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Model the batch count with a binomial distribution",
+              "explanation": "Let $Y$ be the number of packets in a batch of $80$ that weigh less than $95\\text{ g}$. Then $Y \\sim \\mathrm{B}(80, p)$.",
+              "math": "Y \\sim \\mathrm{B}(80,\\, 0.190787\\dots)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute $\\mathrm{P}(Y \\ge 20)$ using a GDC",
+              "explanation": "Use the complement $\\mathrm{P}(Y \\ge 20) = 1 - \\mathrm{P}(Y \\le 19)$ with the stored unrounded value of $p$.",
+              "math": "\\mathrm{P}(Y \\ge 20) = 1 - \\mathrm{P}(Y \\le 19) = 0.115985\\dots \\approx 0.116",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$p = \\mathrm{P}(X < 95) = 0.19078\\dots$ [(A1)]",
+            "Recognising $Y \\sim \\mathrm{B}(80, p)$ [(M1)]",
+            "Using $Y \\sim \\mathrm{B}(80, 0.19078\\dots)$ to find $\\mathrm{P}(Y \\ge 20)$ [(M1)]",
+            "$0.116$ [A1]"
+          ],
+          "examinerNotes": "Store $p = 0.190787\\dots$ in your GDC memory before running the binomial CDF; rounding $p$ to $0.191$ prematurely can shift the third significant figure."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q10",
+      "label": "3D Vectors: Line and Planes",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 16,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q10)",
+      "subtopics": [
+        "3D vectors",
+        "planes",
+        "lines in 3D",
+        "cross product",
+        "dot product",
+        "distance from point to plane",
+        "angle between planes"
+      ],
+      "context": "The plane $\\Pi_1$ has equation $3x - y + z = -13$ and the line $L$ has vector equation\n$$\\mathbf{r} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix} + \\lambda \\begin{pmatrix} -3 \\\\ -1 \\\\ 4 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Given that $L$ meets $\\Pi_1$ at the point $\\mathrm{P}$, find the coordinates of $\\mathrm{P}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute parametric coordinates of $L$ into $\\Pi_1$",
+              "explanation": "A general point on $L$ is $(1 - 3\\lambda,\\, 2 - \\lambda,\\, -2 + 4\\lambda)$. Substitute into $3x - y + z = -13$.",
+              "math": "3(1 - 3\\lambda) - (2 - \\lambda) + (-2 + 4\\lambda) = -13",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\lambda$",
+              "explanation": "Expand and collect like terms.",
+              "math": "3 - 9\\lambda - 2 + \\lambda - 2 + 4\\lambda = -13 \\implies -1 - 4\\lambda = -13 \\implies -4\\lambda = -12 \\implies \\lambda = 3",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the coordinates of $\\mathrm{P}$",
+              "explanation": "Substitute $\\lambda = 3$ back into the equation of $L$ and write the answer as coordinates (not a column vector).",
+              "math": "\\mathbf{r} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix} + 3\\begin{pmatrix} -3 \\\\ -1 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} -8 \\\\ -1 \\\\ 10 \\end{pmatrix} \\implies \\mathrm{P}(-8, -1, 10)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$3(1 - 3\\lambda) - (2 - \\lambda) + (-2 + 4\\lambda) = -13$ [(M1)]",
+            "$\\lambda = 3$ [(A1)]",
+            "Substituting $\\lambda = 3$ into $L$ [(M1)]",
+            "$\\mathrm{P}(-8, -1, 10)$ (do not award final A1 if given as a vector instead of coordinates) [A1]"
+          ],
+          "examinerNotes": "The markscheme explicitly penalizes giving a column vector when coordinates are requested—always write $\\mathrm{P}(-8, -1, 10)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the shortest distance from the point $\\mathrm{O}(0, 0, 0)$ to $\\Pi_1$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Form the line through $\\mathrm{O}$ perpendicular to $\\Pi_1$",
+              "explanation": "The normal vector to $\\Pi_1: 3x - y + z = -13$ is $\\mathbf{n}_1 = \\begin{pmatrix} 3 \\\\ -1 \\\\ 1 \\end{pmatrix}$. The line through $\\mathrm{O}(0,0,0)$ parallel to $\\mathbf{n}_1$ meets $\\Pi_1$ at the foot of the perpendicular.",
+              "math": "\\mathbf{r} = \\mu\\begin{pmatrix} 3 \\\\ -1 \\\\ 1 \\end{pmatrix}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the parameter $\\mu$ at the foot of the perpendicular",
+              "explanation": "Substitute $(3\\mu, -\\mu, \\mu)$ into $3x - y + z = -13$.",
+              "math": "9\\mu + \\mu + \\mu = -13 \\implies 11\\mu = -13 \\implies \\mu = -\\frac{13}{11}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compute the magnitude of the perpendicular vector",
+              "explanation": "The shortest distance is $|\\mu| \\|\\mathbf{n}_1\\|$ (equivalently $\\dfrac{|ax_0 + by_0 + cz_0 - d|}{\\sqrt{a^2 + b^2 + c^2}} = \\dfrac{|-13|}{\\sqrt{3^2 + (-1)^2 + 1^2}}$).",
+              "math": "d = \\frac{13}{11}\\sqrt{3^2 + (-1)^2 + 1^2} = \\frac{13\\sqrt{11}}{11} = \\frac{13}{\\sqrt{11}} \\approx 3.92",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting $\\mathbf{r} = \\mu\\begin{pmatrix} 3 \\\\ -1 \\\\ 1 \\end{pmatrix}$ into $\\Pi_1$ (or using point-to-plane projection with a point on $\\Pi_1$) [M1]",
+            "$\\mu = -\\frac{13}{11}$ [A1]",
+            "$\\text{distance} = \\frac{13\\sqrt{3^2 + (-1)^2 + 1^2}}{11}$ [(M1)]",
+            "$\\frac{13}{\\sqrt{11}} = \\frac{13\\sqrt{11}}{11} \\approx 3.92$ [A1]"
+          ],
+          "examinerNotes": "You can also project $\\overrightarrow{\\mathrm{OP}}$ onto the unit normal $\\hat{\\mathbf{n}}_1$: $\\left|\\frac{\\overrightarrow{\\mathrm{OP}} \\cdot \\mathbf{n}_1}{\\|\\mathbf{n}_1\\|}\\right| = \\frac{|-24 + 1 + 10|}{\\sqrt{11}} = \\frac{13}{\\sqrt{11}}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The plane $\\Pi_2$ contains the point $\\mathrm{O}(0, 0, 0)$ and the line $L$.",
+          "prompt": "Find the equation of $\\Pi_2$, giving your answer in the form $\\mathbf{r} \\cdot \\mathbf{n} = d$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify two non-parallel vectors lying in $\\Pi_2$",
+              "explanation": "Since $\\mathrm{O}(0,0,0)$ and the point $(1, 2, -2)$ on $L$ both lie in $\\Pi_2$, the position vector $\\mathbf{a} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix}$ and the direction vector $\\mathbf{b} = \\begin{pmatrix} -3 \\\\ -1 \\\\ 4 \\end{pmatrix}$ of $L$ are both parallel to $\\Pi_2$.",
+              "math": "\\mathbf{a} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix}, \\qquad \\mathbf{b} = \\begin{pmatrix} -3 \\\\ -1 \\\\ 4 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the normal vector $\\mathbf{n}_2 = \\mathbf{a} \\times \\mathbf{b}$",
+              "explanation": "Use the cross product formula from the IB Formula Booklet.",
+              "math": "\\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix} \\times \\begin{pmatrix} -3 \\\\ -1 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} (2)(4) - (-2)(-1) \\\\ (-2)(-3) - (1)(4) \\\\ (1)(-1) - (2)(-3) \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ 2 \\\\ 5 \\end{pmatrix}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the equation of $\\Pi_2$ in the form $\\mathbf{r} \\cdot \\mathbf{n} = d$",
+              "explanation": "Since $\\Pi_2$ passes through the origin $\\mathrm{O}(0, 0, 0)$, $d = \\mathbf{0} \\cdot \\mathbf{n}_2 = 0$.",
+              "math": "\\Pi_2 : \\mathbf{r} \\cdot \\begin{pmatrix} 6 \\\\ 2 \\\\ 5 \\end{pmatrix} = 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Identify two vectors in $\\Pi_2$, e.g. $\\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix}$ and $\\begin{pmatrix} -3 \\\\ -1 \\\\ 4 \\end{pmatrix}$ [(A1)]",
+            "Compute cross product $\\mathbf{n}_2 = \\begin{pmatrix} 6 \\\\ 2 \\\\ 5 \\end{pmatrix}$ [(M1)]",
+            "$\\Pi_2: \\mathbf{r} \\cdot \\begin{pmatrix} 6 \\\\ 2 \\\\ 5 \\end{pmatrix} = 0$ (also accepts $6x + 2y + 5z = 0$) [A1]"
+          ],
+          "examinerNotes": "Quick check: $\\mathbf{a} \\cdot \\mathbf{n}_2 = 6 + 4 - 10 = 0$ and $\\mathbf{b} \\cdot \\mathbf{n}_2 = -18 - 2 + 20 = 0$, confirming orthogonality."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the acute angle between $\\Pi_1$ and $\\Pi_2$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "State the normal vectors to both planes",
+              "explanation": "The angle between two planes equals the angle between their normal vectors $\\mathbf{n}_1$ and $\\mathbf{n}_2$.",
+              "math": "\\mathbf{n}_1 = \\begin{pmatrix} 3 \\\\ -1 \\\\ 1 \\end{pmatrix}, \\qquad \\mathbf{n}_2 = \\begin{pmatrix} 6 \\\\ 2 \\\\ 5 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the dot product angle formula from the Data Booklet",
+              "explanation": "Using $\\cos\\theta = \\dfrac{|\\mathbf{n}_1 \\cdot \\mathbf{n}_2|}{\\|\\mathbf{n}_1\\|\\|\\mathbf{n}_2\\|}$ ensures we directly obtain the acute angle.",
+              "math": "\\cos\\theta = \\frac{|(3)(6) + (-1)(2) + (1)(5)|}{\\sqrt{3^2 + (-1)^2 + 1^2}\\sqrt{6^2 + 2^2 + 5^2}} = \\frac{21}{\\sqrt{11}\\sqrt{65}} = 0.785355\\dots",
+              "markTag": "M1A1(A1)"
+            },
+            {
+              "label": "Evaluate $\\theta$ to 3 significant figures",
+              "explanation": "Take $\\arccos(0.785355\\dots)$ in radians (or degrees).",
+              "math": "\\theta = 0.667526\\dots \\approx 0.668\\text{ rad} \\quad (\\text{or } 38.2^\\circ)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Normal vectors $\\mathbf{n}_1 = \\begin{pmatrix} 3 \\\\ -1 \\\\ 1 \\end{pmatrix}$ and $\\mathbf{n}_2 = \\begin{pmatrix} 6 \\\\ 2 \\\\ 5 \\end{pmatrix}$ [(A1)]",
+            "$\\cos\\theta = \\frac{\\mathbf{n}_1 \\cdot \\mathbf{n}_2}{\\sqrt{11}\\sqrt{65}}$ [M1A1]",
+            "$\\cos\\theta = \\frac{21}{\\sqrt{11}\\sqrt{65}} = 0.785\\dots$ [(A1)]",
+            "$\\theta = 0.668\\text{ rad}$ (or $38.2^\\circ$) [A1]"
+          ],
+          "examinerNotes": "If you obtain an obtuse angle (e.g. $2.47\\text{ rad}$ or $142^\\circ$), subtract from $\\pi$ (or $180^\\circ$) because the question asks specifically for the acute angle."
+        }
+      ]
+    },
+    {
+      "id": "math-nov20-p2-q11",
+      "label": "Kinematics of a Damped Sinusoidal Velocity",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 20,
+      "source": "IB Mathematics HL Paper 2 — November 2020 (Q11)",
+      "subtopics": [
+        "kinematics",
+        "integration by parts",
+        "displacement and total distance",
+        "product rule",
+        "geometric sequences",
+        "trigonometric equations"
+      ],
+      "context": "A particle $P$ moves in a straight line such that after time $t$ seconds, its velocity, $v$ in $\\text{m s}^{-1}$, is given by $v = \\mathrm{e}^{-3t}\\sin 6t$, where $0 < t < \\dfrac{\\pi}{2}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the times when $P$ comes to instantaneous rest.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set $v = 0$ and solve for $t \\in \\left(0, \\frac{\\pi}{2}\\right)$",
+              "explanation": "Since $\\mathrm{e}^{-3t} > 0$ for all $t$, $v = 0 \\iff \\sin 6t = 0$. For $0 < t < \\frac{\\pi}{2}$, we have $0 < 6t < 3\\pi$.",
+              "math": "6t = \\pi,\\, 2\\pi \\implies t = \\frac{\\pi}{6}\\text{ s } (\\approx 0.524\\text{ s}), \\quad t = \\frac{\\pi}{3}\\text{ s } (\\approx 1.05\\text{ s})",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$t = \\frac{\\pi}{6}$ (or $0.524$) [A1]",
+            "$t = \\frac{\\pi}{3}$ (or $1.05$) [A1]"
+          ],
+          "examinerNotes": "Notice the strict inequalities $0 < t < \\frac{\\pi}{2}$, so exclude the endpoints $t = 0$ and $t = \\frac{\\pi}{2}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "At time $t$, $P$ has displacement $s(t)$; at time $t = 0$, $s(0) = 0$.",
+          "prompt": "Find an expression for $s$ in terms of $t$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Set up $s = \\int v\\,\\mathrm{d}t$ and apply integration by parts once",
+              "explanation": "From the IB Formula Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\mathrm{d}t = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}t}\\,\\mathrm{d}t$. Choose $u = \\sin 6t$ and $\\frac{\\mathrm{d}w}{\\mathrm{d}t} = \\mathrm{e}^{-3t}$ (so $w = -\\frac{1}{3}\\mathrm{e}^{-3t}$).",
+              "math": "I = \\int \\mathrm{e}^{-3t}\\sin 6t\\,\\mathrm{d}t = -\\frac{\\mathrm{e}^{-3t}\\sin 6t}{3} - \\int \\left(-2\\mathrm{e}^{-3t}\\cos 6t\\right)\\mathrm{d}t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply integration by parts a second time",
+              "explanation": "Keep the same choice pattern: let $u = \\cos 6t$ and integrate $\\mathrm{e}^{-3t}$ to $-\\frac{1}{3}\\mathrm{e}^{-3t}$.",
+              "math": "I = -\\frac{\\mathrm{e}^{-3t}\\sin 6t}{3} + 2\\left[-\\frac{\\mathrm{e}^{-3t}\\cos 6t}{3} - \\int 2\\mathrm{e}^{-3t}\\sin 6t\\,\\mathrm{d}t\\right] = -\\frac{\\mathrm{e}^{-3t}\\sin 6t}{3} - \\frac{2\\mathrm{e}^{-3t}\\cos 6t}{3} - 4I",
+              "markTag": "A1"
+            },
+            {
+              "label": "Solve the linear equation for $I$",
+              "explanation": "Add $4I$ to both sides to get $5I$, then divide by $5$ and add the constant of integration $c$.",
+              "math": "5I = -\\frac{\\mathrm{e}^{-3t}(\\sin 6t + 2\\cos 6t)}{3} \\implies s(t) = -\\frac{\\mathrm{e}^{-3t}(\\sin 6t + 2\\cos 6t)}{15} + c",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Determine $c$ using $s(0) = 0$",
+              "explanation": "Substitute $t = 0$ and $s = 0$ into $s(t)$.",
+              "math": "0 = -\\frac{\\mathrm{e}^0(0 + 2)}{15} + c \\implies c = \\frac{2}{15} \\implies s(t) = \\frac{2}{15} - \\frac{\\mathrm{e}^{-3t}(\\sin 6t + 2\\cos 6t)}{15}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use integration by parts on $\\int \\mathrm{e}^{-3t}\\sin 6t\\,\\mathrm{d}t$ [M1]",
+            "First integration by parts correct [A1]",
+            "Second integration by parts correct [A1]",
+            "Collecting $I$ (or $s$) terms to form $5s = \\dots$ (or $\\frac{5}{4}s = \\dots$) [M1]",
+            "$s = -\\frac{\\mathrm{e}^{-3t}(\\sin 6t + 2\\cos 6t)}{15} (+ c)$ [A1]",
+            "Substituting $t = 0, s = 0$ [M1]",
+            "$c = \\frac{2}{15}$, giving $s = \\frac{2}{15} - \\frac{\\mathrm{e}^{-3t}(\\sin 6t + 2\\cos 6t)}{15}$ [A1]"
+          ],
+          "examinerNotes": "Quick sanity check: differentiate your final $s(t)$ to confirm $s'(t) = \\mathrm{e}^{-3t}\\sin 6t$ and check $s(0) = \\frac{2}{15} - \\frac{2}{15} = 0$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the maximum displacement of $P$, in metres, from its initial position.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the time of maximum displacement",
+              "explanation": "Since $v > 0$ on $(0, \\frac{\\pi}{6})$ and the amplitude decays exponentially, the maximum displacement occurs at the first instantaneous rest time $t = \\frac{\\pi}{6}$ (also verifiable on a GDC).",
+              "math": "s\\left(\\frac{\\pi}{6}\\right) = \\frac{2}{15} - \\frac{\\mathrm{e}^{-\\frac{\\pi}{2}}(\\sin\\pi + 2\\cos\\pi)}{15} = \\frac{2}{15}\\left(1 + \\mathrm{e}^{-\\frac{\\pi}{2}}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate to 3 significant figures",
+              "explanation": "Compute $\\frac{2}{15}(1 + \\mathrm{e}^{-\\pi/2})$ (or evaluate $\\int_0^{\\pi/6} v\\,\\mathrm{d}t$ directly on a GDC).",
+              "math": "s_{\\max} = 0.161051\\dots \\approx 0.161\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting $t = \\frac{\\pi}{6}$ into $s(t)$, OR evaluating $\\int_0^{\\pi/6} v\\,\\mathrm{d}t$, OR finding maximum on GDC [(M1)]",
+            "$0.161\\text{ m}$ (or exact $\\frac{2}{15}(1 + \\mathrm{e}^{-\\pi/2})$) [A1]"
+          ],
+          "examinerNotes": "Even if you were unsure of part (b), you can verify part (c) on a GDC via $\\int_0^{\\pi/6} \\mathrm{e}^{-3t}\\sin 6t\\,\\mathrm{d}t$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the total distance travelled by $P$ in the first $1.5$ seconds of its motion.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the total distance integral",
+              "explanation": "From the IB Formula Booklet, total distance travelled is $\\displaystyle\\int_0^{1.5} |v(t)|\\,\\mathrm{d}t$.",
+              "math": "\\text{Distance} = \\int_0^{1.5} \\left|\\mathrm{e}^{-3t}\\sin 6t\\right|\\mathrm{d}t",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate on a GDC",
+              "explanation": "Evaluate the absolute-value integral directly on a GDC (or split at $t = \\frac{\\pi}{6}$ and $t = \\frac{\\pi}{3}$: $0.16105\\dots + 0.03348\\dots + 0.00681\\dots$).",
+              "math": "\\text{Distance} = 0.201336\\dots \\approx 0.201\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\int_0^{1.5} |\\mathrm{e}^{-3t}\\sin 6t|\\,\\mathrm{d}t$ (or splitting at $\\frac{\\pi}{6}$ and $\\frac{\\pi}{3}$, or summing displacement excursions) [(M1)]",
+            "$0.201\\text{ m}$ [A1]"
+          ],
+          "examinerNotes": "Remember: displacement is $\\int v\\,\\mathrm{d}t$, whereas total distance is $\\int |v|\\,\\mathrm{d}t$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "At successive times when the acceleration of $P$ is $0\\text{ m s}^{-2}$, the velocities of $P$ form a geometric sequence. The acceleration of $P$ is zero at times $t_1, t_2, t_3$ where $t_1 < t_2 < t_3$ and the respective velocities are $v_1, v_2, v_3$.",
+          "prompt": "Show that, at these times, $\\tan 6t = 2$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $v(t)$ using the product rule",
+              "explanation": "Acceleration is $a = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}$. Differentiate $v = \\mathrm{e}^{-3t}\\sin 6t$.",
+              "math": "\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 6\\mathrm{e}^{-3t}\\cos 6t - 3\\mathrm{e}^{-3t}\\sin 6t = 3\\mathrm{e}^{-3t}(2\\cos 6t - \\sin 6t)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 0$ and solve for $\\tan 6t$",
+              "explanation": "Since $3\\mathrm{e}^{-3t} \\ne 0$ and $\\cos 6t \\ne 0$ (if $\\cos 6t = 0$ then $\\sin 6t = \\pm 1 \\ne 0$), divide by $\\cos 6t$.",
+              "math": "2\\cos 6t - \\sin 6t = 0 \\implies \\frac{\\sin 6t}{\\cos 6t} = 2 \\implies \\tan 6t = 2",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to find $\\frac{\\mathrm{d}v}{\\mathrm{d}t}$ using product rule and set $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$ [M1]",
+            "$\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 6\\mathrm{e}^{-3t}\\cos 6t - 3\\mathrm{e}^{-3t}\\sin 6t$ [A1]",
+            "$\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0 \\implies \\tan 6t = 2$ [AG]"
+          ],
+          "examinerNotes": "Always check that $\\mathrm{e}^{-3t} > 0$ so it can be cleanly cancelled when setting $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence show that $\\dfrac{v_2}{v_1} = \\dfrac{v_3}{v_2} = -\\mathrm{e}^{-\\frac{\\pi}{2}}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express $t_1, t_2, t_3$ in exact form",
+              "explanation": "Since $\\tan 6t = 2$ has period $\\pi$ in $6t$, consecutive solutions differ by $\\pi$ in $6t$ (i.e., by $\\frac{\\pi}{6}$ in $t$).",
+              "math": "6t_1 = \\arctan 2, \\quad 6t_2 = \\pi + \\arctan 2 = 6t_1 + \\pi, \\quad 6t_3 = 2\\pi + \\arctan 2 = 6t_2 + \\pi",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare $\\sin(6t_{n+1})$ with $\\sin(6t_n)$",
+              "explanation": "Because $6t_{n+1} = 6t_n + \\pi$, the sine identity $\\sin(\\alpha + \\pi) = -\\sin\\alpha$ shows the sine factor alternates sign while keeping the same magnitude ($\\pm\\frac{2}{\\sqrt{5}}$).",
+              "math": "\\sin(6t_{n+1}) = \\sin(6t_n + \\pi) = -\\sin(6t_n)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compare the exponential factors and form the velocity ratio",
+              "explanation": "Since $t_{n+1} = t_n + \\frac{\\pi}{6}$, compute $\\dfrac{\\mathrm{e}^{-3t_{n+1}}}{\\mathrm{e}^{-3t_n}}$ and combine with the sine ratio.",
+              "math": "\\frac{v_{n+1}}{v_n} = \\frac{\\mathrm{e}^{-3(t_n + \\frac{\\pi}{6})}\\sin(6t_n + \\pi)}{\\mathrm{e}^{-3t_n}\\sin(6t_n)} = \\mathrm{e}^{-\\frac{\\pi}{2}}(-1) = -\\mathrm{e}^{-\\frac{\\pi}{2}} \\implies \\frac{v_2}{v_1} = \\frac{v_3}{v_2} = -\\mathrm{e}^{-\\frac{\\pi}{2}}",
+              "markTag": "M1AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to evaluate $t_1, t_2, t_3$ in exact form [M1]",
+            "$t_1 = \\frac{1}{6}\\arctan 2$, $t_2 = \\frac{\\pi}{6} + \\frac{1}{6}\\arctan 2$, $t_3 = \\frac{\\pi}{3} + \\frac{1}{6}\\arctan 2$ (or $6t_{n+1} = 6t_n + \\pi$) [A1]",
+            "Showing $\\sin 6t_{n+1} = -\\sin 6t_n$ (or $\\sin 6t = \\pm\\frac{2}{\\sqrt{5}}$) [M1A1]",
+            "Showing $\\frac{\\mathrm{e}^{-3t_{n+1}}}{\\mathrm{e}^{-3t_n}} = \\mathrm{e}^{-\\frac{\\pi}{2}}$ [M1]",
+            "$\\frac{v_2}{v_1} = \\frac{v_3}{v_2} = -\\mathrm{e}^{-\\frac{\\pi}{2}}$ [AG]"
+          ],
+          "examinerNotes": "Work in exact form ($\\arctan 2$ and $\\pi$); decimal approximations will not earn marks in a 'Show that' proof."
+        }
+      ]
+    }
+  ]
+}

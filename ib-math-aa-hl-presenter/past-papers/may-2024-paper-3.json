@@ -6,7 +6,7 @@
   "theme": "Past Exam Papers",
   "section": "past-paper",
   "paper": "paper3",
-  "source": "IB Mathematics: Analysis & Approaches HL — May 2024 Paper 3 (TZ2)",
+  "source": "IB Mathematics: Analysis & Approaches HL — May 2024 Paper 3 (TZ1 & TZ2)",
   "questions": [
     {
       "id": "math-may24-p3-tz2-q1",
@@ -614,6 +614,729 @@
             "A1 $0.167$."
           ],
           "examinerNotes": "Always check the sign of the roots and the existence condition $|Z| > 1$! Writing $-1.25 < Z$ without the upper bound $Z < -1$ drops a mark because for $-1 < Z < 1$ the discriminant is negative and real $x$-intercepts do not exist."
+        }
+      ]
+    },
+    {
+      "id": "math-may24-p3-tz1-q1",
+      "label": "Random Boost Models in a Computer Game",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 27,
+      "source": "IB Math AA HL Paper 3 — May 2024 TZ1 (Q1)",
+      "subtopics": [
+        "Discrete random variables",
+        "Geometric distribution",
+        "Expected value",
+        "Variance",
+        "Binomial distribution",
+        "Infinite geometric series",
+        "Differentiation of power series"
+      ],
+      "context": "This question considers two possible models for the occurrence of random events in a computer game.\n\nIn a new computer game, each time a player performs an action, there is a random chance that the action will be *boosted*, meaning that it provides a benefit to the player.\n\nThe designer of this computer game is considering two possible models for when to boost an action.\n\nIn the first model, the probability that an action will be boosted is constant.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "Suppose the probability that an action will be boosted is $0.1$.",
+          "prompt": "Find the probability that the first boost occurs on the third action.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the sequence of outcomes",
+              "explanation": "For the first boost to occur on the third action, the first two actions must not be boosted (probability $1 - 0.1 = 0.9$ each) and the third action must be boosted (probability $0.1$).",
+              "math": "\\mathrm{P}(\\text{first boost on 3rd action}) = 0.9 \\times 0.9 \\times 0.1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the product",
+              "explanation": "Multiply the independent probabilities.",
+              "math": "= 0.081",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0.9 \\times 0.9 \\times 0.1$ (award M1 for $0.9$ seen as part of a multiplication) [(M1)]",
+            "$= 0.081$ [A1]"
+          ],
+          "examinerNotes": "Actions are independent with constant probability $0.1$, so multiply the probabilities of two non-boosts followed by one boost."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "Suppose the probability that an action will be boosted is $0.1$.",
+          "prompt": "Find the probability that at least one boost occurs in the first six actions.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use the complementary event",
+              "explanation": "Let $A$ be the number of boosts in the first $6$ actions, so $A \\sim \\mathrm{B}(6, 0.1)$. The complement of 'at least one boost' is 'no boosts in the first six actions'.",
+              "math": "\\mathrm{P}(A \\ge 1) = 1 - \\mathrm{P}(A = 0)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the probability of zero boosts",
+              "explanation": "The probability that none of the six independent actions is boosted is $0.9^6$.",
+              "math": "\\mathrm{P}(A \\ge 1) = 1 - 0.9^6 = 1 - 0.531441",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate to three significant figures",
+              "explanation": "Subtract from $1$ and round to $3$ significant figures (or give the exact decimal $0.468559$).",
+              "math": "\\mathrm{P}(A \\ge 1) = 0.468559 \\approx 0.469",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Method 1: Recognition of binomial distribution $A \\sim \\mathrm{B}(6, 0.1)$ [(M1)(A1)], $\\mathrm{P}(A \\ge 1) = 0.469$ ($0.468559$) [A1]",
+            "Method 2: $\\mathrm{P}(A \\ge 1) = 1 - \\mathrm{P}(\\text{no boost in first 6})$ [(M1)], $= 1 - 0.9^6$ [(A1)], $= 0.469$ [A1]"
+          ],
+          "examinerNotes": "Watch out for the common trap of computing $\\mathrm{P}(A > 1) = 0.114$ instead of $\\mathrm{P}(A \\ge 1)$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Explain",
+          "context": "Suppose the probability that an action will be boosted is $p$, where $0 < p < 1$.",
+          "prompt": "Explain why the probability that the first boost occurs on the $x^{\\text{th}}$ action is $p(1 - p)^{x-1}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Describe the required sequence of events",
+              "explanation": "For the first boost to occur on the $x^{\\text{th}}$ action, the first $x - 1$ actions must all not be boosted (each with probability $1 - p$), followed by the $x^{\\text{th}}$ action being boosted (with probability $p$).",
+              "math": "\\underbrace{(1 - p) \\times (1 - p) \\times \\dots \\times (1 - p)}_{x - 1\\text{ times}} \\times p = p(1 - p)^{x - 1}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "There will be $x - 1$ actions not boosted, followed by one boosted action (or the $x^{\\text{th}}$ action is boosted and all previous actions are not boosted) [A1]",
+            "Then $p(1 - p)^{x-1}$ [AG]"
+          ],
+          "examinerNotes": "Make sure the order is clear: $x - 1$ non-boosted actions first, then the $x^{\\text{th}}$ action boosted."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Write down",
+          "context": "Let $X$ be the number of actions until the first boost occurs, where $\\mathrm{P}(X = x) = p(1 - p)^{x-1}$ for $x = 1, 2, 3, \\dots$.",
+          "prompt": "Hence, write down an expression, using sigma notation, for $\\mathrm{E}(X)$ in terms of $x$ and $p$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the discrete expectation formula from the Data Booklet",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{E}(X) = \\sum x\\,\\mathrm{P}(X = x)$. Summing from $x = 1$ to $\\infty$ gives:",
+              "math": "\\mathrm{E}(X) = \\sum_{x=1}^{\\infty} x p (1 - p)^{x - 1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{E}(X) = \\sum_{x=1}^{\\infty} x p (1 - p)^{x-1}$ [A1]"
+          ],
+          "examinerNotes": "Include both the lower limit $x = 1$ and upper limit $\\infty$ in the sigma notation."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the sum of an infinite geometric sequence, with first term $a$ and common ratio $r$ ($|r| < 1$),\n$$a + ar + ar^2 + ar^3 + \\dots = \\frac{a}{1 - r}.$$",
+          "prompt": "By differentiating both sides of the above equation with respect to $r$, find an expression for $\\displaystyle\\sum_{n=1}^{\\infty} nar^{n-1}$ in terms of $a$ and $r$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate the left-hand side term-by-term with respect to $r$",
+              "explanation": "Differentiating $a + ar + ar^2 + ar^3 + \\dots$ with respect to $r$ removes the constant term $a$ and brings down the exponent of each $r^n$ term.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}r}\\left(a + ar + ar^2 + ar^3 + \\dots\\right) = a + 2ar + 3ar^2 + \\dots = \\sum_{n=1}^{\\infty} n a r^{n-1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate the right-hand side with respect to $r$",
+              "explanation": "Rewrite $\\frac{a}{1 - r} = a(1 - r)^{-1}$ and apply the chain rule with $\\frac{\\mathrm{d}}{\\mathrm{d}r}(1 - r) = -1$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}r}\\left(a(1 - r)^{-1}\\right) = a(-1)(1 - r)^{-2}(-1) = \\frac{a}{(1 - r)^2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Equate both derivatives",
+              "explanation": "Equate the differentiated LHS and RHS to state the required expression.",
+              "math": "\\sum_{n=1}^{\\infty} n a r^{n-1} = \\frac{a}{(1 - r)^2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "LHS: $a + 2ar + 3ar^2 + \\dots$ [A1]",
+            "RHS: attempt to differentiate $a(1 - r)^{-1}$ or use quotient rule [(M1)]",
+            "$\\frac{a}{(1 - r)^2}$ [A1]",
+            "$\\sum_{n=1}^{\\infty} n a r^{n-1} = \\frac{a}{(1 - r)^2}$ (must explicitly show the sigma expression) [A1]"
+          ],
+          "examinerNotes": "To earn the final A1, you must explicitly write $\\sum_{n=1}^{\\infty} nar^{n-1}$ in your working or final line."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "context": "From parts (b)(ii) and (c)(i), $\\mathrm{E}(X) = \\sum_{x=1}^{\\infty} x p (1 - p)^{x-1}$ and $\\sum_{n=1}^{\\infty} nar^{n-1} = \\frac{a}{(1 - r)^2}$ for $|r| < 1$.",
+          "prompt": "Hence, show that $\\mathrm{E}(X) = \\dfrac{1}{p}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Match parameters $a$ and $r$",
+              "explanation": "Compare $\\sum_{x=1}^{\\infty} x p (1 - p)^{x-1}$ with $\\sum_{n=1}^{\\infty} n a r^{n-1}$. Since $0 < p < 1$, we have $|1 - p| < 1$, so we can substitute $a = p$ and $r = 1 - p$ (with index $x = n$).",
+              "math": "a = p, \\quad r = 1 - p",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into the formula from part (c)(i) and simplify",
+              "explanation": "Substitute $a = p$ and $r = 1 - p$ into $\\frac{a}{(1 - r)^2}$ and simplify the denominator.",
+              "math": "\\mathrm{E}(X) = \\frac{p}{(1 - (1 - p))^2} = \\frac{p}{p^2} = \\frac{1}{p}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $a = p$ and $r = 1 - p$ (and $x = n$) [(M1)]",
+            "$\\mathrm{E}(X) = \\frac{p}{(1 - (1 - p))^2}$ [A1]",
+            "$= \\frac{1}{p}$ [AG]"
+          ],
+          "examinerNotes": "Show the explicit substitution $\\frac{p}{(1 - (1 - p))^2}$ before simplifying to $\\frac{1}{p}$ to satisfy the 'Show that' requirement."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "It can be shown that $\\mathrm{Var}(X) = \\dfrac{1 - p}{p^2}$.",
+          "prompt": "Find $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$ when $p = 0.1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Calculate $\\mathrm{E}(X)$",
+              "explanation": "Substitute $p = 0.1$ into $\\mathrm{E}(X) = \\frac{1}{p}$.",
+              "math": "\\mathrm{E}(X) = \\frac{1}{0.1} = 10",
+              "markTag": "A1"
+            },
+            {
+              "label": "Calculate $\\mathrm{Var}(X)$",
+              "explanation": "Substitute $p = 0.1$ into $\\mathrm{Var}(X) = \\frac{1 - p}{p^2}$.",
+              "math": "\\mathrm{Var}(X) = \\frac{1 - 0.1}{0.1^2} = \\frac{0.9}{0.01} = 90",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{E}(X) = 10$ [A1]",
+            "$\\mathrm{Var}(X) = 90$ [A1]"
+          ],
+          "examinerNotes": "Straightforward substitution into the two exact formulas."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "In the designer's second model, the initial probability that an action is boosted is $0.2$, and each time an action occurs that is not boosted, the probability that the next action is boosted increases by $0.2$. After an action has been boosted, the probability resets to $0.2$ for the next action.",
+          "prompt": "Show that the probability that the first boost occurs on the third action is $0.288$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Determine the probabilities for each of the first three actions",
+              "explanation": "Action 1: $\\mathrm{P}(\\text{boost}) = 0.2$, so $\\mathrm{P}(\\text{not boosted}) = 0.8$.\nAction 2 (after 1 non-boost): $\\mathrm{P}(\\text{boost}) = 0.4$, so $\\mathrm{P}(\\text{not boosted}) = 0.6$.\nAction 3 (after 2 non-boosts): $\\mathrm{P}(\\text{boost}) = 0.6$.",
+              "math": "\\mathrm{P}(\\text{1st not boosted}) = 0.8, \\quad \\mathrm{P}(\\text{2nd not boosted}) = 0.6, \\quad \\mathrm{P}(\\text{3rd boosted}) = 0.6",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Multiply the conditional probabilities",
+              "explanation": "Multiply along the branch (Not boosted, Not boosted, Boosted).",
+              "math": "\\mathrm{P}(\\text{first boost on 3rd action}) = 0.8 \\times 0.6 \\times 0.6 = 0.288",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "$0.8 \\times 0.6 \\times 0.6$ (award M1 for evidence of $\\mathrm{P}(\\text{not boosted})$ changing, e.g. $0.8$ and $0.6$ seen) [(M1)A1]",
+            "$= 0.288$ [AG]"
+          ],
+          "examinerNotes": "Notice that on the second action, $\\mathrm{P}(\\text{not boosted}) = 1 - 0.4 = 0.6$, and on the third action, $\\mathrm{P}(\\text{boosted}) = 0.4 + 0.2 = 0.6$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Explain",
+          "context": "Let $Y$ be the number of actions until the first boost occurs in the second model.",
+          "prompt": "Explain why $Y \\le 5$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Track the boost probability after four non-boosted actions",
+              "explanation": "The boost probabilities after $0, 1, 2, 3, 4$ consecutive non-boosts are $0.2, 0.4, 0.6, 0.8, 1.0$. Therefore, if the first four actions are not boosted, the probability that the $5^{\\text{th}}$ action is boosted is $0.2 + 4(0.2) = 1$, which is a certainty. Hence a boost must occur on or before the $5^{\\text{th}}$ action, so $Y \\le 5$.",
+              "math": "p_5 = 0.2 + 4(0.2) = 1 \\implies \\text{boost is certain on the 5th action}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "After four actions that are not boosted, the probability that the next action is boosted is $1$ (and $p = 1$ is a certainty) [R1]"
+          ],
+          "examinerNotes": "Do not just say 'on the 5th action the probability is 1'—you must state that this happens *after four actions that are not boosted* (or when $Y = 5$)."
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Find",
+          "context": "The following table shows the probability distribution of $Y$.",
+          "table": {
+            "headers": [
+              "$y$",
+              "$1$",
+              "$2$",
+              "$3$",
+              "$4$",
+              "$5$"
+            ],
+            "rows": [
+              [
+                "$\\mathrm{P}(Y = y)$",
+                "$0.2$",
+                "$m$",
+                "$0.288$",
+                "$n$",
+                "$0.0384$"
+              ]
+            ]
+          },
+          "prompt": "Find the value of $m$ and the value of $n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Calculate $m = \\mathrm{P}(Y = 2)$",
+              "explanation": "For $Y = 2$, the first action is not boosted ($0.8$) and the second action is boosted ($0.4$).",
+              "math": "m = 0.8 \\times 0.4 = 0.32",
+              "markTag": "A1"
+            },
+            {
+              "label": "Calculate $n = \\mathrm{P}(Y = 4)$",
+              "explanation": "For $Y = 4$, the first three actions are not boosted ($0.8, 0.6, 0.4$) and the fourth action is boosted ($0.8$). You can also verify using $\\sum \\mathrm{P}(Y = y) = 1$.",
+              "math": "n = 0.8 \\times 0.6 \\times 0.4 \\times 0.8 = 0.1536",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$m = 0.32$ [A1]",
+            "$n = 0.1536$ (accept $0.154$, though exact value is needed for part (g)(ii)) [A1]"
+          ],
+          "examinerNotes": "Keep the exact value $n = 0.1536$ (and check that $0.2 + 0.32 + 0.288 + 0.1536 + 0.0384 = 1$) so part (g)(ii) comes out exact."
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Show that",
+          "context": "Using the probability distribution of $Y$ with $m = 0.32$ and $n = 0.1536$:",
+          "prompt": "Show that $\\mathrm{E}(Y) = 2.5104$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the expected value formula from the Data Booklet",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{E}(Y) = \\sum y\\,\\mathrm{P}(Y = y)$. Substitute each outcome and its exact probability.",
+              "math": "\\mathrm{E}(Y) = 1(0.2) + 2(0.32) + 3(0.288) + 4(0.1536) + 5(0.0384)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Sum the terms",
+              "explanation": "Evaluate each product and sum them to verify the given exact value.",
+              "math": "= 0.2 + 0.64 + 0.864 + 0.6144 + 0.192 = 2.5104",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to multiply outcomes by probabilities and find the sum [(M1)]",
+            "$0.2 + 2 \\times 0.32 + 3 \\times 0.288 + 4 \\times 0.1536 + 5 \\times 0.0384$ (must use exact $n = 0.1536$) [A1]",
+            "$= 2.5104$ [AG]"
+          ],
+          "examinerNotes": "In a 'Show that' question with a 4-decimal-place exact target, always substitute the exact value $n = 0.1536$ rather than the rounded $0.154$."
+        },
+        {
+          "part": "(g)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{Var}(Y)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "State the variance formula from the Data Booklet",
+              "explanation": "From the IB Formula Booklet, $\\mathrm{Var}(Y) = \\mathrm{E}(Y^2) - [\\mathrm{E}(Y)]^2$.",
+              "math": "\\mathrm{Var}(Y) = \\sum y^2\\,\\mathrm{P}(Y = y) - [\\mathrm{E}(Y)]^2"
+            },
+            {
+              "label": "Substitute the values",
+              "explanation": "Compute $\\mathrm{E}(Y^2)$ and subtract $2.5104^2$ (or use 1-Var Stats on the GDC with frequency list).",
+              "math": "\\mathrm{Var}(Y) = 1^2(0.2) + 2^2(0.32) + 3^2(0.288) + 4^2(0.1536) + 5^2(0.0384) - 2.5104^2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Evaluate to three significant figures",
+              "explanation": "Here $\\mathrm{E}(Y^2) = 7.4896$ and $2.5104^2 = 6.30210816$.",
+              "math": "\\mathrm{Var}(Y) = 7.4896 - 6.30210816 = 1.18749184 \\approx 1.19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0.2 + 2^2(0.32) + 3^2(0.288) + 4^2(0.1536) + 5^2(0.0384) - 2.5104^2$ [(A1)]",
+            "$= 1.19$ ($1.18749\\dots$) [A1]"
+          ],
+          "examinerNotes": "You can also enter $y$ into L1 and $\\mathrm{P}(Y=y)$ into L2 on your GDC and square $\\sigma_x$."
+        },
+        {
+          "part": "(h)(i)",
+          "commandTerm": "Find",
+          "prompt": "Use the expression given in (c)(ii) to find the value of $p$ for which $\\mathrm{E}(X) = \\mathrm{E}(Y)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Equate $\\mathrm{E}(X)$ and $\\mathrm{E}(Y)$ and solve for $p$",
+              "explanation": "From part (c)(ii), $\\mathrm{E}(X) = \\frac{1}{p}$, and from part (g)(ii), $\\mathrm{E}(Y) = 2.5104$.",
+              "math": "\\frac{1}{p} = 2.5104 \\implies p = \\frac{1}{2.5104} = 0.39834289\\dots \\approx 0.398",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$p = \\frac{1}{2.5104} = 0.398$ ($0.398342\\dots$) [A1]"
+          ],
+          "examinerNotes": "Store the full precision value of $p$ in your GDC for part (h)(ii)."
+        },
+        {
+          "part": "(h)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{Var}(X)$ for this value of $p$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $p$ into $\\mathrm{Var}(X) = \\frac{1 - p}{p^2}$",
+              "explanation": "Using the unrounded value $p = \\frac{1}{2.5104} = 0.39834289\\dots$:",
+              "math": "\\mathrm{Var}(X) = \\frac{1 - p}{p^2} = 2.5104(2.5104 - 1) = 3.791708\\dots \\approx 3.79",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{Var}(X) = 3.79$ ($3.79170\\dots$; also accept $3.80$ from using $p = 0.398$) [A1]"
+          ],
+          "examinerNotes": "Notice that $\\frac{1-p}{p^2} = \\frac{1}{p}\\left(\\frac{1}{p} - 1\\right) = 2.5104 \\times 1.5104 = 3.7917\\dots$, which avoids any rounding error."
+        },
+        {
+          "part": "(h)(iii)",
+          "commandTerm": "Determine",
+          "prompt": "Hence determine, with a reason, which model provides a more consistent experience for the player with respect to boosted actions.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare the variances of the two models",
+              "explanation": "Both models have the same mean ($2.5104$ actions), but a smaller variance indicates less spread around the mean and therefore a more consistent experience.",
+              "math": "\\mathrm{Var}(Y) \\approx 1.19 < \\mathrm{Var}(X) \\approx 3.79 \\implies \\text{the second model is more consistent}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Since $\\mathrm{Var}(X) > \\mathrm{Var}(Y)$ (smaller variance for $Y$), the $2^{\\text{nd}}$ model provides a more consistent experience [R1]"
+          ],
+          "examinerNotes": "Always state the explicit inequality $\\mathrm{Var}(Y) < \\mathrm{Var}(X)$ (or smaller standard deviation) alongside your conclusion."
+        }
+      ]
+    },
+    {
+      "id": "math-may24-p3-tz1-q2",
+      "label": "Line Through Inflexion Points of a Quartic Curve",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 28,
+      "source": "IB Math AA HL Paper 3 — May 2024 TZ1 (Q2)",
+      "subtopics": [
+        "Points of inflexion",
+        "Second derivative",
+        "Quartic polynomials",
+        "Equations of lines",
+        "Factor theorem",
+        "Polynomial division",
+        "Quadratic formula",
+        "Golden ratio"
+      ],
+      "context": "This question investigates a ratio of lengths found from the line passing through the points of inflexion of a quartic curve of the form $y = x^4 - mx^3 + nx$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "The curve $y = x^4 - 3x^3 + 3x$ has points of inflexion at $\\mathrm{B}$ and $\\mathrm{C}$. The line passing through $\\mathrm{B}$ and $\\mathrm{C}$ intersects the curve again at points $\\mathrm{A}$ and $\\mathrm{D}$. This is shown in the following graph.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2024-paper-3/tz1-q2-quartic-inflexion.svg",
+              "alt": "Graph of the quartic curve y = x^4 - 3x^3 + 3x and the line through points of inflexion B and C intersecting the curve again at A and D",
+              "caption": "Graph of $y = x^4 - 3x^3 + 3x$ and the line through points of inflexion $\\mathrm{B}$ and $\\mathrm{C}$."
+            }
+          ],
+          "prompt": "Find $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the first derivative",
+              "explanation": "Differentiate $y = x^4 - 3x^3 + 3x$ term-by-term using the power rule.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 9x^2 + 3",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find the second derivative",
+              "explanation": "Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 - 18x",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 9x^2 + 3$ (award M1 for at least two correct terms) [(M1)(A1)]",
+            "$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 - 18x$ [A1]"
+          ],
+          "examinerNotes": "Show both the first and second derivatives clearly."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of $\\mathrm{B}$ and $\\mathrm{C}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set the second derivative equal to zero",
+              "explanation": "At points of inflexion, $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$ (with a sign change in concavity).",
+              "math": "12x^2 - 18x = 0 \\implies 6x(2x - 3) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the $x$-coordinates",
+              "explanation": "From the factored equation, read the two $x$-coordinates.",
+              "math": "x = 0 \\quad \\text{or} \\quad x = \\frac{3}{2} = 1.5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the corresponding $y$-coordinates",
+              "explanation": "Substitute $x = 0$ and $x = 1.5$ into $y = x^4 - 3x^3 + 3x$. From the graph, $\\mathrm{B}$ is to the left of $\\mathrm{C}$.",
+              "math": "x = 0 \\implies y = 0 \\implies \\mathrm{B}(0, 0)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate $y$ at $x = 1.5$",
+              "explanation": "Substitute $x = \\frac{3}{2}$ into $y = x^4 - 3x^3 + 3x$.",
+              "math": "y = \\left(\\frac{3}{2}\\right)^4 - 3\\left(\\frac{3}{2}\\right)^3 + 3\\left(\\frac{3}{2}\\right) = \\frac{81}{16} - \\frac{81}{8} + \\frac{9}{2} = -\\frac{9}{16} = -0.5625 \\implies \\mathrm{C}(1.5, -0.5625)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to find $x$-coordinates, e.g. solving $12x^2 - 18x = 0$ [(M1)]",
+            "$x = 0, 1.5\\ \\left(\\frac{3}{2}\\right)$ [(A1)]",
+            "Point $\\mathrm{B}$ is $(0, 0)$ [A1]",
+            "Point $\\mathrm{C}$ is $(1.5, -0.5625)$ (accept $(1.5, -0.563)$ or $\\left(\\frac{3}{2}, -\\frac{9}{16}\\right)$) [A1]"
+          ],
+          "examinerNotes": "Keeping the exact value $-0.5625 = -\\frac{9}{16}$ makes part (c) completely exact."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the equation of the line through $\\mathrm{B}$ and $\\mathrm{C}$ is $y = -0.375x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the $y$-intercept",
+              "explanation": "Since the line passes through $\\mathrm{B}(0, 0)$, its $y$-intercept is $c = 0$, so its equation has the form $y = mx$.",
+              "math": "\\text{passes through }(0, 0) \\implies y\\text{-intercept} = 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Compute the gradient between $\\mathrm{B}$ and $\\mathrm{C}$",
+              "explanation": "Use the gradient formula $m = \\frac{y_2 - y_1}{x_2 - x_1}$ with $\\mathrm{B}(0, 0)$ and $\\mathrm{C}(1.5, -0.5625)$.",
+              "math": "m = \\frac{-0.5625 - 0}{1.5 - 0} = \\frac{-9/16}{3/2} = -\\frac{3}{8} = -0.375 \\implies y = -0.375x",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "$y$-intercept $= 0$ (as line passes through $(0, 0)$) [R1]",
+            "Gradient $= \\frac{-0.5625}{1.5} = -0.375$ [A1]",
+            "So equation is $y = -0.375x$ [AG]"
+          ],
+          "examinerNotes": "Do not just plug B and C into $y = -0.375x$ backwards—derive the gradient and $y$-intercept directly from B and C."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find, correct to three decimal places, the $x$-coordinate of $\\mathrm{D}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the intersection equation",
+              "explanation": "At the intersection points of the curve and the line, equate $y = x^4 - 3x^3 + 3x$ and $y = -0.375x$.",
+              "math": "x^4 - 3x^3 + 3x = -0.375x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve using a GDC and round to 3 decimal places",
+              "explanation": "Find the largest intersection $x$-coordinate (point $\\mathrm{D}$, to the right of $\\mathrm{C}$) on your GDC.",
+              "math": "x_{\\mathrm{D}} = 2.42705098\\dots \\approx 2.427",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x^4 - 3x^3 + 3x = -0.375x$ [(M1)]",
+            "$2.427$ (must be given to three decimal places) [A1]"
+          ],
+          "examinerNotes": "Read the accuracy requirement carefully: this part specifically asks for *three decimal places* ($2.427$), not three significant figures ($2.43$)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "Now consider the general curve $y = x^4 - mx^3 + nx$, where $m, n \\in \\mathbb{R}$ and $m > 0$.",
+          "prompt": "Find the $x$-coordinates of the two points of inflexion in terms of $m$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the first derivative",
+              "explanation": "Differentiate $y = x^4 - mx^3 + nx$ with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 3mx^2 + n",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the second derivative",
+              "explanation": "Differentiate again with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 - 6mx",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$",
+              "explanation": "Factor out $6x$ and set the expression to zero (since $m > 0$, the two roots are distinct and concavity changes at both).",
+              "math": "6x(2x - m) = 0 \\implies x = 0, \\quad x = \\frac{m}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 3mx^2 + n$ [(A1)]",
+            "$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 - 6mx$ [(A1)]",
+            "$6x(2x - m) = 0 \\implies x = 0, \\frac{m}{2}$ [A1]"
+          ],
+          "examinerNotes": "Check consistency with part (b): when $m = 3$, $x = 0$ and $x = \\frac{3}{2} = 1.5$."
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Write down",
+          "context": "Let these points of inflexion be $\\mathrm{B}$ and $\\mathrm{C}$. The line passing through $\\mathrm{B}$ and $\\mathrm{C}$ intersects the curve again at points $\\mathrm{A}$ and $\\mathrm{D}$. Let $x_A$ be the $x$-coordinate of point $\\mathrm{A}$, and similarly for $x_B$, $x_C$ and $x_D$. It is given that $x_A < x_B < x_C < x_D$.",
+          "prompt": "Write down the coordinates of $\\mathrm{B}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify $\\mathrm{B}$ from the ordering $x_B < x_C$",
+              "explanation": "Since $m > 0$, we have $0 < \\frac{m}{2}$, so $x_B = 0$. Substituting $x = 0$ into $y = x^4 - mx^3 + nx$ gives $y = 0$.",
+              "math": "\\mathrm{B}(0, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Point $\\mathrm{B}$ is $(0, 0)$ [A1]"
+          ],
+          "examinerNotes": "Because $m > 0$, $x_B = 0$ is strictly smaller than $x_C = \\frac{m}{2}$."
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find, in terms of $m$ and $n$, the coordinates of $\\mathrm{C}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x_C = \\frac{m}{2}$ into the curve equation",
+              "explanation": "Evaluate $y_C = \\left(\\frac{m}{2}\\right)^4 - m\\left(\\frac{m}{2}\\right)^3 + n\\left(\\frac{m}{2}\\right)$.",
+              "math": "y_C = \\frac{m^4}{16} - m\\left(\\frac{m^3}{8}\\right) + \\frac{nm}{2} = \\frac{m^4}{16} - \\frac{m^4}{8} + \\frac{nm}{2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify and write the coordinates of $\\mathrm{C}$",
+              "explanation": "Combine the $m^4$ terms: $\\frac{1}{16} - \\frac{2}{16} = -\\frac{1}{16}$.",
+              "math": "y_C = -\\frac{m^4}{16} + \\frac{nm}{2} \\implies \\mathrm{C}\\left(\\frac{m}{2},\\ -\\frac{m^4}{16} + \\frac{nm}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y_C = \\left(\\frac{m}{2}\\right)^4 - m\\left(\\frac{m}{2}\\right)^3 + n\\left(\\frac{m}{2}\\right) = \\frac{m^4}{16} - \\frac{m^4}{8} + \\frac{nm}{2}$ [(A1)]",
+            "$\\mathrm{C}\\left(\\frac{m}{2}, -\\frac{m^4}{16} + \\frac{nm}{2}\\right)$ (or equivalent simplified form) [A1]"
+          ],
+          "examinerNotes": "Check with $m = 3, n = 3$: $y_C = -\\frac{81}{16} + \\frac{9}{2} = -\\frac{9}{16} = -0.5625$, matching part (b)."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the equation of the line through $\\mathrm{B}$ and $\\mathrm{C}$ is $y = \\left(-\\dfrac{m^3}{8} + n\\right)x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the gradient of $\\mathrm{BC}$",
+              "explanation": "Since $\\mathrm{B}(0, 0)$ is the origin, the $y$-intercept is $0$ and the gradient is $\\frac{y_C - 0}{x_C - 0} = \\frac{y_C}{x_C}$.",
+              "math": "\\text{gradient} = \\frac{-\\frac{m^4}{16} + \\frac{nm}{2}}{\\frac{m}{2}} = \\left(-\\frac{m^4}{16} + \\frac{nm}{2}\\right) \\times \\frac{2}{m}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify to obtain the line equation",
+              "explanation": "Distribute $\\frac{2}{m}$ across both terms and write $y = (\\text{gradient})x$.",
+              "math": "\\text{gradient} = -\\frac{m^3}{8} + n \\implies y = \\left(-\\frac{m^3}{8} + n\\right)x",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to divide $y_C$ by $x_C$ or use $\\frac{y_2 - y_1}{x_2 - x_1}$ [(M1)]",
+            "$\\left(-\\frac{m^4}{16} + \\frac{nm}{2}\\right) \\times \\frac{2}{m} = -\\frac{m^3}{8} + n$ and $y$-intercept $= 0$ [A1]",
+            "$y = \\left(-\\frac{m^3}{8} + n\\right)x$ [AG]"
+          ],
+          "examinerNotes": "Explicitly note that the $y$-intercept is $0$ because the line passes through $\\mathrm{B}(0, 0)$."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $x_A = \\dfrac{m}{4} - \\dfrac{m}{4}\\sqrt{5}$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Equate the quartic and the line",
+              "explanation": "At the four intersection points $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}, \\mathrm{D}$, equate $y = x^4 - mx^3 + nx$ and $y = \\left(-\\frac{m^3}{8} + n\\right)x$ and collect all terms on one side. Notice that the $nx$ terms cancel!",
+              "math": "x^4 - mx^3 + nx = -\\frac{m^3}{8}x + nx \\implies x^4 - mx^3 + \\frac{m^3}{8}x = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Factor out the known roots $x = 0$ and $x = \\frac{m}{2}$",
+              "explanation": "Since $\\mathrm{B}(0,0)$ and $\\mathrm{C}$ (with $x_C = \\frac{m}{2}$) are intersection points, both $x$ and $\\left(x - \\frac{m}{2}\\right)$ must be factors of $x^4 - mx^3 + \\frac{m^3}{8}x$. First factor out $x$ to get $x\\left(x^3 - mx^2 + \\frac{m^3}{8}\\right) = 0$.",
+              "math": "x\\left(x - \\frac{m}{2}\\right)\\left(x^2 - \\frac{m}{2}x - \\frac{m^2}{4}\\right) = 0",
+              "markTag": "(M1)A1M1A1"
+            },
+            {
+              "label": "Apply the quadratic formula to find $x_A$ and $x_D$",
+              "explanation": "The remaining two roots satisfy $x^2 - \\frac{m}{2}x - \\frac{m^2}{4} = 0$. Using the quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$:",
+              "math": "x = \\frac{\\frac{m}{2} \\pm \\sqrt{\\left(-\\frac{m}{2}\\right)^2 - 4(1)\\left(-\\frac{m^2}{4}\\right)}}{2} = \\frac{\\frac{m}{2} \\pm \\sqrt{\\frac{m^2}{4} + m^2}}{2} = \\frac{\\frac{m}{2} \\pm \\frac{m\\sqrt{5}}{2}}{2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Select the smaller root for $x_A$",
+              "explanation": "Since $m > 0$ and $x_A < x_B = 0 < x_C < x_D$, point $\\mathrm{A}$ corresponds to the minus sign.",
+              "math": "x_A = \\frac{m}{4} - \\frac{m}{4}\\sqrt{5}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Equate curve and line and rearrange to $x^4 - mx^3 + \\frac{m^3}{8}x = 0$ [(M1)]",
+            "Recognise that $\\left(x - \\frac{m}{2}\\right)$ is a factor [(M1)]",
+            "Factorise as $x\\left(x - \\frac{m}{2}\\right)\\left(x^2 - \\frac{m}{2}x - \\frac{m^2}{4}\\right) = 0$ [A1M1A1]",
+            "Use quadratic formula to find roots $x_A$ (and $x_D$): $x_A = \\frac{\\frac{m}{2} - \\sqrt{\\frac{m^2}{4} + m^2}}{2}$ [M1A1]",
+            "$x_A = \\frac{m}{4} - \\frac{m}{4}\\sqrt{5}$ [AG]"
+          ],
+          "examinerNotes": "Do not simply substitute $x_A = \\frac{m}{4} - \\frac{m}{4}\\sqrt{5}$ into the quartic—that scores at most 1 mark out of 7! Always factor out $x$ and $(x - \\frac{m}{2})$ (or use Vieta's formulas for sum/product of roots) to derive the quadratic."
+        },
+        {
+          "part": "(i)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the exact value of $\\dfrac{x_B - x_A}{x_C - x_B}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x_A$, $x_B$, and $x_C$",
+              "explanation": "Use $x_A = \\frac{m}{4} - \\frac{m}{4}\\sqrt{5}$, $x_B = 0$, and $x_C = \\frac{m}{2}$.",
+              "math": "\\frac{x_B - x_A}{x_C - x_B} = \\frac{0 - \\left(\\frac{m}{4} - \\frac{m}{4}\\sqrt{5}\\right)}{\\frac{m}{2} - 0} = \\frac{\\frac{m}{4}(\\sqrt{5} - 1)}{\\frac{m}{2}}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Cancel $m$ and simplify",
+              "explanation": "Since $m > 0$, $m$ cancels completely, leaving a universal constant independent of both $m$ and $n$ (the golden ratio conjugate).",
+              "math": "= \\frac{\\sqrt{5} - 1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{0 - \\left(\\frac{m}{4} - \\frac{m}{4}\\sqrt{5}\\right)}{\\frac{m}{2} - 0}$ [(A1)]",
+            "$= \\frac{\\sqrt{5} - 1}{2}$ (must be exact) [A1]"
+          ],
+          "examinerNotes": "Notice how $m$ cancels out completely: the ratio of lengths $AB : BC$ is always $\\frac{\\sqrt{5}-1}{2}$ (the reciprocal of the golden ratio $\\phi$) for any quartic of this form!"
         }
       ]
     }

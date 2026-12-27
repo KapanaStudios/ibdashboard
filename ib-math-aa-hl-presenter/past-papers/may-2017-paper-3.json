@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Calculus)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics HL — May 2017 Paper 3 (Calculus)",
+  "questions": [
+    {
+      "id": "math-may17-p3-q1",
+      "label": "Evaluating an Indeterminate Limit with l'Hôpital's Rule",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2017 (Q1)",
+      "subtopics": [
+        "l'Hôpital's rule",
+        "limits",
+        "indeterminate forms",
+        "product rule"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "Use l'Hôpital's rule to determine the value of\n$$\\lim_{x \\to 0} \\frac{\\sin^2 x}{x\\ln(1 + x)}.$$",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Verify the $0/0$ indeterminate form and apply l'Hôpital's rule once",
+              "explanation": "As $x \\to 0$, $\\sin^2 x \\to 0$ and $x\\ln(1+x) \\to 0$, so l'Hôpital's rule applies. Differentiate numerator (chain rule) and denominator (product rule).",
+              "math": "\\lim_{x \\to 0} \\frac{\\sin^2 x}{x\\ln(1 + x)} = \\lim_{x \\to 0} \\frac{2\\sin x\\cos x}{\\ln(1 + x) + \\dfrac{x}{1 + x}}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Verify $0/0$ again and apply l'Hôpital's rule a second time",
+              "explanation": "Substituting $x = 0$ still yields $\\frac{0}{0}$. Rewrite $2\\sin x\\cos x = \\sin(2x)$ (or differentiate $2\\sin x\\cos x$ directly) and apply the quotient rule to $\\frac{x}{1+x}$ in the denominator.",
+              "math": "= \\lim_{x \\to 0} \\frac{2\\cos(2x)}{\\dfrac{1}{1+x} + \\dfrac{(1+x) - x}{(1+x)^2}} = \\lim_{x \\to 0} \\frac{2\\cos(2x)}{\\dfrac{1}{1+x} + \\dfrac{1}{(1+x)^2}}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Evaluate the limit at $x = 0$",
+              "explanation": "Substitute $x = 0$ directly into the resulting continuous expression.",
+              "math": "= \\frac{2\\cos 0}{\\frac{1}{1} + \\frac{1}{1^2}} = \\frac{2}{2} = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use l'Hôpital's rule [M1]",
+            "First derivative: $\\lim_{x \\to 0} \\frac{2\\sin x\\cos x}{\\ln(1+x) + \\frac{x}{1+x}}$ (or numerator $\\sin 2x$) [A1A1]",
+            "Recognise $0/0$ and apply l'Hôpital's rule again [(M1)]",
+            "Second derivative: $\\lim_{x \\to 0} \\frac{2\\cos^2 x - 2\\sin^2 x}{\\frac{1}{1+x} + \\frac{1}{(1+x)^2}}$ (or $\\frac{2\\cos 2x}{\\frac{2+x}{(1+x)^2}}$) [A1A1]",
+            "$= 1$ [A1]"
+          ],
+          "examinerNotes": "Always check that the limit is still of the indeterminate form $0/0$ before applying l'Hôpital's rule a second time, and keep the $\\lim_{x \\to 0}$ notation until you actually substitute $x = 0$."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p3-q2",
+      "label": "Maclaurin Series of tan(x) via Differential Identity",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2017 (Q2)",
+      "subtopics": [
+        "Maclaurin series",
+        "power series",
+        "differentiation of series",
+        "trigonometric identities"
+      ],
+      "context": "Let the Maclaurin series for $\\tan x$ be\n$$\\tan x = a_1 x + a_3 x^3 + a_5 x^5 + \\dots$$\nwhere $a_1$, $a_3$ and $a_5$ are constants.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find a series for $\\sec^2 x$, in terms of $a_1$, $a_3$ and $a_5$, up to and including the $x^4$ term by differentiating the above series for $\\tan x$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Differentiate term by term",
+              "explanation": "Since $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\tan x) = \\sec^2 x$, differentiate the given series for $\\tan x$ term by term.",
+              "math": "\\sec^2 x = a_1 + 3a_3 x^2 + 5a_5 x^4 + \\dots",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\sec^2 x = a_1 + 3a_3 x^2 + 5a_5 x^4 + \\dots$ [A1]"
+          ],
+          "examinerNotes": "Because the $x^5$ term differentiates to $5a_5 x^4$, stopping at $a_5 x^5$ in $\\tan x$ captures every term up to $x^4$ in $\\sec^2 x$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find a series for $\\sec^2 x$, in terms of $a_1$, $a_3$ and $a_5$, up to and including the $x^4$ term by using the relationship $\\sec^2 x = 1 + \\tan^2 x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Square the series for $\\tan x$ and keep terms up to $x^4$",
+              "explanation": "Substitute $\\tan x = a_1 x + a_3 x^3 + a_5 x^5 + \\dots$ into $1 + \\tan^2 x$ and expand only products whose exponents sum to at most $4$.",
+              "math": "\\begin{aligned} \\sec^2 x &= 1 + (a_1 x + a_3 x^3 + a_5 x^5 + \\dots)^2 \\\\ &= 1 + a_1^2 x^2 + 2a_1 a_3 x^4 + \\dots \\end{aligned}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\sec^2 x = 1 + (a_1 x + a_3 x^3 + a_5 x^5 + \\dots)^2$ [M1]",
+            "$= 1 + a_1^2 x^2 + 2a_1 a_3 x^4 + \\dots$ [A1]"
+          ],
+          "examinerNotes": "Notice that $a_5$ does not appear in the $x^4$ term of $1 + \\tan^2 x$ because $(a_1 x)(a_5 x^5)$ has degree $6$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Hence, by comparing your two series, determine the values of $a_1$, $a_3$ and $a_5$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate constant terms to find $a_1$",
+              "explanation": "Compare the $x^0$ coefficients of both series for $\\sec^2 x$.",
+              "math": "a_1 = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate $x^2$ coefficients to find $a_3$",
+              "explanation": "Compare the coefficients of $x^2$ and substitute $a_1 = 1$.",
+              "math": "3a_3 = a_1^2 = 1 \\implies a_3 = \\frac{1}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate $x^4$ coefficients to find $a_5$",
+              "explanation": "Compare the coefficients of $x^4$ and substitute $a_1 = 1$, $a_3 = \\frac{1}{3}$.",
+              "math": "5a_5 = 2a_1 a_3 = \\frac{2}{3} \\implies a_5 = \\frac{2}{15}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Equating constant terms: $a_1 = 1$ [A1]",
+            "Equating $x^2$ terms: $3a_3 = a_1^2 \\implies a_3 = \\frac{1}{3}$ [A1]",
+            "Equating $x^4$ terms: $5a_5 = 2a_1 a_3 \\implies a_5 = \\frac{2}{15}$ [A1]"
+          ],
+          "examinerNotes": "This method gives $\\tan x = x + \\frac{1}{3}x^3 + \\frac{2}{15}x^5 + \\dots$ far more cleanly than computing five derivatives of $\\tan x$ directly!"
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p3-q3",
+      "label": "Integral Test for Infinite Series Convergence",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 9,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2017 (Q3)",
+      "subtopics": [
+        "integral test",
+        "improper integrals",
+        "convergence of infinite series",
+        "integration by substitution"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Determine",
+          "prompt": "Use the integral test to determine whether the infinite series $\\displaystyle\\sum_{n=2}^{\\infty} \\frac{1}{n\\sqrt{\\ln n}}$ is convergent or divergent.",
+          "marks": 9,
+          "steps": [
+            {
+              "label": "Set up the improper integral with finite upper limit $N$",
+              "explanation": "For $x \\ge 2$, $f(x) = \\frac{1}{x\\sqrt{\\ln x}}$ is positive, continuous, and strictly decreasing, so the integral test applies. Write the improper integral as a limit as $N \\to \\infty$.",
+              "math": "I = \\lim_{N \\to \\infty} \\int_2^N \\frac{\\mathrm{d}x}{x\\sqrt{\\ln x}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $y = \\ln x$",
+              "explanation": "Let $y = \\ln x$, so $\\mathrm{d}y = \\frac{1}{x}\\,\\mathrm{d}x$, and transform the limits $[2, N] \\to [\\ln 2, \\ln N]$.",
+              "math": "\\int_2^N \\frac{\\mathrm{d}x}{x\\sqrt{\\ln x}} = \\int_{\\ln 2}^{\\ln N} y^{-1/2}\\,\\mathrm{d}y",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Integrate and substitute limits",
+              "explanation": "Evaluate the power-rule antiderivative $2\\sqrt{y}$ between $\\ln 2$ and $\\ln N$.",
+              "math": "\\Big[2\\sqrt{y}\\Big]_{\\ln 2}^{\\ln N} = 2\\sqrt{\\ln N} - 2\\sqrt{\\ln 2}",
+              "markTag": "A1(M1)"
+            },
+            {
+              "label": "Take the limit as $N \\to \\infty$ and conclude",
+              "explanation": "As $N \\to \\infty$, $\\ln N \\to \\infty$ and therefore $2\\sqrt{\\ln N} - 2\\sqrt{\\ln 2} \\to \\infty$. Since the improper integral diverges, by the integral test the series is divergent.",
+              "math": "\\lim_{N \\to \\infty} \\left(2\\sqrt{\\ln N} - 2\\sqrt{\\ln 2}\\right) = \\infty \\implies \\sum_{n=2}^{\\infty} \\frac{1}{n\\sqrt{\\ln n}} \\text{ is divergent}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Consider $I = \\int_2^N \\frac{\\mathrm{d}x}{x\\sqrt{\\ln x}}$ (use continuous variable $x$ and lower limit $2$) [M1A1]",
+            "Substitution $y = \\ln x$, $\\mathrm{d}y = \\frac{\\mathrm{d}x}{x}$ [(M1)(A1)]",
+            "Transformed integral $\\int_{\\ln 2}^{\\ln N} \\frac{\\mathrm{d}y}{\\sqrt{y}}$ [(A1)]",
+            "Antiderivative $[2\\sqrt{y}]_{\\ln 2}^{\\ln N}$ [A1]",
+            "$= 2\\sqrt{\\ln N} - 2\\sqrt{\\ln 2}$ [(M1)]",
+            "$\\to \\infty$ as $N \\to \\infty$ [A1]",
+            "By the integral test, the series is divergent (do not award final A1 if $\\infty$ is used as upper limit throughout without a limit process) [A1]"
+          ],
+          "examinerNotes": "Two critical IB Paper 3 rigor points: (1) replace $n$ with a continuous variable $x$ in the integral, and (2) replace the upper limit $\\infty$ with $N$ and explicitly take $\\lim_{N \\to \\infty}$ rather than writing $\\sqrt{\\ln\\infty}$!"
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p3-q4",
+      "label": "Homogeneous First-Order Differential Equation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 13,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2017 (Q4)",
+      "subtopics": [
+        "homogeneous differential equations",
+        "separation of variables",
+        "substitution y = vx",
+        "initial value problems"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Use the substitution $y = vx$ to show that the general solution of this differential equation is\n$$\\int \\frac{\\mathrm{d}v}{f(v) - v} = \\ln x + \\text{Constant}.$$",
+          "context": "Consider the differential equation\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = f\\left(\\frac{y}{x}\\right), \\quad x > 0.$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $y = vx$ using the product rule",
+              "explanation": "Since $v$ is a function of $x$, apply the product rule to $y = vx$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute into the differential equation",
+              "explanation": "Replace $\\frac{y}{x}$ with $v$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ with $v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+              "math": "v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = f(v) \\implies x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = f(v) - v",
+              "markTag": "A1"
+            },
+            {
+              "label": "Separate variables and integrate",
+              "explanation": "Divide by $x(f(v) - v)$ and integrate both sides with respect to their variables (noting $x > 0$, so $\\ln|x| = \\ln x$).",
+              "math": "\\int \\frac{\\mathrm{d}v}{f(v) - v} = \\int \\frac{\\mathrm{d}x}{x} \\implies \\int \\frac{\\mathrm{d}v}{f(v) - v} = \\ln x + \\text{Constant}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y = vx \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ [M1]",
+            "$v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = f(v)$ [A1]",
+            "$\\int \\frac{\\mathrm{d}v}{f(v) - v} = \\int \\frac{\\mathrm{d}x}{x} \\implies \\int \\frac{\\mathrm{d}v}{f(v) - v} = \\ln x + \\text{Constant}$ [A1AG]"
+          ],
+          "examinerNotes": "This derives the standard homogeneous ODE reduction formula from first principles."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Solve",
+          "prompt": "Hence, or otherwise, solve the differential equation\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{x^2 + 3xy + y^2}{x^2}, \\quad x > 0,$$\ngiven that $y = 1$ when $x = 1$. Give your answer in the form $y = g(x)$.",
+          "marks": 10,
+          "steps": [
+            {
+              "label": "Identify $f(v)$ and apply part (a)",
+              "explanation": "Divide numerator and denominator by $x^2$ to express the right-hand side as a function of $v = \\frac{y}{x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 + 3\\left(\\frac{y}{x}\\right) + \\left(\\frac{y}{x}\\right)^2 \\implies f(v) = 1 + 3v + v^2",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute into the integral from part (a) and factorise",
+              "explanation": "Compute $f(v) - v = 1 + 2v + v^2 = (v + 1)^2$ and integrate.",
+              "math": "\\int \\frac{\\mathrm{d}v}{1 + 2v + v^2} = \\int \\frac{\\mathrm{d}v}{(v + 1)^2} = \\ln x + C \\implies -\\frac{1}{v + 1} = \\ln x + C",
+              "markTag": "M1A1A1A1"
+            },
+            {
+              "label": "Find the constant $C$ using the initial condition",
+              "explanation": "When $x = 1$ and $y = 1$, we have $v = \\frac{1}{1} = 1$ and $\\ln 1 = 0$.",
+              "math": "-\\frac{1}{1 + 1} = \\ln 1 + C \\implies C = -\\frac{1}{2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $v = \\frac{y}{x}$ and solve explicitly for $y = g(x)$",
+              "explanation": "Replace $v$ with $\\frac{y}{x}$, take reciprocals, and isolate $y$.",
+              "math": "\\begin{aligned} -\\frac{1}{\\frac{y}{x} + 1} &= \\ln x - \\frac{1}{2} = \\frac{2\\ln x - 1}{2} \\\\ \\frac{y}{x} + 1 &= \\frac{2}{1 - 2\\ln x} \\\\ y &= x\\left(\\frac{2}{1 - 2\\ln x} - 1\\right) = x\\left(\\frac{1 + 2\\ln x}{1 - 2\\ln x}\\right) \\end{aligned}",
+              "markTag": "M1(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "$f(v) = 1 + 3v + v^2$ [(A1)]",
+            "$\\int \\frac{\\mathrm{d}v}{1 + 3v + v^2 - v} = \\ln x + C$ [M1A1]",
+            "Factorisation $\\int \\frac{\\mathrm{d}v}{(v+1)^2} = \\ln x + C$ [A1]",
+            "$-\\frac{1}{v+1} = \\ln x + C$ [A1]",
+            "Substitute $x = 1, y = 1$ ($v = 1$) to get $C = -\\frac{1}{2}$ [(M1)A1]",
+            "Substitute $v = \\frac{y}{x}$: $-\\frac{1}{\\frac{y}{x}+1} = \\ln x - \\frac{1}{2}$ [M1]",
+            "Rearrange with $y$ in numerator: $\\frac{y}{x} + 1 = \\frac{1}{\\frac{1}{2} - \\ln x}$ [(A1)]",
+            "$y = x\\left(\\frac{1 + 2\\ln x}{1 - 2\\ln x}\\right)$ (or $x\\left(\\frac{1}{\\frac{1}{2} - \\ln x} - 1\\right)$) [A1]"
+          ],
+          "examinerNotes": "Always check your final $y = g(x)$ against the initial condition: at $x = 1$, $\\ln 1 = 0$, so $y(1) = 1\\left(\\frac{1+0}{1-0}\\right) = 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p3-q5",
+      "label": "Harmonic Series Bounds & Euler's Constant Sequence",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2017 (Q5)",
+      "subtopics": [
+        "Riemann sums",
+        "integral inequalities",
+        "harmonic series",
+        "telescoping sums",
+        "monotone convergence theorem"
+      ],
+      "context": "Consider the curve $y = \\dfrac{1}{x}$, $x > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "By drawing a diagram and considering the area of a suitable region under the curve, show that for $r > 0$,\n$$\\frac{1}{r + 1} < \\ln\\left(\\frac{r + 1}{r}\\right) < \\frac{1}{r}.$$",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": 0,
+            "yMax": 1.2,
+            "yStep": 0.2
+          },
+          "steps": [
+            {
+              "label": "Sketch $y = \\frac{1}{x}$ with inscribed and circumscribed rectangles on $[r, r+1]$",
+              "explanation": "On the interval $[r, r+1]$ of width $1$, the decreasing curve $y = \\frac{1}{x}$ lies strictly between the horizontal heights $\\frac{1}{r+1}$ (inscribed rectangle) and $\\frac{1}{r}$ (circumscribed rectangle).",
+              "math": "\\text{Smaller rectangle area} = 1 \\cdot \\frac{1}{r+1} = \\frac{1}{r+1}, \\qquad \\text{Larger rectangle area} = 1 \\cdot \\frac{1}{r} = \\frac{1}{r}",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2017-paper-3/p3-q5a-rectangles.svg",
+                  "alt": "Curve y = 1/x on [r, r+1] bounded by inscribed rectangle of height 1/(r+1) and circumscribed rectangle of height 1/r",
+                  "caption": "Area under y = 1/x between r and r + 1 bounded by the inscribed and circumscribed rectangles of width 1."
+                }
+              ]
+            },
+            {
+              "label": "Compare the area under the curve with the two rectangles",
+              "explanation": "The area under $y = \\frac{1}{x}$ from $x = r$ to $x = r + 1$ lies strictly between the areas of the smaller and larger rectangles.",
+              "math": "\\frac{1}{r + 1} < \\int_r^{r+1} \\frac{\\mathrm{d}x}{x} < \\frac{1}{r}",
+              "markTag": "(R1)"
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate $\\frac{1}{x}$ and simplify using logarithm laws.",
+              "math": "\\int_r^{r+1} \\frac{\\mathrm{d}x}{x} = \\Big[\\ln x\\Big]_r^{r+1} = \\ln(r + 1) - \\ln r = \\ln\\left(\\frac{r + 1}{r}\\right) \\implies \\frac{1}{r + 1} < \\ln\\left(\\frac{r + 1}{r}\\right) < \\frac{1}{r}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Diagram showing curve $y = \\frac{1}{x}$, both rectangles, and $x$-values $r$ and $r+1$ [A1]",
+            "Areas of rectangles $\\frac{1}{r}$ and $\\frac{1}{r+1}$ (or $y$-axis values shown) [A1]",
+            "Inequality $\\frac{1}{r+1} < \\int_r^{r+1} \\frac{\\mathrm{d}x}{x} < \\frac{1}{r}$ [(R1)]",
+            "Integration $\\int_r^{r+1} \\frac{\\mathrm{d}x}{x} = \\ln(r+1) - \\ln r = \\ln\\left(\\frac{r+1}{r}\\right)$ [A1AG]"
+          ],
+          "examinerNotes": "Make sure your diagram clearly labels $r$ and $r+1$ on the $x$-axis and both rectangle heights $\\frac{1}{r+1}$ and $\\frac{1}{r}$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, given that $n$ is a positive integer greater than one, show that\n$$\\sum_{r=1}^{n} \\frac{1}{r} > \\ln(1 + n).$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Sum the right-hand inequality from part (a) from $r = 1$ to $n$",
+              "explanation": "From part (a), $\\frac{1}{r} > \\ln\\left(\\frac{r+1}{r}\\right)$ for every positive integer $r$.",
+              "math": "\\sum_{r=1}^{n} \\frac{1}{r} > \\sum_{r=1}^{n} \\ln\\left(\\frac{r + 1}{r}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Collapse the telescoping sum",
+              "explanation": "Write out the sum as a telescoping difference $\\ln(r+1) - \\ln r$ (or combine via the product rule for logarithms).",
+              "math": "\\begin{aligned} \\sum_{r=1}^{n} \\ln\\left(\\frac{r + 1}{r}\\right) &= (\\ln 2 - \\ln 1) + (\\ln 3 - \\ln 2) + \\dots + (\\ln(n + 1) - \\ln n) \\\\ &= \\ln(n + 1) - \\ln 1 = \\ln(1 + n) \\end{aligned}",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\sum_{r=1}^{n} \\frac{1}{r} > \\sum_{r=1}^{n} \\ln\\left(\\frac{r+1}{r}\\right)$ [M1]",
+            "$= \\ln\\left(\\frac{2}{1}\\right) + \\ln\\left(\\frac{3}{2}\\right) + \\dots + \\ln\\left(\\frac{n+1}{n}\\right)$ [(A1)]",
+            "Telescoping via $\\ln\\left(\\frac{2}{1}\\cdot\\frac{3}{2}\\cdots\\frac{n+1}{n}\\right)$ or $(\\ln 2 - \\ln 1) + \\dots + (\\ln(n+1) - \\ln n)$ [A1]",
+            "$= \\ln(1 + n)$ [AG]"
+          ],
+          "examinerNotes": "Show at least the first two and last terms of the telescoping sum explicitly so the cancellation is completely transparent."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, given that $n$ is a positive integer greater than one, show that\n$$\\sum_{r=1}^{n} \\frac{1}{r} < 1 + \\ln n.$$",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Sum the left-hand inequality from part (a) from $r = 1$ to $n - 1$",
+              "explanation": "From part (a), $\\frac{1}{r+1} < \\ln\\left(\\frac{r+1}{r}\\right)$. Summing from $r = 1$ to $n - 1$ gives $\\frac{1}{2} + \\frac{1}{3} + \\dots + \\frac{1}{n}$ on the left.",
+              "math": "\\sum_{r=1}^{n-1} \\frac{1}{r + 1} < \\sum_{r=1}^{n-1} \\ln\\left(\\frac{r + 1}{r}\\right)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Add $1$ to both sides and collapse the telescoping sum",
+              "explanation": "Adding the $r = 1$ term ($1$) to both sides reconstructs $\\sum_{r=1}^{n} \\frac{1}{r}$ on the left, while the right-hand sum telescopes to $\\ln n - \\ln 1 = \\ln n$.",
+              "math": "\\sum_{r=1}^{n} \\frac{1}{r} = 1 + \\sum_{r=1}^{n-1} \\frac{1}{r+1} < 1 + \\ln\\left(\\frac{2}{1}\\cdot\\frac{3}{2}\\cdots\\frac{n}{n-1}\\right) = 1 + \\ln n",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Using the left-hand inequality from (a): $\\frac{1}{r+1} < \\ln\\left(\\frac{r+1}{r}\\right)$ [M1]",
+            "Both sides starting with $1$: $1 + \\frac{1}{2} + \\dots + \\frac{1}{n} < 1 + \\ln\\frac{2}{1} + \\dots + \\ln\\frac{n}{n-1}$ [A1A1]",
+            "$= 1 + \\ln n$ [AG]"
+          ],
+          "examinerNotes": "Splitting off the first term $1$ is the key trick that turns $\\sum_{r=1}^{n-1} \\frac{1}{r+1}$ into $\\sum_{r=1}^{n} \\frac{1}{r}$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, given that $n$ is a positive integer greater than one, show that $U_n > 0$.",
+          "context": "Let $U_n = \\displaystyle\\sum_{r=1}^{n} \\frac{1}{r} - \\ln n$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply part (b)(i) and monotonicity of $\\ln$",
+              "explanation": "From part (b)(i), $\\sum_{r=1}^{n} \\frac{1}{r} > \\ln(1 + n)$. Since $1 + n > n > 0$ and $\\ln$ is strictly increasing, $\\ln(1 + n) > \\ln n$.",
+              "math": "U_n = \\sum_{r=1}^{n} \\frac{1}{r} - \\ln n > \\ln(1 + n) - \\ln n > 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "From (b)(i), $U_n > \\ln(1 + n) - \\ln n > 0$ [A1]"
+          ],
+          "examinerNotes": "Note that $U_n$ is bounded below by $0$ (and also bounded above by $1$ from part (b)(ii))."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, given that $n$ is a positive integer greater than one, show that $U_{n+1} < U_n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the difference $U_{n+1} - U_n$",
+              "explanation": "Subtract the definition of $U_n$ from $U_{n+1}$; all terms $\\frac{1}{1}, \\dots, \\frac{1}{n}$ cancel.",
+              "math": "U_{n+1} - U_n = \\left(\\sum_{r=1}^{n+1} \\frac{1}{r} - \\ln(n + 1)\\right) - \\left(\\sum_{r=1}^{n} \\frac{1}{r} - \\ln n\\right) = \\frac{1}{n + 1} - \\ln\\left(\\frac{n + 1}{n}\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the left-hand inequality from part (a) with $r = n$",
+              "explanation": "From part (a), $\\frac{1}{n+1} < \\ln\\left(\\frac{n+1}{n}\\right)$, so the difference is strictly negative.",
+              "math": "U_{n+1} - U_n = \\frac{1}{n + 1} - \\ln\\left(\\frac{n + 1}{n}\\right) < 0 \\implies U_{n+1} < U_n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$U_{n+1} - U_n = \\sum_{r=1}^{n+1} \\frac{1}{r} - \\ln(n+1) - \\sum_{r=1}^{n} \\frac{1}{r} + \\ln n$ [M1]",
+            "$= \\frac{1}{n+1} - \\ln\\left(\\frac{n+1}{n}\\right)$ [A1]",
+            "$< 0$ (using part (a) with $r = n$) $\\implies U_{n+1} < U_n$ [A1AG]"
+          ],
+          "examinerNotes": "Computing $U_{n+1} - U_n$ directly connects back to the exact inequality proved in part (a)."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why these two results prove that $\\{U_n\\}$ is a convergent sequence.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Invoke the Monotone Convergence Theorem",
+              "explanation": "By part (c)(ii), $\\{U_n\\}$ is strictly decreasing, and by part (c)(i), it is bounded below by $0$. Any decreasing sequence that is bounded below must converge to a finite limit (known as the Euler–Mascheroni constant $\\gamma \\approx 0.5772$).",
+              "math": "\\{U_n\\} \\text{ is (monotonically) decreasing and bounded below by } 0 \\implies \\{U_n\\} \\text{ converges}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$\\{U_n\\}$ is a decreasing sequence that is bounded below (by $0$), so by the monotone convergence theorem it must converge [R1]"
+          ],
+          "examinerNotes": "Both properties—'decreasing' AND 'bounded below'—must be stated together to guarantee convergence."
+        }
+      ]
+    }
+  ]
+}

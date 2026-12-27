@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P1",
+  "topicTitle": "Paper 1 (Non-Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper1",
+  "source": "IB Mathematics: Analysis & Approaches HL — November 2021 Paper 1",
+  "questions": [
+    {
+      "id": "math-nov21-p1-q1",
+      "label": "Indefinite Integration of a Trigonometric Function",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q1)",
+      "subtopics": [
+        "integration",
+        "trigonometric integrals",
+        "initial value problems",
+        "exact trigonometric values"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Given that $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\cos\\left(x - \\dfrac{\\pi}{4}\\right)$ and $y = 2$ when $x = \\dfrac{3\\pi}{4}$, find $y$ in terms of $x$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the indefinite integral",
+              "explanation": "Integrate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ with respect to $x$ using the IB Data Booklet standard integral $\\int \\cos x\\,\\mathrm{d}x = \\sin x + C$.",
+              "math": "y = \\int \\cos\\left(x - \\frac{\\pi}{4}\\right)\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral",
+              "explanation": "Since the derivative of the inner linear expression $x - \\frac{\\pi}{4}$ is $1$, integrating directly gives the sine function plus an integration constant $c$.",
+              "math": "y = \\sin\\left(x - \\frac{\\pi}{4}\\right) + c",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute the initial condition to find $c$",
+              "explanation": "Substitute $x = \\frac{3\\pi}{4}$ and $y = 2$ into the integrated expression and use $\\sin\\left(\\frac{\\pi}{2}\\right) = 1$.",
+              "math": "2 = \\sin\\left(\\frac{3\\pi}{4} - \\frac{\\pi}{4}\\right) + c = \\sin\\left(\\frac{\\pi}{2}\\right) + c = 1 + c \\implies c = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write $y$ explicitly in terms of $x$",
+              "explanation": "Substitute $c = 1$ back into the expression for $y$.",
+              "math": "y = \\sin\\left(x - \\frac{\\pi}{4}\\right) + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognition that $y = \\int \\cos\\left(x - \\frac{\\pi}{4}\\right)\\,\\mathrm{d}x$ [(M1)]",
+            "$y = \\sin\\left(x - \\frac{\\pi}{4}\\right) + c$ [(A1)]",
+            "Substitute both $x = \\frac{3\\pi}{4}$ and $y = 2$ into their integrated expression including $c$ [(M1)]",
+            "$2 = \\sin\\left(\\frac{\\pi}{2}\\right) + c \\implies c = 1$, giving $y = \\sin\\left(x - \\frac{\\pi}{4}\\right) + 1$ [A1]"
+          ],
+          "examinerNotes": "Always include the constant of integration $+c$ immediately upon integrating. Forgetting $+c$ makes it impossible to apply the initial condition."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q2",
+      "label": "Rational Functions, Asymptotes, and Self-Inverse Functions",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 9,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q2)",
+      "subtopics": [
+        "rational functions",
+        "asymptotes",
+        "curve sketching",
+        "inverse functions",
+        "self-inverse functions"
+      ],
+      "context": "The function $f$ is defined by $f(x) = \\dfrac{2x + 4}{3 - x}$, where $x \\in \\mathbb{R},\\ x \\ne 3$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the equation of the vertical asymptote of the graph of $f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the denominator equal to zero",
+              "explanation": "For a rational function $f(x) = \\frac{ax + b}{cx + d}$ (with no common factors), the vertical asymptote occurs where the denominator vanishes.",
+              "math": "3 - x = 0 \\implies x = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = 3$ [A1]"
+          ],
+          "examinerNotes": "Always write an asymptote as an equation ($x = 3$), not just a number ($3$)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the equation of the horizontal asymptote of the graph of $f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Take the ratio of leading coefficients",
+              "explanation": "Divide numerator and denominator by $x$ (or use the ratio of the coefficients of $x$ in $f(x) = \\frac{2x + 4}{-x + 3}$) as $x \\to \\pm\\infty$.",
+              "math": "y = \\lim_{x \\to \\pm\\infty} \\frac{2 + \\frac{4}{x}}{\\frac{3}{x} - 1} = \\frac{2}{-1} = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y = -2$ [A1]"
+          ],
+          "examinerNotes": "Watch the order of terms in the denominator $3 - x = -x + 3$; the coefficient of $x$ is $-1$, not $+1$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates where the graph of $f$ crosses the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $f(x) = 0$",
+              "explanation": "A fraction is zero when its numerator is zero (and the denominator is non-zero).",
+              "math": "2x + 4 = 0 \\implies x = -2"
+            },
+            {
+              "label": "State the coordinates",
+              "explanation": "Write the $x$-intercept as a coordinate pair.",
+              "math": "(-2, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(-2, 0)$ (accept $x = -2$) [A1]"
+          ],
+          "examinerNotes": "When a question asks for 'coordinates', write an ordered pair $(x, y)$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates where the graph of $f$ crosses the $y$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $f(0)$",
+              "explanation": "Substitute $x = 0$ into $f(x) = \\frac{2x + 4}{3 - x}$.",
+              "math": "f(0) = \\frac{2(0) + 4}{3 - 0} = \\frac{4}{3}"
+            },
+            {
+              "label": "State the coordinates",
+              "explanation": "Write the $y$-intercept as a coordinate pair.",
+              "math": "\\left(0, \\frac{4}{3}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\left(0, \\frac{4}{3}\\right)$ (accept $y = \\frac{4}{3}$ and $f(0) = \\frac{4}{3}$) [A1]"
+          ],
+          "examinerNotes": "Leave the $y$-intercept as the exact fraction $\\frac{4}{3}$ on Paper 1."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $f$ on the axes for $-15 \\le x \\le 15$ and $-15 \\le y \\le 15$.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -15,
+            "xMax": 15,
+            "xStep": 5,
+            "yMin": -15,
+            "yMax": 15,
+            "yStep": 5
+          },
+          "steps": [
+            {
+              "label": "Draw the asymptotes",
+              "explanation": "Draw dashed lines for the vertical asymptote $x = 3$ and the horizontal asymptote $y = -2$."
+            },
+            {
+              "label": "Plot the intercepts and sketch both branches",
+              "explanation": "Plot $(-2, 0)$ and $(0, \\frac{4}{3})$ on the left branch ($x < 3$), which rises toward $+\\infty$ as $x \\to 3^-$ and approaches $y = -2$ from above as $x \\to -\\infty$. For $x > 3$, the branch lies strictly below $y = -2$, rising from $-\\infty$ as $x \\to 3^+$ and approaching $y = -2$ from below as $x \\to +\\infty$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2021-paper-1/q2c-answer.svg",
+                  "alt": "Sketch of f(x) = (2x+4)/(3-x) with asymptotes x = 3 and y = -2 and intercepts (-2, 0) and (0, 4/3)",
+                  "caption": "Answer key sketch of $y = \\frac{2x+4}{3-x}$ showing asymptotes $x = 3$, $y = -2$, and intercepts $(-2, 0)$ and $(0, \\frac{4}{3})$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Completely correct shape: two branches in the correct regions relative to $x = 3$ and $y = -2$ with asymptotic behaviour [A1]"
+          ],
+          "examinerNotes": "Make sure neither branch crosses or turns away from the asymptotes $x = 3$ and $y = -2$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "The function $g$ is defined by $g(x) = \\dfrac{ax + 4}{3 - x}$, where $x \\in \\mathbb{R},\\ x \\ne 3$ and $a \\in \\mathbb{R}$.",
+          "prompt": "Given that $g(x) = g^{-1}(x)$, determine the value of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set $y = g(x)$ and rearrange for $x$",
+              "explanation": "To find the inverse $g^{-1}(x)$, write $y = \\frac{ax + 4}{3 - x}$ and solve for $x$ in terms of $y$.",
+              "math": "y(3 - x) = ax + 4 \\implies 3y - xy = ax + 4",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Isolate $x$ and write $g^{-1}(x)$",
+              "explanation": "Collect the $x$ terms on one side, factor out $x$, and swap $x$ and $y$ to express $g^{-1}(x)$.",
+              "math": "x(a + y) = 3y - 4 \\implies x = \\frac{3y - 4}{y + a} \\implies g^{-1}(x) = \\frac{3x - 4}{x + a}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Equate $g(x)$ and $g^{-1}(x)$ to find $a$",
+              "explanation": "Rewrite $g^{-1}(x) = \\frac{-3x + 4}{-a - x}$ and compare with $g(x) = \\frac{ax + 4}{3 - x}$ identically for all $x \\ne 3$.",
+              "math": "\\frac{ax + 4}{3 - x} \\equiv \\frac{-3x + 4}{-a - x} \\implies a = -3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find $x$ in terms of $y$ (or exchange $x$ and $y$ and solve for $y$) [(M1)]",
+            "$3y - xy = ax + 4$ [A1]",
+            "$g^{-1}(x) = \\frac{3x - 4}{x + a}$ (condone $y = \\frac{3x - 4}{x + a}$) [A1]",
+            "Comparing $g(x) \\equiv g^{-1}(x)$ gives $a = -3$ [A1]"
+          ],
+          "examinerNotes": "Geometrically, $g(x) = g^{-1}(x)$ means the graph is symmetric in $y = x$, so the vertical asymptote $x = 3$ must reflect to the horizontal asymptote $y = 3$, giving $-a = 3 \\implies a = -3$ — a great sanity check!"
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q3",
+      "label": "Logarithmic Equation with Change of Base",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q3)",
+      "subtopics": [
+        "logarithms",
+        "change of base",
+        "laws of logarithms",
+        "solving equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Solve",
+          "prompt": "Solve the equation $\\log_3 \\sqrt{x} = \\dfrac{1}{2\\log_2 3} + \\log_3(4x^3)$, where $x > 0$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply the change of base formula",
+              "explanation": "From the IB Data Booklet, $\\log_a x = \\frac{\\log_b x}{\\log_b a}$. Setting $a = 2, b = 3, x = 3$ gives $\\log_2 3 = \\frac{\\log_3 3}{\\log_3 2} = \\frac{1}{\\log_3 2}$, so $\\frac{1}{\\log_2 3} = \\log_3 2$.",
+              "math": "\\log_3 \\sqrt{x} = \\frac{1}{2}\\log_3 2 + \\log_3(4x^3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the power rule of logarithms",
+              "explanation": "Use $k\\log_a u = \\log_a(u^k)$ to move the factor $\\frac{1}{2}$ inside the logarithm.",
+              "math": "\\log_3 \\sqrt{x} = \\log_3 \\sqrt{2} + \\log_3(4x^3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Combine logarithms using the product rule",
+              "explanation": "Use $\\log_a u + \\log_a v = \\log_a(uv)$ on the right-hand side and equate the arguments since $\\log_3$ is one-to-one.",
+              "math": "\\log_3 \\sqrt{x} = \\log_3\\left(4\\sqrt{2}\\,x^3\\right) \\implies \\sqrt{x} = 4\\sqrt{2}\\,x^3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $x > 0$",
+              "explanation": "Square both sides (or divide by $\\sqrt{x} > 0$) to isolate $x^5$, then take the fifth root.",
+              "math": "x = 32x^6 \\implies x^5 = \\frac{1}{32} \\implies x = \\frac{1}{2}",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use change of base: $\\frac{1}{2\\log_2 3} = \\frac{1}{2}\\log_3 2$ [(M1)]",
+            "Attempt to use the power rule: $\\log_3 \\sqrt{2}$ [(M1)]",
+            "Attempt to use product or quotient rule for logs: $\\log_3 \\sqrt{x} = \\log_3(4\\sqrt{2}x^3)$ [(M1)]",
+            "$x^5 = \\frac{1}{32}$ [(A1)]",
+            "$x = \\frac{1}{2}$ [A1]"
+          ],
+          "examinerNotes": "Remember that $\\frac{1}{\\log_a b} = \\log_b a$. Dividing by $x > 0$ avoids introducing the extraneous root $x = 0$, which is excluded by the domain $x > 0$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q4",
+      "label": "Law of Total Probability and Independent Events",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q4)",
+      "subtopics": [
+        "probability",
+        "conditional probability",
+        "tree diagrams",
+        "independent events"
+      ],
+      "context": "Box 1 contains $5$ red balls and $2$ white balls.\nBox 2 contains $4$ red balls and $3$ white balls.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "A box is chosen at random and a ball is drawn. Find the probability that the ball is red.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the law of total probability",
+              "explanation": "Let $B_1$ and $B_2$ be the events of choosing Box 1 and Box 2 respectively, each with probability $\\frac{1}{2}$, and let $R$ be the event of drawing a red ball. From the IB Data Booklet, $P(R) = P(B_1)P(R \\mid B_1) + P(B_2)P(R \\mid B_2)$.",
+              "math": "P(R) = P(R \\cap B_1) + P(R \\cap B_2) = P(B_1)P(R \\mid B_1) + P(B_2)P(R \\mid B_2)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute the branch probabilities",
+              "explanation": "Box 1 has $5$ red out of $7$ balls, and Box 2 has $4$ red out of $7$ balls.",
+              "math": "P(R) = \\frac{1}{2} \\cdot \\frac{5}{7} + \\frac{1}{2} \\cdot \\frac{4}{7}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Simplify the fraction",
+              "explanation": "Add the two products.",
+              "math": "P(R) = \\frac{5}{14} + \\frac{4}{14} = \\frac{9}{14}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid approach to find $P(R)$ (tree diagram with box probabilities, or $P(R \\cap B_1) + P(R \\cap B_2)$) [(M1)]",
+            "$\\frac{5}{7} \\cdot \\frac{1}{2} + \\frac{4}{7} \\cdot \\frac{1}{2}$ [(A1)]",
+            "$P(R) = \\frac{9}{14}$ [A1]"
+          ],
+          "examinerNotes": "Because each box is chosen at random, $P(B_1) = P(B_2) = \\frac{1}{2}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "context": "Let $A$ be the event that \"box 1 is chosen\" and let $R$ be the event that \"a red ball is drawn\".",
+          "prompt": "Determine whether events $A$ and $R$ are independent.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "State the independence test from the Data Booklet",
+              "explanation": "Events $A$ and $R$ are independent if and only if $P(A \\cap R) = P(A)P(R)$ (equivalently, $P(R \\mid A) = P(R)$).",
+              "math": "P(A \\cap R) = \\frac{1}{2} \\cdot \\frac{5}{7} = \\frac{5}{14}"
+            },
+            {
+              "label": "Compare $P(A)P(R)$ with $P(A \\cap R)$ and conclude",
+              "explanation": "Compute $P(A)P(R) = \\frac{1}{2} \\cdot \\frac{9}{14} = \\frac{9}{28} \\ne \\frac{5}{14}$ (or note $P(R \\mid A) = \\frac{5}{7} \\ne \\frac{9}{14} = P(R)$). Hence $A$ and $R$ are not independent.",
+              "math": "P(A)P(R) = \\frac{1}{2} \\cdot \\frac{9}{14} = \\frac{9}{28} \\ne \\frac{5}{14} = P(A \\cap R) \\implies \\text{not independent}",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "Events $A$ and $R$ are not independent, since $\\frac{9}{14} \\cdot \\frac{1}{2} \\ne \\frac{5}{14}$ (or $\\frac{5}{7} \\ne \\frac{9}{14}$, or $\\frac{5}{9} \\ne \\frac{1}{2}$, or a valid contextual explanation such as a different proportion of red balls in each box) [A2]"
+          ],
+          "examinerNotes": "Both a clear conclusion ('not independent') and valid mathematical reasoning are required for the A2 mark — it cannot be split."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q5",
+      "label": "Tangent Lines and Composite Function Differentiation",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q5)",
+      "subtopics": [
+        "differentiation",
+        "tangent lines",
+        "composite functions",
+        "chain rule"
+      ],
+      "context": "The function $f$ is defined for all $x \\in \\mathbb{R}$. The line with equation $y = 6x - 1$ is the tangent to the graph of $f$ at $x = 4$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the value of $f'(4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read the gradient of the tangent line",
+              "explanation": "The derivative $f'(4)$ equals the gradient of the tangent line $y = 6x - 1$ at $x = 4$.",
+              "math": "f'(4) = 6",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f'(4) = 6$ [A1]"
+          ],
+          "examinerNotes": "No working is needed for a 'Write down' question: the gradient of $y = mx + c$ is $m = 6$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $f(4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate the tangent line at $x = 4$",
+              "explanation": "The curve $y = f(x)$ and its tangent line share the same point at $x = 4$.",
+              "math": "f(4) = 6(4) - 1 = 23",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$f(4) = 6 \\times 4 - 1 = 23$ [A1]"
+          ],
+          "examinerNotes": "At the point of tangency, the $y$-coordinate on the curve equals the $y$-coordinate on the tangent line."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The function $g$ is defined for all $x \\in \\mathbb{R}$ where $g(x) = x^2 - 3x$ and $h(x) = f(g(x))$.",
+          "prompt": "Find $h(4)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute $g(4)$",
+              "explanation": "Substitute $x = 4$ into $g(x) = x^2 - 3x$.",
+              "math": "g(4) = 4^2 - 3(4) = 16 - 12 = 4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $h(4) = f(g(4))$",
+              "explanation": "Use the result $f(4) = 23$ from part (b).",
+              "math": "h(4) = f(4) = 23",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$h(4) = f(g(4))$ [(M1)]",
+            "$h(4) = f(4^2 - 3 \\times 4) = f(4) = 23$ [A1]"
+          ],
+          "examinerNotes": "Notice how $g(4) = 4$ was intentionally designed so that you can reuse $f(4)$ and $f'(4)$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Hence find",
+          "prompt": "Hence find the equation of the tangent to the graph of $h$ at $x = 4$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $h(x)$ using the chain rule",
+              "explanation": "From the IB Data Booklet, the chain rule for $h(x) = f(g(x))$ is $h'(x) = f'(g(x)) \\cdot g'(x)$, with $g'(x) = 2x - 3$.",
+              "math": "h'(x) = f'(g(x)) \\cdot g'(x) = f'(x^2 - 3x)(2x - 3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the gradient $h'(4)$",
+              "explanation": "Substitute $x = 4$, using $g(4) = 4$, $f'(4) = 6$, and $g'(4) = 2(4) - 3 = 5$.",
+              "math": "h'(4) = f'(4) \\cdot (2(4) - 3) = 6 \\times 5 = 30",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the equation of the tangent line",
+              "explanation": "Use the point-slope formula $y - y_1 = m(x - x_1)$ with $(4, 23)$ and $m = 30$.",
+              "math": "y - 23 = 30(x - 4) \\implies y = 30x - 97",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use chain rule to find $h'(x) = f'(g(x)) \\cdot g'(x)$ [(M1)]",
+            "$h'(4) = (2 \\times 4 - 3) f'(4^2 - 3 \\times 4) = 5 \\times 6 = 30$ [A1]",
+            "$y - 23 = 30(x - 4)$ or $y = 30x - 97$ [A1]"
+          ],
+          "examinerNotes": "Both $y - 23 = 30(x - 4)$ and $y = 30x - 97$ receive full marks unless a specific form is requested."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q6",
+      "label": "Algebraic Fraction Identity and Trigonometric Equation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q6)",
+      "subtopics": [
+        "algebraic fractions",
+        "trigonometric equations",
+        "quadratic in sin(2theta)",
+        "domain restrictions"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $2x - 3 - \\dfrac{6}{x - 1} = \\dfrac{2x^2 - 5x - 3}{x - 1}$, $x \\in \\mathbb{R},\\ x \\ne 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Combine over a common denominator",
+              "explanation": "Write $2x - 3$ with denominator $x - 1$.",
+              "math": "2x - 3 - \\frac{6}{x - 1} = \\frac{(2x - 3)(x - 1) - 6}{x - 1}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and simplify the numerator",
+              "explanation": "Expand $(2x - 3)(x - 1) = 2x^2 - 5x + 3$ and subtract $6$.",
+              "math": "= \\frac{2x^2 - 2x - 3x + 3 - 6}{x - 1} = \\frac{2x^2 - 5x - 3}{x - 1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to write all LHS terms over a common denominator of $x - 1$ (or attempt algebraic division on RHS) [(M1)]",
+            "$\\frac{2x^2 - 2x - 3x + 3 - 6}{x - 1} = \\frac{2x^2 - 5x - 3}{x - 1}$ [A1 AG]"
+          ],
+          "examinerNotes": "Show the expanded intermediate line $2x^2 - 2x - 3x + 3 - 6$ explicitly in a 'Show that' question."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence or otherwise, solve",
+          "prompt": "Hence or otherwise, solve the equation $2\\sin 2\\theta - 3 - \\dfrac{6}{\\sin 2\\theta - 1} = 0$ for $0 \\le \\theta \\le \\pi,\\ \\theta \\ne \\dfrac{\\pi}{4}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Substitute $x = \\sin 2\\theta$ into the identity from part (a)",
+              "explanation": "Replace $x$ with $\\sin 2\\theta$ (valid since $\\theta \\ne \\frac{\\pi}{4} \\implies \\sin 2\\theta \\ne 1$).",
+              "math": "\\frac{2\\sin^2 2\\theta - 5\\sin 2\\theta - 3}{\\sin 2\\theta - 1} = 0 \\implies 2\\sin^2 2\\theta - 5\\sin 2\\theta - 3 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Factorise the quadratic in $\\sin 2\\theta$",
+              "explanation": "Factorise $2u^2 - 5u - 3 = 0$ where $u = \\sin 2\\theta$.",
+              "math": "(2\\sin 2\\theta + 1)(\\sin 2\\theta - 3) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\sin 2\\theta$ and reject impossible values",
+              "explanation": "Since $-1 \\le \\sin 2\\theta \\le 1$, reject $\\sin 2\\theta = 3$.",
+              "math": "\\sin 2\\theta = -\\frac{1}{2} \\quad (\\text{reject } \\sin 2\\theta = 3)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find all solutions for $2\\theta$ in $[0, 2\\pi]$ and solve for $\\theta$",
+              "explanation": "Since $0 \\le \\theta \\le \\pi$, we have $0 \\le 2\\theta \\le 2\\pi$. Sine is negative in Quadrants III and IV with reference angle $\\frac{\\pi}{6}$.",
+              "math": "2\\theta = \\frac{7\\pi}{6},\\ \\frac{11\\pi}{6} \\implies \\theta = \\frac{7\\pi}{12},\\ \\frac{11\\pi}{12}",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Rewrite equation as $\\frac{2\\sin^2 2\\theta - 5\\sin 2\\theta - 3}{\\sin 2\\theta - 1} = 0 \\implies 2\\sin^2 2\\theta - 5\\sin 2\\theta - 3 = 0$ [(M1)]",
+            "Attempt to factorise or use quadratic formula: $(2\\sin 2\\theta + 1)(\\sin 2\\theta - 3) = 0$ [(M1)]",
+            "$\\sin 2\\theta = -\\frac{1}{2}$ (rejecting $\\sin 2\\theta = 3$) [(A1)]",
+            "One of $2\\theta = \\frac{7\\pi}{6}$ or $\\frac{11\\pi}{6}$ [(A1)]",
+            "$\\theta = \\frac{7\\pi}{12},\\ \\frac{11\\pi}{12}$ (must be in radians; A0 if extra answers given) [A1]"
+          ],
+          "examinerNotes": "Answers must be in radians because the domain $0 \\le \\theta \\le \\pi$ is given in radians."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q7",
+      "label": "Discriminant of a Parametric Quadratic Equation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q7)",
+      "subtopics": [
+        "quadratic equations",
+        "discriminant",
+        "quadratic inequalities",
+        "quadratic formula"
+      ],
+      "context": "The equation $3px^2 + 2px + 1 = p$ has two real, distinct roots.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the possible values for $p$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Write the quadratic in standard form",
+              "explanation": "Move all terms to one side so we can identify $a = 3p$, $b = 2p$, and $c = 1 - p$. Note that $p \\ne 0$ for the equation to be quadratic with two distinct roots.",
+              "math": "3px^2 + 2px + (1 - p) = 0"
+            },
+            {
+              "label": "Apply the discriminant condition $\\Delta > 0$",
+              "explanation": "From the IB Data Booklet, $\\Delta = b^2 - 4ac > 0$ for two real, distinct roots.",
+              "math": "(2p)^2 - 4(3p)(1 - p) > 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand and factorise the quadratic inequality",
+              "explanation": "Simplify the left-hand side and factor out $4p$.",
+              "math": "4p^2 - 12p + 12p^2 > 0 \\implies 16p^2 - 12p > 0 \\implies 4p(4p - 3) > 0",
+              "markTag": "(A1)M1"
+            },
+            {
+              "label": "Determine the solution intervals for $p$",
+              "explanation": "The critical values are $p = 0$ and $p = \\frac{3}{4}$. Since $16p^2 - 12p$ opens upward, it is strictly positive outside the roots.",
+              "math": "p < 0 \\quad \\text{or} \\quad p > \\frac{3}{4}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use discriminant $b^2 - 4ac > 0$ [M1]",
+            "$(2p)^2 - 4(3p)(1 - p) > 0 \\implies 16p^2 - 12p > 0$ [(A1)]",
+            "Attempt to find critical values $p = 0,\\ \\frac{3}{4}$ [M1]",
+            "Recognition that discriminant $> 0$ [(M1)]",
+            "$p < 0$ or $p > \\frac{3}{4}$ [A1]"
+          ],
+          "examinerNotes": "Do not divide the inequality $16p^2 - 12p > 0$ by $p$, because $p$ could be negative (which reverses the inequality sign and drops the $p < 0$ branch)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Consider the case when $p = 4$. The roots of the equation can be expressed in the form $x = \\dfrac{a \\pm \\sqrt{13}}{6}$, where $a \\in \\mathbb{Z}$. Find the value of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $p = 4$ into the quadratic equation",
+              "explanation": "Evaluate the coefficients at $p = 4$.",
+              "math": "12x^2 + 8x - 3 = 0"
+            },
+            {
+              "label": "Apply the quadratic formula and simplify",
+              "explanation": "From the IB Data Booklet, $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
+              "math": "x = \\frac{-8 \\pm \\sqrt{8^2 - 4(12)(-3)}}{2(12)} = \\frac{-8 \\pm \\sqrt{208}}{24} = \\frac{-8 \\pm 4\\sqrt{13}}{24} = \\frac{-2 \\pm \\sqrt{13}}{6}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify $a$",
+              "explanation": "Compare with $x = \\frac{a \\pm \\sqrt{13}}{6}$.",
+              "math": "a = -2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to use $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ on $12x^2 + 8x - 3 = 0$ [M1]",
+            "$x = \\frac{-2 \\pm \\sqrt{13}}{6} \\implies a = -2$ [A1]"
+          ],
+          "examinerNotes": "Note that $\\sqrt{208} = \\sqrt{16 \\times 13} = 4\\sqrt{13}$, which lets you cancel a factor of $4$ from numerator and denominator."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q8",
+      "label": "First-Order Linear Differential Equation with Integrating Factor",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q8)",
+      "subtopics": [
+        "differential equations",
+        "integrating factor",
+        "integration by parts",
+        "logarithmic integration"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Solve",
+          "prompt": "Solve the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{\\ln 2x}{x^2} - \\dfrac{2y}{x}$, $x > 0$, given that $y = 4$ at $x = \\dfrac{1}{2}$. Give your answer in the form $y = f(x)$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Write in standard linear form and compute the integrating factor",
+              "explanation": "Rearrange into $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + P(x)y = Q(x)$ with $P(x) = \\frac{2}{x}$. From the IB Data Booklet, the integrating factor is $I(x) = \\mathrm{e}^{\\int P(x)\\,\\mathrm{d}x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\frac{2}{x}y = \\frac{\\ln 2x}{x^2}, \\qquad I(x) = \\mathrm{e}^{\\int \\frac{2}{x}\\,\\mathrm{d}x} = \\mathrm{e}^{2\\ln x} = x^2",
+              "markTag": "(M1)(M1)(A1)"
+            },
+            {
+              "label": "Multiply through by $x^2$ and rewrite as a product derivative",
+              "explanation": "The left-hand side becomes $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2 y)$, and the $x^2$ cancels cleanly on the right-hand side.",
+              "math": "x^2\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 2xy = \\ln 2x \\implies \\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2 y) = \\ln 2x"
+            },
+            {
+              "label": "Integrate both sides using integration by parts",
+              "explanation": "From the IB Data Booklet, $\\int u\\frac{\\mathrm{d}v}{\\mathrm{d}x}\\,\\mathrm{d}x = uv - \\int v\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\,\\mathrm{d}x$. Let $u = \\ln(2x)$ ($\\mathrm{d}u = \\frac{1}{x}\\mathrm{d}x$) and $\\mathrm{d}v = 1\\,\\mathrm{d}x$ ($v = x$).",
+              "math": "x^2 y = \\int \\ln(2x)\\,\\mathrm{d}x = x\\ln(2x) - \\int x \\cdot \\frac{1}{x}\\,\\mathrm{d}x = x\\ln(2x) - x + c",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the initial condition $y = 4$ at $x = \\frac{1}{2}$",
+              "explanation": "Substitute $x = \\frac{1}{2}$ and $y = 4$ into $x^2 y = x\\ln(2x) - x + c$ (noting $\\ln 1 = 0$).",
+              "math": "\\left(\\frac{1}{2}\\right)^2 (4) = \\frac{1}{2}\\ln(1) - \\frac{1}{2} + c \\implies 1 = -\\frac{1}{2} + c \\implies c = \\frac{3}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Express $y$ explicitly as $f(x)$",
+              "explanation": "Divide both sides by $x^2$.",
+              "math": "y = \\frac{\\ln(2x)}{x} - \\frac{1}{x} + \\frac{3}{2x^2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Rearrange to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\frac{2}{x}y = \\frac{\\ln 2x}{x^2}$ [(M1)]",
+            "Attempt to find integrating factor $I(x) = \\mathrm{e}^{\\int \\frac{2}{x}\\,\\mathrm{d}x} = x^2$ [(M1)(A1)]",
+            "Attempt integration by parts on $\\int \\ln(2x)\\,\\mathrm{d}x$ [(M1)]",
+            "$x^2 y = x\\ln 2x - x + c$ [A1]",
+            "Substitute $x = \\frac{1}{2},\\ y = 4$ into integrated equation involving $c$ to obtain $c = \\frac{3}{2}$ [M1]",
+            "$y = \\frac{\\ln 2x}{x} - \\frac{1}{x} + \\frac{3}{2x^2}$ (or $\\frac{2x\\ln 2x - 2x + 3}{2x^2}$) [A1]"
+          ],
+          "examinerNotes": "Watch the derivative of $\\ln(2x)$: by the chain rule, $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln(2x) = \\frac{2}{2x} = \\frac{1}{x}$, not $\\frac{1}{2x}$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q9",
+      "label": "Generalized Binomial Expansion and Interval of Convergence",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q9)",
+      "subtopics": [
+        "binomial expansion",
+        "rational exponents",
+        "simultaneous equations",
+        "interval of convergence"
+      ],
+      "context": "Consider the expression $\\dfrac{1}{\\sqrt{1 + ax}} - \\sqrt{1 - x}$ where $a \\in \\mathbb{Q},\\ a \\ne 0$.\n\nThe binomial expansion of this expression, in ascending powers of $x$, as far as the term in $x^2$ is $4bx + bx^2$, where $b \\in \\mathbb{Q}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Expand $(1 + ax)^{-1/2}$ using the generalized binomial series",
+              "explanation": "From the IB Data Booklet, $(1 + u)^n = 1 + nu + \\frac{n(n-1)}{2!}u^2 + \\cdots$. With $n = -\\frac{1}{2}$ and $u = ax$:",
+              "math": "(1 + ax)^{-\\frac{1}{2}} = 1 + \\left(-\\frac{1}{2}\\right)(ax) + \\frac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2}(ax)^2 + \\cdots = 1 - \\frac{a}{2}x + \\frac{3a^2}{8}x^2 + \\cdots",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Expand $(1 - x)^{1/2}$",
+              "explanation": "Apply the same formula with $n = \\frac{1}{2}$ and $u = -x$.",
+              "math": "(1 - x)^{\\frac{1}{2}} = 1 + \\left(\\frac{1}{2}\\right)(-x) + \\frac{\\left(\\frac{1}{2}\\right)\\left(-\\frac{1}{2}\\right)}{2}(-x)^2 + \\cdots = 1 - \\frac{1}{2}x - \\frac{1}{8}x^2 + \\cdots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Subtract the two expansions and equate coefficients",
+              "explanation": "Subtract the second series from the first; the constant terms cancel ($1 - 1 = 0$). Equate the coefficients of $x$ and $x^2$ to $4b$ and $b$.",
+              "math": "\\frac{1 - a}{2}x + \\frac{3a^2 + 1}{8}x^2 + \\cdots \\equiv 4bx + bx^2 \\implies \\begin{cases} \\dfrac{1 - a}{2} = 4b \\\\[6pt] \\dfrac{3a^2 + 1}{8} = b \\end{cases}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve simultaneously for $a$ and $b$",
+              "explanation": "Substitute $b = \\frac{3a^2 + 1}{8}$ into $\\frac{1 - a}{2} = 4b$ and solve the resulting quadratic in $a$ (remembering $a \\ne 0$).",
+              "math": "\\frac{1 - a}{2} = \\frac{3a^2 + 1}{2} \\implies 3a^2 + a = 0 \\implies a(3a + 1) = 0 \\implies a = -\\frac{1}{3},\\quad b = \\frac{3\\left(\\frac{1}{9}\\right) + 1}{8} = \\frac{1}{6}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to expand binomial with negative fractional power [(M1)]",
+            "$(1 + ax)^{-1/2} = 1 - \\frac{1}{2}ax + \\frac{3}{8}a^2 x^2 + \\cdots$ [A1]",
+            "$(1 - x)^{1/2} = 1 - \\frac{1}{2}x - \\frac{1}{8}x^2 + \\cdots$ [A1]",
+            "Attempt to equate coefficients of $x$ and $x^2$: $\\frac{1-a}{2} = 4b$ and $\\frac{3a^2+1}{8} = b$ [(M1)]",
+            "Attempt to solve simultaneously [(M1)]",
+            "$a = -\\frac{1}{3},\\ b = \\frac{1}{6}$ [A1]"
+          ],
+          "examinerNotes": "Watch the double negatives when subtracting $-\\frac{1}{2}x - \\frac{1}{8}x^2$! Also remember the condition $a \\ne 0$ rejects $a = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "State",
+          "prompt": "State the restriction which must be placed on $x$ for this expansion to be valid.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Intersect the validity intervals of both expansions",
+              "explanation": "The expansion of $(1 + ax)^{-1/2}$ requires $|ax| < 1 \\implies \\left|-\\frac{1}{3}x\\right| < 1 \\implies |x| < 3$. The expansion of $(1 - x)^{1/2}$ requires $|-x| < 1 \\implies |x| < 1$. Both must hold simultaneously, so the stricter condition governs.",
+              "math": "|x| < 1 \\quad (\\text{i.e., } -1 < x < 1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$|x| < 1$ (or $-1 < x < 1$) [A1]"
+          ],
+          "examinerNotes": "When combining two binomial series, the combined series is only valid on the intersection (overlap) of the individual intervals of convergence."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q10",
+      "label": "Kinematics: Velocity, Displacement, and Total Distance",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 16,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q10)",
+      "subtopics": [
+        "kinematics",
+        "velocity and displacement",
+        "maxima and minima",
+        "definite integrals",
+        "total distance travelled"
+      ],
+      "context": "A particle $P$ moves along the $x$-axis. The velocity of $P$ is $v\\text{ m s}^{-1}$ at time $t$ seconds, where $v(t) = 4 + 4t - 3t^2$ for $0 \\le t \\le 3$. When $t = 0$, $P$ is at the origin $\\text{O}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $t$ when $P$ reaches its maximum velocity.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $v(t)$ and set $v'(t) = 0$",
+              "explanation": "Since $v(t) = 4 + 4t - 3t^2$ is a concave-down parabola, its maximum occurs where the acceleration $a(t) = v'(t) = 0$ (or at the vertex $t = -\\frac{b}{2a}$).",
+              "math": "v'(t) = 4 - 6t = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $t$",
+              "explanation": "Solve the linear equation for $t$.",
+              "math": "t = \\frac{4}{6} = \\frac{2}{3}\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Valid approach to find turning point ($v'(t) = 0$, $t = -\\frac{b}{2a}$, or average of roots) [(M1)]",
+            "$t = \\frac{2}{3}$ (s) [A1]"
+          ],
+          "examinerNotes": "Confirm that $t = \\frac{2}{3}$ lies inside the domain $0 \\le t \\le 3$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the distance of $P$ from $\\text{O}$ at this time is $\\dfrac{88}{27}$ metres.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Integrate $v(t)$ to find the displacement $s(t)$",
+              "explanation": "From the IB Data Booklet, displacement is $s(t) = \\int v(t)\\,\\mathrm{d}t$. Since $P$ starts at $\\text{O}$ ($s(0) = 0$), the constant of integration is $0$.",
+              "math": "s(t) = \\int (4 + 4t - 3t^2)\\,\\mathrm{d}t = 4t + 2t^2 - t^3",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Substitute $t = \\frac{2}{3}$ into $s(t)$",
+              "explanation": "Because $v(t) > 0$ for $0 \\le t \\le \\frac{2}{3}$, the particle moves strictly in the positive direction, so its distance from $\\text{O}$ equals $s\\left(\\frac{2}{3}\\right)$.",
+              "math": "s\\left(\\frac{2}{3}\\right) = 4\\left(\\frac{2}{3}\\right) + 2\\left(\\frac{2}{3}\\right)^2 - \\left(\\frac{2}{3}\\right)^3 = \\frac{8}{3} + \\frac{8}{9} - \\frac{8}{27}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Combine over denominator $27$",
+              "explanation": "Convert each fraction to denominator $27$ and add.",
+              "math": "= \\frac{72 + 24 - 8}{27} = \\frac{88}{27}\\text{ m}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to integrate $v(t)$ [(M1)]",
+            "$s(t) = 4t + 2t^2 - t^3$ (A1 for $4t + 2t^2$, A1 for $-t^3$) [A1A1]",
+            "Attempt to substitute their $t$ into their integrated expression [(M1)]",
+            "$\\frac{8}{3} + \\frac{8}{9} - \\frac{8}{27}$ (or equivalent) [A1]",
+            "$\\frac{88}{27}$ (m) [AG]"
+          ],
+          "examinerNotes": "Show the unsimplified fractions $\\frac{8}{3} + \\frac{8}{9} - \\frac{8}{27}$ clearly before stating the given result $\\frac{88}{27}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch a graph of $v$ against $t$, clearly showing any points of intersection with the axes.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "t",
+            "yLabel": "v",
+            "xMin": 0,
+            "xMax": 3.5,
+            "xStep": 1,
+            "yMin": -12,
+            "yMax": 8,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Find the intercepts and endpoints on $0 \\le t \\le 3$",
+              "explanation": "At $t = 0$, $v(0) = 4$. Factorise $v(t) = 0$ to find the $t$-intercept in $[0, 3]$, and evaluate $v(3)$.",
+              "math": "4 + 4t - 3t^2 = (2 - t)(2 + 3t) = 0 \\implies t = 2 \\quad (\\text{since } t \\ge 0); \\qquad v(3) = 4 + 12 - 27 = -11",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Sketch the concave-down parabola for $0 \\le t \\le 3$",
+              "explanation": "Plot $(0, 4)$, the vertex $\\left(\\frac{2}{3}, \\frac{16}{3}\\right)$ with $v > 4$, the $t$-intercept $(2, 0)$, and stop cleanly at $t = 3$ where $v(3) = -11$.",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2021-paper-1/q10b-answer.svg",
+                  "alt": "Velocity-time graph of v(t) = 4 + 4t - 3t^2 for 0 <= t <= 3",
+                  "caption": "Answer key sketch of $v(t) = 4 + 4t - 3t^2$ on $0 \\le t \\le 3$, showing $(0, 4)$, maximum $(\\frac{2}{3}, \\frac{16}{3})$, $(2, 0)$, and $(3, -11)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Valid approach to solve $4 + 4t - 3t^2 = 0$ [(M1)]",
+            "Correct $t$-intercept on the graph at $t = 2$ [A1]",
+            "Concave-down parabola on the correct domain from $0$ to $3$ starting at $(0, 4)$ (with $3$ clearly indicated) [A1]",
+            "Vertex in approximately correct place for $t = \\frac{2}{3}$ and $v > 4$ [A1]"
+          ],
+          "examinerNotes": "Do not extend the curve for $t < 0$ or $t > 3$; the domain is explicitly restricted to $0 \\le t \\le 3$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the total distance travelled by $P$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Split the integral at the velocity zero $t = 2$",
+              "explanation": "From the IB Data Booklet, total distance is $\\int_0^3 |v(t)|\\,\\mathrm{d}t$. Since $v(t) \\ge 0$ on $[0, 2]$ and $v(t) \\le 0$ on $[2, 3]$, split the integral at $t = 2$.",
+              "math": "\\text{Distance} = \\int_0^2 v(t)\\,\\mathrm{d}t + \\left|\\int_2^3 v(t)\\,\\mathrm{d}t\\right| = \\int_0^2 (4 + 4t - 3t^2)\\,\\mathrm{d}t - \\int_2^3 (4 + 4t - 3t^2)\\,\\mathrm{d}t",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the integral on $[0, 2]$",
+              "explanation": "Use the antiderivative $s(t) = 4t + 2t^2 - t^3$ from part (a)(ii).",
+              "math": "\\int_0^2 (4 + 4t - 3t^2)\\,\\mathrm{d}t = \\left[4t + 2t^2 - t^3\\right]_0^2 = (8 + 8 - 8) - 0 = 8",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate the integral on $[2, 3]$",
+              "explanation": "Evaluate $s(3) - s(2)$.",
+              "math": "\\int_2^3 (4 + 4t - 3t^2)\\,\\mathrm{d}t = \\left[4t + 2t^2 - t^3\\right]_2^3 = (12 + 18 - 27) - 8 = 3 - 8 = -5",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sum the positive distances",
+              "explanation": "Add the magnitudes of the forward and backward displacements.",
+              "math": "\\text{Total distance} = 8 + |-5| = 8 + 5 = 13\\text{ m}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Recognising to integrate between $0$ and $2$, or $2$ and $3$, or writing $\\int_0^3 |4 + 4t - 3t^2|\\,\\mathrm{d}t$ [(M1)]",
+            "$\\int_0^2 (4 + 4t - 3t^2)\\,\\mathrm{d}t = 8$ [A1]",
+            "$\\int_2^3 (4 + 4t - 3t^2)\\,\\mathrm{d}t = -5$ [A1]",
+            "Valid approach to sum the two areas: $\\int_0^2 v\\,\\mathrm{d}t - \\int_2^3 v\\,\\mathrm{d}t$ or $\\int_0^2 v\\,\\mathrm{d}t + \\left|\\int_2^3 v\\,\\mathrm{d}t\\right|$ [(M1)]",
+            "Total distance travelled $= 13$ (m) [A1]"
+          ],
+          "examinerNotes": "Never confuse net displacement ($s(3) - s(0) = 3\\text{ m}$) with total distance travelled ($8 + 5 = 13\\text{ m}$)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q11",
+      "label": "Induction for Higher Derivatives, Maclaurin Series, and Limits",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 14,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q11)",
+      "subtopics": [
+        "mathematical induction",
+        "higher derivatives",
+        "product rule",
+        "Maclaurin series",
+        "limits"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Prove",
+          "prompt": "Prove by mathematical induction that $\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}(x^2 \\mathrm{e}^x) = \\left[x^2 + 2nx + n(n - 1)\\right]\\mathrm{e}^x$ for $n \\in \\mathbb{Z}^+$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Verify the base case $n = 1$",
+              "explanation": "Differentiate $x^2 \\mathrm{e}^x$ using the product rule and compare with the right-hand side at $n = 1$.",
+              "math": "\\text{LHS} = \\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2 \\mathrm{e}^x) = x^2 \\mathrm{e}^x + 2x \\mathrm{e}^x = (x^2 + 2x)\\mathrm{e}^x; \\qquad \\text{RHS} = \\left[x^2 + 2(1)x + 1(0)\\right]\\mathrm{e}^x = (x^2 + 2x)\\mathrm{e}^x",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "State the inductive hypothesis",
+              "explanation": "Assume the statement holds for some $n = k \\in \\mathbb{Z}^+$.",
+              "math": "\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}(x^2 \\mathrm{e}^x) = \\left[x^2 + 2kx + k(k - 1)\\right]\\mathrm{e}^x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate both sides for $n = k + 1$",
+              "explanation": "Apply the product rule to differentiate the inductive hypothesis with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^{k+1}}{\\mathrm{d}x^{k+1}}(x^2 \\mathrm{e}^x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\left[x^2 + 2kx + k(k - 1)\\right]\\mathrm{e}^x\\right) = (2x + 2k)\\mathrm{e}^x + \\left[x^2 + 2kx + k(k - 1)\\right]\\mathrm{e}^x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Factor and match the target $n = k + 1$ form",
+              "explanation": "Factor out $\\mathrm{e}^x$ and collect powers of $x$, noting that $2k + k(k - 1) = k^2 + k = (k + 1)k$.",
+              "math": "= \\left[x^2 + 2(k + 1)x + (k + 1)k\\right]\\mathrm{e}^x = \\left[x^2 + 2(k + 1)x + (k + 1)((k + 1) - 1)\\right]\\mathrm{e}^x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write the formal inductive conclusion",
+              "explanation": "Since the statement is true for $n = 1$, and truth for $n = k$ implies truth for $n = k + 1$, by mathematical induction the result holds for all $n \\in \\mathbb{Z}^+$.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Base case $n = 1$: LHS $= (x^2 + 2x)\\mathrm{e}^x$ [A1] and RHS $= (x^2 + 2x)\\mathrm{e}^x$ [A1]",
+            "Assume true for $n = k$: $\\frac{\\mathrm{d}^k}{\\mathrm{d}x^k}(x^2\\mathrm{e}^x) = [x^2 + 2kx + k(k-1)]\\mathrm{e}^x$ (do not award for 'let $n = k$') [M1]",
+            "Attempt to differentiate RHS using product rule [M1]",
+            "$(2x + 2k)\\mathrm{e}^x + [x^2 + 2kx + k(k-1)]\\mathrm{e}^x$ [A1]",
+            "$[x^2 + 2(k+1)x + (k+1)k]\\mathrm{e}^x$ [A1]",
+            "Complete inductive conclusion: true for $n=1$ and true for $n=k \\implies$ true for $n=k+1$, hence true for all $n \\in \\mathbb{Z}^+$ [R1]"
+          ],
+          "examinerNotes": "Never write 'let $n = k$'; always write 'assume true for $n = k$'. Also show $(k+1)k$ explicitly to connect cleanly to $n(n-1)$ with $n = k+1$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Hence or otherwise, determine",
+          "prompt": "Hence or otherwise, determine the Maclaurin series of $f(x) = x^2 \\mathrm{e}^x$ in ascending powers of $x$, up to and including the term in $x^4$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate $f(0)$ and the derivatives at $x = 0$",
+              "explanation": "From part (a), setting $x = 0$ gives $f^{(n)}(0) = n(n - 1)\\mathrm{e}^0 = n(n - 1)$ for $n \\ge 1$, while $f(0) = 0$.",
+              "math": "f(0) = 0,\\quad f'(0) = 0,\\quad f''(0) = 2,\\quad f'''(0) = 6,\\quad f^{(4)}(0) = 12",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into the Maclaurin series formula",
+              "explanation": "From the IB Data Booklet, $f(x) = f(0) + x f'(0) + \\frac{x^2}{2!}f''(0) + \\frac{x^3}{3!}f'''(0) + \\frac{x^4}{4!}f^{(4)}(0) + \\cdots$. (Alternatively, multiply $x^2$ by the Data Booklet series $\\mathrm{e}^x = 1 + x + \\frac{x^2}{2!} + \\cdots$.)",
+              "math": "f(x) \\approx 0 + 0 + \\frac{2}{2!}x^2 + \\frac{6}{3!}x^3 + \\frac{12}{4!}x^4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the coefficients",
+              "explanation": "Evaluate each factorial fraction.",
+              "math": "f(x) \\approx x^2 + x^3 + \\frac{1}{2}x^4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to use part (a) at $x = 0$ to find $f^{(n)}(0) = n(n-1)$, OR multiply $x^2$ by the Maclaurin series of $\\mathrm{e}^x$ [(M1)]",
+            "Substitute into Maclaurin formula $f(0) + xf'(0) + \\frac{x^2}{2!}f''(0) + \\cdots$ OR $x^2\\left(1 + x + \\frac{x^2}{2!}\\right)$ [(M1)/(A1)]",
+            "$x^2 + x^3 + \\frac{1}{2}x^4$ [A1]"
+          ],
+          "examinerNotes": "Because the command term is 'Hence or otherwise', multiplying $x^2$ by the Data Booklet expansion of $\\mathrm{e}^x$ is completely valid and very fast."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Hence or otherwise, determine",
+          "prompt": "Hence or otherwise, determine the value of $\\displaystyle \\lim_{x \\to 0} \\left[\\frac{(x^2 \\mathrm{e}^x - x^2)^3}{x^9}\\right]$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Substitute the Maclaurin series from part (b)",
+              "explanation": "Replace $x^2 \\mathrm{e}^x$ with $x^2 + x^3 + \\frac{1}{2}x^4 + \\cdots$ inside the numerator.",
+              "math": "\\frac{(x^2 \\mathrm{e}^x - x^2)^3}{x^9} = \\frac{\\left(x^2 + x^3 + \\frac{1}{2}x^4 + \\cdots - x^2\\right)^3}{x^9} = \\frac{\\left(x^3 + \\frac{1}{2}x^4 + \\cdots\\right)^3}{x^9}",
+              "markTag": "M1(A1)"
+            },
+            {
+              "label": "Factor out $x^3$ inside the cube and cancel $x^9$",
+              "explanation": "Pull $x^3$ out of the parentheses: $(x^3)^3 = x^9$, which cancels the denominator.",
+              "math": "= \\frac{x^9\\left(1 + \\frac{1}{2}x + \\cdots\\right)^3}{x^9} = \\left(1 + \\frac{1}{2}x + \\cdots\\right)^3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Take the limit as $x \\to 0$",
+              "explanation": "All higher-order terms in $x$ vanish as $x \\to 0$.",
+              "math": "\\lim_{x \\to 0} \\left(1 + \\frac{1}{2}x + \\cdots\\right)^3 = 1^3 = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to substitute $x^2\\mathrm{e}^x \\approx x^2 + x^3 + \\frac{1}{2}x^4$ into the limit (or rewrite as $\\left(\\frac{\\mathrm{e}^x - 1}{x}\\right)^3$) [M1]",
+            "$\\frac{(x^3 + \\frac{1}{2}x^4 + \\cdots)^3}{x^9}$ [(A1)]",
+            "Cancel $x^9$ to obtain $(1 + \\frac{1}{2}x + \\cdots)^3$ or $1 + \\text{higher order terms}$ [A1]",
+            "$\\lim_{x \\to 0} \\left[\\frac{(x^2\\mathrm{e}^x - x^2)^3}{x^9}\\right] = 1$ [A1]"
+          ],
+          "examinerNotes": "You can also factor $x^2$ out first to get $\\lim_{x\\to 0}\\left(\\frac{\\mathrm{e}^x - 1}{x}\\right)^3 = 1^3 = 1$ via L'Hôpital's rule."
+        }
+      ]
+    },
+    {
+      "id": "math-nov21-p1-q12",
+      "label": "Complex Roots, Argand Diagram, and de Moivre's Theorem",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper1",
+      "section": "past-paper",
+      "totalMarks": 22,
+      "source": "IB Math AA HL Paper 1 — November 2021 (Q12)",
+      "subtopics": [
+        "complex numbers",
+        "roots of complex equations",
+        "de Moivre's theorem",
+        "Argand diagram",
+        "Euler form",
+        "real and imaginary parts"
+      ],
+      "context": "Consider the equation $(z - 1)^3 = \\mathrm{i}$, $z \\in \\mathbb{C}$. The roots of this equation are $\\omega_1$, $\\omega_2$ and $\\omega_3$, where $\\operatorname{Im}(\\omega_2) > 0$ and $\\operatorname{Im}(\\omega_3) < 0$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Verify",
+          "prompt": "Verify that $\\omega_1 = 1 + \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}$ is a root of this equation.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $z = \\omega_1$ into $(z - 1)^3$",
+              "explanation": "Subtract $1$ and cube the resulting exponential using de Moivre's theorem / index laws.",
+              "math": "(\\omega_1 - 1)^3 = \\left(1 + \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}} - 1\\right)^3 = \\left(\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}\\right)^3 = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{2}}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Convert $\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{2}}$ to Cartesian form",
+              "explanation": "Using Euler's formula $\\mathrm{e}^{\\mathrm{i}\\theta} = \\cos\\theta + \\mathrm{i}\\sin\\theta$ from the IB Data Booklet:",
+              "math": "\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{2}} = \\cos\\frac{\\pi}{2} + \\mathrm{i}\\sin\\frac{\\pi}{2} = 0 + \\mathrm{i}(1) = \\mathrm{i}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$\\left(1 + \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}} - 1\\right)^3 = \\left(\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}\\right)^3$ [A1]",
+            "$= \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{2}}$ [A1]",
+            "$= \\cos\\frac{\\pi}{2} + \\mathrm{i}\\sin\\frac{\\pi}{2} = \\mathrm{i}$ [AG]"
+          ],
+          "examinerNotes": "To 'verify', directly substitute the given value into the LHS and show it simplifies to the RHS."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\omega_2$ and $\\omega_3$, expressing these in the form $a + \\mathrm{e}^{\\mathrm{i}\\theta}$, where $a \\in \\mathbb{R}$ and $\\theta > 0$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express $\\mathrm{i}$ with general argument $2\\pi k$",
+              "explanation": "Write $(z - 1)^3 = \\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi}{2} + 2\\pi k\\right)}$ for $k = 0, 1, 2$.",
+              "math": "z - 1 = \\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi}{6} + \\frac{2\\pi k}{3}\\right)} = \\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi + 4\\pi k}{6}\\right)}, \\quad k = 0, 1, 2",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Evaluate for $k = 1$ and $k = 2$ and assign $\\omega_2, \\omega_3$",
+              "explanation": "For $k = 1$, $\\theta = \\frac{5\\pi}{6}$ gives $\\operatorname{Im} = \\sin\\frac{5\\pi}{6} = \\frac{1}{2} > 0$, so this is $\\omega_2$. For $k = 2$, $\\theta = \\frac{9\\pi}{6} = \\frac{3\\pi}{2}$ gives $\\operatorname{Im} = \\sin\\frac{3\\pi}{2} = -1 < 0$, so this is $\\omega_3$. Both satisfy $\\theta > 0$.",
+              "math": "\\omega_2 = 1 + \\mathrm{e}^{\\mathrm{i}\\frac{5\\pi}{6}}, \\qquad \\omega_3 = 1 + \\mathrm{e}^{\\mathrm{i}\\frac{3\\pi}{2}}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$(z - 1)^3 = \\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi}{2} + 2\\pi k\\right)}$ [(M1)]",
+            "$z - 1 = \\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi}{6} + \\frac{4\\pi k}{6}\\right)}$ [(M1)]",
+            "$\\omega_2 = 1 + \\mathrm{e}^{\\mathrm{i}\\frac{5\\pi}{6}}$ [A1]",
+            "$\\omega_3 = 1 + \\mathrm{e}^{\\mathrm{i}\\frac{3\\pi}{2}}$ (or $1 + \\mathrm{e}^{\\mathrm{i}\\frac{9\\pi}{6}}$) [A1]"
+          ],
+          "examinerNotes": "Check the condition $\\theta > 0$: do NOT write $\\omega_3 = 1 + \\mathrm{e}^{-\\mathrm{i}\\frac{\\pi}{2}}$ because $-\\frac{\\pi}{2} < 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Plot",
+          "context": "The roots $\\omega_1$, $\\omega_2$ and $\\omega_3$ are represented by the points $\\text{A}$, $\\text{B}$ and $\\text{C}$ respectively on an Argand diagram.",
+          "prompt": "Plot the points $\\text{A}$, $\\text{B}$ and $\\text{C}$ on an Argand diagram.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "xMin": -1,
+            "xMax": 3,
+            "xStep": 1,
+            "yMin": -2,
+            "yMax": 2,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Convert $\\omega_1, \\omega_2, \\omega_3$ to Cartesian form",
+              "explanation": "Use exact values of $\\cos\\theta$ and $\\sin\\theta$ (or geometrically translate the three cube roots of $\\mathrm{i}$ on the unit circle by $1$ unit to the right).",
+              "math": "\\omega_1 = \\left(1 + \\frac{\\sqrt{3}}{2}\\right) + \\frac{1}{2}\\mathrm{i} \\approx 1.87 + 0.5\\mathrm{i}, \\quad \\omega_2 = \\left(1 - \\frac{\\sqrt{3}}{2}\\right) + \\frac{1}{2}\\mathrm{i} \\approx 0.13 + 0.5\\mathrm{i}, \\quad \\omega_3 = 1 - \\mathrm{i}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Plot $\\text{A}$, $\\text{B}$, and $\\text{C}$ on the Argand diagram",
+              "explanation": "Plot $\\text{A}(1 + \\frac{\\sqrt{3}}{2}, \\frac{1}{2})$ and $\\text{B}(1 - \\frac{\\sqrt{3}}{2}, \\frac{1}{2})$ in Quadrant I (symmetric about $\\text{Re} = 1$), and $\\text{C}(1, -1)$ in Quadrant IV. All three lie on the unit circle centred at $(1, 0)$.",
+              "markTag": "A1A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2021-paper-1/q12b-answer.svg",
+                  "alt": "Argand diagram showing points A(w1), B(w2), and C(w3) on the unit circle centred at (1, 0)",
+                  "caption": "Answer key Argand diagram showing $\\text{A}(\\omega_1)$, $\\text{B}(\\omega_2)$, and $\\text{C}(\\omega_3)$ on the circle $|z - 1| = 1$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Attempt to express $\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}, \\mathrm{e}^{\\mathrm{i}\\frac{5\\pi}{6}}, \\mathrm{e}^{\\mathrm{i}\\frac{9\\pi}{6}}$ in Cartesian form and translate $1$ unit right, OR express $\\omega_1, \\omega_2, \\omega_3$ in Cartesian form [(M1)]",
+            "Correctly plotted positions of $\\text{A}$ ($\\approx (1.87, 0.5)$), $\\text{B}$ ($\\approx (0.13, 0.5)$), and $\\text{C}$ ($(1, -1)$) on scaled Real/Imaginary axes [A1A1A1]"
+          ],
+          "examinerNotes": "Make sure $\\text{B}$ is clearly in the first quadrant ($1 - \\frac{\\sqrt{3}}{2} \\approx 0.134 > 0$), not on or to the left of the imaginary axis."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\text{AC}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the complex difference $\\omega_1 - \\omega_3$",
+              "explanation": "The distance $\\text{AC}$ equals $|\\omega_1 - \\omega_3|$.",
+              "math": "\\omega_1 - \\omega_3 = \\left(1 + \\frac{\\sqrt{3}}{2} + \\frac{1}{2}\\mathrm{i}\\right) - (1 - \\mathrm{i}) = \\frac{\\sqrt{3}}{2} + \\frac{3}{2}\\mathrm{i}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the modulus $|\\omega_1 - \\omega_3|$",
+              "explanation": "Apply $|x + \\mathrm{i}y| = \\sqrt{x^2 + y^2}$. (Alternatively, $\\triangle ABC$ is equilateral inscribed in a circle of radius $1$, so side length $= 2(1)\\sin 60^\\circ = \\sqrt{3}$.)",
+              "math": "\\text{AC} = \\sqrt{\\left(\\frac{\\sqrt{3}}{2}\\right)^2 + \\left(\\frac{3}{2}\\right)^2} = \\sqrt{\\frac{3}{4} + \\frac{9}{4}} = \\sqrt{\\frac{12}{4}} = \\sqrt{3}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Valid attempt to find $\\omega_1 - \\omega_3$ (or $\\omega_3 - \\omega_1$) [M1]",
+            "Valid attempt to find $\\left|\\frac{\\sqrt{3}}{2} + \\frac{3}{2}\\mathrm{i}\\right|$ [M1]",
+            "$\\text{AC} = \\sqrt{3}$ [A1]"
+          ],
+          "examinerNotes": "Because the three cube roots form an equilateral triangle on a circle of radius $1$, $\\text{AB} = \\text{BC} = \\text{AC} = \\sqrt{3}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Consider the equation $(z - 1)^3 = \\mathrm{i}z^3$, $z \\in \\mathbb{C}$.",
+          "prompt": "By using de Moivre's theorem, show that $\\alpha = \\dfrac{1}{1 - \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}}$ is a root of this equation.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Divide both sides by $z^3$",
+              "explanation": "Since $z = 0$ is not a root ($(0 - 1)^3 = -1 \\ne 0$), divide by $z^3$ and write $\\mathrm{i} = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{2}}$.",
+              "math": "\\left(\\frac{z - 1}{z}\\right)^3 = \\mathrm{i} = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{2}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply de Moivre's theorem to take a cube root",
+              "explanation": "Taking the principal cube root using de Moivre's theorem gives $\\frac{z - 1}{z} = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}$ (equivalently $1 - \\frac{1}{z} = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}$).",
+              "math": "\\frac{\\alpha - 1}{\\alpha} = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rearrange to isolate $\\alpha$",
+              "explanation": "Multiply by $\\alpha$ and solve for $\\alpha$.",
+              "math": "\\alpha - 1 = \\alpha\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}} \\implies \\alpha\\left(1 - \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}\\right) = 1 \\implies \\alpha = \\frac{1}{1 - \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Divide by $z^3$: $\\left(\\frac{z - 1}{z}\\right)^3 = \\mathrm{i}$ [M1]",
+            "$\\left(\\frac{z - 1}{z}\\right)^3 = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{2}}$ [A1]",
+            "Apply de Moivre's theorem to obtain $\\frac{\\alpha - 1}{\\alpha} = \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}$ [A1]",
+            "Rearrange cleanly to $\\alpha = \\frac{1}{1 - \\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}}}$ [AG]"
+          ],
+          "examinerNotes": "You can also substitute $\\alpha$ directly into both LHS and RHS of $(z - 1)^3 = \\mathrm{i}z^3$ and apply de Moivre's theorem to $(\\mathrm{e}^{\\mathrm{i}\\pi/6})^3 = \\mathrm{i}$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $\\operatorname{Re}(\\alpha)$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Convert the denominator to Cartesian form",
+              "explanation": "Use $\\mathrm{e}^{\\mathrm{i}\\frac{\\pi}{6}} = \\cos\\frac{\\pi}{6} + \\mathrm{i}\\sin\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2} + \\frac{1}{2}\\mathrm{i}$.",
+              "math": "\\alpha = \\frac{1}{1 - \\left(\\frac{\\sqrt{3}}{2} + \\frac{1}{2}\\mathrm{i}\\right)} = \\frac{2}{(2 - \\sqrt{3}) - \\mathrm{i}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply numerator and denominator by the complex conjugate",
+              "explanation": "Multiply top and bottom by $(2 - \\sqrt{3}) + \\mathrm{i}$ to make the denominator real.",
+              "math": "\\alpha = \\frac{2\\left[(2 - \\sqrt{3}) + \\mathrm{i}\\right]}{(2 - \\sqrt{3})^2 + 1^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify the real denominator and separate real and imaginary parts",
+              "explanation": "Expand $(2 - \\sqrt{3})^2 + 1 = (4 - 4\\sqrt{3} + 3) + 1 = 8 - 4\\sqrt{3} = 2(4 - 2\\sqrt{3})$.",
+              "math": "\\alpha = \\frac{(4 - 2\\sqrt{3}) + 2\\mathrm{i}}{8 - 4\\sqrt{3}} = \\frac{4 - 2\\sqrt{3}}{2(4 - 2\\sqrt{3})} + \\frac{2}{8 - 4\\sqrt{3}}\\mathrm{i} = \\frac{1}{2} + \\frac{1}{4 - 2\\sqrt{3}}\\mathrm{i}",
+              "markTag": "A1"
+            },
+            {
+              "label": "State $\\operatorname{Re}(\\alpha)$",
+              "explanation": "Read off the real part directly.",
+              "math": "\\operatorname{Re}(\\alpha) = \\frac{1}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Rewrite $\\alpha = \\frac{1}{1 - (\\cos\\frac{\\pi}{6} + \\mathrm{i}\\sin\\frac{\\pi}{6})}$ [M1]",
+            "$\\alpha = \\frac{2}{(2 - \\sqrt{3}) - \\mathrm{i}}$ [A1]",
+            "Attempt to rationalise using complex conjugate [M1]",
+            "$\\frac{4 - 2\\sqrt{3} + 2\\mathrm{i}}{(2 - \\sqrt{3})^2 + 1}$ [A1]",
+            "$\\frac{4 - 2\\sqrt{3} + 2\\mathrm{i}}{8 - 4\\sqrt{3}}$ [A1]",
+            "$\\operatorname{Re}(\\alpha) = \\frac{1}{2}$ [A1]"
+          ],
+          "examinerNotes": "Remarkably, for ANY $\\theta \\ne 2\\pi k$, $\\operatorname{Re}\\left(\\frac{1}{1 - \\mathrm{e}^{\\mathrm{i}\\theta}}\\right) = \\frac{1}{2}$! That makes a fantastic verification check."
+        }
+      ]
+    }
+  ]
+}

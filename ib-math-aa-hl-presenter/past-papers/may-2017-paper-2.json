@@ -1,0 +1,1132 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics HL — May 2017 Paper 2 (TZ1)",
+  "questions": [
+    {
+      "id": "math-may17-p2-tz1-q1",
+      "label": "Probability Union & Complement Formula",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q1)",
+      "subtopics": [
+        "probability",
+        "combined events",
+        "Venn diagrams",
+        "quadratic equations"
+      ],
+      "context": "Consider two events $A$ and $B$ such that $\\mathrm{P}(A) = k$, $\\mathrm{P}(B) = 3k$, $\\mathrm{P}(A \\cap B) = k^2$ and $\\mathrm{P}(A \\cup B) = 0.5$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate $k$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the combined events formula",
+              "explanation": "From the IB Data Booklet, $\\mathrm{P}(A \\cup B) = \\mathrm{P}(A) + \\mathrm{P}(B) - \\mathrm{P}(A \\cap B)$.",
+              "math": "0.5 = k + 3k - k^2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve the quadratic equation on GDC and check probability bounds",
+              "explanation": "Rearrange to $k^2 - 4k + 0.5 = 0$. The two roots are $k = 2 - \\sqrt{3.5} \\approx 0.12917$ and $k = 2 + \\sqrt{3.5} \\approx 3.8708$. Since $0 \\le \\mathrm{P}(B) = 3k \\le 1$, we must reject $k > \\frac{1}{3}$.",
+              "math": "k = 2 - \\sqrt{3.5} \\approx 0.129\\ (\\text{3 s.f.})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Use of $\\mathrm{P}(A \\cup B) = \\mathrm{P}(A) + \\mathrm{P}(B) - \\mathrm{P}(A \\cap B)$ [M1]",
+            "$0.5 = k + 3k - k^2$ [A1]",
+            "$k = 0.129$ (do not award final A1 if two solutions are given) [A1]"
+          ],
+          "examinerNotes": "Always reject extraneous roots that violate $0 \\le P \\le 1$. Store the full unrounded value of $k = 0.129171\\ldots$ in your GDC for part (b)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{P}(A' \\cap B)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $\\mathrm{P}(A' \\cap B)$ using $B$ and $A \\cap B$",
+              "explanation": "From a Venn diagram, the region $A' \\cap B$ is all of $B$ excluding its overlap with $A$.",
+              "math": "\\mathrm{P}(A' \\cap B) = \\mathrm{P}(B) - \\mathrm{P}(A \\cap B) = 3k - k^2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute the unrounded value of $k$",
+              "explanation": "Using $k = 0.129171\\ldots$ (or noting $3k - k^2 = 0.5 - k$ from part (a)):",
+              "math": "\\mathrm{P}(A' \\cap B) = 3(0.129171\\ldots) - (0.129171\\ldots)^2 = 0.370828\\ldots \\approx 0.371\\ (\\text{3 s.f.})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Use of $\\mathrm{P}(A' \\cap B) = \\mathrm{P}(B) - \\mathrm{P}(A \\cap B)$ or $\\mathrm{P}(A \\cup B) - \\mathrm{P}(A)$ [(M1)]",
+            "$\\mathrm{P}(A' \\cap B) = 3k - k^2$ [(A1)]",
+            "$= 0.371$ [A1]"
+          ],
+          "examinerNotes": "Notice that $\\mathrm{P}(A' \\cap B) = \\mathrm{P}(A \\cup B) - \\mathrm{P}(A) = 0.5 - k$, which gives an instant cross-check!"
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q2",
+      "label": "Implicit Differentiation & Tangent Equation",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q2)",
+      "subtopics": [
+        "implicit differentiation",
+        "product rule",
+        "logarithmic differentiation",
+        "equation of a tangent"
+      ],
+      "context": "The curve $C$ is defined by equation $xy - \\ln y = 1$, $y > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $x$ and $y$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate implicitly with respect to $x$",
+              "explanation": "Use the product rule on $xy$ and the chain rule on $\\ln y$. The derivative of the constant $1$ is $0$.",
+              "math": "y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} - \\frac{1}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Isolate $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Factor out $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and simplify the fraction by multiplying numerator and denominator by $y$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\left(x - \\frac{1}{y}\\right) = -y \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{-y}{x - \\frac{1}{y}} = \\frac{y^2}{1 - xy}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x} - \\frac{1}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ [M1A1A1]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y^2}{1 - xy}$ (accept $\\frac{-y}{x - 1/y}$ or $-\\frac{y^2}{\\ln y}$) [A1]"
+          ],
+          "examinerNotes": "Remember to differentiate the right-hand side constant $1$ to $0$, and always attach $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ when differentiating a function of $y$ with respect to $x$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the equation of the tangent to $C$ at the point $\\left(\\dfrac{2}{\\mathrm{e}}, \\mathrm{e}\\right)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate the gradient at $\\left(\\frac{2}{\\mathrm{e}}, \\mathrm{e}\\right)$",
+              "explanation": "Substitute $x = \\frac{2}{\\mathrm{e}}$ and $y = \\mathrm{e}$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y^2}{1 - xy}$.",
+              "math": "m_T = \\frac{\\mathrm{e}^2}{1 - \\left(\\frac{2}{\\mathrm{e}}\\right)\\mathrm{e}} = \\frac{\\mathrm{e}^2}{1 - 2} = -\\mathrm{e}^2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the equation of the tangent line",
+              "explanation": "Use point-slope form $y - y_1 = m_T(x - x_1)$.",
+              "math": "y - \\mathrm{e} = -\\mathrm{e}^2\\left(x - \\frac{2}{\\mathrm{e}}\\right) \\implies y = -\\mathrm{e}^2 x + 3\\mathrm{e}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$m_T = \\frac{\\mathrm{e}^2}{1 - \\frac{2}{\\mathrm{e}}\\cdot\\mathrm{e}}$ [(M1)]",
+            "$m_T = -\\mathrm{e}^2$ [(A1)]",
+            "$y = -\\mathrm{e}^2 x + 3\\mathrm{e}$ (or $\\mathrm{e}^2 x + y - 3\\mathrm{e} = 0$, accept $y = -7.39x + 8.15$) [A1]"
+          ],
+          "examinerNotes": "Keeping exact values in terms of $\\mathrm{e}$ is cleanest and avoids rounding errors; $3\\mathrm{e} \\approx 8.15$ and $-\\mathrm{e}^2 \\approx -7.39$ are also accepted."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q3",
+      "label": "Equating Binomial Expansion Coefficients",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q3)",
+      "subtopics": [
+        "binomial theorem",
+        "binomial coefficients",
+        "algebraic equations"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "The coefficient of $x^2$ in the expansion of $\\left(\\dfrac{1}{x} + 5x\\right)^8$ is equal to the coefficient of $x^4$ in the expansion of $(a + 5x)^7$, $a \\in \\mathbb{R}$. Find the value of $a$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find the general term of $\\left(\\frac{1}{x} + 5x\\right)^8$ and locate $x^2$",
+              "explanation": "From the Data Booklet, the general term in $(u + v)^n$ is $\\binom{n}{r} u^{n-r} v^r$.",
+              "math": "T_{r+1} = \\binom{8}{r}\\left(\\frac{1}{x}\\right)^{8-r}(5x)^r = \\binom{8}{r} 5^r x^{2r - 8}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Determine $r$ for the $x^2$ term",
+              "explanation": "Set the exponent of $x$ equal to $2$: $2r - 8 = 2 \\implies r = 5$.",
+              "math": "r = 5 \\implies \\text{coeff of } x^2 = \\binom{8}{5} 5^5 = 56 \\times 3125 = 175000",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Equate to the coefficient of $x^4$ in $(a + 5x)^7$",
+              "explanation": "In $(a + 5x)^7$, the $x^4$ term is $\\binom{7}{4} a^{7-4} (5x)^4 = \\binom{7}{4} 5^4 a^3 x^4$.",
+              "math": "\\binom{8}{5} 5^5 = \\binom{7}{4} 5^4 a^3 \\implies 56 \\times 5 = 35 a^3",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Solve for $a$",
+              "explanation": "Divide both sides by $35$ and take the real cube root.",
+              "math": "a^3 = \\frac{280}{35} = 8 \\implies a = 2",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "General term $\\binom{8}{r}\\left(\\frac{1}{x}\\right)^{8-r}(5x)^r = \\binom{8}{r}5^r x^{2r-8}$ [(M1)]",
+            "$r = 5$ [(A1)]",
+            "$\\binom{8}{5} \\times 5^5 = \\binom{7}{4} a^3 \\times 5^4$ [M1A1]",
+            "$a^3 = 8$ [(A1)]",
+            "$a = 2$ [A1]"
+          ],
+          "examinerNotes": "Cancelling $5^4$ from both sides before computing large numbers makes the arithmetic quick and transparent."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q4",
+      "label": "Area Enclosed by an Inverse Sine Curve",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q4)",
+      "subtopics": [
+        "definite integrals",
+        "area between curves",
+        "inverse trigonometric functions",
+        "GDC integration"
+      ],
+      "context": "The region $A$ is enclosed by the graph of $y = 2\\arcsin(x - 1) - \\dfrac{\\pi}{4}$, the $y$-axis and the line $y = \\dfrac{\\pi}{4}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down a definite integral to represent the area of $A$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the intersection of the curve with $y = \\frac{\\pi}{4}$",
+              "explanation": "Set $2\\arcsin(x - 1) - \\frac{\\pi}{4} = \\frac{\\pi}{4}$ to find the upper $x$-limit of the region.",
+              "math": "2\\arcsin(x - 1) = \\frac{\\pi}{2} \\implies \\arcsin(x - 1) = \\frac{\\pi}{4} \\implies x = 1 + \\frac{1}{\\sqrt{2}} \\approx 1.7071",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Set up the definite integral for the enclosed area",
+              "explanation": "On $\\left[0, 1 + \\frac{1}{\\sqrt{2}}\\right]$, the horizontal line $y = \\frac{\\pi}{4}$ lies above the curve $y = 2\\arcsin(x - 1) - \\frac{\\pi}{4}$. Integrate $(\\text{top} - \\text{bottom})$ from $x = 0$ to $x = 1 + \\frac{1}{\\sqrt{2}}$.",
+              "math": "\\text{Area} = \\int_0^{1 + \\frac{1}{\\sqrt{2}}} \\left(\\frac{\\pi}{4} - \\left(2\\arcsin(x - 1) - \\frac{\\pi}{4}\\right)\\right)\\mathrm{d}x = \\int_0^{1 + \\frac{1}{\\sqrt{2}}} \\left(\\frac{\\pi}{2} - 2\\arcsin(x - 1)\\right)\\mathrm{d}x",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$2\\arcsin(x - 1) - \\frac{\\pi}{4} = \\frac{\\pi}{4}$ [(M1)]",
+            "$x = 1 + \\frac{1}{\\sqrt{2}}$ ($\\approx 1.707$) [(A1)]",
+            "$\\int_0^{1 + \\frac{1}{\\sqrt{2}}} \\left(\\frac{\\pi}{4} - \\left(2\\arcsin(x-1) - \\frac{\\pi}{4}\\right)\\right)\\mathrm{d}x$ (or with respect to $y$: $\\int_{-5\\pi/4}^{\\pi/4} \\left(1 + \\sin\\left(\\frac{4y+\\pi}{8}\\right)\\right)\\mathrm{d}y$) [M1A1]"
+          ],
+          "examinerNotes": "Watch the parentheses when subtracting $2\\arcsin(x-1) - \\frac{\\pi}{4}$: $\\frac{\\pi}{4} - \\left(2\\arcsin(x-1) - \\frac{\\pi}{4}\\right) = \\frac{\\pi}{2} - 2\\arcsin(x-1)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the area of $A$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral using GDC",
+              "explanation": "Ensure your GDC is in radian mode and evaluate the definite integral from part (a).",
+              "math": "\\text{Area} = \\int_0^{1 + \\frac{1}{\\sqrt{2}}} \\left(\\frac{\\pi}{2} - 2\\arcsin(x - 1)\\right)\\mathrm{d}x = 3.29817\\ldots \\approx 3.30\\ (\\text{3 s.f.})",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "$\\text{Area} = 3.30$ (square units) [A2]"
+          ],
+          "examinerNotes": "Always check that your GDC is in radians whenever evaluating integrals involving $\\arcsin$ or $\\pi$."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q5",
+      "label": "Poisson & Binomial Distributions Combined",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q5)",
+      "subtopics": [
+        "Poisson distribution",
+        "binomial distribution",
+        "discrete random variables"
+      ],
+      "context": "When carpet is manufactured, small faults occur at random. The number of faults in Premium carpets can be modelled by a Poisson distribution with mean $0.5$ faults per $20\\text{ m}^2$.\n\nMr Jones chooses Premium carpets to replace the carpets in his office building. The office building has $10$ rooms, each with the area of $80\\text{ m}^2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that the carpet laid in the first room has fewer than three faults.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Scale the Poisson mean to $80\\text{ m}^2$",
+              "explanation": "Since $80\\text{ m}^2 = 4 \\times 20\\text{ m}^2$, let $X$ be the number of faults in one $80\\text{ m}^2$ room; then $X \\sim \\mathrm{Po}(4 \\times 0.5)$.",
+              "math": "\\lambda = 4 \\times 0.5 = 2 \\implies X \\sim \\mathrm{Po}(2)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Calculate $P(X < 3) = P(X \\le 2)$",
+              "explanation": "'Fewer than three' means $X \\in \\{0, 1, 2\\}$. Use GDC `poissonCdf(2, 2)` or the Data Booklet formula $P(X = x) = \\frac{\\lambda^x \\mathrm{e}^{-\\lambda}}{x!}$.",
+              "math": "P(X \\le 2) = \\mathrm{e}^{-2}\\left(1 + 2 + \\frac{2^2}{2!}\\right) = 5\\mathrm{e}^{-2} \\approx 0.676676\\ldots \\approx 0.677\\ (\\text{3 s.f.})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\lambda = 4 \\times 0.5$ [(M1)]",
+            "$\\lambda = 2$ [(A1)]",
+            "$P(X \\le 2) = 0.677$ [A1]"
+          ],
+          "examinerNotes": "Be careful with strict inequalities in discrete distributions: 'fewer than three' is $X \\le 2$, not $X \\le 3$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that exactly seven rooms will have fewer than three faults in the carpet.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Define the binomial random variable",
+              "explanation": "There are $n = 10$ independent rooms, each with probability $p = 5\\mathrm{e}^{-2} \\approx 0.676676\\ldots$ of having fewer than three faults. Let $Y$ be the number of such rooms.",
+              "math": "Y \\sim \\mathrm{B}(10,\\ 0.676676\\ldots)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Calculate $P(Y = 7)$",
+              "explanation": "From the Data Booklet, $P(Y = 7) = \\binom{10}{7} p^7 (1-p)^3$, or use GDC `binomPdf(10, p, 7)` with the unrounded $p$.",
+              "math": "P(Y = 7) = \\binom{10}{7}(5\\mathrm{e}^{-2})^7(1 - 5\\mathrm{e}^{-2})^3 \\approx 0.263488\\ldots \\approx 0.263\\ (\\text{3 s.f.})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$Y \\sim \\mathrm{B}(10, 0.677)$ [(M1)(A1)]",
+            "$P(Y = 7) = 0.263$ [A1]"
+          ],
+          "examinerNotes": "Use the full unrounded probability $p = 5\\mathrm{e}^{-2}$ from part (a) when computing $P(Y = 7)$ so rounding doesn't affect the third significant figure."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q6",
+      "label": "Tangent Asymptotes & Function Transformations",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q6)",
+      "subtopics": [
+        "trigonometric functions",
+        "vertical asymptotes",
+        "transformations of functions"
+      ],
+      "context": "Consider the graph of $y = \\tan\\left(x + \\dfrac{\\pi}{4}\\right)$, where $-\\pi \\le x \\le 2\\pi$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the equations of the vertical asymptotes of the graph.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate vertical asymptotes of $\\tan\\theta$",
+              "explanation": "$\\tan\\theta$ has vertical asymptotes at $\\theta = \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$). Set $x + \\frac{\\pi}{4} = \\frac{\\pi}{2} + k\\pi$.",
+              "math": "x = \\frac{\\pi}{4} + k\\pi \\quad (k \\in \\mathbb{Z})",
+              "markTag": "A1"
+            },
+            {
+              "label": "List all asymptotes in $-\\pi \\le x \\le 2\\pi$",
+              "explanation": "Substitute $k = -1, 0, 1$ to capture every vertical asymptote within the domain.",
+              "math": "x = -\\frac{3\\pi}{4}, \\qquad x = \\frac{\\pi}{4}, \\qquad x = \\frac{5\\pi}{4}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = \\frac{\\pi}{4}$ [A1]",
+            "$x = -\\frac{3\\pi}{4},\\ x = \\frac{5\\pi}{4}$ [A1]"
+          ],
+          "examinerNotes": "Write asymptotes as full equations ($x = \\dots$), not just bare numbers."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Give",
+          "prompt": "Give the equation of the transformed graph.",
+          "context": "The graph is reflected in the $y$-axis, then stretched parallel to the $y$-axis by a factor $\\dfrac{1}{2}$, then translated by $\\begin{pmatrix} \\dfrac{\\pi}{4} \\\\ -3 \\end{pmatrix}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Step 1: Reflect in the $y$-axis ($x \\mapsto -x$)",
+              "explanation": "Replace $x$ by $-x$ in $y = \\tan\\left(x + \\frac{\\pi}{4}\\right)$.",
+              "math": "y_1 = \\tan\\left(-x + \\frac{\\pi}{4}\\right)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Step 2: Stretch parallel to the $y$-axis by factor $\\frac{1}{2}$",
+              "explanation": "Multiply the function output by $\\frac{1}{2}$.",
+              "math": "y_2 = \\frac{1}{2}\\tan\\left(-x + \\frac{\\pi}{4}\\right)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Step 3: Translate by $\\begin{pmatrix} \\pi/4 \\\\ -3 \\end{pmatrix}$",
+              "explanation": "Replace $x$ by $\\left(x - \\frac{\\pi}{4}\\right)$ and subtract $3$ from the output. Be very careful with the minus sign in front of $x$!",
+              "math": "\\begin{aligned} y &= \\frac{1}{2}\\tan\\left(-\\left(x - \\frac{\\pi}{4}\\right) + \\frac{\\pi}{4}\\right) - 3 \\\\ &= \\frac{1}{2}\\tan\\left(-x + \\frac{\\pi}{2}\\right) - 3 \\quad \\left(= \\frac{1}{2}\\cot(x) - 3\\right) \\end{aligned}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Reflection in $y$-axis: $y = \\tan\\left(-x + \\frac{\\pi}{4}\\right)$ [(A1)]",
+            "Vertical stretch: $y = \\frac{1}{2}\\tan\\left(-x + \\frac{\\pi}{4}\\right)$ [(A1)]",
+            "Translation: $y = \\frac{1}{2}\\tan\\left(-\\left(x - \\frac{\\pi}{4}\\right) + \\frac{\\pi}{4}\\right) - 3 = \\frac{1}{2}\\tan\\left(-x + \\frac{\\pi}{2}\\right) - 3$ (or $\\frac{1}{2}\\cot x - 3$) [A1A1]"
+          ],
+          "examinerNotes": "When translating right by $\\frac{\\pi}{4}$ AFTER reflecting in the $y$-axis, you must replace $x$ with $(x - \\frac{\\pi}{4})$ inside parentheses: $-x$ becomes $-(x - \\frac{\\pi}{4}) = -x + \\frac{\\pi}{4}$, NOT $-x - \\frac{\\pi}{4}$!"
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q7",
+      "label": "Cartesian Equation of a Perpendicular Plane",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q7)",
+      "subtopics": [
+        "vectors",
+        "planes in 3D",
+        "cross product",
+        "Cartesian equation of a plane"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of plane $\\Pi$ containing the points $\\text{A}(6, 2, 1)$ and $\\text{B}(3, -1, 1)$ and perpendicular to the plane $x + 2y - z - 6 = 0$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find two vectors parallel to plane $\\Pi$",
+              "explanation": "Since $\\text{A}$ and $\\text{B}$ lie in $\\Pi$, the vector $\\overrightarrow{\\text{AB}}$ is parallel to $\\Pi$. Since $\\Pi$ is perpendicular to $x + 2y - z - 6 = 0$, the normal vector $\\mathbf{n}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ of the given plane is also parallel to $\\Pi$.",
+              "math": "\\overrightarrow{\\text{AB}} = \\begin{pmatrix} 3 - 6 \\\\ -1 - 2 \\\\ 1 - 1 \\end{pmatrix} = \\begin{pmatrix} -3 \\\\ -3 \\\\ 0 \\end{pmatrix}, \\qquad \\mathbf{n}_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute a normal vector $\\mathbf{n}$ to $\\Pi$ via the cross product",
+              "explanation": "Take the cross product $\\overrightarrow{\\text{AB}} \\times \\mathbf{n}_1$ to get a vector perpendicular to $\\Pi$.",
+              "math": "\\mathbf{n} = \\begin{pmatrix} -3 \\\\ -3 \\\\ 0 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} (-3)(-1) - 0 \\\\ 0 - (-3)(-1) \\\\ (-3)(2) - (-3)(1) \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ -3 \\\\ -3 \\end{pmatrix} \\parallel \\begin{pmatrix} 1 \\\\ -1 \\\\ -1 \\end{pmatrix}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Determine the Cartesian equation using point A",
+              "explanation": "From the Data Booklet, $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$. Substitute $\\mathbf{n} = \\begin{pmatrix} 1 \\\\ -1 \\\\ -1 \\end{pmatrix}$ and $\\text{A}(6, 2, 1)$ (and verify with $\\text{B}(3, -1, 1)$).",
+              "math": "x - y - z = 6 - 2 - 1 = 3 \\implies x - y - z = 3",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{\\text{AB}} = \\begin{pmatrix} -3 \\\\ -3 \\\\ 0 \\end{pmatrix}$ [(A1)]",
+            "$\\begin{pmatrix} -3 \\\\ -3 \\\\ 0 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ -3 \\\\ -3 \\end{pmatrix}$ [M1A1A1]",
+            "$x - y - z = k$ [M1]",
+            "$x - y - z = 3$ (or equivalent, e.g. $3x - 3y - 3z = 9$) [A1]"
+          ],
+          "examinerNotes": "Always check your final plane equation by plugging in both points A and B ($6-2-1=3$, $3-(-1)-1=3$) and taking the dot product of the normals ($1(1) + (-1)(2) + (-1)(-1) = 0$)."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q8",
+      "label": "Related Rates in a Semicircular Water Trough",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q8)",
+      "subtopics": [
+        "circular measure",
+        "area of a circular segment",
+        "related rates",
+        "chain rule"
+      ],
+      "context": "A water trough which is $10\\text{ metres}$ long has a uniform cross-section in the shape of a semicircle with radius $0.5\\text{ metres}$. It is partly filled with water as shown in the following diagram of the cross-section. The centre of the circle is $\\text{O}$ and the angle $\\text{KOL}$ is $\\theta\\text{ radians}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2017-paper-2/p2-q8-trough.svg",
+          "alt": "Cross-section of semicircular water trough of radius 0.5 m with centre O and angle KOL equal to theta",
+          "caption": "Diagram not to scale. Semicircular cross-section of radius 0.5 m with water segment below chord KL."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find an expression for the volume of water $V\\text{ (m}^3\\text{)}$ in the trough in terms of $\\theta$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the cross-sectional area of the water segment",
+              "explanation": "From the IB Data Booklet, the area of a sector is $\\frac{1}{2}r^2\\theta$ and the area of $\\triangle\\text{OKL}$ is $\\frac{1}{2}r^2\\sin\\theta$. Subtract them to find the shaded circular segment area with $r = 0.5$.",
+              "math": "A_{\\text{segment}} = \\frac{1}{2}(0.5)^2\\theta - \\frac{1}{2}(0.5)^2\\sin\\theta = \\frac{1}{8}(\\theta - \\sin\\theta)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply by the length of the trough",
+              "explanation": "Since the trough has uniform cross-section and length $10\\text{ m}$, $V = 10 \\times A_{\\text{segment}}$.",
+              "math": "V = 10 \\times \\frac{1}{8}(\\theta - \\sin\\theta) = \\frac{5}{4}(\\theta - \\sin\\theta)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Area of segment $= \\frac{1}{2} \\times 0.5^2 (\\theta - \\sin\\theta)$ [M1A1]",
+            "$V = \\frac{5}{4}(\\theta - \\sin\\theta)$ (or $1.25(\\theta - \\sin\\theta)$) [A1]"
+          ],
+          "examinerNotes": "Because $\\theta$ is in radians, both the sector area formula $\\frac{1}{2}r^2\\theta$ and differentiation of $\\sin\\theta$ work directly without degree conversion."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate $\\dfrac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ when $\\theta = \\dfrac{\\pi}{3}$.",
+          "context": "The volume of water is increasing at a constant rate of $0.0008\\text{ m}^3\\text{ s}^{-1}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $V$ with respect to $t$ using the chain rule",
+              "explanation": "From the Data Booklet, $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}\\theta}\\cdot\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{5}{4}(1 - \\cos\\theta)\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 0.0008$ and $\\theta = \\frac{\\pi}{3}$",
+              "explanation": "Use $\\cos\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}$.",
+              "math": "0.0008 = \\frac{5}{4}\\left(1 - \\frac{1}{2}\\right)\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\frac{5}{8}\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\dfrac{\\mathrm{d}\\theta}{\\mathrm{d}t}$",
+              "explanation": "Multiply both sides by $\\frac{8}{5}$.",
+              "math": "\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 0.0008 \\times \\frac{8}{5} = 0.00128\\text{ rad s}^{-1} \\quad \\left(= \\frac{4}{3125}\\text{ rad s}^{-1}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{5}{4}(1 - \\cos\\theta)\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ [M1A1]",
+            "$0.0008 = \\frac{5}{4}\\left(1 - \\cos\\frac{\\pi}{3}\\right)\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$ [(M1)]",
+            "$\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = 0.00128$ (or $\\frac{4}{3125}$) $\\text{rad s}^{-1}$ [A1]"
+          ],
+          "examinerNotes": "Never substitute $\\theta = \\frac{\\pi}{3}$ before differentiating! Always differentiate first, then substitute the instantaneous values."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q9",
+      "label": "Normal Distribution & Inverse Normal for Marathon Times",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q9)",
+      "subtopics": [
+        "normal distribution",
+        "inverse normal",
+        "standardisation",
+        "z-scores"
+      ],
+      "context": "The times taken for male runners to complete a marathon can be modelled by a normal distribution with a mean $196$ minutes and a standard deviation $24$ minutes.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that a runner selected at random will complete the marathon in less than $3$ hours.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Convert $3$ hours to minutes and set up the normal model",
+              "explanation": "Let $T \\sim \\mathrm{N}(196, 24^2)$ be the time in minutes. Note that $3\\text{ hours} = 180\\text{ minutes}$.",
+              "math": "P(T < 180) \\quad \\text{where } T \\sim \\mathrm{N}(196, 24^2)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using GDC",
+              "explanation": "Use GDC `normalCdf(-∞, 180, 196, 24)`.",
+              "math": "P(T < 180) = 0.25249\\ldots \\approx 0.252\\ (\\text{3 s.f.})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$T \\sim \\mathrm{N}(196, 24^2)$, $P(T < 180)$ [(M1)]",
+            "$= 0.252$ [A1]"
+          ],
+          "examinerNotes": "Watch the unit conversion: the distribution parameters are in minutes, while the prompt asks for $3$ hours ($180$ minutes)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate $T_1$.",
+          "context": "It is found that $5\\%$ of the male runners complete the marathon in less than $T_1$ minutes.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the inverse normal equation",
+              "explanation": "We need $T_1$ such that the left-tail probability is $0.05$.",
+              "math": "P(T < T_1) = 0.05",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate using GDC `invNorm`",
+              "explanation": "Use `invNorm(0.05, 196, 24)`.",
+              "math": "T_1 = 156.523\\ldots \\approx 157\\text{ minutes (3 s.f.)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$P(T < T_1) = 0.05$ [(M1)]",
+            "$T_1 = 157$ [A1]"
+          ],
+          "examinerNotes": "Always check reasonableness: $5\\%$ is in the lower tail, so $T_1$ must be well below the mean of $196$ minutes."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the standard deviation of the times taken by female runners.",
+          "context": "The times taken for female runners to complete the marathon can be modelled by a normal distribution with a mean $210$ minutes. It is found that $58\\%$ of female runners complete the marathon between $185$ and $235$ minutes.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use symmetry around the mean $\\mu = 210$ to find a cumulative probability",
+              "explanation": "Let $F \\sim \\mathrm{N}(210, \\sigma^2)$. Notice that $185 = 210 - 25$ and $235 = 210 + 25$ are symmetric about $210$. The remaining $42\\%$ is split equally into two $21\\%$ tails, so $P(F < 235) = 0.50 + 0.29 = 0.79$.",
+              "math": "P(185 < F < 235) = 0.58 \\implies P(F < 235) = 0.79",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Standardise using $Z = \\frac{F - \\mu}{\\sigma}$",
+              "explanation": "From the Data Booklet, $z = \\frac{x - \\mu}{\\sigma}$. Find $z_{0.79}$ via GDC `invNorm(0.79, 0, 1)`.",
+              "math": "\\frac{235 - 210}{\\sigma} = \\Phi^{-1}(0.79) = 0.806421\\ldots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Solve for $\\sigma$",
+              "explanation": "Divide $25$ by $0.806421\\ldots$ and round to 3 significant figures.",
+              "math": "\\sigma = \\frac{25}{0.806421\\ldots} = 31.0012\\ldots \\approx 31.0\\text{ minutes (3 s.f.)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$P(F < 235) = 0.79$ (or $P(F < 185) = 0.21$) [(M1)]",
+            "$\\frac{235 - 210}{\\sigma} = 0.806421\\ldots$ [(M1)(A1)]",
+            "$\\sigma = 31.0$ [A1]"
+          ],
+          "examinerNotes": "Whenever $\\mu$ or $\\sigma$ is unknown, always standardise to $Z \\sim \\mathrm{N}(0, 1)$ using the symmetry of the interval around the mean."
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q10",
+      "label": "Ambiguous Case of the Cosine Rule & Triangle Area",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q10)",
+      "subtopics": [
+        "cosine rule",
+        "ambiguous case",
+        "area of a triangle",
+        "discriminant",
+        "quadratic inequalities"
+      ],
+      "context": "In triangle $\\text{PQR}$, $\\text{PR} = 12\\text{ cm}$, $\\text{QR} = p\\text{ cm}$, $\\text{PQ} = r\\text{ cm}$ and $\\text{Q}\\hat{\\text{P}}\\text{R} = 30^\\circ$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Use the cosine rule to show that $r^2 - 12\\sqrt{3}\\,r + 144 - p^2 = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the cosine rule to side $\\text{QR}$ opposite $\\text{Q}\\hat{\\text{P}}\\text{R}$",
+              "explanation": "From the IB Data Booklet, $c^2 = a^2 + b^2 - 2ab\\cos C$. Here $c = p$, $a = r$, $b = 12$, and $C = 30^\\circ$.",
+              "math": "p^2 = r^2 + 12^2 - 2(12)(r)\\cos 30^\\circ",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$ and rearrange",
+              "explanation": "Evaluate $2(12)\\left(\\frac{\\sqrt{3}}{2}\\right) = 12\\sqrt{3}$ and move $p^2$ to the right-hand side.",
+              "math": "p^2 = r^2 + 144 - 12\\sqrt{3}\\,r \\implies r^2 - 12\\sqrt{3}\\,r + 144 - p^2 = 0",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$p^2 = r^2 + 12^2 - 2 \\times 12 \\times r \\times \\cos 30^\\circ$ [M1A1]",
+            "$r^2 - 12\\sqrt{3}\\,r + 144 - p^2 = 0$ [AG]"
+          ],
+          "examinerNotes": "Show the explicit substitution of $\\cos 30^\\circ$ before rearranging to the given equation."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the two corresponding values of $\\text{PQ}$.",
+          "context": "Consider the possible triangles with $\\text{QR} = 8\\text{ cm}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute $p = 8$ into the quadratic in $r$",
+              "explanation": "With $p = 8$, $144 - 8^2 = 80$, giving a quadratic equation for $r = \\text{PQ}$.",
+              "math": "r^2 - 12\\sqrt{3}\\,r + 80 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve using the quadratic formula or GDC",
+              "explanation": "Apply $r = \\frac{12\\sqrt{3} \\pm \\sqrt{432 - 320}}{2} = 6\\sqrt{3} \\pm 2\\sqrt{7}$.",
+              "math": "r_1 = 6\\sqrt{3} - 2\\sqrt{7} \\approx 5.1008\\ldots \\approx 5.10\\text{ cm}, \\qquad r_2 = 6\\sqrt{3} + 2\\sqrt{7} \\approx 15.6838\\ldots \\approx 15.7\\text{ cm}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$r^2 - 12\\sqrt{3}\\,r + 80 = 0$ (or sine rule method) [(M1)]",
+            "$\\text{PQ} = 5.10\\text{ cm}$ [A1]",
+            "$\\text{PQ} = 15.7\\text{ cm}$ [A1]"
+          ],
+          "examinerNotes": "Store the full unrounded value $r_1 = 5.1008\\ldots$ in your GDC for part (c)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence, find the area of the smaller triangle.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the area of a triangle formula with the smaller value of $r$",
+              "explanation": "From the Data Booklet, $\\text{Area} = \\frac{1}{2}ab\\sin C$. The smaller triangle corresponds to the shorter side $\\text{PQ} = r_1 = 5.1008\\ldots\\text{ cm}$.",
+              "math": "\\text{Area} = \\frac{1}{2} \\times 12 \\times 5.1008\\ldots \\times \\sin 30^\\circ",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the area",
+              "explanation": "Since $\\frac{1}{2}(12)(\\sin 30^\\circ) = 3$, multiply $3$ by $r_1$.",
+              "math": "\\text{Area} = 3(5.1008\\ldots) = 15.3024\\ldots \\approx 15.3\\text{ cm}^2\\ (\\text{3 s.f.})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\text{Area} = \\frac{1}{2} \\times 12 \\times 5.1008\\ldots \\times \\sin 30^\\circ$ [M1A1]",
+            "$= 15.3\\text{ cm}^2$ [A1]"
+          ],
+          "examinerNotes": "Notice how using $\\frac{1}{2} \\cdot \\text{PR} \\cdot \\text{PQ} \\cdot \\sin(\\text{Q}\\hat{\\text{P}}\\text{R})$ avoids needing to find any other angles."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the range of values of $p$ for which it is possible to form two triangles.",
+          "context": "Consider the case where $p$, the length of $\\text{QR}$, is not fixed at $8\\text{ cm}$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Require two distinct real roots via the discriminant $\\Delta > 0$",
+              "explanation": "For two distinct triangles, $r^2 - 12\\sqrt{3}\\,r + (144 - p^2) = 0$ must have two distinct positive roots. First compute $\\Delta = b^2 - 4ac > 0$.",
+              "math": "\\Delta = (-12\\sqrt{3})^2 - 4(1)(144 - p^2) = 432 - 576 + 4p^2 = 4(p^2 - 36) > 0",
+              "markTag": "M1A1M1"
+            },
+            {
+              "label": "Solve $\\Delta > 0$ for $p > 0$",
+              "explanation": "Since side length $p > 0$, $p^2 > 36$ gives $p > 6$. (Geometrically, the perpendicular height from $\\text{R}$ to $\\text{PQ}$ is $12\\sin 30^\\circ = 6\\text{ cm}$.)",
+              "math": "p > 6",
+              "markTag": "A1"
+            },
+            {
+              "label": "Ensure BOTH roots are strictly positive",
+              "explanation": "The sum of the roots is $r_1 + r_2 = 12\\sqrt{3} > 0$. For both roots to be positive, their product $r_1 r_2 = 144 - p^2$ must also be strictly positive.",
+              "math": "144 - p^2 > 0 \\implies p^2 < 144 \\implies p < 12",
+              "markTag": "R1A1"
+            },
+            {
+              "label": "Combine both conditions",
+              "explanation": "Combining $p > 6$ and $p < 12$ yields the required range.",
+              "math": "6 < p < 12",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Discriminant $\\Delta = (12\\sqrt{3})^2 - 4(144 - p^2) = 4(p^2 - 36)$ [M1A1]",
+            "$p^2 - 36 > 0 \\implies p > 6$ [M1A1]",
+            "Product of roots $144 - p^2 > 0$ to ensure two positive solutions (or valid geometric argument that $p < \\text{PR}$) [R1]",
+            "$p < 12$ [A1]",
+            "$6 < p < 12$ [A1]"
+          ],
+          "examinerNotes": "A very common trap is stopping at $\\Delta > 0 \\implies p > 6$ and forgetting that if $p \\ge 12$, one root $r$ becomes $\\le 0$ so only ONE triangle can be formed!"
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q11",
+      "label": "Kinematics of a Parachutist with Piecewise Velocity",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 9,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q11)",
+      "subtopics": [
+        "kinematics",
+        "piecewise functions",
+        "definite integrals",
+        "displacement from velocity"
+      ],
+      "context": "Xavier, the parachutist, jumps out of a plane at a height of $h$ metres above the ground. After free falling for $10$ seconds his parachute opens.\n\nHis velocity, $v\\text{ m s}^{-1}$, $t$ seconds after jumping from the plane, can be modelled by the function\n$$v(t) = \\begin{cases} 9.8t, & 0 \\le t \\le 10, \\\\ \\dfrac{98}{\\sqrt{1 + (t - 10)^2}}, & t > 10. \\end{cases}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find his velocity when $t = 15$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $t = 15$ into the $t > 10$ branch",
+              "explanation": "Since $15 > 10$, use the second piece of $v(t)$.",
+              "math": "v(15) = \\frac{98}{\\sqrt{1 + (15 - 10)^2}} = \\frac{98}{\\sqrt{26}}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate to 3 significant figures",
+              "explanation": "Compute $\\frac{98}{\\sqrt{26}}$ on your GDC.",
+              "math": "v(15) = 19.2194\\ldots \\approx 19.2\\text{ m s}^{-1}\\ (\\text{3 s.f.})",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$v(15) = \\frac{98}{\\sqrt{1 + (15-10)^2}}$ [(M1)]",
+            "$v(15) = 19.2\\text{ m s}^{-1}$ [A1]"
+          ],
+          "examinerNotes": "You can also write the exact value $\\frac{98}{\\sqrt{26}}$ alongside $19.2\\text{ m s}^{-1}$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the vertical distance Xavier travelled in the first $10$ seconds.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Integrate velocity from $t = 0$ to $t = 10$",
+              "explanation": "Since $v(t) \\ge 0$ throughout, the distance travelled is $\\int_0^{10} v(t)\\,\\mathrm{d}t$.",
+              "math": "s_1 = \\int_0^{10} 9.8t\\,\\mathrm{d}t = \\Big[4.9t^2\\Big]_0^{10} = 490\\text{ m}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\int_0^{10} 9.8t\\,\\mathrm{d}t$ [(M1)]",
+            "$= 490\\text{ m}$ [A1]"
+          ],
+          "examinerNotes": "Equivalently, the area of the triangle under $v = 9.8t$ on $[0, 10]$ is $\\frac{1}{2}(10)(98) = 490\\text{ m}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the value of $h$.",
+          "context": "His velocity when he reaches the ground is $2.8\\text{ m s}^{-1}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the time $t_g$ when Xavier reaches the ground",
+              "explanation": "Set the $t > 10$ velocity branch equal to $2.8$ and solve for $t > 10$.",
+              "math": "\\frac{98}{\\sqrt{1 + (t - 10)^2}} = 2.8 \\implies \\sqrt{1 + (t - 10)^2} = \\frac{98}{2.8} = 35 \\implies t = 10 + \\sqrt{1224} \\approx 44.9857\\text{ s}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Set up the total height integral",
+              "explanation": "The total height $h$ is the sum of the distance in the first $10$ seconds ($490\\text{ m}$) and the distance from $t = 10$ to $t = t_g$.",
+              "math": "h = 490 + \\int_{10}^{44.9857\\ldots} \\frac{98}{\\sqrt{1 + (t - 10)^2}}\\,\\mathrm{d}t",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate on GDC",
+              "explanation": "Evaluate the definite integral on your GDC using the unrounded upper limit $t_g = 10 + \\sqrt{1224}$.",
+              "math": "h = 490 + 416.3325\\ldots = 906.3325\\ldots \\approx 906\\text{ m (3 s.f.)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{98}{\\sqrt{1 + (t-10)^2}} = 2.8$ [(M1)]",
+            "$t = 44.985\\ldots\\text{ s}$ [A1]",
+            "$h = 490 + \\int_{10}^{44.985\\ldots} \\frac{98}{\\sqrt{1+(t-10)^2}}\\,\\mathrm{d}t$ [(M1)(A1)]",
+            "$h = 906\\text{ m}$ [A1]"
+          ],
+          "examinerNotes": "Don't forget to add the $490\\text{ m}$ from the first $10$ seconds to the parachute descent distance!"
+        }
+      ]
+    },
+    {
+      "id": "math-may17-p2-tz1-q12",
+      "label": "Logarithmic Even Function, Inverse & Derivative Analysis",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 18,
+      "source": "IB Math HL Paper 2 — May 2017 TZ1 (Q12)",
+      "subtopics": [
+        "domain and range",
+        "logarithmic functions",
+        "graph sketching",
+        "even functions",
+        "inverse functions",
+        "chain rule",
+        "stationary points"
+      ],
+      "context": "Consider $f(x) = -1 + \\ln\\left(\\sqrt{x^2 - 1}\\right)$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the largest possible domain $D$ for $f$ to be a function.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Require the argument of $\\ln$ to be strictly positive",
+              "explanation": "Both $\\sqrt{x^2 - 1}$ and $\\ln(\\sqrt{x^2 - 1})$ are defined if and only if $x^2 - 1 > 0$.",
+              "math": "x^2 - 1 > 0 \\implies (x - 1)(x + 1) > 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the domain $D$",
+              "explanation": "Solve the quadratic inequality.",
+              "math": "D = \\{x \\in \\mathbb{R} : x < -1 \\text{ or } x > 1\\} \\quad \\text{(i.e., } |x| > 1\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x^2 - 1 > 0$ [(M1)]",
+            "$x < -1$ or $x > 1$ [A1]"
+          ],
+          "examinerNotes": "Be careful not to use $\\ge 0$: $\\ln 0$ is undefined, so $x = \\pm 1$ are excluded from the domain."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$ showing clearly the equations of asymptotes and the coordinates of any intercepts with the axes.",
+          "context": "The function $f$ is defined by $f(x) = -1 + \\ln\\left(\\sqrt{x^2 - 1}\\right)$, $x \\in D$.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -4,
+            "yMax": 2,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Find the vertical asymptotes and $x$-intercepts",
+              "explanation": "As $x \\to 1^+$ or $x \\to -1^-$, $x^2 - 1 \\to 0^+$ so $f(x) \\to -\\infty$, giving vertical asymptotes $x = -1$ and $x = 1$. There is no $y$-intercept since $0 \\notin D$. For $x$-intercepts, set $f(x) = 0$.",
+              "math": "\\ln\\left(\\sqrt{x^2 - 1}\\right) = 1 \\implies \\sqrt{x^2 - 1} = \\mathrm{e} \\implies x = \\pm\\sqrt{\\mathrm{e}^2 + 1} \\approx \\pm 2.90",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Sketch both symmetric branches",
+              "explanation": "Plot two symmetric logarithmic branches on $x < -1$ and $x > 1$, approaching $-\\infty$ along $x = \\pm 1$, crossing the $x$-axis at $(-2.90, 0)$ and $(2.90, 0)$, and increasing slowly as $|x| \\to \\infty$.",
+              "math": "\\text{Asymptotes: } x = -1,\\ x = 1; \\qquad x\\text{-intercepts: } (-2.90, 0),\\ (2.90, 0)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2017-paper-2/p2-q12b-sketch.svg",
+                  "alt": "Sketch of y = -1 + ln(sqrt(x^2 - 1)) with vertical asymptotes x = -1, x = 1 and x-intercepts (-2.90, 0), (2.90, 0)",
+                  "caption": "Graph of y = −1 + ln(√(x² − 1)) showing asymptotes x = ±1 and x-intercepts (±2.90, 0)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct shape (two symmetric logarithmic branches) [A1]",
+            "Vertical asymptotes $x = 1$ and $x = -1$ [A1]",
+            "$x$-intercepts at $(-2.90, 0)$ and $(2.90, 0)$ (or $\\pm\\sqrt{\\mathrm{e}^2+1}$) [A1]"
+          ],
+          "examinerNotes": "Ensure neither branch crosses the asymptotes $x = \\pm 1$ and that both branches continue rising slowly (there is no horizontal asymptote)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why $f$ is an even function.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Verify $f(-x) = f(x)$",
+              "explanation": "The domain $D$ is symmetric about $0$, and replacing $x$ with $-x$ leaves $x^2$ unchanged (equivalently, the graph is symmetric about the $y$-axis).",
+              "math": "f(-x) = -1 + \\ln\\left(\\sqrt{(-x)^2 - 1}\\right) = -1 + \\ln\\left(\\sqrt{x^2 - 1}\\right) = f(x)",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$f$ is symmetrical about the $y$-axis OR $f(-x) = f(x)$ [R1]"
+          ],
+          "examinerNotes": "Showing $f(-x) = f(x)$ algebraically is a universal, airtight justification."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Explain",
+          "prompt": "Explain why the inverse function $f^{-1}$ does not exist.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the horizontal line test / one-to-one condition",
+              "explanation": "Because $f$ is even (e.g., $f(-2.90) = f(2.90) = 0$), a horizontal line cuts the graph at two points, so $f$ is not a one-to-one (injective) function.",
+              "math": "f \\text{ is not one-to-one (fails the horizontal line test)} \\implies f^{-1} \\text{ does not exist}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$f$ is not a one-to-one function OR a horizontal line cuts the graph twice [R1]"
+          ],
+          "examinerNotes": "State clearly that $f$ is not one-to-one (or many-to-one); saying only 'it is even' without connecting to one-to-one may not be sufficient."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find the inverse function $g^{-1}$ and state its domain.",
+          "context": "The function $g$ is defined by $g(x) = -1 + \\ln\\left(\\sqrt{x^2 - 1}\\right)$, $x \\in ]1, \\infty[$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$ and isolate the logarithm",
+              "explanation": "Write $x = -1 + \\ln\\left(\\sqrt{y^2 - 1}\\right)$ where $y > 1$, and add $1$ to both sides.",
+              "math": "x + 1 = \\ln\\left(\\sqrt{y^2 - 1}\\right) \\implies \\sqrt{y^2 - 1} = \\mathrm{e}^{x+1}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Square both sides and solve for $y > 1$",
+              "explanation": "Square both sides and take the positive square root because the range of $g^{-1}$ is the domain of $g$, namely $]1, \\infty[$.",
+              "math": "y^2 - 1 = \\mathrm{e}^{2x+2} \\implies y = \\sqrt{\\mathrm{e}^{2x+2} + 1}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "State the domain of $g^{-1}$",
+              "explanation": "The domain of $g^{-1}$ equals the range of $g$. Since $g(x)$ takes all values from $-\\infty$ to $+\\infty$ on $x \\in ]1, \\infty[$, its range is $\\mathbb{R}$.",
+              "math": "g^{-1}(x) = \\sqrt{\\mathrm{e}^{2x+2} + 1}, \\qquad x \\in \\mathbb{R}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = -1 + \\ln\\left(\\sqrt{y^2 - 1}\\right)$ [M1]",
+            "$\\mathrm{e}^{2x+2} = y^2 - 1$ [M1]",
+            "$g^{-1}(x) = \\sqrt{\\mathrm{e}^{2x+2} + 1}$ [A1]",
+            "Domain: $x \\in \\mathbb{R}$ [A1]"
+          ],
+          "examinerNotes": "Do not include $\\pm$ in $g^{-1}(x)$: since the domain of $g$ is $x > 1$, $g^{-1}(x)$ must be strictly greater than $1$, selecting the positive square root."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "prompt": "Find $g'(x)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite $g(x)$ using a logarithm law",
+              "explanation": "Using $\\ln(\\sqrt{u}) = \\frac{1}{2}\\ln(u)$ makes differentiation cleaner (or differentiate directly with the chain rule).",
+              "math": "g(x) = -1 + \\frac{1}{2}\\ln(x^2 - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate using the chain rule",
+              "explanation": "Apply $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln(u) = \\frac{u'}{u}$.",
+              "math": "g'(x) = \\frac{1}{2} \\cdot \\frac{2x}{x^2 - 1} = \\frac{x}{x^2 - 1}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$g'(x) = \\frac{1}{\\sqrt{x^2-1}} \\times \\frac{2x}{2\\sqrt{x^2-1}}$ (or via $\\frac{1}{2}\\ln(x^2-1)$) [M1A1]",
+            "$g'(x) = \\frac{x}{x^2 - 1}$ [A1]"
+          ],
+          "examinerNotes": "Simplifying $\\ln(\\sqrt{x^2-1}) = \\frac{1}{2}\\ln(x^2-1)$ before differentiating cuts the chain rule work in half."
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that there are no solutions to $g'(x) = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Solve $g'(x) = 0$ and check against the domain of $g$",
+              "explanation": "Set the numerator of $g'(x) = \\frac{x}{x^2 - 1}$ equal to zero.",
+              "math": "g'(x) = \\frac{x}{x^2 - 1} = 0 \\implies x = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Reject $x = 0$ using the domain $]1, \\infty[$",
+              "explanation": "Since the domain of $g$ is $x > 1$, $x = 0$ is not in the domain of $g$. Hence $g'(x) = 0$ has no solutions.",
+              "math": "0 \\notin ]1, \\infty[ \\implies g'(x) = 0 \\text{ has no solutions}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$g'(x) = \\frac{x}{x^2-1} = 0 \\implies x = 0$ [M1]",
+            "$x = 0$ is not in the domain of $g$ ($x > 1$), hence no solutions [R1]"
+          ],
+          "examinerNotes": "Always check candidate solutions against the restricted domain $x \\in ]1, \\infty[$."
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that there are no solutions to $(g^{-1})'(x) = 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $g^{-1}(x) = (\\mathrm{e}^{2x+2} + 1)^{1/2}$",
+              "explanation": "Apply the chain rule to $g^{-1}(x)$ from part (e) (or use the inverse function derivative theorem $(g^{-1})'(x) = \\frac{1}{g'(g^{-1}(x))}$).",
+              "math": "(g^{-1})'(x) = \\frac{1}{2}(\\mathrm{e}^{2x+2} + 1)^{-1/2} \\cdot 2\\mathrm{e}^{2x+2} = \\frac{\\mathrm{e}^{2x+2}}{\\sqrt{\\mathrm{e}^{2x+2} + 1}}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Show the numerator is strictly positive for all $x \\in \\mathbb{R}$",
+              "explanation": "Because $\\mathrm{e}^{2x+2} > 0$ for all real $x$ and the denominator $\\sqrt{\\mathrm{e}^{2x+2} + 1} > 1 > 0$, $(g^{-1})'(x) > 0$ everywhere.",
+              "math": "\\mathrm{e}^{2x+2} > 0 \\ \\forall x \\in \\mathbb{R} \\implies (g^{-1})'(x) > 0 \\implies (g^{-1})'(x) = 0 \\text{ has no solutions}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$(g^{-1})'(x) = \\frac{\\mathrm{e}^{2x+2}}{\\sqrt{\\mathrm{e}^{2x+2}+1}}$ [M1]",
+            "Since $\\mathrm{e}^{2x+2} > 0$, $(g^{-1})'(x) > 0$ (or $\\mathrm{e}^{2x+2} = 0$ has no solutions), so no solutions to $(g^{-1})'(x) = 0$ [R1]"
+          ],
+          "examinerNotes": "You can also argue directly that since $g'(y) > 0$ for all $y > 1$, the reciprocal $(g^{-1})'(x) = \\frac{1}{g'(g^{-1}(x))}$ can never equal $0$."
+        }
+      ]
+    }
+  ]
+}
