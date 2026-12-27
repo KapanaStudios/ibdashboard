@@ -1,0 +1,1406 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics: Analysis & Approaches HL — May 2026 Paper 2 (TZA)",
+  "questions": [
+    {
+      "id": "math-may26-p2-tza-q1",
+      "label": "Cumulative Frequency Heights",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q1) [Unofficial MS]",
+      "subtopics": [
+        "cumulative frequency graph",
+        "median",
+        "grouped mean",
+        "frequency table"
+      ],
+      "context": "A group of $52$ students have their heights measured in $\\text{cm}$. The cumulative frequency graph for the heights of the students is shown in the following diagram. The heights of the students are also shown in the frequency table, where $p, q \\in \\mathbb{N}$.",
+      "media": [
+        {
+          "src": "past-papers/assets/may-2026-paper-2/tza-q1-t4-2-q2-cumfreq.svg",
+          "caption": "Cumulative frequency graph of 52 students' heights (May 2026 P2 TZA Q1)."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Height ($h\\text{ cm}$)",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "$155 \\le h < 160$",
+            "$3$"
+          ],
+          [
+            "$160 \\le h < 165$",
+            "$8$"
+          ],
+          [
+            "$165 \\le h < 170$",
+            "$14$"
+          ],
+          [
+            "$170 \\le h < 175$",
+            "$p$"
+          ],
+          [
+            "$175 \\le h < 180$",
+            "$q$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use the graph to find an estimate of the median height.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate $50\\%$ of the total frequency",
+              "explanation": "With $n = 52$ students, read across from cumulative frequency $\\frac{52}{2} = 26$ to the curve and down to the horizontal axis.",
+              "math": "\\text{CF} = 26 \\implies \\text{median} \\approx 170.3\\text{ cm}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Read across at $\\text{CF} = 26$ to obtain $\\approx 170\\text{–}170.5\\text{ cm}$."
+          ]
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $p$ and the value of $q$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read cumulative frequency at $h = 175$",
+              "explanation": "Up to $h = 170$, cumulative frequency is $3 + 8 + 14 = 25$. From the graph at $h = 175$, cumulative frequency is $42$ (and at $h = 180$ it is $52$).",
+              "math": "p = 42 - 25 = 17, \\qquad q = 52 - 42 = 10",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable. Subtract consecutive cumulative frequencies at $h = 170, 175, 180$: $p = 17$, $q = 10$."
+          ]
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Use the frequency table to find an estimate of the mean height, giving your answer to four significant figures.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Use class midpoints",
+              "explanation": "Multiply each class midpoint ($157.5, 162.5, 167.5, 172.5, 177.5$) by its frequency and divide by $52$.",
+              "math": "\\bar{h} \\approx \\frac{3(157.5) + 8(162.5) + 14(167.5) + 17(172.5) + 10(177.5)}{52}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute to 4 significant figures",
+              "explanation": "Sum of products is $8825$.",
+              "math": "\\bar{h} = \\frac{8825}{52} \\approx 169.7\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable. Using midpoints with $p=17, q=10$ gives $8825/52 \\approx 169.7\\text{ cm}$ (4 s.f.)."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; worked solution verified against graph."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q2",
+      "label": "Decreasing Interval from Quadratic Derivative",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q2) [Unofficial MS]",
+      "subtopics": [
+        "increasing and decreasing functions",
+        "quadratic inequality",
+        "first derivative",
+        "quadratic formula"
+      ],
+      "context": "Consider a function $f$ which has a first derivative given by $f'(x) = x^2 - x - 1$, where $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the range of values of $x$ for which $f$ is decreasing.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the decreasing inequality",
+              "explanation": "A differentiable function $f$ is decreasing where its first derivative is negative.",
+              "math": "f'(x) < 0 \\implies x^2 - x - 1 < 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Find the roots of $f'(x) = 0$",
+              "explanation": "Use the GDC or the IB Math AA HL Formula Booklet quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ with $a = 1$, $b = -1$, $c = -1$.",
+              "math": "x = \\frac{-(-1) \\pm \\sqrt{(-1)^2 - 4(1)(-1)}}{2(1)} = \\frac{1 \\pm \\sqrt{5}}{2} \\approx -0.61803\\ldots,\\; 1.61803\\ldots",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-2/tza-q2-p0-s1-t5-2-q3-fp-graph.svg",
+                  "alt": "Graph of the upward-opening parabola f'(x) = x^2 - x - 1 showing roots at x = -0.618 and x = 1.62, vertex at (0.5, -1.25), and shaded interval where f'(x) < 0",
+                  "caption": "Graph of $y = f'(x) = x^2 - x - 1$ showing $f'(x) < 0$ between the roots."
+                }
+              ]
+            },
+            {
+              "label": "Write the interval where $f'(x) < 0$",
+              "explanation": "Because the leading coefficient of $x^2$ is positive ($1 > 0$), the parabola $y = f'(x)$ opens upward and lies below the $x$-axis strictly between its two roots (check: $f'(0) = -1 < 0$).",
+              "math": "\\frac{1 - \\sqrt{5}}{2} < x < \\frac{1 + \\sqrt{5}}{2} \\qquad (\\text{or } -0.618 < x < 1.62)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Expected marking points:",
+            "(M1) recognizing $f'(x) < 0$ (i.e., $x^2 - x - 1 < 0$)",
+            "(M1) finding critical values via GDC or quadratic formula $x = \\frac{1 \\pm \\sqrt{5}}{2}$",
+            "(A1) correct roots $-0.61803\\ldots$ and $1.61803\\ldots$ (or exact $\\frac{1 - \\sqrt{5}}{2}, \\frac{1 + \\sqrt{5}}{2}$)",
+            "A1 $\\frac{1 - \\sqrt{5}}{2} < x < \\frac{1 + \\sqrt{5}}{2}$ OR $-0.618 < x < 1.62$ (accept $\\le$)"
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; worked solution verified algebraically and numerically. Both exact surd form and 3 significant figure decimal form are equivalent on Paper 2."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q3",
+      "label": "Ferris Wheel Height Model",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q3) [Unofficial MS]",
+      "subtopics": [
+        "sinusoidal modelling",
+        "Ferris wheel",
+        "degrees",
+        "amplitude and period",
+        "phase shift"
+      ],
+      "context": "A Ferris wheel with radius $20$ metres rotates at a constant speed. The centre of the wheel is $23$ metres above the ground, as shown in the following diagram. $\\mathrm{P}$ is a point on the wheel. The wheel starts moving with $\\mathrm{P}$ at the lowest point and completes one revolution in $4$ minutes.\n\nThe height, $h$ metres, of $\\mathrm{P}$ above the ground after $t$ minutes is given by\n\n$$h = a - b\\cos(ct)^\\circ, \\quad \\text{where } a, b, c \\in \\mathbb{Z}^+.$$",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2026-paper-2/tza-q3-q5-ferris-wheel.svg",
+          "alt": "Diagram (not to scale) of a Ferris wheel of radius 20 m whose centre is 23 m above the ground, with point P on the lower-left rim and a rotation arrow indicating constant rotation.",
+          "caption": "Ferris wheel with radius $20\\text{ m}$ and centre $23\\text{ m}$ above the ground (diagram not to scale)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$, the value of $b$ and the value of $c$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the principal axis $a$ and amplitude $b$",
+              "explanation": "The lowest height is $h_{\\min} = 23 - 20 = 3\\text{ m}$ and the highest height is $h_{\\max} = 23 + 20 = 43\\text{ m}$. From the principal axis and amplitude formulas:",
+              "math": "a = \\frac{h_{\\max} + h_{\\min}}{2} = \\frac{43 + 3}{2} = 23, \\qquad b = \\frac{h_{\\max} - h_{\\min}}{2} = \\frac{43 - 3}{2} = 20",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Find $c$ using the period in degrees",
+              "explanation": "Notice the angle $(ct)^\\circ$ is measured in **degrees**, so one full revolution corresponds to $360^\\circ$ (not $2\\pi$ radians). Since one revolution takes $T = 4$ minutes:",
+              "math": "T = \\frac{360^\\circ}{c} = 4 \\implies c = \\frac{360}{4} = 90",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Verify key points of the model",
+              "explanation": "Check $h(t) = 23 - 20\\cos(90t)^\\circ$ at the quarter-turns: $t = 0$ (bottom), $t = 1$ (mid-height), $t = 2$ (top), $t = 4$ (bottom again).",
+              "math": "h(0) = 3\\text{ m}, \\quad h(1) = 23\\text{ m}, \\quad h(2) = 43\\text{ m}, \\quad h(4) = 3\\text{ m}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme available (May 2026 paper scan); worked solution verified numerically:*",
+            "$a = 23$ (height of centre / principal axis) **A1**",
+            "$b = 20$ (radius / amplitude) **A1**",
+            "Use of period in degrees: $\\frac{360}{c} = 4$ (or $4c = 360$) **(M1)**",
+            "$c = 90$ **A1**"
+          ],
+          "examinerNotes": "Watch the units on the argument: $(ct)^\\circ$ is in **degrees**, so the period formula is $T = \\frac{360}{c}$ rather than $\\frac{2\\pi}{c}$. Because $a, b, c \\in \\mathbb{Z}^+$ and $\\mathrm{P}$ starts at the lowest point, the minus sign in $a - b\\cos(ct)^\\circ$ already gives the correct starting position with positive $b = 20$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The height can also be given as $h(t) = a - b\\sin\\bigl(c(t + d)\\bigr)^\\circ$, where $d \\in \\mathbb{Z}^+$.",
+          "prompt": "Find the smallest positive value of $d$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate the cosine and sine arguments",
+              "explanation": "Substitute $a = 23$, $b = 20$, and $c = 90$ and compare $23 - 20\\cos(90t)^\\circ$ with $23 - 20\\sin(90(t + d))^\\circ$.",
+              "math": "\\sin(90t + 90d)^\\circ = \\cos(90t)^\\circ",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the co-function identity $\\sin(\\theta + 90^\\circ) = \\cos\\theta$",
+              "explanation": "Because $\\sin(\\theta + 90^\\circ) = \\cos\\theta$ holds for all $\\theta$, we need $90d \\equiv 90 \\pmod{360}$, giving $d = 1, 5, 9, \\ldots$. The smallest positive integer value is $d = 1$.",
+              "math": "90d = 90 \\implies d = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "*No official mark scheme available (May 2026 paper scan); worked solution verified numerically:*",
+            "Equate $\\sin(90(t + d))^\\circ = \\cos(90t)^\\circ$ or use phase shift of $90^\\circ$ ($\\frac{1}{4}$ period) **(M1)**",
+            "$d = 1$ **A1**"
+          ],
+          "examinerNotes": "Quick check: at $t = 0$, $h(0) = 23 - 20\\sin(90 \\cdot 1)^\\circ = 23 - 20(1) = 3\\text{ m}$ (lowest point); at $t = 1$, $h(1) = 23 - 20\\sin(180^\\circ) = 23\\text{ m}$; at $t = 2$, $h(2) = 23 - 20\\sin(270^\\circ) = 43\\text{ m}$ (highest point)."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q4",
+      "label": "Q2",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q4) [Unofficial MS]",
+      "subtopics": [
+        "Key features of graphs",
+        "Local extrema using GDC",
+        "Equation of line through origin",
+        "Area between a curve and a line"
+      ],
+      "context": "Consider the function $g$ defined as $g(x) = x^3 - 3x + 2\\sin x$, where $x \\in \\mathbb{R}$.\n\nThe graph of $g$ has a local maximum at point $A$ and a local minimum at point $B$. The line $(AB)$ passes through the origin $O$ at $(0, 0)$.\n\nThe region $R$ is enclosed by the graph of $g$ and the line segment $[OB]$, as shown on the following diagram.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2026-paper-2/tza-q4-q2-stem-graph.svg",
+          "alt": "Graph of y = g(x) showing local maximum at A, local minimum at B, the line (AB) passing through the origin O(0, 0), and the region R enclosed between the graph of g and line segment [OB].",
+          "caption": "Graph of $y = g(x)$, line $(AB)$ through $O$, and enclosed region $R$."
+        }
+      ],
+      "parts": [
+        {
+          "id": "(a)",
+          "marks": 2,
+          "prompt": "Find the coordinates of point $A$ and the coordinates of point $B$.",
+          "steps": [
+            {
+              "label": "Locate the local extrema on your GDC (or set $g'(x) = 0$)",
+              "explanation": "Make sure your GDC is in **radians**. Graph $g(x) = x^3 - 3x + 2\\sin x$ and use the local max/min feature (or solve $g'(x) = 3x^2 - 3 + 2\\cos x = 0$).",
+              "math": "g'(x) = 3x^2 - 3 + 2\\cos x = 0 \\implies x \\approx \\pm 0.700108"
+            },
+            {
+              "label": "Write the coordinates of $A$ and $B$ to 3 significant figures",
+              "explanation": "Since $g(x)$ is odd, $A$ and $B$ are symmetric about the origin $O(0, 0)$. Evaluating $g(\\pm 0.700108)$ gives:",
+              "math": "A(-0.700,\\; 0.469), \\qquad B(0.700,\\; -0.469)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme published for May 2026 (phone scan). Expected IB marking:",
+            "A1: Local maximum $A(-0.700, 0.469)$ (more precisely $(-0.700108\\ldots, 0.468565\\ldots)$).",
+            "A1: Local minimum $B(0.700, -0.469)$ (more precisely $(0.700108\\ldots, -0.468565\\ldots)$)."
+          ],
+          "examinerNotes": "Always verify your GDC is set to **radians** whenever a trigonometric term like $2\\sin x$ appears in a calculus or graphing problem."
+        },
+        {
+          "id": "(b)",
+          "marks": 5,
+          "prompt": "Find the area of $R$.",
+          "steps": [
+            {
+              "label": "Find the equation of the line $(OB)$",
+              "explanation": "The line passes through $O(0, 0)$ and $B(x_B, y_B)$, so its equation is $y = mx$ with $m = \\frac{y_B}{x_B}$. Keep full unrounded precision from part (a) in your calculator.",
+              "math": "m = \\frac{-0.4685646\\ldots}{0.7001084\\ldots} \\approx -0.6692744 \\implies y = -0.6692744\\,x",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Determine which curve lies on top on $[0, x_B]$",
+              "explanation": "From the diagram, the line segment $[OB]$ lies **above** the curve $y = g(x)$ over the entire interval $0 < x < x_B$. Therefore, the integrand is $\\text{upper} - \\text{lower} = mx - g(x)$.",
+              "math": "\\text{Area}(R) = \\int_{0}^{x_B} \\big(mx - g(x)\\big)\\,\\mathrm{d}x",
+              "markTag": "(M1)",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-2/tza-q4-p1-s1-q2-b-region-r.svg",
+                  "alt": "Zoomed diagram of the shaded region R enclosed between the upper line segment [OB] (y = -0.669x) and the lower curve y = g(x) from x = 0 to x = 0.700.",
+                  "caption": "Region $R$ lies below $y = -0.669x$ and above $y = g(x)$ for $0 \\le x \\le 0.700$."
+                }
+              ]
+            },
+            {
+              "label": "Set up and evaluate the definite integral",
+              "explanation": "Substitute $g(x) = x^3 - 3x + 2\\sin x$ and evaluate on your GDC (or via the antiderivative $\\left[\\frac{m+3}{2}x^2 - \\frac{x^4}{4} + 2\\cos x\\right]_0^{x_B}$).",
+              "math": "\\text{Area}(R) = \\int_{0}^{0.700108\\ldots} \\big(-0.6692744\\,x - (x^3 - 3x + 2\\sin x)\\big)\\,\\mathrm{d}x \\approx 0.0406871",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round the final answer to 3 significant figures",
+              "explanation": "State the area clearly to 3 significant figures (retaining exact intermediate values avoids rounding error).",
+              "math": "\\text{Area}(R) = 0.0407 \\text{ (3 s.f.)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme published for May 2026 (phone scan). Expected IB marking:",
+            "(M1)(A1): Gradient $m = \\frac{y_B}{x_B} \\approx -0.66927$ and line equation $y = -0.669x$.",
+            "(M1): Correct integral setup $\\int_0^{x_B} (mx - g(x))\\,\\mathrm{d}x$ (or equivalent: $\\left|\\int_0^{x_B} g(x)\\,\\mathrm{d}x\\right| - \\frac{1}{2}x_B|y_B| = 0.20471 - 0.16402$).",
+            "(A1): Unrounded value $0.040687\\ldots$.",
+            "A1: Final answer $0.0407$ (to 3 s.f.)."
+          ],
+          "examinerNotes": "Rounding $x_B$, $y_B$, or $m$ too early to 3 s.f. can shift the tiny area $0.0407$ noticeably—always store full precision in your GDC variables. Alternatively, you can subtract the right triangle area $\\frac{1}{2}x_B|y_B| \\approx 0.16402$ from $\\left|\\int_0^{x_B} g(x)\\,\\mathrm{d}x\\right| \\approx 0.20471$ to cross-check $0.04069$."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q5",
+      "label": "Conditional Normal Heights",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q5) [Unofficial MS]",
+      "subtopics": [
+        "conditional probability",
+        "normal distribution",
+        "standardization"
+      ],
+      "context": "A large group of adults have their heights measured. The heights of the adults are normally distributed with mean $\\mu\\text{ cm}$ and standard deviation $\\sigma\\text{ cm}$. The probability that one of the adults chosen at random has a height greater than $171\\text{ cm}$ is $0.4$. If one of the adults with a height greater than $171\\text{ cm}$ is chosen at random, the probability that their height is greater than $175\\text{ cm}$ is $0.35$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $\\mu$ and the value of $\\sigma$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Translate the conditional probability into $P(H > 175)$",
+              "explanation": "Since $H > 175$ implies $H > 171$, $P(H > 175 \\mid H > 171) = \\frac{P(H > 175)}{P(H > 171)}$.",
+              "math": "P(H > 175) = 0.4 \\times 0.35 = 0.14",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Standardize both conditions using inverse normal",
+              "explanation": "$P(H < 171) = 0.6$ and $P(H < 175) = 0.86$.",
+              "math": "\\frac{171 - \\mu}{\\sigma} = \\Phi^{-1}(0.6) = 0.253347\\dots, \\qquad \\frac{175 - \\mu}{\\sigma} = \\Phi^{-1}(0.86) = 1.080319\\dots",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Solve simultaneously for $\\sigma$ and $\\mu$",
+              "explanation": "Subtract the two equations to eliminate $\\mu$.",
+              "math": "\\sigma = \\frac{175 - 171}{1.080319\\dots - 0.253347\\dots} = 4.8369\\dots \\approx 4.84\\text{ cm}, \\qquad \\mu = 169.774\\dots \\approx 170\\text{ cm}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). $P(H > 175) = 0.14$; solving gives $\\mu \\approx 170\\text{ cm}$, $\\sigma \\approx 4.84\\text{ cm}$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q6",
+      "label": "Airtight Syringe Pressure Related Rates",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q6) [Unofficial MS]",
+      "subtopics": [
+        "related rates",
+        "inverse proportionality",
+        "implicit differentiation",
+        "product rule"
+      ],
+      "context": "The air inside an airtight syringe is compressed so that its volume, $V\\text{ cm}^3$, decreases. The air pressure, $P$ Newtons per $\\text{cm}^2$, within the syringe is inversely proportional to the volume so that $PV = 135$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2026-paper-2/tza-q6-t5-14-q7-syringe.svg",
+          "alt": "Airtight syringe with plunger, volume tick marks, and pointer labeling the trapped air",
+          "caption": "Airtight syringe containing air (May 2026 P2 TZA Q6)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "At a given time, the volume of air is $20\\text{ cm}^3$ and is decreasing at a rate of $8\\text{ cm}^3$ per minute. Find the rate of increase in the air pressure at this time.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $PV = 135$ with respect to time $t$",
+              "explanation": "Use the IB Math AA HL Formula Booklet product rule $\\frac{\\mathrm{d}}{\\mathrm{d}t}(PV) = P\\frac{\\mathrm{d}V}{\\mathrm{d}t} + V\\frac{\\mathrm{d}P}{\\mathrm{d}t}$ (or rewrite $P = 135V^{-1}$ and apply the chain rule: $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = -135V^{-2}\\frac{\\mathrm{d}V}{\\mathrm{d}t}$).",
+              "math": "P\\frac{\\mathrm{d}V}{\\mathrm{d}t} + V\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 0 \\implies \\frac{\\mathrm{d}P}{\\mathrm{d}t} = -\\frac{P}{V}\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -\\frac{135}{V^2}\\frac{\\mathrm{d}V}{\\mathrm{d}t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Substitute $V = 20$ and $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8$",
+              "explanation": "Since the volume is **decreasing**, $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8\\text{ cm}^3\\text{ min}^{-1}$. (Note $P = \\frac{135}{20} = 6.75\\text{ N cm}^{-2}$.)",
+              "math": "\\frac{\\mathrm{d}P}{\\mathrm{d}t} = -\\frac{135}{20^2}(-8) = \\frac{1080}{400} = 2.7\\text{ N cm}^{-2}\\text{ min}^{-1}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles:",
+            "(M1) differentiating $PV = 135$ implicitly with respect to $t$ (or $P = 135V^{-1}$ using the chain rule).",
+            "(A1) $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = -\\frac{135}{V^2}\\frac{\\mathrm{d}V}{\\mathrm{d}t}$ (or $P\\frac{\\mathrm{d}V}{\\mathrm{d}t} + V\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 0$).",
+            "(M1) substituting $V = 20$ and $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8$ (with negative sign).",
+            "A1 $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 2.7$ (or $\\frac{27}{10}$) $\\text{N cm}^{-2}\\text{ min}^{-1}$."
+          ],
+          "examinerNotes": "Always check the sign of the given rate: volume is decreasing, so $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -8$, giving a positive rate of increase in pressure."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q7",
+      "label": "Triangular PDF",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q7) [Unofficial MS]",
+      "subtopics": [
+        "continuous random variables",
+        "expected value",
+        "triangular distribution"
+      ],
+      "context": "The continuous random variable $X$ has a probability distribution $f$ defined as\n$$f(x) = \\begin{cases} \\frac{b}{a}x, & 0 \\le x \\le a \\\\ \\frac{b}{a-5}(x-5), & a < x \\le 5 \\end{cases}$$\nwhere $0 < a < 5$ and $b \\in \\mathbb{Q}^+$. The graph of $f$ is shown in the diagram.",
+      "media": [
+        {
+          "src": "past-papers/assets/may-2026-paper-2/tza-q7-t4-14-q6-triangle.svg",
+          "caption": "Triangular PDF f(x) on [0, 5] with peak at (a, b) (not to scale)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $b = 0.4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Use total area under PDF $= 1$",
+              "explanation": "The region is a triangle of base $5$ and height $b$.",
+              "math": "\\frac{1}{2} \\times 5 \\times b = 1 \\implies 2.5b = 1 \\implies b = 0.4",
+              "markTag": "M1A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Triangle area $\\frac{1}{2}(5)b = 1 \\implies b = 0.4$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "It is given that $E(X) = 3.2$. Find the value of $a$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Evaluate $E(X) = \\int_0^5 x f(x)\\,dx = 3.2$",
+              "explanation": "Integrating $\\int_0^a \\frac{0.4}{a}x^2\\,dx + \\int_a^5 \\frac{0.4}{a-5}(x^2 - 5x)\\,dx$ simplifies to $\\frac{0 + a + 5}{3}$.",
+              "math": "E(X) = \\frac{a + 5}{3} = 3.2 \\implies a + 5 = 9.6 \\implies a = 4.6",
+              "markTag": "M1A1M1A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable. Solving $\\int_0^5 x f(x)\\,dx = 3.2$ gives $a = 4.6$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q8",
+      "label": "Cube Roots of a Real Constant & Rotated Triangle on Argand Diagram",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q8) [Unofficial MS]",
+      "subtopics": [
+        "Cartesian form",
+        "cube roots of complex numbers",
+        "rotation by i",
+        "Argand diagram",
+        "area of equilateral triangle"
+      ],
+      "context": "Consider the equation $z^3 = c$, where $z \\in \\mathbb{C}$ and $c$ is a positive constant. One of the solutions of the equation is $z = -2 + 2\\mathrm{i}\\sqrt{3}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the value of $c$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Cube the given root",
+              "explanation": "Substitute $z = -2 + 2\\mathrm{i}\\sqrt{3}$ directly into $c = z^3$. (Equivalently, convert to polar form: $r = \\sqrt{4 + 12} = 4$, $\\theta = \\frac{2\\pi}{3}$, so $c = 4^3 \\mathrm{e}^{2\\pi\\mathrm{i}} = 64$.)",
+              "math": "c = (-2 + 2\\mathrm{i}\\sqrt{3})^3 = (-2)^3 + 3(-2)^2(2\\mathrm{i}\\sqrt{3}) + 3(-2)(2\\mathrm{i}\\sqrt{3})^2 + (2\\mathrm{i}\\sqrt{3})^3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify",
+              "explanation": "Evaluate each term: $-8 + 24\\mathrm{i}\\sqrt{3} + 72 - 24\\mathrm{i}\\sqrt{3}$. The imaginary parts cancel.",
+              "math": "c = 64",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: substitute $z$ into $z^3$ or use polar form $r = 4, \\theta = \\frac{2\\pi}{3}$ (M1); $c = 64$ (A1)."
+          ],
+          "examinerNotes": "No official IB mark scheme is available for this May 2026 paper; result verified numerically and algebraically."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "",
+          "prompt": "Write down the other two solutions of $z^3 = c$ giving your answers in the form $a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write down the real cube root",
+              "explanation": "Since $c = 64$ is real and positive, one root is the real cube root $\\sqrt[3]{64}$.",
+              "math": "z = 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Write down the complex conjugate root",
+              "explanation": "Since $z^3 - 64 = 0$ has real coefficients, the complex conjugate of $-2 + 2\\mathrm{i}\\sqrt{3}$ is also a root.",
+              "math": "z = -2 - 2\\mathrm{i}\\sqrt{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: $z = 4$ (A1); $z = -2 - 2\\mathrm{i}\\sqrt{3}$ (A1)."
+          ],
+          "examinerNotes": "Both answers can also be read off by rotating $4$ through $\\pm \\frac{2\\pi}{3}$ on the circle $|z| = 4$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "",
+          "prompt": "Find the solutions of $(\\mathrm{i}z)^3 = c$ giving your answers in the form $a + b\\mathrm{i}$, where $a, b \\in \\mathbb{R}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Let $w = \\mathrm{i}z$ and solve for $z$",
+              "explanation": "Since $w = \\mathrm{i}z$ satisfies $w^3 = c$, each root $z$ is obtained by dividing $w$ by $\\mathrm{i}$, which equals multiplying by $-\\mathrm{i}$.",
+              "math": "z = \\frac{w}{\\mathrm{i}} = -\\mathrm{i}w",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply $z = -\\mathrm{i}w$ to all three roots",
+              "explanation": "Multiply each of $4$, $-2 + 2\\mathrm{i}\\sqrt{3}$, and $-2 - 2\\mathrm{i}\\sqrt{3}$ by $-\\mathrm{i}$.",
+              "math": "z = -4\\mathrm{i}, \\qquad z = 2\\sqrt{3} + 2\\mathrm{i}, \\qquad z = -2\\sqrt{3} + 2\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: recognise $z = -\\mathrm{i}w$ (clockwise rotation by $\\frac{\\pi}{2}$) (M1); all three Cartesian solutions $-4\\mathrm{i}$, $2\\sqrt{3} + 2\\mathrm{i}$, $-2\\sqrt{3} + 2\\mathrm{i}$ (A1)."
+          ],
+          "examinerNotes": "Geometrically, multiplying by $-\\mathrm{i}$ rotates the equilateral triangle of roots clockwise by $\\frac{\\pi}{2}$ about the origin."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The solutions of $(\\mathrm{i}z)^3 = c$ can be represented on an Argand diagram by three points $A$, $B$ and $C$.",
+          "prompt": "Find the area of the triangle $ABC$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Decompose the equilateral triangle into three congruent isosceles triangles",
+              "explanation": "Points $A$, $B$, and $C$ lie on the circle $|z| = 4$, equally spaced by an angle of $\\frac{2\\pi}{3}$ ($120^{\\circ}$) at the origin.",
+              "math": "\\text{Area}_{\\text{tri}} = 3 \\times \\frac{1}{2}(4)(4)\\sin\\left(\\frac{2\\pi}{3}\\right)",
+              "markTag": "M1",
+              "media": [
+                {
+                  "src": "past-papers/assets/may-2026-paper-2/tza-q8-p3-s0-q5-d-triangle-sol.svg",
+                  "alt": "Argand diagram showing the equilateral triangle ABC inscribed in the circle of radius 4 with vertices at (2 sqrt(3), 2), (-2 sqrt(3), 2), and (0, -4).",
+                  "caption": "Answer key: Equilateral triangle $ABC$ inscribed in $|z| = 4$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate the exact area",
+              "explanation": "Use $\\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$.",
+              "math": "\\text{Area}_{\\text{tri}} = 24 \\times \\frac{\\sqrt{3}}{2} = 12\\sqrt{3} \\; (\\approx 20.8)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "No official mark scheme available (May 2026 paper). Suggested split: $3 \\times \\frac{1}{2} \\cdot 4^2 \\sin\\frac{2\\pi}{3}$ (or $\\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2}(4\\sqrt{3})(6)$) (M1); $12\\sqrt{3}$ (A1)."
+          ],
+          "examinerNotes": "Using base $AB = 4\\sqrt{3}$ and height $2 - (-4) = 6$ gives the same answer: $\\frac{1}{2}(4\\sqrt{3})(6) = 12\\sqrt{3}$."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q9",
+      "label": "Torus Volume via Washer Method",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q9) [Unofficial MS]",
+      "subtopics": [
+        "volume of revolution about y-axis",
+        "washer method",
+        "circle equation",
+        "semicircle area"
+      ],
+      "context": "Consider the curve $(x - d)^2 + (y - 2)^2 = 4$ where $x, y \\in \\mathbb{R}$ and $d > 2$, shown in the following diagram. The region enclosed by the curve is rotated through $2\\pi$ radians around the $y$-axis to form a solid, $S$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2026-paper-2/tza-q9-t5-17-q6-circle.svg",
+          "alt": "Circle centered at (d, 2) with radius 2 tangent to the x-axis at (d, 0) and top at y = 4",
+          "caption": "The circle $(x - d)^2 + (y - 2)^2 = 4$ for $d > 2$ (May 2026 P2 TZA Q9)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the volume of $S$ is given by $4\\pi d \\int_0^4 \\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Solve the circle equation for $x$ in terms of $y$",
+              "explanation": "Isolate $(x - d)^2$ and take both square roots to obtain the right semicircle $x_R(y)$ and the left semicircle $x_L(y)$. Since $d > 2$, both branches lie strictly to the right of the $y$-axis ($x_L(y) > 0$ for all $y \\in [0, 4]$).",
+              "math": "(x - d)^2 = 4 - (y - 2)^2 \\implies x_R(y) = d + \\sqrt{4 - (y - 2)^2}, \\quad x_L(y) = d - \\sqrt{4 - (y - 2)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the washer formula from the Data Booklet",
+              "explanation": "Starting from the IB Data Booklet formula $V = \\int_a^b \\pi x^2\\,\\mathrm{d}y$, subtract the volume swept by the inner (left) branch from the volume swept by the outer (right) branch over the full vertical extent $y = 0$ to $y = 4$.",
+              "math": "V = \\pi \\int_{0}^{4} x_R(y)^2\\,\\mathrm{d}y - \\pi \\int_{0}^{4} x_L(y)^2\\,\\mathrm{d}y = \\pi \\int_{0}^{4} \\left(x_R(y)^2 - x_L(y)^2\\right)\\,\\mathrm{d}y",
+              "markTag": "M1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-2/tza-q9-p0-s1-t5-17-q6a-washer-ans.svg",
+                  "alt": "Circle showing horizontal washer slice at height y with inner radius x_L(y) and outer radius x_R(y)",
+                  "caption": "At height $y$, the washer has outer radius $x_R(y) = d + \\sqrt{4 - (y-2)^2}$ and inner radius $x_L(y) = d - \\sqrt{4 - (y-2)^2}$."
+                }
+              ]
+            },
+            {
+              "label": "Expand and simplify $x_R(y)^2 - x_L(y)^2$",
+              "explanation": "Write $u = \\sqrt{4 - (y - 2)^2}$. Then $(d + u)^2 - (d - u)^2 = (d^2 + 2du + u^2) - (d^2 - 2du + u^2) = 4du$.",
+              "math": "\\begin{aligned} x_R(y)^2 - x_L(y)^2 &= \\left(d + \\sqrt{4 - (y - 2)^2}\\right)^2 - \\left(d - \\sqrt{4 - (y - 2)^2}\\right)^2 \\\\ &= 4d\\sqrt{4 - (y - 2)^2} \\end{aligned}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factor constants outside the integral",
+              "explanation": "Since $4d$ is constant with respect to $y$, pull it outside the integral to obtain the required result.",
+              "math": "V = \\pi \\int_{0}^{4} 4d\\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y = 4\\pi d \\int_{0}^{4} \\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 6 marks: (M1A1) solve for $x_R = d + \\sqrt{4-(y-2)^2}$ and $x_L = d - \\sqrt{4-(y-2)^2}$; (M1A1) set up $V = \\pi\\int_0^4 (x_R^2 - x_L^2)\\,\\mathrm{d}y$ with limits $0$ and $4$; (A1) simplify $x_R^2 - x_L^2 = 4d\\sqrt{4-(y-2)^2}$; (A1) factor $4d$ out to obtain $4\\pi d\\int_0^4 \\sqrt{4-(y-2)^2}\\,\\mathrm{d}y$."
+          ],
+          "examinerNotes": "May 2026 phone scan without official markscheme; worked solution verified algebraically and numerically. Note why $d > 2$ is given: the circle has radius $2$, so it does not cross or touch the $y$-axis."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "It is given that the volume of $S$ is $50\\pi^2\\text{ cm}^3$.",
+          "prompt": "Find the value of $d$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Recognize that $x = \\sqrt{4 - (y - 2)^2}$ is a semicircle of radius $2$ centered at $y = 2$, so its area from $y = 0$ to $y = 4$ is $\\frac{1}{2}\\pi(2^2) = 2\\pi$ (this can also be verified on the GDC as $6.283185\\ldots$).",
+              "math": "\\int_{0}^{4} \\sqrt{4 - (y - 2)^2}\\,\\mathrm{d}y = \\frac{1}{2}\\pi (2)^2 = 2\\pi \\implies V = 4\\pi d(2\\pi) = 8\\pi^2 d",
+              "markTag": "M1"
+            },
+            {
+              "label": "Equate to $50\\pi^2$ and solve for $d$",
+              "explanation": "Cancel $\\pi^2$ from both sides and divide by $8$.",
+              "math": "8\\pi^2 d = 50\\pi^2 \\implies d = \\frac{50}{8} = \\frac{25}{4} = 6.25",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Estimated 2 marks: (M1) evaluate $\\int_0^4 \\sqrt{4-(y-2)^2}\\,\\mathrm{d}y = 2\\pi$ (or GDC $\\approx 6.2832$) and equate $8\\pi^2 d = 50\\pi^2$; (A1) $d = \\frac{25}{4} = 6.25$ (also checkable via Pappus's theorem: $V = (\\pi \\cdot 2^2)(2\\pi d) = 8\\pi^2 d$)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q10",
+      "label": "Quarterly Compound Interest & Depreciating Boat",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 13,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q10) [Unofficial MS]",
+      "subtopics": [
+        "compound interest",
+        "compounding quarterly",
+        "depreciation",
+        "exponential equations",
+        "comparison of growth and decay"
+      ],
+      "context": "At the start of 2026, Lavinia receives a gift of $\\$15\\,000$. She wants to buy a boat which costs $\\$28\\,000$ so she decides to invest her money.\n\nOn 1 January 2026 Lavinia invests her money in a bank account which pays interest at a nominal annual rate of $4.8\\%$, compounded **quarterly**. The interest is paid into her account on the last day of each quarter. She makes no further deposits to, or withdrawals from, the account.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the amount of money Lavinia will have in her bank account on 1 January 2031. Give your answer correct to the nearest dollar.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the compound interest parameters",
+              "explanation": "From the IB Math AA HL Formula Booklet (Topic 1, SL 1.4), $FV = PV\\left(1 + \\frac{r}{100k}\\right)^{kn}$. From 1 January 2026 to 1 January 2031 is $n = 5$ complete years, with $PV = 15\\,000$, $r = 4.8$, and quarterly compounding $k = 4$.",
+              "math": "\\frac{r}{100k} = \\frac{4.8}{400} = 0.012, \\qquad kn = 4 \\times 5 = 20\\text{ quarters}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute into the compound interest formula",
+              "explanation": "Evaluate the future value after $20$ quarterly interest payments.",
+              "math": "FV = 15\\,000\\left(1 + \\frac{4.8}{400}\\right)^{20} = 15\\,000(1.012)^{20} = 19\\,041.5154\\ldots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Round to the nearest dollar",
+              "explanation": "Since $0.5154\\ldots \\ge 0.5$, round up to the nearest whole dollar.",
+              "math": "\\$19\\,042",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Correct substitution into compound interest formula: $15\\,000\\left(1 + \\frac{4.8}{400}\\right)^{4\\times 5}$ (or TVM Solver: $N = 20$, $I\\% = 4.8$, $PV = -15\\,000$, $P/Y = 1$, $C/Y = 4$ or $P/Y = 4$, $C/Y = 4$) **(M1)**",
+            "Unrounded value $19\\,041.5154\\ldots$ **(A1)**",
+            "$\\$19\\,042$ **A1**"
+          ],
+          "examinerNotes": "Unofficial solution (no official markscheme is available for May 2026 papers). Make sure the final payment date aligns: 1 January 2031 is exactly $5$ years ($20$ quarters) after 1 January 2026, so the 20th interest payment (paid on 31 December 2030) has just been added."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that Lavinia will first have more than $\\$28\\,000$ in her bank account during the year 2039.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the inequality in terms of quarters $m$",
+              "explanation": "Let $m$ be the number of quarters after 1 January 2026. The bank balance exceeds $\\$28\\,000$ when $15\\,000(1.012)^m > 28\\,000$.",
+              "math": "15\\,000(1.012)^m > 28\\,000 \\implies (1.012)^m > \\frac{28}{15}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $m$ (and convert to years)",
+              "explanation": "Take natural logarithms of both sides (or use a GDC TVM Solver).",
+              "math": "m > \\frac{\\ln(28/15)}{\\ln(1.012)} = 52.3243\\ldots\\text{ quarters} \\quad (\\approx 13.0811\\text{ years})",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Verify the discrete quarterly payments around $m = 52$ and $m = 53$",
+              "explanation": "Since interest is paid only on the last day of each quarter, the 52nd payment is on 31 December 2038 ($m = 52$) and the 53rd payment is on 31 March 2039 ($m = 53$). Confirm both crossover balances to show she first exceeds $\\$28\\,000$ on 31 March 2039 (during 2039).",
+              "math": "m = 52\\text{ (31 Dec 2038): } \\$27\\,891.89 < \\$28\\,000; \\qquad m = 53\\text{ (31 Mar 2039): } \\$28\\,226.59 > \\$28\\,000",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to solve $15\\,000(1.012)^{4n} > 28\\,000$ or $15\\,000(1.012)^m > 28\\,000$ (accept equality) **(M1)**",
+            "Correct critical value $m = 52.3243\\ldots$ quarters (OR $n = 13.0811\\ldots$ years) **(A1)**",
+            "Clear justification using discrete quarterly payments: after $52$ quarters (31 Dec 2038) balance is $\\$27\\,891.89 < \\$28\\,000$, and after $53$ quarters (31 Mar 2039) balance is $\\$28\\,226.59 > \\$28\\,000$, hence during 2039 **R1 AG**"
+          ],
+          "examinerNotes": "Unofficial solution (May 2026 has no official markscheme). Notice why counting the payment dates explicitly is important: $2026 + 13 = 2039$, so 1 January 2039 is right after quarter $52$, and the 53rd interest payment arrives on 31 March 2039."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The cost of the boat at the start of 2026 was $\\$28\\,000$, and it depreciates at a constant annual rate of $r\\%$. After one year the cost of the boat is $\\$26\\,222$.",
+          "prompt": "Find the value of $r$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the annual depreciation equation",
+              "explanation": "After $1$ year at a constant annual depreciation rate of $r\\%$, the boat's value is $28\\,000\\left(1 - \\frac{r}{100}\\right) = 26\\,222$.",
+              "math": "1 - \\frac{r}{100} = \\frac{26\\,222}{28\\,000} = 0.9365",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $r$",
+              "explanation": "Rearrange for $\\frac{r}{100}$ and multiply by $100$.",
+              "math": "\\frac{r}{100} = 1 - 0.9365 = 0.0635 \\implies r = 6.35",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Setting up $28\\,000\\left(1 - \\frac{r}{100}\\right) = 26\\,222$ OR $\\frac{28\\,000 - 26\\,222}{28\\,000}\\times 100$ **(M1)**",
+            "$r = 6.35$ (exact) **A1**"
+          ],
+          "examinerNotes": "Unofficial solution (May 2026 has no official markscheme). Note that $r$ is exact ($6.35$, representing $6.35\\%$ per year), so no rounding is needed."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Determine",
+          "context": "Due to this depreciation, Lavinia will be able to buy the boat before 2039. She will buy the boat as soon as she has enough money in her bank account to pay for it.",
+          "prompt": "Determine the year during which Lavinia will buy the boat.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Model both the bank balance and the boat price after $t$ years",
+              "explanation": "After $t$ years from 1 January 2026, Lavinia's bank balance grows as $B(t) = 15\\,000(1.012)^{4t}$ and the depreciated boat cost is $C(t) = 28\\,000(0.9365)^t$.",
+              "math": "B(t) = 15\\,000(1.012)^{4t}, \\qquad C(t) = 28\\,000(0.9365)^t",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set up the inequality $B(t) \\ge C(t)$",
+              "explanation": "Lavinia can buy the boat once her bank balance is at least the cost of the boat. Isolate the exponential terms.",
+              "math": "15\\,000(1.012)^{4t} \\ge 28\\,000(0.9365)^t \\implies \\left(\\frac{1.012^4}{0.9365}\\right)^t \\ge \\frac{28}{15}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the crossover time $t$",
+              "explanation": "Take natural logarithms of both sides (or find the intersection of $y = B(t)$ and $y = C(t)$ on a GDC).",
+              "math": "t \\ge \\frac{\\ln(28/15)}{\\ln\\left(1.012^4 / 0.9365\\right)} = 5.50789\\ldots\\text{ years} \\quad (22.0316\\ldots\\text{ quarters})",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Check discrete quarterly payments around $t = 5.5$",
+              "explanation": "Since interest is credited on the last day of each quarter, compare $m = 22$ quarters (30 June 2031, $t = 5.50$) and $m = 23$ quarters (30 September 2031, $t = 5.75$).",
+              "math": "\\begin{aligned} m = 22\\text{ (30 Jun 2031): } & B = \\$19\\,501.25 < C = \\$19\\,518.70 \\\\ m = 23\\text{ (30 Sep 2031): } & B = \\$19\\,735.27 > C = \\$19\\,201.17 \\end{aligned}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "State the year",
+              "explanation": "Adding $t = 5.5079\\ldots$ years to 1 January 2026 gives mid-2031 (and the discrete check confirms she first has enough on 30 September 2031). Note that even comparing integer years gives 1 Jan 2031: $B = \\$19\\,041.52 < C = \\$20\\,169.58$ and 1 Jan 2032: $B = \\$19\\,972.09 > C = \\$18\\,888.82$. Either way, she buys the boat during 2031.",
+              "math": "2031",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Setting up bank balance $15\\,000(1.012)^{4t}$ and boat value $28\\,000(0.9365)^t$ **(M1)**",
+            "Forming the inequality/equation $15\\,000(1.012)^{4t} \\ge 28\\,000(0.9365)^t$ **(M1)**",
+            "Solving to obtain $t = 5.50789\\ldots$ years (OR $m = 22.0316\\ldots$ quarters) **(A1)**",
+            "Checking crossover values (either $m = 22$ vs $m = 23$ quarters OR $t = 5$ vs $t = 6$ years) **(A1)**",
+            "Concluding the year is **2031** **A1**"
+          ],
+          "examinerNotes": "Unofficial solution (May 2026 has no official markscheme). Both the continuous-time intersection ($2026 + 5.51 = 2031.51$) and the discrete quarterly-payment check ($m = 22$ on 30 Jun 2031 is just short by $\\$17.45$, while $m = 23$ on 30 Sep 2031 is comfortably ahead) give **2031**."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q11",
+      "label": "Cone and Hemisphere Toy in 3D",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 19,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q11) [Unofficial MS]",
+      "subtopics": [
+        "line normal to a plane",
+        "intersection of line and plane",
+        "3D distance formula",
+        "surface area of cone and hemisphere",
+        "angle between vectors",
+        "Cartesian equation of a plane"
+      ],
+      "context": "A child's toy is made from a solid right cone and a solid hemisphere of equal radius. The circular faces of each solid are joined to form a single circle $C$. The point $P$ lies on the circumference of $C$, and the point $V$ is the vertex of the cone as shown in the following diagram.\n\nIn this question, all units are given in $\\text{cm}$.\n\nThe toy is positioned so that the circle $C$ lies completely within the plane defined by $x + 2y - z = 5$.\n\nThe point $P$ has coordinates $(-3, 6, 4)$ and the point $V$ has coordinates $(4, 16, -5)$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2026-paper-2/tza-q11-q4-cone-hemisphere.svg",
+          "alt": "A solid right cone joined to a solid hemisphere of equal radius along circle C. Point P lies on the circumference of C, V is the vertex of the cone, and the dashed axis through V and the centre of C meets the radius to P at a right angle.",
+          "caption": "Right cone joined to a hemisphere along circle C (not to scale)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find a vector equation for the line passing through $V$ and the centre of $C$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the direction vector perpendicular to the plane",
+              "explanation": "Since the toy is made from a right cone, the line through the vertex $V$ and the centre of the circular base $C$ is perpendicular (normal) to the plane containing $C$. From the plane equation $x + 2y - z = 5$, read off the normal vector $\\boldsymbol{n}$.",
+              "math": "\\boldsymbol{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Write the vector equation of the line",
+              "explanation": "Using the position vector of $V(4, 16, -5)$ and direction vector $\\boldsymbol{n}$, write the line in the form $\\boldsymbol{r} = \\boldsymbol{a} + \\lambda\\boldsymbol{b}$ (IB Math AA HL Formula Booklet, AHL 3.14).",
+              "math": "\\boldsymbol{r} = \\begin{pmatrix} 4 \\\\ 16 \\\\ -5 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\quad \\lambda \\in \\mathbb{R}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognize line is normal to plane $x + 2y - z = 5$ **(M1)**",
+            "Correct normal vector $\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ (or any non-zero multiple) **(A1)**",
+            "$\\boldsymbol{r} = \\begin{pmatrix}4\\\\16\\\\-5\\end{pmatrix} + \\lambda\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ **A1**"
+          ],
+          "examinerNotes": "Note: May 2026 Paper 2 TZA has no official published mark scheme; steps and mark allocations are independently derived and verified mathematically. Be sure to write $\\boldsymbol{r} =$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of the centre of $C$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write parametric coordinates of a general point on the line",
+              "explanation": "Any point on the line from part (a) has coordinates $(4 + \\lambda,\\; 16 + 2\\lambda,\\; -5 - \\lambda)$. The centre of $C$ is where this line intersects the plane $x + 2y - z = 5$.",
+              "math": "(4 + \\lambda) + 2(16 + 2\\lambda) - (-5 - \\lambda) = 5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\lambda$",
+              "explanation": "Expand and collect like terms.",
+              "math": "4 + 32 + 5 + 6\\lambda = 5 \\implies 41 + 6\\lambda = 5 \\implies 6\\lambda = -36 \\implies \\lambda = -6",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute $\\lambda = -6$ to find the centre",
+              "explanation": "Substitute back into $(4 + \\lambda,\\; 16 + 2\\lambda,\\; -5 - \\lambda)$ and verify it lies on the plane: $(-2) + 2(4) - 1 = 5$.",
+              "math": "\\text{Centre} = (4 - 6,\\; 16 - 12,\\; -5 + 6) = (-2, 4, 1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitute parametric form of line into plane equation: $(4+\\lambda) + 2(16+2\\lambda) - (-5-\\lambda) = 5$ **(M1)**",
+            "$\\lambda = -6$ **A1**",
+            "Centre of $C$ is $(-2, 4, 1)$ **A1**"
+          ],
+          "examinerNotes": "Note: No official published mark scheme for May 2026 Paper 2 TZA. Always verify the intersection point satisfies the plane equation: $-2 + 2(4) - 1 = 5$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the radius of $C$ is $\\sqrt{14}\\text{ cm}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the 3D distance formula between the centre and $P$",
+              "explanation": "Since $P(-3, 6, 4)$ lies on the circumference of $C$ and the centre is $M(-2, 4, 1)$, the radius $r$ is the distance $MP$ (IB Math AA HL Formula Booklet, SL 3.1).",
+              "math": "r = \\sqrt{(-3 - (-2))^2 + (6 - 4)^2 + (4 - 1)^2} = \\sqrt{(-1)^2 + 2^2 + 3^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify the radical",
+              "explanation": "Evaluate the sum of squares under the square root.",
+              "math": "r = \\sqrt{1 + 4 + 9} = \\sqrt{14}\\text{ cm}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "Attempt to find distance from centre $(-2, 4, 1)$ to $P(-3, 6, 4)$: $\\sqrt{(-1)^2 + 2^2 + 3^2}$ **M1**",
+            "$r = \\sqrt{14}\\text{ cm}$ **A1 AG**"
+          ],
+          "examinerNotes": "Note: No official published mark scheme for May 2026 Paper 2 TZA. Also note $P$ lies on the plane: $-3 + 2(6) - 4 = 5$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the total surface area of the toy.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the slant height $l$ of the cone",
+              "explanation": "The slant height of the cone is the distance $PV$ from $P(-3, 6, 4)$ to $V(4, 16, -5)$. (Equivalently, use Pythagoras with height $h = MV = \\sqrt{6^2 + 12^2 + (-6)^2} = \\sqrt{216}$ and radius $r = \\sqrt{14}$, giving $l = \\sqrt{216 + 14} = \\sqrt{230}$.)",
+              "math": "l = PV = \\sqrt{(4 - (-3))^2 + (16 - 6)^2 + (-5 - 4)^2} = \\sqrt{7^2 + 10^2 + (-9)^2} = \\sqrt{230}\\text{ cm}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute the curved surface area of the cone",
+              "explanation": "From the IB Math AA HL Formula Booklet (SL 3.1), the curved surface area of a right cone is $A_{\\text{cone}} = \\pi r l$.",
+              "math": "A_{\\text{cone}} = \\pi \\sqrt{14}\\sqrt{230} = \\pi\\sqrt{3220} = 2\\pi\\sqrt{805} \\approx 178.2698\\ldots\\text{ cm}^2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the curved surface area of the hemisphere",
+              "explanation": "From the IB Math AA HL Formula Booklet (SL 3.1), the surface area of a sphere is $4\\pi r^2$, so the curved surface area of the hemisphere is half of that: $A_{\\text{hemi}} = 2\\pi r^2$. The circular faces are joined internally and do not contribute to the total surface area.",
+              "math": "A_{\\text{hemi}} = 2\\pi (\\sqrt{14})^2 = 28\\pi \\approx 87.9646\\ldots\\text{ cm}^2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Sum both curved surface areas",
+              "explanation": "Add the cone and hemisphere curved surface areas and round to 3 significant figures.",
+              "math": "A_{\\text{total}} = 28\\pi + 2\\pi\\sqrt{805} \\approx 266.234\\ldots \\approx 266\\text{ cm}^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Slant height $l = PV = \\sqrt{7^2 + 10^2 + (-9)^2} = \\sqrt{230}\\text{ cm}$ **(A1)**",
+            "Curved surface area of cone $= \\pi \\sqrt{14}\\sqrt{230} = 2\\pi\\sqrt{805}\\;(\\approx 178.27)$ **(M1)**",
+            "Curved surface area of hemisphere $= 2\\pi(\\sqrt{14})^2 = 28\\pi\\;(\\approx 87.96)$ **(M1)**",
+            "Total surface area $= 28\\pi + 2\\pi\\sqrt{805} \\approx 266\\text{ cm}^2$ **A1**"
+          ],
+          "examinerNotes": "Note: No official published mark scheme for May 2026 Paper 2 TZA. Common trap: do NOT include the circular face $\\pi r^2$ because the cone and hemisphere are joined along circle $C$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The toy is rotated so that the position of the vertex is fixed at $V$ and the image $P'$ of the point $P$ has coordinates $(-9, 11, 1)$.",
+          "prompt": "Find angle $\\widehat{PVP'}$, giving your answer in degrees.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Form the vectors $\\overrightarrow{VP}$ and $\\overrightarrow{VP'}$",
+              "explanation": "Subtract the position vector of $V(4, 16, -5)$ from $P(-3, 6, 4)$ and $P'(-9, 11, 1)$. Notice both have magnitude $\\sqrt{230}$, confirming the rotation fixed at $V$ preserves length.",
+              "math": "\\overrightarrow{VP} = \\begin{pmatrix} -7 \\\\ -10 \\\\ 9 \\end{pmatrix}, \\qquad \\overrightarrow{VP'} = \\begin{pmatrix} -13 \\\\ -5 \\\\ 6 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the dot product angle formula",
+              "explanation": "From the IB Math AA HL Formula Booklet (AHL 3.12), $\\cos\\theta = \\frac{\\boldsymbol{v}\\cdot\\boldsymbol{w}}{\\lvert\\boldsymbol{v}\\rvert\\lvert\\boldsymbol{w}\\rvert}$. Compute $\\overrightarrow{VP}\\cdot\\overrightarrow{VP'} = (-7)(-13) + (-10)(-5) + (9)(6) = 91 + 50 + 54 = 195$.",
+              "math": "\\cos\\widehat{PVP'} = \\frac{195}{\\sqrt{230}\\cdot\\sqrt{230}} = \\frac{195}{230} = \\frac{39}{46} \\approx 0.847826\\ldots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the angle in degrees",
+              "explanation": "Take the inverse cosine in degree mode and round to 3 significant figures.",
+              "math": "\\widehat{PVP'} = \\arccos\\left(\\frac{39}{46}\\right) = 32.02399\\ldots^\\circ \\approx 32.0^\\circ",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\overrightarrow{VP} = \\begin{pmatrix}-7\\\\-10\\\\9\\end{pmatrix}$ and $\\overrightarrow{VP'} = \\begin{pmatrix}-13\\\\-5\\\\6\\end{pmatrix}$ **(A1)**",
+            "$\\cos\\widehat{PVP'} = \\frac{195}{230} = \\frac{39}{46}$ **(M1)**",
+            "$\\widehat{PVP'} = 32.0^\\circ\\;(32.024\\ldots^\\circ)$ **A1**"
+          ],
+          "examinerNotes": "Note: No official published mark scheme for May 2026 Paper 2 TZA. Cross-check using isosceles triangle $PVP'$ with base $PP' = \\sqrt{(-6)^2 + 5^2 + (-3)^2} = \\sqrt{70}$: $2\\arcsin\\left(\\frac{\\sqrt{70}}{2\\sqrt{230}}\\right) = 32.024^\\circ$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "prompt": "Find an equation of the plane containing the points $P$, $V$ and $P'$, giving your answer in the form $ax + by + cz = d$, where $a, b, c, d \\in \\mathbb{Z}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute a normal vector via the cross product",
+              "explanation": "Take the cross product $\\overrightarrow{VP} \\times \\overrightarrow{VP'}$ to obtain a vector perpendicular to the plane containing $P$, $V$, and $P'$.",
+              "math": "\\overrightarrow{VP} \\times \\overrightarrow{VP'} = \\begin{vmatrix} \\boldsymbol{i} & \\boldsymbol{j} & \\boldsymbol{k} \\\\ -7 & -10 & 9 \\\\ -13 & -5 & 6 \\end{vmatrix} = \\begin{pmatrix} (-10)(6) - (9)(-5) \\\\ (9)(-13) - (-7)(6) \\\\ (-7)(-5) - (-10)(-13) \\end{pmatrix} = \\begin{pmatrix} -15 \\\\ -75 \\\\ -95 \\end{pmatrix}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Simplify the normal vector to integer coefficients",
+              "explanation": "Divide by the common factor $-5$ to get a simpler parallel normal vector with positive integers.",
+              "math": "\\boldsymbol{n} = \\begin{pmatrix} 3 \\\\ 15 \\\\ 19 \\end{pmatrix}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the constant $d$ using point $V$ (or $P$ or $P'$)",
+              "explanation": "Substitute $V(4, 16, -5)$ into $3x + 15y + 19z = d$ and verify with $P(-3, 6, 4)$ and $P'(-9, 11, 1)$.",
+              "math": "d = 3(4) + 15(16) + 19(-5) = 12 + 240 - 95 = 157",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Write the Cartesian equation of the plane",
+              "explanation": "Quick verification: $P(-3,6,4) \\to -9 + 90 + 76 = 157$; $P'(-9,11,1) \\to -27 + 165 + 19 = 157$.",
+              "math": "3x + 15y + 19z = 157",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt cross product $\\overrightarrow{VP} \\times \\overrightarrow{VP'}$ **(M1)**",
+            "$\\overrightarrow{VP} \\times \\overrightarrow{VP'} = \\begin{pmatrix}-15\\\\-75\\\\-95\\end{pmatrix}$ (or simplified normal $\\begin{pmatrix}3\\\\15\\\\19\\end{pmatrix}$) **A1**",
+            "Substitute $V$, $P$, or $P'$ into $\\boldsymbol{r}\\cdot\\boldsymbol{n} = d$ **(M1)**",
+            "$3x + 15y + 19z = 157$ (or equivalent integer multiple such as $15x + 75y + 95z = 785$) **A1**"
+          ],
+          "examinerNotes": "Note: No official published mark scheme for May 2026 Paper 2 TZA. Any non-zero integer multiple of $3x + 15y + 19z = 157$ satisfies $a, b, c, d \\in \\mathbb{Z}$, though the reduced form is preferred."
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p2-tza-q12",
+      "label": "Rational Function Limits, Asymptotes & f(|x|)",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 21,
+      "source": "IB Math AA HL Paper 2 — May 2026 TZA (Q12) [Unofficial MS]",
+      "subtopics": [
+        "limits",
+        "removable discontinuity",
+        "oblique asymptote",
+        "stationary points",
+        "absolute value transformation"
+      ],
+      "context": "The function $f$ is defined as $f(x) = \\frac{x^2 + ax + b}{x + 1}$, where $x \\neq -1$ and $a, b \\in \\mathbb{Z}$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Show that",
+          "context": "First consider the case where $\\lim_{x \\to -1} f(x)$ is finite.",
+          "prompt": "Show that $b = a - 1$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Examine the denominator as $x \\to -1$",
+              "explanation": "As $x \\to -1$, the denominator $x + 1 \\to 0$. For the quotient $\\frac{x^2 + ax + b}{x + 1}$ to approach a finite limit, the numerator must also approach $0$ as $x \\to -1$ (otherwise the limit diverges to $\\pm\\infty$).",
+              "math": "\\lim_{x \\to -1} (x + 1) = 0 \\implies \\lim_{x \\to -1} (x^2 + ax + b) = 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Substitute $x = -1$ and solve for $b$",
+              "explanation": "Substitute $x = -1$ into the polynomial numerator and rearrange to express $b$ in terms of $a$.",
+              "math": "(-1)^2 + a(-1) + b = 0 \\implies 1 - a + b = 0 \\implies b = a - 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Combined with (a)(ii), [4 marks] total.",
+            "R1: recognizes that since the denominator tends to $0$ as $x \\to -1$, the numerator must also tend to $0$ for the limit to be finite.",
+            "A1: substitutes $x = -1$ to obtain $1 - a + b = 0$ and correctly shows $b = a - 1$ (AG)."
+          ],
+          "examinerNotes": "Always state the reasoning clearly: a non-zero numerator divided by a denominator tending to $0$ gives an infinite/divergent limit, so the indeterminate form $\\frac{0}{0}$ is required."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "Consider the case where $\\lim_{x \\to -1} f(x)$ is finite (so $b = a - 1$).",
+          "prompt": "Find $\\lim_{x \\to -1} f(x)$ in terms of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $b = a - 1$ and factorize the numerator",
+              "explanation": "Since $x = -1$ is a zero of $x^2 + ax + (a - 1)$, $(x + 1)$ must be a factor by the factor theorem. Factorize the quadratic numerator.",
+              "math": "x^2 + ax + (a - 1) = (x + 1)(x + a - 1)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Cancel the common factor and evaluate the limit",
+              "explanation": "Because $x \\neq -1$ as $x$ approaches $-1$, cancel $(x + 1)$ and substitute $x = -1$.",
+              "math": "\\lim_{x \\to -1} \\frac{(x + 1)(x + a - 1)}{x + 1} = \\lim_{x \\to -1} (x + a - 1) = a - 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Combined with (a)(i), [4 marks] total.",
+            "M1: substitutes $b = a - 1$ and factorizes $x^2 + ax + a - 1 = (x + 1)(x + a - 1)$ (or applies L'Hôpital's rule: $\\lim_{x \\to -1} \\frac{2x + a}{1}$).",
+            "A1: obtains $\\lim_{x \\to -1} f(x) = a - 2$."
+          ],
+          "examinerNotes": "You can check the answer with L'Hôpital's rule: $\\lim_{x \\to -1} \\frac{2x + a}{1} = a - 2$. Both factoring and L'Hôpital's rule agree, though factoring directly demonstrates removable discontinuity."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where the graph of $f$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "prompt": "Write down the equation of the vertical asymptote.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify where the denominator is zero",
+              "explanation": "Since the graph has a vertical asymptote and $x + 1 = 0$ at $x = -1$ (where $f$ is undefined), the vertical asymptote must be $x = -1$.",
+              "math": "x = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan).",
+            "A1: $x = -1$ (must be written as an equation, not just $-1$)."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Recall that the graph of $f$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "prompt": "Show that $a = -3$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Perform polynomial division",
+              "explanation": "Rewrite $f(x)$ in quotient-plus-remainder form by dividing $x^2 + ax + b$ by $x + 1$.",
+              "math": "\\frac{x^2 + ax + b}{x + 1} = x + (a - 1) + \\frac{b - a + 1}{x + 1}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Match the oblique asymptote",
+              "explanation": "As $x \\to \\pm\\infty$, the fractional term $\\frac{b - a + 1}{x + 1} \\to 0$, so the oblique asymptote is $y = x + (a - 1)$. Equate this to the given asymptote $y = x - 4$.",
+              "math": "a - 1 = -4 \\implies a = -3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan).",
+            "M1: valid attempt at polynomial division (or equating $x^2 + ax + b = (x + 1)(x - 4) + R$).",
+            "A1: obtains quotient $x + (a - 1)$ (or expands $(x + 1)(x - 4) + R = x^2 - 3x - 4 + R$).",
+            "A1: equates $a - 1 = -4$ to show $a = -3$ (AG)."
+          ],
+          "examinerNotes": "Note that because a vertical asymptote exists at $x = -1$, the remainder $b - a + 1 = b + 4$ must be non-zero, so $b \\neq -4$. Keep this fact for part (d)!"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "Recall that $a = -3$, and the graph of $f$ has a vertical asymptote, an oblique asymptote with equation $y = x - 4$, and at least one point of zero gradient.",
+          "prompt": "Show that $b \\ge -3$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Express $f(x)$ with $a = -3$",
+              "explanation": "Substitute $a = -3$ into the divided form from the oblique asymptote calculation. Note that $b + 4 \\neq 0$ (i.e., $b \\neq -4$) because the graph has a vertical asymptote at $x = -1$.",
+              "math": "f(x) = x - 4 + \\frac{b + 4}{x + 1}, \\qquad b \\neq -4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate $f(x)$ using the Data Booklet rules",
+              "explanation": "Starting from the IB Data Booklet power/chain rules (or equivalently the quotient rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\!\\left(\\frac{u}{v}\\right) = \\frac{v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}$ on $\\frac{x^2 - 3x + b}{x + 1}$), differentiate term by term.",
+              "math": "f'(x) = 1 - \\frac{b + 4}{(x + 1)^2} = \\frac{x^2 + 2x - 3 - b}{(x + 1)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Set $f'(x) = 0$ for points of zero gradient",
+              "explanation": "A point of zero gradient satisfies $f'(x) = 0$ for some real $x \\neq -1$.",
+              "math": "1 - \\frac{b + 4}{(x + 1)^2} = 0 \\implies (x + 1)^2 = b + 4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the real-solution and vertical-asymptote conditions",
+              "explanation": "Since $x \\in \\mathbb{R}$ and $x \\neq -1$, we have $(x + 1)^2 > 0$ strictly (equivalently, the discriminant of $x^2 + 2x - 3 - b = 0$ is $\\Delta = 4 + 4(3 + b) = 4(b + 4) \\ge 0$, and $b = -4$ must be excluded because it makes $x = -1$ the only root and cancels the vertical asymptote).",
+              "math": "b + 4 > 0 \\implies b > -4",
+              "markTag": "R1"
+            },
+            {
+              "label": "Apply the integer constraint $b \\in \\mathbb{Z}$",
+              "explanation": "Because $b$ is specified as an integer ($b \\in \\mathbb{Z}$), the strict inequality $b > -4$ implies $b \\ge -3$.",
+              "math": "b > -4 \\text{ and } b \\in \\mathbb{Z} \\implies b \\ge -3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan).",
+            "A1: writes $f(x) = x - 4 + \\frac{b + 4}{x + 1}$ (or substitutes $a = -3$ into $f(x) = \\frac{x^2 - 3x + b}{x + 1}$).",
+            "M1: attempts to differentiate $f(x)$ using the power/chain rule or quotient rule.",
+            "A1: obtains $f'(x) = 1 - \\frac{b + 4}{(x + 1)^2}$ (or $\\frac{x^2 + 2x - 3 - b}{(x + 1)^2}$).",
+            "M1: sets $f'(x) = 0$ to obtain $(x + 1)^2 = b + 4$ (or discriminant $\\Delta = 4(b + 4) \\ge 0$).",
+            "R1: excludes $b = -4$ because $x \\neq -1$ (and for $b = -4$, the vertical asymptote becomes a removable discontinuity), giving $b > -4$.",
+            "A1: uses $b \\in \\mathbb{Z}$ to conclude $b \\ge -3$ (AG)."
+          ],
+          "examinerNotes": "Two classic traps here: (1) forgetting to rule out $b = -4$ (where the curve becomes the line $y = x - 4$ with a hole at $x = -1$ and zero stationary points), and (2) forgetting to invoke $b \\in \\mathbb{Z}$ to step from $b > -4$ to $b \\ge -3$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Sketch",
+          "context": "In the case where $a = -3$ and $b = 1$.",
+          "prompt": "Sketch the graph of $y = f(|x|)$, showing any asymptotes with their equations, the value of the intercept with the $y$-axis, and the coordinates of any local maximum or minimum points.",
+          "marks": 4,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -7,
+            "xMax": 7,
+            "xStep": 1,
+            "yMin": -6,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Determine asymptotes and symmetry of $y = f(|x|)$",
+              "explanation": "With $a = -3$ and $b = 1$, $f(x) = x - 4 + \\frac{5}{x + 1}$. The graph of $y = f(|x|)$ keeps the right half ($x \\ge 0$) of $y = f(x)$ and reflects it in the $y$-axis for $x < 0$. Because $|x| + 1 \\ge 1 > 0$ for all $x \\in \\mathbb{R}$, there is no vertical asymptote. The oblique asymptotes are $y = x - 4$ (as $x \\to +\\infty$) and $y = -x - 4$ (as $x \\to -\\infty$).",
+              "math": "f(|x|) = |x| - 4 + \\frac{5}{|x| + 1}; \\quad \\text{oblique asymptotes: } y = x - 4,\\; y = -x - 4",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the $y$-intercept and check behaviour at $x = 0$",
+              "explanation": "Evaluate $f(|0|) = f(0) = 1$. For $x > 0$, $f'(0^+) = 1 - \\frac{5}{1^2} = -4 < 0$, and by even symmetry for $x < 0$, the left derivative is $+4 > 0$. Therefore $(0, 1)$ is a sharp local maximum (corner/cusp).",
+              "math": "f(0) = 1, \\quad f'(0^+) = -4, \\quad f'(0^-) = +4 \\implies \\text{local max at } (0, 1)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the exact coordinates of the local minima",
+              "explanation": "For $x > 0$, solve $f'(x) = 1 - \\frac{5}{(x + 1)^2} = 0$, giving $x = \\sqrt{5} - 1$ (reject $-1 - \\sqrt{5} < 0$). Since $f''(x) = \\frac{10}{(x + 1)^3} > 0$ for $x > 0$, this is a local minimum. Compute the $y$-coordinate and reflect across the $y$-axis for the symmetric local minimum.",
+              "math": "x = \\pm(\\sqrt{5} - 1) \\approx \\pm 1.24, \\quad y = (\\sqrt{5} - 1) - 4 + \\frac{5}{\\sqrt{5}} = 2\\sqrt{5} - 5 \\approx -0.528",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch the complete curve with all required features",
+              "explanation": "Draw both branches symmetric about the $y$-axis, meeting at a sharp peak at $(0, 1)$, dipping to local minima at $(1 - \\sqrt{5},\\, 2\\sqrt{5} - 5)$ and $(\\sqrt{5} - 1,\\, 2\\sqrt{5} - 5)$, crossing the $x$-axis at $\\pm\\frac{3 - \\sqrt{5}}{2} \\approx \\pm 0.382$ and $\\pm\\frac{3 + \\sqrt{5}}{2} \\approx \\pm 2.62$, and approaching the dashed oblique asymptotes $y = -x - 4$ and $y = x - 4$ strictly from above.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-2/tza-q12-p5-s3-t5-12-q1-ei-f-abs-sketch.svg",
+                  "alt": "Sketch of y = f(|x|) showing local max (0, 1), local minima at (1 - sqrt(5), 2*sqrt(5) - 5) and (sqrt(5) - 1, 2*sqrt(5) - 5), and oblique asymptotes y = -x - 4 and y = x - 4.",
+                  "caption": "Answer sketch of $y = f(|x|)$ for $a = -3, b = 1$ (May 2026 P2 TZA Q12(e)(i))."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Combined with (e)(ii), [7 marks] total.",
+            "A1: correct symmetric shape about the $y$-axis with a sharp cusp/corner at the $y$-axis (no vertical asymptote).",
+            "A1: oblique asymptotes clearly drawn and labelled as $y = x - 4$ (for $x \\ge 0$) and $y = -x - 4$ (for $x \\le 0$).",
+            "A1: $y$-intercept labelled as $1$ / $(0, 1)$ (identified as a local maximum).",
+            "A1: both local minima labelled at $(\\sqrt{5} - 1,\\, 2\\sqrt{5} - 5)$ and $(1 - \\sqrt{5},\\, 2\\sqrt{5} - 5)$ (or $(1.24, -0.528)$ and $(-1.24, -0.528)$ to 3 s.f.)."
+          ],
+          "examinerNotes": "Do not miss the sharp local maximum at $(0, 1)$! Even though $y = f(|x|)$ is not differentiable at $x = 0$, it is still a local maximum because $f(|x|) < f(0)$ for all points immediately on either side of $x = 0$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Solve",
+          "context": "In the case where $a = -3$ and $b = 1$.",
+          "prompt": "Solve $f(|x|) < f(x)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Consider $x \\ge 0$",
+              "explanation": "When $x \\ge 0$, we have $|x| = x$, so $f(|x|) = f(x)$. Thus the strict inequality $f(|x|) < f(x)$ has no solutions for $x \\ge 0$.",
+              "math": "x \\ge 0 \\implies f(|x|) = f(x) \\quad (\\text{no solution})",
+              "markTag": "R1"
+            },
+            {
+              "label": "Analyze $f(|x|) - f(x) < 0$ for $x < 0$ ($x \\neq -1$)",
+              "explanation": "For $x < 0$, substitute $|x| = -x$ and simplify $f(-x) - f(x)$ using $f(x) = x - 4 + \\frac{5}{x + 1}$.",
+              "math": "f(-x) - f(x) = \\left(-x - 4 + \\frac{5}{1 - x}\\right) - \\left(x - 4 + \\frac{5}{1 + x}\\right) = -2x + \\frac{10x}{1 - x^2} = \\frac{2x(x^2 + 4)}{1 - x^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Determine the sign and conclude",
+              "explanation": "Since $x < 0$, we have $2x < 0$, and $x^2 + 4 > 0$ for all real $x$. Hence the numerator $2x(x^2 + 4)$ is strictly negative. For the fraction to be negative, the denominator $1 - x^2$ must be strictly positive, so $|x| < 1$. Combining with $x < 0$ gives $-1 < x < 0$. Verify graphically by comparing $y = f(|x|)$ and $y = f(x)$.",
+              "math": "1 - x^2 > 0 \\text{ and } x < 0 \\implies -1 < x < 0",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-2/tza-q12-p6-s2-t5-12-q1-eii-comparison.svg",
+                  "alt": "Comparison graph of y = f(|x|) in solid blue and y = f(x) in dashed red with vertical asymptote x = -1, highlighting the shaded interval -1 < x < 0 where f(|x|) lies below f(x).",
+                  "caption": "Graphical verification: $f(|x|)$ lies strictly below $f(x)$ only in the shaded region $-1 < x < 0$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Combined with (e)(i), [7 marks] total.",
+            "R1: recognizes that $f(|x|) = f(x)$ for all $x \\ge 0$ (so solutions can only lie in $x < 0$, $x \\neq -1$).",
+            "M1: valid algebraic simplification of $f(-x) - f(x) < 0$ or valid graphical comparison using GDC / sketch of $y = f(x)$ and $y = f(|x|)$ showing $x = -1$ and $x = 0$ as boundaries.",
+            "A1: $-1 < x < 0$ (strict inequalities on both sides)."
+          ],
+          "examinerNotes": "For $x < -1$, $f(x)$ is the lower branch beneath the oblique asymptote $y = x - 4$ (with a local maximum at $(-1 - \\sqrt{5}, -5 - 2\\sqrt{5}) \\approx (-3.24, -9.47)$), so $f(x) < f(|x|)$ there. Only between the vertical asymptote $x = -1$ and $x = 0$ does $f(x)$ shoot upward above $f(|x|)$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (HL Investigation)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics: Analysis & Approaches HL — May 2026 Paper 3 (TZA)",
+  "questions": [
+    {
+      "id": "math-may26-p3-tza-q1",
+      "label": "Summing Powers of Integers & Area Bounds",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 30,
+      "source": "IB Math AA HL Paper 3 — May 2026 TZA (Q1) [Unofficial MS]",
+      "subtopics": [
+        "area under a curve",
+        "definite integral",
+        "summation",
+        "arithmetic sequence",
+        "telescoping series"
+      ],
+      "context": "This question considers different methods of summing powers of integers.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "The sum of the first $n$ positive integers, each raised to the power zero, is given by $S_0(n) = 1^0 + 2^0 + \\dots + n^0$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find the value of $S_0(4)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate each term for $n = 4$",
+              "explanation": "Any non-zero number raised to the power $0$ equals $1$.",
+              "math": "S_0(4) = 1^0 + 2^0 + 3^0 + 4^0 = 1 + 1 + 1 + 1 = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $S_0(4) = 4$."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "context": "Recall that $S_0(n) = 1^0 + 2^0 + \\dots + n^0$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Write down a simplified expression for $S_0(n)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add $n$ copies of $1$",
+              "explanation": "There are $n$ terms in the sum and every term equals $1$.",
+              "math": "S_0(n) = \\underbrace{1 + 1 + \\dots + 1}_{n \\text{ terms}} = n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $S_0(n) = n$."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "The sum of the first $n$ positive integers, each raised to the power $1$, is given by $S_1(n) = 1^1 + 2^1 + \\dots + n^1$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Use the fact that $S_1(n)$ is the sum of $n$ terms of an arithmetic sequence to show that $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify arithmetic sequence parameters",
+              "explanation": "The series $1 + 2 + 3 + \\dots + n$ is an arithmetic series with first term $u_1 = 1$, common difference $d = 1$, and last term $u_n = n$.",
+              "math": "u_1 = 1, \\qquad d = 1, \\qquad u_n = n",
+              "markTag": "A1"
+            },
+            {
+              "label": "Substitute into the IB Data Booklet arithmetic sum formula",
+              "explanation": "From the IB Math AA HL Data Booklet, $S_n = \\frac{n}{2}\\bigl(2u_1 + (n - 1)d\\bigr) = \\frac{n}{2}(u_1 + u_n)$.",
+              "math": "S_1(n) = \\frac{n}{2}(1 + n) \\quad \\text{or} \\quad \\frac{n}{2}\\bigl(2(1) + (n - 1)(1)\\bigr)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Expand and simplify to the required form",
+              "explanation": "Multiply out the bracket and split the fraction to match the target expression.",
+              "math": "S_1(n) = \\frac{n(n + 1)}{2} = \\frac{n^2 + n}{2} = \\frac{n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 identifying $u_1 = 1$, $d = 1$ (or $u_1 = 1$, $u_n = n$).",
+            "(M1) substituting into $S_n = \\frac{n}{2}(u_1 + u_n)$ or $\\frac{n}{2}(2u_1 + (n-1)d)$.",
+            "A1 expanding $\\frac{n^2 + n}{2}$ to obtain the given result $\\frac{n^2}{2} + \\frac{n}{2}$."
+          ]
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "context": "The sum of the first $n$ square numbers is given by $S_2(n) = 1^2 + 2^2 + 3^2 + \\dots + n^2$, where $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find $S_2(5)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add the first $5$ square numbers",
+              "explanation": "Compute each square from $1^2$ to $5^2$ and sum them.",
+              "math": "S_2(5) = 1^2 + 2^2 + 3^2 + 4^2 + 5^2 = 1 + 4 + 9 + 16 + 25 = 55",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $S_2(5) = 55$."
+          ]
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Write down",
+          "context": "The following graph shows three rectangles, where the heights of the rectangles are consecutive square numbers, and the width of each rectangle is $1$. The graph may be extended in a similar way to include any number of rectangles. The curve $y = f(x)$ passes through the top right corner of each rectangle.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2026-paper-3/tza-q1-p4-t5-5-q4-rects-upper.svg",
+              "alt": "Graph of curve f passing through top-right corners (1, 1), (2, 4), and (3, 9) of three shaded rectangles of width 1 and heights 1, 4, and 9",
+              "caption": "Three shaded rectangles of width $1$ and heights $1, 4, 9$ with curve $f$ passing through each top-right corner."
+            }
+          ],
+          "prompt": "Write down an expression for $f(x)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify the pattern of the top-right corners",
+              "explanation": "The top-right corners of the rectangles are $(1, 1)$, $(2, 4)$, $(3, 9)$, and in general $(k, k^2)$ for each positive integer $k$. The curve also passes through $(0, 0)$.",
+              "math": "f(x) = x^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $f(x) = x^2$."
+          ]
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Show that",
+          "context": "Consider the graph from (d)(i) extended to $n$ rectangles of width $1$ with heights given by consecutive square numbers $1^2, 2^2, \\dots, n^2$, and the curve $y = f(x)$ passing through the top right corner of each rectangle. Recall $S_2(n) = 1^2 + 2^2 + \\dots + n^2$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2026-paper-3/tza-q1-p5-t5-5-q4-rects-upper.svg",
+              "alt": "Graph of curve f passing through top-right corners (1, 1), (2, 4), and (3, 9) of three shaded rectangles of width 1 and heights 1, 4, and 9",
+              "caption": "Reference graph for $n = 3$ rectangles extending to $n$ rectangles on $[0, n]$."
+            }
+          ],
+          "prompt": "By considering the total area of the first $n$ rectangles and the area under the curve, show that $S_2(n) > \\frac{n^3}{3}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express the total area of the first $n$ rectangles",
+              "explanation": "Each rectangle has width $1$ and the $k$-th rectangle (on $[k-1, k]$) has height $k^2$, so its area is $1 \\times k^2 = k^2$.",
+              "math": "A_{\\text{rect}} = 1(1^2) + 1(2^2) + \\dots + 1(n^2) = S_2(n)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Compare the rectangles to the area under $y = x^2$ on $[0, n]$",
+              "explanation": "Because $f(x) = x^2$ is strictly increasing on $[0, n]$ and passes through the top-right corner $(k, k^2)$ of each rectangle, every rectangle extends strictly above the curve on $[k-1, k)$. Thus the total area of the $n$ rectangles is strictly greater than the area under $y = x^2$ from $x = 0$ to $x = n$.",
+              "math": "S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate using the IB Data Booklet power rule $\\int x^m\\,\\mathrm{d}x = \\frac{x^{m+1}}{m+1} + C$ and apply the limits $0$ and $n$.",
+              "math": "\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3} - 0 = \\frac{n^3}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude the inequality",
+              "explanation": "Combine the area inequality with the evaluated integral.",
+              "math": "S_2(n) > \\frac{n^3}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 total area of the first $n$ rectangles is $1^2 + 2^2 + \\dots + n^2 = S_2(n)$.",
+            "(M1) stating that the rectangles lie above $y = x^2$ on $[0, n]$ (since $f$ is increasing on $x \\ge 0$), so $S_2(n) > \\int_0^n x^2\\,\\mathrm{d}x$.",
+            "A1 evaluating $\\int_0^n x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_0^n = \\frac{n^3}{3}$.",
+            "A1 clearly concluding $S_2(n) > \\frac{n^3}{3}$."
+          ]
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Show that",
+          "context": "Recall the curve $y = f(x)$ and the rectangles of width $1$ with heights $1^2, 2^2, \\dots, n^2$, where $S_2(n) = 1^2 + 2^2 + \\dots + n^2$.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2026-paper-3/tza-q1-p6-t5-5-q4-rects-upper.svg",
+              "alt": "Graph of curve f passing through top-right corners (1, 1), (2, 4), and (3, 9) of three shaded rectangles of width 1 and heights 1, 4, and 9",
+              "caption": "Original right-endpoint rectangles from (d)(i)."
+            }
+          ],
+          "prompt": "Use a similar method to show that $S_2(n) < \\frac{n^3}{3} + n^2 + n$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Translate the rectangles right by $1$ unit to lie beneath $y = x^2$",
+              "explanation": "Place the $n$ rectangles of width $1$ and heights $1^2, 2^2, \\dots, n^2$ on the intervals $[1, 2], [2, 3], \\dots, [n, n + 1]$, so each rectangle touches $y = x^2$ at its top-left corner $(k, k^2)$. Because $y = x^2$ is strictly increasing on $[1, n + 1]$, every rectangle lies completely beneath the curve. (Equivalently, keep the rectangles on $[0, n]$ and shift the curve left to $y = (x + 1)^2$.)",
+              "math": "A_{\\text{rect}} = S_2(n) < \\int_1^{n+1} x^2\\,\\mathrm{d}x",
+              "markTag": "M1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-3/tza-q1-p6-s0-t5-5-q4-rects-lower-sol.svg",
+                  "alt": "Solution diagram showing y = x squared on [1, 4] above three rectangles of width 1 and heights 1, 4, and 9",
+                  "caption": "For $n = 3$, shifting the three rectangles to $[1, 2], [2, 3], [3, 4]$ places them strictly beneath $y = x^2$ on $[1, 4]$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate $x^2$ from $x = 1$ to $x = n + 1$.",
+              "math": "\\int_1^{n+1} x^2\\,\\mathrm{d}x = \\left[\\frac{x^3}{3}\\right]_1^{n+1} = \\frac{(n + 1)^3}{3} - \\frac{1^3}{3}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand $(n + 1)^3$ and simplify",
+              "explanation": "Use $(n + 1)^3 = n^3 + 3n^2 + 3n + 1$ and cancel the constant terms $+1$ and $-1$.",
+              "math": "\\frac{n^3 + 3n^2 + 3n + 1 - 1}{3} = \\frac{n^3 + 3n^2 + 3n}{3} = \\frac{n^3}{3} + n^2 + n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Conclude the upper bound",
+              "explanation": "Combine the strict inequality with the simplified integral value.",
+              "math": "S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) translating rectangles $1$ unit right to $[1, n+1]$ beneath $y = x^2$ (or shifting the curve to $y = (x+1)^2$ on $[0, n]$) and writing $S_2(n) < \\int_1^{n+1} x^2\\,\\mathrm{d}x$ (or $\\int_0^n (x+1)^2\\,\\mathrm{d}x$).",
+            "A1 antiderivative and limits: $\\frac{(n+1)^3 - 1}{3}$.",
+            "(M1) expanding $(n+1)^3 = n^3 + 3n^2 + 3n + 1$ and simplifying.",
+            "A1 concluding $S_2(n) < \\frac{n^3}{3} + n^2 + n$."
+          ],
+          "examinerNotes": "Watch the lower limit! Using $\\int_0^{n+1} x^2\\,\\mathrm{d}x$ gives $\\frac{n^3}{3} + n^2 + n + \\frac{1}{3}$ (missing the target by $+\\frac{1}{3}$). Because the first rectangle starts at $x = 1$, integrate from $1$ to $n + 1$. May 2026 phone scan without official markscheme."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the sequence $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$. Some of the values of $u_n$ and $\\sum_{r=1}^n u_r$ are shown in the following table.",
+          "table": {
+            "headers": [
+              "$n$",
+              "$u_n$",
+              "$\\sum_{r=1}^n u_r$"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$1$",
+                "$1$"
+              ],
+              [
+                "$2$",
+                "$7$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "$4$",
+                "$37$",
+                "$64$"
+              ]
+            ]
+          },
+          "prompt": "Find the value of $a$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $n = 3$ into the formula for $u_n$",
+              "explanation": "In the row for $n = 3$, $a = u_3$.",
+              "math": "a = u_3 = 3^3 - (3 - 1)^3 = 27 - 8 = 19",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $a = 19$."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "context": "Consider the sequence $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$ and the table of values of $u_n$ and $\\sum_{r=1}^n u_r$.",
+          "table": {
+            "headers": [
+              "$n$",
+              "$u_n$",
+              "$\\sum_{r=1}^n u_r$"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$1$",
+                "$1$"
+              ],
+              [
+                "$2$",
+                "$7$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$a$",
+                "$b$"
+              ],
+              [
+                "$4$",
+                "$37$",
+                "$64$"
+              ]
+            ]
+          },
+          "prompt": "Find the value of $b$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Add $u_3$ to the previous partial sum",
+              "explanation": "Using $a = u_3 = 19$, compute $\\sum_{r=1}^3 u_r = \\sum_{r=1}^2 u_r + u_3$. (Check: $27 + 37 = 64$, matching the $n = 4$ row!)",
+              "math": "b = 8 + 19 = 27",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $b = 27$."
+          ]
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Suggest",
+          "context": "From the table for $u_n = n^3 - (n - 1)^3$ ($n \\in \\mathbb{Z}^+$), the values of $\\sum_{r=1}^n u_r$ for $n = 1, 2, 3, 4$ are $1, 8, 27, 64$.",
+          "prompt": "Suggest an expression for $\\sum_{r=1}^n u_r$ in terms of $n$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Recognise the perfect cubes",
+              "explanation": "Notice that $1 = 1^3$, $8 = 2^3$, $27 = 3^3$, and $64 = 4^3$.",
+              "math": "\\sum_{r=1}^n u_r = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "A1 $\\sum_{r=1}^n u_r = n^3$."
+          ]
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Prove",
+          "context": "Recall $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Use the definition of $u_n$ to prove that your suggestion is true.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Expand the sum term by term",
+              "explanation": "Write out $\\sum_{r=1}^n \\bigl(r^3 - (r - 1)^3\\bigr)$ showing the first few terms and the last two terms.",
+              "math": "\\sum_{r=1}^n u_r = (1^3 - 0^3) + (2^3 - 1^3) + (3^3 - 2^3) + \\dots + \\bigl((n-1)^3 - (n-2)^3\\bigr) + \\bigl(n^3 - (n-1)^3\\bigr)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Cancel consecutive opposite terms (telescoping sum)",
+              "explanation": "Every intermediate cube cancels: $1^3$ cancels $-1^3$, $2^3$ cancels $-2^3$, up to $(n-1)^3$ cancelling $-(n-1)^3$.",
+              "math": "\\sum_{r=1}^n u_r = -0^3 + n^3",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to obtain $n^3$",
+              "explanation": "Since $0^3 = 0$, only $n^3$ remains for every $n \\in \\mathbb{Z}^+$.",
+              "math": "\\sum_{r=1}^n u_r = n^3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) writing out $\\sum_{r=1}^n (r^3 - (r-1)^3)$ explicitly with at least the first two and last terms.",
+            "A1 clearly showing telescoping cancellation of intermediate terms.",
+            "A1 simplifying $n^3 - 0^3 = n^3$ to prove the conjecture."
+          ]
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "Find",
+          "context": "Recall $u_n = n^3 - (n - 1)^3$ for $n \\in \\mathbb{Z}^+$.",
+          "prompt": "Find a quadratic expression for $u_n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Expand $(n - 1)^3$",
+              "explanation": "Use the binomial expansion $(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$.",
+              "math": "(n - 1)^3 = n^3 - 3n^2 + 3n - 1",
+              "markTag": "M1"
+            },
+            {
+              "label": "Subtract from $n^3$ and simplify",
+              "explanation": "Distribute the negative sign carefully; the $n^3$ terms cancel.",
+              "math": "u_n = n^3 - (n^3 - 3n^2 + 3n - 1) = 3n^2 - 3n + 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) expanding $(n - 1)^3 = n^3 - 3n^2 + 3n - 1$.",
+            "A1 $u_n = 3n^2 - 3n + 1$."
+          ]
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "Write",
+          "context": "Recall $S_0(n) = \\sum_{r=1}^n r^0$, $S_1(n) = \\sum_{r=1}^n r^1$, and $S_2(n) = \\sum_{r=1}^n r^2$.",
+          "prompt": "Hence, write $\\sum_{r=1}^n u_r$ in terms of $S_2(n)$, $S_1(n)$ and $S_0(n)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Split the sum using linearity",
+              "explanation": "Substitute $u_r = 3r^2 - 3r + 1 = 3r^2 - 3r^1 + r^0$ and separate into three sums, factoring out constants.",
+              "math": "\\sum_{r=1}^n u_r = \\sum_{r=1}^n (3r^2 - 3r + 1) = 3\\sum_{r=1}^n r^2 - 3\\sum_{r=1}^n r^1 + \\sum_{r=1}^n r^0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Rewrite using $S_2(n)$, $S_1(n)$, and $S_0(n)$",
+              "explanation": "Replace each sum with its corresponding notation.",
+              "math": "\\sum_{r=1}^n u_r = 3S_2(n) - 3S_1(n) + S_0(n)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) splitting $\\sum_{r=1}^n (3r^2 - 3r + 1)$ into separate sums.",
+            "A1 $3S_2(n) - 3S_1(n) + S_0(n)$."
+          ]
+        },
+        {
+          "part": "(g)(iii)",
+          "commandTerm": "Show that",
+          "context": "Recall from earlier parts that $\\sum_{r=1}^n u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n) = n$.",
+          "prompt": "Hence, show that $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute the known expressions into the identity",
+              "explanation": "Substitute $\\sum_{r=1}^n u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n) = n$ into $3S_2(n) - 3S_1(n) + S_0(n) = \\sum_{r=1}^n u_r$.",
+              "math": "n^3 = 3S_2(n) - 3\\left(\\frac{n^2}{2} + \\frac{n}{2}\\right) + n",
+              "markTag": "M1"
+            },
+            {
+              "label": "Isolate $3S_2(n)$ and combine like terms",
+              "explanation": "Expand the bracket and move all terms except $3S_2(n)$ to the left-hand side.",
+              "math": "3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{3n}{2} - n = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Divide both sides by $3$",
+              "explanation": "Divide every term by $3$ to obtain the target formula.",
+              "math": "S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "(M1) substituting $\\sum u_r = n^3$, $S_1(n) = \\frac{n^2}{2} + \\frac{n}{2}$, and $S_0(n) = n$ into (g)(ii).",
+            "A1 simplifying to $3S_2(n) = n^3 + \\frac{3n^2}{2} + \\frac{n}{2}$.",
+            "A1 dividing by $3$ to show $S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + \\frac{n}{6}$."
+          ]
+        },
+        {
+          "part": "(g)(iv)",
+          "commandTerm": "Show that",
+          "context": "From part (d), for all $n \\in \\mathbb{Z}^+$, $\\frac{n^3}{3} < S_2(n) < \\frac{n^3}{3} + n^2 + n$.",
+          "prompt": "Show that the expression for $S_2(n)$ given in (g)(iii) is consistent with the inequalities in part (d).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Verify the lower bound $S_2(n) > \\frac{n^3}{3}$",
+              "explanation": "Compare each term for $n \\in \\mathbb{Z}^+$ (so $n > 0$).",
+              "math": "S_2(n) - \\frac{n^3}{3} = \\frac{n^2}{2} + \\frac{n}{6} > 0 \\quad \\text{for all } n \\in \\mathbb{Z}^+ \\implies S_2(n) > \\frac{n^3}{3}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Verify the upper bound $S_2(n) < \\frac{n^3}{3} + n^2 + n$",
+              "explanation": "Subtract $S_2(n)$ from the upper bound and confirm the difference is strictly positive for all $n \\in \\mathbb{Z}^+$. (Equivalently, note $\\frac{1}{2} < 1$ and $\\frac{1}{6} < 1$, so $\\frac{n^2}{2} < n^2$ and $\\frac{n}{6} < n$.)",
+              "math": "\\left(\\frac{n^3}{3} + n^2 + n\\right) - S_2(n) = \\frac{n^2}{2} + \\frac{5n}{6} > 0 \\quad \\text{for all } n \\in \\mathbb{Z}^+ \\implies S_2(n) < \\frac{n^3}{3} + n^2 + n",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). Solved from first principles.",
+            "R1 showing $\\frac{n^2}{2} + \\frac{n}{6} > 0$ for all $n \\in \\mathbb{Z}^+$, hence $S_2(n) > \\frac{n^3}{3}$.",
+            "R1 showing $\\frac{n^2}{2} < n^2$ and $\\frac{n}{6} < n$ (or subtracting to get $\\frac{n^2}{2} + \\frac{5n}{6} > 0$) for all $n \\in \\mathbb{Z}^+$, hence $S_2(n) < \\frac{n^3}{3} + n^2 + n$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-may26-p3-tza-q2",
+      "label": "Polar Curves in the Complex Plane",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 25,
+      "source": "IB Math AA HL Paper 3 — May 2026 TZA (Q2) [Unofficial MS]",
+      "subtopics": [
+        "polar curves",
+        "complex plane",
+        "implicit differentiation",
+        "parametric gradient",
+        "cardioid horizontal tangents"
+      ],
+      "context": "This question asks you to explore curves in the complex plane defined by $r = a + b\\sin\\theta$, where $a$ and $b$ are real constants.\n\nA complex number $z$ can be represented by a point in the complex plane whose position is determined by the modulus, $r$, and the argument, $\\theta$, of $z$. The set of points which satisfy a given relationship between $r$ and $\\theta$ form a curve in the complex plane.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "First consider the case where $a = 4$ and $b = 0$ so that $r = 4$. The curve defined by $r = 4$ is the set of points in the complex plane which represent complex numbers with a modulus of $4$.",
+          "prompt": "Suppose that $z$ is a complex number such that $r = 4$. Find all possible values of $z$ such that $z$ is purely real.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Write purely real numbers with modulus $4$",
+              "explanation": "If $z = x$ with $x \\in \\mathbb{R}$, then $|z| = |x| = 4$.",
+              "math": "z = 4 \\text{ and } z = -4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = 4$ and $z = -4$ (or $\\pm 4$)."
+          ]
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Suppose that $z$ is a complex number such that $r = 4$. Find all possible values of $z$ such that $z$ is purely imaginary.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Write purely imaginary numbers with modulus $4$",
+              "explanation": "If $z = \\mathrm{i}y$ with $y \\in \\mathbb{R}$, then $|z| = |y| = 4$.",
+              "math": "z = 4\\mathrm{i} \\text{ and } z = -4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = 4\\mathrm{i}$ and $z = -4\\mathrm{i}$ (or $\\pm 4\\mathrm{i}$)."
+          ]
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Suppose that $z$ is a complex number such that $r = 4$. Find all possible values of $z$ such that the argument of $z$ is $\\dfrac{\\pi}{4}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Convert from modulus-argument form to Cartesian form",
+              "explanation": "Using the IB Math AA HL Formula Booklet form $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$ with $r = 4$ and $\\theta = \\frac{\\pi}{4}$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{4} + \\mathrm{i}\\sin\\frac{\\pi}{4}\\right) = 4\\left(\\frac{\\sqrt{2}}{2} + \\mathrm{i}\\frac{\\sqrt{2}}{2}\\right) = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $z = 2\\sqrt{2} + 2\\sqrt{2}\\,\\mathrm{i}$ (accept $4\\mathrm{e}^{\\mathrm{i}\\pi/4}$ or $4\\operatorname{cis}\\frac{\\pi}{4}$)."
+          ]
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the curve defined by $r = 4$ on an Argand diagram, showing clearly the values of the intercepts with the real and imaginary axes.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -5,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Identify the locus",
+              "explanation": "$|z| = 4$ is a circle centred at the origin $(0, 0)$ with radius $4$.",
+              "math": "x^2 + y^2 = 16",
+              "markTag": "A1"
+            },
+            {
+              "label": "Label all four axis intercepts",
+              "explanation": "Plot and label $-4$, $4$ on the real axis and $-4\\mathrm{i}$, $4\\mathrm{i}$ on the imaginary axis.",
+              "math": "\\text{Intercepts: } 4,\\; -4,\\; 4\\mathrm{i},\\; -4\\mathrm{i}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-3/tza-q2-p3-s1-t5-14-q8b-argand-ans.svg",
+                  "alt": "Argand diagram showing the circle r = 4 centred at the origin with intercepts 4, -4, 4i, and -4i",
+                  "caption": "Answer sketch: $r = 4$ on an Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 circle centred at the origin; A1 intercepts clearly labelled at $4, -4, 4\\mathrm{i}, -4\\mathrm{i}$."
+          ]
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where $a = 0$ and $b = 4$ so that $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$.",
+          "prompt": "Write down the greatest possible value of $r$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the maximum value of $\\sin\\theta$",
+              "explanation": "On $0 \\le \\theta \\le \\pi$, the maximum value of $\\sin\\theta$ is $1$ (at $\\theta = \\frac{\\pi}{2}$).",
+              "math": "r_{\\max} = 4(1) = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 $r = 4$."
+          ]
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "For this greatest value of $r$ on $r = 4\\sin\\theta$ ($0 \\le \\theta \\le \\pi$), find $z$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the argument $\\theta$ when $r = 4$",
+              "explanation": "Solve $4\\sin\\theta = 4$ for $0 \\le \\theta \\le \\pi$.",
+              "math": "\\sin\\theta = 1 \\implies \\theta = \\frac{\\pi}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Convert to Cartesian form",
+              "explanation": "Substitute $r = 4$ and $\\theta = \\frac{\\pi}{2}$ into $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$.",
+              "math": "z = 4\\left(\\cos\\frac{\\pi}{2} + \\mathrm{i}\\sin\\frac{\\pi}{2}\\right) = 4\\mathrm{i}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) $\\sin\\theta = 1 \\implies \\theta = \\frac{\\pi}{2}$; A1 $z = 4\\mathrm{i}$."
+          ]
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the points on the curve defined by $r = 4\\sin\\theta$ lie on the curve $x^2 + (y - 2)^2 = 4$, where $x = \\operatorname{Re}(z)$ and $y = \\operatorname{Im}(z)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Multiply $r = 4\\sin\\theta$ by $r$",
+              "explanation": "Multiplying both sides by $r$ lets us substitute $r^2 = x^2 + y^2$ and $r\\sin\\theta = y$.",
+              "math": "r^2 = 4r\\sin\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Replace polar quantities with Cartesian $x$ and $y$",
+              "explanation": "Since $x^2 + y^2 = r^2\\cos^2\\theta + r^2\\sin^2\\theta = r^2$ and $y = r\\sin\\theta$:",
+              "math": "x^2 + y^2 = 4y \\implies x^2 + y^2 - 4y = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Complete the square in $y$",
+              "explanation": "Add $4$ to both sides to obtain the standard equation of a circle.",
+              "math": "x^2 + (y - 2)^2 = 4",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) showing $x^2 + y^2 = r^2$ or multiplying $r = 4\\sin\\theta$ by $r$; (M1) substituting $y = r\\sin\\theta$; A1 $x^2 + y^2 - 4y = 0$; A1 completing the square to reach AG $x^2 + (y-2)^2 = 4$."
+          ]
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the curve $x^2 + (y - 2)^2 = 4$.",
+          "prompt": "Find an expression for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $x$ and $y$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate implicitly with respect to $x$",
+              "explanation": "Apply the chain rule to $(y - 2)^2$, treating $y$ as a function of $x$.",
+              "math": "2x + 2(y - 2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Isolate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Divide both sides by $2(y - 2)$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y - 2} = \\frac{x}{2 - y}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) implicit differentiation; (A1) $2x + 2(y-2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$; A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y-2}$ (or $\\frac{x}{2-y}$)."
+          ]
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence or otherwise, find the values of $x$ for which the gradient of the curve $x^2 + (y - 2)^2 = 4$ is undefined.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the denominator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "The gradient is undefined (vertical tangent) when $y - 2 = 0$.",
+              "math": "y - 2 = 0 \\implies y = 2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Substitute $y = 2$ into the circle equation",
+              "explanation": "Solve for the two corresponding $x$-values.",
+              "math": "x^2 + (2 - 2)^2 = 4 \\implies x^2 = 4 \\implies x = -2 \\text{ and } x = 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) setting $y - 2 = 0$ and substituting into $x^2 + (y-2)^2 = 4$; A1 $x = -2$ and $x = 2$."
+          ]
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Sketch",
+          "prompt": "The curve defined by $r = 4\\sin\\theta$, where $0 \\le \\theta \\le \\pi$, is a circle. Sketch this curve on an Argand diagram, showing clearly the values of any intercepts with the real and imaginary axes.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "xMin": -4,
+            "xMax": 4,
+            "xStep": 1,
+            "yMin": -1,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Plot the circle with centre $2\\mathrm{i}$ and radius $2$",
+              "explanation": "From part (d), $x^2 + (y - 2)^2 = 4$ is a circle centred at $(0, 2)$ with radius $2$. It is tangent to the real axis at $0$ and crosses the imaginary axis at $0$ and $4\\mathrm{i}$.",
+              "math": "\\text{Intercepts: } 0 \\text{ and } 4\\mathrm{i}",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2026-paper-3/tza-q2-p9-s0-t5-14-q8f-argand-ans.svg",
+                  "alt": "Argand diagram showing the circle r = 4 sin theta centred at 2i with radius 2 and intercepts 0 and 4i",
+                  "caption": "Answer sketch: $r = 4\\sin\\theta$ ($0 \\le \\theta \\le \\pi$) on an Argand diagram."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). A1 circle centred at $2\\mathrm{i}$ tangent to the real axis at $0$, with intercepts $0$ and $4\\mathrm{i}$ clearly labelled."
+          ]
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Show that",
+          "context": "Finally, consider the case where $a = 4$ and $b = 4$. The curve defined by $r = 4 + 4\\sin\\theta$, where $0 \\le \\theta \\le 2\\pi$, is shown on the following Argand diagram. The curve has a horizontal tangent at point $A$, point $B$ and point $C$. The real parts of the numbers represented by $A$, $B$ and $C$ are negative, positive and zero, respectively.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2026-paper-3/tza-q2-p10-t5-14-q8g-cardioid.svg",
+              "alt": "Argand diagram of cardioid r = 4 + 4 sin theta showing points A, B, and C",
+              "caption": "Cardioid $r = 4 + 4\\sin\\theta$ ($0 \\le \\theta \\le 2\\pi$) with horizontal tangent points $A, B, C$ (May 2026 P3 TZA Q2)."
+            }
+          ],
+          "prompt": "Use the identities $x \\equiv r\\cos\\theta$ and $y \\equiv r\\sin\\theta$ to show that the gradient of the curve at the point $(r\\cos\\theta, r\\sin\\theta)$ is given by\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}.$$",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express $x$ and $y$ in terms of $\\theta$",
+              "explanation": "Substitute $r = 4 + 4\\sin\\theta$ into $x = r\\cos\\theta$ and $y = r\\sin\\theta$.",
+              "math": "x = 4\\cos\\theta + 4\\sin\\theta\\cos\\theta, \\qquad y = 4\\sin\\theta + 4\\sin^2\\theta",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate $y$ with respect to $\\theta$",
+              "explanation": "Use the chain rule on $4\\sin^2\\theta$ and factorise.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta + 8\\sin\\theta\\cos\\theta = 4\\cos\\theta(1 + 2\\sin\\theta)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate $x$ with respect to $\\theta$",
+              "explanation": "Use the product rule on $4\\sin\\theta\\cos\\theta$, then apply the Pythagorean identity $\\cos^2\\theta = 1 - \\sin^2\\theta$ from the Formula Booklet.",
+              "math": "\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = -4\\sin\\theta + 4(\\cos^2\\theta - \\sin^2\\theta) = 4(1 - \\sin\\theta - 2\\sin^2\\theta)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the parametric chain rule",
+              "explanation": "Compute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$ and cancel the common factor of $4$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4\\cos\\theta(1 + 2\\sin\\theta)}{4(1 - \\sin\\theta - 2\\sin^2\\theta)} = \\frac{\\cos\\theta(1 + 2\\sin\\theta)}{1 - \\sin\\theta - 2\\sin^2\\theta}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) expressing $x = (4+4\\sin\\theta)\\cos\\theta$ and $y = (4+4\\sin\\theta)\\sin\\theta$; A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta} = 4\\cos\\theta(1+2\\sin\\theta)$; (M1) product rule / double angle on $x$ and Pythagorean identity; A1 $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = 4(1-\\sin\\theta-2\\sin^2\\theta)$; A1 applying $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y/\\mathrm{d}\\theta}{\\mathrm{d}x/\\mathrm{d}\\theta}$ leading to AG."
+          ]
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Find",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2026-paper-3/tza-q2-p11-t5-14-q8g-cardioid.svg",
+              "alt": "Argand diagram of cardioid r = 4 + 4 sin theta showing points A, B, and C",
+              "caption": "Cardioid $r = 4 + 4\\sin\\theta$ ($0 \\le \\theta \\le 2\\pi$) with horizontal tangent points $A, B, C$."
+            }
+          ],
+          "prompt": "Hence, find the value of $\\theta$ ($0 \\le \\theta \\le 2\\pi$) which corresponds to the point $A$ on $r = 4 + 4\\sin\\theta$, where $\\operatorname{Re}(A) < 0$ and the tangent is horizontal.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set the numerator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to zero",
+              "explanation": "Horizontal tangents occur when $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ (and denominator $\\ne 0$).",
+              "math": "\\cos\\theta(1 + 2\\sin\\theta) = 0 \\implies \\cos\\theta = 0 \\;\\text{ or }\\; \\sin\\theta = -\\frac{1}{2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Identify the angle matching point $A$",
+              "explanation": "On $0 \\le \\theta \\le 2\\pi$: $\\cos\\theta = 0$ gives $\\theta = \\frac{\\pi}{2}$ (point $C$ with $x = 0$) and $\\theta = \\frac{3\\pi}{2}$ (cusp at origin where denominator $= 0$). Meanwhile, $\\sin\\theta = -\\frac{1}{2}$ gives $\\theta = \\frac{7\\pi}{6}$ (where $\\cos\\theta = -\\frac{\\sqrt{3}}{2} < 0$, so $x < 0$) and $\\theta = \\frac{11\\pi}{6}$ (where $\\cos\\theta > 0$, point $B$).",
+              "math": "\\theta = \\frac{7\\pi}{6}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Official markscheme unavailable (May 2026 phone scan). (M1) solving $\\cos\\theta(1 + 2\\sin\\theta) = 0$ to obtain $\\sin\\theta = -\\frac{1}{2}$ (or listing candidate angles); A1 $\\theta = \\frac{7\\pi}{6}$ (rejecting $\\frac{11\\pi}{6}$ since $\\operatorname{Re}(A) < 0$, $\\frac{\\pi}{2}$ since $\\operatorname{Re}(C) = 0$, and $\\frac{3\\pi}{2}$ where denominator $= 0$)."
+          ],
+          "examinerNotes": "Always check the denominator at $\\theta = \\frac{3\\pi}{2}$: $1 - (-1) - 2(-1)^2 = 0$, which is the sharp cusp at the origin, not a smooth horizontal tangent."
+        }
+      ]
+    }
+  ]
+}
