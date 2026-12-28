@@ -339,6 +339,43 @@
     }
   }
 
+  function getDailyMcqPercent(progress) {
+    const raw = progress && progress.dailyMcqPercent;
+    if (typeof raw === 'number' && Number.isFinite(raw)) {
+      return Math.max(0, Math.min(100, Math.round(raw)));
+    }
+    return DAILY_MCQ_PERCENT;
+  }
+
+  function getDailyThemesMap(progress) {
+    const raw = progress && progress.dailyThemes;
+    if (!raw || typeof raw !== 'object') return {};
+    const out = {};
+    for (const [slug, themes] of Object.entries(raw)) {
+      if (typeof slug === 'string' && Array.isArray(themes)) {
+        const cleaned = themes.map((t) => String(t || '').trim()).filter(Boolean);
+        if (cleaned.length) out[slug] = cleaned;
+      }
+    }
+    return out;
+  }
+
+  function isSetupCompleted(progress) {
+    if (typeof progress.setupCompleted === 'boolean') return progress.setupCompleted;
+    const solved = progress.solvedQuestions || {};
+    if (Object.values(solved).some((v) => v && typeof v === 'object' && Object.keys(v).length > 0)) {
+      return true;
+    }
+    const starred = progress.starredQuestions || {};
+    if (Object.values(starred).some((v) => v && typeof v === 'object' && Object.keys(v).length > 0)) {
+      return true;
+    }
+    if (Array.isArray(progress.enrolledClasses) || Array.isArray(progress.dailyClasses)) {
+      return true;
+    }
+    return false;
+  }
+
   function getSelectedDailyClasses(progress, activeSlugs) {
     if (Array.isArray(progress.dailyClasses)) {
       const set = new Set(progress.dailyClasses);
@@ -347,10 +384,15 @@
     return [...activeSlugs];
   }
 
-  function pickDeterministicDaily(dateStr, slug, questions, solvedMap) {
+  function pickDeterministicDaily(dateStr, slug, questions, solvedMap, allowedThemes = null, mcqPercent = DAILY_MCQ_PERCENT) {
     if (!questions || !questions.length) return null;
     const primary = questions.filter((q) => !q.archived);
-    const eligible = primary.length ? primary : questions;
+    let eligible = primary.length ? primary : questions;
+    if (Array.isArray(allowedThemes) && allowedThemes.length) {
+      const allowedSet = new Set(allowedThemes);
+      const themed = eligible.filter((q) => allowedSet.has(q.theme || 'General'));
+      if (themed.length) eligible = themed;
+    }
     const unsolved = eligible.filter((q) => !(q.id in solvedMap));
     let pool = unsolved.length ? unsolved : eligible;
     if (slug === 'physics') {
@@ -362,10 +404,14 @@
     const mcqPool = pool.filter((q) => q.questionType === 'mcq');
 
     let chosenPool;
-    if (structuredPool.length && mcqPool.length) {
+    if (mcqPercent <= 0) {
+      chosenPool = structuredPool.length ? structuredPool : mcqPool.length ? mcqPool : pool;
+    } else if (mcqPercent >= 100) {
+      chosenPool = mcqPool.length ? mcqPool : structuredPool.length ? structuredPool : pool;
+    } else if (structuredPool.length && mcqPool.length) {
       const typeDigest = sha256Hex(`${dateStr}::${slug}::type`);
       const roll = parseInt(typeDigest.slice(0, 8), 16) % 100;
-      chosenPool = roll < DAILY_MCQ_PERCENT ? mcqPool : structuredPool;
+      chosenPool = roll < mcqPercent ? mcqPool : structuredPool;
     } else {
       chosenPool = structuredPool.length ? structuredPool : mcqPool.length ? mcqPool : pool;
     }
@@ -436,19 +482,58 @@
       }
     }
 
+    const dailyThemesMap = getDailyThemesMap(progress);
+    const mcqPercent = getDailyMcqPercent(progress);
+
     for (const slug of selectedSlugs) {
       const qs = summaries[slug]?.questions || [];
       if (!qs.length) continue;
-      const validIds = new Set(qs.map((q) => q.id));
-      const activeIds = new Set(qs.filter((q) => !q.archived).map((q) => q.id));
+      const qById = new Map(qs.map((q) => [q.id, q]));
+      const activeQs = qs.filter((q) => !q.archived);
+      const activeIds = new Set(activeQs.map((q) => q.id));
+      const allowedThemes = dailyThemesMap[slug] || null;
+      const allowedSet = allowedThemes ? new Set(allowedThemes) : null;
+      const themedActive = (activeQs.length ? activeQs : qs).filter(
+        (q) => !allowedSet || allowedSet.has(q.theme || 'General')
+      );
+      const effectivePool = themedActive.length ? themedActive : activeQs.length ? activeQs : qs;
+
       const assignedId = entry.assignments[slug];
       const isCompleted = entry.completedClasses.includes(slug);
+      const assignedQ = assignedId ? qById.get(assignedId) : null;
+
+      const themeMismatch = Boolean(
+        !isCompleted &&
+          assignedQ &&
+          allowedSet &&
+          themedActive.length > 0 &&
+          !allowedSet.has(assignedQ.theme || 'General')
+      );
+      let typeMismatch = false;
+      if (!isCompleted && assignedQ) {
+        const qType = assignedQ.questionType || 'structured';
+        if (mcqPercent <= 0 && qType === 'mcq' && effectivePool.some((q) => (q.questionType || 'structured') !== 'mcq')) {
+          typeMismatch = true;
+        } else if (mcqPercent >= 100 && qType !== 'mcq' && effectivePool.some((q) => q.questionType === 'mcq')) {
+          typeMismatch = true;
+        }
+      }
+
       const needsReassign =
         !assignedId ||
-        !validIds.has(assignedId) ||
-        (!isCompleted && activeIds.size > 0 && !activeIds.has(assignedId));
+        !qById.has(assignedId) ||
+        (!isCompleted && activeIds.size > 0 && !activeIds.has(assignedId)) ||
+        themeMismatch ||
+        typeMismatch;
       if (needsReassign) {
-        const picked = pickDeterministicDaily(todayStr, slug, qs, solvedRoot[slug] || {});
+        const picked = pickDeterministicDaily(
+          todayStr,
+          slug,
+          qs,
+          solvedRoot[slug] || {},
+          allowedThemes,
+          mcqPercent
+        );
         if (picked) {
           entry.assignments[slug] = picked;
           changed = true;
@@ -506,12 +591,21 @@
     const dailyCards = [];
     const dailyOptions = [];
     const classStats = {};
+    const classThemes = {};
 
     for (const cls of cfg.classes || []) {
       const slug = cls.slug;
       const qs = summaries[slug]?.questions || [];
       const activeQs = qs.filter((q) => !q.archived);
       const archivedQs = qs.filter((q) => q.archived);
+      const themeCounts = {};
+      for (const q of activeQs) {
+        const th = q.theme || 'General';
+        themeCounts[th] = (themeCounts[th] || 0) + 1;
+      }
+      classThemes[slug] = Object.entries(themeCounts)
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([theme, count]) => ({ theme, count }));
       const solvedIds = new Set(Object.keys(solvedRoot[slug] || {}));
       const starredIds = new Set(Object.keys(starredRoot[slug] || {}));
       let solvedValid = 0;
@@ -610,13 +704,22 @@
     }
 
     const [streak, totalChecked] = computeStreak(dailyLog, todayStr);
+    const validSlugs = (cfg.classes || []).map((c) => c.slug);
+    const enrolledClasses = Array.isArray(progress.enrolledClasses)
+      ? validSlugs.filter((s) => progress.enrolledClasses.includes(s))
+      : null;
 
     return {
       today: todayStr,
       todayChecked: Boolean(todayEntry.dayChecked),
       streak,
       totalCheckedDays: totalChecked,
+      setupCompleted: isSetupCompleted(progress),
+      enrolledClasses,
       dailyClasses: selectedSlugs,
+      dailyThemes: getDailyThemesMap(progress),
+      dailyMcqPercent: getDailyMcqPercent(progress),
+      classThemes,
       dailyOptions,
       dailyCards,
       classStats,
@@ -893,6 +996,46 @@
     return { status: 200, data: buildProgressPayload(todayStr) };
   }
 
+  function handlePreferences(body) {
+    const todayStr = normalizeDateStr(body.date);
+    const validSlugs = (CORE.config.classes || []).map((c) => c.slug);
+    const validSet = new Set(validSlugs);
+    const progress = loadProgressRaw();
+
+    if ('setupCompleted' in body) {
+      progress.setupCompleted = Boolean(body.setupCompleted);
+    }
+    if ('enrolledClasses' in body) {
+      if (body.enrolledClasses === null) {
+        delete progress.enrolledClasses;
+      } else if (Array.isArray(body.enrolledClasses)) {
+        const reqSet = new Set(body.enrolledClasses.map((s) => String(s).trim()).filter(Boolean));
+        progress.enrolledClasses = validSlugs.filter((s) => reqSet.has(s));
+      }
+    }
+    if (Array.isArray(body.dailyClasses)) {
+      const reqSet = new Set(body.dailyClasses.map((s) => String(s).trim()).filter(Boolean));
+      progress.dailyClasses = validSlugs.filter((s) => reqSet.has(s));
+    }
+    if (body.dailyThemes && typeof body.dailyThemes === 'object' && !Array.isArray(body.dailyThemes)) {
+      const cleanedThemes = {};
+      for (const [slug, list] of Object.entries(body.dailyThemes)) {
+        if (validSet.has(slug) && Array.isArray(list)) {
+          const vals = list.map((t) => String(t || '').trim()).filter(Boolean);
+          if (vals.length) cleanedThemes[slug] = vals;
+        }
+      }
+      progress.dailyThemes = cleanedThemes;
+    }
+    if ('dailyMcqPercent' in body && typeof body.dailyMcqPercent === 'number' && Number.isFinite(body.dailyMcqPercent)) {
+      progress.dailyMcqPercent = Math.max(0, Math.min(100, Math.round(body.dailyMcqPercent)));
+    }
+
+    ensureTodayDaily(progress, todayStr);
+    saveProgressRaw(progress);
+    return { status: 200, data: buildProgressPayload(todayStr) };
+  }
+
   async function handlePastPapers(params) {
     const classesCfg = (CORE.config.classes || []).filter((c) => c.hasQuestionBank !== false);
     const reqClass = (params.get('class') || '').trim();
@@ -995,10 +1138,15 @@
     const reqSection = (params.get('section') || '').trim().toLowerCase();
     const reqTag = (params.get('tag') || '').trim().toLowerCase();
     const includeArchived = ['1', 'true', 'yes'].includes((params.get('includeArchived') || '0').trim().toLowerCase());
+    const useSavedThemes = ['1', 'true', 'yes'].includes((params.get('useSavedThemes') || '0').trim().toLowerCase());
     const excludeId = (params.get('exclude') || '').trim();
 
     const targetClasses = reqClass ? classesCfg.filter((c) => c.slug === reqClass) : classesCfg;
     const prog = buildProgressPayload(todayStr);
+    if (useSavedThemes && reqClass && !reqTopicsSet.size && !reqThemesSet.size) {
+      const savedThemes = (prog.dailyThemes || {})[reqClass] || [];
+      for (const th of savedThemes) reqThemesSet.add(th);
+    }
     const solvedRoot = prog.solvedQuestions || {};
     const todayAssigns = {};
     for (const card of prog.dailyCards || []) {
@@ -1154,6 +1302,14 @@
         body = JSON.parse(init.body || '{}');
       } catch (_) {}
       const res = handleDailyClasses(body);
+      return jsonResponse(res.data, res.status);
+    }
+    if (pathOnly === '/api/progress/preferences' && method === 'POST') {
+      let body = {};
+      try {
+        body = JSON.parse(init.body || '{}');
+      } catch (_) {}
+      const res = handlePreferences(body);
       return jsonResponse(res.data, res.status);
     }
     if (pathOnly === '/api/past-papers/random' || pathOnly.endsWith('/api/past-papers/random')) {

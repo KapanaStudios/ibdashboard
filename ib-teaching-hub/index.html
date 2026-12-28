@@ -6,6 +6,7 @@
   <title>IB Teaching Hub — Classes &amp; Daily Past Papers</title>
   <link rel="stylesheet" href="/shared/tokens.css" />
   <script src="/shared/icons.js"></script>
+  <script src="/shared/setup-wizard.js"></script>
   <style>
     html, body {
       overflow-x: clip;
@@ -971,6 +972,7 @@
             <div class="panel-sub" id="daily-date-sub">Loading...</div>
           </div>
           <div class="panel-head-right">
+            <button type="button" class="daily-picker-btn" id="daily-themes-btn">Themes</button>
             <button type="button" class="daily-picker-btn" id="daily-picker-toggle" aria-expanded="false">Classes</button>
             <span class="badge warn" id="today-status-pill">Loading...</span>
           </div>
@@ -1016,7 +1018,10 @@
         <span class="accent-tick"></span>
         <h2 class="section-title">Classes</h2>
       </div>
-      <span class="section-note">Select a subject to open its topic library and past papers</span>
+      <div class="panel-head-right" id="classes-head-actions">
+        <button type="button" class="daily-picker-btn" id="btn-toggle-all-classes" hidden></button>
+        <button type="button" class="daily-picker-btn" id="btn-customize-classes">Customize</button>
+      </div>
     </div>
     <section class="class-grid" id="class-grid">
       <div class="empty-msg">Loading classes...</div>
@@ -1042,7 +1047,9 @@
     const localPdfEl = document.getElementById('local-pdf-link');
     localPdfEl.innerHTML = `${I.svg('file-text')} PDFs`;
     document.getElementById('btn-settings').innerHTML = `${I.svg('settings')} Settings`;
+    document.getElementById('daily-themes-btn').innerHTML = `${I.svg('layers', 'ib-icon-sm')} Themes`;
     document.getElementById('daily-picker-toggle').innerHTML = `${I.svg('sliders', 'ib-icon-sm')} Classes`;
+    document.getElementById('btn-customize-classes').innerHTML = `${I.svg('sliders', 'ib-icon-sm')} Customize`;
     document.getElementById('cal-prev').innerHTML = I.svg('chevron-left', 'ib-icon-sm');
     document.getElementById('cal-next').innerHTML = I.svg('chevron-right', 'ib-icon-sm');
 
@@ -1086,7 +1093,9 @@
     let calYear = todayDate.getFullYear();
     let calMonth = todayDate.getMonth();
     let selectedDate = TODAY_ISO;
+    let classesData = null;
     let progressData = null;
+    let showAllClasses = false;
 
     function formatNiceDate(iso) {
       const [y, m, d] = iso.split('-').map(Number);
@@ -1096,7 +1105,7 @@
 
     async function launchRandomForClass(slug) {
       try {
-        const res = await fetch(`/api/past-papers/random?class=${encodeURIComponent(slug)}&date=${encodeURIComponent(TODAY_ISO)}`);
+        const res = await fetch(`/api/past-papers/random?class=${encodeURIComponent(slug)}&date=${encodeURIComponent(TODAY_ISO)}&useSavedThemes=1`);
         if (!res.ok) return;
         const data = await res.json();
         if (data.url) window.location.href = data.url;
@@ -1124,7 +1133,9 @@
 
     function renderDailyPicker(prog) {
       const container = document.getElementById('daily-picker-pills');
-      const options = prog.dailyOptions || [];
+      const enrolledSet = getEnrolledSet();
+      const allOptions = prog.dailyOptions || [];
+      const options = enrolledSet ? allOptions.filter((opt) => enrolledSet.has(opt.classSlug)) : allOptions;
       container.innerHTML = options
         .map((opt) => {
           const checkIcon = opt.selected ? I.svg('check', 'ib-icon-sm') : I.svg(opt.classSlug, 'ib-icon-sm');
@@ -1220,10 +1231,17 @@
             dq.totalMarks ? `${dq.totalMarks} ${dq.totalMarks === 1 ? 'mark' : 'marks'}` : ''
           ].filter(Boolean);
 
+          const activeThemes = (prog.dailyThemes || {})[card.classSlug] || [];
+          const totalThemes = ((prog.classThemes || {})[card.classSlug] || []).length;
+          const themeBadge =
+            activeThemes.length && totalThemes > 1 && activeThemes.length < totalThemes
+              ? `<span class="meta-code">${activeThemes.length}/${totalThemes} themes</span>`
+              : '';
+
           return `
             <article class="daily-class-card" data-subject="${esc(card.classSlug)}">
               <div class="daily-card-top">
-                <span class="daily-cls-name">${I.subject(card.classSlug, 'sm')} ${esc(card.className)}</span>
+                <span class="daily-cls-name">${I.subject(card.classSlug, 'sm')} ${esc(card.className)} ${themeBadge}</span>
                 ${
                   card.completedToday
                     ? `<span class="badge ok">${I.svg('check', 'ib-icon-sm')} Solved</span>`
@@ -1370,96 +1388,171 @@
       renderCalendar();
     });
 
+    function getEnrolledSet() {
+      const en = progressData && progressData.enrolledClasses;
+      if (Array.isArray(en) && en.length > 0) return new Set(en);
+      return null;
+    }
+
+    function renderStatsAndClasses() {
+      if (!classesData || !progressData) return;
+      const allClasses = classesData.classes || [];
+      const enrolledSet = getEnrolledSet();
+      const isFiltered = Boolean(enrolledSet && enrolledSet.size < allClasses.length);
+      const activeClasses = isFiltered && !showAllClasses
+        ? allClasses.filter((c) => enrolledSet.has(c.slug))
+        : allClasses;
+
+      const statClasses = isFiltered ? allClasses.filter((c) => enrolledSet.has(c.slug)) : allClasses;
+      const stTopics = statClasses.reduce((s, c) => s + (c.topicCount || 0), 0);
+      const stPP = statClasses.reduce((s, c) => s + (c.pastPaperCount || 0), 0);
+      const stSolved = statClasses.reduce((s, c) => s + (c.solvedPastPaperCount || 0), 0);
+      const stStreak = progressData.streak || 0;
+
+      document.getElementById('stats-row').innerHTML = `
+        <div class="stat-item"><span class="stat-val">${statClasses.length}</span><span class="stat-lbl">${isFiltered ? 'My Classes' : 'Classes'}</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><span class="stat-val">${stTopics}</span><span class="stat-lbl">Topics</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><span class="stat-val">${stSolved} <span class="stat-denom">/ ${stPP}</span></span><span class="stat-lbl">Questions Solved</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><span class="stat-val streak-val">${I.svg('flame')} ${stStreak}d</span><span class="stat-lbl">Daily Streak</span></div>
+      `;
+
+      const toggleAllBtn = document.getElementById('btn-toggle-all-classes');
+      if (isFiltered) {
+        toggleAllBtn.removeAttribute('hidden');
+        toggleAllBtn.textContent = showAllClasses
+          ? `My classes (${enrolledSet.size})`
+          : `Show all classes (${allClasses.length})`;
+      } else {
+        toggleAllBtn.setAttribute('hidden', '');
+      }
+
+      document.getElementById('class-grid').innerHTML = activeClasses
+        .map((cls) => {
+          const pct = cls.pastPaperCount ? Math.round((cls.solvedPastPaperCount / cls.pastPaperCount) * 100) : 0;
+          const summaryParts = [
+            `${cls.topicCount} ${cls.topicCount === 1 ? 'topic' : 'topics'}`,
+            `${cls.pastPaperCount} ${cls.pastPaperCount === 1 ? 'question' : 'questions'}`
+          ];
+          if (cls.lessonCount) {
+            summaryParts.push(`${cls.lessonCount} ${cls.lessonCount === 1 ? 'lesson' : 'lessons'}`);
+          }
+
+          return `
+            <article class="class-card" data-subject="${esc(cls.slug)}">
+              <div class="cls-top">
+                <div class="cls-icon-wrap">
+                  ${I.subject(cls.slug)}
+                  <h3 class="cls-name">${esc(cls.name)}</h3>
+                </div>
+                <span class="meta-code">${esc(cls.shortCode)}</span>
+              </div>
+              <p class="cls-tagline">${esc(cls.tagline)}</p>
+              ${cls.pastPapersUrl ? `<div class="cls-prog-block">
+                <div class="cls-prog-meta">
+                  <span>${esc(summaryParts.join(' · '))}</span>
+                  <span>${cls.solvedPastPaperCount}/${cls.pastPaperCount} (${pct}%)</span>
+                </div>
+                <div class="cls-prog-track"><div class="cls-prog-fill" style="width:${pct}%;"></div></div>
+              </div>` : ''}
+              <div class="cls-actions">
+                <a class="open-class-btn" href="${esc(cls.homeUrl)}">Open Class ${I.svg('arrow-right', 'ib-icon-sm')}</a>
+                ${cls.pastPapersUrl ? `<a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">Bank</a>` : ''}
+                ${cls.starredPapersUrl ? `<a class="open-starred-btn ${cls.starredPastPaperCount ? 'has-starred' : ''}" href="${esc(cls.starredPapersUrl)}" title="Starred Questions">${I.svg('star', 'ib-icon-sm')} ${cls.starredPastPaperCount || 0}</a>` : ''}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      const allLessons = [];
+      activeClasses.forEach((cls) => {
+        (cls.lessons || []).forEach((l) => allLessons.push({ cls, l }));
+      });
+
+      const quickSection = document.getElementById('quick-section');
+      if (allLessons.length) {
+        quickSection.removeAttribute('hidden');
+        document.getElementById('quick-grid').innerHTML = allLessons
+          .map(({ cls, l }) => {
+            const sc = l.slideCounts || { total: 0, learn: 0, check: 0, solidify: 0 };
+            return `
+              <a class="quick-card" data-subject="${esc(cls.slug)}" href="${esc(l.url)}">
+                <div class="quick-eyebrow">
+                  <span class="quick-subject-lbl">${I.svg(cls.slug, 'ib-icon-sm')} ${esc(cls.name)}</span>
+                  <span>${esc(l.topicCode)} · L${esc(l.lessonNumber)}</span>
+                </div>
+                <h3>${esc(l.title)}</h3>
+                <p>${esc(l.goal)}</p>
+                <div class="quick-meta">
+                  <span>${sc.total} slides (${sc.learn}L · ${sc.check}C · ${sc.solidify}F)</span>
+                  <span style="color:var(--accent);font-weight:600;">Launch →</span>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+      } else {
+        quickSection.setAttribute('hidden', '');
+      }
+    }
+
+    function renderAllHub() {
+      if (!classesData || !progressData) return;
+      document.getElementById('hub-title').textContent = classesData.hubTitle || 'IB Teaching Hub';
+      if (classesData.hubSubtitle) document.getElementById('hub-subtitle').textContent = classesData.hubSubtitle;
+      renderDailyPicker(progressData);
+      renderDailyCards(progressData);
+      renderCalendar();
+      renderStatsAndClasses();
+    }
+
+    async function refreshAfterSetup(updatedProg) {
+      progressData = updatedProg;
+      showAllClasses = false;
+      try {
+        classesData = await fetch(`/api/classes?date=${encodeURIComponent(TODAY_ISO)}`).then((r) => r.json());
+      } catch (err) {
+        console.error(err);
+      }
+      renderAllHub();
+    }
+
+    window.IBHubOpenSetup = function openSetup(initialStep = 1, firstRun = false) {
+      if (!window.IBSetupWizard || !classesData || !progressData) return;
+      window.IBSetupWizard.open({
+        firstRun,
+        initialStep,
+        classes: classesData.classes || [],
+        progress: progressData,
+        todayIso: TODAY_ISO,
+        onSave: refreshAfterSetup
+      });
+    };
+
+    document.getElementById('btn-toggle-all-classes').addEventListener('click', () => {
+      showAllClasses = !showAllClasses;
+      renderStatsAndClasses();
+    });
+    document.getElementById('btn-customize-classes').addEventListener('click', () => {
+      window.IBHubOpenSetup(1, false);
+    });
+    document.getElementById('daily-themes-btn').addEventListener('click', () => {
+      window.IBHubOpenSetup(2, false);
+    });
+
     Promise.all([
       fetch(`/api/classes?date=${encodeURIComponent(TODAY_ISO)}`).then((r) => r.json()),
       fetch(`/api/progress?date=${encodeURIComponent(TODAY_ISO)}`).then((r) => r.json())
     ])
       .then(([data, prog]) => {
+        classesData = data;
         progressData = prog;
-        document.getElementById('hub-title').textContent = data.hubTitle || 'IB Teaching Hub';
-        if (data.hubSubtitle) document.getElementById('hub-subtitle').textContent = data.hubSubtitle;
-
-        const st = data.stats || { classes: 0, topics: 0, lessons: 0, slides: 0, pastPapers: 0, solvedPastPapers: 0, streak: 0 };
-        document.getElementById('stats-row').innerHTML = `
-          <div class="stat-item"><span class="stat-val">${st.classes}</span><span class="stat-lbl">Classes</span></div>
-          <div class="stat-sep"></div>
-          <div class="stat-item"><span class="stat-val">${st.topics}</span><span class="stat-lbl">Topics</span></div>
-          <div class="stat-sep"></div>
-          <div class="stat-item"><span class="stat-val">${st.solvedPastPapers} <span class="stat-denom">/ ${st.pastPapers}</span></span><span class="stat-lbl">Questions Solved</span></div>
-          <div class="stat-sep"></div>
-          <div class="stat-item"><span class="stat-val streak-val">${I.svg('flame')} ${st.streak}d</span><span class="stat-lbl">Daily Streak</span></div>
-        `;
-
-        renderDailyPicker(prog);
-        renderDailyCards(prog);
-        renderCalendar();
-
-        const classes = data.classes || [];
-        document.getElementById('class-grid').innerHTML = classes
-          .map((cls) => {
-            const pct = cls.pastPaperCount ? Math.round((cls.solvedPastPaperCount / cls.pastPaperCount) * 100) : 0;
-            const summaryParts = [
-              `${cls.topicCount} ${cls.topicCount === 1 ? 'topic' : 'topics'}`,
-              `${cls.pastPaperCount} ${cls.pastPaperCount === 1 ? 'question' : 'questions'}`
-            ];
-            if (cls.lessonCount) {
-              summaryParts.push(`${cls.lessonCount} ${cls.lessonCount === 1 ? 'lesson' : 'lessons'}`);
-            }
-
-            return `
-              <article class="class-card" data-subject="${esc(cls.slug)}">
-                <div class="cls-top">
-                  <div class="cls-icon-wrap">
-                    ${I.subject(cls.slug)}
-                    <h3 class="cls-name">${esc(cls.name)}</h3>
-                  </div>
-                  <span class="meta-code">${esc(cls.shortCode)}</span>
-                </div>
-                <p class="cls-tagline">${esc(cls.tagline)}</p>
-                ${cls.pastPapersUrl ? `<div class="cls-prog-block">
-                  <div class="cls-prog-meta">
-                    <span>${esc(summaryParts.join(' · '))}</span>
-                    <span>${cls.solvedPastPaperCount}/${cls.pastPaperCount} (${pct}%)</span>
-                  </div>
-                  <div class="cls-prog-track"><div class="cls-prog-fill" style="width:${pct}%;"></div></div>
-                </div>` : ''}
-                <div class="cls-actions">
-                  <a class="open-class-btn" href="${esc(cls.homeUrl)}">Open Class ${I.svg('arrow-right', 'ib-icon-sm')}</a>
-                  ${cls.pastPapersUrl ? `<a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">Bank</a>` : ''}
-                  ${cls.starredPapersUrl ? `<a class="open-starred-btn ${cls.starredPastPaperCount ? 'has-starred' : ''}" href="${esc(cls.starredPapersUrl)}" title="Starred Questions">${I.svg('star', 'ib-icon-sm')} ${cls.starredPastPaperCount || 0}</a>` : ''}
-                </div>
-              </article>
-            `;
-          })
-          .join('');
-
-        const allLessons = [];
-        classes.forEach((cls) => {
-          (cls.lessons || []).forEach((l) => allLessons.push({ cls, l }));
-        });
-
-        const quickSection = document.getElementById('quick-section');
-        if (allLessons.length) {
-          quickSection.removeAttribute('hidden');
-          document.getElementById('quick-grid').innerHTML = allLessons
-            .map(({ cls, l }) => {
-              const sc = l.slideCounts || { total: 0, learn: 0, check: 0, solidify: 0 };
-              return `
-                <a class="quick-card" data-subject="${esc(cls.slug)}" href="${esc(l.url)}">
-                  <div class="quick-eyebrow">
-                    <span class="quick-subject-lbl">${I.svg(cls.slug, 'ib-icon-sm')} ${esc(cls.name)}</span>
-                    <span>${esc(l.topicCode)} · L${esc(l.lessonNumber)}</span>
-                  </div>
-                  <h3>${esc(l.title)}</h3>
-                  <p>${esc(l.goal)}</p>
-                  <div class="quick-meta">
-                    <span>${sc.total} slides (${sc.learn}L · ${sc.check}C · ${sc.solidify}F)</span>
-                    <span style="color:var(--accent);font-weight:600;">Launch →</span>
-                  </div>
-                </a>
-              `;
-            })
-            .join('');
+        renderAllHub();
+        if (!progressData.setupCompleted && window.IBSetupWizard) {
+          window.IBHubOpenSetup(1, true);
         }
       })
       .catch((err) => {

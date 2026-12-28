@@ -363,11 +363,57 @@ def save_progress_raw(data: Dict[str, Any]) -> None:
 DAILY_MCQ_PERCENT = 20  # ~80% Paper 2 (structured), ~20% Paper 1 (MCQ) when both exist
 
 
-def pick_deterministic_daily(date_str: str, slug: str, questions: List[Dict[str, Any]], solved_map: Dict[str, Any]) -> Optional[str]:
+def get_daily_mcq_percent(progress: Dict[str, Any]) -> int:
+    raw = progress.get("dailyMcqPercent")
+    if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+        return max(0, min(100, int(raw)))
+    return DAILY_MCQ_PERCENT
+
+
+def get_daily_themes_map(progress: Dict[str, Any]) -> Dict[str, List[str]]:
+    raw = progress.get("dailyThemes")
+    if not isinstance(raw, dict):
+        return {}
+    out: Dict[str, List[str]] = {}
+    for slug, themes in raw.items():
+        if isinstance(slug, str) and isinstance(themes, list):
+            cleaned = [str(t).strip() for t in themes if str(t).strip()]
+            if cleaned:
+                out[slug] = cleaned
+    return out
+
+
+def is_setup_completed(progress: Dict[str, Any]) -> bool:
+    if isinstance(progress.get("setupCompleted"), bool):
+        return progress["setupCompleted"]
+    solved = progress.get("solvedQuestions") or {}
+    if any(isinstance(v, dict) and v for v in solved.values()):
+        return True
+    starred = progress.get("starredQuestions") or {}
+    if any(isinstance(v, dict) and v for v in starred.values()):
+        return True
+    if isinstance(progress.get("enrolledClasses"), list) or isinstance(progress.get("dailyClasses"), list):
+        return True
+    return False
+
+
+def pick_deterministic_daily(
+    date_str: str,
+    slug: str,
+    questions: List[Dict[str, Any]],
+    solved_map: Dict[str, Any],
+    allowed_themes: Optional[List[str]] = None,
+    mcq_percent: int = DAILY_MCQ_PERCENT,
+) -> Optional[str]:
     if not questions:
         return None
     primary = [q for q in questions if not q.get("archived")]
     eligible = primary if primary else questions
+    if allowed_themes:
+        allowed_set = set(allowed_themes)
+        themed = [q for q in eligible if (q.get("theme") or "General") in allowed_set]
+        if themed:
+            eligible = themed
     unsolved = [q for q in eligible if q["id"] not in solved_map]
     pool = unsolved if unsolved else eligible
     if slug == "physics":
@@ -376,10 +422,14 @@ def pick_deterministic_daily(date_str: str, slug: str, questions: List[Dict[str,
     structured_pool = [q for q in pool if q.get("questionType", "structured") != "mcq"]
     mcq_pool = [q for q in pool if q.get("questionType") == "mcq"]
 
-    if structured_pool and mcq_pool:
+    if mcq_percent <= 0:
+        chosen_pool = structured_pool or mcq_pool or pool
+    elif mcq_percent >= 100:
+        chosen_pool = mcq_pool or structured_pool or pool
+    elif structured_pool and mcq_pool:
         type_digest = hashlib.sha256(f"{date_str}::{slug}::type".encode("utf-8")).hexdigest()
         roll = int(type_digest[:8], 16) % 100
-        chosen_pool = mcq_pool if roll < DAILY_MCQ_PERCENT else structured_pool
+        chosen_pool = mcq_pool if roll < mcq_percent else structured_pool
     else:
         chosen_pool = structured_pool or mcq_pool or pool
 
@@ -464,21 +514,59 @@ def ensure_today_daily(progress: Dict[str, Any], today_str: str, cfg: Dict[str, 
                     changed = True
 
     # Ensure every selected active class with questions has a valid pinned daily question id
+    daily_themes_map = get_daily_themes_map(progress)
+    mcq_percent = get_daily_mcq_percent(progress)
+
     for slug in selected_slugs:
         qs = questions_by_slug.get(slug, [])
-        valid_ids = {q["id"] for q in qs}
-        active_ids = {q["id"] for q in qs if not q.get("archived")}
         if not qs:
             continue
+        q_by_id = {q["id"]: q for q in qs}
+        active_qs = [q for q in qs if not q.get("archived")]
+        active_ids = {q["id"] for q in active_qs}
+        allowed_themes = daily_themes_map.get(slug)
+        allowed_set = set(allowed_themes) if allowed_themes else None
+        themed_active = [
+            q for q in (active_qs or qs)
+            if not allowed_set or (q.get("theme") or "General") in allowed_set
+        ]
+        effective_pool = themed_active or active_qs or qs
+
         assigned_id = entry["assignments"].get(slug)
         is_completed = slug in entry["completedClasses"]
+        assigned_q = q_by_id.get(assigned_id) if assigned_id else None
+
+        theme_mismatch = bool(
+            not is_completed
+            and assigned_q
+            and allowed_set
+            and themed_active
+            and (assigned_q.get("theme") or "General") not in allowed_set
+        )
+        type_mismatch = False
+        if not is_completed and assigned_q:
+            q_type = assigned_q.get("questionType", "structured")
+            if mcq_percent <= 0 and q_type == "mcq" and any(q.get("questionType", "structured") != "mcq" for q in effective_pool):
+                type_mismatch = True
+            elif mcq_percent >= 100 and q_type != "mcq" and any(q.get("questionType") == "mcq" for q in effective_pool):
+                type_mismatch = True
+
         needs_reassign = (
             not assigned_id
-            or assigned_id not in valid_ids
+            or assigned_id not in q_by_id
             or (not is_completed and active_ids and assigned_id not in active_ids)
+            or theme_mismatch
+            or type_mismatch
         )
         if needs_reassign:
-            picked = pick_deterministic_daily(today_str, slug, qs, solved_root.get(slug, {}))
+            picked = pick_deterministic_daily(
+                today_str,
+                slug,
+                qs,
+                solved_root.get(slug, {}),
+                allowed_themes=allowed_themes,
+                mcq_percent=mcq_percent,
+            )
             if picked:
                 entry["assignments"][slug] = picked
                 changed = True
@@ -531,12 +619,21 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
     daily_cards: List[Dict[str, Any]] = []
     daily_options: List[Dict[str, Any]] = []
     class_stats: Dict[str, Dict[str, Any]] = {}
+    class_themes: Dict[str, List[Dict[str, Any]]] = {}
 
     for cls in cfg.get("classes", []):
         slug = cls["slug"]
         qs = questions_by_slug.get(slug, [])
         active_qs = [q for q in qs if not q.get("archived")]
         archived_qs = [q for q in qs if q.get("archived")]
+        theme_counts: Dict[str, int] = {}
+        for q in active_qs:
+            th = q.get("theme") or "General"
+            theme_counts[th] = theme_counts.get(th, 0) + 1
+        class_themes[slug] = [
+            {"theme": th, "count": cnt}
+            for th, cnt in sorted(theme_counts.items())
+        ]
         solved_ids = set(solved_root.get(slug, {}).keys())
         starred_ids = set(starred_root.get(slug, {}).keys())
         active_ids = {q["id"] for q in active_qs}
@@ -638,13 +735,25 @@ def build_progress_payload(today_str: str) -> Dict[str, Any]:
         }
 
     streak, total_checked = compute_streak(daily_log, today_str)
+    valid_slugs = [c["slug"] for c in cfg.get("classes", [])]
+    raw_enrolled = progress.get("enrolledClasses")
+    enrolled_classes = (
+        [s for s in valid_slugs if s in set(raw_enrolled)]
+        if isinstance(raw_enrolled, list)
+        else None
+    )
 
     return {
         "today": today_str,
         "todayChecked": bool(today_entry.get("dayChecked")),
         "streak": streak,
         "totalCheckedDays": total_checked,
+        "setupCompleted": is_setup_completed(progress),
+        "enrolledClasses": enrolled_classes,
         "dailyClasses": selected_slugs,
+        "dailyThemes": get_daily_themes_map(progress),
+        "dailyMcqPercent": get_daily_mcq_percent(progress),
+        "classThemes": class_themes,
         "dailyOptions": daily_options,
         "dailyCards": daily_cards,
         "classStats": class_stats,
@@ -987,6 +1096,53 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(result, status=200)
             return
 
+        if req_path == "/api/progress/preferences":
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            raw_body = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                body = json.loads(raw_body.decode("utf-8"))
+            except Exception:
+                self._send_json({"error": "Invalid JSON body"}, status=400)
+                return
+
+            today_str = normalize_date_str(body.get("date"))
+            cfg = load_config()
+            valid_slugs = [c["slug"] for c in cfg.get("classes", [])]
+            valid_set = set(valid_slugs)
+
+            with PROGRESS_LOCK:
+                progress = load_progress_raw()
+                if "setupCompleted" in body:
+                    progress["setupCompleted"] = bool(body["setupCompleted"])
+                if "enrolledClasses" in body:
+                    raw_en = body["enrolledClasses"]
+                    if raw_en is None:
+                        progress.pop("enrolledClasses", None)
+                    elif isinstance(raw_en, list):
+                        req_set = {str(s).strip() for s in raw_en if str(s).strip()}
+                        progress["enrolledClasses"] = [s for s in valid_slugs if s in req_set]
+                if "dailyClasses" in body and isinstance(body["dailyClasses"], list):
+                    req_set = {str(s).strip() for s in body["dailyClasses"] if str(s).strip()}
+                    progress["dailyClasses"] = [s for s in valid_slugs if s in req_set]
+                if "dailyThemes" in body and isinstance(body["dailyThemes"], dict):
+                    cleaned_themes: Dict[str, List[str]] = {}
+                    for slug, th_list in body["dailyThemes"].items():
+                        if slug in valid_set and isinstance(th_list, list):
+                            vals = [str(t).strip() for t in th_list if str(t).strip()]
+                            if vals:
+                                cleaned_themes[slug] = vals
+                    progress["dailyThemes"] = cleaned_themes
+                if "dailyMcqPercent" in body:
+                    raw_pct = body["dailyMcqPercent"]
+                    if isinstance(raw_pct, (int, float)) and not isinstance(raw_pct, bool):
+                        progress["dailyMcqPercent"] = max(0, min(100, int(raw_pct)))
+                ensure_today_daily(progress, today_str, cfg)
+                save_progress_raw(progress)
+
+            result = build_progress_payload(today_str)
+            self._send_json(result, status=200)
+            return
+
         self._send_json({"error": "Not Found"}, status=404)
 
     def do_GET(self) -> None:
@@ -1004,6 +1160,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             "/shared/tokens.css",
             "/shared/icons.js",
             "/shared/offline-runtime.js",
+            "/shared/setup-wizard.js",
             "/subject-library/library.css",
             "/subject-library/library.js",
             "/subject-library/science.js",
@@ -1167,6 +1324,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             req_section = (qs_params.get("section") or [""])[0].strip().lower()
             req_tag = (qs_params.get("tag") or [""])[0].strip().lower()
             include_archived = (qs_params.get("includeArchived") or ["0"])[0].strip() in ("1", "true", "yes")
+            use_saved_themes = (qs_params.get("useSavedThemes") or ["0"])[0].strip() in ("1", "true", "yes")
             exclude_id = (qs_params.get("exclude") or [""])[0].strip()
 
             classes_cfg = cfg.get("classes", [])
@@ -1175,6 +1333,9 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             )
 
             prog = build_progress_payload(today_str)
+            if use_saved_themes and req_class and not req_topics_set and not req_themes_set:
+                saved_themes = (prog.get("dailyThemes") or {}).get(req_class) or []
+                req_themes_set.update(saved_themes)
             solved_root = prog.get("solvedQuestions", {})
             today_assigns = {
                 card["classSlug"]: (card["dailyQuestion"]["id"] if card["dailyQuestion"] else None)

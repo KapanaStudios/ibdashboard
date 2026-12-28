@@ -422,6 +422,25 @@ window.IBSettings = (() => {
   function open() {
     const backdrop = ensureModal();
     syncModalUI();
+    const body = backdrop.querySelector('.ib-settings-body');
+    if (body && window.IBSetupWizard && typeof window.IBHubOpenSetup === 'function' && !body.querySelector('#ib-settings-setup-group')) {
+      const group = document.createElement('div');
+      group.className = 'ib-settings-group';
+      group.id = 'ib-settings-setup-group';
+      group.innerHTML = `
+        <div class="ib-settings-label-row">
+          <span class="ib-settings-label">Study Setup</span>
+        </div>
+        <button type="button" class="ib-seg-btn active" id="ib-settings-open-setup" style="width:100%;">
+          ${I.svg('sliders', 'ib-icon-sm')} Customize Classes &amp; Themes
+        </button>
+      `;
+      body.appendChild(group);
+      group.querySelector('#ib-settings-open-setup').addEventListener('click', () => {
+        close();
+        window.IBHubOpenSetup(1);
+      });
+    }
     backdrop.classList.add('open');
     backdrop.setAttribute('aria-hidden', 'false');
     const closeBtn = backdrop.querySelector('#ib-settings-close');
