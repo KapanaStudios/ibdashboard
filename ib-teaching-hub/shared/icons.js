@@ -181,6 +181,63 @@ window.IBIcons = (() => {
       <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
       <line x1="10" y1="11" x2="10" y2="17"/>
       <line x1="14" y1="11" x2="14" y2="17"/>
+    `,
+    // Syllabus Topic Icons
+    trajectory: `
+      <path d="M4 18c3-9 10-12 16-12"/>
+      <polyline points="16 3.5 20 6 17 9.5"/>
+      <circle cx="4" cy="18" r="1.4" fill="currentColor" stroke="none"/>
+    `,
+    thermometer: `
+      <path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a3.5 3.5 0 1 0 4 0z"/>
+      <line x1="12" y1="9" x2="12" y2="16"/>
+    `,
+    wave: `
+      <path d="M2.5 12c2.2-6 4.8-6 7 0s4.8 6 7 0 3.2-4 5 0"/>
+    `,
+    magnet: `
+      <path d="M6 4v7a6 6 0 0 0 12 0V4"/>
+      <line x1="6" y1="8" x2="9.5" y2="8"/>
+      <line x1="14.5" y1="8" x2="18" y2="8"/>
+    `,
+    hexagon: `
+      <polygon points="12 3 19.5 7.5 19.5 16.5 12 21 4.5 16.5 4.5 7.5 12 3"/>
+      <circle cx="12" cy="12" r="2.2"/>
+    `,
+    grid: `
+      <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/>
+      <rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/>
+      <rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/>
+      <rect x="14" y="14" width="6.5" height="6.5" rx="1"/>
+    `,
+    gauge: `
+      <path d="M4.5 17a8.5 8.5 0 1 1 15 0"/>
+      <line x1="12" y1="15" x2="16" y2="10"/>
+      <circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/>
+    `,
+    zap: `
+      <polygon points="13 2.5 4.5 13.5 11.5 13.5 10.5 21.5 19.5 10.5 12.5 10.5 13 2.5"/>
+    `,
+    hash: `
+      <line x1="5" y1="9" x2="19" y2="9"/>
+      <line x1="5" y1="15" x2="19" y2="15"/>
+      <line x1="10" y1="4" x2="8" y2="20"/>
+      <line x1="16" y1="4" x2="14" y2="20"/>
+    `,
+    curve: `
+      <path d="M4 19.5h16"/>
+      <path d="M4 4.5v15"/>
+      <path d="M5.5 16.5c3-1 4-8.5 7-8.5s3.5 5 6.5-1.5"/>
+    `,
+    triangle: `
+      <polygon points="4 19 19 19 4 5 4 19"/>
+      <path d="M4 15.5h3.5V19"/>
+    `,
+    'bar-chart': `
+      <line x1="4" y1="19.5" x2="20" y2="19.5"/>
+      <rect x="6" y="12" width="3" height="7.5" rx="0.6"/>
+      <rect x="10.5" y="7" width="3" height="12.5" rx="0.6"/>
+      <rect x="15" y="10" width="3" height="9.5" rx="0.6"/>
     `
   };
 
@@ -432,7 +489,7 @@ window.IBSettings = (() => {
           <span class="ib-settings-label">Study Setup</span>
         </div>
         <button type="button" class="ib-seg-btn active" id="ib-settings-open-setup" style="width:100%;">
-          ${I.svg('sliders', 'ib-icon-sm')} Customize Classes &amp; Themes
+          ${I.svg('sliders', 'ib-icon-sm')} Customize Classes &amp; Topics
         </button>
       `;
       body.appendChild(group);
