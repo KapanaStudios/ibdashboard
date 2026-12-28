@@ -197,8 +197,9 @@ window.IBSetupWizard = (() => {
     try {
       const updated = await savePreferences({ setupCompleted: true });
       const cb = state.onSave;
+      const wasFirst = state.firstRun;
       close();
-      if (typeof cb === 'function') cb(updated);
+      if (typeof cb === 'function') cb(updated, { fromFirstRun: wasFirst, skipped: true });
     } catch (err) {
       console.error(err);
       state.saving = false;
@@ -232,8 +233,9 @@ window.IBSetupWizard = (() => {
         dailyMcqPercent: state.mcqPercent
       });
       const cb = state.onSave;
+      const wasFirst = state.firstRun;
       close();
-      if (typeof cb === 'function') cb(updated);
+      if (typeof cb === 'function') cb(updated, { fromFirstRun: wasFirst, skipped: false });
     } catch (err) {
       console.error(err);
       state.saving = false;

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/shared/tokens.css" />
   <script src="/shared/icons.js"></script>
   <script src="/shared/setup-wizard.js"></script>
+  <script src="/shared/product-tour.js"></script>
   <style>
     html, body {
       overflow-x: clip;
@@ -1585,7 +1586,45 @@
       renderStatsAndClasses();
     }
 
-    async function refreshAfterSetup(updatedProg) {
+    window.IBHubStartTour = function startTour(force = false) {
+      if (!window.IBProductTour) return;
+      window.IBProductTour.start(
+        [
+          {
+            element: '.daily-panel',
+            side: 'right',
+            title: 'Daily practice',
+            description:
+              'One exam-style question per class each day, matched to your chosen topics. Hit <strong>Random</strong> anytime for extra drills.'
+          },
+          {
+            element: '.calendar-panel',
+            side: 'left',
+            title: 'Study calendar',
+            description:
+              "Solve all of today's daily questions to build your streak. Click any past date to review its questions."
+          },
+          {
+            element: '#class-grid',
+            side: 'top',
+            title: 'Your classes',
+            description:
+              'Open any subject for its syllabus library, past paper bank, and starred questions. Use <strong>Show all classes</strong> to browse others.'
+          },
+          {
+            element: '#btn-settings',
+            side: 'bottom',
+            title: 'Customize anytime',
+            description:
+              'Switch visual themes, edit your classes or topics, or export a JSON backup of your browser progress.',
+            doneLabel: 'Got it'
+          }
+        ],
+        { force }
+      );
+    };
+
+    async function refreshAfterSetup(updatedProg, meta = {}) {
       progressData = updatedProg;
       showAllClasses = false;
       try {
@@ -1594,6 +1633,11 @@
         console.error(err);
       }
       renderAllHub();
+      if (meta.fromFirstRun && !meta.skipped && window.IBProductTour && !window.IBProductTour.isDone()) {
+        setTimeout(() => window.IBHubStartTour(false), 340);
+      } else if (meta.fromFirstRun && meta.skipped && window.IBProductTour) {
+        window.IBProductTour.markDone();
+      }
     }
 
     window.IBHubOpenSetup = function openSetup(initialStep = 1, firstRun = false) {

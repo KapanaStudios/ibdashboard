@@ -1161,6 +1161,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             "/shared/icons.js",
             "/shared/offline-runtime.js",
             "/shared/setup-wizard.js",
+            "/shared/product-tour.js",
             "/subject-library/library.css",
             "/subject-library/library.js",
             "/subject-library/science.js",

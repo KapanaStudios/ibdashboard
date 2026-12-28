@@ -203,7 +203,7 @@ def build_package(out_root: Path, include_progress: bool = True, include_lessons
     # 1. Shared CSS & JS
     shared_out = bundle_dir / "shared"
     shared_out.mkdir(parents=True, exist_ok=True)
-    for fname in ("tokens.css", "icons.js", "offline-runtime.js", "setup-wizard.js"):
+    for fname in ("tokens.css", "icons.js", "offline-runtime.js", "setup-wizard.js", "product-tour.js"):
         shutil.copy2(HUB_ROOT / "shared" / fname, shared_out / fname)
 
     # 2. Subject-library CSS & JS (rewritten for relative paths)

@@ -515,19 +515,36 @@ window.IBSettings = (() => {
       const group = document.createElement('div');
       group.className = 'ib-settings-group';
       group.id = 'ib-settings-setup-group';
+      const hasTour = typeof window.IBHubStartTour === 'function';
       group.innerHTML = `
         <div class="ib-settings-label-row">
           <span class="ib-settings-label">Study Setup</span>
         </div>
-        <button type="button" class="ib-seg-btn active" id="ib-settings-open-setup" style="width:100%;">
-          ${I.svg('sliders', 'ib-icon-sm')} Customize Classes &amp; Topics
-        </button>
+        <div class="ib-seg-control ${hasTour ? 'cols-2' : ''}" role="group" aria-label="Study setup">
+          <button type="button" class="ib-seg-btn active" id="ib-settings-open-setup">
+            ${I.svg('sliders', 'ib-icon-sm')} Classes &amp; Topics
+          </button>
+          ${
+            hasTour
+              ? `<button type="button" class="ib-seg-btn" id="ib-settings-start-tour">
+                   ${I.svg('lightbulb', 'ib-icon-sm')} Quick Tour
+                 </button>`
+              : ''
+          }
+        </div>
       `;
       body.appendChild(group);
       group.querySelector('#ib-settings-open-setup').addEventListener('click', () => {
         close();
         window.IBHubOpenSetup(1);
       });
+      const tourBtn = group.querySelector('#ib-settings-start-tour');
+      if (tourBtn) {
+        tourBtn.addEventListener('click', () => {
+          close();
+          setTimeout(() => window.IBHubStartTour(true), 120);
+        });
+      }
     }
     backdrop.classList.add('open');
     backdrop.setAttribute('aria-hidden', 'false');
