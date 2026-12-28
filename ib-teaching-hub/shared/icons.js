@@ -75,8 +75,34 @@ window.IBIcons = (() => {
       <rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/>
       <rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/>
     `,
+    home: `
+      <path d="M3.5 10.5L12 3.5l8.5 7"/>
+      <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/>
+      <path d="M9.5 21v-6a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v6"/>
+    `,
     'arrow-left': `<path d="M19 12H5"/><polyline points="11 18 5 12 11 6"/>`,
     'arrow-right': `<path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/>`,
+    'arrow-up-right': `<line x1="6" y1="18" x2="18" y2="6"/><polyline points="9 6 18 6 18 15"/>`,
+    point: `
+      <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>
+      <line x1="12" y1="3.5" x2="12" y2="7"/>
+      <line x1="12" y1="17" x2="12" y2="20.5"/>
+      <line x1="3.5" y1="12" x2="7" y2="12"/>
+      <line x1="17" y1="12" x2="20.5" y2="12"/>
+    `,
+    type: `
+      <polyline points="5 7 5 4.5 19 4.5 19 7"/>
+      <line x1="12" y1="4.5" x2="12" y2="19.5"/>
+      <line x1="8.5" y1="19.5" x2="15.5" y2="19.5"/>
+    `,
+    undo: `
+      <polyline points="8 7 4 11 8 15"/>
+      <path d="M4 11h10a5 5 0 1 1 0 10h-2"/>
+    `,
+    redo: `
+      <polyline points="16 7 20 11 16 15"/>
+      <path d="M20 11H10a5 5 0 1 0 0 10h2"/>
+    `,
     shuffle: `
       <polyline points="16 3 21 3 21 8"/>
       <line x1="4" y1="20" x2="21" y2="3"/>

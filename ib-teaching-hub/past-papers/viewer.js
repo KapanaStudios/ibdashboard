@@ -81,7 +81,7 @@
     const railCloseBtn = document.getElementById('btn-rail-close');
     if (railCloseBtn) railCloseBtn.innerHTML = I.svg('x', 'ib-icon-sm');
     const hubBtn = document.getElementById('btn-hub-home');
-    if (hubBtn) hubBtn.innerHTML = `${I.svg('hub', 'ib-icon-sm')} <span class="btn-label">Hub</span>`;
+    if (hubBtn) hubBtn.innerHTML = `${I.svg('home', 'ib-icon-sm')} <span class="btn-label">Hub</span>`;
     const bookletBtn = document.getElementById('btn-data-booklet');
     if (bookletBtn) bookletBtn.innerHTML = `${I.svg('book', 'ib-icon-sm')} <span class="btn-label">Data Booklet</span>`;
     const randTopBtn = document.getElementById('btn-random-top');
@@ -815,18 +815,22 @@
           <div class="draw-tools-group">
             <button type="button" class="draw-tool-btn active" data-tool="pen" title="Pen" aria-label="Pen">${I ? I.svg('pencil', 'ib-icon-sm') : ''}<span class="draw-btn-label"> Pen</span></button>
             <button type="button" class="draw-tool-btn" data-tool="line" title="Line" aria-label="Line">${I ? I.svg('ruler', 'ib-icon-sm') : ''}<span class="draw-btn-label"> Line</span></button>
-            <button type="button" class="draw-tool-btn" data-tool="arrow" title="Arrow" aria-label="Arrow">↗<span class="draw-btn-label"> Arrow</span></button>
-            <button type="button" class="draw-tool-btn" data-tool="point" title="Point" aria-label="Point">✕<span class="draw-btn-label"> Point</span></button>
-            <button type="button" class="draw-tool-btn" data-tool="label" title="Label" aria-label="Label"><span class="draw-btn-label">Label</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="arrow" title="Arrow" aria-label="Arrow">${I ? I.svg('arrow-up-right', 'ib-icon-sm') : '↗'}<span class="draw-btn-label"> Arrow</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="point" title="Plot Point" aria-label="Plot Point">${I ? I.svg('point', 'ib-icon-sm') : '⊕'}<span class="draw-btn-label"> Point</span></button>
+            <button type="button" class="draw-tool-btn" data-tool="label" title="Text Label" aria-label="Text Label">${I ? I.svg('type', 'ib-icon-sm') : 'T'}<span class="draw-btn-label"> Label</span></button>
           </div>
-          <div class="draw-tools-group">
-            <button type="button" class="draw-color-dot active" data-color="#2563eb" style="background:#2563eb;" title="Blue" aria-label="Blue"></button>
-            <button type="button" class="draw-color-dot" data-color="#dc2626" style="background:#dc2626;" title="Red" aria-label="Red"></button>
-            <button type="button" class="draw-color-dot" data-color="#059669" style="background:#059669;" title="Green" aria-label="Green"></button>
-            <button type="button" class="draw-color-dot" data-color="ink" style="background:#475569;" title="Ink" aria-label="Ink"></button>
-            <button type="button" class="draw-tool-btn" data-draw-act="undo" title="Undo" aria-label="Undo">↩<span class="draw-btn-label"> Undo</span></button>
-            <button type="button" class="draw-tool-btn" data-draw-act="redo" title="Redo" aria-label="Redo">↪<span class="draw-btn-label"> Redo</span></button>
-            <button type="button" class="draw-tool-btn" data-draw-act="clear" title="Clear canvas" aria-label="Clear canvas">${I ? I.svg('trash', 'ib-icon-sm') : ''}<span class="draw-btn-label"> Clear</span></button>
+          <div class="draw-toolbar-secondary">
+            <div class="draw-colors-group">
+              <button type="button" class="draw-color-dot active" data-color="#2563eb" style="background:#2563eb;" title="Blue" aria-label="Blue"></button>
+              <button type="button" class="draw-color-dot" data-color="#dc2626" style="background:#dc2626;" title="Red" aria-label="Red"></button>
+              <button type="button" class="draw-color-dot" data-color="#059669" style="background:#059669;" title="Green" aria-label="Green"></button>
+              <button type="button" class="draw-color-dot" data-color="ink" style="background:#57534e;" title="Ink" aria-label="Ink"></button>
+            </div>
+            <div class="draw-actions-group">
+              <button type="button" class="draw-tool-btn" data-draw-act="undo" title="Undo" aria-label="Undo">${I ? I.svg('undo', 'ib-icon-sm') : '↩'}<span class="draw-btn-label"> Undo</span></button>
+              <button type="button" class="draw-tool-btn" data-draw-act="redo" title="Redo" aria-label="Redo">${I ? I.svg('redo', 'ib-icon-sm') : '↪'}<span class="draw-btn-label"> Redo</span></button>
+              <button type="button" class="draw-tool-btn" data-draw-act="clear" title="Clear canvas" aria-label="Clear canvas">${I ? I.svg('trash', 'ib-icon-sm') : ''}<span class="draw-btn-label"> Clear</span></button>
+            </div>
           </div>
         </div>
         <div class="draw-canvas-wrap">
@@ -1648,8 +1652,45 @@
       return cfg.yMin + (1 - (cy - margin.t) / plotH) * (cfg.yMax - cfg.yMin);
     }
 
+    function getCanvasPalette() {
+      const isDark = theme === 'dark';
+      const isWarm = document.documentElement.getAttribute('data-style') === 'warm';
+      if (isWarm) {
+        return isDark
+          ? {
+              bg: '#191714',
+              grid: 'rgba(184, 176, 162, 0.14)',
+              axis: '#c7bfb1',
+              text: '#8c8477',
+              ink: '#f2eee6'
+            }
+          : {
+              bg: '#fffdf9',
+              grid: 'rgba(120, 113, 108, 0.22)',
+              axis: '#44403c',
+              text: '#78716c',
+              ink: '#1c1917'
+            };
+      }
+      return isDark
+        ? {
+            bg: '#0f172a',
+            grid: 'rgba(148, 163, 184, 0.16)',
+            axis: '#cbd5e1',
+            text: '#94a3b8',
+            ink: '#f3f4f6'
+          }
+        : {
+            bg: '#ffffff',
+            grid: 'rgba(148, 163, 184, 0.28)',
+            axis: '#334155',
+            text: '#64748b',
+            ink: '#111827'
+          };
+    }
+
     function resolveStrokeColor(c) {
-      if (c === 'ink') return theme === 'dark' ? '#f3f4f6' : '#111827';
+      if (c === 'ink') return getCanvasPalette().ink;
       return c;
     }
 
@@ -1704,8 +1745,8 @@
     }
 
     function redraw() {
-      const isDark = theme === 'dark';
-      ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
       if (bgImg) {
@@ -1716,9 +1757,9 @@
       }
 
       if (isGraph) {
-        const gridCol = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.28)';
-        const axisCol = isDark ? '#cbd5e1' : '#334155';
-        const textCol = isDark ? '#94a3b8' : '#64748b';
+        const gridCol = pal.grid;
+        const axisCol = pal.axis;
+        const textCol = pal.text;
         ctx.font = '600 11px ui-monospace, Menlo, monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -2466,7 +2507,7 @@
     window.addEventListener('ib-settings-change', (e) => {
       const changed = e.detail && e.detail.changed;
       syncThemeButton();
-      if (changed === 'theme') {
+      if (changed === 'theme' || changed === 'style') {
         renderStage();
       } else if (changed === 'ui') {
         if (!isPhoneUi()) setMobileRailOpen(false);

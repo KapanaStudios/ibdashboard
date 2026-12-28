@@ -77,6 +77,9 @@
       border-color: var(--border-strong);
       background: var(--surface-alt);
     }
+    .phone-streak-pill {
+      display: none;
+    }
 
     /* Compact Metric Strip */
     .stats-strip {
@@ -704,6 +707,37 @@
     .open-starred-btn.has-starred svg polygon {
       fill: currentColor;
     }
+    .open-daily-btn {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: border-color 0.14s, background 0.14s, filter 0.14s;
+    }
+    .open-daily-btn.done {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+    .open-daily-btn.pending {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+    .daily-pending-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
 
     /* Quick-Jump Lessons */
     .quick-section[hidden] { display: none; }
@@ -800,45 +834,50 @@
     }
     html[data-ui="phone"] .header-actions {
       width: 100%;
-      gap: 8px;
+      flex-wrap: nowrap;
+      gap: 7px;
     }
     html[data-ui="phone"] .nav-btn {
       min-height: 40px;
-      padding: 8px 12px;
+      padding: 8px 11px;
       font-size: 13px;
       justify-content: center;
+      white-space: nowrap;
+    }
+    html[data-ui="phone"] .phone-streak-pill {
+      display: inline-flex;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      cursor: default;
+      flex-shrink: 0;
+    }
+    html[data-ui="phone"] .phone-streak-pill:hover {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
     }
     html[data-ui="phone"] #nav-bank-link {
       flex: 1;
+      min-width: 0;
     }
-    html[data-ui="phone"] #btn-theme {
+    html[data-ui="phone"] #btn-theme,
+    html[data-ui="phone"] #local-pdf-link {
       display: none;
     }
 
-    html[data-ui="phone"] .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 16px;
-      padding: 14px 16px;
-      margin-bottom: 22px;
-    }
-    html[data-ui="phone"] .stat-sep {
+    html[data-ui="phone"] .stats-strip,
+    html[data-ui="phone"] .daily-section-head,
+    html[data-ui="phone"] .daily-panel,
+    html[data-ui="phone"] #cal-streak-pill,
+    html[data-ui="phone"] #cal-detail {
       display: none;
-    }
-    html[data-ui="phone"] .stat-item {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-    html[data-ui="phone"] .stat-val {
-      font-size: 18px;
-    }
-    html[data-ui="phone"] .stat-lbl {
-      font-size: 12px;
     }
 
     html[data-ui="phone"] .section-head {
-      margin: 24px 0 12px;
+      margin: 20px 0 12px;
       gap: 4px;
     }
     html[data-ui="phone"] .section-title {
@@ -846,11 +885,13 @@
     }
     html[data-ui="phone"] .daily-hub-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 0;
     }
-    html[data-ui="phone"] .daily-panel,
     html[data-ui="phone"] .calendar-panel {
-      padding: 16px;
+      padding: 14px 15px;
+    }
+    html[data-ui="phone"] .calendar-panel .panel-head {
+      margin-bottom: 8px !important;
     }
     html[data-ui="phone"] .panel-title {
       font-size: 17px;
@@ -931,8 +972,22 @@
     html[data-ui="phone"] .quick-card:hover {
       transform: none;
     }
-    html[data-ui="phone"] .open-class-btn,
-    html[data-ui="phone"] .open-pp-btn,
+    html[data-ui="phone"] .cls-actions {
+      flex-wrap: wrap;
+    }
+    html[data-ui="phone"] .open-class-btn {
+      flex: 1 1 48%;
+      min-height: 42px;
+    }
+    html[data-ui="phone"] .open-daily-btn {
+      display: inline-flex;
+      flex: 1 1 38%;
+      min-height: 42px;
+    }
+    html[data-ui="phone"] .open-pp-btn {
+      flex: 1 1 45%;
+      min-height: 42px;
+    }
     html[data-ui="phone"] .open-starred-btn {
       min-height: 42px;
     }
@@ -947,6 +1002,7 @@
         <p class="sub" id="hub-subtitle">Classes, syllabus topic libraries, and daily past paper practice.</p>
       </div>
       <div class="header-actions">
+        <span class="nav-btn phone-streak-pill" id="phone-streak-pill" title="Daily Streak" aria-label="Daily Streak">0d</span>
         <a href="/past-papers/" class="nav-btn" id="nav-bank-link">Past Paper Bank</a>
         <a id="local-pdf-link" href="/past-papers/pdf-library/index.html" class="nav-btn">Past Paper PDFs</a>
         <button type="button" class="nav-btn" id="btn-theme">Dark</button>
@@ -956,7 +1012,7 @@
 
     <section class="stats-strip" id="stats-row" aria-label="Study Summary"></section>
 
-    <div class="section-head">
+    <div class="section-head daily-section-head">
       <div class="section-title-wrap">
         <span class="accent-tick"></span>
         <h2 class="section-title">Daily Practice &amp; Study Calendar</h2>
@@ -1126,6 +1182,7 @@
         renderDailyPicker(progressData);
         renderDailyCards(progressData);
         renderCalendar();
+        renderStatsAndClasses();
       } catch (err) {
         console.error(err);
       }
@@ -1409,6 +1466,11 @@
       const stSolved = statClasses.reduce((s, c) => s + (c.solvedPastPaperCount || 0), 0);
       const stStreak = progressData.streak || 0;
 
+      const phoneStreakEl = document.getElementById('phone-streak-pill');
+      if (phoneStreakEl) {
+        phoneStreakEl.innerHTML = `${I.svg('flame', 'ib-icon-sm')} ${stStreak}d`;
+      }
+
       document.getElementById('stats-row').innerHTML = `
         <div class="stat-item"><span class="stat-val">${statClasses.length}</span><span class="stat-lbl">${isFiltered ? 'My Classes' : 'Classes'}</span></div>
         <div class="stat-sep"></div>
@@ -1429,6 +1491,11 @@
         toggleAllBtn.setAttribute('hidden', '');
       }
 
+      const dailyBySlug = new Map();
+      (progressData.dailyCards || []).forEach((dc) => {
+        if (dc && dc.classSlug) dailyBySlug.set(dc.classSlug, dc);
+      });
+
       document.getElementById('class-grid').innerHTML = activeClasses
         .map((cls) => {
           const pct = cls.pastPaperCount ? Math.round((cls.solvedPastPaperCount / cls.pastPaperCount) * 100) : 0;
@@ -1439,6 +1506,14 @@
           if (cls.lessonCount) {
             summaryParts.push(`${cls.lessonCount} ${cls.lessonCount === 1 ? 'lesson' : 'lessons'}`);
           }
+
+          const dailyCard = dailyBySlug.get(cls.slug);
+          const dailyBtnHtml =
+            dailyCard && dailyCard.hasQuestions && dailyCard.dailyUrl
+              ? dailyCard.completedToday
+                ? `<a class="open-daily-btn done" href="${esc(dailyCard.dailyUrl)}" title="Today's daily question solved">${I.svg('check', 'ib-icon-sm')} Daily</a>`
+                : `<a class="open-daily-btn pending" href="${esc(dailyCard.dailyUrl)}" title="Solve today's daily question"><span class="daily-pending-dot" aria-hidden="true"></span> Daily</a>`
+              : '';
 
           return `
             <article class="class-card" data-subject="${esc(cls.slug)}">
@@ -1459,6 +1534,7 @@
               </div>` : ''}
               <div class="cls-actions">
                 <a class="open-class-btn" href="${esc(cls.homeUrl)}">Open Class ${I.svg('arrow-right', 'ib-icon-sm')}</a>
+                ${dailyBtnHtml}
                 ${cls.pastPapersUrl ? `<a class="open-pp-btn" href="${esc(cls.pastPapersUrl)}">Bank</a>` : ''}
                 ${cls.starredPapersUrl ? `<a class="open-starred-btn ${cls.starredPastPaperCount ? 'has-starred' : ''}" href="${esc(cls.starredPapersUrl)}" title="Starred Questions">${I.svg('star', 'ib-icon-sm')} ${cls.starredPastPaperCount || 0}</a>` : ''}
               </div>
