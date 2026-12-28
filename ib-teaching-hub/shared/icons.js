@@ -238,6 +238,11 @@ window.IBIcons = (() => {
       <rect x="6" y="12" width="3" height="7.5" rx="0.6"/>
       <rect x="10.5" y="7" width="3" height="12.5" rx="0.6"/>
       <rect x="15" y="10" width="3" height="9.5" rx="0.6"/>
+    `,
+    integral: `
+      <path d="M16.2 4.2c-1.8 0-2.8 1.2-3.2 3.9l-2 7.8c-.4 2.7-1.4 3.9-3.2 3.9"/>
+      <circle cx="16.8" cy="4.6" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="7.2" cy="19.4" r="1" fill="currentColor" stroke="none"/>
     `
   };
 

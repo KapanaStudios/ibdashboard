@@ -777,6 +777,11 @@ html[data-ui="phone"] .ib-seg-btn {
   overflow-y: auto;
   flex: 1;
   min-height: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ib-setup-body::-webkit-scrollbar {
+  display: none;
 }
 .ib-setup-body.anim-forward {
   animation: ibSetupStepForward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -824,6 +829,8 @@ html[data-ui="phone"] .ib-seg-btn {
   font-family: var(--font-sans);
   cursor: pointer;
   transition: border-color 0.16s, background 0.16s, transform 0.14s;
+}
+.ib-setup-modal.is-intro .ib-setup-cls-card {
   animation: ibSetupCardIn 280ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 35ms) backwards;
 }
 .ib-setup-cls-card:hover {
@@ -915,11 +922,18 @@ html[data-ui="phone"] .ib-seg-btn {
   text-align: left;
   transition: background 0.14s;
 }
-.ib-setup-acc-head:hover:not(:disabled) {
+.ib-setup-acc-head:hover:not(.is-static) {
   background: var(--surface-alt);
 }
-.ib-setup-acc-head:disabled {
+.ib-setup-acc-head.is-static {
   cursor: default;
+}
+.ib-setup-inline-all {
+  font-size: 11.5px;
+  padding: 2px 6px;
+}
+.ib-setup-inline-all[hidden] {
+  display: none;
 }
 .ib-setup-acc-left {
   display: inline-flex;

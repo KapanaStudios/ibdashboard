@@ -46,7 +46,7 @@ window.IBSetupWizard = (() => {
       if (t.startsWith('topic 2')) return 'curve';
       if (t.startsWith('topic 3')) return 'triangle';
       if (t.startsWith('topic 4')) return 'bar-chart';
-      if (t.startsWith('topic 5')) return 'math-aa-hl';
+      if (t.startsWith('topic 5')) return 'integral';
       if (t.includes('past exam')) return 'file-text';
     }
     if (slug === 'math-ai') {
@@ -139,34 +139,29 @@ window.IBSetupWizard = (() => {
       const next = el.getBoundingClientRect();
       if (!next.width || !next.height) return;
 
-      const dx = prev.left - next.left;
-      const dy = prev.top - next.top;
-      const sx = prev.width / next.width;
-      const sy = prev.height / next.height;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02) {
-        return;
-      }
+      // Translate-only FLIP (no scaleX/scaleY distortion so text never squishes)
+      const dx = Math.max(-180, Math.min(180, prev.left - next.left));
+      const dy = Math.max(-220, Math.min(220, prev.top - next.top));
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
 
-      const delay = Math.min(staggerIdx * 28, 120);
+      const delay = Math.min(staggerIdx * 24, 96);
       staggerIdx += 1;
-      el.style.transformOrigin = 'top left';
       el.style.transition = 'none';
-      el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
-      el.style.opacity = '0.88';
+      el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      el.style.opacity = '0.35';
 
       requestAnimationFrame(() => {
         el.getBoundingClientRect();
-        el.style.transition = `transform 360ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, opacity 260ms ease ${delay}ms`;
-        el.style.transform = 'none';
+        el.style.transition = `transform 340ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, opacity 240ms ease-out ${delay}ms`;
+        el.style.transform = 'translate3d(0, 0, 0)';
         el.style.opacity = '1';
         const cleanup = () => {
           el.style.transition = '';
           el.style.transform = '';
-          el.style.transformOrigin = '';
           el.style.opacity = '';
         };
         el.addEventListener('transitionend', cleanup, { once: true });
-        setTimeout(cleanup, 480 + delay);
+        setTimeout(cleanup, 460 + delay);
       });
     });
   }
@@ -177,6 +172,7 @@ window.IBSetupWizard = (() => {
     const prevStep = state.step;
     const shouldMorph = (prevStep === 1 && nextStep === 2) || (prevStep === 2 && nextStep === 1);
     const prevRects = shouldMorph ? captureMorphRects() : null;
+    state.didIntroAnim = true;
     state.step = nextStep;
     state.transitionDir = nextStep > prevStep ? 'forward' : 'back';
     render({ animateBody: !shouldMorph });
@@ -359,34 +355,29 @@ window.IBSetupWizard = (() => {
 
         return `
           <div class="ib-setup-acc ${isOpen ? 'open' : ''}" data-subject="${esc(cls.slug)}" data-morph-slug="${esc(cls.slug)}">
-            <button
-              type="button"
-              class="ib-setup-acc-head"
-              data-toggle-acc="${esc(cls.slug)}"
-              aria-expanded="${isOpen ? 'true' : 'false'}"
-              ${hasMultiple ? '' : 'disabled'}
+            <div
+              class="ib-setup-acc-head ${hasMultiple ? '' : 'is-static'}"
+              ${hasMultiple ? `role="button" tabindex="0" data-toggle-acc="${esc(cls.slug)}" aria-expanded="${isOpen ? 'true' : 'false'}"` : ''}
             >
               <span class="ib-setup-acc-left">
                 ${I.subject(cls.slug, 'sm')}
                 <span class="ib-setup-acc-name">${esc(cls.name)}</span>
               </span>
               <span class="ib-setup-acc-right">
-                <span class="ib-setup-acc-status ${!allOn ? 'filtered' : ''}">${esc(statusText)}</span>
+                ${
+                  hasMultiple
+                    ? `<button type="button" class="ib-setup-link-btn ib-setup-inline-all" data-theme-all="${esc(cls.slug)}" ${allOn ? 'hidden' : ''}>Select all</button>`
+                    : ''
+                }
+                <span class="ib-setup-acc-status ${!allOn ? 'filtered' : ''}" data-acc-status="${esc(cls.slug)}">${esc(statusText)}</span>
                 ${hasMultiple ? `<span class="ib-setup-acc-chev">${I.svg('chevron-down', 'ib-icon-sm')}</span>` : ''}
               </span>
-            </button>
+            </div>
             ${
               hasMultiple
                 ? `
               <div class="ib-setup-acc-body-wrap">
                 <div class="ib-setup-acc-body">
-                  ${
-                    !allOn
-                      ? `<div class="ib-setup-acc-bar">
-                           <button type="button" class="ib-setup-link-btn" data-theme-all="${esc(cls.slug)}">Select all</button>
-                         </div>`
-                      : ''
-                  }
                   ${renderExpandedTopics(cls.slug, themes, selectedSet)}
                 </div>
               </div>
@@ -606,6 +597,7 @@ window.IBSetupWizard = (() => {
         : 'anim-forward'
       : '';
 
+    modal.classList.toggle('is-intro', Boolean(state.step === 1 && !state.didIntroAnim));
     modal.innerHTML = `
       <div class="ib-setup-head">
         <div>
@@ -641,42 +633,99 @@ window.IBSetupWizard = (() => {
     const closeBtn = modal.querySelector('#ib-setup-close');
     if (closeBtn) closeBtn.addEventListener('click', close);
 
-    // Step 1
+    // Step 1 (in-place DOM updates — zero flicker or animation replay)
+    function syncStep1Controls() {
+      const canAdv = state.enrolled.size > 0;
+      const nextBtnEl = modal.querySelector('#ib-setup-next');
+      if (nextBtnEl) nextBtnEl.disabled = !canAdv;
+      const selAllEl = modal.querySelector('#ib-setup-select-all');
+      if (selAllEl) {
+        selAllEl.textContent = state.enrolled.size === state.classes.length ? 'Clear all' : 'Select all';
+      }
+      modal.querySelectorAll('[data-jump-step]').forEach((p) => {
+        const n = Number(p.dataset.jumpStep);
+        p.disabled = !(!state.firstRun || n <= state.step || canAdv);
+      });
+    }
+
     const selAllBtn = modal.querySelector('#ib-setup-select-all');
     if (selAllBtn) {
       selAllBtn.addEventListener('click', () => {
-        if (state.enrolled.size === state.classes.length) {
-          state.enrolled.clear();
-        } else {
+        state.didIntroAnim = true;
+        modal.classList.remove('is-intro');
+        const selectAll = state.enrolled.size !== state.classes.length;
+        if (selectAll) {
           state.classes.forEach((c) => state.enrolled.add(c.slug));
+        } else {
+          state.enrolled.clear();
         }
         syncDailyWithEnrolled();
-        render();
+        modal.querySelectorAll('[data-toggle-cls]').forEach((card) => {
+          const on = state.enrolled.has(card.dataset.toggleCls);
+          card.classList.toggle('selected', on);
+          card.setAttribute('aria-pressed', on ? 'true' : 'false');
+          const chk = card.querySelector('.ib-setup-check');
+          if (chk) chk.innerHTML = on ? I.svg('check', 'ib-icon-sm') : '';
+        });
+        syncStep1Controls();
       });
     }
     modal.querySelectorAll('[data-toggle-cls]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        state.didIntroAnim = true;
+        modal.classList.remove('is-intro');
         const slug = btn.dataset.toggleCls;
-        if (state.enrolled.has(slug)) state.enrolled.delete(slug);
-        else state.enrolled.add(slug);
+        const on = !state.enrolled.has(slug);
+        if (on) state.enrolled.add(slug);
+        else state.enrolled.delete(slug);
         syncDailyWithEnrolled();
-        render();
+        btn.classList.toggle('selected', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const chk = btn.querySelector('.ib-setup-check');
+        if (chk) chk.innerHTML = on ? I.svg('check', 'ib-icon-sm') : '';
+        syncStep1Controls();
       });
     });
 
-    // Step 2: accordions, topics, advanced (toggle .open in-place for smooth CSS grid animation)
-    modal.querySelectorAll('[data-toggle-acc]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const slug = btn.dataset.toggleAcc;
-        const acc = btn.closest('.ib-setup-acc');
+    // Step 2: accordions, topics, advanced (all in-place — zero layout jump!)
+    function syncAccordionHeader(slug) {
+      const themes = state.classThemes[slug] || [];
+      const selectedSet = getSelectedThemesFor(slug);
+      const allOn = selectedSet.size >= themes.length;
+      const statusEl = modal.querySelector(`[data-acc-status="${slug}"]`);
+      if (statusEl) {
+        statusEl.textContent = allOn ? `All ${themes.length} topics` : `${selectedSet.size} of ${themes.length} topics`;
+        statusEl.classList.toggle('filtered', !allOn);
+      }
+      const allBtn = modal.querySelector(`[data-theme-all="${slug}"]`);
+      if (allBtn) {
+        if (allOn) allBtn.setAttribute('hidden', '');
+        else allBtn.removeAttribute('hidden');
+      }
+    }
+
+    modal.querySelectorAll('[data-toggle-acc]').forEach((head) => {
+      const toggleAcc = () => {
+        const slug = head.dataset.toggleAcc;
+        const acc = head.closest('.ib-setup-acc');
         if (state.expandedClasses.has(slug)) {
           state.expandedClasses.delete(slug);
           if (acc) acc.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
+          head.setAttribute('aria-expanded', 'false');
         } else {
           state.expandedClasses.add(slug);
           if (acc) acc.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
+          head.setAttribute('aria-expanded', 'true');
+        }
+      };
+      head.addEventListener('click', (e) => {
+        if (e.target.closest('[data-theme-all]')) return;
+        toggleAcc();
+      });
+      head.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleAcc();
         }
       });
     });
@@ -686,18 +735,28 @@ window.IBSetupWizard = (() => {
         const thName = btn.dataset.themeName;
         const cur = getSelectedThemesFor(slug);
         if (cur.has(thName)) {
-          if (cur.size > 1) cur.delete(thName);
+          if (cur.size <= 1) return;
+          cur.delete(thName);
         } else {
           cur.add(thName);
         }
         setSelectedThemesFor(slug, cur);
-        render();
+        const isNowOn = cur.has(thName);
+        btn.classList.toggle('selected', isNowOn);
+        btn.setAttribute('aria-pressed', isNowOn ? 'true' : 'false');
+        syncAccordionHeader(slug);
       });
     });
     modal.querySelectorAll('[data-theme-all]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        delete state.dailyThemes[btn.dataset.themeAll];
-        render();
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const slug = btn.dataset.themeAll;
+        delete state.dailyThemes[slug];
+        modal.querySelectorAll(`[data-theme-slug="${slug}"]`).forEach((row) => {
+          row.classList.add('selected');
+          row.setAttribute('aria-pressed', 'true');
+        });
+        syncAccordionHeader(slug);
       });
     });
     const advBtn = modal.querySelector('#ib-setup-adv-toggle');
@@ -713,15 +772,28 @@ window.IBSetupWizard = (() => {
       btn.addEventListener('click', () => {
         const slug = btn.dataset.toggleDaily;
         state.touchedDaily.add(slug);
-        if (state.daily.has(slug)) state.daily.delete(slug);
-        else state.daily.add(slug);
-        render();
+        const on = !state.daily.has(slug);
+        if (on) state.daily.add(slug);
+        else state.daily.delete(slug);
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const cls = state.classes.find((c) => c.slug === slug);
+        btn.innerHTML = `${on ? I.svg('check', 'ib-icon-sm') : I.svg(slug, 'ib-icon-sm')}<span>${esc((cls && cls.shortCode) || slug)}</span>`;
+        const metaEl = modal.querySelector('.ib-setup-adv-block .ib-settings-meta');
+        if (metaEl) metaEl.textContent = `${state.daily.size} of ${state.enrolled.size}`;
       });
     });
     modal.querySelectorAll('[data-set-mix]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.mcqPercent = Number(btn.dataset.setMix);
-        render();
+        modal.querySelectorAll('[data-set-mix]').forEach((b) => {
+          const on = Number(b.dataset.setMix) === state.mcqPercent;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        const mixObj = MIX_OPTIONS.find((m) => m.value === state.mcqPercent) || MIX_OPTIONS[0];
+        const advMeta = modal.querySelector('#ib-setup-adv-toggle .meta-code');
+        if (advMeta) advMeta.textContent = mixObj.label;
       });
     });
 
@@ -775,6 +847,7 @@ window.IBSetupWizard = (() => {
 
     state = {
       firstRun,
+      didIntroAnim: false,
       step: opts.initialStep || 1,
       transitionDir: 'forward',
       saving: false,

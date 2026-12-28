@@ -190,7 +190,7 @@ TIPS
 """
 
 
-def build_package(out_root: Path, include_progress: bool = True) -> Path:
+def build_package(out_root: Path, include_progress: bool = True, include_lessons: bool = False) -> Path:
     cfg = serve.load_config()
     classes = cfg.get("classes", [])
     known_slugs = {c["slug"] for c in classes}
@@ -328,9 +328,9 @@ def build_package(out_root: Path, include_progress: bool = True) -> Path:
                     (cls_out / "src").mkdir(parents=True, exist_ok=True)
                     shutil.copy2(ap, cls_out / "src" / asset_name)
 
-        # Compiled interactive lesson decks (dist/*.html)
+        # Compiled interactive lesson decks (dist/*.html) — omitted from web/static build by default
         dist_dir = cls_root / "dist"
-        if dist_dir.is_dir():
+        if include_lessons and dist_dir.is_dir():
             dist_out = cls_out / "dist"
             dist_out.mkdir(parents=True, exist_ok=True)
             for deck in sorted(dist_dir.glob("*.html")):
@@ -340,7 +340,7 @@ def build_package(out_root: Path, include_progress: bool = True) -> Path:
 
         # Lesson manifest & Past Paper manifest
         lm_path = cls_root / "lessons" / "manifest.json"
-        if lm_path.is_file():
+        if include_lessons and lm_path.is_file():
             lesson_manifests[slug] = json.loads(lm_path.read_text(encoding="utf-8"))
         else:
             lesson_manifests[slug] = {"topics": []}
@@ -474,8 +474,13 @@ def main() -> int:
         action="store_true",
         help="Start with empty progress instead of seeding from ib-teaching-hub/data/progress.json",
     )
+    parser.add_argument(
+        "--include-lessons",
+        action="store_true",
+        help="Include interactive lesson presentation decks in the static bundle (omitted by default for web).",
+    )
     args = parser.parse_args()
-    build_package(args.out.resolve(), include_progress=not args.fresh_progress)
+    build_package(args.out.resolve(), include_progress=not args.fresh_progress, include_lessons=args.include_lessons)
     return 0
 
 
