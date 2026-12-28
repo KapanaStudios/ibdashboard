@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Series & Differential Equations)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics HL — May 2012 Paper 3 (Series & Differential Equations)",
+  "questions": [
+    {
+      "id": "math-may12-p3-q1",
+      "label": "Limit Evaluation Using L'Hôpital's Rule",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 3 (Series & Differential Equations) — May 2012 (Q1)",
+      "subtopics": [
+        "limits",
+        "L'Hôpital's rule",
+        "differentiation",
+        "indeterminate forms"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Use L'Hôpital's Rule to find $\\displaystyle\\lim_{x \\to 0} \\frac{\\mathrm{e}^x - 1 - x\\cos x}{\\sin^2 x}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Verify the $\\frac{0}{0}$ indeterminate form and apply L'Hôpital's Rule once",
+              "explanation": "At $x = 0$, numerator $= 1 - 1 - 0 = 0$ and denominator $= 0$. Differentiate numerator (using the product rule on $x\\cos x$) and denominator.",
+              "math": "\\lim_{x \\to 0} \\frac{\\mathrm{e}^x - 1 - x\\cos x}{\\sin^2 x} = \\lim_{x \\to 0} \\frac{\\mathrm{e}^x - \\cos x + x\\sin x}{2\\sin x\\cos x}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Verify $\\frac{0}{0}$ again and apply L'Hôpital's Rule a second time",
+              "explanation": "At $x = 0$, the new limit is still $\\frac{1 - 1 + 0}{0} = \\frac{0}{0}$. Rewrite $2\\sin x\\cos x = \\sin 2x$ and differentiate again.",
+              "math": "= \\lim_{x \\to 0} \\frac{\\mathrm{e}^x + \\sin x + \\sin x + x\\cos x}{2\\cos 2x} = \\lim_{x \\to 0} \\frac{\\mathrm{e}^x + 2\\sin x + x\\cos x}{2\\cos 2x}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $x = 0$",
+              "explanation": "Evaluate the resulting continuous expression at $x = 0$.",
+              "math": "= \\frac{1 + 0 + 0}{2(1)} = \\frac{1}{2} \\; (= 0.5)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Apply L'Hôpital's Rule to $\\frac{0}{0}$ form: $\\lim_{x \\to 0} \\frac{\\mathrm{e}^x - \\cos x + x\\sin x}{2\\sin x\\cos x}$ [M1A1]",
+            "Recognize $\\frac{0}{0}$ again and apply L'Hôpital's Rule a second time [(M1)]",
+            "$\\lim_{x \\to 0} \\frac{\\mathrm{e}^x + \\sin x + \\sin x + x\\cos x}{2\\cos 2x}$ [A1]",
+            "Substitute $x = 0$ [(M1)] $\\implies 0.5$ [A1]"
+          ],
+          "examinerNotes": "Replacing $2\\sin x\\cos x$ with $\\sin 2x$ before the second differentiation makes the denominator derivative $2\\cos 2x$ clean and error-free."
+        }
+      ]
+    },
+    {
+      "id": "math-may12-p3-q2",
+      "label": "Euler's Method, Maclaurin Series, and Separable Differential Equation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 21,
+      "source": "IB Math HL Paper 3 (Series & Differential Equations) — May 2012 (Q2)",
+      "subtopics": [
+        "differential equations",
+        "Euler's method",
+        "Maclaurin series",
+        "separation of variables",
+        "vertical asymptotes"
+      ],
+      "context": "Consider the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{y^2}{1 + x}$, where $x > -1$ and $y = 1$ when $x = 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use Euler's method, with a step length of $0.1$, to find an approximate value of $y$ when $x = 0.5$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Set up Euler's recurrence formula",
+              "explanation": "From the IB Data Booklet, $x_{n+1} = x_n + h$ and $y_{n+1} = y_n + h\\,f(x_n, y_n)$ with $h = 0.1$, $f(x, y) = \\frac{y^2}{1 + x}$, and $(x_0, y_0) = (0, 1)$.",
+              "math": "y_{n+1} = y_n + 0.1\\left(\\frac{y_n^2}{1 + x_n}\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute the first two steps $y_1$ and $y_2$",
+              "explanation": "Iterate from $x_0 = 0$ to $x_2 = 0.2$.",
+              "math": "y_1 = 1 + 0.1\\left(\\frac{1^2}{1}\\right) = 1.1; \\qquad y_2 = 1.1 + 0.1\\left(\\frac{1.1^2}{1.1}\\right) = 1.1 + 0.11 = 1.21",
+              "markTag": "A1(M1)A1"
+            },
+            {
+              "label": "Continue iterating to $x_5 = 0.5$",
+              "explanation": "Keep full precision in intermediate values and round the final answer to 3 significant figures.",
+              "math": "y_3 = 1.21 + 0.1\\left(\\frac{1.21^2}{1.2}\\right) \\approx 1.33201; \\quad y_4 \\approx 1.46850; \\quad y_5 \\approx 1.62253 \\approx 1.62",
+              "markTag": "(A1)(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt Euler's step $y_{n+1} = y_n + 0.1 f(x_n, y_n)$ with $x_0 = 0, y_0 = 1$ [(M1)]",
+            "$y_1 = 1.1$ [A1]",
+            "$y_2 = 1.1 + 0.1\\left(\\frac{1.1^2}{1.1}\\right) = 1.21$ [(M1)A1]",
+            "$y_3 = 1.3320$ [(A1)]; $y_4 = 1.4685$ [(A1)]",
+            "$y_5 = 1.62$ (3 s.f.) [A1]"
+          ],
+          "examinerNotes": "Never round intermediate Euler values to 3 s.f. before the final step—store them in your GDC to avoid cumulative rounding drift."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "(i) Show that $\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\dfrac{2y^3 - y^2}{(1 + x)^2}$.\n(ii) Hence find the Maclaurin series for $y$, up to and including the term in $x^2$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "(i) Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y^2}{1 + x}$ implicitly using the quotient rule",
+              "explanation": "Apply the quotient rule with respect to $x$, remembering $\\frac{\\mathrm{d}}{\\mathrm{d}x}(y^2) = 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{(1 + x)\\left(2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) - y^2(1)}{(1 + x)^2}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y^2}{1 + x}$ and simplify",
+              "explanation": "The $(1 + x)$ factors cancel in the first numerator term.",
+              "math": "= \\frac{(1 + x)\\cdot 2y\\left(\\frac{y^2}{1 + x}\\right) - y^2}{(1 + x)^2} = \\frac{2y^3 - y^2}{(1 + x)^2}",
+              "markTag": "M1A1AG"
+            },
+            {
+              "label": "(ii) Evaluate derivatives at $x = 0$ and write the Maclaurin polynomial",
+              "explanation": "At $x = 0$, $y(0) = 1$, $y'(0) = \\frac{1^2}{1} = 1$, and $y''(0) = \\frac{2(1)^3 - 1^2}{1^2} = 1$. Substitute into $y(0) + y'(0)x + \\frac{y''(0)}{2!}x^2$ from the IB Data Booklet.",
+              "math": "y \\approx 1 + x + \\frac{x^2}{2}",
+              "markTag": "(M1)A1A1"
+            }
+          ],
+          "markscheme": [
+            "(i) Quotient rule + implicit differentiation [M1]: $\\frac{(1+x)2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} - y^2}{(1+x)^2}$ [A1A1]",
+            "Substitute $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y^2}{1+x}$ [M1A1] to obtain $\\frac{2y^3 - y^2}{(1+x)^2}$ [AG]",
+            "(ii) Use $y(0) + y'(0)x + \\frac{y''(0)}{2!}x^2$ [(M1)]; $y(0)=1, y'(0)=1, y''(0)=1$ [A1]; $1 + x + \\frac{x^2}{2}$ [A1]"
+          ],
+          "examinerNotes": "Quick sanity check: $1 + 0.5 + \\frac{0.5^2}{2} = 1.625$, right in line with Euler's $1.62$!"
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "(i) Solve the differential equation.\n(ii) Find the value of $a$ for which $y \\to \\infty$ as $x \\to a$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "(i) Separate variables and integrate",
+              "explanation": "Rewrite as $y^{-2}\\,\\mathrm{d}y = \\frac{1}{1 + x}\\,\\mathrm{d}x$ and integrate both sides (noting $1 + x > 0$ since $x > -1$).",
+              "math": "\\int \\frac{1}{y^2}\\,\\mathrm{d}y = \\int \\frac{1}{1 + x}\\,\\mathrm{d}x \\implies -\\frac{1}{y} = \\ln(1 + x) + c",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the initial condition $y(0) = 1$ and solve for $y$",
+              "explanation": "Substitute $x = 0, y = 1$ to find $c = -1$, then take the reciprocal.",
+              "math": "-1 = \\ln 1 + c \\implies c = -1 \\implies \\frac{1}{y} = 1 - \\ln(1 + x) \\implies y = \\frac{1}{1 - \\ln(1 + x)}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "(ii) Find the vertical asymptote $x = a$",
+              "explanation": "$y \\to \\infty$ when the denominator $1 - \\ln(1 + x) \\to 0$.",
+              "math": "\\ln(1 + a) = 1 \\implies 1 + a = \\mathrm{e} \\implies a = \\mathrm{e} - 1",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(i) Separating variables $\\int \\frac{1}{y^2}\\,\\mathrm{d}y = \\int \\frac{1}{1+x}\\,\\mathrm{d}x$ [M1]; $-\\frac{1}{y} = \\ln(1+x) + c$ [A1]",
+            "Initial condition $-1 = \\ln 1 + c \\implies c = -1$ [M1]; $y = \\frac{1}{1 - \\ln(1 + x)}$ [A1]",
+            "(ii) $y \\to \\infty$ when $\\ln(1 + x) \\to 1$ [(M1)] $\\implies a = \\mathrm{e} - 1$ (do not accept $x = \\mathrm{e} - 1$) [A1]"
+          ],
+          "examinerNotes": "Pay attention to the markscheme note in (ii): state $a = \\mathrm{e} - 1$ (or $x \\to \\mathrm{e} - 1$), NOT $x = \\mathrm{e} - 1$, because $y$ is undefined at $x = \\mathrm{e} - 1$."
+        }
+      ]
+    },
+    {
+      "id": "math-may12-p3-q3",
+      "label": "First-Order Linear Differential Equation via Integrating Factor",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 3 (Series & Differential Equations) — May 2012 (Q3)",
+      "subtopics": [
+        "differential equations",
+        "integrating factor",
+        "integration by parts"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the general solution of the differential equation $t\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = \\cos t - 2y$, for $t > 0$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Write in standard linear form and find the integrating factor",
+              "explanation": "Divide by $t > 0$ to obtain $\\frac{\\mathrm{d}y}{\\mathrm{d}t} + \\frac{2}{t}y = \\frac{\\cos t}{t}$. From the IB Data Booklet, the integrating factor is $\\mathrm{e}^{\\int P(t)\\,\\mathrm{d}t}$.",
+              "math": "\\text{IF} = \\mathrm{e}^{\\int \\frac{2}{t}\\,\\mathrm{d}t} = \\mathrm{e}^{2\\ln t} = t^2 \\quad (t > 0)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through by $t^2$ and integrate",
+              "explanation": "The left-hand side becomes the exact derivative $\\frac{\\mathrm{d}}{\\mathrm{d}t}(t^2y)$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}t}(t^2y) = t\\cos t \\implies t^2y = \\int t\\cos t\\,\\mathrm{d}t",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Integrate by parts and divide by $t^2$",
+              "explanation": "Set $u = t, \\mathrm{d}v = \\cos t\\,\\mathrm{d}t$ so $\\mathrm{d}u = \\mathrm{d}t, v = \\sin t$. Don't forget the constant of integration $C$ before dividing by $t^2$!",
+              "math": "t^2y = t\\sin t - \\int \\sin t\\,\\mathrm{d}t = t\\sin t + \\cos t + C \\implies y = \\frac{\\sin t}{t} + \\frac{\\cos t + C}{t^2}",
+              "markTag": "(M1)A1A1"
+            }
+          ],
+          "markscheme": [
+            "Recognize first-order linear DE and attempt integrating factor [M1]; $\\text{IF} = t^2$ [A1]",
+            "$t^2y = \\int t\\cos t\\,\\mathrm{d}t$ [M1A1]",
+            "Integration by parts with $u = t, v' = \\cos t$ [(M1)] $\\implies t\\sin t + \\cos t + C$ [A1]",
+            "$y = \\frac{\\sin t}{t} + \\frac{\\cos t + C}{t^2}$ [A1]"
+          ],
+          "examinerNotes": "Always add $+C$ BEFORE dividing by $t^2$! Writing $y = \\frac{\\sin t}{t} + \\frac{\\cos t}{t^2} + C$ is a classic mistake that loses the final A1."
+        }
+      ]
+    },
+    {
+      "id": "math-may12-p3-q4",
+      "label": "Convergence of Sequences, Epsilon-N Definition, and Series Divergence",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math HL Paper 3 (Series & Differential Equations) — May 2012 (Q4)",
+      "subtopics": [
+        "sequences",
+        "limits",
+        "epsilon-N definition",
+        "comparison test",
+        "harmonic series"
+      ],
+      "context": "The sequence $\\{u_n\\}$ is defined by $u_n = \\dfrac{3n + 2}{2n - 1}$, for $n \\in \\mathbb{Z}^+$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the sequence converges to a limit $L$, the value of which should be stated.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Divide numerator and denominator by $n$ and take the limit",
+              "explanation": "Rewrite $u_n$ in terms of $\\frac{1}{n}$ and use $\\lim_{n \\to \\infty}\\frac{1}{n} = 0$.",
+              "math": "u_n = \\frac{3 + \\frac{2}{n}}{2 - \\frac{1}{n}} \\xrightarrow{n \\to \\infty} \\frac{3 + 0}{2 - 0} = \\frac{3}{2} \\implies L = \\frac{3}{2}",
+              "markTag": "M1(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Divide top and bottom by $n$: $u_n = \\frac{3 + 2/n}{2 - 1/n}$ (or $u_n = \\frac{3}{2} + \\frac{7}{2(2n-1)}$) [M1]",
+            "Use $\\lim_{n \\to \\infty} \\frac{1}{n} = 0$ [(M1)]",
+            "$L = \\frac{3}{2}$ [A1]"
+          ],
+          "examinerNotes": "Writing $u_n = \\frac{3}{2} + \\frac{7}{2(2n - 1)}$ immediately helps with parts (b) and (d) as well."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the least value of the integer $N$ such that $|u_n - L| < \\varepsilon$, for all $n > N$ where:\n(i) $\\varepsilon = 0.1$;\n(ii) $\\varepsilon = 0.00001$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Simplify $|u_n - L|$ and solve $|u_n - L| < \\varepsilon$ for $n$",
+              "explanation": "Compute $u_n - \\frac{3}{2}$ over a common denominator. Since $2n - 1 > 0$ for all $n \\in \\mathbb{Z}^+$, the absolute value bars drop.",
+              "math": "|u_n - L| = \\left|\\frac{3n + 2}{2n - 1} - \\frac{3}{2}\\right| = \\frac{7}{2(2n - 1)} < \\varepsilon \\implies n > \\frac{1}{2}\\left(\\frac{7}{2\\varepsilon} + 1\\right)",
+              "markTag": "(A1)(M1)"
+            },
+            {
+              "label": "Evaluate the least integer $N$ for both values of $\\varepsilon$",
+              "explanation": "Find the threshold $\\frac{1}{2}(\\frac{7}{2\\varepsilon} + 1)$ and take the smallest integer $N$ such that every integer $n > N$ satisfies the strict inequality.",
+              "math": "\\text{(i) } \\varepsilon = 0.1 \\implies n > 18 \\implies N = 18; \\qquad \\text{(ii) } \\varepsilon = 10^{-5} \\implies n > 175000.5 \\implies N = 175000",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$u_n - L = \\frac{7}{2(2n - 1)}$ [(A1)]",
+            "$|u_n - L| < \\varepsilon \\implies n > \\frac{1}{2}\\left(\\frac{7}{2\\varepsilon} + 1\\right)$ [(M1)]",
+            "(i) $N = 18$ [A1]",
+            "(ii) $N = 175000$ [A1]"
+          ],
+          "examinerNotes": "Watch the strict inequality $n > N$! For (ii), $n > 175000.5$ means the first valid integer $n$ is $175001$, which IS all $n > 175000$, so $N = 175000$ (not $175001$!)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "prompt": "For each of the sequences $\\left\\{\\dfrac{u_n}{n}\\right\\}$, $\\left\\{\\dfrac{1}{2 - u_n}\\right\\}$ and $\\left\\{(-1)^n u_n\\right\\}$, determine whether or not it converges.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Test $\\left\\{\\frac{u_n}{n}\\right\\}$",
+              "explanation": "Apply the product limit law using $u_n \\to \\frac{3}{2}$ and $\\frac{1}{n} \\to 0$.",
+              "math": "\\lim_{n \\to \\infty} \\frac{u_n}{n} = L \\cdot 0 = 0 \\implies \\text{converges to } 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Test $\\left\\{\\frac{1}{2 - u_n}\\right\\}$",
+              "explanation": "Since $u_n \\to \\frac{3}{2} \\neq 2$ (and $2 - u_n \\neq 0$ for all $n > 4$), the quotient limit law gives a finite limit.",
+              "math": "\\lim_{n \\to \\infty} \\frac{1}{2 - u_n} = \\frac{1}{2 - \\frac{3}{2}} = 2 \\implies \\text{converges to } 2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Test $\\left\\{(-1)^n u_n\\right\\}$",
+              "explanation": "Even terms approach $+\\frac{3}{2}$ while odd terms approach $-\\frac{3}{2}$, so the sequence oscillates and has no single limit.",
+              "math": "(-1)^{2k}u_{2k} \\to +\\frac{3}{2}, \\quad (-1)^{2k+1}u_{2k+1} \\to -\\frac{3}{2} \\implies \\text{does not converge (diverges)}",
+              "markTag": "A1R1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{u_n}{n} \\to L \\times 0 = 0$, hence converges [M1A1]",
+            "$\\frac{1}{2 - u_n} \\to \\frac{1}{2 - 3/2} = 2$, hence converges [M1A1]",
+            "$(-1)^n u_n$ does not converge [A1] because it alternates between values close to $+L$ and $-L$ [R1]"
+          ],
+          "examinerNotes": "To earn the A1 marks on convergent sequences, always state BOTH the exact limit value AND an explicit statement that the sequence converges."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Prove",
+          "prompt": "Prove that the series $\\displaystyle\\sum_{n=1}^{\\infty} (u_n - L)$ diverges.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compare with the divergent harmonic series",
+              "explanation": "From part (b), $u_n - L = \\frac{7}{2(2n - 1)} > \\frac{7}{4n} > 0$ for all $n \\ge 1$. Since $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ diverges, $\\sum_{n=1}^{\\infty} \\frac{7}{4n}$ diverges.",
+              "math": "u_n - L = \\frac{7}{4n - 2} > \\frac{7}{4n} > 0 \\implies \\sum_{n=1}^{\\infty} (u_n - L) \\text{ diverges by the comparison test}",
+              "markTag": "M1R1"
+            }
+          ],
+          "markscheme": [
+            "$u_n - L = \\frac{7}{2(2n-1)} > \\frac{7}{4n}$ (or limit comparison with $\\frac{1}{n}$) [M1]",
+            "Diverges by the comparison test with the harmonic series $\\sum \\frac{1}{n}$ [R1]"
+          ],
+          "examinerNotes": "Notice how $4n - 2 < 4n$ immediately gives $\\frac{7}{4n - 2} > \\frac{7}{4n}$, going in the exact right direction for a direct comparison test!"
+        }
+      ]
+    },
+    {
+      "id": "math-may12-p3-q5",
+      "label": "Improper Integral Convergence and Conditional Convergence of an Alternating Series",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 11,
+      "source": "IB Math HL Paper 3 (Series & Differential Equations) — May 2012 (Q5)",
+      "subtopics": [
+        "improper integrals",
+        "integration by substitution",
+        "alternating series test",
+        "integral test",
+        "conditional convergence"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the set of values of $k$ for which the improper integral $\\displaystyle\\int_2^{\\infty} \\frac{\\mathrm{d}x}{x(\\ln x)^k}$ converges.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Rewrite as a limit and substitute $u = \\ln x$",
+              "explanation": "Replace the upper limit with $R \\to \\infty$ and let $u = \\ln x$, so $\\mathrm{d}u = \\frac{1}{x}\\,\\mathrm{d}x$.",
+              "math": "\\lim_{R \\to \\infty} \\int_2^R \\frac{\\mathrm{d}x}{x(\\ln x)^k} = \\lim_{R \\to \\infty} \\int_{\\ln 2}^{\\ln R} u^{-k}\\,\\mathrm{d}u",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Evaluate the integral for $k \\neq 1$ and $k = 1$",
+              "explanation": "Handle $k = 1$ separately because $\\int u^{-1}\\,\\mathrm{d}u = \\ln u$.",
+              "math": "\\int_{\\ln 2}^{\\ln R} u^{-k}\\,\\mathrm{d}u = \\begin{cases} \\left[\\frac{u^{1-k}}{1 - k}\\right]_{\\ln 2}^{\\ln R} = \\frac{(\\ln R)^{1-k} - (\\ln 2)^{1-k}}{1 - k}, & k \\neq 1 \\\\ \\big[\\ln u\\big]_{\\ln 2}^{\\ln R} = \\ln(\\ln R) - \\ln(\\ln 2), & k = 1 \\end{cases}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Determine convergence as $R \\to \\infty$",
+              "explanation": "As $R \\to \\infty$, $\\ln R \\to \\infty$ and $\\ln(\\ln R) \\to \\infty$. Thus $(\\ln R)^{1 - k}$ tends to a finite limit ($0$) if and only if $1 - k < 0$, i.e. $k > 1$.",
+              "math": "\\text{Converges} \\iff 1 - k < 0 \\iff k > 1",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Consider $\\lim_{R \\to \\infty} \\int_2^R \\frac{\\mathrm{d}x}{x(\\ln x)^k}$ [(M1)] and substitute $u = \\ln x, \\mathrm{d}u = \\frac{\\mathrm{d}x}{x}$ [(M1)]",
+            "$\\left[-\\frac{1}{(k-1)u^{k-1}}\\right]_{\\ln 2}^{\\ln R}$ for $k \\neq 1$ [A1]",
+            "$[\\ln u]_{\\ln 2}^{\\ln R}$ for $k = 1$ [A1]",
+            "Since $\\ln R \\to \\infty$ and $\\ln(\\ln R) \\to \\infty$ as $R \\to \\infty$ [(M1)], converges iff $k > 1$ [A1]"
+          ],
+          "examinerNotes": "Never forget to check the special case $k = 1$ explicitly—that earns a dedicated A1 mark."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the series $\\displaystyle\\sum_{r=2}^{\\infty} \\frac{(-1)^r}{r\\ln r}$ is convergent but not absolutely convergent.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Prove convergence using the Alternating Series Test",
+              "explanation": "Let $a_r = \\frac{1}{r\\ln r} > 0$ for $r \\ge 2$. Since both $r$ and $\\ln r$ are strictly positive and increasing on $[2, \\infty)$, $a_r$ is strictly decreasing and tends to $0$.",
+              "math": "\\lim_{r \\to \\infty} \\frac{1}{r\\ln r} = 0 \\quad \\text{and} \\quad \\frac{1}{(r+1)\\ln(r+1)} < \\frac{1}{r\\ln r} \\; (\\forall r \\ge 2) \\implies \\text{converges by AST}",
+              "markTag": "A1A1R1"
+            },
+            {
+              "label": "Prove the series is not absolutely convergent using the Integral Test",
+              "explanation": "Consider $\\sum_{r=2}^{\\infty} \\left|\\frac{(-1)^r}{r\\ln r}\\right| = \\sum_{r=2}^{\\infty} \\frac{1}{r\\ln r}$. The function $f(x) = \\frac{1}{x\\ln x}$ is continuous, positive, and decreasing on $[2, \\infty)$. By part (a) with $k = 1$, $\\int_2^{\\infty} \\frac{\\mathrm{d}x}{x\\ln x}$ diverges.",
+              "math": "\\int_2^{\\infty} \\frac{\\mathrm{d}x}{x\\ln x} \\text{ diverges (part (a), } k = 1\\text{)} \\implies \\sum_{r=2}^{\\infty} \\frac{1}{r\\ln r} \\text{ diverges by the Integral Test}",
+              "markTag": "A1R1"
+            }
+          ],
+          "markscheme": [
+            "Terms $\\frac{1}{r\\ln r} \\to 0$ as $r \\to \\infty$ [A1]",
+            "$a_{r+1} < a_r$ for all $r \\ge 2$ [A1]",
+            "Convergent by the alternating series test [R1]",
+            "$\\frac{1}{x\\ln x}$ is positive and decreasing on $[2, \\infty)$ [A1]",
+            "Not absolutely convergent by the integral test using part (a) with $k = 1$ [R1]"
+          ],
+          "examinerNotes": "Always state the hypotheses of BOTH tests: for AST ($a_r \\to 0$ and $a_{r+1} < a_r$) and for the Integral Test ($f(x)$ positive and decreasing on $[2, \\infty)$)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1319 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics HL — November 2014 Paper 2 (TZ0)",
+  "questions": [
+    {
+      "id": "math-nov14-p2-q1",
+      "label": "Angle Between Two Planes",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2014 (Q1)",
+      "subtopics": [
+        "vectors",
+        "planes",
+        "scalar product",
+        "angle between planes"
+      ],
+      "context": "Consider the two planes\n\n$$\\pi_1 : 4x + 2y - z = 8$$\n\n$$\\pi_2 : x + 3y + 3z = 3$$",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the angle between $\\pi_1$ and $\\pi_2$, giving your answer correct to the nearest degree.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Read off the normal vectors",
+              "explanation": "For a plane $ax + by + cz = d$, a normal vector is $\\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}$.",
+              "math": "\\mathbf{n}_1 = \\begin{pmatrix} 4 \\\\ 2 \\\\ -1 \\end{pmatrix}, \\qquad \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 3 \\end{pmatrix}",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Apply the scalar product formula",
+              "explanation": "From the IB Data Booklet, the angle $\\theta$ between two planes equals the angle between their normal vectors: $\\cos\\theta = \\dfrac{\\mathbf{n}_1 \\cdot \\mathbf{n}_2}{|\\mathbf{n}_1||\\mathbf{n}_2|}$.",
+              "math": "\\cos\\theta = \\frac{4(1) + 2(3) + (-1)(3)}{\\sqrt{4^2 + 2^2 + (-1)^2}\\sqrt{1^2 + 3^2 + 3^2}} = \\frac{7}{\\sqrt{21}\\sqrt{19}} = \\frac{7}{\\sqrt{399}}",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Compute the angle to the nearest degree",
+              "explanation": "Evaluate $\\arccos\\left(\\dfrac{7}{\\sqrt{399}}\\right)$ on the GDC in degree mode.",
+              "math": "\\theta = \\arccos\\left(\\frac{7}{\\sqrt{399}}\\right) = 69.485\\dots^\\circ \\approx 69^\\circ",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathbf{n}_1 = \\begin{pmatrix} 4 \\\\ 2 \\\\ -1 \\end{pmatrix}$ and $\\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 3 \\end{pmatrix}$ [(A1)(A1)]",
+            "Use of $\\cos\\theta = \\frac{\\mathbf{n}_1 \\cdot \\mathbf{n}_2}{|\\mathbf{n}_1||\\mathbf{n}_2|}$ [(M1)]",
+            "$\\cos\\theta = \\frac{7}{\\sqrt{21}\\sqrt{19}} = \\frac{7}{\\sqrt{399}}$ [(A1)(A1)]",
+            "$\\theta = 69^\\circ$ (also accept $111^\\circ$) [A1]"
+          ],
+          "examinerNotes": "Give the final angle to the nearest degree as requested, and make sure your GDC is in degree mode (or convert from radians)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q2",
+      "label": "Normal Distribution & Rounding Interval Probability",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — November 2014 (Q2)",
+      "subtopics": [
+        "normal distribution",
+        "inverse normal",
+        "continuity and rounding bounds"
+      ],
+      "context": "The wingspans of a certain species of bird can be modelled by a normal distribution with mean $60.2\\text{ cm}$ and standard deviation $2.4\\text{ cm}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "According to this model, $99\\%$ of wingspans are greater than $x\\text{ cm}$.",
+          "prompt": "Find the value of $x$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Translate the tail probability into a cumulative probability",
+              "explanation": "Let $X \\sim \\mathrm{N}(60.2, 2.4^2)$. Since $99\\%$ of wingspans exceed $x$, the lower-tail area to the left of $x$ is $0.01$.",
+              "math": "\\mathrm{P}(X > x) = 0.99 \\implies \\mathrm{P}(X < x) = 0.01",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Use the inverse normal function",
+              "explanation": "Using the GDC inverse normal function with area $0.01$, $\\mu = 60.2$, and $\\sigma = 2.4$ gives $x$.",
+              "math": "x = 54.616\\dots \\approx 54.6\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X > x) = 0.99$ (or $\\mathrm{P}(X < x) = 0.01$) [(M1)]",
+            "$x = 54.6\\text{ cm}$ [A1]"
+          ],
+          "examinerNotes": "Watch the direction of the inequality: 'greater than $x$' with area $0.99$ means $x$ lies in the far left tail ($\\mathrm{P}(X < x) = 0.01$)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "In a field experiment, a research team studies a large sample of these birds. The wingspans of each bird are measured correct to the nearest $0.1\\text{ cm}$.",
+          "prompt": "Find the probability that a randomly selected bird has a wingspan measured as $60.2\\text{ cm}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Determine the rounding interval",
+              "explanation": "A continuous length rounded to the nearest $0.1\\text{ cm}$ gives $60.2\\text{ cm}$ whenever the true value lies within $\\pm 0.05\\text{ cm}$ of $60.2\\text{ cm}$.",
+              "math": "\\mathrm{P}(60.15 \\le X \\le 60.25)",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate the normal probability on the GDC",
+              "explanation": "Using $\\mathrm{N}(60.2, 2.4^2)$ on the GDC, compute the probability between $60.15$ and $60.25$.",
+              "math": "\\mathrm{P}(60.15 \\le X \\le 60.25) = 0.016622\\dots \\approx 0.0166",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(60.15 \\le X \\le 60.25)$ [(M1)(A1)]",
+            "$= 0.0166$ [A1]"
+          ],
+          "examinerNotes": "For a continuous random variable $\\mathrm{P}(X = 60.2) = 0$; the phrase 'measured correct to the nearest $0.1\\text{ cm}$' is the cue to use the interval $[60.15, 60.25]$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q3",
+      "label": "Finding Unknown Data Values from Mean and Variance",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2014 (Q3)",
+      "subtopics": [
+        "descriptive statistics",
+        "mean",
+        "variance",
+        "simultaneous equations"
+      ],
+      "context": "Consider the data set $\\{2, x, y, 10, 17\\}$, where $x, y \\in \\mathbb{Z}^+$ and $x < y$.\n\nThe mean of the data set is $8$ and its variance is $27.6$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $x$ and the value of $y$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Form a linear equation from the mean",
+              "explanation": "From the IB Data Booklet, $\\mu = \\dfrac{\\sum x_i}{n}$. Substitute $n = 5$ and $\\mu = 8$.",
+              "math": "\\frac{2 + x + y + 10 + 17}{5} = 8 \\implies x + y = 11",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Form a quadratic equation from the variance",
+              "explanation": "Using $\\sigma^2 = \\dfrac{\\sum x_i^2}{n} - \\mu^2$ from the IB Data Booklet with $\\sigma^2 = 27.6$ and $\\mu = 8$.",
+              "math": "\\frac{2^2 + x^2 + y^2 + 10^2 + 17^2}{5} - 8^2 = 27.6 \\implies x^2 + y^2 = 5(91.6) - 393 = 65",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Solve the simultaneous equations using $x < y$",
+              "explanation": "Substitute $y = 11 - x$ into $x^2 + y^2 = 65$ and solve the resulting quadratic.",
+              "math": "x^2 + (11 - x)^2 = 65 \\implies x^2 - 11x + 28 = 0 \\implies (x - 4)(x - 7) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Select the unique ordered pair",
+              "explanation": "Since $x < y$, we must choose $x = 4$ and $y = 7$.",
+              "math": "x = 4, \\qquad y = 7",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Use of $\\mu = \\frac{\\sum f_i x_i}{n}$ to obtain $\\frac{2 + x + y + 10 + 17}{5} = 8 \\implies x + y = 11$ [(M1)A1]",
+            "Use of $\\sigma^2 = \\frac{\\sum f_i (x_i - \\mu)^2}{n}$ to obtain $(x-8)^2 + (y-8)^2 = 17$, OR $\\sigma^2 = \\frac{\\sum f_i x_i^2}{n} - \\mu^2$ to obtain $x^2 + y^2 = 65$ [(M1)A1]",
+            "Attempting to solve the two equations [(M1)]",
+            "$x = 4$ and $y = 7$ (only, as $x < y$) [A1]"
+          ],
+          "examinerNotes": "Always check ordering constraints like $x < y$ at the end; giving $x = 7, y = 4$ loses the final accuracy mark."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q4",
+      "label": "Related Rates — Separating Cyclists",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — November 2014 (Q4)",
+      "subtopics": [
+        "calculus",
+        "related rates",
+        "implicit differentiation",
+        "Pythagoras"
+      ],
+      "context": "Two cyclists are at the same road intersection. One cyclist travels north at $20\\text{ km h}^{-1}$. The other cyclist travels west at $15\\text{ km h}^{-1}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Show that",
+          "prompt": "Use calculus to show that the rate at which the distance between the two cyclists changes is independent of time.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express each cyclist's distance from the intersection",
+              "explanation": "Let $t$ (hours) be the time elapsed after leaving the intersection, $x$ the distance travelled west, $y$ the distance travelled north, and $s$ the distance between the cyclists.",
+              "math": "x = 15t, \\qquad y = 20t",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Express the separation distance $s$ as a function of $t$",
+              "explanation": "Since north and west are perpendicular, apply Pythagoras' theorem.",
+              "math": "s = \\sqrt{x^2 + y^2} = \\sqrt{(15t)^2 + (20t)^2} = \\sqrt{625t^2} = 25t \\quad (t > 0)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Differentiate with respect to $t$",
+              "explanation": "Differentiate $s(t) = 25t$ to obtain the rate of change of separation.",
+              "math": "\\frac{\\mathrm{d}s}{\\mathrm{d}t} = 25\\text{ km h}^{-1}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempt to set up model (diagram, coordinates, or $x^2 + y^2 = s^2$) [(M1)]",
+            "Correct distances $x = 15t$ and $y = 20t$ [(A1)(A1)]",
+            "$s = \\sqrt{(15t)^2 + (20t)^2} = 25t\\text{ km}$ [A1]",
+            "$\\frac{\\mathrm{d}s}{\\mathrm{d}t} = 25\\text{ km h}^{-1}$, which is constant and hence independent of time [A1 AG]"
+          ],
+          "examinerNotes": "Implicit differentiation of $x^2 + y^2 = s^2$ ($2x\\frac{\\mathrm{d}x}{\\mathrm{d}t} + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}t} = 2s\\frac{\\mathrm{d}s}{\\mathrm{d}t}$) is equally valid and also simplifies directly to $\\frac{\\mathrm{d}s}{\\mathrm{d}t} = 25$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q5",
+      "label": "Plane Containing Two Intersecting Lines & Perpendicular Intersection",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — November 2014 (Q5)",
+      "subtopics": [
+        "vectors",
+        "lines in 3D",
+        "planes",
+        "vector product",
+        "line-plane intersection"
+      ],
+      "context": "The lines $l_1$ and $l_2$ are defined as\n\n$$l_1 : \\frac{x - 1}{3} = \\frac{y - 5}{2} = \\frac{z - 12}{-2}$$\n\n$$l_2 : \\frac{x - 1}{8} = \\frac{y - 5}{11} = \\frac{z - 12}{6}$$\n\nThe plane $\\pi$ contains both $l_1$ and $l_2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the Cartesian equation of $\\pi$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find a normal vector using the cross product",
+              "explanation": "Both lines lie in $\\pi$, so a normal vector $\\mathbf{n}$ is perpendicular to both direction vectors $\\mathbf{d}_1 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -2 \\end{pmatrix}$ and $\\mathbf{d}_2 = \\begin{pmatrix} 8 \\\\ 11 \\\\ 6 \\end{pmatrix}$.",
+              "math": "\\mathbf{d}_1 \\times \\mathbf{d}_2 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -2 \\end{pmatrix} \\times \\begin{pmatrix} 8 \\\\ 11 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} 12 - (-22) \\\\ -16 - 18 \\\\ 33 - 16 \\end{pmatrix} = \\begin{pmatrix} 34 \\\\ -34 \\\\ 17 \\end{pmatrix} = 17\\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute the common point $(1, 5, 12)$",
+              "explanation": "Use $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ with simplified normal $\\mathbf{n} = \\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix}$ and point $(1, 5, 12)$ lying on both $l_1$ and $l_2$.",
+              "math": "\\mathbf{r} \\cdot \\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 5 \\\\ 12 \\end{pmatrix} \\cdot \\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix} = 2 - 10 + 12 = 4",
+              "markTag": "M1"
+            },
+            {
+              "label": "Write the Cartesian equation",
+              "explanation": "Expand the dot product with $\\mathbf{r} = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$.",
+              "math": "2x - 2y + z = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempting to find a normal via $\\mathbf{d}_1 \\times \\mathbf{d}_2$ [(M1)]",
+            "$\\begin{pmatrix} 3 \\\\ 2 \\\\ -2 \\end{pmatrix} \\times \\begin{pmatrix} 8 \\\\ 11 \\\\ 6 \\end{pmatrix} = 17\\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix}$ [(A1)]",
+            "Substituting $(1, 5, 12)$ into $\\mathbf{r} \\cdot \\mathbf{n} = \\mathbf{a} \\cdot \\mathbf{n}$ [M1]",
+            "$2x - 2y + z = 4$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Factoring out $17$ from the normal vector makes the Cartesian equation and part (b) much cleaner and less error-prone."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The line $l_3$ passing through the point $(4, 0, 8)$ is perpendicular to $\\pi$.",
+          "prompt": "Find the coordinates of the point where $l_3$ meets $\\pi$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the vector equation of $l_3$",
+              "explanation": "Since $l_3$ is perpendicular to $\\pi$, its direction vector is the normal vector $\\mathbf{n} = \\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix}$.",
+              "math": "l_3 : \\mathbf{r} = \\begin{pmatrix} 4 \\\\ 0 \\\\ 8 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix}, \\quad t \\in \\mathbb{R}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute parametric coordinates into $\\pi$",
+              "explanation": "Substitute $x = 4 + 2t$, $y = -2t$, $z = 8 + t$ into $2x - 2y + z = 4$ and solve for $t$.",
+              "math": "2(4 + 2t) - 2(-2t) + (8 + t) = 4 \\implies 9t + 16 = 4 \\implies t = -\\frac{4}{3}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the intersection coordinates",
+              "explanation": "Substitute $t = -\\frac{4}{3}$ back into the equation of $l_3$.",
+              "math": "\\left(4 + 2\\left(-\\frac{4}{3}\\right),\\; -2\\left(-\\frac{4}{3}\\right),\\; 8 - \\frac{4}{3}\\right) = \\left(\\frac{4}{3}, \\frac{8}{3}, \\frac{20}{3}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$l_3 : \\mathbf{r} = \\begin{pmatrix} 4 \\\\ 0 \\\\ 8 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\end{pmatrix}$ [(A1)]",
+            "Attempting to solve $9t + 16 = 4$ for $t$ [M1]",
+            "$t = -\\frac{4}{3}$ [A1]",
+            "$\\left(\\frac{4}{3}, \\frac{8}{3}, \\frac{20}{3}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Leave the final answer as coordinates $\\left(\\frac{4}{3}, \\frac{8}{3}, \\frac{20}{3}\\right)$ rather than a column vector, since the prompt asks for coordinates."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q6",
+      "label": "Remainder Theorem & Unique Real Root of a Cubic",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — November 2014 (Q6)",
+      "subtopics": [
+        "polynomials",
+        "remainder theorem",
+        "discriminant",
+        "factorization"
+      ],
+      "context": "Consider $p(x) = 3x^3 + ax + 5a$, where $a \\in \\mathbb{R}$.\n\nThe polynomial $p(x)$ leaves a remainder of $-7$ when divided by $(x - a)$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Show that",
+          "prompt": "Show that only one value of $a$ satisfies the above condition and state its value.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Apply the Remainder Theorem",
+              "explanation": "When $p(x)$ is divided by $(x - a)$, the remainder is $p(a) = -7$.",
+              "math": "p(a) = 3a^3 + a^2 + 5a = -7 \\implies 3a^3 + a^2 + 5a + 7 = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Factorize the cubic equation",
+              "explanation": "Testing $a = -1$ gives $3(-1)^3 + (-1)^2 + 5(-1) + 7 = -3 + 1 - 5 + 7 = 0$, so $(a + 1)$ is a factor. Divide by $(a + 1)$.",
+              "math": "(a + 1)(3a^2 - 2a + 7) = 0",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Prove the quadratic factor has no real roots",
+              "explanation": "Evaluate the discriminant $\\Delta = b^2 - 4ac$ of $3a^2 - 2a + 7 = 0$.",
+              "math": "\\Delta = (-2)^2 - 4(3)(7) = 4 - 84 = -80 < 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude the unique real value of $a$",
+              "explanation": "Since $3a^2 - 2a + 7 = 0$ has no real solutions (only two non-real complex roots), there is only one real value of $a$.",
+              "math": "a = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Using $p(a) = -7$ to obtain $3a^3 + a^2 + 5a + 7 = 0$ [M1A1]",
+            "$(a + 1)(3a^2 - 2a + 7) = 0$ [(M1)(A1)]",
+            "$a = -1$ [A1]",
+            "Showing that $3a^2 - 2a + 7 = 0$ has no real roots (e.g. $\\Delta = -80 < 0$), or showing from a valid sketch/GDC analysis that the cubic has only one real root [R1]"
+          ],
+          "examinerNotes": "Always check carefully: in $p(x) = 3x^3 + ax + 5a$, substituting $x = a$ gives $3a^3 + a^2 + 5a$, not $3a^3 + 6a$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q7",
+      "label": "Linked Arithmetic & Geometric Sequences",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 9,
+      "source": "IB Math HL Paper 2 — November 2014 (Q7)",
+      "subtopics": [
+        "arithmetic sequences",
+        "geometric sequences",
+        "series sums",
+        "inequalities"
+      ],
+      "context": "The seventh, third and first terms of an arithmetic sequence form the first three terms of a geometric sequence.\n\nThe arithmetic sequence has first term $a$ and non-zero common difference $d$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $d = \\dfrac{a}{2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Write the three terms in terms of $a$ and $d$",
+              "explanation": "The $7\\text{th}$, $3\\text{rd}$, and $1\\text{st}$ arithmetic terms are $a + 6d$, $a + 2d$, and $a$. Since they are consecutive geometric terms, the common ratio satisfies $\\frac{u_2}{u_1} = \\frac{u_3}{u_2}$.",
+              "math": "\\frac{a + 2d}{a + 6d} = \\frac{a}{a + 2d}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Cross-multiply and simplify",
+              "explanation": "Expand both sides and collect terms.",
+              "math": "(a + 2d)^2 = a(a + 6d) \\implies a^2 + 4ad + 4d^2 = a^2 + 6ad \\implies 4d^2 - 2ad = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factor and use $d \\ne 0$",
+              "explanation": "Factor out $2d$ and reject $d = 0$ because the common difference is non-zero.",
+              "math": "2d(2d - a) = 0 \\implies d = \\frac{a}{2} \\quad (d \\ne 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Using $\\frac{u_2}{u_1} = \\frac{u_3}{u_2}$ to form $\\frac{a + 2d}{a + 6d} = \\frac{a}{a + 2d}$ [(M1)]",
+            "$a(a + 6d) = (a + 2d)^2$ [A1]",
+            "$2d(2d - a) = 0$ (or equivalent), and since $d \\ne 0$, $d = \\frac{a}{2}$ [A1 AG]"
+          ],
+          "examinerNotes": "Explicitly state $d \\ne 0$ when dividing by $d$ so you do not lose the reasoning behind rejecting $d = 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The seventh term of the arithmetic sequence is $3$. The sum of the first $n$ terms in the arithmetic sequence exceeds the sum of the first $n$ terms in the geometric sequence by at least $200$.",
+          "prompt": "Find the least value of $n$ for which this occurs.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Find $a$, $d$, and the geometric common ratio $r$",
+              "explanation": "Substitute $d = \\frac{a}{2}$ into $a + 6d = 3$ to find $a$ and $d$, then compute $r = \\frac{a + 2d}{a + 6d}$.",
+              "math": "a + 6\\left(\\frac{a}{2}\\right) = 3 \\implies 4a = 3 \\implies a = \\frac{3}{4}, \\quad d = \\frac{3}{8}, \\quad r = \\frac{\\frac{3}{4} + \\frac{6}{8}}{3} = \\frac{1}{2}",
+              "markTag": "(M1)(A1)A1"
+            },
+            {
+              "label": "Set up the sum inequality",
+              "explanation": "Using the Data Booklet formulas $S_n^{\\text{AP}} = \\frac{n}{2}(2a + (n-1)d)$ and $S_n^{\\text{GP}} = \\frac{u_1(1 - r^n)}{1 - r}$ with $u_1 = 3$ and $r = \\frac{1}{2}$.",
+              "math": "\\frac{n}{2}\\left(2\\left(\\frac{3}{4}\\right) + (n - 1)\\frac{3}{8}\\right) - \\frac{3\\left(1 - \\left(\\frac{1}{2}\\right)^n\\right)}{1 - \\frac{1}{2}} \\ge 200",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve using the GDC and round up to the least integer",
+              "explanation": "Graphing or tabulating the left-hand side on the GDC gives $n \\ge 31.68\\dots$. Since $n \\in \\mathbb{Z}^+$, take the least integer above $31.68$.",
+              "math": "n \\ge 31.68\\dots \\implies n = 32",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting $d = \\frac{a}{2}$ into $a + 6d = 3$ [(M1)]",
+            "$a = \\frac{3}{4}$ and $d = \\frac{3}{8}$ [(A1)]",
+            "$r = \\frac{1}{2}$ [A1]",
+            "$\\frac{n}{2}\\left(\\frac{3}{2} + (n - 1)\\frac{3}{8}\\right) - \\frac{3\\left(1 - \\left(\\frac{1}{2}\\right)^n\\right)}{1 - \\frac{1}{2}} \\ge 200$ [(A1)]",
+            "Attempting to solve for $n$ ($n \\ge 31.68\\dots$) [(M1)]",
+            "$n = 32$ [A1]"
+          ],
+          "examinerNotes": "Note that the first term of the geometric sequence is the 7th term of the arithmetic sequence ($u_1 = 3$), not $a = \\frac{3}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q8",
+      "label": "Piecewise Velocity & Kinematics Displacement",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — November 2014 (Q8)",
+      "subtopics": [
+        "kinematics",
+        "piecewise functions",
+        "definite integrals",
+        "displacement"
+      ],
+      "context": "A particle moves in a straight line such that its velocity, $v\\text{ m s}^{-1}$, at time $t$ seconds, is given by\n\n$$v(t) = \\begin{cases} 5 - (t - 2)^2, & 0 \\le t \\le 4 \\\\ 3 - \\dfrac{t}{2}, & t > 4 \\end{cases}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $t$ when the particle is instantaneously at rest.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Check each branch for $v(t) = 0$",
+              "explanation": "On $0 \\le t \\le 4$, $5 - (t - 2)^2 = 0 \\implies t = 2 \\pm \\sqrt{5}$ ($-0.236$ and $4.236$), neither of which lies in $[0, 4]$. On $t > 4$, solve $3 - \\frac{t}{2} = 0$.",
+              "math": "3 - \\frac{t}{2} = 0 \\implies t = 6\\text{ s}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$3 - \\frac{t}{2} = 0 \\implies t = 6\\text{ s}$ [(M1)A1]"
+          ],
+          "examinerNotes": "Do not include $t = 2 - \\sqrt{5} \\approx -0.236$ or $t = 2 + \\sqrt{5} \\approx 4.24$ in your final answer, as both lie outside the domain $0 \\le t \\le 4$ of the first branch."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The particle returns to its initial position at $t = T$.",
+          "prompt": "Find the value of $T$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the forward displacement up to $t = 6$",
+              "explanation": "Since $v(t) > 0$ on $[0, 6)$, the distance travelled before reversing is the sum of the integrals over $[0, 4]$ and $[4, 6]$.",
+              "math": "d = \\int_0^4 \\left(5 - (t - 2)^2\\right)\\,\\mathrm{d}t + \\int_4^6 \\left(3 - \\frac{t}{2}\\right)\\,\\mathrm{d}t = \\frac{44}{3} + 1 = \\frac{47}{3}\\text{ m}",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Set net displacement equal to zero for $t = T > 6$",
+              "explanation": "For $t > 6$, $v(t) < 0$. The particle returns to its starting point when the backward distance travelled from $t = 6$ to $t = T$ equals $\\frac{47}{3}$.",
+              "math": "\\int_6^T \\left(\\frac{t}{2} - 3\\right)\\,\\mathrm{d}t = \\frac{47}{3} \\implies \\frac{(T - 6)^2}{4} = \\frac{47}{3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $T > 6$",
+              "explanation": "Take the positive square root since $T > 6$.",
+              "math": "T = 6 + \\sqrt{\\frac{188}{3}} = 13.916\\dots \\approx 13.9\\text{ s}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$d = \\int_0^4 \\left(5 - (t-2)^2\\right)\\,\\mathrm{d}t + \\int_4^6 \\left(3 - \\frac{t}{2}\\right)\\,\\mathrm{d}t$ [(M1)(A1)]",
+            "$d = \\frac{47}{3}$ ($\\approx 15.7\\text{ m}$) [(A1)]",
+            "Attempting to solve $\\int_6^T \\left(\\frac{t}{2} - 3\\right)\\,\\mathrm{d}t = \\frac{47}{3}$ (or $\\int_0^4 v\\,\\mathrm{d}t + \\int_4^T v\\,\\mathrm{d}t = 0$) for $T$ [M1]",
+            "$T = 13.9\\text{ s}$ [A1]"
+          ],
+          "examinerNotes": "Equivalently, set total displacement $\\int_0^4 (5 - (t-2)^2)\\,\\mathrm{d}t + \\int_4^T (3 - \\frac{t}{2})\\,\\mathrm{d}t = 0$ and solve for $T > 4$ directly on the GDC."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q9",
+      "label": "Compactness of Regular Polygons",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — November 2014 (Q9)",
+      "subtopics": [
+        "trigonometry",
+        "area of triangle",
+        "regular polygons",
+        "inequalities"
+      ],
+      "context": "Compactness is a measure of how compact an enclosed region is.\n\nThe compactness, $C$, of an enclosed region can be defined by $C = \\dfrac{4A}{\\pi d^2}$, where $A$ is the area of the region and $d$ is the maximum distance between any two points in the region. For a circular region, $C = 1$.\n\nConsider a regular polygon of $n$ sides constructed such that its vertices lie on the circumference of a circle of diameter $x$ units.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "If $n > 2$ and even, show that $C = \\dfrac{n}{2\\pi}\\sin\\dfrac{2\\pi}{n}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the area $A$ of the regular $n$-gon",
+              "explanation": "Divide the polygon into $n$ congruent isosceles triangles from the centre, each with two sides equal to the radius $\\frac{x}{2}$ and included central angle $\\frac{2\\pi}{n}$. Using $A_{\\triangle} = \\frac{1}{2}ab\\sin C$ from the Data Booklet:",
+              "math": "A = n \\cdot \\frac{1}{2}\\left(\\frac{x}{2}\\right)^2 \\sin\\frac{2\\pi}{n} = \\frac{1}{8}nx^2\\sin\\frac{2\\pi}{n}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Substitute $A$ and $d = x$ into $C$",
+              "explanation": "Because $n$ is even, opposite vertices lie on a diameter of the circumcircle, so the maximum distance between two points is $d = x$.",
+              "math": "C = \\frac{4 \\cdot \\frac{1}{8}nx^2\\sin\\frac{2\\pi}{n}}{\\pi x^2} = \\frac{n}{2\\pi}\\sin\\frac{2\\pi}{n}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Each triangle has area $\\frac{1}{8}x^2\\sin\\frac{2\\pi}{n}$ (use of $\\frac{1}{2}ab\\sin C$) [(M1)]",
+            "$A = \\frac{1}{8}nx^2\\sin\\frac{2\\pi}{n}$ [A1]",
+            "$C = \\frac{4\\left(\\frac{1}{8}nx^2\\sin\\frac{2\\pi}{n}\\right)}{\\pi x^2} = \\frac{n}{2\\pi}\\sin\\frac{2\\pi}{n}$ [A1 AG]"
+          ],
+          "examinerNotes": "Make sure to clearly state why $d = x$ for even $n$: opposite vertices are diametrically opposite on the circumcircle."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "If $n > 1$ and odd, it can be shown that $C = \\dfrac{n\\sin\\frac{2\\pi}{n}}{\\pi\\left(1 + \\cos\\frac{\\pi}{n}\\right)}$.",
+          "prompt": "Find the regular polygon with the least number of sides for which the compactness is more than $0.99$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the least even $n$ with $C > 0.99$",
+              "explanation": "Using a GDC table or graph for $C_{\\text{even}}(n) = \\frac{n}{2\\pi}\\sin\\frac{2\\pi}{n} > 0.99$: for $n = 24$, $C \\approx 0.9886$; for $n = 26$, $C \\approx 0.9903$.",
+              "math": "\\frac{n}{2\\pi}\\sin\\frac{2\\pi}{n} > 0.99 \\implies n_{\\text{even}} = 26",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the least odd $n$ with $C > 0.99$",
+              "explanation": "Using a GDC table for $C_{\\text{odd}}(n) = \\frac{n\\sin\\frac{2\\pi}{n}}{\\pi(1 + \\cos\\frac{\\pi}{n})} > 0.99$: for $n = 19$, $C \\approx 0.9886$; for $n = 21$, $C \\approx 0.9907$.",
+              "math": "\\frac{n\\sin\\frac{2\\pi}{n}}{\\pi\\left(1 + \\cos\\frac{\\pi}{n}\\right)} > 0.99 \\implies n_{\\text{odd}} = 21",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compare even and odd results",
+              "explanation": "Since $21 < 26$, the least number of sides is $21$.",
+              "math": "\\text{Regular polygon with } 21 \\text{ sides}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempting to find the least even $n$ such that $\\frac{n}{2\\pi}\\sin\\frac{2\\pi}{n} > 0.99 \\implies n = 26$ [(M1)A1]",
+            "Attempting to find the least odd $n$ such that $\\frac{n\\sin\\frac{2\\pi}{n}}{\\pi(1+\\cos\\frac{\\pi}{n})} > 0.99 \\implies n = 21$ [(M1)A1]",
+            "Conclusion: regular polygon with $21$ sides"
+          ],
+          "examinerNotes": "You must check BOTH the even formula and the odd formula; stopping after finding $n = 26$ misses the smaller odd solution $n = 21$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Comment",
+          "prompt": "Comment briefly on whether $C$ is a good measure of compactness.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate the behaviour of $C$ as a measure",
+              "explanation": "Either perspective is accepted if justified from the results in parts (a) and (b). In particular, $C$ is not monotonic in $n$ (a 21-gon has a higher compactness than a 24-gon), which is an undesirable parity artifact.",
+              "math": "C(21) \\approx 0.9907 > C(24) \\approx 0.9886",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "EITHER: Good measure — for both even and odd $n$, $C$ increases towards the limiting value of $1$ (the circle) as $n$ increases [R1]",
+            "OR: Not a good measure — the discrepancy/non-monotonicity between odd and even $n$ (e.g. $C(21) > C(24)$) makes it inconsistent [R1]"
+          ],
+          "examinerNotes": "Tie your 1-mark comment directly to the mathematical behaviour observed in parts (a)–(b)."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q10",
+      "label": "Triangle Area Optimization & Cosine Rule",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 12,
+      "source": "IB Math HL Paper 2 — November 2014 (Q10)",
+      "subtopics": [
+        "trigonometry",
+        "area of triangle",
+        "optimization",
+        "second derivative test",
+        "cosine rule"
+      ],
+      "context": "Consider the triangle $PQR$ where $\\widehat{QPR} = 30^\\circ$, $PQ = (x + 2)\\text{ cm}$ and $PR = (5 - x)^2\\text{ cm}$, where $-2 < x < 5$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the area, $A\\text{ cm}^2$, of the triangle is given by $A = \\dfrac{1}{4}(x^3 - 8x^2 + 5x + 50)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the triangle area formula",
+              "explanation": "From the IB Data Booklet, $A = \\frac{1}{2}qr\\sin P$ with $\\sin 30^\\circ = \\frac{1}{2}$.",
+              "math": "A = \\frac{1}{2}(x + 2)(5 - x)^2 \\sin 30^\\circ = \\frac{1}{4}(x + 2)(25 - 10x + x^2)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Expand and collect like terms",
+              "explanation": "Multiply $(x + 2)$ through $(x^2 - 10x + 25)$.",
+              "math": "A = \\frac{1}{4}(x^3 - 10x^2 + 25x + 2x^2 - 20x + 50) = \\frac{1}{4}(x^3 - 8x^2 + 5x + 50)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Use of $A = \\frac{1}{2}qr\\sin\\theta$ to obtain $A = \\frac{1}{2}(x + 2)(5 - x)^2\\sin 30^\\circ$ [M1]",
+            "$= \\frac{1}{4}(x + 2)(25 - 10x + x^2)$ [A1]",
+            "$A = \\frac{1}{4}(x^3 - 8x^2 + 5x + 50)$ [AG]"
+          ],
+          "examinerNotes": "Show the intermediate expansion $(25 - 10x + x^2)$ clearly before writing the given answer."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "State",
+          "prompt": "State $\\dfrac{\\mathrm{d}A}{\\mathrm{d}x}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Differentiate $A(x)$ term-by-term",
+              "explanation": "Apply the power rule to $A = \\frac{1}{4}(x^3 - 8x^2 + 5x + 50)$.",
+              "math": "\\frac{\\mathrm{d}A}{\\mathrm{d}x} = \\frac{1}{4}(3x^2 - 16x + 5)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}A}{\\mathrm{d}x} = \\frac{1}{4}(3x^2 - 16x + 5) = \\frac{1}{4}(3x - 1)(x - 5)$ [A1]"
+          ],
+          "examinerNotes": "Factoring as $\\frac{1}{4}(3x - 1)(x - 5)$ immediately makes part (b)(ii) effortless."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Verify",
+          "prompt": "Verify that $\\dfrac{\\mathrm{d}A}{\\mathrm{d}x} = 0$ when $x = \\dfrac{1}{3}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = \\frac{1}{3}$ into $\\frac{\\mathrm{d}A}{\\mathrm{d}x}$",
+              "explanation": "Evaluate $\\frac{\\mathrm{d}A}{\\mathrm{d}x}$ directly at $x = \\frac{1}{3}$.",
+              "math": "\\left.\\frac{\\mathrm{d}A}{\\mathrm{d}x}\\right|_{x = \\frac{1}{3}} = \\frac{1}{4}\\left(3\\left(\\frac{1}{3}\\right)^2 - 16\\left(\\frac{1}{3}\\right) + 5\\right) = \\frac{1}{4}\\left(\\frac{1}{3} - \\frac{16}{3} + 5\\right) = 0",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Substituting $x = \\frac{1}{3}$ into $\\frac{\\mathrm{d}A}{\\mathrm{d}x}$ and showing it evaluates to $0$ [M1A1 AG]"
+          ],
+          "examinerNotes": "For a 'Verify' command term, direct substitution is faster and cleaner than solving the quadratic from scratch."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\dfrac{\\mathrm{d}^2 A}{\\mathrm{d}x^2}$ and hence justify that $x = \\dfrac{1}{3}$ gives the maximum area of triangle $PQR$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the second derivative",
+              "explanation": "Differentiate $\\frac{\\mathrm{d}A}{\\mathrm{d}x} = \\frac{1}{4}(3x^2 - 16x + 5)$ with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^2 A}{\\mathrm{d}x^2} = \\frac{1}{4}(6x - 16) = \\frac{1}{2}(3x - 8)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Evaluate at $x = \\frac{1}{3}$",
+              "explanation": "Substitute $x = \\frac{1}{3}$ and check the sign of the second derivative.",
+              "math": "\\left.\\frac{\\mathrm{d}^2 A}{\\mathrm{d}x^2}\\right|_{x = \\frac{1}{3}} = \\frac{1}{2}(1 - 8) = -3.5 < 0",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}^2 A}{\\mathrm{d}x^2} = \\frac{1}{2}(3x - 8)$ [A1]",
+            "At $x = \\frac{1}{3}$, $\\frac{\\mathrm{d}^2 A}{\\mathrm{d}x^2} = -3.5 < 0$, so $x = \\frac{1}{3}$ gives a maximum [R1 AG]"
+          ],
+          "examinerNotes": "Explicitly state both the negative value ($-3.5$) and the inequality ($< 0$) to earn the reasoning mark."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the maximum area of triangle $PQR$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $A\\left(\\frac{1}{3}\\right)$",
+              "explanation": "Substitute $x = \\frac{1}{3}$ into $A(x) = \\frac{1}{4}(x + 2)(5 - x)^2$.",
+              "math": "A_{\\max} = \\frac{1}{4}\\left(\\frac{7}{3}\\right)\\left(\\frac{14}{3}\\right)^2 = \\frac{343}{27} \\approx 12.7\\text{ cm}^2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$A_{\\max} = \\frac{343}{27}$ ($\\approx 12.7\\text{ cm}^2$) [A1]"
+          ],
+          "examinerNotes": "Using the factored form $\\frac{1}{4}(x + 2)(5 - x)^2$ gives $\\frac{343}{27}$ with minimal arithmetic."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find $QR$ when the area of triangle $PQR$ is a maximum.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Compute side lengths $PQ$ and $PR$ at $x = \\frac{1}{3}$",
+              "explanation": "Substitute $x = \\frac{1}{3}$ into the given expressions for $PQ$ and $PR$.",
+              "math": "PQ = \\frac{1}{3} + 2 = \\frac{7}{3}\\text{ cm}, \\qquad PR = \\left(5 - \\frac{1}{3}\\right)^2 = \\left(\\frac{14}{3}\\right)^2 = \\frac{196}{9}\\text{ cm}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the Cosine Rule",
+              "explanation": "From the IB Data Booklet, $QR^2 = PQ^2 + PR^2 - 2(PQ)(PR)\\cos 30^\\circ$.",
+              "math": "QR^2 = \\left(\\frac{7}{3}\\right)^2 + \\left(\\frac{14}{3}\\right)^4 - 2\\left(\\frac{7}{3}\\right)\\left(\\frac{14}{3}\\right)^2 \\cos 30^\\circ = 391.702\\dots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Take the positive square root",
+              "explanation": "Evaluate $\\sqrt{391.702\\dots}$ to 3 significant figures.",
+              "math": "QR = 19.791\\dots \\approx 19.8\\text{ cm}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$PQ = \\frac{7}{3}$ and $PR = \\left(\\frac{14}{3}\\right)^2 = \\frac{196}{9}$ [(A1)]",
+            "$QR^2 = \\left(\\frac{7}{3}\\right)^2 + \\left(\\frac{14}{3}\\right)^4 - 2\\left(\\frac{7}{3}\\right)\\left(\\frac{14}{3}\\right)^2\\cos 30^\\circ = 391.702\\dots$ [(M1)(A1)]",
+            "$QR = 19.8\\text{ cm}$ [A1]"
+          ],
+          "examinerNotes": "Watch that $PR = (5 - x)^2$, so $PR^2 = (5 - x)^4 = \\left(\\frac{14}{3}\\right)^4$."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q11",
+      "label": "Poisson Distribution — Customer Complaints",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 10,
+      "source": "IB Math HL Paper 2 — November 2014 (Q11)",
+      "subtopics": [
+        "Poisson distribution",
+        "discrete probability",
+        "mode of Poisson",
+        "exponential equations"
+      ],
+      "context": "The number of complaints per day received by customer service at a department store follows a Poisson distribution with a mean of $0.6$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "On a randomly chosen day, find the probability that there are no complaints.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $\\mathrm{P}(X = 0)$ for $X \\sim \\mathrm{Po}(0.6)$",
+              "explanation": "From the IB Data Booklet, $\\mathrm{P}(X = x) = \\dfrac{\\mathrm{e}^{-m} m^x}{x!}$. Substitute $m = 0.6$ and $x = 0$.",
+              "math": "\\mathrm{P}(X = 0) = \\mathrm{e}^{-0.6} = 0.54881\\dots \\approx 0.549",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X = 0) = \\mathrm{e}^{-0.6} = 0.549$ [A1]"
+          ],
+          "examinerNotes": "Keep full GDC precision for $\\mathrm{e}^{-0.6}$ if you reuse it in later parts."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "On a randomly chosen day, find the probability that there are at least three complaints.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Rewrite using the complementary event",
+              "explanation": "For a discrete distribution, 'at least three' means $X \\ge 3$, whose complement is $X \\le 2$.",
+              "math": "\\mathrm{P}(X \\ge 3) = 1 - \\mathrm{P}(X \\le 2)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute using the GDC Poisson CDF",
+              "explanation": "Evaluate $1 - \\mathrm{P}(X \\le 2)$ for $X \\sim \\mathrm{Po}(0.6)$.",
+              "math": "\\mathrm{P}(X \\ge 3) = 1 - 0.97688\\dots = 0.023115\\dots \\approx 0.0231",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X \\ge 3) = 1 - \\mathrm{P}(X \\le 2)$ [(M1)]",
+            "$\\mathrm{P}(X \\ge 3) = 0.0231$ [A1]"
+          ],
+          "examinerNotes": "Be careful not to write $1 - \\mathrm{P}(X \\le 3)$; 'at least $3$' includes $X = 3$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "In a randomly chosen five-day week, find the probability that there are no complaints.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Scale the Poisson mean to five days",
+              "explanation": "Let $Y$ be the number of complaints in a five-day week. Then $Y \\sim \\mathrm{Po}(5 \\times 0.6) = \\mathrm{Po}(3)$ (equivalently, $(\\mathrm{e}^{-0.6})^5$).",
+              "math": "Y \\sim \\mathrm{Po}(3)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute $\\mathrm{P}(Y = 0)$",
+              "explanation": "Evaluate $\\mathrm{e}^{-3}$ to 3 significant figures.",
+              "math": "\\mathrm{P}(Y = 0) = \\mathrm{e}^{-3} = 0.049787\\dots \\approx 0.0498",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Using $Y \\sim \\mathrm{Po}(3)$ OR $(0.5488\\dots)^5$ [(M1)]",
+            "$\\mathrm{P}(Y = 0) = \\mathrm{e}^{-3} = 0.0498$ [A1]"
+          ],
+          "examinerNotes": "If using $(0.549)^5$, use the unrounded value $\\mathrm{e}^{-0.6}$ so rounding error does not shift the third significant figure."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "On a randomly chosen day, find the most likely number of complaints received. Justify your answer.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "State the most likely number of complaints",
+              "explanation": "For $X \\sim \\mathrm{Po}(0.6)$, $\\mathrm{P}(X = 0) = \\mathrm{e}^{-0.6} \\approx 0.549 > 0.5$.",
+              "math": "\\text{Most likely number of complaints} = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Justify why no other outcome can have a higher probability",
+              "explanation": "Since all probabilities sum to $1$ and $\\mathrm{P}(X = 0) = 0.549 > 0.5$, every other single outcome must have probability less than $0.451$ (and explicitly $\\mathrm{P}(X = 1) = 0.6\\mathrm{e}^{-0.6} \\approx 0.329$, with $\\mathrm{P}(X = x)$ strictly decreasing for $x \\ge 0$ since $m = 0.6 < 1$).",
+              "math": "\\mathrm{P}(X = 0) = \\mathrm{e}^{-0.6} \\approx 0.549 > 0.5 \\implies \\mathrm{P}(X = 0) > \\mathrm{P}(X = x) \\quad \\forall\\, x \\ge 1",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Most likely number of complaints is $0$ [A1]",
+            "Valid justification, e.g. $\\mathrm{P}(X = 0) = 0.549 > 0.5$, OR $\\mathrm{P}(X = 0) = 0.549$ and $\\mathrm{P}(X = 1) = 0.329$ (with $\\mathrm{P}(X = x)$ decreasing), OR $\\mathrm{P}(X = x) = \\frac{m}{x}\\mathrm{P}(X = x-1)$ with $m < 1$ [M1A1]"
+          ],
+          "examinerNotes": "Noting $\\mathrm{P}(X = 0) > 0.5$ is the cleanest possible proof that $0$ is the mode, since no other probability can exceed $1 - 0.549 = 0.451$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The department store introduces a new policy to improve customer service. The number of complaints received per day now follows a Poisson distribution with mean $\\lambda$. On a randomly chosen day, the probability that there are no complaints is now $0.8$.",
+          "prompt": "Find the value of $\\lambda$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the exponential equation",
+              "explanation": "For $X \\sim \\mathrm{Po}(\\lambda)$, $\\mathrm{P}(X = 0) = \\mathrm{e}^{-\\lambda}$.",
+              "math": "\\mathrm{e}^{-\\lambda} = 0.8",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve using natural logarithms",
+              "explanation": "Take $\\ln$ of both sides.",
+              "math": "\\lambda = -\\ln(0.8) = \\ln\\left(\\frac{5}{4}\\right) = 0.22314\\dots \\approx 0.223",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X = 0) = 0.8 \\implies \\mathrm{e}^{-\\lambda} = 0.8$ [(A1)]",
+            "$\\lambda = 0.223$ (or exact $\\ln\\frac{5}{4}$, $-\\ln\\frac{4}{5}$) [A1]"
+          ],
+          "examinerNotes": "Both exact $\\ln\\left(\\frac{5}{4}\\right)$ and 3 s.f. $0.223$ earn full credit."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q12",
+      "label": "Alternating-Turn Marble Game & Infinite Geometric Series",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 11,
+      "source": "IB Math HL Paper 2 — November 2014 (Q12)",
+      "subtopics": [
+        "probability",
+        "independent events",
+        "geometric series",
+        "sum to infinity"
+      ],
+      "context": "Ava and Barry play a game with a bag containing one green marble and two red marbles. Each player in turn randomly selects a marble from the bag, notes its colour and replaces it.\n\nAva wins the game if she selects a green marble. Barry wins the game if he selects a red marble. Ava starts the game.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that Ava wins on her first turn.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Find the probability of selecting the green marble",
+              "explanation": "There is $1$ green marble out of $3$ marbles in the bag.",
+              "math": "\\mathrm{P}(\\text{Ava wins on 1st turn}) = \\frac{1}{3}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{3}$ [A1]"
+          ],
+          "examinerNotes": "Each draw is with replacement, so $\\mathrm{P}(G) = \\frac{1}{3}$ and $\\mathrm{P}(R) = \\frac{2}{3}$ on every turn."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that Barry wins on his first turn.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply independent turn probabilities",
+              "explanation": "For Barry to win on his first turn, Ava must first draw red (probability $\\frac{2}{3}$) and then Barry must draw red (probability $\\frac{2}{3}$).",
+              "math": "\\mathrm{P}(\\text{Barry wins on 1st turn}) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{3}\\right) = \\frac{4}{9} \\approx 0.444",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\left(\\frac{2}{3}\\right)^2$ [(M1)]",
+            "$= \\frac{4}{9}$ ($\\approx 0.444$) [A1]"
+          ],
+          "examinerNotes": "Remember that Ava wins on green and Barry wins on red, so Ava failing means she draws red ($\\frac{2}{3}$) and Barry failing means he draws green ($\\frac{1}{3}$)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that Ava wins in one of her first three turns.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the probability of a full unsuccessful round",
+              "explanation": "For the game to pass back to Ava, Ava must draw red ($\\frac{2}{3}$) and Barry must draw green ($\\frac{1}{3}$), giving probability $\\frac{2}{3} \\times \\frac{1}{3} = \\frac{2}{9}$ per unsuccessful round.",
+              "math": "\\mathrm{P}(\\text{one round with no winner}) = \\frac{2}{3} \\cdot \\frac{1}{3} = \\frac{2}{9}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Sum the probabilities for Ava's 1st, 2nd, and 3rd turns",
+              "explanation": "Add the three mutually exclusive cases: Ava wins on turn 1 ($G$), turn 2 ($R, G, G$), or turn 3 ($R, G, R, G, G$).",
+              "math": "\\mathrm{P} = \\frac{1}{3} + \\left(\\frac{2}{9}\\right)\\left(\\frac{1}{3}\\right) + \\left(\\frac{2}{9}\\right)^2\\left(\\frac{1}{3}\\right) = \\frac{1}{3} + \\frac{2}{27} + \\frac{4}{243}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Combine into a single fraction",
+              "explanation": "Convert to denominator $243$ and sum.",
+              "math": "\\mathrm{P} = \\frac{81 + 18 + 4}{243} = \\frac{103}{243} \\approx 0.424",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Adding the three probabilities: $\\frac{1}{3} + \\left(\\frac{2}{3}\\right)\\left(\\frac{1}{3}\\right)\\left(\\frac{1}{3}\\right) + \\left(\\frac{2}{3}\\right)^2\\left(\\frac{1}{3}\\right)^2\\left(\\frac{1}{3}\\right)$ [M1A1A1]",
+            "$= \\frac{103}{243}$ ($\\approx 0.424$) [A1]"
+          ],
+          "examinerNotes": "Writing out the sequence of outcomes ($G$, $RGG$, $RGRGG$) prevents mixing up Ava's and Barry's winning colours."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that Ava eventually wins.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Express as an infinite geometric series",
+              "explanation": "Ava can win on her 1st, 2nd, 3rd, ... turn, forming an infinite geometric series with first term $a = \\frac{1}{3}$ and common ratio $r = \\frac{2}{9}$.",
+              "math": "\\mathrm{P}(\\text{Ava eventually wins}) = \\frac{1}{3} + \\frac{1}{3}\\left(\\frac{2}{9}\\right) + \\frac{1}{3}\\left(\\frac{2}{9}\\right)^2 + \\dots",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the sum to infinity formula",
+              "explanation": "From the IB Data Booklet, $S_\\infty = \\dfrac{u_1}{1 - r}$ for $|r| < 1$. Since $\\left|\\frac{2}{9}\\right| < 1$, the series converges.",
+              "math": "S_\\infty = \\frac{\\frac{1}{3}}{1 - \\frac{2}{9}} = \\frac{\\frac{1}{3}}{\\frac{7}{9}} = \\frac{3}{7} \\approx 0.429",
+              "markTag": "(M1)(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{1}{3} + \\frac{1}{3}\\left(\\frac{2}{9}\\right) + \\frac{1}{3}\\left(\\frac{2}{9}\\right)^2 + \\dots$ [(A1)]",
+            "Using $S_\\infty = \\frac{a}{1 - r}$ with $a = \\frac{1}{3}$ and $r = \\frac{2}{9}$ [(M1)(A1)]",
+            "$= \\frac{3}{7}$ ($\\approx 0.429$) [A1]"
+          ],
+          "examinerNotes": "Sanity check: $\\frac{103}{243} \\approx 0.424$ is just below $\\frac{3}{7} \\approx 0.429$, as expected since most games end within three rounds."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q13",
+      "label": "Volume of Revolution, Differential Equation & Equilibrium Depth",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 16,
+      "source": "IB Math HL Paper 2 — November 2014 (Q13)",
+      "subtopics": [
+        "volumes of revolution",
+        "related rates",
+        "separable differential equations",
+        "graphical solution"
+      ],
+      "context": "The vertical cross-section of a container is shown in the following diagram.\n\nThe curved sides of the cross-section are given by the equation $y = 0.25x^2 - 16$. The horizontal cross-sections are circular. The depth of the container is $48\\text{ cm}$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/nov-2014-paper-2/q13-container-cross-section.svg",
+          "alt": "Vertical cross-section of a container bounded by y = 0.25x^2 - 16 from y = 0 to y = 48",
+          "caption": "Vertical cross-section of the container ($y = 0.25x^2 - 16$, $0 \\le y \\le 48$)."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "If the container is filled with water to a depth of $h\\text{ cm}$, show that the volume, $V\\text{ cm}^3$, of the water is given by $V = 4\\pi\\left(\\dfrac{h^2}{2} + 16h\\right)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $x^2$ in terms of $y$",
+              "explanation": "Rearrange $y = 0.25x^2 - 16 = \\frac{1}{4}x^2 - 16$ to isolate $x^2$.",
+              "math": "x^2 = 4(y + 16)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set up and evaluate the volume of revolution about the $y$-axis",
+              "explanation": "From the IB Data Booklet, $V = \\pi\\int_a^b x^2\\,\\mathrm{d}y$. Integrate from $y = 0$ to $y = h$.",
+              "math": "V = \\pi\\int_0^h 4(y + 16)\\,\\mathrm{d}y = 4\\pi\\left[\\frac{y^2}{2} + 16y\\right]_0^h = 4\\pi\\left(\\frac{h^2}{2} + 16h\\right)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempting to use $V = \\pi\\int_a^b x^2\\,\\mathrm{d}y$ [(M1)]",
+            "Expressing $x^2 = 4(y + 16)$ [(M1)]",
+            "$V = 4\\pi\\int_0^h (y + 16)\\,\\mathrm{d}y$ leading to $V = 4\\pi\\left(\\frac{h^2}{2} + 16h\\right)$ [A1 AG]"
+          ],
+          "examinerNotes": "Because horizontal cross-sections are circular about the $y$-axis, integrate $\\pi x^2$ with respect to $y$ from $0$ to $h$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "The container, initially full of water, begins leaking from a small hole at a rate given by\n\n$$\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -\\frac{250\\sqrt{h}}{\\pi(h + 16)}$$\n\nwhere $t$ is measured in seconds.",
+          "prompt": "Show that $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t} = -\\dfrac{250\\sqrt{h}}{4\\pi^2(h + 16)^2}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate $V$ with respect to $h$",
+              "explanation": "From part (a), $V = 4\\pi\\left(\\frac{h^2}{2} + 16h\\right)$.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}h} = 4\\pi(h + 16)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the chain rule",
+              "explanation": "Use $\\dfrac{\\mathrm{d}h}{\\mathrm{d}t} = \\dfrac{\\mathrm{d}h}{\\mathrm{d}V} \\cdot \\dfrac{\\mathrm{d}V}{\\mathrm{d}t} = \\dfrac{1}{\\mathrm{d}V/\\mathrm{d}h} \\cdot \\dfrac{\\mathrm{d}V}{\\mathrm{d}t}$.",
+              "math": "\\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{1}{4\\pi(h + 16)} \\times \\left(-\\frac{250\\sqrt{h}}{\\pi(h + 16)}\\right) = -\\frac{250\\sqrt{h}}{4\\pi^2(h + 16)^2}",
+              "markTag": "(M1)M1A1"
+            }
+          ],
+          "markscheme": [
+            "Use of chain rule $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{\\mathrm{d}h}{\\mathrm{d}V}\\cdot\\frac{\\mathrm{d}V}{\\mathrm{d}t}$ (or implicit differentiation) [(M1)]",
+            "$\\frac{\\mathrm{d}V}{\\mathrm{d}h} = 4\\pi(h + 16)$ [(A1)]",
+            "$\\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{1}{4\\pi(h+16)} \\times \\frac{-250\\sqrt{h}}{\\pi(h+16)}$ [M1A1]",
+            "$\\frac{\\mathrm{d}h}{\\mathrm{d}t} = -\\frac{250\\sqrt{h}}{4\\pi^2(h+16)^2}$ [AG]"
+          ],
+          "examinerNotes": "Do not simplify $\\frac{250}{4}$ to $\\frac{125}{2}$, as the required 'Show that' expression retains $250$ and $4$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "State $\\dfrac{\\mathrm{d}t}{\\mathrm{d}h}$ and hence show that $t = -\\dfrac{4\\pi^2}{250}\\displaystyle\\int\\left(h^{\\frac{3}{2}} + 32h^{\\frac{1}{2}} + 256h^{-\\frac{1}{2}}\\right)\\,\\mathrm{d}h$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Take the reciprocal to state $\\frac{\\mathrm{d}t}{\\mathrm{d}h}$",
+              "explanation": "Invert the expression from part (b)(i).",
+              "math": "\\frac{\\mathrm{d}t}{\\mathrm{d}h} = -\\frac{4\\pi^2(h + 16)^2}{250\\sqrt{h}}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Expand $(h + 16)^2$ and divide by $h^{\\frac{1}{2}}$",
+              "explanation": "Integrate both sides with respect to $h$, expanding $(h + 16)^2 = h^2 + 32h + 256$ first.",
+              "math": "t = -\\frac{4\\pi^2}{250}\\int \\frac{h^2 + 32h + 256}{h^{\\frac{1}{2}}}\\,\\mathrm{d}h = -\\frac{4\\pi^2}{250}\\int \\left(h^{\\frac{3}{2}} + 32h^{\\frac{1}{2}} + 256h^{-\\frac{1}{2}}\\right)\\,\\mathrm{d}h",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}t}{\\mathrm{d}h} = -\\frac{4\\pi^2(h + 16)^2}{250\\sqrt{h}}$ [A1]",
+            "$t = -\\frac{4\\pi^2}{250}\\int \\frac{(h + 16)^2}{\\sqrt{h}}\\,\\mathrm{d}h$ [(M1)]",
+            "Expanding $(h + 16)^2 = h^2 + 32h + 256$ to obtain $t = -\\frac{4\\pi^2}{250}\\int\\left(h^{\\frac{3}{2}} + 32h^{\\frac{1}{2}} + 256h^{-\\frac{1}{2}}\\right)\\,\\mathrm{d}h$ [A1 AG]"
+          ],
+          "examinerNotes": "Make sure you explicitly state $\\frac{\\mathrm{d}t}{\\mathrm{d}h}$ as requested before integrating."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find, correct to the nearest minute, the time taken for the container to become empty. ($60\\text{ seconds} = 1\\text{ minute}$)",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the definite integral from $h = 48$ to $h = 0$",
+              "explanation": "Initially the container is full ($h = 48$ at $t = 0$) and becomes empty at $h = 0$.",
+              "math": "t = -\\frac{4\\pi^2}{250}\\int_{48}^{0} \\left(h^{\\frac{3}{2}} + 32h^{\\frac{1}{2}} + 256h^{-\\frac{1}{2}}\\right)\\,\\mathrm{d}h = \\frac{4\\pi^2}{250}\\int_{0}^{48} \\left(h^{\\frac{3}{2}} + 32h^{\\frac{1}{2}} + 256h^{-\\frac{1}{2}}\\right)\\,\\mathrm{d}h",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate $t$ in seconds and convert to minutes",
+              "explanation": "Integrating analytically (or numerically on the GDC) gives $\\frac{4\\pi^2}{250}\\left[\\frac{2}{5}h^{\\frac{5}{2}} + \\frac{64}{3}h^{\\frac{3}{2}} + 512h^{\\frac{1}{2}}\\right]_0^{48}$.",
+              "math": "t = 2688.756\\dots\\text{ s} = 44.812\\dots\\text{ min} \\approx 45\\text{ minutes}",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "$t = -\\frac{4\\pi^2}{250}\\int_{48}^{0}\\left(h^{\\frac{3}{2}} + 32h^{\\frac{1}{2}} + 256h^{-\\frac{1}{2}}\\right)\\,\\mathrm{d}h$ (or finding constant $c$ from $h = 48, t = 0$) [(M1)]",
+            "$t = 2688.756\\dots\\text{ s}$ [(A1)]",
+            "$45\\text{ minutes}$ (correct to the nearest minute) [A1]"
+          ],
+          "examinerNotes": "Watch the limits: integrating from $h = 48$ to $h = 0$ cancels the minus sign and yields a positive time $t \\approx 2688.8\\text{ s}$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Determine",
+          "context": "Once empty, water is pumped back into the container at a rate of $8.5\\text{ cm}^3\\text{ s}^{-1}$. At the same time, water continues leaking from the container at a rate of $\\dfrac{250\\sqrt{h}}{\\pi(h + 16)}\\text{ cm}^3\\text{ s}^{-1}$.",
+          "prompt": "Using an appropriate sketch graph, determine the depth at which the water ultimately stabilizes in the container.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "h",
+            "yLabel": "Rate",
+            "xMin": 0,
+            "xMax": 48,
+            "xStep": 10,
+            "yMin": 0,
+            "yMax": 12,
+            "yStep": 4
+          },
+          "steps": [
+            {
+              "label": "Identify the equilibrium condition",
+              "explanation": "The water depth stabilizes when the net rate of change of volume is zero, i.e. inflow rate equals outflow rate ($\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 0$).",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 8.5 - \\frac{250\\sqrt{h}}{\\pi(h + 16)} = 0 \\iff \\frac{250\\sqrt{h}}{\\pi(h + 16)} = 8.5",
+              "markTag": "R1"
+            },
+            {
+              "label": "Sketch both rates for $0 \\le h \\le 48$ and find the intersection",
+              "explanation": "Plot $y = \\dfrac{250\\sqrt{h}}{\\pi(h + 16)}$ and the horizontal line $y = 8.5$ on the GDC for $0 \\le h \\le 48$. For $h < 5.06$ inflow exceeds outflow (depth rises), and for $5.06 < h \\le 48$ outflow exceeds inflow (depth falls), so the water stabilizes at the unique intersection.",
+              "math": "h = 5.0605\\dots \\approx 5.06\\text{ cm}",
+              "markTag": "(M1)A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2014-paper-2/q13c-stabilize-graph-sol.svg",
+                  "alt": "Graph of outflow rate 250 sqrt(h) / (pi(h+16)) intersecting inflow rate 8.5 at (5.06, 8.5)",
+                  "caption": "Answer key: intersection of outflow rate $y = \\frac{250\\sqrt{h}}{\\pi(h + 16)}$ and inflow rate $y = 8.5$ at $h \\approx 5.06\\text{ cm}$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Depth stabilizes when $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 0$, i.e. $8.5 - \\frac{250\\sqrt{h}}{\\pi(h + 16)} = 0$ (or $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 0$) [R1]",
+            "Attempting to solve for $h$ via appropriate sketch graph [(M1)]",
+            "$h = 5.06\\text{ cm}$ [A1]"
+          ],
+          "examinerNotes": "Note that the outflow curve reaches a maximum of $\\approx 9.95$ at $h = 16$ and stays above $8.5$ up to $h = 48$ (where it is $\\approx 8.61$), so there is only one intersection within the container's depth."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p2-q14",
+      "label": "Trigonometric Identities & Proof by Contradiction in a Triangle",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 11,
+      "source": "IB Math HL Paper 2 — November 2014 (Q14)",
+      "subtopics": [
+        "trigonometric identities",
+        "compound angle formula",
+        "proof by contradiction",
+        "triangles"
+      ],
+      "context": "In triangle $ABC$,\n\n$$3\\sin B + 4\\cos C = 6$$\n\n$$4\\sin C + 3\\cos B = 1$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $\\sin(B + C) = \\dfrac{1}{2}$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Square both equations",
+              "explanation": "Squaring both equations introduces $\\sin^2 B + \\cos^2 B$, $\\sin^2 C + \\cos^2 C$, and the cross-terms needed for $\\sin(B + C)$.",
+              "math": "9\\sin^2 B + 24\\sin B\\cos C + 16\\cos^2 C = 36 \\\\ 9\\cos^2 B + 24\\cos B\\sin C + 16\\sin^2 C = 1",
+              "markTag": "M1(A1)(A1)"
+            },
+            {
+              "label": "Add the two squared equations",
+              "explanation": "Group the $\\sin^2 + \\cos^2 = 1$ pairs and factor $24$ from the cross-terms.",
+              "math": "9(\\sin^2 B + \\cos^2 B) + 24(\\sin B\\cos C + \\cos B\\sin C) + 16(\\cos^2 C + \\sin^2 C) = 37",
+              "markTag": "M1"
+            },
+            {
+              "label": "Apply the compound angle identity",
+              "explanation": "From the IB Data Booklet, $\\sin(B + C) = \\sin B\\cos C + \\cos B\\sin C$. Simplify $9 + 16 = 25$.",
+              "math": "25 + 24\\sin(B + C) = 37 \\implies 24\\sin(B + C) = 12 \\implies \\sin(B + C) = \\frac{1}{2}",
+              "markTag": "A1(A1)"
+            }
+          ],
+          "markscheme": [
+            "Squaring both equations [M1]",
+            "$9\\sin^2 B + 24\\sin B\\cos C + 16\\cos^2 C = 36$ and $9\\cos^2 B + 24\\cos B\\sin C + 16\\sin^2 C = 1$ [(A1)(A1)]",
+            "Adding and using $\\sin^2\\theta + \\cos^2\\theta = 1$ to obtain $9 + 24\\sin(B+C) + 16 = 37$ [M1]",
+            "$24(\\sin B\\cos C + \\cos B\\sin C) = 12 \\implies 24\\sin(B + C) = 12$ [A1(A1)]",
+            "$\\sin(B + C) = \\frac{1}{2}$ [AG]"
+          ],
+          "examinerNotes": "Squaring and adding is by far the cleanest method here because the coefficients $3$ and $4$ pair identically with $B$ and $C$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "Robert conjectures that $\\widehat{CAB}$ can have two possible values.",
+          "prompt": "Show that Robert's conjecture is incorrect by proving that $\\widehat{CAB}$ has only one possible value.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Relate $\\sin A$ to $\\sin(B + C)$",
+              "explanation": "In triangle $ABC$, $A + B + C = 180^\\circ$, so $A = 180^\\circ - (B + C)$ and $\\sin A = \\sin(180^\\circ - (B + C)) = \\sin(B + C)$.",
+              "math": "\\sin A = \\sin(B + C) = \\frac{1}{2} \\implies A = 30^\\circ \\text{ or } A = 150^\\circ",
+              "markTag": "R1A1A1"
+            },
+            {
+              "label": "Assume $A = 150^\\circ$ and derive a contradiction",
+              "explanation": "If $A = 150^\\circ$, then $B + C = 30^\\circ$, which implies $0^\\circ < B < 30^\\circ$ and hence $\\sin B < \\sin 30^\\circ = \\frac{1}{2}$. Also $\\cos C \\le 1$.",
+              "math": "3\\sin B + 4\\cos C < 3\\left(\\frac{1}{2}\\right) + 4(1) = 5.5 < 6",
+              "markTag": "R1R1"
+            },
+            {
+              "label": "Conclude that $A = 30^\\circ$ is the only possible value",
+              "explanation": "This contradicts the given equation $3\\sin B + 4\\cos C = 6$, so $A = 150^\\circ$ is impossible and $\\widehat{CAB}$ can only be $30^\\circ$.",
+              "math": "\\widehat{CAB} = 30^\\circ \\text{ only}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "$\\sin A = \\sin(180^\\circ - (B + C)) = \\sin(B + C)$ [R1]",
+            "$\\sin A = \\frac{1}{2}$ [A1]",
+            "$A = 30^\\circ$ or $A = 150^\\circ$ [A1]",
+            "If $A = 150^\\circ$, then $B < 30^\\circ$ [R1]",
+            "$3\\sin B + 4\\cos C < \\frac{3}{2} + 4 = 5.5 < 6$, a contradiction, so only $A = 30^\\circ$ is possible [R1 AG]"
+          ],
+          "examinerNotes": "You can also reach a contradiction from the second equation: if $B, C < 30^\\circ$, then $\\cos B > \\frac{\\sqrt{3}}{2}$ and $\\sin C > 0$, so $4\\sin C + 3\\cos B > \\frac{3\\sqrt{3}}{2} \\approx 2.60 > 1$."
+        }
+      ]
+    }
+  ]
+}

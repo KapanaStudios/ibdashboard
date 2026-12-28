@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Calculus Option)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics HL — May 2014 Paper 3 (Calculus)",
+  "questions": [
+    {
+      "id": "math-may14-p3-q1",
+      "label": "Hyperbolic-Type Functions, Maclaurin Series, Limits and Improper Integral",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 16,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2014 (Q1)",
+      "subtopics": [
+        "Maclaurin series",
+        "limits",
+        "L'Hopital's rule",
+        "improper integrals",
+        "integration by substitution"
+      ],
+      "context": "Consider the functions $f$ and $g$ given by $f(x) = \\dfrac{\\mathrm{e}^x + \\mathrm{e}^{-x}}{2}$ and $g(x) = \\dfrac{\\mathrm{e}^x - \\mathrm{e}^{-x}}{2}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $f'(x) = g(x)$ and $g'(x) = f(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $f(x)$",
+              "explanation": "Using $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^x) = \\mathrm{e}^x$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\mathrm{e}^{-x}) = -\\mathrm{e}^{-x}$:",
+              "math": "f'(x) = \\frac{\\mathrm{e}^x + (-\\mathrm{e}^{-x})}{2} = \\frac{\\mathrm{e}^x - \\mathrm{e}^{-x}}{2} = g(x)",
+              "markTag": "A1AG"
+            },
+            {
+              "label": "Differentiate $g(x)$",
+              "explanation": "Differentiate $g(x)$ similarly:",
+              "math": "g'(x) = \\frac{\\mathrm{e}^x - (-\\mathrm{e}^{-x})}{2} = \\frac{\\mathrm{e}^x + \\mathrm{e}^{-x}}{2} = f(x)",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "A1AG for showing $f'(x) = \\frac{\\mathrm{e}^x - \\mathrm{e}^{-x}}{2} = g(x)$.",
+            "A1AG for showing $g'(x) = \\frac{\\mathrm{e}^x + \\mathrm{e}^{-x}}{2} = f(x)$."
+          ],
+          "examinerNotes": "Show the sign change on the derivative of $\\mathrm{e}^{-x}$ explicitly before writing $= g(x)$ and $= f(x)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the first three non-zero terms in the Maclaurin expansion of $f(x)$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Recall the Maclaurin series formula from the Data Booklet",
+              "explanation": "From the IB Data Booklet, $f(x) = f(0) + x f'(0) + \\frac{x^2}{2!}f''(0) + \\frac{x^3}{3!}f'''(0) + \\frac{x^4}{4!}f^{(4)}(0) + \\dots$",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the derivatives at $x = 0$",
+              "explanation": "Using part (a), the derivatives alternate between $f(x)$ and $g(x)$, with $f(0) = \\frac{1+1}{2} = 1$ and $g(0) = \\frac{1-1}{2} = 0$:",
+              "math": "f(0) = 1,\\quad f'(0) = g(0) = 0,\\quad f''(0) = f(0) = 1,\\quad f'''(0) = g(0) = 0,\\quad f^{(4)}(0) = f(0) = 1",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Write the first three non-zero terms",
+              "explanation": "Substitute into the Maclaurin formula (equivalently, average the Data Booklet series for $\\mathrm{e}^x$ and $\\mathrm{e}^{-x}$):",
+              "math": "f(x) = 1 + \\frac{x^2}{2!} + \\frac{x^4}{4!} + \\dots = 1 + \\frac{x^2}{2} + \\frac{x^4}{24} + \\dots",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "METHOD 1: (M1) for stating/attempting Maclaurin formula; A1A1 for $f(0) = 1$ and $g(0) = 0$; A1A1 for $1 + \\frac{x^2}{2} + \\frac{x^4}{24}$ (or $1 + \\frac{x^2}{2!} + \\frac{x^4}{4!}$).",
+            "METHOD 2: A1 for $\\mathrm{e}^x$ series, A1 for $\\mathrm{e}^{-x}$ series, M1 for adding and dividing by $2$, A1A1 for $1 + \\frac{x^2}{2} + \\frac{x^4}{24}$."
+          ],
+          "examinerNotes": "Because $f(x) = \\cosh x$ is an even function, all odd powers vanish, so you need to go up to $x^4$ to get three non-zero terms."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the value of $\\displaystyle\\lim_{x \\to 0} \\dfrac{1 - f(x)}{x^2}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Substitute the Maclaurin expansion from part (b)",
+              "explanation": "Replace $f(x)$ with $1 + \\frac{x^2}{2} + \\frac{x^4}{24} + \\dots$:",
+              "math": "\\lim_{x \\to 0} \\frac{1 - \\left(1 + \\frac{x^2}{2} + \\frac{x^4}{24} + \\dots\\right)}{x^2}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Simplify and take the limit as $x \\to 0$",
+              "explanation": "Cancel the $1$s and divide each term by $x^2$:",
+              "math": "= \\lim_{x \\to 0} \\left(-\\frac{1}{2} - \\frac{x^2}{24} - \\dots\\right) = -\\frac{1}{2}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "M1 for substituting Maclaurin expansion from (b) (or applying L'Hôpital's rule using (a)).",
+            "A1 for $\\lim_{x \\to 0}\\left(-\\frac{1}{2} - \\frac{x^2}{24} - \\dots\\right)$ (or $\\lim_{x \\to 0} \\frac{-f(x)}{2}$).",
+            "A1 for $-\\frac{1}{2}$."
+          ],
+          "examinerNotes": "Notice the minus sign in $1 - f(x)$: the limit is $-\\frac{1}{2}$, not $+\\frac{1}{2}$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of the improper integral $\\displaystyle\\int_0^{\\infty} \\dfrac{g(x)}{[f(x)]^2}\\,\\mathrm{d}x$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Use the substitution $u = f(x)$",
+              "explanation": "From part (a), $f'(x) = g(x)$, so $\\mathrm{d}u = g(x)\\,\\mathrm{d}x$. For the limits: when $x = 0$, $u = f(0) = 1$; as $x \\to \\infty$, $u = \\frac{\\mathrm{e}^x + \\mathrm{e}^{-x}}{2} \\to \\infty$.",
+              "math": "\\int_0^{\\infty} \\frac{g(x)}{[f(x)]^2}\\,\\mathrm{d}x = \\lim_{b \\to \\infty} \\int_1^{b} \\frac{\\mathrm{d}u}{u^2}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate the antiderivative",
+              "explanation": "Integrate $u^{-2}$ with respect to $u$:",
+              "math": "= \\lim_{b \\to \\infty} \\left[-\\frac{1}{u}\\right]_1^{b} = \\lim_{b \\to \\infty} \\left(-\\frac{1}{b} - (-1)\\right)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Take the limit as $b \\to \\infty$",
+              "explanation": "Since $\\lim_{b \\to \\infty} \\left(-\\frac{1}{b}\\right) = 0$, the improper integral converges to $1$:",
+              "math": "= 0 + 1 = 1",
+              "markTag": "R1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1)(A1) for substitution $u = f(x)$ and $\\mathrm{d}u = g(x)\\,\\mathrm{d}x$.",
+            "(M1) for attempting to integrate $\\int_1^{\\infty} \\frac{\\mathrm{d}u}{u^2}$.",
+            "A1 for $\\left[-\\frac{1}{u}\\right]_1^{\\infty}$ or $\\left[-\\frac{1}{f(x)}\\right]_0^{\\infty}$.",
+            "R1 for explicit recognition of the improper integral via a limit (or convergence statement).",
+            "A1 for $1$ (N0 if no working)."
+          ],
+          "examinerNotes": "Always write an explicit limit ($\\lim_{b \\to \\infty}$) for an improper integral—the R1 mark specifically tests formal treatment of the upper bound $\\infty$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p3-q2",
+      "label": "Integrating Factor Differential Equation and Curve Sketching",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 17,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2014 (Q2)",
+      "subtopics": [
+        "chain rule",
+        "increasing functions",
+        "differential equations",
+        "integrating factor",
+        "curve sketching",
+        "asymptotes"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the functions $f(x) = (\\ln x)^2$, $x > 1$ and $g(x) = \\ln(f(x))$, $x > 1$.",
+          "prompt": "Find $f'(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the chain rule to $(\\ln x)^2$",
+              "explanation": "Differentiate the outer square and multiply by $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x}$:",
+              "math": "f'(x) = 2(\\ln x) \\cdot \\frac{1}{x} = \\frac{2\\ln x}{x}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) for attempt at chain rule.",
+            "A1 for $f'(x) = \\frac{2\\ln x}{x}$."
+          ],
+          "examinerNotes": "This derivative will reappear when computing the integrating factor in part (b)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "context": "With $f(x) = (\\ln x)^2$ and $g(x) = \\ln(f(x))$ for $x > 1$:",
+          "prompt": "Find $g'(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the chain rule to $\\ln(f(x))$",
+              "explanation": "Using $\\frac{\\mathrm{d}}{\\mathrm{d}x}[\\ln(f(x))] = \\frac{f'(x)}{f(x)}$ (or rewriting $g(x) = 2\\ln(\\ln x)$):",
+              "math": "g'(x) = \\frac{f'(x)}{f(x)} = \\frac{\\frac{2\\ln x}{x}}{(\\ln x)^2} = \\frac{2}{x\\ln x}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) for attempt at chain rule.",
+            "A1 for $g'(x) = \\frac{2}{x\\ln x}$."
+          ],
+          "examinerNotes": "Notice that $\\int \\frac{2}{x\\ln x}\\,\\mathrm{d}x = g(x) = \\ln((\\ln x)^2)$ directly sets up part (b)(i)!"
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, show that $g(x)$ is increasing on $]1, \\infty[$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Determine the sign of $g'(x)$ for $x > 1$",
+              "explanation": "For all $x > 1$, both $x > 0$ and $\\ln x > 0$, so their product $x\\ln x > 0$.",
+              "math": "g'(x) = \\frac{2}{x\\ln x} > 0 \\quad \\text{for all } x \\in \\,]1, \\infty[",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude",
+              "explanation": "Since $g'(x) > 0$ on $]1, \\infty[$, $g(x)$ is strictly increasing on $]1, \\infty[$.",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 for stating $g'(x)$ is positive on $]1, \\infty[$.",
+            "AG so $g(x)$ is increasing on $]1, \\infty[$."
+          ],
+          "examinerNotes": "Always state explicitly why the denominator is positive ($x > 1 \\implies \\ln x > 0$)."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "context": "Consider the differential equation\n\n$$(\\ln x)\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\frac{2}{x}y = \\frac{2x - 1}{\\ln x}, \\quad x > 1.$$",
+          "prompt": "Find the general solution of the differential equation in the form $y = h(x)$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Rearrange into standard linear form",
+              "explanation": "Divide through by $\\ln x$ (valid since $x > 1 \\implies \\ln x > 0$) to match $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + P(x)y = Q(x)$:",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\frac{2}{x\\ln x}y = \\frac{2x - 1}{(\\ln x)^2}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Find the integrating factor using part (a)",
+              "explanation": "From the IB Data Booklet, $I(x) = \\mathrm{e}^{\\int P(x)\\,\\mathrm{d}x}$. Using part (a)(ii), $\\int \\frac{2}{x\\ln x}\\,\\mathrm{d}x = g(x) = \\ln((\\ln x)^2)$:",
+              "math": "I(x) = \\mathrm{e}^{\\int \\frac{2}{x\\ln x}\\,\\mathrm{d}x} = \\mathrm{e}^{\\ln((\\ln x)^2)} = (\\ln x)^2",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Multiply by the integrating factor and collapse the LHS",
+              "explanation": "Multiplying the standard form by $(\\ln x)^2$ turns the left-hand side into an exact product-rule derivative:",
+              "math": "(\\ln x)^2 \\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\frac{2\\ln x}{x}y = 2x - 1 \\implies \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[y(\\ln x)^2\\right] = 2x - 1",
+              "markTag": "(M1)M1"
+            },
+            {
+              "label": "Integrate both sides and solve for $y$",
+              "explanation": "Integrate with respect to $x$ (including the constant of integration $c$) and divide by $(\\ln x)^2$:",
+              "math": "y(\\ln x)^2 = \\int (2x - 1)\\,\\mathrm{d}x = x^2 - x + c \\implies y = \\frac{x^2 - x + c}{(\\ln x)^2}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) for standard form $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\frac{2}{x\\ln x}y = \\frac{2x-1}{(\\ln x)^2}$.",
+            "(M1)(A1) for integrating factor $I(x) = \\mathrm{e}^{\\int \\frac{2}{x\\ln x}\\,\\mathrm{d}x} = (\\ln x)^2$.",
+            "(M1) for multiplying by integrating factor; M1 for $\\frac{\\mathrm{d}}{\\mathrm{d}x}(y(\\ln x)^2) = 2x - 1$.",
+            "M1 for integrating to $y(\\ln x)^2 = x^2 - x + c$.",
+            "A1 for $y = \\frac{x^2 - x + c}{(\\ln x)^2}$."
+          ],
+          "examinerNotes": "You can also notice directly that multiplying the original DE by $\\ln x$ gives $(\\ln x)^2 y' + \\frac{2\\ln x}{x}y = 2x - 1$ immediately!"
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the particular solution passing through the point with coordinates $(\\mathrm{e}, \\mathrm{e}^2)$ is given by $y = \\dfrac{x^2 - x + \\mathrm{e}}{(\\ln x)^2}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = \\mathrm{e}$ and $y = \\mathrm{e}^2$ into the general solution",
+              "explanation": "Since $\\ln \\mathrm{e} = 1$:",
+              "math": "\\mathrm{e}^2 = \\frac{\\mathrm{e}^2 - \\mathrm{e} + c}{(\\ln \\mathrm{e})^2} = \\mathrm{e}^2 - \\mathrm{e} + c",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for $c$ and write the particular solution",
+              "explanation": "Cancel $\\mathrm{e}^2$ from both sides:",
+              "math": "c = \\mathrm{e} \\implies y = \\frac{x^2 - x + \\mathrm{e}}{(\\ln x)^2}",
+              "markTag": "A1AG"
+            }
+          ],
+          "markscheme": [
+            "M1 for substituting $(\\mathrm{e}, \\mathrm{e}^2)$ into the general solution.",
+            "A1 for $c = \\mathrm{e}$.",
+            "AG $y = \\frac{x^2 - x + \\mathrm{e}}{(\\ln x)^2}$."
+          ],
+          "examinerNotes": "Always show $c = \\mathrm{e}$ explicitly before stating the given particular solution."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of your solution for $x > 1$, clearly indicating any asymptotes and any maximum or minimum points.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": 0,
+            "xMax": 7,
+            "xStep": 1,
+            "yMin": 0,
+            "yMax": 50,
+            "yStep": 10
+          },
+          "steps": [
+            {
+              "label": "Identify asymptotes for $x > 1$",
+              "explanation": "As $x \\to 1^+$, $\\ln x \\to 0^+$ while $x^2 - x + \\mathrm{e} \\to \\mathrm{e} > 0$, so $y \\to +\\infty$. Hence there is a vertical asymptote at $x = 1$. As $x \\to \\infty$, $x^2$ grows much faster than $(\\ln x)^2$, so $y \\to +\\infty$ (no horizontal asymptote).",
+              "math": "\\text{Vertical asymptote: } x = 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Locate the local minimum using a GDC",
+              "explanation": "Plotting $y = \\frac{x^2 - x + \\mathrm{e}}{(\\ln x)^2}$ for $x > 1$ on a GDC (or solving $y' = 0$) reveals a single local minimum:",
+              "math": "\\text{Minimum at } x \\approx 3.13 \\; (3.1 \\text{ to 2 s.f.}),\\quad y \\approx 7.21",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch the curve for $x > 1$",
+              "explanation": "Draw the dashed vertical asymptote at $x = 1$, with the curve falling steeply from $+\\infty$ near $x = 1^+$ to its minimum at $(3.13, 7.21)$, then rising gradually for $x > 3.13$.",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-3/p3-q2biii-solution.svg",
+                  "alt": "Sketch of y = (x^2 - x + e)/(ln x)^2 for x > 1 with vertical asymptote x = 1 and minimum at (3.13, 7.21)",
+                  "caption": "Answer key: graph of $y = \\frac{x^2 - x + \\mathrm{e}}{(\\ln x)^2}$ for $x > 1$"
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1 for graph with correct shape for $x > 1$.",
+            "A1 for minimum at $x = 3.13$ (accept answers to a minimum of 2 s.f., i.e. $3.1$; $y$-coordinate not required).",
+            "A1 for vertical asymptote shown at $x = 1$ (award A0 if more than one asymptote is shown)."
+          ],
+          "examinerNotes": "Do NOT draw any part of the curve for $x \\le 1$, and do not draw a fake horizontal asymptote as $x \\to \\infty$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p3-q3",
+      "label": "Power Series: Radius and Interval of Convergence",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 12,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2014 (Q3)",
+      "subtopics": [
+        "power series",
+        "ratio test",
+        "radius of convergence",
+        "interval of convergence",
+        "comparison test",
+        "alternating series test"
+      ],
+      "context": "Each term of the power series $\\dfrac{1}{1 \\times 2} + \\dfrac{1}{4 \\times 5}x + \\dfrac{1}{7 \\times 8}x^2 + \\dfrac{1}{10 \\times 11}x^3 + \\dots$ has the form $\\dfrac{1}{b(n) \\times c(n)}x^n$, where $b(n)$ and $c(n)$ are linear functions of $n$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the functions $b(n)$ and $c(n)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the arithmetic progressions in the denominator",
+              "explanation": "For $n = 0, 1, 2, 3, \\dots$, the first factors in the denominator are $1, 4, 7, 10, \\dots$ (common difference $3$, starting at $1$) and the second factors are $2, 5, 8, 11, \\dots$ (common difference $3$, starting at $2$):",
+              "math": "b(n) = 3n + 1, \\quad c(n) = 3n + 2",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "A1 for $b(n) = 3n + 1$.",
+            "A1 for $c(n) = 3n + 2$ ($b(n)$ and $c(n)$ may be reversed)."
+          ],
+          "examinerNotes": "Check that $n = 0$ gives $x^0$ with denominator $1 \\times 2$, $n = 1$ gives $x^1$ with $4 \\times 5$, and so on."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the radius of convergence.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the Ratio Test",
+              "explanation": "Let $u_n = \\frac{x^n}{(3n+1)(3n+2)}$. Compute $\\left|\\frac{u_{n+1}}{u_n}\\right|$:",
+              "math": "\\left|\\frac{u_{n+1}}{u_n}\\right| = \\left|\\frac{x^{n+1}}{(3n+4)(3n+5)} \\cdot \\frac{(3n+1)(3n+2)}{x^n}\\right| = \\frac{(3n+1)(3n+2)}{(3n+4)(3n+5)}|x|",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Take the limit as $n \\to \\infty$",
+              "explanation": "Divide numerator and denominator by $n^2$:",
+              "math": "\\lim_{n \\to \\infty} \\frac{(3 + \\frac{1}{n})(3 + \\frac{2}{n})}{(3 + \\frac{4}{n})(3 + \\frac{5}{n})}|x| = \\frac{9}{9}|x| = |x|",
+              "markTag": "A1"
+            },
+            {
+              "label": "Deduce the radius of convergence $R$",
+              "explanation": "By the Ratio Test, the series converges when $|x| < 1$, so the radius of convergence is:",
+              "math": "R = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "M1 for considering the ratio of $(n+1)$-th and $n$-th terms.",
+            "A1 for $\\frac{(3n+1)(3n+2)}{(3n+4)(3n+5)} \\left|\\frac{x^{n+1}}{x^n}\\right|$.",
+            "A1 for limit $= |x|$.",
+            "A1 for radius of convergence $R = 1$."
+          ],
+          "examinerNotes": "Always keep the absolute value signs $|x|$ when applying the Ratio Test."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the interval of convergence.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Test the endpoint $x = 1$",
+              "explanation": "When $x = 1$, the series is $\\sum_{n=0}^{\\infty} \\frac{1}{(3n+1)(3n+2)}$. For all $n \\ge 1$, $(3n+1)(3n+2) > 9n^2 > n^2$, so $0 < \\frac{1}{(3n+1)(3n+2)} < \\frac{1}{n^2}$. Since the $p$-series $\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ converges ($p = 2 > 1$), by the Comparison Test (or Limit Comparison Test with $\\frac{1}{n^2}$), the series converges at $x = 1$.",
+              "math": "0 < \\frac{1}{(3n+1)(3n+2)} < \\frac{1}{n^2} \\implies \\text{converges at } x = 1",
+              "markTag": "(M1)R1"
+            },
+            {
+              "label": "Test the endpoint $x = -1$",
+              "explanation": "When $x = -1$, the series is $\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{(3n+1)(3n+2)}$. Let $a_n = \\frac{1}{(3n+1)(3n+2)} > 0$. Then $\\lim_{n \\to \\infty} a_n = 0$ and $a_{n+1} < a_n$ (terms decrease monotonically to $0$). By the Alternating Series Test (or because it converges absolutely since $\\sum |u_n|$ converges at $x = 1$), the series converges at $x = -1$.",
+              "math": "\\lim_{n \\to \\infty} \\frac{1}{(3n+1)(3n+2)} = 0 \\text{ and } a_{n+1} < a_n \\implies \\text{converges at } x = -1",
+              "markTag": "(M1)A1R1"
+            },
+            {
+              "label": "State the interval of convergence",
+              "explanation": "Combining $(-1, 1)$ with both convergent endpoints $x = -1$ and $x = 1$:",
+              "math": "\\text{Interval of convergence: } [-1, 1] \\;\\text{ (or } -1 \\le x \\le 1\\text{)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) for attempting to test $x = 1$ or $x = -1$.",
+            "R1 for proving convergence at $x = 1$ by comparing with the $p$-series $\\sum \\frac{1}{n^2}$.",
+            "(M1)A1R1 for proving convergence at $x = -1$ via the Alternating Series Test (terms $\\to 0$ and decrease monotonically) or absolute convergence.",
+            "A1 for interval of convergence $[-1, 1]$."
+          ],
+          "examinerNotes": "Never just guess whether the endpoints are open or closed—you must state the convergence test used (Comparison Test / $p$-series, Alternating Series Test, or Absolute Convergence) to earn the R1 marks."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p3-q4",
+      "label": "Piecewise Differentiability, Rolle's Theorem and Root Existence",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math HL Paper 3 (Calculus) — May 2014 (Q4)",
+      "subtopics": [
+        "continuity",
+        "differentiability",
+        "product rule",
+        "Rolle's theorem",
+        "intermediate value theorem"
+      ],
+      "context": "The function $f$ is defined by\n\n$$f(x) = \\begin{cases} \\mathrm{e}^{-x^2}\\left(-x^3 + 2x^2 + x\\right), & x \\le 1 \\\\ ax + b, & x > 1 \\end{cases}$$\n\nwhere $a$ and $b$ are constants.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the exact values of $a$ and $b$ if $f$ is continuous and differentiable at $x = 1$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Apply the continuity condition at $x = 1$",
+              "explanation": "For $f$ to be continuous at $x = 1$, $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = f(1)$:",
+              "math": "\\mathrm{e}^{-1^2}(-1 + 2 + 1) = a(1) + b \\implies 2\\mathrm{e}^{-1} = a + b",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Differentiate both branches of $f(x)$",
+              "explanation": "For $x < 1$, use the product rule on $\\mathrm{e}^{-x^2}(-x^3 + 2x^2 + x)$; for $x > 1$, the derivative of $ax + b$ is $a$:",
+              "math": "f'(x) = -2x\\mathrm{e}^{-x^2}(-x^3 + 2x^2 + x) + \\mathrm{e}^{-x^2}(-3x^2 + 4x + 1) = \\mathrm{e}^{-x^2}(2x^4 - 4x^3 - 5x^2 + 4x + 1) \\quad (x < 1)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the differentiability condition at $x = 1$",
+              "explanation": "For $f$ to be differentiable at $x = 1$, the left-hand and right-hand derivatives must be equal ($f'(1^-) = f'(1^+) = a$):",
+              "math": "a = \\mathrm{e}^{-1}(2 - 4 - 5 + 4 + 1) = -2\\mathrm{e}^{-1}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Solve for $b$",
+              "explanation": "Substitute $a = -2\\mathrm{e}^{-1}$ into $a + b = 2\\mathrm{e}^{-1}$:",
+              "math": "-2\\mathrm{e}^{-1} + b = 2\\mathrm{e}^{-1} \\implies b = 4\\mathrm{e}^{-1}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "M1A1 for continuity at $x = 1$: $2\\mathrm{e}^{-1} = a + b$.",
+            "M1 for attempting to differentiate both branches.",
+            "A1 for $f'(x) = \\mathrm{e}^{-x^2}(2x^4 - 4x^3 - 5x^2 + 4x + 1)$ (or unsimplified product rule) for $x < 1$.",
+            "A1 for $f'(x) = a$ for $x > 1$.",
+            "A1 for equating at $x = 1$ to get $a = -2\\mathrm{e}^{-1}$.",
+            "M1A1 for substituting $a$ to get $b = 4\\mathrm{e}^{-1}$."
+          ],
+          "examinerNotes": "Factoring $\\mathrm{e}^{-x^2}$ out of $f'(x)$ right away not only gives $a$ cleanly, it also produces the exact quartic polynomial needed for part (b)!"
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Prove",
+          "prompt": "Use Rolle's theorem, applied to $f$, to prove that $2x^4 - 4x^3 - 5x^2 + 4x + 1 = 0$ has a root in the interval $]-1, 1[$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Check the hypotheses of Rolle's Theorem on $[-1, 1]$",
+              "explanation": "For $x \\le 1$, $f(x) = \\mathrm{e}^{-x^2}(-x^3 + 2x^2 + x)$ is a product of an exponential and a polynomial, so $f$ is continuous on $[-1, 1]$ and differentiable on $]-1, 1[$. Now check the endpoint values:",
+              "math": "f(-1) = \\mathrm{e}^{-1}(1 + 2 - 1) = 2\\mathrm{e}^{-1}, \\quad f(1) = \\mathrm{e}^{-1}(-1 + 2 + 1) = 2\\mathrm{e}^{-1} \\implies f(-1) = f(1)",
+              "markTag": "M1(A1)"
+            },
+            {
+              "label": "Apply Rolle's Theorem to $f'(x)$",
+              "explanation": "By Rolle's Theorem, there exists at least one $c \\in \\,]-1, 1[$ such that $f'(c) = 0$. From part (a), for $x \\le 1$, $f'(x) = \\mathrm{e}^{-x^2}(2x^4 - 4x^3 - 5x^2 + 4x + 1)$:",
+              "math": "\\mathrm{e}^{-c^2}(2c^4 - 4c^3 - 5c^2 + 4c + 1) = 0",
+              "markTag": "M1R1"
+            },
+            {
+              "label": "Conclude",
+              "explanation": "Since $\\mathrm{e}^{-c^2} > 0$ for all $c \\in \\mathbb{R}$, we must have $2c^4 - 4c^3 - 5c^2 + 4c + 1 = 0$, so the quartic equation has a root in $]-1, 1[$.",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "M1 for $f'(x) = \\mathrm{e}^{-x^2}(2x^4 - 4x^3 - 5x^2 + 4x + 1)$ for $x \\le 1$.",
+            "M1 for showing $f(1) = f(-1)$ ($= 2\\mathrm{e}^{-1}$).",
+            "(A1) for stating the conditions of Rolle's theorem (continuous on $[-1, 1]$, differentiable on $]-1, 1[$).",
+            "R1AG for concluding $f'(x)$ has a zero in $]-1, 1[$, hence the quartic has a root in $]-1, 1[$."
+          ],
+          "examinerNotes": "Always state all three hypotheses of Rolle's theorem: continuous on $[a, b]$, differentiable on $]a, b[$, and $f(a) = f(b)$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Prove",
+          "prompt": "Hence prove that $2x^4 - 4x^3 - 5x^2 + 4x + 1 = 0$ has at least two roots in the interval $]-1, 1[$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Define the quartic $g(x)$ and evaluate at $x = -1, 0, 1$",
+              "explanation": "Let $g(x) = 2x^4 - 4x^3 - 5x^2 + 4x + 1$. Evaluate $g$ at the endpoints and at $x = 0$:",
+              "math": "g(-1) = 2 + 4 - 5 - 4 + 1 = -2 < 0, \\quad g(0) = 1 > 0, \\quad g(1) = 2 - 4 - 5 + 4 + 1 = -2 < 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "State continuity of $g(x)$",
+              "explanation": "Since $g(x)$ is a polynomial, it is continuous on $[-1, 0]$ and on $[0, 1]$.",
+              "markTag": "R1"
+            },
+            {
+              "label": "Apply the Intermediate Value Theorem on both subintervals",
+              "explanation": "Because $g(-1) < 0 < g(0)$, the Intermediate Value Theorem guarantees at least one root in $]-1, 0[$. Because $g(0) > 0 > g(1)$, there is at least one root in $]0, 1[$. Since $]-1, 0[$ and $]0, 1[$ are disjoint subsets of $]-1, 1[$, the equation has at least two distinct roots in $]-1, 1[$.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "M1 for evaluating $g(-1) = g(1) = -2 < 0$ and $g(0) = 1 > 0$.",
+            "R1 for stating $g$ is a polynomial and hence continuous on $[-1, 0]$ and $[0, 1]$.",
+            "R1 for concluding $g$ crosses the $x$-axis at least once in $]-1, 0[$ and at least once in $]0, 1[$ (hence at least two roots in $]-1, 1[$)."
+          ],
+          "examinerNotes": "Always check the value at $x = 0$ when a polynomial has negative values at both endpoints—if $g(0) > 0$, the Intermediate Value Theorem immediately splits the interval into two disjoint root-containing subintervals."
+        }
+      ]
+    }
+  ]
+}

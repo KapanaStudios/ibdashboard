@@ -1,0 +1,2704 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P2",
+  "topicTitle": "Paper 2 (Calculator)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper2",
+  "source": "IB Mathematics HL — May 2014 Paper 2 (TZ1 & TZ2)",
+  "questions": [
+    {
+      "id": "math-may14-p2-tz1-q1",
+      "label": "Complex Conjugate Roots of a Real Quadratic",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q1)",
+      "subtopics": [
+        "Complex Numbers",
+        "Conjugate Root Theorem",
+        "Sum and Product of Roots"
+      ],
+      "context": "One root of the equation $x^2 + ax + b = 0$ is $2 + 3\\mathrm{i}$ where $a, b \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ and the value of $b$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the Conjugate Root Theorem",
+              "explanation": "Since the polynomial has real coefficients ($a, b \\in \\mathbb{R}$), its non-real roots occur in a complex conjugate pair.",
+              "math": "z_1 = 2 + 3\\mathrm{i} \\implies z_2 = 2 - 3\\mathrm{i}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Use Vieta's formulas (sum and product of roots)",
+              "explanation": "For $x^2 + ax + b = 0$, the sum of the roots equals $-a$ and the product of the roots equals $b$.",
+              "math": "z_1 + z_2 = -a, \\qquad z_1 z_2 = b",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Compute $a$ and $b$",
+              "explanation": "Evaluate the sum and product of $2 + 3\\mathrm{i}$ and $2 - 3\\mathrm{i}$.",
+              "math": "-a = (2 + 3\\mathrm{i}) + (2 - 3\\mathrm{i}) = 4 \\implies a = -4 \\\\ b = (2 + 3\\mathrm{i})(2 - 3\\mathrm{i}) = 2^2 + 3^2 = 13",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Other root is $2 - 3\\mathrm{i}$ [(A1)]",
+            "Considers sum or product of roots (or substitutes $2 + 3\\mathrm{i}$ and equates real/imaginary parts) [(M1)]",
+            "$a = -4$ [A1]",
+            "$b = 13$ [A1]"
+          ],
+          "examinerNotes": "Equivalently, substituting $x = 2 + 3\\mathrm{i}$ gives $(-5 + 2a + b) + (12 + 3a)\\mathrm{i} = 0$, yielding $a = -4$ and $b = 13$ directly."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q2",
+      "label": "Normal Distribution Variance from a Percentile",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q2)",
+      "subtopics": [
+        "Normal Distribution",
+        "Standardisation",
+        "Inverse Normal"
+      ],
+      "context": "A student sits a national test and is told that the marks follow a normal distribution with mean $100$. The student receives a mark of $124$ and is told that he is at the $68\\text{th}$ percentile.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Calculate",
+          "prompt": "Calculate the variance of the distribution.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the normal probability equation",
+              "explanation": "Let $X \\sim \\mathrm{N}(100, \\sigma^2)$ be the test mark. Being at the $68\\text{th}$ percentile means $68\\%$ of marks lie below $124$.",
+              "math": "\\mathrm{P}(X < 124) = 0.68",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Standardise using the Data Booklet $z$-score formula",
+              "explanation": "Convert to $Z \\sim \\mathrm{N}(0, 1)$ via $z = \\frac{x - \\mu}{\\sigma}$ and use `invNorm(0.68, 0, 1)` on the GDC.",
+              "math": "\\frac{124 - 100}{\\sigma} = \\Phi^{-1}(0.68) = 0.467698\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\sigma$ and square to find the variance",
+              "explanation": "Keep full GDC precision for $\\sigma$ before squaring, then round the variance to 3 significant figures.",
+              "math": "\\sigma = \\frac{24}{0.467698\\dots} = 51.3150\\dots \\\\ \\text{Var}(X) = \\sigma^2 = 2633.2\\dots \\approx 2630",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(X < 124) = 0.68$ [(M1)(A1)]",
+            "$\\frac{24}{\\sigma} = 0.4676\\dots$ [(M1)]",
+            "$\\sigma = 51.315\\dots$ [(A1)]",
+            "$\\text{variance} = 2630$ [A1]"
+          ],
+          "examinerNotes": "Do not stop at the standard deviation $\\sigma \\approx 51.3$—the question explicitly asks for the variance $\\sigma^2$. Also avoid premature rounding before squaring."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q3",
+      "label": "Distributing Distinct Toys to Three Children",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q3)",
+      "subtopics": [
+        "Combinatorics",
+        "Combinations",
+        "Counting Principles"
+      ],
+      "context": "Seven different toys are to be given to three children.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the number of ways in which seven different toys can be given to three children, if the youngest is to receive three toys and the others receive two toys each.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Choose toys for the youngest child",
+              "explanation": "Select $3$ toys from the $7$ distinct toys for the youngest child; order does not matter.",
+              "math": "\\binom{7}{3} = 35",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Choose toys for the remaining two children",
+              "explanation": "From the $4$ remaining toys, select $2$ for the second child; the last $2$ automatically go to the third child. Multiply by the product principle.",
+              "math": "\\binom{7}{3} \\times \\binom{4}{2} \\times \\binom{2}{2} = 35 \\times 6 \\times 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate the total number of ways",
+              "explanation": "Compute the final product.",
+              "math": "\\text{Number of ways} = 210",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Number of ways for first child: $\\binom{7}{3}$ (or $\\binom{7}{2}$) [(A1)]",
+            "Multiplies by $\\binom{4}{2}$ (or $\\binom{5}{3}$ / $\\binom{5}{2}$) [(M1)(A1)]",
+            "$210$ [A1]"
+          ],
+          "examinerNotes": "Because the children are distinct individuals, do not divide by $2!$ for the two children who each receive two toys."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q4",
+      "label": "Consistency & Unique Solutions of a $3 \\times 3$ Linear System",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q4)",
+      "subtopics": [
+        "Systems of Linear Equations",
+        "Gaussian Elimination",
+        "Consistency"
+      ],
+      "context": "A system of equations is given below.\n$$\\begin{aligned} x + 2y - z &= 2 \\\\ 2x + y + z &= 1 \\\\ -x + 4y + az &= 4 \\end{aligned}$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $a$ so that the system does not have a unique solution.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Eliminate $x$ from equations (2) and (3)",
+              "explanation": "Use row operations $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 + R_1$ on the augmented matrix.",
+              "math": "\\begin{pmatrix} 1 & 2 & -1 & 2 \\\\ 2 & 1 & 1 & 1 \\\\ -1 & 4 & a & 4 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 2 & -1 & 2 \\\\ 0 & -3 & 3 & -3 \\\\ 0 & 6 & a - 1 & 6 \\end{pmatrix}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Eliminate $y$ from row 3",
+              "explanation": "Apply $R_3 \\leftarrow R_3 + 2R_2$ to reach row-echelon form.",
+              "math": "\\begin{pmatrix} 1 & 2 & -1 & 2 \\\\ 0 & -3 & 3 & -3 \\\\ 0 & 0 & a + 5 & 0 \\end{pmatrix}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Determine $a$ for no unique solution",
+              "explanation": "The system fails to have a unique solution precisely when the coefficient of $z$ in the third row is zero.",
+              "math": "a + 5 = 0 \\implies a = -5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to eliminate one variable [M1]",
+            "Obtains two equations in two variables (e.g. $-3y + 3z = -3$ and $6y + (a-1)z = 6$) [A1]",
+            "Obtains $(a + 5)z = 0$ (or equivalent) [A1]",
+            "$a = -5$ [A1]"
+          ],
+          "examinerNotes": "Row reduction is strongly preferred over just computing the determinant because the row-echelon form directly answers part (b)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the system has a solution for any value of $a$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Analyse the case $a = -5$",
+              "explanation": "When $a = -5$, the third row becomes $0z = 0$, which is always true, so the system is consistent with infinitely many solutions.",
+              "math": "a = -5 \\implies 0z = 0 \\quad (\\text{infinitely many solutions})",
+              "markTag": "R1"
+            },
+            {
+              "label": "Analyse the case $a \\neq -5$ and conclude",
+              "explanation": "When $a \\neq -5$, $(a + 5)z = 0$ yields $z = 0$, giving a unique solution $(x, y, z) = (0, 1, 0)$. Hence the system has at least one solution for every $a \\in \\mathbb{R}$.",
+              "math": "a \\neq -5 \\implies \\text{unique solution } (0, 1, 0) \\implies \\text{always consistent}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "If $a = -5$, there are infinitely many solutions as the last equation $0 = 0$ is always true [R1]",
+            "If $a \\neq -5$, there is a unique solution [R1]",
+            "Hence the system always has a solution [AG]"
+          ],
+          "examinerNotes": "Both cases ($a = -5$ and $a \\neq -5$) must be explicitly stated to earn both reasoning marks."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q5",
+      "label": "Intersection & Volume of Revolution Between $y = x + 2\\cos x$ and $y = x$",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q5)",
+      "subtopics": [
+        "Trigonometric Equations",
+        "Volume of Revolution",
+        "Definite Integrals"
+      ],
+      "context": "The shaded region $S$ is enclosed between the curve $y = x + 2\\cos x$, for $0 \\le x \\le 2\\pi$, and the line $y = x$, as shown in the diagram below.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2014-paper-2/tz1-q5-region.svg",
+          "alt": "Graph of y = x + 2 cos x and y = x on [0, 2pi] with shaded region S enclosed between them",
+          "caption": "Region $S$ enclosed between $y = x + 2\\cos x$ and $y = x$ for $0 \\le x \\le 2\\pi$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of the points where the line meets the curve.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Equate the line and curve equations",
+              "explanation": "Set $x + 2\\cos x = x$ and solve for $x \\in [0, 2\\pi]$.",
+              "math": "x + 2\\cos x = x \\implies \\cos x = 0 \\implies x = \\frac{\\pi}{2},\\; \\frac{3\\pi}{2}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Write down the coordinates",
+              "explanation": "Since the points lie on $y = x$, each $y$-coordinate equals its $x$-coordinate.",
+              "math": "\\left(\\frac{\\pi}{2},\\; \\frac{\\pi}{2}\\right) \\quad \\text{and} \\quad \\left(\\frac{3\\pi}{2},\\; \\frac{3\\pi}{2}\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = \\frac{\\pi}{2}$ ($1.57$) [A1]",
+            "$x = \\frac{3\\pi}{2}$ ($4.71$) [A1]",
+            "Coordinates $\\left(\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ and $\\left(\\frac{3\\pi}{2}, \\frac{3\\pi}{2}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Always check whether the prompt asks for $x$-values or full coordinates—leaving off the $y$-coordinates loses the final A1 mark."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "context": "The region $S$ is rotated by $2\\pi$ about the $x$-axis to generate a solid.",
+          "prompt": "Write down an integral that represents the volume $V$ of the solid.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify upper and lower boundaries of $S$",
+              "explanation": "On $\\left[\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right]$, $\\cos x \\le 0$, so the line $y = x$ is the upper boundary and $y = x + 2\\cos x$ is the lower boundary.",
+              "math": "y_{\\text{upper}} = x, \\qquad y_{\\text{lower}} = x + 2\\cos x",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Write the washer-method volume integral",
+              "explanation": "Using the Data Booklet formula $V = \\pi \\int_a^b \\left(y_{\\text{upper}}^2 - y_{\\text{lower}}^2\\right)\\,\\mathrm{d}x$ with limits $a = \\frac{\\pi}{2}$ and $b = \\frac{3\\pi}{2}$:",
+              "math": "V = \\pi \\int_{\\frac{\\pi}{2}}^{\\frac{3\\pi}{2}} \\left(x^2 - (x + 2\\cos x)^2\\right)\\,\\mathrm{d}x",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Correct integrand $x^2 - (x + 2\\cos x)^2$ [A1]",
+            "Correct limits $\\frac{\\pi}{2}$ to $\\frac{3\\pi}{2}$ [A1]",
+            "Correct factor of $\\pi$ [A1]"
+          ],
+          "examinerNotes": "Remember that the volume between two curves uses $y_1^2 - y_2^2$, NOT $(y_1 - y_2)^2$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the volume $V$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral on a GDC",
+              "explanation": "Compute the integral from part (b)(i) numerically on a GDC (or analytically via integration by parts).",
+              "math": "V = \\pi \\int_{\\frac{\\pi}{2}}^{\\frac{3\\pi}{2}} \\left(-4x\\cos x - 4\\cos^2 x\\right)\\,\\mathrm{d}x = 6\\pi^2 \\approx 59.2",
+              "markTag": "A2"
+            }
+          ],
+          "markscheme": [
+            "$V = 6\\pi^2$ ($\\approx 59.2$) [A2]"
+          ],
+          "examinerNotes": "Make sure your GDC is in radian mode before evaluating any trigonometric integral."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q6",
+      "label": "Polynomial Inequality & Indefinite Integration of $x(x+2)^6$",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 10,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q6)",
+      "subtopics": [
+        "Inequalities",
+        "Polynomials",
+        "Integration by Substitution"
+      ],
+      "context": "Let $f(x) = x(x + 2)^6$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Solve",
+          "prompt": "Solve the inequality $f(x) > x$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Rearrange and find the boundary values",
+              "explanation": "Rewrite $x(x + 2)^6 - x > 0$ as $x\\left((x + 2)^6 - 1\\right) > 0$. Solve $f(x) = x$ for the critical points.",
+              "math": "x = 0 \\quad \\text{or} \\quad (x + 2)^6 = 1 \\implies x + 2 = \\pm 1 \\implies x = -1,\\; -3",
+              "markTag": "(M1)(A1)(A1)"
+            },
+            {
+              "label": "Determine the intervals where $f(x) > x$",
+              "explanation": "Inspecting the graph of $y = x\\left((x+2)^6 - 1\\right)$ on a GDC (or testing signs on $(-\\infty, -3)$, $(-3, -1)$, $(-1, 0)$, $(0, \\infty)$), the product is strictly positive on $(-3, -1)$ and $(0, \\infty)$.",
+              "math": "-3 < x < -1 \\quad \\text{or} \\quad x > 0",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Sketch showing intersections / zeros of $y = x(x+2)^6 - x$, or case analysis [(M1)]",
+            "$x = 0$ [(A1)]",
+            "$x = -1$ and $x = -3$ [(A1)]",
+            "$-3 < x < -1$ [A1]",
+            "$x > 0$ [A1]"
+          ],
+          "examinerNotes": "Strict inequalities are essential: using $\\le$ or $\\ge$ loses both final A1 marks. Do not divide both sides by $x$ without splitting into $x > 0$ and $x < 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\int f(x)\\,\\mathrm{d}x$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply the linear substitution $u = x + 2$",
+              "explanation": "Let $u = x + 2$, so $x = u - 2$ and $\\mathrm{d}u = \\mathrm{d}x$.",
+              "math": "\\int x(x + 2)^6\\,\\mathrm{d}x = \\int (u - 2)u^6\\,\\mathrm{d}u = \\int \\left(u^7 - 2u^6\\right)\\,\\mathrm{d}u",
+              "markTag": "(M1)M1A1"
+            },
+            {
+              "label": "Integrate term by term",
+              "explanation": "Use the power rule $\\int u^n\\,\\mathrm{d}u = \\frac{u^{n+1}}{n+1} + C$.",
+              "math": "= \\frac{1}{8}u^8 - \\frac{2}{7}u^7 + C",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute back $u = x + 2$",
+              "explanation": "Express the antiderivative in terms of $x$ and include the constant of integration.",
+              "math": "\\int x(x + 2)^6\\,\\mathrm{d}x = \\frac{1}{8}(x + 2)^8 - \\frac{2}{7}(x + 2)^7 + C",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitutes $u = x + 2$ [(M1)]",
+            "Writes $\\int (u - 2)u^6\\,\\mathrm{d}u$ [M1A1]",
+            "Integrates to $\\frac{1}{8}u^8 - \\frac{2}{7}u^7 + C$ [(A1)]",
+            "$\\frac{1}{8}(x + 2)^8 - \\frac{2}{7}(x + 2)^7 + C$ [A1]"
+          ],
+          "examinerNotes": "Substitution $u = x + 2$ is much faster and less error-prone than expanding $(x+2)^6$ or integrating by parts (which gives the equivalent $\\frac{1}{7}x(x+2)^7 - \\frac{1}{56}(x+2)^8 + C$)."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q7",
+      "label": "Proof by Induction: Divisibility of $7^{8n+3} + 2$ by $5$",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q7)",
+      "subtopics": [
+        "Proof by Mathematical Induction",
+        "Divisibility"
+      ],
+      "context": "Consider the expression $7^{8n+3} + 2$ for $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Prove",
+          "prompt": "Prove, by mathematical induction, that $7^{8n+3} + 2$, $n \\in \\mathbb{N}$, is divisible by $5$.",
+          "marks": 8,
+          "steps": [
+            {
+              "label": "Verify the base case $n = 0$",
+              "explanation": "In IB notation, $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$, so test $n = 0$ first.",
+              "math": "n = 0: \\quad 7^{3} + 2 = 343 + 2 = 345 = 5 \\times 69",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the inductive hypothesis for $n = k$",
+              "explanation": "Assume the statement holds for some $k \\in \\mathbb{N}$, meaning $7^{8k+3} + 2$ is a multiple of $5$.",
+              "math": "\\text{Assume } 7^{8k+3} + 2 = 5p \\quad (p \\in \\mathbb{Z}^+) \\implies 7^{8k+3} = 5p - 2",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Prove the inductive step for $n = k + 1$",
+              "explanation": "Substitute $n = k + 1$, factor out $7^8$, and replace $7^{8k+3}$ using the inductive hypothesis.",
+              "math": "7^{8(k+1)+3} + 2 = 7^8 \\cdot 7^{8k+3} + 2 = 7^8(5p - 2) + 2 \\\\ = 5 \\cdot 7^8 p - 2(7^8 - 1) = 5 \\cdot 7^8 p - 11529600 = 5\\left(7^8 p - 2305920\\right)",
+              "markTag": "M1M1A1A1"
+            },
+            {
+              "label": "Write the formal induction conclusion",
+              "explanation": "Since $7^8 p - 2305920 \\in \\mathbb{Z}$, $7^{8(k+1)+3} + 2$ is divisible by $5$. Conclude by mathematical induction.",
+              "math": "\\text{True for } n = 0 \\text{ and } P(k) \\implies P(k+1) \\therefore \\text{true for all } n \\in \\mathbb{N}.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Base case $n = 0$: $7^3 + 2 = 345$, divisible by $5$ [A1]",
+            "Assumes true for $n = k$: $7^{8k+3} + 2 = 5p$, $p \\in \\mathbb{Z}^+$ [M1A1]",
+            "Considers $n = k + 1$: $7^{8(k+1)+3} + 2 = 7^8 \\cdot 7^{8k+3} + 2$ [M1M1]",
+            "Substitutes hypothesis: $7^8(5p - 2) + 2 = 5(7^8 p - 2305920)$ [A1A1]",
+            "Clear inductive conclusion referencing base case $n = 0$ and inductive step [R1]"
+          ],
+          "examinerNotes": "Watch the domain: in IB Mathematics, $\\mathbb{N}$ includes $0$! Starting at $n = 1$ loses the base-case A1 mark."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q8",
+      "label": "Binomial Expansion & Probability of Five Cookies Eaten",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q8)",
+      "subtopics": [
+        "Binomial Theorem",
+        "Binomial Distribution",
+        "Independent Events"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the term in $x^5$ in the expansion of $(3x + A)(2x + B)^6$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Identify the two products that produce $x^5$",
+              "explanation": "From $(3x + A)(2x + B)^6$, we get $x^5$ by multiplying $3x$ by the $x^4$ term of $(2x + B)^6$, and $A$ by the $x^5$ term of $(2x + B)^6$.",
+              "math": "\\text{Term in } x^5 = 3x \\cdot \\binom{6}{4}(2x)^4 B^2 + A \\cdot \\binom{6}{5}(2x)^5 B",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Simplify the coefficient",
+              "explanation": "Evaluate $\\binom{6}{4} = 15$, $2^4 = 16$, $\\binom{6}{5} = 6$, and $2^5 = 32$.",
+              "math": "= (3 \\cdot 15 \\cdot 16 B^2 + 6 \\cdot 32 AB)x^5 = \\left(720B^2 + 192AB\\right)x^5",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Identifies sum of two products from $(3x + A)$ and $(2x + B)^6$ [M1]",
+            "Correct $x^4$ contribution $3x \\binom{6}{4}(2x)^4 B^2$ [A1]",
+            "Correct $x^5$ contribution $A \\binom{6}{5}(2x)^5 B$ [A1]",
+            "$(192AB + 720B^2)x^5$ [A1]"
+          ],
+          "examinerNotes": "The question asks for the *term* in $x^5$, so keep $x^5$ in the final answer."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Calculate",
+          "context": "Mina and Norbert each have a fair cubical die with faces labelled $1, 2, 3, 4, 5$ and $6$; they throw it to decide if they are going to eat a cookie. Mina throws her die just once and she eats a cookie if she throws a four, a five or a six. Norbert throws his die six times and each time eats a cookie if he throws a five or a six.",
+          "prompt": "Calculate the probability that five cookies are eaten.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Model Mina's and Norbert's cookie counts",
+              "explanation": "Let $M \\sim \\mathrm{B}\\left(1, \\frac{1}{2}\\right)$ and $N \\sim \\mathrm{B}\\left(6, \\frac{1}{3}\\right)$ be the numbers of cookies eaten by Mina and Norbert respectively. Five cookies in total occur in two mutually exclusive ways:",
+              "math": "\\mathrm{P}(M + N = 5) = \\mathrm{P}(M = 1)\\mathrm{P}(N = 4) + \\mathrm{P}(M = 0)\\mathrm{P}(N = 5)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Substitute binomial probabilities (or link to part (a))",
+              "explanation": "Evaluate each binomial probability directly (equivalently, set $x = \\frac{1}{6}$, $A = \\frac{1}{2}$, $B = \\frac{2}{3}$ in part (a)'s generating function).",
+              "math": "= \\frac{1}{2}\\binom{6}{4}\\left(\\frac{1}{3}\\right)^4\\left(\\frac{2}{3}\\right)^2 + \\frac{1}{2}\\binom{6}{5}\\left(\\frac{1}{3}\\right)^5\\left(\\frac{2}{3}\\right)^1",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Simplify to obtain the probability",
+              "explanation": "Combine the two terms over $2 \\cdot 3^6 = 1458$.",
+              "math": "= \\frac{15 \\cdot 4 + 6 \\cdot 2}{2 \\cdot 729} = \\frac{72}{1458} = \\frac{4}{81} \\approx 0.0494",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mathrm{P}(M=1)\\mathrm{P}(N=4) + \\mathrm{P}(M=0)\\mathrm{P}(N=5)$ [(M1)]",
+            "Correct terms $\\frac{1}{2}\\binom{6}{4}\\left(\\frac{1}{3}\\right)^4\\left(\\frac{2}{3}\\right)^2$ and $\\frac{1}{2}\\binom{6}{5}\\left(\\frac{1}{3}\\right)^5\\left(\\frac{2}{3}\\right)$ [(A1)(A1)]",
+            "$\\frac{4}{81}$ ($\\approx 0.0494$) [A1]"
+          ],
+          "examinerNotes": "Notice how part (a) is actually the probability generating function $\\left(\\frac{3}{6}x + \\frac{3}{6}\\right)\\left(\\frac{2}{6}x + \\frac{4}{6}\\right)^6$ with $x \\mapsto \\frac{1}{6}$, $A = \\frac{1}{2}$, $B = \\frac{2}{3}$!"
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q9",
+      "label": "Poisson Distribution & Conditional Probability Over a Week",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q9)",
+      "subtopics": [
+        "Poisson Distribution",
+        "Conditional Probability",
+        "Total Probability"
+      ],
+      "context": "The number of birds seen on a power line on any day can be modelled by a Poisson distribution with mean $5.84$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that during a certain seven-day week, more than $40$ birds have been seen on the power line.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Scale the Poisson mean for seven days",
+              "explanation": "Let $S$ be the number of birds seen in a 7-day week. The mean scales linearly with time.",
+              "math": "S \\sim \\operatorname{Po}(7 \\times 5.84) = \\operatorname{Po}(40.88)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute $\\mathrm{P}(S > 40)$ on a GDC",
+              "explanation": "Use the complement $1 - \\mathrm{P}(S \\le 40)$ via `poissoncdf(40.88, 40)`.",
+              "math": "\\mathrm{P}(S > 40) = 1 - \\mathrm{P}(S \\le 40) = 1 - 0.48697\\dots \\approx 0.513",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Weekly mean $\\lambda = 40.88$ [(A1)]",
+            "$\\mathrm{P}(S > 40) = 1 - \\mathrm{P}(S \\le 40) = 0.513$ [A1]"
+          ],
+          "examinerNotes": "For discrete random variables, $\\mathrm{P}(S > 40) = 1 - \\mathrm{P}(S \\le 40)$, not $1 - \\mathrm{P}(S \\le 39)$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "context": "On Monday there were more than $10$ birds seen on the power line.",
+          "prompt": "Show that the probability of there being more than $40$ birds seen on the power line from that Monday to the following Sunday, inclusive, can be expressed as:\n$$\\frac{\\mathrm{P}(X > 40) + \\sum_{r=11}^{40} \\mathrm{P}(X = r)\\mathrm{P}(Y > 40 - r)}{\\mathrm{P}(X > 10)}$$\nwhere $X \\sim \\operatorname{Po}(5.84)$ and $Y \\sim \\operatorname{Po}(35.04)$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Apply the conditional probability formula",
+              "explanation": "Let $X \\sim \\operatorname{Po}(5.84)$ be the birds on Monday and $Y \\sim \\operatorname{Po}(6 \\times 5.84) = \\operatorname{Po}(35.04)$ be the birds from Tuesday to Sunday (independent of $X$).",
+              "math": "\\mathrm{P}(X + Y > 40 \\mid X > 10) = \\frac{\\mathrm{P}(X + Y > 40 \\cap X > 10)}{\\mathrm{P}(X > 10)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Partition the numerator by the value of $X$",
+              "explanation": "The event $\\{X > 10 \\text{ and } X + Y > 40\\}$ splits into two disjoint cases: either $X > 40$ (then $X + Y > 40$ automatically regardless of $Y \\ge 0$), or $X = r$ for $r \\in \\{11, 12, \\dots, 40\\}$ with $Y > 40 - r$.",
+              "math": "\\mathrm{P}(X + Y > 40 \\cap X > 10) = \\mathrm{P}(X > 40) + \\sum_{r=11}^{40} \\mathrm{P}(X = r \\cap Y > 40 - r)",
+              "markTag": "R1R1R1"
+            },
+            {
+              "label": "Use independence of $X$ and $Y$ to conclude",
+              "explanation": "Because disjoint time intervals in a Poisson process are independent, $\\mathrm{P}(X = r \\cap Y > 40 - r) = \\mathrm{P}(X = r)\\mathrm{P}(Y > 40 - r)$.",
+              "math": "\\mathrm{P}(X + Y > 40 \\mid X > 10) = \\frac{\\mathrm{P}(X > 40) + \\sum_{r=11}^{40} \\mathrm{P}(X = r)\\mathrm{P}(Y > 40 - r)}{\\mathrm{P}(X > 10)}",
+              "markTag": "M1"
+            }
+          ],
+          "markscheme": [
+            "Writes conditional probability ratio $\\frac{\\mathrm{P}(X+Y>40 \\cap X>10)}{\\mathrm{P}(X>10)}$ [M1]",
+            "Identifies case $X > 40$ on Monday [R1]",
+            "Identifies case $X = 11$ and $Y > 29$ [R1]",
+            "Identifies remaining cases up to $X = 40$ and $Y > 0$ [R1]",
+            "Uses independence to write $\\mathrm{P}(X>40) + \\sum_{r=11}^{40} \\mathrm{P}(X=r)\\mathrm{P}(Y>40-r)$ and obtains given expression [M1][AG]"
+          ],
+          "examinerNotes": "Clearly explain why $X > 40$ needs no condition on $Y$: since $Y \\ge 0$, having more than $40$ birds on Monday already guarantees more than $40$ over the week."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q10",
+      "label": "Curve Sketching, Asymptotes, Tangents & Normals of $\\frac{\\mathrm{e}^{2x}+1}{\\mathrm{e}^x-2}$",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 21,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q10)",
+      "subtopics": [
+        "Exponential Functions",
+        "Asymptotes",
+        "Quotient Rule",
+        "Tangents and Normals"
+      ],
+      "context": "Let $f(x) = \\dfrac{\\mathrm{e}^{2x} + 1}{\\mathrm{e}^x - 2}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the equations of the horizontal and vertical asymptotes of the curve $y = f(x)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the horizontal asymptote as $x \\to -\\infty$",
+              "explanation": "As $x \\to -\\infty$, $\\mathrm{e}^x \\to 0$ and $\\mathrm{e}^{2x} \\to 0$ (whereas as $x \\to +\\infty$, $f(x) \\sim \\mathrm{e}^x \\to +\\infty$).",
+              "math": "\\lim_{x \\to -\\infty} \\frac{\\mathrm{e}^{2x} + 1}{\\mathrm{e}^x - 2} = \\frac{0 + 1}{0 - 2} = -\\frac{1}{2} \\implies y = -\\frac{1}{2}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Find the vertical asymptote",
+              "explanation": "Set the denominator equal to zero (while the numerator $\\mathrm{e}^{2x} + 1 > 0$ never vanishes).",
+              "math": "\\mathrm{e}^x - 2 = 0 \\implies \\mathrm{e}^x = 2 \\implies x = \\ln 2 \\;(\\approx 0.693)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Considers $x \\to -\\infty$ [(M1)]",
+            "Horizontal asymptote $y = -\\frac{1}{2}$ [A1]",
+            "Sets $\\mathrm{e}^x - 2 = 0$ [(M1)]",
+            "Vertical asymptote $x = \\ln 2$ ($\\approx 0.693$) [A1]"
+          ],
+          "examinerNotes": "Always give asymptotes as *equations* ($y = -\\frac{1}{2}$ and $x = \\ln 2$), not bare numbers."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $f'(x)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the Quotient Rule",
+              "explanation": "Differentiate $u = \\mathrm{e}^{2x} + 1$ ($u' = 2\\mathrm{e}^{2x}$) and $v = \\mathrm{e}^x - 2$ ($v' = \\mathrm{e}^x$).",
+              "math": "f'(x) = \\frac{2\\mathrm{e}^{2x}(\\mathrm{e}^x - 2) - (\\mathrm{e}^{2x} + 1)\\mathrm{e}^x}{(\\mathrm{e}^x - 2)^2}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify the numerator",
+              "explanation": "Expand and collect like powers of $\\mathrm{e}^x$.",
+              "math": "f'(x) = \\frac{\\mathrm{e}^{3x} - 4\\mathrm{e}^{2x} - \\mathrm{e}^x}{(\\mathrm{e}^x - 2)^2}",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "Attempts Quotient Rule (or Product Rule) [M1]",
+            "Correct derivative $\\frac{2\\mathrm{e}^{2x}(\\mathrm{e}^x - 2) - (\\mathrm{e}^{2x} + 1)\\mathrm{e}^x}{(\\mathrm{e}^x - 2)^2} = \\frac{\\mathrm{e}^{3x} - 4\\mathrm{e}^{2x} - \\mathrm{e}^x}{(\\mathrm{e}^x - 2)^2}$ [A1]"
+          ],
+          "examinerNotes": "Factoring out $\\mathrm{e}^x$ in the numerator makes part (b)(ii) much cleaner."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the curve has exactly one point where its tangent is horizontal.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set $f'(x) = 0$ and factor",
+              "explanation": "A horizontal tangent occurs where $f'(x) = 0$, i.e., where the numerator vanishes.",
+              "math": "\\mathrm{e}^x\\left(\\mathrm{e}^{2x} - 4\\mathrm{e}^x - 1\\right) = 0",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve the quadratic in $\\mathrm{e}^x$",
+              "explanation": "Use the quadratic formula for $u = \\mathrm{e}^x$ in $u^2 - 4u - 1 = 0$.",
+              "math": "\\mathrm{e}^x = 0, \\quad \\mathrm{e}^x = 2 - \\sqrt{5} \\approx -0.236, \\quad \\mathrm{e}^x = 2 + \\sqrt{5} \\approx 4.24",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Apply the range condition $\\mathrm{e}^x > 0$",
+              "explanation": "Since $\\mathrm{e}^x > 0$ for all $x \\in \\mathbb{R}$, both $\\mathrm{e}^x = 0$ and $\\mathrm{e}^x = 2 - \\sqrt{5} < 0$ have no real solutions. Only $\\mathrm{e}^x = 2 + \\sqrt{5}$ yields a real $x$ (and $2 + \\sqrt{5} \\neq 2$), so there is exactly one horizontal tangent.",
+              "math": "\\mathrm{e}^x > 0 \\implies \\text{unique solution } x = \\ln(2 + \\sqrt{5})",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Sets numerator $\\mathrm{e}^{3x} - 4\\mathrm{e}^{2x} - \\mathrm{e}^x = 0$ [M1]",
+            "Identifies $\\mathrm{e}^x = 0$ [A1]",
+            "Finds $\\mathrm{e}^x = 2 \\pm \\sqrt{5}$ ($-0.236$ and $4.24$) [A1]",
+            "Reasons that since $\\mathrm{e}^x > 0$, there is exactly one solution [R1]"
+          ],
+          "examinerNotes": "A purely graphical argument earns zero marks here—you must show the algebraic roots and explicitly reject the non-positive values of $\\mathrm{e}^x$."
+        },
+        {
+          "part": "(b)(iii)",
+          "commandTerm": "Find",
+          "prompt": "Find the coordinates of this point.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $x$ and $y = f(x)$",
+              "explanation": "Substitute $\\mathrm{e}^x = 2 + \\sqrt{5}$ into $x = \\ln(2 + \\sqrt{5})$ and $f(x) = \\frac{\\mathrm{e}^{2x} + 1}{\\mathrm{e}^x - 2}$.",
+              "math": "x = \\ln(2 + \\sqrt{5}) = 1.4436\\dots \\approx 1.44 \\\\ y = \\frac{(2 + \\sqrt{5})^2 + 1}{\\sqrt{5}} = \\frac{10 + 4\\sqrt{5}}{\\sqrt{5}} = 4 + 2\\sqrt{5} = 8.4721\\dots \\approx 8.47",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$x = 1.44$ (or $\\ln(2 + \\sqrt{5})$) [A1]",
+            "$y = 8.47$ (or $4 + 2\\sqrt{5}$) [A1]"
+          ],
+          "examinerNotes": "Coordinates $(1.44, 8.47)$ to 3 significant figures."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the equation of $L_1$, the normal to the curve at the point where it crosses the $y$-axis.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the $y$-intercept and gradient of the tangent at $x = 0$",
+              "explanation": "Evaluate $f(0)$ and $f'(0)$.",
+              "math": "f(0) = \\frac{1 + 1}{1 - 2} = -2, \\qquad f'(0) = \\frac{1 - 4 - 1}{(1 - 2)^2} = -4",
+              "markTag": "(A1)(A1)"
+            },
+            {
+              "label": "Find the gradient and equation of the normal $L_1$",
+              "explanation": "The normal is perpendicular to the tangent, so $m_{L_1} = -\\frac{1}{f'(0)} = \\frac{1}{4}$, passing through $(0, -2)$.",
+              "math": "m_{L_1} = \\frac{1}{4} \\implies y = \\frac{1}{4}x - 2",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$f'(0) = -4$ [(A1)]",
+            "Gradient of normal $= \\frac{1}{4}$ [(M1)]",
+            "$f(0) = -2$ [(A1)]",
+            "$y = \\frac{1}{4}x - 2$ [A1]"
+          ],
+          "examinerNotes": "Double-check signs: the denominator at $x=0$ is $1 - 2 = -1$, so $f(0) = -2$ and $(1-2)^2 = +1$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The line $L_2$ is parallel to $L_1$ and tangent to the curve $y = f(x)$.",
+          "prompt": "Find the equation of the line $L_2$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set $f'(x)$ equal to the gradient of $L_1$",
+              "explanation": "Since $L_2 \\parallel L_1$, the tangent gradient is $\\frac{1}{4}$.",
+              "math": "f'(x) = \\frac{\\mathrm{e}^{3x} - 4\\mathrm{e}^{2x} - \\mathrm{e}^x}{(\\mathrm{e}^x - 2)^2} = \\frac{1}{4}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Solve for the point of tangency using a GDC",
+              "explanation": "Graph $y = f'(x)$ and $y = 0.25$ (or use the GDC solver) to find the unique real root $x$ and corresponding $y = f(x)$.",
+              "math": "x = 1.4595\\dots \\approx 1.46, \\qquad f(1.4595\\dots) = 8.4741\\dots \\approx 8.47",
+              "markTag": "(M1)A1(A1)"
+            },
+            {
+              "label": "Write the equation of $L_2$",
+              "explanation": "Use point-slope form with full GDC accuracy for $x$ and $y$, then round the $y$-intercept to 3 significant figures.",
+              "math": "y - 8.4741\\dots = \\frac{1}{4}(x - 1.4595\\dots) \\implies y = \\frac{1}{4}x + 8.11",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $f'(x) = \\frac{1}{4}$ [M1]",
+            "Solves on GDC to find $x = 1.46$ [(M1)A1]",
+            "$f(1.4595\\dots) = 8.47$ [(A1)]",
+            "$y - 8.47 = \\frac{1}{4}(x - 1.46)$ or $y = \\frac{1}{4}x + 8.11$ [A1]"
+          ],
+          "examinerNotes": "Retain unrounded values of $x = 1.4595\\dots$ and $y = 8.4741\\dots$ when computing the $y$-intercept $8.11$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q11",
+      "label": "Linear Continuous Probability Density Function: Mean, Median & Standard Deviation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 21,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q11)",
+      "subtopics": [
+        "Continuous Random Variables",
+        "Probability Density Function",
+        "Expected Value",
+        "Median",
+        "Variance"
+      ],
+      "context": "A random variable $X$ has probability density function\n$$f(x) = \\begin{cases} ax + b, & 2 \\le x \\le 3 \\\\ 0, & \\text{otherwise} \\end{cases}, \\quad a, b \\in \\mathbb{R}.$$",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $5a + 2b = 2$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the total-probability property of a PDF",
+              "explanation": "From the Data Booklet, $\\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm{d}x = 1$.",
+              "math": "\\int_2^3 (ax + b)\\,\\mathrm{d}x = 1",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the definite integral",
+              "explanation": "Integrate and substitute the limits $x = 2$ and $x = 3$.",
+              "math": "\\left[\\frac{1}{2}ax^2 + bx\\right]_2^3 = \\left(\\frac{9}{2}a + 3b\\right) - (2a + 2b) = \\frac{5}{2}a + b = 1",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Multiply by $2$ to obtain the given equation",
+              "explanation": "Clear the fraction.",
+              "math": "5a + 2b = 2",
+              "markTag": ""
+            }
+          ],
+          "markscheme": [
+            "Sets $\\int_2^3 (ax + b)\\,\\mathrm{d}x = 1$ [M1A1]",
+            "Evaluates antiderivative $\\left[\\frac{1}{2}ax^2 + bx\\right]_2^3 = 1$ [A1]",
+            "Obtains $\\frac{5}{2}a + b = 1 \\implies 5a + 2b = 2$ [M1][AG]"
+          ],
+          "examinerNotes": "Because $5a + 2b = 2$ is a 'Show that' result, every intermediate step including $\\frac{5}{2}a + b = 1$ must be shown."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "Let $\\mathrm{E}(X) = \\mu$.",
+          "prompt": "Show that $a = 12\\mu - 30$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Apply the expected value integral",
+              "explanation": "From the Data Booklet, $\\mathrm{E}(X) = \\int_2^3 x f(x)\\,\\mathrm{d}x = \\mu$.",
+              "math": "\\int_2^3 \\left(ax^2 + bx\\right)\\,\\mathrm{d}x = \\mu",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate the integral",
+              "explanation": "Integrate term by term from $2$ to $3$.",
+              "math": "\\left[\\frac{1}{3}ax^3 + \\frac{1}{2}bx^2\\right]_2^3 = \\left(9a + \\frac{9}{2}b\\right) - \\left(\\frac{8}{3}a + 2b\\right) = \\frac{19}{3}a + \\frac{5}{2}b = \\mu",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Eliminate $b$ using $b = 1 - \\frac{5}{2}a$",
+              "explanation": "Substitute $b = 1 - \\frac{5}{2}a$ from part (a) into the mean equation and solve for $a$.",
+              "math": "\\frac{19}{3}a + \\frac{5}{2}\\left(1 - \\frac{5}{2}a\\right) = \\mu \\implies \\left(\\frac{19}{3} - \\frac{25}{4}\\right)a + \\frac{5}{2} = \\mu \\\\ \\frac{1}{12}a = \\mu - \\frac{5}{2} \\implies a = 12\\mu - 30",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Writes $\\int_2^3 (ax^2 + bx)\\,\\mathrm{d}x = \\mu$ [M1A1]",
+            "Antiderivative $\\left[\\frac{1}{3}ax^3 + \\frac{1}{2}bx^2\\right]_2^3 = \\mu$ [A1]",
+            "Obtains $\\frac{19}{3}a + \\frac{5}{2}b = \\mu$ [A1]",
+            "Eliminates $b$ correctly and reaches $\\frac{1}{12}a + \\frac{5}{2} = \\mu \\implies a = 12\\mu - 30$ [M1A1][AG]"
+          ],
+          "examinerNotes": "Watch the arithmetic when subtracting fractions: $\\frac{19}{3} - \\frac{25}{4} = \\frac{76 - 75}{12} = \\frac{1}{12}$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find a similar expression for $b$ in terms of $\\mu$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $a = 12\\mu - 30$ into $b = 1 - \\frac{5}{2}a$",
+              "explanation": "Simplify to express $b$ linearly in terms of $\\mu$.",
+              "math": "b = 1 - \\frac{5}{2}(12\\mu - 30) = 1 - 30\\mu + 75 = 76 - 30\\mu",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$b = 76 - 30\\mu$ [A1]"
+          ],
+          "examinerNotes": "Quick check: $5(12\\mu - 30) + 2(76 - 30\\mu) = 60\\mu - 150 + 152 - 60\\mu = 2$, confirming part (a)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "context": "Let the median of the distribution be $2.3$.",
+          "prompt": "Find the value of $\\mu$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the median integral equation",
+              "explanation": "By definition of the median $m = 2.3$, $\\int_2^{2.3} f(x)\\,\\mathrm{d}x = 0.5$.",
+              "math": "\\int_2^{2.3} (ax + b)\\,\\mathrm{d}x = 0.5",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Evaluate the integral in terms of $a$ and $b$",
+              "explanation": "Compute $\\frac{1}{2}(2.3^2 - 2^2) = 0.645$ and $2.3 - 2 = 0.3$.",
+              "math": "\\left[\\frac{1}{2}ax^2 + bx\\right]_2^{2.3} = 0.645a + 0.3b = 0.5",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute $a$ and $b$ in terms of $\\mu$ and solve",
+              "explanation": "Replace $a = 12\\mu - 30$ and $b = 76 - 30\\mu$.",
+              "math": "0.645(12\\mu - 30) + 0.3(76 - 30\\mu) = 0.5 \\\\ -1.26\\mu + 3.45 = 0.5 \\implies \\mu = \\frac{2.95}{1.26} = \\frac{295}{126} \\approx 2.34",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\int_2^{2.3} (ax + b)\\,\\mathrm{d}x = 0.5$ [(M1)(A1)]",
+            "Obtains $0.645a + 0.3b = 0.5$ [(A1)]",
+            "Substitutes $a = 12\\mu - 30$ and $b = 76 - 30\\mu$ [M1]",
+            "$\\mu = \\frac{295}{126}$ ($\\approx 2.34$) [A1]"
+          ],
+          "examinerNotes": "Keep the exact fraction $\\mu = \\frac{295}{126}$ for part (c)(ii) to avoid rounding drift."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of the standard deviation of $X$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Find the exact values of $a$ and $b$",
+              "explanation": "Substitute $\\mu = \\frac{295}{126}$ into $a = 12\\mu - 30$ and $b = 76 - 30\\mu$.",
+              "math": "a = 12\\left(\\frac{295}{126}\\right) - 30 = -\\frac{40}{21}, \\qquad b = 76 - 30\\left(\\frac{295}{126}\\right) = \\frac{121}{21}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute $\\mathrm{E}(X^2)$",
+              "explanation": "Evaluate $\\mathrm{E}(X^2) = \\int_2^3 x^2(ax + b)\\,\\mathrm{d}x$ on a GDC (or analytically).",
+              "math": "\\mathrm{E}(X^2) = \\int_2^3 x^2\\left(-\\frac{40}{21}x + \\frac{121}{21}\\right)\\,\\mathrm{d}x = \\frac{349}{63} = 5.53968\\dots",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Find the variance and take the square root",
+              "explanation": "Use the Data Booklet formula $\\mathrm{Var}(X) = \\mathrm{E}(X^2) - \\mu^2$.",
+              "math": "\\mathrm{Var}(X) = \\frac{349}{63} - \\left(\\frac{295}{126}\\right)^2 = 0.058138\\dots \\\\ \\sigma = \\sqrt{0.058138\\dots} = 0.2411\\dots \\approx 0.241",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts $\\mathrm{E}(X^2) = \\int_2^3 x^2(ax + b)\\,\\mathrm{d}x$ [(M1)]",
+            "$a = -\\frac{40}{21}$, $b = \\frac{121}{21}$ [(A1)]",
+            "$\\mathrm{E}(X^2) = \\frac{349}{63} \\approx 5.53968$ [(A1)]",
+            "$\\mathrm{Var}(X) = \\mathrm{E}(X^2) - \\mu^2 = 0.058138\\dots$ [(M1)]",
+            "$\\sigma = 0.241$ [A1]"
+          ],
+          "examinerNotes": "Note that $\\sigma \\approx 0.241$ is reasonable for a distribution supported on $[2, 3]$ (since a uniform distribution on $[2, 3]$ has $\\sigma = \\frac{1}{\\sqrt{12}} \\approx 0.289$)."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz1-q12",
+      "label": "Iterated Modulus Functions, Graph Transformations & Sums of Zeros",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 18,
+      "source": "IB Math HL Paper 2 — May 2014 TZ1 (Q12)",
+      "subtopics": [
+        "Composite Functions",
+        "Modulus Functions",
+        "Graph Transformations",
+        "Arithmetic Series"
+      ],
+      "context": "Let $f(x) = |x| - 1$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "context": "The graph of $y = g(x)$ is drawn below.",
+          "media": [
+            {
+              "type": "image",
+              "src": "past-papers/assets/may-2014-paper-2/tz1-q12-gx.svg",
+              "alt": "Graph of y = g(x) crossing the x-axis at -2, -1, 1, 2 and the y-axis at (0, 4)",
+              "caption": "Graph of $y = g(x)$."
+            }
+          ],
+          "prompt": "Find the value of $(f \\circ g)(1)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Read $g(1)$ from the graph",
+              "explanation": "From the graph, $y = g(x)$ crosses the $x$-axis at $x = 1$, so $g(1) = 0$.",
+              "math": "g(1) = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply $f(x) = |x| - 1$",
+              "explanation": "Substitute $g(1) = 0$ into $f$.",
+              "math": "(f \\circ g)(1) = f(0) = |0| - 1 = -1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises $(f \\circ g)(1) = f(g(1)) = f(0)$ [(M1)]",
+            "$-1$ [A1]"
+          ],
+          "examinerNotes": "Work from the inside out: evaluate $g(1)$ first, then apply $f$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $(f \\circ g \\circ g)(1)$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate sequentially from the inside out",
+              "explanation": "Read $g(1) = 0$ and $g(0) = 4$ from the graph, then apply $f$.",
+              "math": "(f \\circ g \\circ g)(1) = f(g(g(1))) = f(g(0)) = f(4) = |4| - 1 = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$(f \\circ g)(0) = f(4) = 3$ [A1]"
+          ],
+          "examinerNotes": "Note that $g(0) = 4$ is the labelled $y$-intercept on the given graph."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = (f \\circ g)(x)$.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -3,
+            "xMax": 3,
+            "xStep": 1,
+            "yMin": -2,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Express $(f \\circ g)(x)$ as two transformations of $y = g(x)$",
+              "explanation": "Since $(f \\circ g)(x) = |g(x)| - 1$, first reflect the parts of $y = g(x)$ below the $x$-axis upwards in the $x$-axis to get $y = |g(x)|$, then translate the entire graph vertically down by $1$ unit.",
+              "math": "(f \\circ g)(x) = |g(x)| - 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Plot key points and sketch the curve",
+              "explanation": "The $y$-intercept moves from $(0, 4)$ to $(0, 3)$, and the four zeros at $x = \\pm 1, \\pm 2$ become sharp local minima (cusps) at $(\\pm 1, -1)$ and $(\\pm 2, -1)$.",
+              "math": "(0, 3),\\; (\\pm 1, -1),\\; (\\pm 2, -1)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-2/tz1-q12-a3-sol.svg",
+                  "alt": "Answer-key sketch of y = (f o g)(x) = |g(x)| - 1 with y-intercept (0, 3) and cusps at (-2, -1), (-1, -1), (1, -1), (2, -1)",
+                  "caption": "Answer-key sketch of $y = (f \\circ g)(x) = |g(x)| - 1$ (blue) compared with $y = g(x)$ (dashed)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Evidence that the lower part of $y = g(x)$ has been reflected in the $x$-axis [(M1)]",
+            "Correct shape with sharp cusps at $y = -1$ and $y$-intercept at $(0, 3)$ (below $4$) [A1]"
+          ],
+          "examinerNotes": "Order of transformations matters: $|g(x)| - 1$ reflects first, then shifts down by $1$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -2,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Translate $y = |x|$ down by $1$ unit",
+              "explanation": "$y = |x| - 1$ is a V-shaped graph with vertex at $(0, -1)$, $x$-intercepts at $(-1, 0)$ and $(1, 0)$, and slopes $\\pm 1$.",
+              "math": "y = |x| - 1: \\quad \\text{vertex } (0, -1),\\; x\\text{-intercepts } (\\pm 1, 0)",
+              "markTag": "(M1)A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-2/tz1-q12-b1-sol.svg",
+                  "alt": "Answer-key sketch of y = |x| - 1 with vertex (0, -1) and x-intercepts (-1, 0) and (1, 0)",
+                  "caption": "Answer-key sketch of $y = f(x) = |x| - 1$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Any vertical/horizontal translation of $y = |x|$ [(M1)]",
+            "Correct V-shape with vertex $(0, -1)$ and $x$-intercepts $(-1, 0)$ and $(1, 0)$ [A1]"
+          ],
+          "examinerNotes": "Clearly label the vertex $(0, -1)$ and both $x$-intercepts."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the zeros of $f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $|x| - 1 = 0$",
+              "explanation": "The zeros are the $x$-values where $f(x) = 0$.",
+              "math": "|x| - 1 = 0 \\implies x = \\pm 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\pm 1$ (do not write as coordinates) [A1]"
+          ],
+          "examinerNotes": "Zeros are single $x$-values ($-1, 1$), not ordered pairs $(-1, 0), (1, 0)$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = (f \\circ f)(x)$.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -5,
+            "xMax": 5,
+            "xStep": 1,
+            "yMin": -2,
+            "yMax": 4,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Apply $|\\cdot| - 1$ to $y = f(x)$",
+              "explanation": "Since $(f \\circ f)(x) = ||x| - 1| - 1$, reflect the negative V-section of $y = f(x)$ above the $x$-axis (vertex goes from $(0, -1)$ to $(0, 1)$), then shift the entire W-shaped graph down by $1$ unit.",
+              "math": "y = ||x| - 1| - 1: \\quad \\text{zeros } -2, 0, 2;\\; \\text{minima } (\\pm 1, -1)",
+              "markTag": "(M1)A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-2/tz1-q12-c1-sol.svg",
+                  "alt": "Answer-key sketch of y = (f o f)(x) showing W-shape with zeros at -2, 0, 2 and minima at (-1, -1) and (1, -1)",
+                  "caption": "Answer-key sketch of $y = (f \\circ f)(x) = ||x| - 1| - 1$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Evidence that lower part of (b)(i) has been reflected in the $x$-axis and translated down by $1$ [(M1)]",
+            "Correct W-shaped graph passing through $(-2, 0), (-1, -1), (0, 0), (1, -1), (2, 0)$ [A1]"
+          ],
+          "examinerNotes": "Each application of $f$ reflects the bottom strip $y \\in [-1, 0]$ upwards and shifts the whole graph down by $1$, creating one extra tooth in the sawtooth wave."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the zeros of $f \\circ f$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Read the $x$-intercepts from the sketch",
+              "explanation": "Solve $||x| - 1| = 1 \\implies |x| - 1 = \\pm 1 \\implies |x| = 0$ or $|x| = 2$.",
+              "math": "x = 0,\\; \\pm 2",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0,\\; \\pm 2$ [A1]"
+          ],
+          "examinerNotes": "Notice the parity pattern: $f^1$ has odd zeros $\\pm 1$; $f^2$ has even zeros $0, \\pm 2$."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Find",
+          "context": "Given that we can denote $\\underbrace{f \\circ f \\circ f \\circ \\dots \\circ f}_{n\\text{ times}}$ as $f^n$,",
+          "prompt": "find the zeros of $f^3$;",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Solve $f(f^2(x)) = 0$",
+              "explanation": "We need $|f^2(x)| = 1$, i.e. $f^2(x) = \\pm 1$. From the W-graph, $f^2(x) = -1$ at $x = \\pm 1$, and $f^2(x) = 1$ at $x = \\pm 3$.",
+              "math": "x = \\pm 1,\\; \\pm 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\pm 1,\\; \\pm 3$ [A1]"
+          ],
+          "examinerNotes": "Each iteration adds one more symmetric pair of zeros and shifts parity between odd and even integers."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Find",
+          "prompt": "find the zeros of $f^4$;",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Extend the sawtooth pattern to $n = 4$",
+              "explanation": "Reflecting and shifting $f^3$ down by $1$ places zeros at the even integers from $-4$ to $4$.",
+              "math": "x = 0,\\; \\pm 2,\\; \\pm 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0,\\; \\pm 2,\\; \\pm 4$ [A1]"
+          ],
+          "examinerNotes": "In general, $f^k$ has $k + 1$ zeros: $-k, -k+2, \\dots, k-2, k$."
+        },
+        {
+          "part": "(d)(iii)",
+          "commandTerm": "Deduce",
+          "prompt": "deduce the zeros of $f^8$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the pattern for $k = 8$",
+              "explanation": "Since $8$ is even, the zeros are all even integers from $-8$ to $8$.",
+              "math": "x = 0,\\; \\pm 2,\\; \\pm 4,\\; \\pm 6,\\; \\pm 8",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$0,\\; \\pm 2,\\; \\pm 4,\\; \\pm 6,\\; \\pm 8$ [A1]"
+          ],
+          "examinerNotes": "Count check: $f^8$ has $8 + 1 = 9$ zeros."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "State",
+          "context": "The zeros of $f^{2n}$ are $a_1, a_2, a_3, \\dots, a_N$.",
+          "prompt": "State the relation between $n$ and $N$;",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Count the zeros of $f^{2n}$",
+              "explanation": "For $n = 1$ ($f^2$), $N = 3$; for $n = 2$ ($f^4$), $N = 5$; for $n = 4$ ($f^8$), $N = 9$. In general, $f^{2n}$ has zeros $0, \\pm 2, \\pm 4, \\dots, \\pm 2n$.",
+              "math": "N = 2n + 1",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Identifies pairs $(1, 3), (2, 5), \\dots$ [(M1)]",
+            "$N = 2n + 1$ [A1]"
+          ],
+          "examinerNotes": "There are $n$ positive even zeros, $n$ negative even zeros, and $0$ itself, giving $2n + 1$ zeros."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find, and simplify, an expression for $\\displaystyle\\sum_{r=1}^{N} |a_r|$ in terms of $n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Write the sum of absolute values as an arithmetic series",
+              "explanation": "The zeros of $f^{2n}$ are $0$ and $\\pm 2, \\pm 4, \\dots, \\pm 2n$, so each positive even integer appears twice in $\\sum_{r=1}^N |a_r|$.",
+              "math": "\\sum_{r=1}^{N} |a_r| = 0 + 2(2 + 4 + 6 + \\dots + 2n) = 4(1 + 2 + 3 + \\dots + n)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Apply the arithmetic series sum formula",
+              "explanation": "Using $\\sum_{k=1}^n k = \\frac{n(n+1)}{2}$ from the Data Booklet:",
+              "math": "\\sum_{r=1}^{N} |a_r| = 4 \\cdot \\frac{n(n + 1)}{2} = 2n(n + 1)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Uses arithmetic series sum formula [(M1)]",
+            "$2n(n + 1)$ (or $2n^2 + 2n$) [A1]"
+          ],
+          "examinerNotes": "Quick check for $n = 2$ ($f^4$, zeros $0, \\pm 2, \\pm 4$): $|{-4}| + |{-2}| + 0 + 2 + 4 = 12$, and $2(2)(3) = 12$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q1",
+      "label": "Arithmetic Series, Sigma Notation & Negative Partial Sums",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q1)",
+      "subtopics": [
+        "Arithmetic Sequences and Series",
+        "Sigma Notation"
+      ],
+      "context": "",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the sum of all integers, between $10$ and $200$, which are divisible by $7$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Identify the first term, last term, and number of terms",
+              "explanation": "The multiples of $7$ between $10$ and $200$ form an arithmetic sequence with $u_1 = 14$, $d = 7$, and last term $u_n = 196$ ($7 \\times 28 = 196$).",
+              "math": "14 + 7(n - 1) = 196 \\implies n = 27",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Apply the arithmetic series sum formula",
+              "explanation": "From the Data Booklet, $S_n = \\frac{n}{2}(u_1 + u_n)$.",
+              "math": "S_{27} = \\frac{27}{2}(14 + 196) = 27 \\times 105 = 2835",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$n = 27$ [(A1)]",
+            "Uses arithmetic sum formula $\\frac{27}{2}(14 + 196)$ [(M1)]",
+            "$2835$ [A1]"
+          ],
+          "examinerNotes": "Note that $196 = 7 \\times 28$ and $14 = 7 \\times 2$, so the number of terms is $28 - 2 + 1 = 27$ (not $28 - 2 = 26$)."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Express",
+          "prompt": "Express the above sum using sigma notation.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Write the general term and index bounds",
+              "explanation": "Either index from $n = 2$ to $28$ with $7n$, or from $n = 1$ to $27$ with $7n + 7$.",
+              "math": "\\sum_{n=2}^{28} 7n \\quad \\left(\\text{or } \\sum_{n=1}^{27} (7n + 7)\\right)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\sum_{n=1}^{27}(7n + 7)$ or $\\sum_{n=2}^{28} 7n$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Always check the first and last terms of your sigma expression: at $n=2$, $7(2)=14$; at $n=28$, $7(28)=196$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "An arithmetic sequence has first term $1000$ and common difference of $-6$. The sum of the first $n$ terms of this sequence is negative.",
+          "prompt": "Find the least value of $n$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Set up the inequality $S_n < 0$",
+              "explanation": "Use $S_n = \\frac{n}{2}\\left(2u_1 + (n - 1)d\\right)$ with $u_1 = 1000$ and $d = -6$.",
+              "math": "\\frac{n}{2}\\left(2000 - 6(n - 1)\\right) < 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for the least positive integer $n$",
+              "explanation": "Since $n > 0$, divide by $\\frac{n}{2}$ and solve $2006 - 6n < 0$.",
+              "math": "6n > 2006 \\implies n > 334.33\\dots \\implies n = 335",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\frac{n}{2}(2000 - 6(n - 1)) < 0$ [(M1)]",
+            "$n > 334.333\\dots \\implies n = 335$ [A1]"
+          ],
+          "examinerNotes": "Because $n$ must be an integer strictly greater than $334.33$, round *up* to $335$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q2",
+      "label": "Bear Cub Weights — Normal Quartiles & Expected Count",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q2)",
+      "subtopics": [
+        "Normal Distribution",
+        "Quartiles",
+        "Inverse Normal",
+        "Expected Value"
+      ],
+      "context": "The weights, in $\\text{kg}$, of one-year-old bear cubs are modelled by a normal distribution with mean $\\mu$ and standard deviation $\\sigma$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Calculate",
+          "prompt": "Given that the upper quartile weight is $21.3\\text{ kg}$ and the lower quartile weight is $17.1\\text{ kg}$, calculate the value of $\\mu$ and the value of $\\sigma$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the mean $\\mu$ by symmetry",
+              "explanation": "A normal distribution is symmetric about its mean, so $\\mu$ is the midpoint of $Q_1$ and $Q_3$.",
+              "math": "\\mu = \\frac{17.1 + 21.3}{2} = 19.2\\text{ kg}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Standardise the upper quartile to find $\\sigma$",
+              "explanation": "For the upper quartile, $\\mathrm{P}(Z < z) = 0.75 \\implies z = \\Phi^{-1}(0.75) = 0.674489\\dots$ on the GDC.",
+              "math": "\\frac{21.3 - 19.2}{\\sigma} = 0.674489\\dots \\implies \\sigma = \\frac{2.1}{0.674489\\dots} = 3.11346\\dots \\approx 3.11\\text{ kg}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\mu = \\frac{1}{2}(17.1 + 21.3) = 19.2\\text{ kg}$ [(M1)A1]",
+            "Uses $z = 0.674489\\dots$ in $\\frac{21.3 - 19.2}{\\sigma} = 0.674489\\dots$ [M1]",
+            "$\\sigma = 3.11\\text{ kg}$ [A1]"
+          ],
+          "examinerNotes": "Retain full accuracy $\\sigma = 3.11346\\dots$ for part (b)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "A random sample of $100$ of these bear cubs is selected.",
+          "prompt": "Find the expected number of bear cubs weighing more than $22\\text{ kg}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Multiply $100$ by $\\mathrm{P}(W > 22)$",
+              "explanation": "Using $W \\sim \\mathrm{N}(19.2, 3.11346^2)$ on a GDC, compute $\\mathrm{P}(W > 22)$ and multiply by $100$.",
+              "math": "\\mathrm{E}(\\text{count}) = 100 \\times \\mathrm{P}(W > 22) = 100 \\times 0.18424\\dots = 18.4 \\;(\\text{or } 18)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$100 \\times 0.184241\\dots = 18.4$ (accept $18$) [A1]"
+          ],
+          "examinerNotes": "Both $18.4$ (exact expected value to 3 s.f.) and $18$ (nearest integer) are accepted by the markscheme."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q3",
+      "label": "Area Enclosed Between $y = x^2 \\mathrm{e}^{-x}$ and $y = 1 - 2\\sin x$",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q3)",
+      "subtopics": [
+        "GDC Intersection",
+        "Area Between Curves",
+        "Definite Integrals"
+      ],
+      "context": "The graphs of $y = x^2 \\mathrm{e}^{-x}$ and $y = 1 - 2\\sin x$ for $2 \\le x \\le 7$ intersect at points $A$ and $B$. The $x$-coordinates of $A$ and $B$ are $x_A$ and $x_B$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find the value of $x_A$ and the value of $x_B$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the intersections on a GDC in radian mode",
+              "explanation": "Plot $y_1 = x^2\\mathrm{e}^{-x}$ and $y_2 = 1 - 2\\sin x$ for $2 \\le x \\le 7$ and use the intersect tool.",
+              "math": "x_A = 2.87172\\dots \\approx 2.87, \\qquad x_B = 6.77681\\dots \\approx 6.78",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$x_A = 2.87$ [A1]",
+            "$x_B = 6.78$ [A1]"
+          ],
+          "examinerNotes": "Store full unrounded values of $x_A$ and $x_B$ in GDC memory for use as integration limits in part (b)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the area enclosed between the two graphs for $x_A \\le x \\le x_B$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the definite integral for the enclosed area",
+              "explanation": "On $[x_A, x_B]$, $1 - 2\\sin x \\ge x^2\\mathrm{e}^{-x}$, so integrate (upper $-$ lower).",
+              "math": "\\text{Area} = \\int_{2.87172\\dots}^{6.77681\\dots} \\left(1 - 2\\sin x - x^2\\mathrm{e}^{-x}\\right)\\,\\mathrm{d}x",
+              "markTag": "(M1)(A1)",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-2/tz2-q3-sol.svg",
+                  "alt": "Graphs of y = 1 - 2 sin x (blue) and y = x^2 e^{-x} (red) on [2, 7] showing intersections A(2.87, 0.467) and B(6.78, 0.053) and shaded enclosed area 6.76",
+                  "caption": "Region enclosed between $y = 1 - 2\\sin x$ and $y = x^2\\mathrm{e}^{-x}$ on $[x_A, x_B]$."
+                }
+              ]
+            },
+            {
+              "label": "Evaluate numerically on a GDC",
+              "explanation": "Compute the integral using the stored intersection limits and round to 3 significant figures.",
+              "math": "\\text{Area} = 6.759\\dots \\approx 6.76",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up definite integral [(M1)]",
+            "Correct limits and integrand $\\int_{2.87172\\dots}^{6.77681\\dots} (1 - 2\\sin x - x^2\\mathrm{e}^{-x})\\,\\mathrm{d}x$ [(A1)]",
+            "$6.76$ [A1]"
+          ],
+          "examinerNotes": "Always write down the definite integral explicitly in Paper 2 so you can earn the method/accuracy marks even if a calculator slip occurs."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q4",
+      "label": "Intersecting Circles — Angle & Shaded Segment Area",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q4)",
+      "subtopics": [
+        "Circle Geometry",
+        "Cosine Rule",
+        "Area of Sector and Segment"
+      ],
+      "context": "The following diagram shows two intersecting circles of radii $4\\text{ cm}$ and $3\\text{ cm}$. The centre $C$ of the smaller circle lies on the circumference of the bigger circle. $O$ is the centre of the bigger circle and the two circles intersect at points $A$ and $B$.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2014-paper-2/tz2-q4-circles.svg",
+          "alt": "Two intersecting circles of radii 4 cm (centre O) and 3 cm (centre C on the bigger circle), intersecting at A and B with two segments along the bigger circle shaded",
+          "caption": "Intersecting circles of radii $4\\text{ cm}$ and $3\\text{ cm}$ with $C$ on the circumference of the larger circle."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\widehat{BOC}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Identify the side lengths of $\\triangle OBC$",
+              "explanation": "Since $B$ and $C$ lie on the bigger circle of radius $4\\text{ cm}$, $OB = OC = 4\\text{ cm}$. Since $B$ lies on the smaller circle of centre $C$ and radius $3\\text{ cm}$, $BC = 3\\text{ cm}$.",
+              "math": "OB = 4,\\quad OC = 4,\\quad BC = 3",
+              "markTag": ""
+            },
+            {
+              "label": "Apply the Cosine Rule (or right-triangle trigonometry)",
+              "explanation": "Use the Data Booklet Cosine Rule in isosceles $\\triangle OBC$ (or $\\widehat{BOC} = 2\\arcsin\\left(\\frac{1.5}{4}\\right)$).",
+              "math": "\\cos\\widehat{BOC} = \\frac{4^2 + 4^2 - 3^2}{2(4)(4)} = \\frac{23}{32} \\implies \\widehat{BOC} = 0.76879\\dots \\approx 0.769\\text{ rad} \\;(44.0^\\circ)",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Applies Cosine Rule $3^2 = 4^2 + 4^2 - 2(4)(4)\\cos\\alpha$ or $2\\arcsin\\left(\\frac{1.5}{4}\\right)$ [M1]",
+            "$0.769\\text{ rad}$ (or $44.0^\\circ$) [A1]"
+          ],
+          "examinerNotes": "Keeping $\\widehat{BOC}$ in radians ($0.76879\\dots$) makes the circular segment formula in part (b) immediate."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the area of the shaded region.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Recognise the shaded region as two congruent circular segments",
+              "explanation": "By symmetry across $OC$, the shaded region consists of two identical segments of the bigger circle (radius $R = 4\\text{ cm}$), each subtending angle $\\alpha = \\widehat{BOC}$ at $O$.",
+              "math": "A_{\\text{segment}} = \\frac{1}{2}R^2\\alpha - \\frac{1}{2}R^2\\sin\\alpha = \\frac{1}{2}(4^2)\\left(\\alpha - \\sin\\alpha\\right)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate one segment and double it",
+              "explanation": "Substitute the unrounded $\\alpha = 0.76879\\dots\\text{ rad}$ and multiply by $2$.",
+              "math": "A_{\\text{segment}} = 8\\left(0.76879\\dots - \\sin(0.76879\\dots)\\right) = 0.58819\\dots\\text{ cm}^2 \\\\ A_{\\text{shaded}} = 2 \\times 0.58819\\dots = 1.17639\\dots \\approx 1.18\\text{ cm}^2",
+              "markTag": "(A1)A1"
+            }
+          ],
+          "markscheme": [
+            "Considers sector minus triangle: $\\frac{1}{2}(4^2)(0.76879\\dots) - \\frac{1}{2}(4^2)\\sin(0.76879\\dots)$ [M1A1]",
+            "One segment $= 0.58819\\dots$ [(A1)]",
+            "Total shaded area $= 1.18\\text{ cm}^2$ [A1]"
+          ],
+          "examinerNotes": "Look closely at the diagram: the shaded region is bounded by the straight chords $CB$ and $CA$ and the arc $ACB$ of the bigger circle—it is NOT the full lens of intersection!"
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q5",
+      "label": "Coefficient of $x^{-2}$ in a Product of Binomial Expansions",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 6,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q5)",
+      "subtopics": [
+        "Binomial Theorem",
+        "Algebraic Expansion"
+      ],
+      "context": "Consider the expansion of $(x - 1)^3\\left(\\dfrac{1}{x} + 2x\\right)^6$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the coefficient of $x^{-2}$ in the expansion of $(x - 1)^3\\left(\\dfrac{1}{x} + 2x\\right)^6$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Expand $(x - 1)^3$",
+              "explanation": "Use the binomial expansion for power $3$.",
+              "math": "(x - 1)^3 = x^3 - 3x^2 + 3x - 1",
+              "markTag": "A1"
+            },
+            {
+              "label": "Find the required terms of $\\left(\\frac{1}{x} + 2x\\right)^6$",
+              "explanation": "The general term is $\\binom{6}{r}(2x)^r x^{-(6-r)} = \\binom{6}{r}2^r x^{2r - 6}$, which only has even powers of $x$. To pair with $(x^3 - 3x^2 + 3x - 1)$ and obtain $x^{-2}$, we only need the $x^{-4}$ ($r = 1$) and $x^{-2}$ ($r = 2$) terms.",
+              "math": "r = 1: \\binom{6}{1}(2x)^1 x^{-5} = 12x^{-4}, \\qquad r = 2: \\binom{6}{2}(2x)^2 x^{-4} = 60x^{-2}",
+              "markTag": "(M1)A1A1"
+            },
+            {
+              "label": "Combine the contributions to $x^{-2}$",
+              "explanation": "Multiply $-3x^2$ by $12x^{-4}$ and $-1$ by $60x^{-2}$, then add the coefficients.",
+              "math": "\\text{Coefficient of } x^{-2} = (-3)(12) + (-1)(60) = -36 - 60 = -96",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Expands $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$ [A1]",
+            "Applies binomial expansion to $\\left(\\frac{1}{x} + 2x\\right)^6$ [(M1)]",
+            "Finds $\\frac{12}{x^4}$ and $\\frac{60}{x^2}$ [A1A1]",
+            "Combines $(-3)(12) + (-1)(60)$ [(M1)]",
+            "$-96$ [A1]"
+          ],
+          "examinerNotes": "You do not need to expand all 7 terms of $\\left(\\frac{1}{x} + 2x\\right)^6$—identifying the parity of powers saves time and prevents slips."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q6",
+      "label": "Supermarket Queue — Binomial Probabilities & Minimum Sample Size",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 7,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q6)",
+      "subtopics": [
+        "Independent Events",
+        "Binomial Distribution",
+        "Logarithms"
+      ],
+      "context": "Six customers wait in a queue in a supermarket. A customer can choose to pay with cash or a credit card. Assume that whether or not a customer pays with a credit card is independent of any other customers' methods of payment. It is known that $60\\%$ of customers choose to pay with a credit card.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that the first three customers pay with a credit card and the next three pay with cash;",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply probabilities in the specified order",
+              "explanation": "Each customer pays by credit card with probability $0.6$ and by cash with probability $0.4$. Since the order is fixed (CCC Cash Cash Cash) and trials are independent:",
+              "math": "\\mathrm{P}(\\text{CCC\\,HHH}) = 0.6^3 \\times 0.4^3 = 0.013824 \\approx 0.0138",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$0.6^3 \\times 0.4^3$ [(M1)]",
+            "$0.0138$ (exact $0.013824$) [A1]"
+          ],
+          "examinerNotes": "Because the exact sequence (first three card, next three cash) is specified, do NOT multiply by $\\binom{6}{3}$ here."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the probability that exactly three of the six customers pay with a credit card.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the Binomial distribution $X \\sim \\mathrm{B}(6, 0.6)$",
+              "explanation": "Now any $\\binom{6}{3} = 20$ arrangements of 3 card and 3 cash payments are valid.",
+              "math": "\\mathrm{P}(X = 3) = \\binom{6}{3}(0.6)^3(0.4)^3 = 20 \\times 0.013824 = 0.27648 \\approx 0.276",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises $X \\sim \\mathrm{B}(6, 0.6)$ or multiplies (a)(i) by $\\binom{6}{3}$ [(M1)]",
+            "$0.276$ (exact $0.27648$) [A1]"
+          ],
+          "examinerNotes": "Use the exact value $0.013824$ (not rounded $0.0138$) when multiplying by $20$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "There are $n$ customers waiting in another queue in the same supermarket. The probability that at least one customer pays with cash is greater than $0.995$.",
+          "prompt": "Find the minimum value of $n$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Rewrite using the complementary event",
+              "explanation": "Let $Y \\sim \\mathrm{B}(n, 0.4)$ be the number of customers paying with cash. The complement of 'at least one cash' is 'all $n$ pay by credit card'.",
+              "math": "\\mathrm{P}(Y \\ge 1) > 0.995 \\iff 1 - 0.6^n > 0.995 \\iff 0.6^n < 0.005",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Take logarithms to solve for $n$",
+              "explanation": "Remember that $\\ln(0.6) < 0$, so dividing by $\\ln(0.6)$ reverses the inequality sign.",
+              "math": "n \\ln(0.6) < \\ln(0.005) \\implies n > \\frac{\\ln(0.005)}{\\ln(0.6)} = 10.376\\dots \\implies n = 11",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Writes $1 - \\mathrm{P}(Y = 0) > 0.995$ or $0.6^n < 0.005$ [(M1)]",
+            "Solves $0.6^n < 0.005$ via logs or GDC ($n > 10.4$) [(M1)]",
+            "$n = 11$ [A1]"
+          ],
+          "examinerNotes": "Always remember to flip the inequality sign when dividing by a negative logarithm like $\\ln(0.6)$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q7",
+      "label": "Rational Function Graph, Asymptotes & Inverse Function",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q7)",
+      "subtopics": [
+        "Rational Functions",
+        "Asymptotes",
+        "Inverse Functions",
+        "Domain and Range"
+      ],
+      "context": "The function $f$ is defined as $f(x) = -3 + \\dfrac{1}{x - 2}$, $x \\neq 2$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = f(x)$, clearly indicating any asymptotes and axes intercepts.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -8,
+            "xMax": 10,
+            "xStep": 2,
+            "yMin": -8,
+            "yMax": 7,
+            "yStep": 2
+          },
+          "steps": [
+            {
+              "label": "Identify asymptotes and intercepts",
+              "explanation": "$y = -3 + \\frac{1}{x - 2}$ is a rectangular hyperbola translated right $2$ and down $3$: vertical asymptote $x = 2$, horizontal asymptote $y = -3$, $y$-intercept $(0, -3.5)$, $x$-intercept $\\left(\\frac{7}{3}, 0\\right)$.",
+              "math": "x = 2,\\quad y = -3,\\quad (0, -3.5),\\quad \\left(\\frac{7}{3}, 0\\right)",
+              "markTag": "A1A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-2/tz2-q7-a1-sol.svg",
+                  "alt": "Answer-key sketch of y = -3 + 1/(x - 2) with dashed asymptotes x = 2 and y = -3 and intercepts (7/3, 0) and (0, -3.5)",
+                  "caption": "Answer-key sketch of $y = -3 + \\frac{1}{x - 2}$ showing asymptotes and intercepts."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct two-branch hyperbola shape [A1]",
+            "Vertical asymptote $x = 2$ clearly drawn and labelled [A1]",
+            "Horizontal asymptote $y = -3$ clearly drawn and labelled [A1]"
+          ],
+          "examinerNotes": "Draw asymptotes as dashed lines and ensure the branches approach them smoothly without crossing or curving back."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the equations of any asymptotes and the coordinates of any axes intercepts.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compute and state the asymptotes and intercepts",
+              "explanation": "Set $x = 0$ for the $y$-intercept and $f(x) = 0$ for the $x$-intercept.",
+              "math": "\\text{Asymptotes: } x = 2,\\; y = -3 \\\\ y\\text{-intercept: } (0, -3.5), \\quad x\\text{-intercept: } \\left(\\frac{7}{3}, 0\\right) \\approx (2.33, 0)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Asymptotes $x = 2$, $y = -3$; $x$-intercept $\\left(\\frac{7}{3}, 0\\right)$ ($2.33, 0$) and $y$-intercept $(0, -3.5)$ [A1]"
+          ],
+          "examinerNotes": "Give intercepts as coordinate pairs $(x, y)$ since the prompt explicitly requests coordinates."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the inverse function $f^{-1}$, stating its domain.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Swap $x$ and $y$ and isolate $y$",
+              "explanation": "Write $x = -3 + \\frac{1}{y - 2}$ and solve algebraically for $y$.",
+              "math": "x + 3 = \\frac{1}{y - 2} \\implies y - 2 = \\frac{1}{x + 3} \\implies y = 2 + \\frac{1}{x + 3}",
+              "markTag": "M1M1"
+            },
+            {
+              "label": "State $f^{-1}(x)$ and its domain",
+              "explanation": "The domain of $f^{-1}$ equals the range of $f$, which excludes the horizontal asymptote $y = -3$.",
+              "math": "f^{-1}(x) = 2 + \\frac{1}{x + 3} = \\frac{2x + 7}{x + 3}, \\qquad x \\neq -3",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Interchanges $x$ and $y$ [M1]",
+            "Attempts to make $y$ the subject [M1]",
+            "$f^{-1}(x) = 2 + \\frac{1}{x + 3}$ (or $\\frac{2x + 7}{x + 3}$) [A1]",
+            "Domain $x \\neq -3$ [A1]"
+          ],
+          "examinerNotes": "Remember to write $f^{-1}(x) = \\dots$ (not just $y = \\dots$) and always state the domain when asked."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q8",
+      "label": "Poisson Parameter Equation & Probability Within One Standard Deviation",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 4,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q8)",
+      "subtopics": [
+        "Poisson Distribution",
+        "Variance and Standard Deviation",
+        "GDC Solver"
+      ],
+      "context": "The random variable $X$ has a Poisson distribution with mean $\\mu$. Given that $\\mathrm{P}(X = 2) + \\mathrm{P}(X = 3) = \\mathrm{P}(X = 5)$,",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "find the value of $\\mu$;",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute the Poisson PMF and simplify",
+              "explanation": "Using $\\mathrm{P}(X = k) = \\frac{\\mathrm{e}^{-\\mu}\\mu^k}{k!}$ from the Data Booklet, cancel the common positive factor $\\mathrm{e}^{-\\mu}\\mu^2$.",
+              "math": "\\frac{\\mathrm{e}^{-\\mu}\\mu^2}{2!} + \\frac{\\mathrm{e}^{-\\mu}\\mu^3}{3!} = \\frac{\\mathrm{e}^{-\\mu}\\mu^5}{5!} \\implies \\frac{1}{2} + \\frac{\\mu}{6} = \\frac{\\mu^3}{120} \\implies \\mu^3 - 20\\mu - 60 = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $\\mu > 0$ on a GDC",
+              "explanation": "Find the positive real root of $\\mu^3 - 20\\mu - 60 = 0$.",
+              "math": "\\mu = 5.5506\\dots \\approx 5.55",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Substitutes Poisson PMF: $\\frac{\\mathrm{e}^{-\\mu}\\mu^2}{2!} + \\frac{\\mathrm{e}^{-\\mu}\\mu^3}{3!} = \\frac{\\mathrm{e}^{-\\mu}\\mu^5}{5!}$ [(M1)]",
+            "$\\mu = 5.55$ [A1]"
+          ],
+          "examinerNotes": "Always retain full GDC precision ($\\mu = 5.5506\\dots$) for part (b)."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "find the probability that $X$ lies within one standard deviation of the mean.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute the interval $[\\mu - \\sigma, \\mu + \\sigma]$",
+              "explanation": "For $X \\sim \\operatorname{Po}(\\mu)$, $\\mathrm{Var}(X) = \\mu$, so $\\sigma = \\sqrt{\\mu} = \\sqrt{5.5506\\dots} = 2.35597\\dots$.",
+              "math": "\\mu - \\sigma = 3.1946\\dots, \\qquad \\mu + \\sigma = 7.9066\\dots",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the discrete Poisson probability",
+              "explanation": "Since $X$ takes integer values, $3.1946 < X < 7.9066$ is equivalent to $4 \\le X \\le 7$. Compute $\\mathrm{P}(X \\le 7) - \\mathrm{P}(X \\le 3)$ on a GDC.",
+              "math": "\\mathrm{P}(4 \\le X \\le 7) = \\mathrm{P}(X \\le 7) - \\mathrm{P}(X \\le 3) = 0.80586\\dots - 0.19925\\dots = 0.6066\\dots \\approx 0.607",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Finds $\\sigma = \\sqrt{5.55\\dots} = 2.35598\\dots$ and interval $3.19 \\le X \\le 7.91$ [(M1)]",
+            "$\\mathrm{P}(4 \\le X \\le 7) = 0.607$ [A1]"
+          ],
+          "examinerNotes": "Watch the discrete boundary: $\\mathrm{P}(4 \\le X \\le 7) = \\mathrm{P}(X \\le 7) - \\mathrm{P}(X \\le 3)$, NOT $\\mathrm{P}(X \\le 7) - \\mathrm{P}(X \\le 4)$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q9",
+      "label": "Related Rates — Sand Poured to Form a Cone",
+      "difficulty": "easy",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 5,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q9)",
+      "subtopics": [
+        "Related Rates",
+        "Chain Rule",
+        "Volume of a Cone"
+      ],
+      "context": "Sand is being poured to form a cone of height $h\\text{ cm}$ and base radius $r\\text{ cm}$. The height remains equal to the base radius at all times. The height of the cone is increasing at a rate of $0.5\\text{ cm min}^{-1}$.",
+      "parts": [
+        {
+          "part": "",
+          "commandTerm": "Find",
+          "prompt": "Find the rate at which sand is being poured, in $\\text{cm}^3\\text{ min}^{-1}$, when the height is $4\\text{ cm}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Express the cone volume in terms of $h$ alone",
+              "explanation": "From the Data Booklet, $V = \\frac{1}{3}\\pi r^2 h$. Substitute the constraint $r = h$.",
+              "math": "V = \\frac{1}{3}\\pi h^3",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate with respect to $t$ using the Chain Rule",
+              "explanation": "Compute $\\frac{\\mathrm{d}V}{\\mathrm{d}h} = \\pi h^2$ and apply $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}h} \\cdot \\frac{\\mathrm{d}h}{\\mathrm{d}t}$.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\pi h^2 \\frac{\\mathrm{d}h}{\\mathrm{d}t}",
+              "markTag": "(A1)M1"
+            },
+            {
+              "label": "Substitute $h = 4$ and $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 0.5$",
+              "explanation": "Evaluate the volume rate of change.",
+              "math": "\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\pi (4)^2 (0.5) = 8\\pi \\approx 25.1\\text{ cm}^3\\text{ min}^{-1}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Substitutes $r = h$ into $V = \\frac{1}{3}\\pi r^2 h$ to get $V = \\frac{1}{3}\\pi h^3$ [M1]",
+            "$\\frac{\\mathrm{d}V}{\\mathrm{d}h} = \\pi h^2$ [(A1)]",
+            "Applies Chain Rule with $h = 4$ and $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 0.5$ [M1A1]",
+            "$\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 8\\pi$ ($\\approx 25.1\\text{ cm}^3\\text{ min}^{-1}$) [A1]"
+          ],
+          "examinerNotes": "Never substitute $h = 4$ before differentiating—always differentiate the general relation first."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q10",
+      "label": "Implicit Differentiation & Horizontal Normal of $(x^2 + y^2)^2 = 4xy^2$",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 8,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q10)",
+      "subtopics": [
+        "Implicit Differentiation",
+        "Product Rule",
+        "Chain Rule",
+        "Tangents and Normals"
+      ],
+      "context": "Consider the curve with equation $(x^2 + y^2)^2 = 4xy^2$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "prompt": "Use implicit differentiation to find an expression for $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate both sides with respect to $x$",
+              "explanation": "Apply the Chain Rule to the left-hand side and the Product Rule to $4xy^2$ on the right-hand side.",
+              "math": "2(x^2 + y^2)\\left(2x + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) = 4y^2 + 8xy\\frac{\\mathrm{d}y}{\\mathrm{d}x}",
+              "markTag": "M1A1A1"
+            },
+            {
+              "label": "Divide by $4$ and expand",
+              "explanation": "Simplify coefficients and group terms containing $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+              "math": "(x^2 + y^2)\\left(x + y\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) = y^2 + 2xy\\frac{\\mathrm{d}y}{\\mathrm{d}x} \\\\ \\left(x^2 y + y^3 - 2xy\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = y^2 - x^3 - xy^2",
+              "markTag": "M1"
+            },
+            {
+              "label": "Isolate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+              "explanation": "Divide by $x^2 y + y^3 - 2xy$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y^2 - x^3 - xy^2}{x^2 y + y^3 - 2xy}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts implicit differentiation [M1]",
+            "Correct LHS derivative [A1]",
+            "Correct RHS derivative [A1]",
+            "Collects $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ terms [M1]",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y^2 - x^3 - xy^2}{x^2 y + y^3 - 2xy}$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Leaving the Chain Rule form unexpanded until after dividing by $4$ avoids bulky coefficients."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find the equation of the normal to the curve at the point $(1, 1)$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Evaluate the normal gradient at $(1, 1)$",
+              "explanation": "At $(1, 1)$, the denominator of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is $1 + 1 - 2 = 0$ while the numerator is $1 - 1 - 1 = -1 \\neq 0$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is undefined (vertical tangent). Equivalently, the normal gradient is $-\\frac{\\mathrm{d}x}{\\mathrm{d}y} = 0$.",
+              "math": "m_{\\text{normal}} = -\\frac{x^2 y + y^3 - 2xy}{y^2 - x^3 - xy^2}\\Big|_{(1,1)} = -\\frac{0}{-1} = 0",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Write the equation of the horizontal normal",
+              "explanation": "A horizontal line through $(1, 1)$ has equation $y = 1$.",
+              "math": "y = 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Evaluates $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ (undefined) or normal gradient $-\\frac{\\mathrm{d}x}{\\mathrm{d}y} = 0$ at $(1, 1)$ [M1A1]",
+            "$y = 1$ [A1]"
+          ],
+          "examinerNotes": "Do not panic when $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ has zero in the denominator—it simply means the tangent is vertical ($x = 1$), so the normal is horizontal ($y = 1$)."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q11",
+      "label": "Continuous PDF $f(x) = ax\\cos x$ — Integration by Parts, Mode, Median & Conditional Probability",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 13,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q11)",
+      "subtopics": [
+        "Continuous Random Variables",
+        "Integration by Parts",
+        "Mode and Median",
+        "Conditional Probability"
+      ],
+      "context": "The probability density function of a random variable $X$ is defined as:\n$$f(x) = \\begin{cases} ax\\cos x, & 0 \\le x \\le \\dfrac{\\pi}{2} \\\\ 0, & \\text{elsewhere} \\end{cases}$$\nwhere $a \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that $a = \\dfrac{2}{\\pi - 2}$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Set up the total-probability integral",
+              "explanation": "A valid PDF satisfies $\\int_0^{\\pi/2} ax\\cos x\\,\\mathrm{d}x = 1$.",
+              "math": "a\\int_0^{\\frac{\\pi}{2}} x\\cos x\\,\\mathrm{d}x = 1",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate $\\int x\\cos x\\,\\mathrm{d}x$ by parts",
+              "explanation": "Set $u = x$ ($u' = 1$) and $v' = \\cos x$ ($v = \\sin x$), then apply $\\int uv'\\,\\mathrm{d}x = uv - \\int u'v\\,\\mathrm{d}x$.",
+              "math": "\\int x\\cos x\\,\\mathrm{d}x = x\\sin x - \\int \\sin x\\,\\mathrm{d}x = x\\sin x + \\cos x",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Evaluate limits and solve for $a$",
+              "explanation": "Substitute $x = \\frac{\\pi}{2}$ and $x = 0$.",
+              "math": "a\\Big[x\\sin x + \\cos x\\Big]_0^{\\frac{\\pi}{2}} = a\\left(\\frac{\\pi}{2} - 1\\right) = 1 \\implies a = \\frac{1}{\\frac{\\pi}{2} - 1} = \\frac{2}{\\pi - 2}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $a\\int_0^{\\pi/2} x\\cos x\\,\\mathrm{d}x = 1$ [(M1)]",
+            "Integrates by parts to get $x\\sin x + \\cos x$ [M1A1]",
+            "Evaluates $\\left[x\\sin x + \\cos x\\right]_0^{\\pi/2} = \\frac{\\pi}{2} - 1$ [A1]",
+            "$a = \\frac{1}{\\frac{\\pi}{2} - 1} = \\frac{2}{\\pi - 2}$ [A1][AG]"
+          ],
+          "examinerNotes": "Because this is a 'Show that' question for an exact result, you must perform integration by parts analytically—a GDC numerical integral will not earn full marks."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{P}\\left(X < \\dfrac{\\pi}{4}\\right)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate the definite integral from $0$ to $\\frac{\\pi}{4}$",
+              "explanation": "Compute $\\frac{2}{\\pi - 2}\\int_0^{\\pi/4} x\\cos x\\,\\mathrm{d}x$ on a GDC (or using $x\\sin x + \\cos x$).",
+              "math": "\\mathrm{P}\\left(X < \\frac{\\pi}{4}\\right) = \\frac{2}{\\pi - 2}\\int_0^{\\frac{\\pi}{4}} x\\cos x\\,\\mathrm{d}x = 0.459826\\dots \\approx 0.460",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up $\\frac{2}{\\pi - 2}\\int_0^{\\pi/4} x\\cos x\\,\\mathrm{d}x$ [(M1)]",
+            "$0.460$ (or exact $\\frac{\\sqrt{2}(\\pi + 4) - 8}{4(\\pi - 2)}$) [A1]"
+          ],
+          "examinerNotes": "Store $0.459826\\dots$ in your GDC for the denominator in part (d)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find the mode of $X$;",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Locate the maximum of $f(x)$ on $\\left[0, \\frac{\\pi}{2}\\right]$",
+              "explanation": "The mode is the $x$-value where $f(x) = ax\\cos x$ achieves its maximum (where $f'(x) = a(\\cos x - x\\sin x) = 0$). Use the GDC maximum finder.",
+              "math": "\\text{mode} = 0.86033\\dots \\approx 0.860",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$\\text{mode} = 0.860$ [A1]"
+          ],
+          "examinerNotes": "The mode is the $x$-coordinate of the peak of $f(x)$, NOT the $y$-coordinate $f(0.860)$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find the median of $X$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set the cumulative distribution equal to $0.5$",
+              "explanation": "Use the antiderivative $x\\sin x + \\cos x$ from part (a).",
+              "math": "\\frac{2}{\\pi - 2}\\int_0^{m} x\\cos x\\,\\mathrm{d}x = 0.5 \\implies m\\sin m + \\cos m - 1 = \\frac{\\pi - 2}{4}",
+              "markTag": "(M1)(M1)"
+            },
+            {
+              "label": "Solve for $m \\in \\left[0, \\frac{\\pi}{2}\\right]$ on a GDC",
+              "explanation": "Use the GDC solver or graph intersection to find the unique root in $\\left[0, \\frac{\\pi}{2}\\right]$.",
+              "math": "m = 0.8261\\dots \\approx 0.826",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\frac{2}{\\pi - 2}\\int_0^m x\\cos x\\,\\mathrm{d}x = 0.5$ [(M1)]",
+            "Writes $m\\sin m + \\cos m - 1 = \\frac{\\pi - 2}{4}$ [(M1)]",
+            "$\\text{median} = 0.826$ [A1]"
+          ],
+          "examinerNotes": "Sanity check: since $\\mathrm{P}(X < \\frac{\\pi}{4}) \\approx 0.460 < 0.5$, the median must be slightly greater than $\\frac{\\pi}{4} \\approx 0.785$, which matches $0.826$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\mathrm{P}\\left(X < \\dfrac{\\pi}{8} \\,\\middle|\\, X < \\dfrac{\\pi}{4}\\right)$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the conditional probability formula",
+              "explanation": "Since $\\left\\{X < \\frac{\\pi}{8}\\right\\} \\subset \\left\\{X < \\frac{\\pi}{4}\\right\\}$, the intersection is simply $X < \\frac{\\pi}{8}$.",
+              "math": "\\mathrm{P}\\left(X < \\frac{\\pi}{8} \\,\\middle|\\, X < \\frac{\\pi}{4}\\right) = \\frac{\\mathrm{P}\\left(X < \\frac{\\pi}{8}\\right)}{\\mathrm{P}\\left(X < \\frac{\\pi}{4}\\right)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the numerator and divide",
+              "explanation": "Compute $\\mathrm{P}\\left(X < \\frac{\\pi}{8}\\right) = \\frac{2}{\\pi - 2}\\int_0^{\\pi/8} x\\cos x\\,\\mathrm{d}x = 0.129912\\dots$ on a GDC and divide by $0.459826\\dots$.",
+              "math": "= \\frac{0.129912\\dots}{0.459826\\dots} = 0.28252\\dots \\approx 0.283",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Writes $\\frac{\\mathrm{P}(X < \\pi/8)}{\\mathrm{P}(X < \\pi/4)}$ [M1]",
+            "$\\frac{0.129912\\dots}{0.459826\\dots} = 0.283$ [A1]"
+          ],
+          "examinerNotes": "Always use full unrounded values for both numerator and denominator."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q12",
+      "label": "Pipe-Laying Cost Optimisation Across a River",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 15,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q12)",
+      "subtopics": [
+        "Optimisation",
+        "Differentiation",
+        "Chain Rule",
+        "Trigonometry"
+      ],
+      "context": "Engineers need to lay pipes to connect two cities $A$ and $B$ that are separated by a river of width $450$ metres as shown in the following diagram. They plan to lay the pipes under the river from $A$ to $X$ and then under the ground from $X$ to $B$. The cost of laying the pipes under the river is five times the cost of laying the pipes under the ground. Let $EX = x$, and let $k$ be the cost, in dollars per metre, of laying the pipes under the ground.",
+      "media": [
+        {
+          "type": "image",
+          "src": "past-papers/assets/may-2014-paper-2/tz2-q12-river.svg",
+          "alt": "Diagram of a 450 m wide river with point A opposite E, point X at distance x from E along the 1000 m bank EB, and pipe path A to X to B",
+          "caption": "Pipe route from $A$ under the river to $X$ ($EX = x$), then underground along $XB$."
+        }
+      ],
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the total cost $C$, in dollars, of laying the pipes from $A$ to $B$ is given by $C = 5k\\sqrt{202500 + x^2} + (1000 - x)k$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the lengths $AX$ and $XB$",
+              "explanation": "By Pythagoras' theorem in right triangle $AEX$, $AX = \\sqrt{450^2 + x^2} = \\sqrt{202500 + x^2}$, and along the bank $XB = 1000 - x$.",
+              "math": "AX = \\sqrt{450^2 + x^2} = \\sqrt{202500 + x^2}, \\qquad XB = 1000 - x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Multiply by unit costs $5k$ and $k$",
+              "explanation": "Add the river cost ($5k \\cdot AX$) and ground cost ($k \\cdot XB$).",
+              "math": "C = 5k\\sqrt{202500 + x^2} + (1000 - x)k",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Expresses cost as $5k \\cdot AX + k \\cdot XB$ [(M1)]",
+            "$5k\\sqrt{450^2 + x^2} + (1000 - x)k = 5k\\sqrt{202500 + x^2} + (1000 - x)k$ [A1][AG]"
+          ],
+          "examinerNotes": "Show $450^2 = 202500$ explicitly."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Find",
+          "prompt": "Find $\\dfrac{\\mathrm{d}C}{\\mathrm{d}x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $C$ with respect to $x$ using the Chain Rule",
+              "explanation": "Treat $k$ as a positive constant and differentiate $(202500 + x^2)^{1/2}$.",
+              "math": "\\frac{\\mathrm{d}C}{\\mathrm{d}x} = 5k \\cdot \\frac{2x}{2\\sqrt{202500 + x^2}} - k = k\\left(\\frac{5x}{\\sqrt{202500 + x^2}} - 1\\right)",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to differentiate $C$ with respect to $x$ [M1]",
+            "$\\frac{\\mathrm{d}C}{\\mathrm{d}x} = k\\left(\\frac{5x}{\\sqrt{202500 + x^2}} - 1\\right)$ [A1]"
+          ],
+          "examinerNotes": "Factoring out $k$ highlights that the optimal $x$ is independent of the unit cost $k$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the value of $x$ for which the total cost is a minimum, justifying that this value is a minimum.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Solve $\\frac{\\mathrm{d}C}{\\mathrm{d}x} = 0$ for $x > 0$",
+              "explanation": "Set $\\frac{5x}{\\sqrt{202500 + x^2}} = 1$, square both sides, and solve for $x > 0$.",
+              "math": "25x^2 = 202500 + x^2 \\implies 24x^2 = 202500 \\implies x^2 = 8437.5 \\\\ x = \\frac{75\\sqrt{6}}{2} = 91.8558\\dots \\approx 91.9\\text{ m}",
+              "markTag": "M1(A1)A1"
+            },
+            {
+              "label": "Justify that $x = 91.9\\text{ m}$ gives a minimum",
+              "explanation": "Compute the second derivative $\\frac{\\mathrm{d}^2 C}{\\mathrm{d}x^2}$ (or check the sign change of $\\frac{\\mathrm{d}C}{\\mathrm{d}x}$ from negative at $x = 91$ to positive at $x = 92$).",
+              "math": "\\frac{\\mathrm{d}^2 C}{\\mathrm{d}x^2} = \\frac{1012500k}{(202500 + x^2)^{3/2}} > 0 \\quad (\\text{since } k > 0)",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "Sets $\\frac{\\mathrm{d}C}{\\mathrm{d}x} = 0$ [M1]",
+            "Obtains $\\frac{5x}{\\sqrt{202500 + x^2}} = 1$ [(A1)]",
+            "$x = 91.9\\text{ m}$ (or $\\frac{75\\sqrt{6}}{2}$) [A1]",
+            "Valid justification via $\\frac{\\mathrm{d}^2 C}{\\mathrm{d}x^2} > 0$, sign change of $\\frac{\\mathrm{d}C}{\\mathrm{d}x}$, or labelled graph [(M1)A1]"
+          ],
+          "examinerNotes": "Never skip the justification—it is worth 2 marks here."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the minimum total cost in terms of $k$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $x = 91.8558\\dots$ into $C(x)$",
+              "explanation": "Evaluate $C\\left(\\frac{75\\sqrt{6}}{2}\\right)$ keeping full precision.",
+              "math": "C_{\\min} = 5k\\sqrt{202500 + 8437.5} + (1000 - 91.8558\\dots)k = 3204.54\\dots k \\approx 3205k \\;(\\text{or } 3200k)",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$C_{\\min} = 3205k$ (accept $3200k$ or $3204k$) [A1]"
+          ],
+          "examinerNotes": "Keep the exact unrounded value $3204.5407\\dots k$ for the percentage increase in part (e)(ii)."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "The angle at which the pipes are joined is $\\widehat{AXB} = \\theta$.",
+          "prompt": "Find $\\theta$ for the value of $x$ calculated in (b).",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the acute angle $\\widehat{AXE}$ and take its supplement",
+              "explanation": "In right triangle $AEX$, $\\tan(\\widehat{AXE}) = \\frac{450}{x}$. Since $E, X, B$ are collinear, $\\theta = 180^\\circ - \\widehat{AXE}$.",
+              "math": "\\widehat{AXE} = \\arctan\\left(\\frac{450}{91.8558\\dots}\\right) = 78.463^\\circ \\\\ \\theta = 180^\\circ - 78.463^\\circ = 101.537^\\circ \\approx 102^\\circ",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\arctan\\left(\\frac{450}{91.8558\\dots}\\right) = 78.463^\\circ$ [M1]",
+            "$\\theta = 180^\\circ - 78.463^\\circ = 102^\\circ$ [A1]"
+          ],
+          "examinerNotes": "Note that $\\theta = \\widehat{AXB}$ is obtuse, so subtract the acute angle from $180^\\circ$."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Find",
+          "context": "For safety reasons $\\theta$ must be at least $120^\\circ$. Given this new requirement,",
+          "prompt": "find the new value of $x$ which minimises the total cost;",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $x$ at the boundary constraint $\\theta = 120^\\circ$",
+              "explanation": "Since $C(x)$ increases for $x > 91.9\\text{ m}$ and larger $\\theta$ corresponds to larger $x$, the minimum cost under $\\theta \\ge 120^\\circ$ occurs at $\\theta = 120^\\circ$, where $\\widehat{AXE} = 60^\\circ$.",
+              "math": "\\tan 60^\\circ = \\frac{450}{x} \\implies x = \\frac{450}{\\sqrt{3}} = 150\\sqrt{3} = 259.807\\dots \\approx 260\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$x = \\frac{450}{\\sqrt{3}} = 260\\text{ m}$ [A1]"
+          ],
+          "examinerNotes": "At $\\theta = 120^\\circ$, $\\triangle AEX$ is a $30^\\circ$–$60^\\circ$–$90^\\circ$ triangle with hypotenuse $AX = 300\\sqrt{3}\\text{ m}$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "find the percentage increase in the minimum total cost.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Calculate the new cost and percentage increase",
+              "explanation": "Evaluate $C(150\\sqrt{3}) = 5k(300\\sqrt{3}) + (1000 - 150\\sqrt{3})k = (1000 + 1350\\sqrt{3})k = 3338.268\\dots k$, then compute $\\frac{C_{\\text{new}} - C_{\\min}}{C_{\\min}} \\times 100\\%$.",
+              "math": "\\frac{3338.268\\dots - 3204.540\\dots}{3204.540\\dots} \\times 100\\% = \\frac{133.728\\dots}{3204.540\\dots} \\times 100\\% = 4.173\\dots\\% \\approx 4.17\\%",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Computes $\\frac{133.728\\dots}{3204.540\\dots} \\times 100\\%$ [M1]",
+            "$4.17\\%$ [A1]"
+          ],
+          "examinerNotes": "Notice that $k$ cancels completely from the percentage increase."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q13",
+      "label": "De Moivre's Theorem by Induction, Argand Geometry & Quartic Equation",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 20,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q13)",
+      "subtopics": [
+        "Complex Numbers",
+        "De Moivre's Theorem",
+        "Proof by Mathematical Induction",
+        "Argand Diagram",
+        "Conjugate Root Theorem"
+      ],
+      "context": "Consider $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$, $z \\in \\mathbb{C}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Prove",
+          "prompt": "Use mathematical induction to prove that $z^n = r^n(\\cos n\\theta + \\mathrm{i}\\sin n\\theta)$, $n \\in \\mathbb{Z}^+$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Verify the base case $n = 1$",
+              "explanation": "Let $P(n)$ be the proposition $z^n = r^n(\\cos n\\theta + \\mathrm{i}\\sin n\\theta)$. Check $n = 1$.",
+              "math": "\\text{LHS} = z^1 = r(\\cos\\theta + \\mathrm{i}\\sin\\theta), \\quad \\text{RHS} = r^1(\\cos\\theta + \\mathrm{i}\\sin\\theta) \\implies P(1) \\text{ is true.}",
+              "markTag": "R1"
+            },
+            {
+              "label": "State the inductive hypothesis for $n = k$",
+              "explanation": "Assume $P(k)$ holds for some $k \\in \\mathbb{Z}^+$.",
+              "math": "\\text{Assume } z^k = r^k(\\cos k\\theta + \\mathrm{i}\\sin k\\theta)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Prove the inductive step for $n = k + 1$",
+              "explanation": "Multiply both sides by $z = r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$, expand, and apply the compound-angle identities $\\cos(A+B)$ and $\\sin(A+B)$ from the Data Booklet.",
+              "math": "z^{k+1} = z^k \\cdot z = r^{k+1}(\\cos k\\theta + \\mathrm{i}\\sin k\\theta)(\\cos\\theta + \\mathrm{i}\\sin\\theta) \\\\ = r^{k+1}\\Big[(\\cos k\\theta\\cos\\theta - \\sin k\\theta\\sin\\theta) + \\mathrm{i}(\\sin k\\theta\\cos\\theta + \\cos k\\theta\\sin\\theta)\\Big] \\\\ = r^{k+1}\\big(\\cos(k+1)\\theta + \\mathrm{i}\\sin(k+1)\\theta\\big)",
+              "markTag": "M1A1A1A1"
+            },
+            {
+              "label": "State the induction conclusion",
+              "explanation": "Conclude formally for all $n \\in \\mathbb{Z}^+$.",
+              "math": "\\text{Since } P(1) \\text{ is true and } P(k) \\implies P(k+1), \\text{ by induction } P(n) \\text{ holds for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Verifies $n = 1$ explicitly [R1]",
+            "Assumes $P(k)$ true: $z^k = r^k(\\cos k\\theta + \\mathrm{i}\\sin k\\theta)$ [M1]",
+            "Multiplies by $r(\\cos\\theta + \\mathrm{i}\\sin\\theta)$ [M1]",
+            "Expands real and imaginary parts correctly [A1]",
+            "Applies compound angle identities to get $\\cos(k\\theta + \\theta) + \\mathrm{i}\\sin(k\\theta + \\theta)$ [A1]",
+            "Writes $r^{k+1}(\\cos(k+1)\\theta + \\mathrm{i}\\sin(k+1)\\theta)$ [A1]",
+            "Formal inductive conclusion [R1]"
+          ],
+          "examinerNotes": "This is a classic IB HL proof—show the explicit expansion of real and imaginary parts before invoking the compound-angle identities."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Express",
+          "context": "Given $u = 1 + \\sqrt{3}\\mathrm{i}$ and $v = 1 - \\mathrm{i}$,",
+          "prompt": "express $u$ and $v$ in modulus-argument form;",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Compute modulus and principal argument of $u$ and $v$",
+              "explanation": "For $u = 1 + \\sqrt{3}\\mathrm{i}$ (Q1): $|u| = \\sqrt{1 + 3} = 2$, $\\arg(u) = \\arctan(\\sqrt{3}) = \\frac{\\pi}{3}$. For $v = 1 - \\mathrm{i}$ (Q4): $|v| = \\sqrt{1 + 1} = \\sqrt{2}$, $\\arg(v) = -\\frac{\\pi}{4}$.",
+              "math": "u = 2\\left(\\cos\\frac{\\pi}{3} + \\mathrm{i}\\sin\\frac{\\pi}{3}\\right) = 2\\operatorname{cis}\\left(\\frac{\\pi}{3}\\right) \\\\ v = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{4}\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{4}\\right)\\right) = \\sqrt{2}\\operatorname{cis}\\left(-\\frac{\\pi}{4}\\right)",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "$u = 2\\operatorname{cis}\\left(\\frac{\\pi}{3}\\right)$ (or $2\\mathrm{e}^{\\mathrm{i}\\pi/3}$) [A1]",
+            "$v = \\sqrt{2}\\operatorname{cis}\\left(-\\frac{\\pi}{4}\\right)$ (or $\\sqrt{2}\\mathrm{e}^{-\\mathrm{i}\\pi/4}$) [A1]"
+          ],
+          "examinerNotes": "Exact radian arguments ($\\frac{\\pi}{3}$ and $-\\frac{\\pi}{4}$) make part (b)(ii) effortless."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "hence find $u^3 v^4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply De Moivre's Theorem to $u^3$ and $v^4$",
+              "explanation": "Raise the moduli to the respective powers and multiply the arguments.",
+              "math": "u^3 = 2^3\\operatorname{cis}(\\pi) = -8, \\qquad v^4 = (\\sqrt{2})^4\\operatorname{cis}(-\\pi) = -4",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Multiply $u^3$ and $v^4$",
+              "explanation": "Compute $(-8)(-4)$.",
+              "math": "u^3 v^4 = (-8)(-4) = 32",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Attempts to find $u^3 = -8$ and $v^4 = -4$ [(M1)]",
+            "$u^3 v^4 = 32$ [A1]"
+          ],
+          "examinerNotes": "Both $u^3$ and $v^4$ are negative real numbers, so their product is positive $32$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Plot",
+          "context": "The complex numbers $u$ and $v$ are represented by point $A$ and point $B$ respectively on an Argand diagram.",
+          "prompt": "Plot point $A$ and point $B$ on the Argand diagram.",
+          "marks": 1,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "Re(z)",
+            "yLabel": "Im(z)",
+            "xMin": -3,
+            "xMax": 3,
+            "xStep": 1,
+            "yMin": -3,
+            "yMax": 3,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Plot $A(1, \\sqrt{3})$ and $B(1, -1)$",
+              "explanation": "Both points share $\\operatorname{Re}(z) = 1$, so they lie on the same vertical line, with $A$ in Quadrant I at height $\\sqrt{3} \\approx 1.73$ and $B$ in Quadrant IV at $-1$ ($|u| = 2 > |v| = \\sqrt{2}$).",
+              "math": "A(1, \\sqrt{3}), \\qquad B(1, -1)",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-2/tz2-q13-c-sol.svg",
+                  "alt": "Argand diagram showing A(1 + sqrt(3)i) in Q1 and B(1 - i) in Q4 vertically aligned at Re(z) = 1",
+                  "caption": "Answer-key Argand diagram plotting $A(1 + \\sqrt{3}\\mathrm{i})$ and $B(1 - \\mathrm{i})$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "$A$ in Q1 and $B$ in Q4, vertically aligned at $\\operatorname{Re}(z) = 1$, with $|u| > |v|$ clearly shown [A1]"
+          ],
+          "examinerNotes": "Make sure $A$ and $B$ are vertically aligned above and below $1$ on the real axis, with $A$ visibly further from the origin than $B$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "Point $A$ is rotated through $\\dfrac{\\pi}{2}$ in the anticlockwise direction about the origin $O$ to become point $A'$. Point $B$ is rotated through $\\dfrac{\\pi}{2}$ in the clockwise direction about $O$ to become point $B'$.",
+          "prompt": "Find the area of triangle $OA'B'$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Find the new arguments and included angle $\\angle A'OB'$",
+              "explanation": "Rotations preserve distance from $O$, so $OA' = 2$ and $OB' = \\sqrt{2}$. The new arguments are $\\arg(A') = \\frac{\\pi}{3} + \\frac{\\pi}{2} = \\frac{5\\pi}{6}$ and $\\arg(B') = -\\frac{\\pi}{4} - \\frac{\\pi}{2} = -\\frac{3\\pi}{4}$. The smaller angle between $OA'$ and $OB'$ (across the negative real axis) is:",
+              "math": "\\angle A'OB' = 2\\pi - \\left(\\frac{5\\pi}{6} + \\frac{3\\pi}{4}\\right) = \\frac{5\\pi}{12} \\;(75^\\circ)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the area of $\\triangle OA'B'$",
+              "explanation": "Use the Data Booklet triangle area formula $\\frac{1}{2}ab\\sin C$.",
+              "math": "\\text{Area} = \\frac{1}{2}(2)(\\sqrt{2})\\sin\\left(\\frac{5\\pi}{12}\\right) = \\sqrt{2} \\cdot \\frac{\\sqrt{6} + \\sqrt{2}}{4} = \\frac{\\sqrt{3} + 1}{2} \\approx 1.37",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Applies $\\frac{1}{2}ab\\sin C$ with $2$ and $\\sqrt{2}$ [M1]",
+            "Correct angle $\\frac{5\\pi}{12}$ (or $\\frac{19\\pi}{12}$ giving $\\left|\\sin\\right|$) [A1]",
+            "$1.37$ (or exact $\\frac{\\sqrt{3} + 1}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\cdot\\sqrt{2}$ — note $\\frac{1}{2}(2)(\\sqrt{2})\\frac{\\sqrt{6}+\\sqrt{2}}{4} = \\frac{\\sqrt{12}+2}{4} = \\frac{\\sqrt{3}+1}{2} = 1.366\\dots$) [A1]"
+          ],
+          "examinerNotes": "Be careful with rotation directions: $A$ rotates anticlockwise ($+\\frac{\\pi}{2}$) into Q2, and $B$ rotates clockwise ($-\\frac{\\pi}{2}$) into Q3, leaving angle $\\frac{5\\pi}{12}$ between them."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Find",
+          "context": "Given that $u$ and $v$ are roots of the equation $z^4 + bz^3 + cz^2 + dz + e = 0$, where $b, c, d, e \\in \\mathbb{R}$,",
+          "prompt": "find the values of $b, c, d$ and $e$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Use the Conjugate Root Theorem to list all four roots",
+              "explanation": "Since $b, c, d, e \\in \\mathbb{R}$, the complex conjugates $u^* = 1 - \\sqrt{3}\\mathrm{i}$ and $v^* = 1 + \\mathrm{i}$ are also roots.",
+              "math": "\\text{Roots: } 1 \\pm \\sqrt{3}\\mathrm{i},\\quad 1 \\pm \\mathrm{i}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Form the two real quadratic factors",
+              "explanation": "Multiply each conjugate pair using $(z - z_1)(z - z_1^*) = z^2 - 2\\operatorname{Re}(z_1)z + |z_1|^2$.",
+              "math": "(z - (1 + \\sqrt{3}\\mathrm{i}))(z - (1 - \\sqrt{3}\\mathrm{i})) = z^2 - 2z + 4 \\\\ (z - (1 - \\mathrm{i}))(z - (1 + \\mathrm{i})) = z^2 - 2z + 2",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Expand the product to read off $b, c, d, e$",
+              "explanation": "Multiply the two quadratics together.",
+              "math": "(z^2 - 2z + 4)(z^2 - 2z + 2) = z^4 - 4z^3 + 10z^2 - 12z + 8 \\\\ b = -4,\\quad c = 10,\\quad d = -12,\\quad e = 8",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Recognises complex conjugates $1 - \\sqrt{3}\\mathrm{i}$ and $1 + \\mathrm{i}$ are also roots [M1]",
+            "Forms quadratic $z^2 - 2z + 2$ [A1]",
+            "Forms quadratic $z^2 - 2z + 4$ [A1]",
+            "Expands product of two quadratics [M1]",
+            "$b = -4,\\; c = 10,\\; d = -12,\\; e = 8$ [A1]"
+          ],
+          "examinerNotes": "Quick check: $e = |u|^2 |v|^2 = 4 \\times 2 = 8$, and $-b = 2\\operatorname{Re}(u) + 2\\operatorname{Re}(v) = 2 + 2 = 4 \\implies b = -4$."
+        }
+      ]
+    },
+    {
+      "id": "math-may14-p2-tz2-q14",
+      "label": "Kinematics — Velocity Graph, Substitution Integration & $a = v\\frac{\\mathrm{d}v}{\\mathrm{d}s}$",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper2",
+      "section": "past-paper",
+      "totalMarks": 12,
+      "source": "IB Math HL Paper 2 — May 2014 TZ2 (Q14)",
+      "subtopics": [
+        "Kinematics",
+        "Integration by Substitution",
+        "Inverse Trigonometric Functions",
+        "Chain Rule"
+      ],
+      "context": "Particle $A$ moves such that its velocity $v\\text{ m s}^{-1}$, at time $t$ seconds, is given by $v(t) = \\dfrac{t}{12 + t^4}$, $t \\ge 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch the graph of $y = v(t)$. Indicate clearly the local maximum and write down its coordinates.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "t",
+            "yLabel": "v(t)",
+            "xMin": 0,
+            "xMax": 6,
+            "xStep": 1,
+            "yMin": 0,
+            "yMax": 0.1,
+            "yStep": 0.02
+          },
+          "steps": [
+            {
+              "label": "Plot on a GDC and find the local maximum",
+              "explanation": "The curve starts at $(0, 0)$, rises to a single maximum, then decays asymptotically toward $v = 0$ as $t \\to \\infty$. Setting $v'(t) = \\frac{12 - 3t^4}{(12 + t^4)^2} = 0$ gives $t^4 = 4 \\implies t = \\sqrt{2}$.",
+              "math": "\\text{Local maximum: } \\left(\\sqrt{2},\\; \\frac{\\sqrt{2}}{16}\\right) \\approx (1.41,\\; 0.0884)",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/may-2014-paper-2/tz2-q14-a-sol.svg",
+                  "alt": "Answer-key sketch of v(t) = t/(12 + t^4) for t >= 0 starting at (0, 0), peaking at (1.41, 0.0884), and approaching 0 asymptotically",
+                  "caption": "Answer-key sketch of $y = v(t)$ for $t \\ge 0$ with local maximum $(\\sqrt{2}, \\frac{\\sqrt{2}}{16}) \\approx (1.41, 0.0884)$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Correct shape for $t \\ge 0$ starting at $(0, 0)$ and approaching $0$ asymptotically [A1]",
+            "Local maximum labelled at $(1.41, 0.0884)$ or $\\left(\\sqrt{2}, \\frac{\\sqrt{2}}{16}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Restrict your sketch strictly to the given domain $t \\ge 0$."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "prompt": "Use the substitution $u = t^2$ to find $\\displaystyle\\int \\dfrac{t}{12 + t^4}\\,\\mathrm{d}t$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Differentiate the substitution $u = t^2$",
+              "explanation": "Find $\\frac{\\mathrm{d}u}{\\mathrm{d}t} = 2t$, so $t\\,\\mathrm{d}t = \\frac{1}{2}\\,\\mathrm{d}u$, and $t^4 = u^2$.",
+              "math": "u = t^2 \\implies \\mathrm{d}u = 2t\\,\\mathrm{d}t \\implies \\int \\frac{t}{12 + t^4}\\,\\mathrm{d}t = \\frac{1}{2}\\int \\frac{1}{12 + u^2}\\,\\mathrm{d}u",
+              "markTag": "A1M1"
+            },
+            {
+              "label": "Apply the Data Booklet $\\arctan$ integral formula",
+              "explanation": "Use $\\int \\frac{1}{a^2 + u^2}\\,\\mathrm{d}u = \\frac{1}{a}\\arctan\\left(\\frac{u}{a}\\right) + C$ with $a = \\sqrt{12} = 2\\sqrt{3}$.",
+              "math": "= \\frac{1}{2\\sqrt{12}}\\arctan\\left(\\frac{u}{\\sqrt{12}}\\right) + C = \\frac{1}{4\\sqrt{3}}\\arctan\\left(\\frac{t^2}{2\\sqrt{3}}\\right) + C",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}u}{\\mathrm{d}t} = 2t$ [A1]",
+            "Rewrites integral as $\\frac{1}{2}\\int \\frac{1}{12 + u^2}\\,\\mathrm{d}u$ [M1]",
+            "Applies $\\frac{1}{a}\\arctan\\left(\\frac{u}{a}\\right)$ with $a = \\sqrt{12}$ [M1]",
+            "$\\frac{1}{4\\sqrt{3}}\\arctan\\left(\\frac{t^2}{2\\sqrt{3}}\\right) + C$ (or equivalent) [A1]"
+          ],
+          "examinerNotes": "Don't forget the factor of $\\frac{1}{2}$ from $t\\,\\mathrm{d}t = \\frac{1}{2}\\,\\mathrm{d}u$ and the constant $+C$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Find",
+          "prompt": "Find the exact distance travelled by particle $A$ between $t = 0$ and $t = 6$ seconds. Give your answer in the form $k\\arctan(b)$, $k, b \\in \\mathbb{R}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the definite distance integral",
+              "explanation": "Since $v(t) \\ge 0$ for all $t \\ge 0$, the distance travelled equals $\\int_0^6 v(t)\\,\\mathrm{d}t$.",
+              "math": "\\text{Distance} = \\int_0^6 \\frac{t}{12 + t^4}\\,\\mathrm{d}t = \\left[\\frac{1}{4\\sqrt{3}}\\arctan\\left(\\frac{t^2}{2\\sqrt{3}}\\right)\\right]_0^6",
+              "markTag": "(M1)M1"
+            },
+            {
+              "label": "Evaluate at $t = 6$ and $t = 0$ and simplify",
+              "explanation": "Since $\\arctan(0) = 0$ and $\\frac{36}{2\\sqrt{3}} = \\frac{18}{\\sqrt{3}} = 6\\sqrt{3}$:",
+              "math": "= \\frac{1}{4\\sqrt{3}}\\arctan\\left(6\\sqrt{3}\\right) = \\frac{\\sqrt{3}}{12}\\arctan\\left(6\\sqrt{3}\\right)\\text{ m}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Sets up $\\int_0^6 \\frac{t}{12 + t^4}\\,\\mathrm{d}t$ [(M1)]",
+            "Substitutes limits $0$ and $6$ into antiderivative from (b) [M1]",
+            "$\\frac{1}{4\\sqrt{3}}\\arctan\\left(\\frac{18}{\\sqrt{3}}\\right) = \\frac{\\sqrt{3}}{12}\\arctan\\left(6\\sqrt{3}\\right)$ [A1]"
+          ],
+          "examinerNotes": "Always check whether $v(t)$ changes sign on the interval before dropping the absolute value bars in $\\int |v(t)|\\,\\mathrm{d}t$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "context": "Particle $B$ moves such that its velocity $v\\text{ m s}^{-1}$ is related to its displacement $s\\text{ m}$, by the equation $v(s) = \\arcsin\\left(\\sqrt{s}\\right)$.",
+          "prompt": "Find the acceleration of particle $B$ when $s = 0.1\\text{ m}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Differentiate $v(s) = \\arcsin(\\sqrt{s})$ with respect to $s$",
+              "explanation": "Apply the Chain Rule with $\\frac{\\mathrm{d}}{\\mathrm{d}u}\\arcsin(u) = \\frac{1}{\\sqrt{1 - u^2}}$ from the Data Booklet.",
+              "math": "\\frac{\\mathrm{d}v}{\\mathrm{d}s} = \\frac{1}{\\sqrt{1 - s}} \\cdot \\frac{1}{2\\sqrt{s}} = \\frac{1}{2\\sqrt{s(1 - s)}}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Use $a = v\\frac{\\mathrm{d}v}{\\mathrm{d}s}$ and evaluate at $s = 0.1$",
+              "explanation": "From the Data Booklet kinematics identities, $a = v\\frac{\\mathrm{d}v}{\\mathrm{d}s}$. Substitute $s = 0.1$ (in radians).",
+              "math": "a = \\arcsin(\\sqrt{s}) \\cdot \\frac{1}{2\\sqrt{s(1 - s)}} \\\\ a\\big|_{s=0.1} = \\frac{\\arcsin(\\sqrt{0.1})}{2\\sqrt{0.1 \\times 0.9}} = \\frac{0.32175\\dots}{0.6} = 0.53625\\dots \\approx 0.536\\text{ m s}^{-2}",
+              "markTag": "(M1)A1"
+            }
+          ],
+          "markscheme": [
+            "$\\frac{\\mathrm{d}v}{\\mathrm{d}s} = \\frac{1}{2\\sqrt{s(1 - s)}}$ [(A1)]",
+            "Uses $a = v\\frac{\\mathrm{d}v}{\\mathrm{d}s}$ [(M1)]",
+            "$a = 0.536\\text{ m s}^{-2}$ [A1]"
+          ],
+          "examinerNotes": "Note that $\\sqrt{0.1 \\times 0.9} = \\sqrt{0.09} = 0.3$, so the denominator simplifies cleanly to $0.6$."
+        }
+      ]
+    }
+  ]
+}

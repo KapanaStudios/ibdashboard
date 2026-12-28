@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Calculus Option)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics HL — November 2014 Paper 3 (Calculus)",
+  "questions": [
+    {
+      "id": "math-nov14-p3-q1",
+      "label": "Integral Test, Ratio Test & Interval of Convergence",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 14,
+      "source": "IB Math HL Paper 3 (Calculus) — November 2014 (Q1)",
+      "subtopics": [
+        "infinite series",
+        "integral test",
+        "ratio test",
+        "alternating series test",
+        "interval of convergence"
+      ],
+      "context": "Consider infinite series and tests for convergence.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Determine",
+          "prompt": "Use the integral test to determine the convergence or divergence of $\\displaystyle\\sum_{n=1}^{\\infty} \\dfrac{1}{n^{0.5}}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Set up the improper integral",
+              "explanation": "The function $f(x) = x^{-0.5}$ is positive, continuous, and decreasing on $[1, \\infty)$, so the integral test applies.",
+              "math": "\\int_1^{\\infty} x^{-0.5}\\,\\mathrm{d}x = \\lim_{H \\to \\infty} \\int_1^H x^{-0.5}\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the antiderivative and take the limit",
+              "explanation": "Integrate $x^{-0.5}$ to get $2x^{0.5}$ and evaluate as $H \\to \\infty$.",
+              "math": "\\lim_{H \\to \\infty} \\left[2x^{0.5}\\right]_1^H = \\lim_{H \\to \\infty} \\left(2\\sqrt{H} - 2\\right) = \\infty",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude divergence",
+              "explanation": "Since the improper integral is not finite (diverges), the series also diverges by the integral test.",
+              "math": "\\sum_{n=1}^{\\infty} \\frac{1}{n^{0.5}} \\text{ diverges}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$\\int_1^{\\infty} x^{-0.5}\\,\\mathrm{d}x$ [M1]",
+            "$\\lim_{H \\to \\infty}\\left[2x^{0.5}\\right]_1^H$ [A1]",
+            "Limit is not finite ($\\to \\infty$), so the series is divergent [R1]"
+          ],
+          "examinerNotes": "The lower limit of the improper integral must be $1$ (matching $n = 1$) and you must explicitly link the infinite limit to divergence of the series."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Show that",
+          "context": "Let $S = \\displaystyle\\sum_{n=1}^{\\infty} \\dfrac{(x + 1)^n}{2^n \\times n^{0.5}}$.",
+          "prompt": "Use the ratio test to show that $S$ is convergent for $-3 < x < 1$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Form the ratio $\\left|\\dfrac{u_{n+1}}{u_n}\\right|$",
+              "explanation": "Let $u_n = \\dfrac{(x + 1)^n}{2^n n^{0.5}}$. Compute $\\lim_{n \\to \\infty} \\left|\\dfrac{u_{n+1}}{u_n}\\right|$.",
+              "math": "\\lim_{n \\to \\infty} \\left|\\frac{(x + 1)^{n+1}}{2^{n+1}(n + 1)^{0.5}} \\cdot \\frac{2^n n^{0.5}}{(x + 1)^n}\\right|",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify and take the limit as $n \\to \\infty$",
+              "explanation": "Cancel common powers of $(x + 1)$ and $2$, and note $\\left(\\frac{n}{n+1}\\right)^{0.5} \\to 1$ as $n \\to \\infty$.",
+              "math": "\\lim_{n \\to \\infty} \\frac{|x + 1|}{2} \\left(\\frac{n}{n + 1}\\right)^{0.5} = \\frac{|x + 1|}{2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Apply the convergence condition $L < 1$",
+              "explanation": "By the ratio test, $S$ converges when the limit is strictly less than $1$.",
+              "math": "\\frac{|x + 1|}{2} < 1 \\implies -1 < \\frac{x + 1}{2} < 1 \\implies -2 < x + 1 < 2 \\implies -3 < x < 1",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Applying the ratio test [M1]",
+            "$\\lim_{n \\to \\infty}\\left|\\frac{(x+1)^{n+1}}{2^{n+1}(n+1)^{0.5}} \\cdot \\frac{2^n n^{0.5}}{(x+1)^n}\\right|$ [A1]",
+            "$\\lim_{n \\to \\infty} \\frac{|x+1|}{2}\\left(\\frac{n}{n+1}\\right)^{0.5} = \\frac{|x+1|}{2}$ [A1]",
+            "Converges if $\\frac{|x+1|}{2} < 1 \\implies -1 < \\frac{x+1}{2} < 1$ [M1]",
+            "$-3 < x < 1$ [A1]"
+          ],
+          "examinerNotes": "Always keep absolute value signs around $(x + 1)$ in the ratio test so you obtain the full symmetric interval $-3 < x < 1$."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence find the interval of convergence for $S$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Test the left endpoint $x = -3$",
+              "explanation": "Substitute $x = -3$ into $S$; then $\\frac{x + 1}{2} = \\frac{-2}{2} = -1$.",
+              "math": "\\sum_{n=1}^{\\infty} \\frac{(-2)^n}{2^n n^{0.5}} = \\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^{0.5}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Apply the Alternating Series Test at $x = -3$",
+              "explanation": "The positive terms $a_n = \\dfrac{1}{n^{0.5}}$ form a strictly decreasing sequence with $\\lim_{n \\to \\infty} \\dfrac{1}{n^{0.5}} = 0$, so the series converges at $x = -3$ by the alternating series test.",
+              "math": "a_{n+1} < a_n \\quad \\text{and} \\quad \\lim_{n \\to \\infty} \\frac{1}{n^{0.5}} = 0 \\implies \\text{convergent at } x = -3",
+              "markTag": "R1R1"
+            },
+            {
+              "label": "Test the right endpoint $x = 1$",
+              "explanation": "Substitute $x = 1$ into $S$; then $\\frac{x + 1}{2} = 1$, reproducing the divergent series from part (a).",
+              "math": "\\sum_{n=1}^{\\infty} \\frac{2^n}{2^n n^{0.5}} = \\sum_{n=1}^{\\infty} \\frac{1}{n^{0.5}} \\quad (\\text{divergent by part (a)})",
+              "markTag": "A1"
+            },
+            {
+              "label": "State the interval of convergence",
+              "explanation": "Combine the open interval $(-3, 1)$ with the convergent endpoint $x = -3$ and excluded endpoint $x = 1$.",
+              "math": "-3 \\le x < 1",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "Considering both endpoints $x = -3$ and $x = 1$ [M1]",
+            "At $x = -3$, series is $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^{0.5}}$ [A1]",
+            "$\\frac{1}{n^{0.5}}$ is decreasing with limit $0$ [R1]",
+            "So series converges at $x = -3$ by the alternating series test [R1]",
+            "At $x = 1$, series is $\\sum_{n=1}^{\\infty} \\frac{1}{n^{0.5}}$, which diverges by part (a) (or $p$-series) [A1]",
+            "Interval of convergence is $-3 \\le x < 1$ [A1]"
+          ],
+          "examinerNotes": "To earn both R1 marks for the alternating series test, state BOTH conditions explicitly: terms are decreasing AND tend to $0$, and name the Alternating Series Test."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p3-q2",
+      "label": "Integrating Factor ODE & Differentiability from First Principles",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 14,
+      "source": "IB Math HL Paper 3 (Calculus) — November 2014 (Q2)",
+      "subtopics": [
+        "integrating factor",
+        "differential equations",
+        "continuity",
+        "differentiability from first principles"
+      ],
+      "context": "Consider the first-order linear differential equation $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} - \\dfrac{x}{t} = -\\dfrac{2}{t}$ for $t > 0$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "prompt": "Use an integrating factor to show that the general solution for $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} - \\dfrac{x}{t} = -\\dfrac{2}{t}$, $t > 0$ is $x = ct + 2$, where $c$ is a constant.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Find the integrating factor",
+              "explanation": "For $\\frac{\\mathrm{d}x}{\\mathrm{d}t} + P(t)x = Q(t)$ with $P(t) = -\\frac{1}{t}$ and $t > 0$, the integrating factor is $I(t) = \\mathrm{e}^{\\int P(t)\\,\\mathrm{d}t}$.",
+              "math": "I(t) = \\mathrm{e}^{\\int -\\frac{1}{t}\\,\\mathrm{d}t} = \\mathrm{e}^{-\\ln t} = \\frac{1}{t}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through and integrate both sides",
+              "explanation": "Multiplying by $\\frac{1}{t}$ turns the left-hand side into $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\frac{x}{t}\\right)$.",
+              "math": "\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\frac{x}{t}\\right) = -\\frac{2}{t^2} \\implies \\frac{x}{t} = \\int -2t^{-2}\\,\\mathrm{d}t = \\frac{2}{t} + c",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Isolate $x$",
+              "explanation": "Multiply both sides by $t$ to obtain the given general solution.",
+              "math": "x = ct + 2",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Integrating factor $I(t) = \\mathrm{e}^{\\int -\\frac{1}{t}\\,\\mathrm{d}t} = \\mathrm{e}^{-\\ln t} = \\frac{1}{t}$ [M1A1]",
+            "$\\frac{x}{t} = \\int -\\frac{2}{t^2}\\,\\mathrm{d}t = \\frac{2}{t} + c$ [A1A1]",
+            "$x = ct + 2$ [AG]"
+          ],
+          "examinerNotes": "Do not forget the constant of integration $c$ before multiplying through by $t$; otherwise you lose the $ct$ term."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Find",
+          "context": "The weight in kilograms of a dog, $t$ weeks after being bought from a pet shop, can be modelled by the following function:\n\n$$w(t) = \\begin{cases} ct + 2, & 0 \\le t \\le 5 \\\\ 16 - \\dfrac{35}{t}, & t > 5 \\end{cases}$$",
+          "prompt": "Given that $w(t)$ is continuous, find the value of $c$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Equate left-hand and right-hand limits at $t = 5$",
+              "explanation": "For $w(t)$ to be continuous at $t = 5$, we require $\\lim_{t \\to 5^-} w(t) = \\lim_{t \\to 5^+} w(t)$.",
+              "math": "5c + 2 = 16 - \\frac{35}{5} = 9 \\implies 5c = 7 \\implies c = \\frac{7}{5}",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Equating $5c + 2 = 16 - \\frac{35}{5}$ [M1]",
+            "$c = \\frac{7}{5}$ ($= 1.4$) [A1]"
+          ],
+          "examinerNotes": "Notice that $w(5) = 9\\text{ kg}$ — you will need this exact value in part (d)."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the weight of the dog when bought from the pet shop.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Evaluate $w(0)$",
+              "explanation": "When bought, $t = 0$, so substitute $t = 0$ into $w(t) = ct + 2$.",
+              "math": "w(0) = 2\\text{ kg}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$2\\text{ kg}$ [A1]"
+          ],
+          "examinerNotes": "The command term 'Write down' signals that no working is needed."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down an upper bound for the weight of the dog.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Find the horizontal asymptote as $t \\to \\infty$",
+              "explanation": "For $t > 5$, $w(t) = 16 - \\frac{35}{t} < 16$ and $\\lim_{t \\to \\infty} w(t) = 16$.",
+              "math": "16\\text{ kg}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$16\\text{ kg}$ (accept any value $\\ge 16$) [A1]"
+          ],
+          "examinerNotes": "Because the prompt says 'an upper bound' (not 'least upper bound'), $16\\text{ kg}$ is the sharpest choice and any value $\\ge 16$ is mathematically valid."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Prove",
+          "prompt": "Prove from first principles that $w(t)$ is differentiable at $t = 5$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Compute the left-hand derivative at $t = 5$",
+              "explanation": "For $h < 0$, $5 + h < 5$, so $w(5 + h) = \\frac{7}{5}(5 + h) + 2$ and $w(5) = 9$.",
+              "math": "\\lim_{h \\to 0^-} \\frac{w(5 + h) - w(5)}{h} = \\lim_{h \\to 0^-} \\frac{\\frac{7}{5}(5 + h) + 2 - 9}{h} = \\lim_{h \\to 0^-} \\frac{\\frac{7}{5}h}{h} = \\frac{7}{5}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Compute the right-hand derivative at $t = 5$",
+              "explanation": "For $h > 0$, $5 + h > 5$, so $w(5 + h) = 16 - \\frac{35}{5 + h}$ and $w(5) = 9$. Combine over a common denominator and cancel $h$.",
+              "math": "\\lim_{h \\to 0^+} \\frac{\\left(16 - \\frac{35}{5 + h}\\right) - 9}{h} = \\lim_{h \\to 0^+} \\frac{7 - \\frac{35}{5 + h}}{h} = \\lim_{h \\to 0^+} \\frac{35 + 7h - 35}{h(5 + h)} = \\lim_{h \\to 0^+} \\frac{7}{5 + h} = \\frac{7}{5}",
+              "markTag": "M1M1A1"
+            },
+            {
+              "label": "Conclude differentiability at $t = 5$",
+              "explanation": "Since the left-hand and right-hand derivative limits both exist and are equal to $\\frac{7}{5}$, the limit $\\lim_{h \\to 0} \\frac{w(5+h) - w(5)}{h}$ exists, so $w(t)$ is differentiable at $t = 5$.",
+              "math": "w'_-(5) = w'_+(5) = \\frac{7}{5} \\implies w'(5) = \\frac{7}{5}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Left-hand limit: $\\lim_{h \\to 0^-} \\frac{\\frac{7}{5}(5+h) + 2 - 9}{h} = \\frac{7}{5}$ [M1A1]",
+            "Right-hand limit setup: $\\lim_{h \\to 0^+} \\frac{16 - \\frac{35}{5+h} - 9}{h}$ [M1]",
+            "Algebraic simplification to $\\lim_{h \\to 0^+} \\frac{7}{5+h} = \\frac{7}{5}$ [M1A1]",
+            "Both one-sided limits are equal, hence $w(t)$ is differentiable at $t = 5$ [R1 AG]"
+          ],
+          "examinerNotes": "Because the question requires 'from first principles', you MUST use the limit definition $\\lim_{h \\to 0^\\pm} \\frac{w(5+h)-w(5)}{h}$ rather than differentiating the two branches with standard rules."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p3-q3",
+      "label": "Isoclines, Solution Curve & Euler's Method",
+      "difficulty": "medium",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 10,
+      "source": "IB Math HL Paper 3 (Calculus) — November 2014 (Q3)",
+      "subtopics": [
+        "isoclines",
+        "differential equations",
+        "slope fields",
+        "Euler's method"
+      ],
+      "context": "Consider the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = f(x, y)$ where $f(x, y) = y - 2x$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Sketch",
+          "prompt": "Sketch, on one diagram, the four isoclines corresponding to $f(x, y) = k$ where $k$ takes the values $-1$, $-0.5$, $0$ and $1$. Indicate clearly where each isocline crosses the $y$-axis.",
+          "marks": 2,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -1,
+            "xMax": 2.5,
+            "xStep": 0.5,
+            "yMin": -1.5,
+            "yMax": 2.5,
+            "yStep": 0.5
+          },
+          "steps": [
+            {
+              "label": "Find the equation of each isocline",
+              "explanation": "Setting $f(x, y) = k$ gives $y - 2x = k$, i.e. $y = 2x + k$: four parallel straight lines of gradient $2$ with $y$-intercepts $k \\in \\{-1, -0.5, 0, 1\\}$.",
+              "math": "y = 2x + 1, \\quad y = 2x, \\quad y = 2x - 0.5, \\quad y = 2x - 1",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2014-paper-3/q3a-isoclines-sol.svg",
+                  "alt": "Four parallel isoclines y = 2x + k for k = 1, 0, -0.5, -1 with y-intercepts labelled",
+                  "caption": "Answer key: the four parallel isoclines $y = 2x + k$ with $y$-intercepts $1$, $0$, $-0.5$, and $-1$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "4 parallel straight lines with a positive gradient ($m = 2$) [A1]",
+            "Correct $y$-intercepts clearly indicated at $1$, $0$, $-0.5$, and $-1$ [A1]"
+          ],
+          "examinerNotes": "Label each line with its $k$-value and mark the $y$-intercepts clearly on the $y$-axis."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "context": "A curve, $C$, passes through the point $(0, 1)$ and satisfies the differential equation above.",
+          "prompt": "Sketch $C$ on your diagram.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -1,
+            "xMax": 2.5,
+            "xStep": 0.5,
+            "yMin": -1.5,
+            "yMax": 2.5,
+            "yStep": 0.5
+          },
+          "steps": [
+            {
+              "label": "Trace the gradient of $C$ across each isocline",
+              "explanation": "At $(0, 1)$ (on $k = 1$), $C$ has gradient $1 < 2$, so $C$ crosses $k = 1$ into the region $0 < k < 1$ with decreasing positive slope. It reaches a local maximum (gradient $0$) on the isocline $y = 2x$ ($k = 0$), then decreases with negative gradients $-0.5$ and $-1$ as it crosses $k = -0.5$ and $k = -1$.",
+              "math": "\\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{(0,1)} = 1, \\quad \\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{y=2x} = 0, \\quad \\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{y=2x-0.5} = -0.5, \\quad \\left.\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{y=2x-1} = -1",
+              "markTag": "A1A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2014-paper-3/q3b-isoclines-curve-sol.svg",
+                  "alt": "Solution curve C through (0,1) with local maximum on y = 2x and negative slopes across k = -0.5 and k = -1",
+                  "caption": "Answer key: solution curve $C$ passing through $(0, 1)$ with gradient $1 < 2$, stationary point on $y = 2x$, and negative gradients on $k = -0.5$ and $k = -1$."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "Passing through $(0, 1)$ with positive gradient less than $2$ [A1]",
+            "Stationary point (local maximum) on the line $y = 2x$ [A1]",
+            "Negative gradient where $C$ crosses both $k = -0.5$ and $k = -1$ [A1]"
+          ],
+          "examinerNotes": "Make sure the peak (horizontal tangent) of $C$ sits visibly on the line $y = 2x$ ($k = 0$), not to the left or right of it."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "State",
+          "prompt": "State a particular relationship between the isocline $f(x, y) = -0.5$ and the curve $C$, at their point of intersection.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Compare the gradients of the isocline and $C$",
+              "explanation": "The isocline $y = 2x - 0.5$ has gradient $m_1 = 2$, while $C$ has gradient $m_2 = -0.5$ at the intersection. Since $m_1 m_2 = 2(-0.5) = -1$, they meet at right angles.",
+              "math": "m_1 m_2 = 2 \\times (-0.5) = -1 \\implies \\text{the isocline is perpendicular to } C",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "The isocline is perpendicular (orthogonal / normal) to $C$ at their point of intersection [R1]"
+          ],
+          "examinerNotes": "Check the product of gradients: $2 \\times (-0.5) = -1$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Find",
+          "prompt": "Use Euler's method with a step interval of $0.1$ to find an approximate value for $y$ on $C$, when $x = 0.5$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write Euler's recurrence formula",
+              "explanation": "From the IB Data Booklet, $y_{n+1} = y_n + h f(x_n, y_n)$ with $h = 0.1$ and $f(x, y) = y - 2x$.",
+              "math": "y_{n+1} = y_n + 0.1(y_n - 2x_n) = 1.1y_n - 0.2x_n, \\qquad x_{n+1} = x_n + 0.1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Iterate five steps from $(0, 1)$ to $x_5 = 0.5$",
+              "explanation": "Apply the recurrence successively at $x_n = 0, 0.1, 0.2, 0.3, 0.4$ (keep full precision at every intermediate step).",
+              "math": "y_0 = 1,\\; y_1 = 1.1,\\; y_2 = 1.19,\\; y_3 = 1.269,\\; y_4 = 1.3359,\\; y_5 = 1.38949",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round the final value to 3 significant figures",
+              "explanation": "At $x_5 = 0.5$, $y_5 = 1.38949 \\approx 1.39$.",
+              "math": "y(0.5) \\approx 1.39",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$y_{n+1} = y_n + 0.1(y_n - 2x_n) = 1.1y_n - 0.2x_n$ [(M1)(A1)]",
+            "$y_0 = 1, y_1 = 1.1, y_2 = 1.19, y_3 = 1.269, y_4 = 1.3359$ [(M1)]",
+            "$y_5 = 1.39$ (to 3 s.f.; markscheme also accepts $1.4$) [A1]"
+          ],
+          "examinerNotes": "Never round intermediate $y_n$ values during Euler's method; record all decimals until the final step."
+        }
+      ]
+    },
+    {
+      "id": "math-nov14-p3-q4",
+      "label": "Maclaurin Series for arctan x, Mean Value Theorem & Bounds on pi",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 22,
+      "source": "IB Math HL Paper 3 (Calculus) — November 2014 (Q4)",
+      "subtopics": [
+        "geometric series",
+        "Maclaurin series",
+        "Mean Value Theorem",
+        "monotonicity",
+        "inequalities"
+      ],
+      "context": "In this question you may assume that $\\arctan x$ is continuous and differentiable for $x \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Show that",
+          "context": "Consider the infinite geometric series $1 - x^2 + x^4 - x^6 + \\dots$, $|x| < 1$.",
+          "prompt": "Show that the sum of the series is $\\dfrac{1}{1 + x^2}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Apply the sum to infinity of a geometric series",
+              "explanation": "Here $u_1 = 1$ and $r = -x^2$. Since $|x| < 1$, $|r| = x^2 < 1$, so $S_\\infty = \\dfrac{u_1}{1 - r}$.",
+              "math": "S_\\infty = \\frac{1}{1 - (-x^2)} = \\frac{1}{1 + x^2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "$r = -x^2$, $S = \\frac{1}{1 - (-x^2)} = \\frac{1}{1 + x^2}$ [A1 AG]"
+          ],
+          "examinerNotes": "Explicitly state $r = -x^2$ to show how the $+$ sign in $1 + x^2$ arises."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Hence show that an expansion of $\\arctan x$ is $\\arctan x = x - \\dfrac{x^3}{3} + \\dfrac{x^5}{5} - \\dfrac{x^7}{7} + \\dots$",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Integrate both sides term-by-term",
+              "explanation": "From part (a), $\\dfrac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + \\dots$. Integrate both sides with respect to $x$, using $\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\arctan x$ from the Data Booklet.",
+              "math": "\\int \\frac{1}{1 + x^2}\\,\\mathrm{d}x = \\int \\left(1 - x^2 + x^4 - x^6 + \\dots\\right)\\,\\mathrm{d}x",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate the antiderivatives with a constant of integration",
+              "explanation": "Integrate each power of $x$ and include the constant $c$.",
+              "math": "\\arctan x = c + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "A1"
+            },
+            {
+              "label": "Determine $c$ using $x = 0$",
+              "explanation": "Substitute $x = 0$ into both sides: $\\arctan 0 = 0$, which forces $c = 0$.",
+              "math": "\\arctan 0 = c \\implies c = 0 \\implies \\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots",
+              "markTag": "M1A1"
+            }
+          ],
+          "markscheme": [
+            "Integrating both sides of $\\frac{1}{1+x^2} = 1 - x^2 + x^4 - x^6 + \\dots$ [M1]",
+            "$\\arctan x = c + x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\dots$ [A1]",
+            "Evaluating at $x = 0$: $\\arctan 0 = c \\implies c = 0$ [M1A1 AG] (or definite integral from $0$ to $x$)"
+          ],
+          "examinerNotes": "Never omit finding $c = 0$ (or using definite limits $0$ to $x$) — that accounts for 2 of the 4 marks."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Prove",
+          "context": "$f$ is a continuous function defined on $[a, b]$ and differentiable on $]a, b[$ with $f'(x) > 0$ on $]a, b[$.",
+          "prompt": "Use the mean value theorem to prove that for any $x, y \\in [a, b]$, if $y > x$ then $f(y) > f(x)$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Apply the Mean Value Theorem on $[x, y]$",
+              "explanation": "Since $[x, y] \\subseteq [a, b]$, $f$ is continuous on $[x, y]$ and differentiable on $]x, y[$. By the Mean Value Theorem, there exists $c \\in ]x, y[$ such that:",
+              "math": "\\frac{f(y) - f(x)}{y - x} = f'(c)",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Use the signs of $f'(c)$ and $(y - x)$",
+              "explanation": "Since $c \\in ]x, y[ \\subseteq ]a, b[$, we have $f'(c) > 0$, so $\\frac{f(y) - f(x)}{y - x} > 0$. Because $y > x$, we also have $y - x > 0$.",
+              "math": "\\frac{f(y) - f(x)}{y - x} > 0 \\quad \\text{and} \\quad y - x > 0 \\implies f(y) - f(x) > 0 \\implies f(y) > f(x)",
+              "markTag": "R1R1"
+            }
+          ],
+          "markscheme": [
+            "Applying the MVT to $f$ on $[x, y]$ [M1]",
+            "$\\frac{f(y) - f(x)}{y - x} = f'(c)$ for some $c \\in ]x, y[$ [A1]",
+            "$\\frac{f(y) - f(x)}{y - x} > 0$ since $f'(c) > 0$ [R1]",
+            "$f(y) - f(x) > 0$ since $y - x > 0$, hence $f(y) > f(x)$ [R1 AG]"
+          ],
+          "examinerNotes": "Use a distinct letter $c \\in ]x, y[$ in $f'(c)$ — writing $f'(x)$ instead of $f'(c)$ loses accuracy marks."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Prove",
+          "prompt": "Given $g(x) = x - \\arctan x$, prove that $g'(x) > 0$, for $x > 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Differentiate $g(x)$",
+              "explanation": "Use $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\arctan x) = \\frac{1}{1 + x^2}$ from the IB Data Booklet.",
+              "math": "g'(x) = 1 - \\frac{1}{1 + x^2} = \\frac{x^2}{1 + x^2}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Justify positivity for $x > 0$",
+              "explanation": "For $x > 0$, $x^2 > 0$ and $1 + x^2 > 0$ (equivalently $\\frac{1}{1 + x^2} < 1$), so $g'(x) > 0$.",
+              "math": "\\frac{1}{1 + x^2} < 1 \\implies g'(x) > 0 \\quad (x > 0)",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "$g'(x) = 1 - \\frac{1}{1 + x^2}$ [A1]",
+            "$g'(x) > 0$ because $\\frac{1}{1 + x^2} < 1$ (or $\\frac{x^2}{1 + x^2} > 0$) for $x > 0$ [R1 AG]"
+          ],
+          "examinerNotes": "Writing $g'(x) = \\frac{x^2}{1 + x^2}$ makes positivity for $x > 0$ immediate."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Prove",
+          "prompt": "Use the result from part (c) to prove that $\\arctan x < x$, for $x > 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply part (c) to $g$ on $[0, x]$",
+              "explanation": "For any $x > 0$, $g$ is continuous on $[0, x]$ and differentiable on $]0, x[$ with $g'(t) > 0$ on $]0, x[$. By part (c), since $x > 0$, $g(x) > g(0)$.",
+              "math": "g(x) > g(0)",
+              "markTag": "M1"
+            },
+            {
+              "label": "Evaluate $g(0) = 0$ and rearrange",
+              "explanation": "Substitute $g(x) = x - \\arctan x$ and $g(0) = 0 - \\arctan 0 = 0$.",
+              "math": "x - \\arctan x > 0 \\implies \\arctan x < x \\quad (x > 0)",
+              "markTag": "M1"
+            }
+          ],
+          "markscheme": [
+            "From part (c), $g(x) > g(0)$ for $x > 0$ [M1]",
+            "$x - \\arctan x > 0 \\implies \\arctan x < x$ [M1 AG]"
+          ],
+          "examinerNotes": "Explicitly connect $g(x) > g(0)$ back to part (c) by noting $g$ is continuous on $[0, x]$ and $g' > 0$ on $]0, x[$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Prove",
+          "prompt": "Use the result from part (c) to prove that $\\arctan x > x - \\dfrac{x^3}{3}$, for $x > 0$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Define an auxiliary function $h(x)$",
+              "explanation": "Let $h(x) = \\arctan x - \\left(x - \\frac{x^3}{3}\\right)$, which is continuous on $[0, x]$ and differentiable on $]0, x[$.",
+              "math": "h(x) = \\arctan x - x + \\frac{x^3}{3}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Differentiate $h(x)$ and simplify",
+              "explanation": "Combine over the common denominator $1 + x^2$.",
+              "math": "h'(x) = \\frac{1}{1 + x^2} - 1 + x^2 = \\frac{1 - (1 - x^2)(1 + x^2)}{1 + x^2} = \\frac{1 - (1 - x^4)}{1 + x^2} = \\frac{x^4}{1 + x^2}",
+              "markTag": "A1M1A1"
+            },
+            {
+              "label": "Apply part (c) to conclude the inequality",
+              "explanation": "For $x > 0$, $h'(x) = \\frac{x^4}{1 + x^2} > 0$. By part (c), $h(x) > h(0) = 0$.",
+              "math": "h(x) > h(0) = 0 \\implies \\arctan x - x + \\frac{x^3}{3} > 0 \\implies \\arctan x > x - \\frac{x^3}{3}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "Defining $h(x) = \\arctan x - \\left(x - \\frac{x^3}{3}\\right)$ [M1]",
+            "$h'(x) = \\frac{1}{1+x^2} - (1 - x^2)$ [A1]",
+            "Simplifying to $h'(x) = \\frac{1 - (1 - x^2)(1 + x^2)}{1 + x^2} = \\frac{x^4}{1 + x^2}$ [M1A1]",
+            "Since $h'(x) > 0$ for $x > 0$, part (c) gives $h(x) > h(0) = 0 \\implies \\arctan x > x - \\frac{x^3}{3}$ [R1 AG]"
+          ],
+          "examinerNotes": "Mirroring the structure of part (d) with $h(x) = \\arctan x - x + \\frac{x^3}{3}$ cleanly reveals $h'(x) = \\frac{x^4}{1+x^2} > 0$."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "prompt": "Hence show that $\\dfrac{16}{3\\sqrt{3}} < \\pi < \\dfrac{6}{\\sqrt{3}}$.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Combine parts (d)(ii) and (e) and choose $x = \\frac{1}{\\sqrt{3}}$",
+              "explanation": "From parts (d)(ii) and (e), $x - \\frac{x^3}{3} < \\arctan x < x$ for all $x > 0$. Choose $x = \\frac{1}{\\sqrt{3}}$ so that $\\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}$.",
+              "math": "\\frac{1}{\\sqrt{3}} - \\frac{1}{3}\\left(\\frac{1}{\\sqrt{3}}\\right)^3 < \\arctan\\left(\\frac{1}{\\sqrt{3}}\\right) < \\frac{1}{\\sqrt{3}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Simplify the left-hand side",
+              "explanation": "Since $\\left(\\frac{1}{\\sqrt{3}}\\right)^3 = \\frac{1}{3\\sqrt{3}}$, simplify $\\frac{1}{\\sqrt{3}} - \\frac{1}{9\\sqrt{3}}$ to a single fraction.",
+              "math": "\\frac{1}{\\sqrt{3}} - \\frac{1}{9\\sqrt{3}} < \\frac{\\pi}{6} < \\frac{1}{\\sqrt{3}} \\implies \\frac{8}{9\\sqrt{3}} < \\frac{\\pi}{6} < \\frac{1}{\\sqrt{3}}",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Multiply through by $6$",
+              "explanation": "Multiply all three parts of the inequality by $6$ and reduce $\\frac{48}{9} = \\frac{16}{3}$.",
+              "math": "\\frac{48}{9\\sqrt{3}} < \\pi < \\frac{6}{\\sqrt{3}} \\implies \\frac{16}{3\\sqrt{3}} < \\pi < \\frac{6}{\\sqrt{3}}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "Use of $x - \\frac{x^3}{3} < \\arctan x < x$ [M1]",
+            "Choosing $x = \\frac{1}{\\sqrt{3}}$ [A1]",
+            "$\\frac{1}{\\sqrt{3}} - \\frac{1}{9\\sqrt{3}} < \\frac{\\pi}{6} < \\frac{1}{\\sqrt{3}}$ [M1]",
+            "$\\frac{8}{9\\sqrt{3}} < \\frac{\\pi}{6} < \\frac{1}{\\sqrt{3}}$ leading to $\\frac{16}{3\\sqrt{3}} < \\pi < \\frac{6}{\\sqrt{3}}$ [A1 AG]"
+          ],
+          "examinerNotes": "The upper bound $\\frac{6}{\\sqrt{3}}$ is a direct hint to substitute $x = \\frac{1}{\\sqrt{3}}$ into $\\arctan x < x$ and multiply by $6$."
+        }
+      ]
+    }
+  ]
+}
