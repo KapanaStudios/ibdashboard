@@ -11,6 +11,7 @@ window.IBProductTour = (() => {
   let active = false;
   let steps = [];
   let idx = 0;
+  let tourOpts = {};
   let currentRect = null;
   let animRaf = 0;
   let trackRaf = 0;
@@ -19,6 +20,8 @@ window.IBProductTour = (() => {
   let ringEl = null;
   let popEl = null;
   let arrowEl = null;
+  let hintEl = null;
+  let hintTimer = 0;
 
   function esc(s) {
     return String(s || '')
@@ -79,7 +82,7 @@ window.IBProductTour = (() => {
     popEl = rootEl.querySelector('#ib-tour-popover');
     arrowEl = rootEl.querySelector('#ib-tour-arrow');
 
-    rootEl.querySelector('.ib-tour-overlay').addEventListener('click', () => stop(true));
+    rootEl.querySelector('.ib-tour-overlay').addEventListener('click', () => stop(true, true));
 
     window.addEventListener('resize', onViewportChange);
     window.addEventListener('scroll', onViewportChange, true);
@@ -92,7 +95,7 @@ window.IBProductTour = (() => {
     if (!active) return;
     if (e.key === 'Escape') {
       e.preventDefault();
-      stop(true);
+      stop(true, true);
     } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
       e.preventDefault();
       next();
@@ -297,9 +300,9 @@ window.IBProductTour = (() => {
       </div>
     `;
 
-    inner.querySelector('#ib-tour-close').addEventListener('click', () => stop(true));
+    inner.querySelector('#ib-tour-close').addEventListener('click', () => stop(true, true));
     const skipBtn = inner.querySelector('#ib-tour-skip');
-    if (skipBtn) skipBtn.addEventListener('click', () => stop(true));
+    if (skipBtn) skipBtn.addEventListener('click', () => stop(true, true));
     const prevBtn = inner.querySelector('#ib-tour-prev');
     if (prevBtn) prevBtn.addEventListener('click', prev);
     inner.querySelector('#ib-tour-next').addEventListener('click', next);
@@ -350,7 +353,7 @@ window.IBProductTour = (() => {
   function next() {
     if (!active) return;
     if (idx + 1 < steps.length) showStep(idx + 1);
-    else stop(true);
+    else stop(true, false);
   }
 
   function prev() {
@@ -358,13 +361,98 @@ window.IBProductTour = (() => {
     showStep(idx - 1);
   }
 
+  function dismissRevisitHint() {
+    clearTimeout(hintTimer);
+    if (!hintEl) return;
+    const el = hintEl;
+    hintEl = null;
+    el.classList.remove('visible');
+    setTimeout(() => el.remove(), 220);
+  }
+
+  function showRevisitHint(anchorSelector, message) {
+    const anchor = typeof anchorSelector === 'string' ? document.querySelector(anchorSelector) : anchorSelector;
+    if (!isElementVisible(anchor)) return;
+
+    dismissRevisitHint();
+
+    // Subtle non-blocking pulse ring on the Settings button
+    anchor.classList.remove('ib-tour-anchor-pulse');
+    void anchor.offsetWidth;
+    anchor.classList.add('ib-tour-anchor-pulse');
+    setTimeout(() => anchor.classList.remove('ib-tour-anchor-pulse'), 1400);
+
+    const hint = document.createElement('div');
+    hint.className = 'ib-tour-hint';
+    hint.setAttribute('role', 'status');
+    hint.setAttribute('aria-live', 'polite');
+    hint.innerHTML = `
+      <span class="ib-tour-hint-arrow" aria-hidden="true"></span>
+      <span class="ib-tour-hint-ico" aria-hidden="true">${I ? I.svg('lightbulb', 'ib-icon-sm') : ''}</span>
+      <span class="ib-tour-hint-text">${message}</span>
+      <button type="button" class="ib-tour-hint-close" aria-label="Dismiss">${I ? I.svg('x', 'ib-icon-sm') : '×'}</button>
+    `;
+    document.body.appendChild(hint);
+    hintEl = hint;
+
+    const positionHint = () => {
+      if (!hintEl || !isElementVisible(anchor)) return;
+      const r = anchor.getBoundingClientRect();
+      const hw = hint.offsetWidth || 240;
+      const margin = 12;
+      const anchorCx = r.left + r.width / 2;
+      const left = Math.max(margin, Math.min(window.innerWidth - hw - margin, anchorCx - hw / 2));
+      const top = Math.max(margin, Math.min(window.innerHeight - 60, r.bottom + 10));
+      hint.style.left = `${Math.round(left)}px`;
+      hint.style.top = `${Math.round(top)}px`;
+      const arrow = hint.querySelector('.ib-tour-hint-arrow');
+      if (arrow) {
+        arrow.style.left = `${Math.round(Math.max(16, Math.min(hw - 16, anchorCx - left)))}px`;
+      }
+    };
+
+    if (anchor.getBoundingClientRect().top < 0) {
+      window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      setTimeout(positionHint, 260);
+    }
+    positionHint();
+    requestAnimationFrame(() => hint.classList.add('visible'));
+
+    const scheduleAutoHide = (ms = 4800) => {
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(dismissRevisitHint, ms);
+    };
+    scheduleAutoHide();
+
+    hint.addEventListener('mouseenter', () => clearTimeout(hintTimer));
+    hint.addEventListener('mouseleave', () => scheduleAutoHide(2400));
+    hint.querySelector('.ib-tour-hint-close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissRevisitHint();
+    });
+
+    const onOutside = (e) => {
+      if (!hintEl) {
+        document.removeEventListener('pointerdown', onOutside, true);
+        return;
+      }
+      if (!hintEl.contains(e.target)) {
+        dismissRevisitHint();
+        document.removeEventListener('pointerdown', onOutside, true);
+      }
+    };
+    setTimeout(() => document.addEventListener('pointerdown', onOutside, true), 50);
+  }
+
   function start(rawSteps, opts = {}) {
     const valid = (rawSteps || []).filter((s) => isElementVisible(getTargetEl(s)));
     if (!valid.length) return;
     if (!opts.force && isDone()) return;
 
+    dismissRevisitHint();
     ensureDom();
     steps = valid;
+    tourOpts = opts || {};
     idx = 0;
     active = true;
     currentRect = null;
@@ -375,7 +463,7 @@ window.IBProductTour = (() => {
     showStep(0);
   }
 
-  function stop(complete = true) {
+  function stop(complete = true, skipped = false) {
     if (!active) return;
     active = false;
     cancelAnimationFrame(animRaf);
@@ -390,6 +478,11 @@ window.IBProductTour = (() => {
           rootEl.setAttribute('aria-hidden', 'true');
         }
       }, 220);
+    }
+    if (skipped && tourOpts.revisitAnchor) {
+      const anchor = tourOpts.revisitAnchor;
+      const msg = tourOpts.revisitText || 'Continue tour anytime in <strong>Settings</strong>';
+      setTimeout(() => showRevisitHint(anchor, msg), 240);
     }
   }
 
