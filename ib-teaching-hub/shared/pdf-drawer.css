@@ -1,0 +1,497 @@
+/* IB Teaching Hub — Per-Class Past Paper PDF Drawer (Plan A: Exam-Type Shelf + Smooth Shared Tray) */
+
+.pdf-drawer-section {
+  margin-top: 38px;
+  scroll-margin-top: 24px;
+}
+
+.pdf-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.pdf-drawer-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pdf-drawer-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.pdf-drawer-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--subtle);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exam-Type Card Row */
+.pdf-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.pdf-type-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.pdf-type-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.pdf-type-card:hover,
+.pdf-type-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-hover);
+  outline: none;
+}
+
+.pdf-type-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-ring), var(--shadow-hover);
+}
+
+.pdf-type-card:hover::before,
+.pdf-type-card.is-active::before {
+  opacity: 1;
+}
+
+.pdf-type-card.is-active {
+  border-color: var(--accent-border);
+  background: linear-gradient(180deg, var(--accent-subtle), transparent 65%), var(--surface);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(0);
+}
+
+.pdf-type-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pdf-type-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.pdf-type-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-type-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.pdf-type-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.pdf-type-foot {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--subtle);
+}
+
+.pdf-type-card.is-active .pdf-type-foot {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pdf-type-chev {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pdf-type-card.is-active .pdf-type-chev {
+  transform: rotate(180deg);
+}
+
+/* Smooth Shared Full-Width Expansion Tray (CSS Grid 0fr -> 1fr) */
+.pdf-tray-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition:
+    grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    margin-top 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pdf-tray-shell.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+.pdf-tray-overflow {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.pdf-tray-panel {
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 18px 20px 14px;
+  transform: translateY(-4px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pdf-tray-shell.is-open .pdf-tray-panel {
+  transform: translateY(0);
+}
+
+.pdf-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pdf-tray-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pdf-tray-heading h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pdf-tray-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.pdf-tray-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: var(--radius-ctrl);
+  padding: 5px 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+
+.pdf-tray-close:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-alt);
+}
+
+/* Adaptive Filter Bar (Subversion A2) */
+.pdf-tray-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 0 4px;
+}
+
+.pdf-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pdf-filter-pill {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color 0.13s, background 0.13s, color 0.13s;
+}
+
+.pdf-filter-pill:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+.pdf-filter-pill.is-active {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Session-Grouped Hairline Rows (Subversion A1) */
+.pdf-session-group {
+  padding-top: 12px;
+}
+
+.pdf-session-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--subtle);
+  padding: 4px 0 6px;
+}
+
+.pdf-row-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 4px;
+  border-top: 1px solid var(--border);
+  transition: background 0.12s ease;
+}
+
+.pdf-row:hover {
+  background: var(--accent-subtle);
+}
+
+.pdf-row-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.pdf-row-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pdf-row-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pdf-row-note {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.pdf-row-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+.pdf-row-badge.local {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.pdf-row-badge.done {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.pdf-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pdf-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.13s, background 0.13s, color 0.13s, filter 0.13s;
+}
+
+.pdf-act-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.pdf-act-btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.pdf-act-btn.primary:hover {
+  filter: brightness(1.08);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.pdf-tray-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.pdf-tray-foot a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdf-tray-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.pdf-empty-msg {
+  padding: 16px 4px;
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+@media (max-width: 640px) {
+  .pdf-type-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .pdf-tray-panel {
+    padding: 14px 14px 12px;
+  }
+  .pdf-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pdf-row-actions {
+    width: 100%;
+  }
+  .pdf-act-btn.primary {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-tray-shell,
+  .pdf-tray-panel,
+  .pdf-type-card,
+  .pdf-type-chev {
+    transition: none !important;
+  }
+}

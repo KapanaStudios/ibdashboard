@@ -19,7 +19,9 @@ import re
 import socketserver
 import subprocess
 import threading
+import urllib.error
 import urllib.parse
+import urllib.request
 from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -31,6 +33,8 @@ PDF_FILES_DIR = (PDF_LIBRARY / "files").resolve()
 PDF_PAGE_CACHE_DIR = PDF_LIBRARY / ".page-cache"
 PDF_RENDER_SCRIPT = HUB_ROOT / "scripts" / "render_pdf_pages.swift"
 PDF_QUESTION_INDEX = PDF_LIBRARY / "question-index.json"
+INBOX_DIR = (HUB_ROOT / "inbox").resolve()
+PDF_CATALOG_PATH = HUB_ROOT / "shared" / "pdf-catalog.json"
 DATA_DIR = HUB_ROOT / "data"
 PROGRESS_PATH = DATA_DIR / "progress.json"
 REQUEST_PROGRESS_PATH: ContextVar[Optional[Path]] = ContextVar("request_progress_path", default=None)
@@ -110,6 +114,306 @@ def get_or_render_pdf_pages(raw_file: str) -> Dict[str, Any]:
     pages = [f"/past-papers/pdf-library/.page-cache/{cache_key}/page-{i}.png" for i in range(1, page_count + 1)]
     pdf_url = "/past-papers/pdf-library/files/" + urllib.parse.quote(rel.as_posix())
     return {"pageCount": page_count, "pages": pages, "pdfUrl": pdf_url}
+
+
+SUBJECT_FOLDER_ALIASES = {
+    "physics": "physics",
+    "chemistry": "chemistry",
+    "math-aa": "math-aa-hl",
+    "math-aa-hl": "math-aa-hl",
+    "math-ai": "math-ai",
+    "computer-science": "computer-science",
+    "cs": "computer-science",
+    "english": "english",
+}
+
+
+def resolve_managed_pdf(source: str, rel_path: str) -> Optional[Path]:
+    """Safely resolve a local PDF from pdf-library/files or inbox."""
+    base = PDF_FILES_DIR if source == "library" else (INBOX_DIR if source == "inbox" else None)
+    if base is None or not base.is_dir():
+        return None
+    cleaned = urllib.parse.unquote(str(rel_path or "").split("#", 1)[0]).lstrip("/")
+    if not cleaned:
+        return None
+    target = (base / cleaned).resolve()
+    try:
+        target.relative_to(base)
+    except ValueError:
+        return None
+    if not target.is_file() or target.suffix.lower() != ".pdf":
+        return None
+    return target
+
+
+def _parse_local_exam_meta(rel_parts: Tuple[str, ...], stem: str) -> Optional[Dict[str, Any]]:
+    """Extract session, paperType, zone, level, and is_ms from a local exam PDF path."""
+    lower_stem = stem.lower()
+    is_ms = "markscheme" in lower_stem or "mark_scheme" in lower_stem or "mark-scheme" in lower_stem
+    # Check folder session (e.g., "November 2025", "may-2025", "May 2025")
+    session = ""
+    year = 0
+    for part in rel_parts[:-1]:
+        m = re.match(r"^(may|nov|november)[-_\s]+(20\d\d)$", part.strip(), re.I)
+        if m:
+            month = "November" if m.group(1).lower().startswith("nov") else "May"
+            year = int(m.group(2))
+            session = f"{month} {year}"
+            break
+    if not session:
+        return None
+
+    # Match short pattern like "1-TZ3-paper" / "1A-TZ1-markscheme"
+    short_m = re.match(r"^(\d[AB]?)[-_](TZ[123ABC])[-_](paper|markscheme)$", stem, re.I)
+    if short_m:
+        return {
+            "session": session,
+            "year": year,
+            "paperType": short_m.group(1).upper(),
+            "zone": short_m.group(2).upper(),
+            "level": "HL",
+            "isMs": short_m.group(3).lower() == "markscheme",
+        }
+
+    # Match full IB filename like "Mathematics_analysis_and_approaches_paper_1_TZ3_HL_markscheme"
+    pm = re.search(r"paper[_\s-]+(\d[AB]?)(?=$|[^0-9A-Za-z]|_)", stem, re.I)
+    if not pm:
+        return None
+    zm = re.search(r"(?:^|[^0-9A-Za-z]|_)(TZ[123ABC])(?=$|[^0-9A-Za-z]|_)", stem, re.I)
+    lm = re.search(r"(?:^|[^0-9A-Za-z]|_)(HLSL|HL|SL)(?=$|[^0-9A-Za-z]|_)", stem, re.I)
+    return {
+        "session": session,
+        "year": year,
+        "paperType": pm.group(1).upper(),
+        "zone": zm.group(1).upper() if zm else "",
+        "level": lm.group(1).upper() if lm else "HL",
+        "isMs": is_ms,
+    }
+
+
+def _scan_local_pdfs_into_catalog(subjects: Dict[str, Any]) -> None:
+    """Merge local PDFs from pdf-library/files/ and inbox/ into the catalog."""
+    sources = [("library", PDF_FILES_DIR), ("inbox", INBOX_DIR)]
+    local_exams: Dict[Tuple[str, str, str, str, str], Dict[str, Any]] = {}
+    local_topics: List[Tuple[str, Dict[str, Any]]] = []
+
+    for src_name, base_dir in sources:
+        if not base_dir.is_dir():
+            continue
+        for pdf_path in sorted(base_dir.rglob("*.pdf")):
+            rel = pdf_path.relative_to(base_dir)
+            parts = rel.parts
+            if len(parts) < 2:
+                continue
+            subj_slug = SUBJECT_FOLDER_ALIASES.get(parts[0].lower())
+            if not subj_slug or subj_slug not in subjects:
+                continue
+            local_url = (
+                "/past-papers/pdf-library/files/" + urllib.parse.quote(rel.as_posix())
+                if src_name == "library"
+                else f"/api/pdf-file?source=inbox&path={urllib.parse.quote(rel.as_posix())}"
+            )
+
+            exam_meta = _parse_local_exam_meta(parts, pdf_path.stem)
+            if exam_meta:
+                key = (
+                    subj_slug,
+                    exam_meta["session"],
+                    exam_meta["paperType"],
+                    exam_meta["zone"],
+                    exam_meta["level"],
+                )
+                rec = local_exams.setdefault(key, {
+                    "session": exam_meta["session"],
+                    "year": exam_meta["year"],
+                    "paperType": exam_meta["paperType"],
+                    "zone": exam_meta["zone"],
+                    "level": exam_meta["level"],
+                })
+                if exam_meta["isMs"]:
+                    rec.setdefault("markschemeUrl", local_url)
+                else:
+                    rec.setdefault("paperUrl", local_url)
+                continue
+
+            # Otherwise treat as a topical / study PDF (e.g. inbox/math-aa-hl/topic-4-stats-prob/...)
+            stem = pdf_path.stem
+            kind = "problems"
+            clean_title = stem
+            if stem.lower().endswith(" - problems"):
+                clean_title = stem[:-len(" - problems")]
+                kind = "problems"
+            elif stem.lower().endswith(" - knowledge and practice"):
+                clean_title = stem[:-len(" - knowledge and practice")]
+                kind = "notes"
+            topic_code_m = re.match(r"^((?:AHL|SL)\s+\d+\.\d+|[A-E]\.\d+|[SR]\d+\.\d+)\s+(.*)$", clean_title)
+            topic_code = topic_code_m.group(1) if topic_code_m else ""
+            topic_name = topic_code_m.group(2) if topic_code_m else clean_title
+            group_label = parts[1].replace("-", " ").title()
+            if "topic-4" in parts[1].lower() or "4 statistics" in parts[1].lower():
+                group_label = "Topic 4 · Statistics & Probability"
+            local_topics.append((subj_slug, {
+                "id": "local-" + hashlib.sha256(f"{src_name}:{rel.as_posix()}".encode("utf-8")).hexdigest()[:12],
+                "syllabus": "current",
+                "paperType": "topics",
+                "session": group_label,
+                "year": 0,
+                "level": "HL" if "AHL" in topic_code else ("SL" if "SL" in topic_code else ""),
+                "zone": topic_code,
+                "title": topic_name,
+                "note": "Problem set" if kind == "problems" else "Knowledge & practice",
+                "paperUrl": local_url,
+                "source": "local",
+                "localAvailable": True,
+            }))
+
+    # Merge local exams into matching catalog entries (preferring local URL while keeping remote fallback)
+    for (subj_slug, session, ptype, zone, level), rec in local_exams.items():
+        subj = subjects[subj_slug]
+        matched = None
+        for item in subj["items"]:
+            if (
+                item.get("session") == session
+                and str(item.get("paperType", "")).upper() == ptype
+                and str(item.get("zone", "")).upper() == zone
+                and (not level or str(item.get("level", "")).upper() in (level, "HLSL", "HL & SL", ""))
+            ):
+                matched = item
+                break
+        if matched is not None:
+            if rec.get("paperUrl"):
+                if matched.get("paperUrl") and not str(matched["paperUrl"]).startswith("/"):
+                    matched["remotePaperUrl"] = matched["paperUrl"]
+                matched["paperUrl"] = rec["paperUrl"]
+                matched["localAvailable"] = True
+                matched["source"] = "local"
+            if rec.get("markschemeUrl"):
+                if matched.get("markschemeUrl") and not str(matched["markschemeUrl"]).startswith("/"):
+                    matched["remoteMarkschemeUrl"] = matched["markschemeUrl"]
+                matched["markschemeUrl"] = rec["markschemeUrl"]
+                matched["localAvailable"] = True
+        elif rec.get("paperUrl"):
+            subj["items"].insert(0, {
+                "id": f"local-{subj_slug}-{session.lower().replace(' ', '-')}-{ptype.lower()}-{zone.lower()}",
+                "syllabus": "current",
+                "paperType": ptype,
+                "session": session,
+                "year": rec["year"],
+                "level": level,
+                "zone": zone,
+                "title": " · ".join([p for p in [f"Paper {ptype}", zone] if p]),
+                "paperUrl": rec["paperUrl"],
+                **({"markschemeUrl": rec["markschemeUrl"]} if rec.get("markschemeUrl") else {}),
+                "source": "local",
+                "localAvailable": True,
+            })
+
+    # Append local topic PDFs cleanly sorted by topic code + note
+    local_topics.sort(key=lambda pair: (pair[1].get("zone", ""), pair[1].get("note", ""), pair[1].get("title", "")))
+    for subj_slug, item in local_topics:
+        subj = subjects[subj_slug]
+        if not any(pt.get("id") == "topics" for pt in subj.get("paperTypes", [])):
+            subj.setdefault("paperTypes", []).append({
+                "id": "topics",
+                "code": "TOPICS",
+                "label": "Topic Sets",
+                "subtitle": "Local problem sets & notes",
+                "durationMin": 60,
+                "hideIfEmpty": True,
+            })
+        subj["items"].append(item)
+
+
+def build_pdf_library_payload(req_class: str = "") -> Dict[str, Any]:
+    """Return merged current-syllabus PDF catalog across local library, inbox, and IB Docs."""
+    if PDF_CATALOG_PATH.is_file():
+        raw = json.loads(PDF_CATALOG_PATH.read_text(encoding="utf-8"))
+    else:
+        raw = {"version": 1, "subjects": {}}
+
+    subjects: Dict[str, Any] = {}
+    for slug, sdata in raw.get("subjects", {}).items():
+        subjects[slug] = {
+            **sdata,
+            "paperTypes": [dict(pt) for pt in sdata.get("paperTypes", [])],
+            "items": [dict(it) for it in sdata.get("items", []) if it.get("syllabus", "current") == "current"],
+        }
+
+    _scan_local_pdfs_into_catalog(subjects)
+
+    # Compute per-paper-type counts & drop hideIfEmpty paperTypes with 0 items
+    for slug, sdata in subjects.items():
+        counts: Dict[str, int] = {}
+        for it in sdata["items"]:
+            pt = str(it.get("paperType", ""))
+            counts[pt] = counts.get(pt, 0) + 1
+        filtered_pts = []
+        for pt in sdata["paperTypes"]:
+            cnt = counts.get(pt["id"], 0)
+            if pt.get("hideIfEmpty") and cnt == 0:
+                continue
+            pt["count"] = cnt
+            filtered_pts.append(pt)
+        sdata["paperTypes"] = filtered_pts
+        sdata["totalCount"] = len(sdata["items"])
+        sdata["localCount"] = sum(1 for it in sdata["items"] if it.get("localAvailable"))
+
+    if req_class:
+        return {"subject": subjects.get(req_class), "slug": req_class}
+    return {"version": raw.get("version", 1), "subjects": subjects}
+
+
+def proxy_ibdocs_pdf(raw_url: str, range_header: Optional[str] = None) -> Tuple[int, Dict[str, str], bytes]:
+    """Strictly proxy allowlisted https://ibdocs.re/p/*.pdf (or resolve /documents/* to /p/*.pdf)."""
+    cleaned = str(raw_url or "").split("#", 1)[0].strip()
+    parsed = urllib.parse.urlsplit(cleaned)
+    if parsed.scheme != "https" or parsed.netloc != "ibdocs.re":
+        raise PermissionError("URL host is not allowlisted")
+
+    target_pdf_url: Optional[str] = None
+    if parsed.path.startswith("/p/") and parsed.path.lower().endswith(".pdf"):
+        target_pdf_url = cleaned
+    elif parsed.path.startswith("/documents/"):
+        doc_req = urllib.request.Request(
+            cleaned,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; IBTeachingHub/1.0)",
+                "Accept": "text/html,application/xhtml+xml",
+            },
+        )
+        with urllib.request.urlopen(doc_req, timeout=20) as resp:
+            html = resp.read().decode("utf-8", errors="replace")
+        abs_m = re.search(r'https://ibdocs\.re(/p/[^"\'\\\s<>]+\.pdf)', html, re.I)
+        if abs_m:
+            target_pdf_url = "https://ibdocs.re" + abs_m.group(1)
+        else:
+            rel_m = re.search(r'["\'](/p/[^"\'\\\s<>]+\.pdf)["\']', html, re.I)
+            if rel_m:
+                target_pdf_url = "https://ibdocs.re" + rel_m.group(1)
+        if not target_pdf_url:
+            raise LookupError("Could not resolve PDF URL from document page")
+    else:
+        raise PermissionError("URL path is not allowlisted")
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; IBTeachingHub/1.0)",
+        "Accept": "application/pdf,*/*",
+        "Referer": "https://ibdocs.re/",
+    }
+    if range_header:
+        headers["Range"] = range_header
+    pdf_req = urllib.request.Request(target_pdf_url, headers=headers)
+    with urllib.request.urlopen(pdf_req, timeout=45) as resp:
+        body = resp.read()
+        out_headers = {
+            "Content-Type": resp.headers.get("Content-Type", "application/pdf"),
+            "Cache-Control": "public, max-age=3600",
+        }
+        if resp.headers.get("Accept-Ranges"):
+            out_headers["Accept-Ranges"] = resp.headers["Accept-Ranges"]
+        if resp.headers.get("Content-Range"):
+            out_headers["Content-Range"] = resp.headers["Content-Range"]
+        return int(getattr(resp, "status", 200)), out_headers, body
 
 
 def load_config() -> Dict[str, Any]:
@@ -1166,6 +1470,11 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             "/shared/offline-runtime.js",
             "/shared/setup-wizard.js",
             "/shared/product-tour.js",
+            "/shared/pdf-catalog.json",
+            "/shared/pdf-drawer.css",
+            "/shared/pdf-drawer.js",
+            "/shared/pdfjs/pdf.min.js",
+            "/shared/pdfjs/pdf.worker.min.js",
             "/subject-library/library.css",
             "/subject-library/library.js",
             "/subject-library/science.js",
@@ -1182,6 +1491,13 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             return
 
+        if req_path == "/past-papers/pdfs":
+            self.send_response(301)
+            loc = "/past-papers/pdfs/" + (f"?{parsed.query}" if parsed.query else "")
+            self.send_header("Location", loc)
+            self.end_headers()
+            return
+
         if req_path.startswith("/past-papers/"):
             if req_path == "/past-papers/pdf-library/index.html" and not (PDF_LIBRARY / "files").is_dir():
                 self._send_bytes(
@@ -1191,6 +1507,8 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 return
             rel = req_path[len("/past-papers/"):]
             pp_root = (HUB_ROOT / "past-papers").resolve()
+            if rel in ("pdfs", "pdfs/"):
+                rel = "pdfs/index.html"
             target = (pp_root / ("viewer.html" if not rel or rel == "index.html" else rel)).resolve()
             try:
                 target.relative_to(pp_root)
@@ -1198,6 +1516,39 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 self._send_bytes(b"403 Forbidden", "text/plain; charset=utf-8", status=403)
                 return
             self._send_file(target)
+            return
+
+        if req_path == "/api/pdf-library":
+            req_class = (qs_params.get("class") or [""])[0].strip()
+            self._send_json(build_pdf_library_payload(req_class))
+            return
+
+        if req_path == "/api/pdf-file":
+            src = (qs_params.get("source") or [""])[0].strip()
+            rel_path = (qs_params.get("path") or [""])[0].strip()
+            target = resolve_managed_pdf(src, rel_path)
+            if not target:
+                self._send_json({"error": "PDF not found"}, status=404)
+                return
+            self._send_file(target)
+            return
+
+        if req_path == "/api/pdf-proxy":
+            raw_url = (qs_params.get("url") or [""])[0].strip()
+            try:
+                status, out_headers, body = proxy_ibdocs_pdf(raw_url, self.headers.get("Range"))
+                self.send_response(status)
+                for k, v in out_headers.items():
+                    self.send_header(k, v)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except PermissionError as exc:
+                self._send_json({"error": str(exc)}, status=403)
+            except urllib.error.HTTPError as exc:
+                self._send_json({"error": f"Upstream returned {exc.code}"}, status=404 if exc.code == 404 else 502)
+            except Exception as exc:
+                self._send_json({"error": f"Proxy failed: {exc}"}, status=502)
             return
 
         if req_path == "/api/pdf-pages":

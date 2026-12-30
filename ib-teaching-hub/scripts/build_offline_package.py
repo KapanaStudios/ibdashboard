@@ -72,6 +72,8 @@ def rewrite_root_url(raw_url: str, root_prefix: str, known_slugs: Set[str]) -> s
         return f"{root_prefix}past-papers/index.html{query_part}{hash_part}"
     if path_part in ("/past-papers/pdf-library", "/past-papers/pdf-library/"):
         return f"{root_prefix}past-papers/pdf-library/index.html{query_part}{hash_part}"
+    if path_part in ("/past-papers/pdfs", "/past-papers/pdfs/"):
+        return f"{root_prefix}past-papers/pdfs/index.html{query_part}{hash_part}"
 
     trimmed = path_part.lstrip("/")
     segs = [s for s in trimmed.split("/") if s]
@@ -203,8 +205,22 @@ def build_package(out_root: Path, include_progress: bool = True, include_lessons
     # 1. Shared CSS & JS
     shared_out = bundle_dir / "shared"
     shared_out.mkdir(parents=True, exist_ok=True)
-    for fname in ("tokens.css", "icons.js", "offline-runtime.js", "setup-wizard.js", "product-tour.js"):
-        shutil.copy2(HUB_ROOT / "shared" / fname, shared_out / fname)
+    for fname in (
+        "tokens.css",
+        "icons.js",
+        "offline-runtime.js",
+        "setup-wizard.js",
+        "product-tour.js",
+        "pdf-catalog.json",
+        "pdf-drawer.css",
+        "pdf-drawer.js",
+    ):
+        src_shared = HUB_ROOT / "shared" / fname
+        if src_shared.is_file():
+            shutil.copy2(src_shared, shared_out / fname)
+    pdfjs_src = HUB_ROOT / "shared" / "pdfjs"
+    if pdfjs_src.is_dir():
+        shutil.copytree(pdfjs_src, shared_out / "pdfjs", dirs_exist_ok=True)
 
     # 2. Subject-library CSS & JS (rewritten for relative paths)
     sublib_out = bundle_dir / "subject-library"
@@ -246,6 +262,8 @@ def build_package(out_root: Path, include_progress: bool = True, include_lessons
     viewer_js = viewer_js.replace('href="/"', 'href="../index.html"')
     viewer_js = viewer_js.replace("'/past-papers/pdf-library/index.html'", "'pdf-library/index.html'")
     viewer_js = viewer_js.replace("`/past-papers/pdf-library/viewer.html?", "`pdf-library/viewer.html?")
+    viewer_js = viewer_js.replace("'/past-papers/pdfs/'", "'pdfs/index.html'")
+    viewer_js = viewer_js.replace("`/past-papers/pdfs/viewer.html?", "`pdfs/viewer.html?")
     (pp_out / "viewer.js").write_text(viewer_js, encoding="utf-8")
 
     shutil.copy2(HUB_ROOT / "past-papers" / "math-renderer.js", pp_out / "math-renderer.js")
@@ -256,7 +274,7 @@ def build_package(out_root: Path, include_progress: bool = True, include_lessons
     (pp_out / "index.html").write_text(viewer_html_rewritten, encoding="utf-8")
     (pp_out / "viewer.html").write_text(viewer_html_rewritten, encoding="utf-8")
 
-    # 5. Local PDF Library & Pre-rendered Page Cache
+    # 5. Local PDF Library (original) & Modern Past Paper PDFs + Pre-rendered Page Cache
     pdf_out = pp_out / "pdf-library"
     pdf_out.mkdir(parents=True, exist_ok=True)
     pdf_pages = collect_pdf_pages()
@@ -266,6 +284,18 @@ def build_package(out_root: Path, include_progress: bool = True, include_lessons
         if src_p.is_file():
             raw = src_p.read_text(encoding="utf-8")
             (pdf_out / pdf_html_name).write_text(
+                rewrite_html(raw, depth=2, known_slugs=known_slugs, inject_runtime=True),
+                encoding="utf-8",
+            )
+
+    pdfs_src_dir = HUB_ROOT / "past-papers" / "pdfs"
+    pdfs_out = pp_out / "pdfs"
+    pdfs_out.mkdir(parents=True, exist_ok=True)
+    for pdf_html_name in ("index.html", "viewer.html"):
+        src_p = pdfs_src_dir / pdf_html_name
+        if src_p.is_file():
+            raw = src_p.read_text(encoding="utf-8")
+            (pdfs_out / pdf_html_name).write_text(
                 rewrite_html(raw, depth=2, known_slugs=known_slugs, inject_runtime=True),
                 encoding="utf-8",
             )
@@ -418,6 +448,46 @@ def build_package(out_root: Path, include_progress: bool = True, include_lessons
         "solvedQuestions": {},
         "dailyLog": {},
     }
+    # Build clean bundle-safe PDF library payload (excluding unbundled inbox/ paths)
+    raw_pdf_lib = serve.build_pdf_library_payload()
+    bundle_pdf_subjects: Dict[str, Any] = {}
+    for s_slug, s_data in raw_pdf_lib.get("subjects", {}).items():
+        clean_items = []
+        for it in s_data.get("items", []):
+            item_copy = dict(it)
+            p_url = str(item_copy.get("paperUrl", ""))
+            m_url = str(item_copy.get("markschemeUrl", ""))
+            if p_url.startswith("/api/pdf-file?source=inbox"):
+                if item_copy.get("remotePaperUrl"):
+                    item_copy["paperUrl"] = item_copy.pop("remotePaperUrl")
+                    item_copy["localAvailable"] = False
+                    item_copy["source"] = "ibdocs"
+                else:
+                    continue
+            if m_url.startswith("/api/pdf-file?source=inbox"):
+                if item_copy.get("remoteMarkschemeUrl"):
+                    item_copy["markschemeUrl"] = item_copy.pop("remoteMarkschemeUrl")
+                else:
+                    item_copy.pop("markschemeUrl", None)
+            clean_items.append(item_copy)
+        counts: Dict[str, int] = {}
+        for it in clean_items:
+            pt_id = str(it.get("paperType", ""))
+            counts[pt_id] = counts.get(pt_id, 0) + 1
+        clean_pts = []
+        for pt in s_data.get("paperTypes", []):
+            cnt = counts.get(pt["id"], 0)
+            if pt.get("hideIfEmpty") and cnt == 0:
+                continue
+            clean_pts.append({**pt, "count": cnt})
+        bundle_pdf_subjects[s_slug] = {
+            **s_data,
+            "paperTypes": clean_pts,
+            "items": clean_items,
+            "totalCount": len(clean_items),
+            "localCount": sum(1 for it in clean_items if it.get("localAvailable")),
+        }
+
     core_payload = {
         "config": cfg,
         "seedProgress": seed_progress,
@@ -426,6 +496,7 @@ def build_package(out_root: Path, include_progress: bool = True, include_lessons
         "ppManifests": pp_manifests,
         "syncTags": sync_tags,
         "pdfPages": pdf_pages,
+        "pdfLibrary": {"version": raw_pdf_lib.get("version", 1), "subjects": bundle_pdf_subjects},
     }
     (data_out / "core.js").write_text(
         f"window.__IB_OFFLINE_CORE__ = {js_json(core_payload)};\n",

@@ -84,6 +84,9 @@
     if (pathPart === '/past-papers/pdf-library' || pathPart === '/past-papers/pdf-library/') {
       return `${ROOT}past-papers/pdf-library/index.html${queryPart}${hashPart}`;
     }
+    if (pathPart === '/past-papers/pdfs' || pathPart === '/past-papers/pdfs/') {
+      return `${ROOT}past-papers/pdfs/index.html${queryPart}${hashPart}`;
+    }
 
     const trimmed = pathPart.replace(/^\/+/, '');
     const segments = trimmed.split('/').filter(Boolean);
@@ -1329,6 +1332,14 @@
     if (pathOnly === '/api/pdf-pages' || pathOnly.endsWith('/api/pdf-pages')) {
       const res = handlePdfPages(params);
       return jsonResponse(res.data, res.status);
+    }
+    if (pathOnly === '/api/pdf-library' || pathOnly.endsWith('/api/pdf-library')) {
+      const lib = CORE.pdfLibrary || { version: 1, subjects: {} };
+      const reqClass = (params.get('class') || '').trim();
+      if (reqClass) {
+        return jsonResponse({ subject: (lib.subjects || {})[reqClass] || null, slug: reqClass }, 200);
+      }
+      return jsonResponse(lib, 200);
     }
 
     // 2. Class manifests (/physics/lessons/manifest.json, /chemistry/past-papers/manifest.json)

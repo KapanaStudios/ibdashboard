@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Practice Viewer | IB Teaching Hub</title>
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <script src="/shared/icons.js"></script>
+  <script src="/shared/pdfjs/pdf.min.js"></script>
+  <script defer src="/past-papers/math-renderer.js"></script>
+  <script defer src="/past-papers/data-booklets.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .viewer-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+    }
+
+    /* Top Chrome Bar */
+    .viewer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .topbar-left { flex: 1 1 auto; }
+    .topbar-right { flex-shrink: 0; }
+
+    .viewer-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-ctrl);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.13s, background 0.13s, color 0.13s;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-subtle);
+      color: var(--accent);
+    }
+    .ctrl-btn.is-active {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ctrl-btn.is-ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .ctrl-btn.is-warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-weight: 600;
+    }
+    .ctrl-btn.is-danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .ctrl-btn.icon-only {
+      padding: 6px 7px;
+    }
+
+    .mono-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    /* Exam Hall Stopwatch Bar */
+    .exam-clock-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .exam-clock-bar.is-open {
+      display: flex;
+    }
+
+    .clock-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .clock-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 3px 9px;
+      border-radius: var(--radius-ctrl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .clock-metric .lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+    }
+    .clock-metric .val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .clock-metric.is-hit-accent {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+    }
+    .clock-metric.is-hit-accent .val { color: var(--accent); }
+    .clock-metric.is-hit-warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+    .clock-metric.is-hit-warn .val { color: var(--warn); }
+    .clock-metric.is-hit-danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .clock-metric.is-hit-danger .val { color: var(--danger); }
+
+    .duration-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: var(--radius-ctrl);
+      cursor: pointer;
+    }
+
+    .overtime-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-left: 4px;
+    }
+
+    /* Non-Blocking Milestone / Deadline Notice Banner */
+    .exam-alert-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .exam-alert-bar.is-visible { display: flex; }
+    .exam-alert-bar.tone-accent {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-bottom-color: var(--accent-border);
+    }
+    .exam-alert-bar.tone-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-bottom-color: var(--warn-border);
+    }
+    .exam-alert-bar.tone-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-bottom-color: var(--danger-border);
+    }
+    .exam-alert-msg {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mobile Segmented Paper / Markscheme Switcher */
+    .mobile-pane-switch {
+      display: none;
+      gap: 6px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .mobile-pane-switch button {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: var(--radius-ctrl);
+      cursor: pointer;
+    }
+    .mobile-pane-switch button.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    /* Split Grid Workspace */
+    .split-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      position: relative;
+    }
+    .split-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .pdf-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg);
+      position: relative;
+    }
+    .pdf-pane.hidden {
+      display: none;
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .pane-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pdf-page-card {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .pdf-page-card canvas,
+    .pdf-page-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .pdf-page-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      color: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Optional Night Paper Comfort Filter in Dark Mode */
+    body.night-paper .pdf-page-card canvas,
+    body.night-paper .pdf-page-card img {
+      filter: invert(0.88) hue-rotate(180deg) contrast(0.95);
+    }
+
+    .pdf-iframe-fallback {
+      width: 100%;
+      flex: 1;
+      border: 0;
+      min-height: 0;
+      background: var(--surface);
+    }
+
+    .pane-msg {
+      max-width: 460px;
+      margin: 40px auto;
+      padding: 22px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .pane-msg .ctrl-btn {
+      margin-top: 12px;
+    }
+
+    /* IB Data Booklet Slide-Over Drawer */
+    .booklet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+    .booklet-backdrop.is-open { display: flex; }
+    .booklet-drawer {
+      width: min(520px, 94vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-hover);
+    }
+    .booklet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .booklet-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+    }
+    .booklet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 32px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .booklet-sec {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .booklet-sec h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .booklet-formula-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 5px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .booklet-formula-val {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.5px;
+      color: var(--text);
+      text-align: right;
+    }
+    .booklet-body .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+    .booklet-body .frac .num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .booklet-body .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    @media (max-width: 860px) {
+      .viewer-topbar {
+        flex-wrap: wrap;
+        padding: 8px 10px;
+      }
+      .hide-narrow { display: none !important; }
+      .split-grid.unlocked-mobile {
+        grid-template-columns: 1fr;
+      }
+      .mobile-pane-switch.is-visible {
+        display: flex;
+      }
+      .pdf-pane.mobile-hidden {
+        display: none;
+      }
+      .pdf-scroll {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewer-shell">
+    <header class="viewer-topbar">
+      <div class="topbar-left">
+        <a class="ctrl-btn" id="btn-back" href="index.html">Back</a>
+        <span class="viewer-title" id="viewer-title">Past Paper PDF</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="ctrl-btn" id="btn-lock-toggle" title="Scroll to the end of the paper to auto-unlock, or click to reveal now">
+          <span id="lock-label">Markscheme locked · 0%</span>
+        </button>
+        <button type="button" class="ctrl-btn is-active" id="btn-sync" style="display:none;" title="Auto-sync markscheme to current question">Auto-sync: ON</button>
+        <button type="button" class="ctrl-btn" id="btn-clock-toggle" title="Exam Hall Stopwatch & Deadlines">
+          <span id="clock-btn-label" class="mono-readout">--:--</span>
+        </button>
+        <button type="button" class="ctrl-btn hide-narrow" id="btn-booklet" style="display:none;" title="IB Data Booklet (B)">Booklet</button>
+        <button type="button" class="ctrl-btn icon-only hide-narrow" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out"></button>
+        <button type="button" class="ctrl-btn icon-only hide-narrow" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in"></button>
+        <button type="button" class="ctrl-btn icon-only hide-narrow" id="btn-night-paper" title="Toggle Night Paper dim filter" aria-label="Toggle Night Paper"></button>
+        <button type="button" class="ctrl-btn" id="btn-mark-done" title="Mark this paper as completed">Done</button>
+        <a class="ctrl-btn hide-narrow" id="btn-raw-pdf" href="#" target="_blank" rel="noopener" title="Open original PDF in new tab">Raw PDF</a>
+      </div>
+    </header>
+
+    <!-- Exam Hall Stopwatch & Milestones Strip -->
+    <section class="exam-clock-bar" id="exam-clock-bar" aria-label="Exam Hall Stopwatch">
+      <div class="clock-group">
+        <div class="clock-metric">
+          <span class="lbl">Current Time</span>
+          <span class="val" id="ec-now">--:--:--</span>
+        </div>
+        <div class="clock-metric" id="ec-elapsed-box">
+          <span class="lbl">Stopwatch</span>
+          <span class="val"><span id="ec-elapsed">00:00:00</span><span class="overtime-tag" id="ec-overtime"></span></span>
+        </div>
+        <button type="button" class="ctrl-btn is-active" id="ec-start-pause">Start</button>
+        <button type="button" class="ctrl-btn" id="ec-reset">Reset</button>
+        <select class="duration-select" id="ec-duration" aria-label="Exam duration">
+          <option value="45">45 min</option>
+          <option value="60">1h 00m</option>
+          <option value="75">1h 15m</option>
+          <option value="90">1h 30m</option>
+          <option value="105">1h 45m</option>
+          <option value="120" selected>2h 00m</option>
+          <option value="135">2h 15m</option>
+          <option value="150">2h 30m</option>
+        </select>
+      </div>
+      <div class="clock-group">
+        <div class="clock-metric" id="ec-m30-box">
+          <span class="lbl">30 min before</span>
+          <span class="val" id="ec-m30">--:--</span>
+        </div>
+        <div class="clock-metric" id="ec-m5-box">
+          <span class="lbl">5 min before</span>
+          <span class="val" id="ec-m5">--:--</span>
+        </div>
+        <div class="clock-metric" id="ec-end-box">
+          <span class="lbl">Deadline</span>
+          <span class="val" id="ec-end">--:--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-blocking Milestone / Time-Up Banner -->
+    <div class="exam-alert-bar" id="exam-alert-bar" role="status" aria-live="polite">
+      <span class="exam-alert-msg" id="exam-alert-msg"></span>
+      <button type="button" class="ctrl-btn" id="exam-alert-dismiss">Dismiss</button>
+    </div>
+
+    <!-- Phone Segmented Switcher -->
+    <div class="mobile-pane-switch" id="mobile-pane-switch" role="tablist">
+      <button type="button" class="is-active" data-mobile-pane="paper">Question Paper</button>
+      <button type="button" data-mobile-pane="ms">Markscheme</button>
+    </div>
+
+    <!-- Split Workspace -->
+    <main class="split-grid single" id="split-grid">
+      <section class="pdf-pane" id="paper-pane">
+        <div class="pane-header">
+          <span id="paper-heading">Question Paper</span>
+          <span class="pane-header-right">
+            <span id="paper-meta">Loading…</span>
+          </span>
+        </div>
+        <div class="pdf-scroll" id="paper-scroll">
+          <div class="pane-msg">Loading question paper…</div>
+        </div>
+      </section>
+
+      <section class="pdf-pane hidden" id="ms-pane">
+        <div class="pane-header">
+          <span id="ms-heading">Markscheme</span>
+          <span class="pane-header-right">
+            <span id="ms-meta">Locked</span>
+            <a class="ctrl-btn" id="btn-raw-ms" href="#" target="_blank" rel="noopener" style="padding:2px 7px;font-size:11px;display:none;">Raw MS</a>
+          </span>
+        </div>
+        <div class="pdf-scroll" id="ms-scroll">
+          <div class="pane-msg">Scroll to the end of the question paper to reveal the markscheme, or click the lock status above.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- IB Data Booklet Slide-Over -->
+  <div class="booklet-backdrop" id="booklet-backdrop" aria-hidden="true">
+    <aside class="booklet-drawer" role="dialog" aria-label="IB Data Booklet">
+      <div class="booklet-head">
+        <h2 id="booklet-title">IB Data Booklet</h2>
+        <button type="button" class="ctrl-btn" id="booklet-close">Close</button>
+      </div>
+      <div class="booklet-body" id="booklet-body"></div>
+    </aside>
+  </div>
+
+  <script>
+    (async function () {
+      const I = window.IBIcons;
+      const Sub = window.IBSubjects;
+      const COMPLETED_KEY = 'ib-pdf-completed-v1';
+      const svg = (name, cls = 'ib-icon-sm') => (I ? I.svg(name, cls) : '');
+      const esc = (v) =>
+        String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      function toAppUrl(path) {
+        if (window.IBOffline && typeof window.IBOffline.toRelative === 'function') {
+          return window.IBOffline.toRelative(path);
+        }
+        return path;
+      }
+
+      const params = new URLSearchParams(location.search);
+      const subjectSlug = params.get('subject') || '';
+      const itemId = params.get('id') || '';
+      const paperParam = params.get('paper') || '';
+      const msParam = params.get('markscheme') || '';
+      const paperDocParam = params.get('paperDoc') || '';
+      const msDocParam = params.get('msDoc') || '';
+      const titleParam = params.get('title') || 'Past Paper PDF';
+      const paperPageParam = parseInt(params.get('paperPage') || '0', 10) || 0;
+      const msPageParam = parseInt(params.get('msPage') || '0', 10) || 0;
+      const durationParam = parseInt(params.get('duration') || '120', 10) || 120;
+
+      if (subjectSlug) {
+        document.body.dataset.subject = subjectSlug;
+        if (Sub) Sub.apply(document.body, subjectSlug);
+      }
+
+      document.getElementById('viewer-title').textContent = titleParam;
+      document.title = `${titleParam} | IB Teaching Hub`;
+
+      const backBtn = document.getElementById('btn-back');
+      backBtn.innerHTML = `${svg('arrow-left')} Back`;
+      if (subjectSlug) {
+        backBtn.href = toAppUrl(`/${subjectSlug}/#source-papers`);
+      } else {
+        backBtn.href = toAppUrl('/past-papers/pdfs/');
+      }
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.startsWith(location.origin)) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      document.getElementById('btn-zoom-out').innerHTML = svg('zoom-out');
+      document.getElementById('btn-zoom-in').innerHTML = svg('zoom-in');
+      document.getElementById('btn-night-paper').innerHTML = svg('moon');
+      document.getElementById('btn-raw-pdf').innerHTML = `PDF ${svg('external-link')}`;
+
+      const splitGrid = document.getElementById('split-grid');
+      const paperPane = document.getElementById('paper-pane');
+      const paperScroll = document.getElementById('paper-scroll');
+      const paperHeading = document.getElementById('paper-heading');
+      const paperMeta = document.getElementById('paper-meta');
+      const msPane = document.getElementById('ms-pane');
+      const msScroll = document.getElementById('ms-scroll');
+      const msHeading = document.getElementById('ms-heading');
+      const msMeta = document.getElementById('ms-meta');
+      const btnLock = document.getElementById('btn-lock-toggle');
+      const btnSync = document.getElementById('btn-sync');
+      const btnRawPdf = document.getElementById('btn-raw-pdf');
+      const btnRawMs = document.getElementById('btn-raw-ms');
+      const mobileSwitch = document.getElementById('mobile-pane-switch');
+
+      // Completion state
+      const btnDone = document.getElementById('btn-mark-done');
+      function readCompleted() {
+        try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '{}') || {}; }
+        catch { return {}; }
+      }
+      function syncDoneBtn() {
+        const done = Boolean(itemId && readCompleted()[itemId]);
+        btnDone.classList.toggle('is-ok', done);
+        btnDone.innerHTML = `${svg('check')} ${done ? 'Done' : 'Mark Done'}`;
+      }
+      if (!itemId) {
+        btnDone.style.display = 'none';
+      } else {
+        syncDoneBtn();
+        btnDone.addEventListener('click', () => {
+          const map = readCompleted();
+          if (map[itemId]) delete map[itemId];
+          else map[itemId] = new Date().toISOString();
+          localStorage.setItem(COMPLETED_KEY, JSON.stringify(map));
+          syncDoneBtn();
+        });
+      }
+
+      // Night paper toggle
+      const btnNight = document.getElementById('btn-night-paper');
+      btnNight.addEventListener('click', () => {
+        const on = document.body.classList.toggle('night-paper');
+        btnNight.classList.toggle('is-active', on);
+      });
+
+      // IB Data Booklet integration
+      const btnBooklet = document.getElementById('btn-booklet');
+      const bookletBackdrop = document.getElementById('booklet-backdrop');
+      const bookletBody = document.getElementById('booklet-body');
+      const bookletTitle = document.getElementById('booklet-title');
+      function initBooklet() {
+        const booklets = window.IB_DATA_BOOKLETS || {};
+        const bk = booklets[subjectSlug];
+        if (!bk) return;
+        btnBooklet.style.display = '';
+        btnBooklet.innerHTML = `${svg('book')} Booklet`;
+        bookletTitle.textContent = bk.title || 'IB Data Booklet';
+        const secs = bk.sections || [];
+        const M = window.PhysicsMath;
+        const fmt = (str) => (M && typeof M.formatRichText === 'function' ? M.formatRichText(str) : esc(str));
+        bookletBody.innerHTML = secs
+          .map((sec) => {
+            const rows = (sec.items || sec.formulas || [])
+              .map((it) => {
+                const name = it.name || it.label || it.title || '';
+                const val = it.formula || it.value || it.expr || it.text || '';
+                return `<div class="booklet-formula-row"><span>${fmt(name)}</span><span class="booklet-formula-val">${fmt(val)}</span></div>`;
+              })
+              .join('');
+            return `<div class="booklet-sec"><h3>${esc(sec.title || sec.code || '')}</h3>${rows}</div>`;
+          })
+          .join('');
+      }
+      window.addEventListener('load', initBooklet);
+      btnBooklet.addEventListener('click', () => bookletBackdrop.classList.add('is-open'));
+      document.getElementById('booklet-close').addEventListener('click', () => bookletBackdrop.classList.remove('is-open'));
+      bookletBackdrop.addEventListener('click', (e) => {
+        if (e.target === bookletBackdrop) bookletBackdrop.classList.remove('is-open');
+      });
+
+      // =========================================================================
+      // IB EXAM HALL STOPWATCH (Current Time + Stopwatch + 30m / 5m / Deadline)
+      // Never forces the user to stop when deadline is reached.
+      // =========================================================================
+      const clockBar = document.getElementById('exam-clock-bar');
+      const btnClockToggle = document.getElementById('btn-clock-toggle');
+      const clockBtnLabel = document.getElementById('clock-btn-label');
+      const ecNow = document.getElementById('ec-now');
+      const ecElapsed = document.getElementById('ec-elapsed');
+      const ecOvertime = document.getElementById('ec-overtime');
+      const ecElapsedBox = document.getElementById('ec-elapsed-box');
+      const ecStartPause = document.getElementById('ec-start-pause');
+      const ecReset = document.getElementById('ec-reset');
+      const ecDuration = document.getElementById('ec-duration');
+      const ecM30 = document.getElementById('ec-m30');
+      const ecM5 = document.getElementById('ec-m5');
+      const ecEnd = document.getElementById('ec-end');
+      const ecM30Box = document.getElementById('ec-m30-box');
+      const ecM5Box = document.getElementById('ec-m5-box');
+      const ecEndBox = document.getElementById('ec-end-box');
+      const alertBar = document.getElementById('exam-alert-bar');
+      const alertMsg = document.getElementById('exam-alert-msg');
+
+      // Ensure preset duration exists in selector
+      if (!Array.from(ecDuration.options).some((o) => Number(o.value) === durationParam)) {
+        const opt = document.createElement('option');
+        opt.value = String(durationParam);
+        opt.textContent = `${durationParam} min`;
+        ecDuration.appendChild(opt);
+      }
+      ecDuration.value = String(durationParam);
+
+      let swRunning = false;
+      let swAccumMs = 0;
+      let swStartedAt = null;
+      let notified30 = false;
+      let notified5 = false;
+      let notifiedEnd = false;
+
+      function pad2(n) { return String(Math.floor(n)).padStart(2, '0'); }
+      function fmtClock(date, withSec = false) {
+        return withSec
+          ? `${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}`
+          : `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+      }
+      function fmtElapsed(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+      }
+      function showExamAlert(tone, text) {
+        alertBar.className = `exam-alert-bar is-visible tone-${tone}`;
+        alertMsg.innerHTML = `${svg('alert-circle')} <span>${esc(text)}</span>`;
+      }
+      document.getElementById('exam-alert-dismiss').addEventListener('click', () => {
+        alertBar.classList.remove('is-visible');
+      });
+
+      function updateExamClock() {
+        const now = new Date();
+        const durMin = Math.max(1, Number(ecDuration.value) || 120);
+        const durMs = durMin * 60 * 1000;
+        const elapsedMs = swRunning && swStartedAt ? swAccumMs + (Date.now() - swStartedAt) : swAccumMs;
+        const remainingMs = durMs - elapsedMs;
+
+        // Effective deadline wall-clock time based on current remaining duration
+        const deadlineDate = new Date(now.getTime() + remainingMs);
+        const m30Date = new Date(deadlineDate.getTime() - 30 * 60 * 1000);
+        const m5Date = new Date(deadlineDate.getTime() - 5 * 60 * 1000);
+
+        ecNow.textContent = fmtClock(now, true);
+        ecElapsed.textContent = fmtElapsed(elapsedMs);
+        ecEnd.textContent = fmtClock(deadlineDate, false);
+        ecM30Box.style.display = durMin > 30 ? '' : 'none';
+        ecM5Box.style.display = durMin > 5 ? '' : 'none';
+        ecM30.textContent = fmtClock(m30Date, false);
+        ecM5.textContent = fmtClock(m5Date, false);
+
+        const hit30 = swRunning || elapsedMs > 0 ? durMin > 30 && remainingMs <= 30 * 60 * 1000 : false;
+        const hit5 = swRunning || elapsedMs > 0 ? durMin > 5 && remainingMs <= 5 * 60 * 1000 : false;
+        const hitEnd = (swRunning || elapsedMs > 0) && remainingMs <= 0;
+
+        ecM30Box.classList.toggle('is-hit-accent', hit30 && !hit5);
+        ecM5Box.classList.toggle('is-hit-warn', hit5 && !hitEnd);
+        ecEndBox.classList.toggle('is-hit-danger', hitEnd);
+        ecElapsedBox.classList.toggle('is-hit-danger', hitEnd);
+
+        if (hitEnd) {
+          ecOvertime.textContent = `+${fmtElapsed(-remainingMs)} over`;
+          btnClockToggle.classList.add('is-danger');
+          btnClockToggle.classList.remove('is-warn');
+        } else if (hit5) {
+          ecOvertime.textContent = '';
+          btnClockToggle.classList.add('is-warn');
+          btnClockToggle.classList.remove('is-danger');
+        } else {
+          ecOvertime.textContent = '';
+          btnClockToggle.classList.remove('is-warn', 'is-danger');
+        }
+
+        if (swRunning) {
+          if (hitEnd && !notifiedEnd) {
+            notifiedEnd = true;
+            showExamAlert('danger', `Time is up — deadline reached at ${fmtClock(deadlineDate, false)}. The stopwatch is still running so you may continue working.`);
+          } else if (hit5 && !hitEnd && !notified5) {
+            notified5 = true;
+            showExamAlert('warn', `5 minutes remaining before the ${fmtClock(deadlineDate, false)} deadline.`);
+          } else if (hit30 && !hit5 && !notified30) {
+            notified30 = true;
+            showExamAlert('accent', `30 minutes remaining before the ${fmtClock(deadlineDate, false)} deadline.`);
+          }
+        }
+
+        const topText = swRunning || elapsedMs > 0
+          ? `${fmtClock(now, false)} · ${fmtElapsed(elapsedMs)}${hitEnd ? ' (Over)' : ''}`
+          : `${fmtClock(now, false)} · Clock`;
+        btnClockToggle.innerHTML = `${svg('clock')} <span class="mono-readout">${topText}</span>`;
+      }
+
+      btnClockToggle.addEventListener('click', () => {
+        const open = clockBar.classList.toggle('is-open');
+        btnClockToggle.classList.toggle('is-active', open);
+      });
+
+      function syncClockButtons() {
+        ecStartPause.innerHTML = swRunning ? `${svg('pause')} Pause` : `${svg('play')} ${swAccumMs > 0 ? 'Resume' : 'Start'}`;
+        ecReset.innerHTML = `${svg('rotate-ccw')} Reset`;
+      }
+      syncClockButtons();
+
+      ecStartPause.addEventListener('click', () => {
+        if (swRunning) {
+          swAccumMs += Date.now() - swStartedAt;
+          swStartedAt = null;
+          swRunning = false;
+        } else {
+          swStartedAt = Date.now();
+          swRunning = true;
+        }
+        syncClockButtons();
+        updateExamClock();
+      });
+
+      ecReset.addEventListener('click', () => {
+        swRunning = false;
+        swAccumMs = 0;
+        swStartedAt = null;
+        notified30 = false;
+        notified5 = false;
+        notifiedEnd = false;
+        alertBar.classList.remove('is-visible');
+        syncClockButtons();
+        updateExamClock();
+      });
+
+      ecDuration.addEventListener('change', () => {
+        notified30 = false;
+        notified5 = false;
+        notifiedEnd = false;
+        updateExamClock();
+      });
+
+      updateExamClock();
+      setInterval(updateExamClock, 500);
+
+      // =========================================================================
+      // PDF LOADING (PDF.js Everywhere + Allowlisted Proxy + Graceful Fallbacks)
+      // =========================================================================
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = toAppUrl('/shared/pdfjs/pdf.worker.min.js');
+      }
+
+      function stripHash(u) {
+        return String(u || '').split('#')[0].trim();
+      }
+      function extractHashPage(u) {
+        const m = String(u || '').match(/#page=(\d+)/i);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      const paperTargetPage = paperPageParam || extractHashPage(paperParam);
+      const msTargetPage = msPageParam || extractHashPage(msParam);
+
+      function resolveFetchUrl(rawUrl) {
+        const clean = stripHash(rawUrl);
+        if (!clean) return '';
+        if (/^https?:\/\//i.test(clean)) {
+          return `/api/pdf-proxy?url=${encodeURIComponent(clean)}`;
+        }
+        return toAppUrl(clean);
+      }
+
+      function resolveRawExternalUrl(rawUrl, docUrl) {
+        const clean = stripHash(rawUrl);
+        if (docUrl) return docUrl;
+        if (/^https?:\/\//i.test(clean)) return rawUrl;
+        return toAppUrl(rawUrl);
+      }
+
+      btnRawPdf.href = resolveRawExternalUrl(paperParam, paperDocParam) || '#';
+      if (msParam) {
+        btnRawMs.style.display = '';
+        btnRawMs.href = resolveRawExternalUrl(msParam, msDocParam) || '#';
+      }
+
+      let currentScale = 1.35;
+      let paperController = null;
+      let msController = null;
+      let unlocked = !msParam;
+      let userHasScrolled = false;
+      let ignoreScrollUntil = Date.now() + 700;
+      let autoSync = true;
+      let pageTagMap = new Map(); // paperPage -> { q, msPage }
+      let lastSyncedMsPage = 0;
+
+      // Mobile switcher
+      let activeMobilePane = 'paper';
+      function syncMobilePanes() {
+        const narrow = window.innerWidth <= 860 || document.documentElement.dataset.ui === 'phone';
+        const showSwitch = narrow && unlocked && Boolean(msParam);
+        mobileSwitch.classList.toggle('is-visible', showSwitch);
+        splitGrid.classList.toggle('unlocked-mobile', showSwitch);
+        if (showSwitch) {
+          paperPane.classList.toggle('mobile-hidden', activeMobilePane !== 'paper');
+          msPane.classList.toggle('mobile-hidden', activeMobilePane !== 'ms');
+        } else {
+          paperPane.classList.remove('mobile-hidden');
+          msPane.classList.remove('mobile-hidden');
+        }
+      }
+      mobileSwitch.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeMobilePane = b.dataset.mobilePane;
+          mobileSwitch.querySelectorAll('button').forEach((x) => x.classList.toggle('is-active', x === b));
+          syncMobilePanes();
+        });
+      });
+      window.addEventListener('resize', syncMobilePanes);
+
+      function updateLockButton(pct = 0) {
+        if (!msParam) {
+          btnLock.style.display = 'none';
+          return;
+        }
+        if (unlocked) {
+          btnLock.classList.add('is-ok');
+          btnLock.innerHTML = `${svg('eye-off')} <span>Hide Markscheme</span>`;
+          btnLock.title = 'Hide the markscheme again';
+        } else {
+          btnLock.classList.remove('is-ok');
+          btnLock.innerHTML = `${svg('lock')} <span>Markscheme locked · ${pct}%</span>`;
+          btnLock.title = 'Scroll to the end of the paper to reveal automatically, or click to unlock now';
+        }
+      }
+
+      btnSync.addEventListener('click', () => {
+        autoSync = !autoSync;
+        btnSync.textContent = autoSync ? 'Auto-sync: ON' : 'Auto-sync: OFF';
+        btnSync.classList.toggle('is-active', autoSync);
+        if (autoSync) syncMarkschemeToVisibleQuestion(true);
+      });
+
+      // Extract question -> first page map from PDF.js text layer
+      async function detectQuestionPages(pdfDoc, isMarkscheme = false) {
+        const qMap = new Map(); // qNum (string) -> pageNum (1-based)
+        const maxScan = Math.min(pdfDoc.numPages, 40);
+        const startPage = pdfDoc.numPages > 3 ? 2 : 1;
+        for (let p = startPage; p <= maxScan; p++) {
+          try {
+            const page = await pdfDoc.getPage(p);
+            const tc = await page.getTextContent();
+            const lines = [];
+            let curLine = '';
+            let lastY = null;
+            for (const item of tc.items) {
+              const y = Math.round(item.transform[5]);
+              if (lastY !== null && Math.abs(y - lastY) > 4) {
+                lines.push(curLine.trim());
+                curLine = item.str;
+              } else {
+                curLine += (curLine && !curLine.endsWith(' ') ? ' ' : '') + item.str;
+              }
+              lastY = y;
+            }
+            if (curLine.trim()) lines.push(curLine.trim());
+            const text = lines.join('\n');
+
+            // Look for "1. [Maximum mark: 6]" or "^1. " (paper) or "^1." / "Question 1" (markscheme)
+            const reList = isMarkscheme
+              ? [/(?:^|\n)\s*(?:Question\s+)?(\d{1,2})\.\s*(?:\(a\)|\[|\S)/g, /(?:^|\n)\s*(\d{1,2})\.\s*$/gm]
+              : [/(?:^|\n)\s*(\d{1,2})\.\s*\[Maximum mark:/gi, /(?:^|\n)\s*(\d{1,2})\.\s+[A-Z]/g];
+
+            for (const rx of reList) {
+              let m;
+              while ((m = rx.exec(text)) !== null) {
+                const qNum = String(parseInt(m[1], 10));
+                const n = Number(qNum);
+                if (n >= 1 && n <= 40 && !qMap.has(qNum)) {
+                  qMap.set(qNum, p);
+                }
+              }
+            }
+          } catch (_) {}
+        }
+        return qMap;
+      }
+
+      async function buildAutoSyncMap() {
+        // 1. Check optional manual sync-tags.json override first
+        try {
+          const res = await fetch(toAppUrl('/past-papers/pdf-library/sync-tags.json'), { cache: 'no-store' });
+          if (res.ok) {
+            const allTags = await res.json();
+            let key = decodeURIComponent(stripHash(paperParam));
+            for (const pfx of ['/past-papers/pdf-library/files/', 'past-papers/pdf-library/files/', 'files/', '/']) {
+              if (key.startsWith(pfx)) { key = key.slice(pfx.length); break; }
+            }
+            const entry = allTags[key];
+            if (entry && Array.isArray(entry.questions)) {
+              entry.questions.forEach((it) => {
+                if (it.paperPage && it.msPage) {
+                  pageTagMap.set(Number(it.paperPage), { q: String(it.q || ''), msPage: Number(it.msPage) });
+                }
+              });
+            }
+          }
+        } catch (_) {}
+
+        // 2. Auto-detect via PDF.js text layer if both docs are loaded and no manual map matched
+        if (pageTagMap.size === 0 && paperController?.pdfDoc && msController?.pdfDoc) {
+          const [paperQs, msQs] = await Promise.all([
+            detectQuestionPages(paperController.pdfDoc, false),
+            detectQuestionPages(msController.pdfDoc, true),
+          ]);
+          for (const [qNum, pPage] of paperQs.entries()) {
+            if (msQs.has(qNum) && !pageTagMap.has(pPage)) {
+              pageTagMap.set(pPage, { q: qNum, msPage: msQs.get(qNum) });
+            }
+          }
+        }
+
+        if (pageTagMap.size > 0 && unlocked) {
+          btnSync.style.display = '';
+        }
+      }
+
+      async function createPdfRenderer(container, rawUrl, targetPage, onMeta) {
+        container.innerHTML = '<div class="pane-msg">Loading PDF…</div>';
+        const fetchUrl = resolveFetchUrl(rawUrl);
+
+        // Try PDF.js first
+        if (window.pdfjsLib && fetchUrl) {
+          try {
+            const loadingTask = window.pdfjsLib.getDocument({
+              url: fetchUrl,
+              withCredentials: false,
+            });
+            const pdfDoc = await loadingTask.promise;
+            const total = pdfDoc.numPages;
+            onMeta(`${total} ${total === 1 ? 'page' : 'pages'}`);
+
+            container.innerHTML = '';
+            const cards = [];
+            const rendered = new Set();
+
+            for (let p = 1; p <= total; p++) {
+              const card = document.createElement('div');
+              card.className = 'pdf-page-card';
+              card.dataset.page = String(p);
+              card.innerHTML = `<div class="pdf-page-placeholder">Page ${p}</div>`;
+              container.appendChild(card);
+              cards.push(card);
+            }
+
+            async function renderPageNum(pageNum) {
+              if (rendered.has(pageNum)) return;
+              rendered.add(pageNum);
+              const card = cards[pageNum - 1];
+              if (!card) return;
+              try {
+                const page = await pdfDoc.getPage(pageNum);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const viewport = page.getViewport({ scale: currentScale * dpr });
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.floor(viewport.width);
+                canvas.height = Math.floor(viewport.height);
+                const ctx = canvas.getContext('2d');
+                await page.render({ canvasContext: ctx, viewport }).promise;
+                card.innerHTML = '';
+                card.appendChild(canvas);
+              } catch (err) {
+                rendered.delete(pageNum);
+              }
+            }
+
+            const io = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((en) => {
+                  if (en.isIntersecting) {
+                    const p = Number(en.target.dataset.page);
+                    renderPageNum(p);
+                    if (p + 1 <= total) renderPageNum(p + 1);
+                    if (p - 1 >= 1) renderPageNum(p - 1);
+                  }
+                });
+              },
+              { root: container, rootMargin: '600px 0px' }
+            );
+            cards.forEach((c) => io.observe(c));
+
+            const startP = targetPage > 0 && targetPage <= total ? targetPage : 1;
+            await renderPageNum(startP);
+            if (startP + 1 <= total) renderPageNum(startP + 1);
+
+            if (targetPage > 0 && cards[targetPage - 1]) {
+              ignoreScrollUntil = Date.now() + 800;
+              cards[targetPage - 1].scrollIntoView({ behavior: 'auto', block: 'start' });
+            }
+
+            return {
+              mode: 'pdfjs',
+              pdfDoc,
+              cards,
+              async reRenderAll() {
+                rendered.clear();
+                const vis = getVisiblePage(container, cards);
+                await renderPageNum(vis);
+                if (vis + 1 <= total) renderPageNum(vis + 1);
+                if (vis - 1 >= 1) renderPageNum(vis - 1);
+              },
+              scrollToPage(p, smooth = true) {
+                const c = cards[p - 1];
+                if (c) {
+                  renderPageNum(p);
+                  c.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+                }
+              },
+            };
+          } catch (pdfjsErr) {
+            // Fall through to offline PNG cache or iframe fallback
+          }
+        }
+
+        // Fallback 1: Offline pre-rendered PNG cache via /api/pdf-pages (iPhone file:// bundle)
+        if (!/^https?:\/\//i.test(stripHash(rawUrl))) {
+          try {
+            const res = await fetch(`/api/pdf-pages?file=${encodeURIComponent(stripHash(rawUrl))}`);
+            if (res.ok) {
+              const data = await res.json();
+              onMeta(`${data.pageCount} pages`);
+              container.innerHTML = '';
+              const cards = [];
+              (data.pages || []).forEach((src, idx) => {
+                const card = document.createElement('div');
+                card.className = 'pdf-page-card';
+                card.dataset.page = String(idx + 1);
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `Page ${idx + 1}`;
+                card.appendChild(img);
+                container.appendChild(card);
+                cards.push(card);
+              });
+              if (targetPage > 0 && cards[targetPage - 1]) {
+                ignoreScrollUntil = Date.now() + 800;
+                cards[targetPage - 1].scrollIntoView({ behavior: 'auto', block: 'start' });
+              }
+              return {
+                mode: 'png',
+                cards,
+                reRenderAll: async () => {},
+                scrollToPage(p, smooth = true) {
+                  cards[p - 1]?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+                },
+              };
+            }
+          } catch (_) {}
+        }
+
+        // Fallback 2: Native embedded iframe (for direct external PDFs when proxy is unavailable)
+        const directUrl = stripHash(rawUrl);
+        if (directUrl.toLowerCase().endsWith('.pdf')) {
+          onMeta('Embedded PDF');
+          container.style.padding = '0';
+          container.innerHTML = '';
+          const iframe = document.createElement('iframe');
+          iframe.className = 'pdf-iframe-fallback';
+          iframe.src = targetPage > 0 ? `${directUrl}#page=${targetPage}` : rawUrl;
+          iframe.title = 'PDF Document';
+          container.appendChild(iframe);
+          return { mode: 'iframe', cards: [], reRenderAll: async () => {}, scrollToPage() {} };
+        }
+
+        // Fallback 3: Clean external link card
+        onMeta('External');
+        const extHref = resolveRawExternalUrl(rawUrl, rawUrl === paperParam ? paperDocParam : msDocParam);
+        container.innerHTML = `
+          <div class="pane-msg">
+            <p>This PDF could not be loaded inline in this environment.</p>
+            <a class="ctrl-btn is-active" href="${esc(extHref)}" target="_blank" rel="noopener">${svg('external-link')} Open PDF in New Tab</a>
+          </div>`;
+        return null;
+      }
+
+      function getVisiblePage(container, cards) {
+        if (!cards || !cards.length) return 1;
+        const rect = container.getBoundingClientRect();
+        const anchorY = rect.top + rect.height * 0.25;
+        let best = 1;
+        let bestDist = Infinity;
+        for (const c of cards) {
+          const r = c.getBoundingClientRect();
+          if (r.top <= anchorY && r.bottom >= anchorY) return Number(c.dataset.page);
+          const dist = Math.min(Math.abs(r.top - anchorY), Math.abs(r.bottom - anchorY));
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = Number(c.dataset.page);
+          }
+        }
+        return best;
+      }
+
+      function syncMarkschemeToVisibleQuestion(force = false) {
+        if (!paperController?.cards?.length) return;
+        const curPage = getVisiblePage(paperScroll, paperController.cards);
+        const tag = pageTagMap.get(curPage);
+        paperHeading.textContent = tag ? `Question Paper · Q${tag.q}` : `Question Paper · Page ${curPage}`;
+
+        if (!unlocked || !msController || !autoSync || !tag) return;
+        if (!force && tag.msPage === lastSyncedMsPage) return;
+        lastSyncedMsPage = tag.msPage;
+        msHeading.textContent = `Markscheme · Q${tag.q}`;
+        msController.scrollToPage(tag.msPage, !force);
+      }
+
+      let msLoadStarted = false;
+      async function revealMarkscheme() {
+        if (!msParam) return;
+        unlocked = true;
+        splitGrid.classList.remove('single');
+        msPane.classList.remove('hidden');
+        updateLockButton(100);
+        syncMobilePanes();
+
+        if (!msLoadStarted) {
+          msLoadStarted = true;
+          msMeta.textContent = 'Loading…';
+          msController = await createPdfRenderer(msScroll, msParam, msTargetPage, (m) => {
+            msMeta.textContent = m;
+          });
+          await buildAutoSyncMap();
+          if (!msTargetPage) syncMarkschemeToVisibleQuestion(true);
+        } else if (pageTagMap.size > 0) {
+          btnSync.style.display = '';
+        }
+      }
+
+      function hideMarkscheme() {
+        if (!msParam) return;
+        unlocked = false;
+        splitGrid.classList.add('single');
+        msPane.classList.add('hidden');
+        btnSync.style.display = 'none';
+        activeMobilePane = 'paper';
+        syncMobilePanes();
+        const maxScroll = Math.max(1, paperScroll.scrollHeight - paperScroll.clientHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((paperScroll.scrollTop / maxScroll) * 100)));
+        updateLockButton(pct);
+      }
+
+      btnLock.addEventListener('click', () => {
+        if (unlocked) hideMarkscheme();
+        else revealMarkscheme();
+      });
+
+      function onPaperScroll() {
+        syncMarkschemeToVisibleQuestion(false);
+        if (unlocked || !msParam) return;
+        if (Date.now() < ignoreScrollUntil) return;
+        userHasScrolled = true;
+        const maxScroll = paperScroll.scrollHeight - paperScroll.clientHeight;
+        if (maxScroll <= 32) return;
+        const ratio = Math.min(1, Math.max(0, paperScroll.scrollTop / maxScroll));
+        const pct = Math.round(ratio * 100);
+        updateLockButton(pct);
+        if (userHasScrolled && paperScroll.scrollTop + paperScroll.clientHeight >= paperScroll.scrollHeight - 48) {
+          revealMarkscheme();
+        }
+      }
+
+      // Zoom controls
+      function applyZoom(delta) {
+        currentScale = Math.min(2.4, Math.max(0.75, +(currentScale + delta).toFixed(2)));
+        paperController?.reRenderAll();
+        msController?.reRenderAll();
+      }
+      document.getElementById('btn-zoom-in').addEventListener('click', () => applyZoom(0.2));
+      document.getElementById('btn-zoom-out').addEventListener('click', () => applyZoom(-0.2));
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (e.key === 'b' || e.key === 'B') {
+          if (btnBooklet.style.display !== 'none') bookletBackdrop.classList.toggle('is-open');
+        } else if (e.key === 'm' || e.key === 'M') {
+          if (msParam) {
+            if (unlocked) hideMarkscheme();
+            else revealMarkscheme();
+          }
+        } else if (e.key === 't' || e.key === 'T') {
+          btnClockToggle.click();
+        } else if (e.key === 'Escape') {
+          bookletBackdrop.classList.remove('is-open');
+        }
+      });
+
+      // Boot
+      if (!paperParam) {
+        paperMeta.textContent = 'No paper';
+        paperScroll.innerHTML = '<div class="pane-msg">No paper specified.</div>';
+        btnLock.style.display = 'none';
+        return;
+      }
+
+      updateLockButton(0);
+      paperScroll.addEventListener('scroll', onPaperScroll, { passive: true });
+      paperController = await createPdfRenderer(paperScroll, paperParam, paperTargetPage, (m) => {
+        paperMeta.textContent = m;
+      });
+      syncMobilePanes();
+    })();
+  </script>
+</body>
+</html>

@@ -1017,7 +1017,7 @@
             ${sideBySide ? (() => {
               const pMatch = q.pdfUrl.match(/#page=(\d+)/);
               const mMatch = q.markschemeUrl.match(/#page=(\d+)/);
-              const sideUrl = `/past-papers/pdf-library/viewer.html?paper=${encodeURIComponent(q.pdfUrl.split('#')[0])}&markscheme=${encodeURIComponent(q.markschemeUrl.split('#')[0])}${pMatch ? `&paperPage=${pMatch[1]}` : ''}${mMatch ? `&msPage=${mMatch[1]}` : ''}&title=${encodeURIComponent(q.label || 'PDF Practice')}`;
+              const sideUrl = `/past-papers/pdfs/viewer.html?subject=${encodeURIComponent(state.classSlug || '')}&paper=${encodeURIComponent(q.pdfUrl.split('#')[0])}&markscheme=${encodeURIComponent(q.markschemeUrl.split('#')[0])}${pMatch ? `&paperPage=${pMatch[1]}` : ''}${mMatch ? `&msPage=${mMatch[1]}` : ''}&title=${encodeURIComponent(q.label || 'Past Paper PDF')}`;
               return `<a class="icon-btn accent-btn" href="${M.escapeHtml(sideUrl)}">Side-by-Side Practice</a>`;
             })() : ''}
             <a class="icon-btn ${sideBySide || hasInlineParts ? '' : 'accent-btn'}" href="${M.escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener">Open Question PDF</a>
@@ -2418,12 +2418,10 @@
     backLink.href = state.classInfo.homeUrl || `/${slug}/`;
     backLink.innerHTML = `${I ? I.svg('arrow-left', 'ib-icon-sm') : '←'} ${M.escapeHtml(state.classInfo.shortCode || state.classInfo.name)}`;
 
-    const sourceSection = slug === 'physics' || slug === 'english';
     const subjectLibrary = ['computer-science', 'math-ai', 'english'].includes(slug);
     const paperLibraryLink = document.getElementById('paper-library-link');
-    paperLibraryLink.href = sourceSection ? `${backLink.href}#source-papers`
-      : subjectLibrary ? backLink.href : '/past-papers/pdf-library/index.html';
-    paperLibraryLink.innerHTML = `${I ? I.svg('file-text', 'ib-icon-sm') : ''} ${subjectLibrary ? 'Papers' : 'PDFs'}`;
+    paperLibraryLink.href = slug ? `${backLink.href}#source-papers` : '/past-papers/pdfs/';
+    paperLibraryLink.innerHTML = `${I ? I.svg('file-text', 'ib-icon-sm') : ''} PDFs`;
     const hasRatedQuestions = state.questions.some((q) => ['easy', 'medium', 'hard'].includes(q.difficulty));
     document.getElementById('filter-diff').style.display = subjectLibrary && !hasRatedQuestions ? 'none' : '';
 
