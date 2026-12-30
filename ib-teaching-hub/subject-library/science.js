@@ -1,5 +1,5 @@
 (() => {
-  const { esc, launchRandom } = window.SubjectLibrary;
+  const { bankUrl, esc, launchRandom } = window.SubjectLibrary;
   const I = window.IBIcons;
   const slug = document.body.dataset.subject;
   const themes = {
@@ -102,33 +102,61 @@
         a.order !== b.order ? a.order - b.order : a.title.localeCompare(b.title)
       );
 
+      const structuredBtnLabel = slug === 'physics' ? 'P2 / P1B' : 'P2';
+
       root.innerHTML = sortedGroups
         .map((g) => {
           const cardsHtml = g.topics
             .map((topic) => {
-              const lessonCount = topic.lessons.length;
               const pt = topic.pastPaperTopic;
               const qCount = pt ? pt.questionCount || 0 : 0;
+              const tc = (pt && pt.typeCounts) || {};
+              const mcqCount = tc.mcq || 0;
+              const structCount = tc.structured || 0;
               const solvedInTopic = pt ? (pt.questions || []).filter((q) => solvedMap[q.id]).length : 0;
               const pct = qCount ? Math.round((solvedInTopic / qCount) * 100) : 0;
+              const baseTopicUrl = bankUrl({ topic: topic.topicCode });
+              const mcqUrl = bankUrl({ topic: topic.topicCode, type: 'mcq' });
+              const structUrl = bankUrl({ topic: topic.topicCode, type: 'structured' });
 
-              const countParts = [];
-              if (qCount > 0) countParts.push(`${qCount} ${qCount === 1 ? 'question' : 'questions'}`);
-              if (lessonCount > 0) countParts.push(`${lessonCount} ${lessonCount === 1 ? 'lesson' : 'lessons'}`);
+              const actionBtns = [];
+              if (qCount > 0) {
+                actionBtns.push(
+                  `<button type="button" class="topic-act-btn act-rand" data-rand-topic="${esc(topic.topicCode)}" title="Random ${esc(topic.topicCode)} question" aria-label="Random ${esc(topic.topicCode)} question">${I ? I.svg('shuffle', 'ib-icon-sm') : '↻'}</button>`
+                );
+              }
+              if (mcqCount > 0) {
+                actionBtns.push(
+                  `<a class="topic-act-btn act-paper" href="${esc(mcqUrl)}" title="Paper 1A MCQ (${mcqCount})">P1A</a>`
+                );
+              }
+              if (structCount > 0) {
+                actionBtns.push(
+                  `<a class="topic-act-btn act-paper" href="${esc(structUrl)}" title="${esc(structuredBtnLabel)} (${structCount})">${esc(structuredBtnLabel)}</a>`
+                );
+              }
+
+              const hasHoverActions = actionBtns.length > 0;
+              const countText = qCount > 0
+                ? `${qCount} ${qCount === 1 ? 'question' : 'questions'}`
+                : 'No questions yet';
 
               return `
-                <button type="button" class="topic-card" data-topic="${esc(topic.topicCode)}">
+                <article class="topic-card" data-topic-url="${esc(baseTopicUrl)}" tabindex="0" role="link" aria-label="${esc(topic.topicCode)} ${esc(topic.topicTitle)}">
                   <div class="topic-card-top">
                     <span class="topic-code-lbl">${esc(topic.topicCode)}</span>
                     ${qCount > 0 ? `<span class="topic-progress-lbl">${solvedInTopic}/${qCount}</span>` : ''}
                   </div>
                   <h3 class="topic-card-title">${esc(topic.topicTitle)}</h3>
                   ${qCount > 0 ? `<div class="topic-prog-track"><div class="topic-prog-fill" style="width:${pct}%;"></div></div>` : ''}
-                  <div class="topic-card-footer">
-                    <span>${esc(countParts.join(' · ') || 'Empty')}</span>
-                    <span class="open-link">Open ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</span>
+                  <div class="topic-card-footer ${hasHoverActions ? 'has-hover-actions' : ''}">
+                    <div class="topic-footer-meta">
+                      <span>${esc(countText)}</span>
+                      <span class="open-link">Open ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</span>
+                    </div>
+                    ${hasHoverActions ? `<div class="topic-hover-actions">${actionBtns.join('')}</div>` : ''}
                   </div>
-                </button>
+                </article>
               `;
             })
             .join('');
@@ -142,136 +170,43 @@
                 </div>
                 <span class="theme-count">${g.topics.length} ${g.topics.length === 1 ? 'topic' : 'topics'}</span>
               </div>
-              <div class="topic-shelf">${cardsHtml}</div>
+              <div class="topic-shelf" data-count="${g.topics.length}">${cardsHtml}</div>
             </section>
           `;
         })
         .join('');
 
-      root.querySelectorAll('.topic-card').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const code = btn.getAttribute('data-topic');
-          if (code) window.location.hash = `topic=${encodeURIComponent(code)}`;
+      root.querySelectorAll('.topic-card[data-topic-url]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.topic-act-btn')) return;
+          const url = card.getAttribute('data-topic-url');
+          if (url) window.location.assign(url);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.target !== card) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const url = card.getAttribute('data-topic-url');
+            if (url) window.location.assign(url);
+          }
         });
       });
-    }
 
-    function renderTopicDetail(topic) {
-      const info = getThemeInfo(topic);
-      const cards = [];
-
-      topic.lessons.forEach((l) => {
-        const conceptChips = (l.concepts || [])
-          .slice(0, 4)
-          .map((c) => `<span class="tag-chip" style="cursor:default;">${esc(c)}</span>`)
-          .join('');
-        cards.push(`
-          <article class="lesson-card">
-            <div class="topic-card-top">
-              <span class="topic-code-lbl">${esc(l.topicCode)} · Lesson ${esc(l.lessonNumber)}</span>
-              <span class="badge ok">${esc(l.level)}</span>
-            </div>
-            <h3>${esc(l.title)}</h3>
-            <p>${esc(l.goal || '')}</p>
-            <div class="meta-row">
-              <span>${l.slideCounts.total} slides</span>
-              <span>${l.slideCounts.learn}L · ${l.slideCounts.check}C · ${l.slideCounts.solidify}F</span>
-            </div>
-            ${conceptChips ? `<div class="pills">${conceptChips}</div>` : ''}
-            <a class="launch-btn" href="dist/${esc(l.id)}.html">Open Presentation ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</a>
-          </article>
-        `);
+      root.querySelectorAll('[data-rand-topic]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          launchRandom({ topic: btn.dataset.randTopic }, btn);
+        });
       });
-
-      if (topic.pastPaperTopic) {
-        const structuredLabel = slug === 'physics' ? 'Structured (1B and 2)' : 'Paper 2';
-        const pt = topic.pastPaperTopic;
-        const dc = pt.difficultyCounts || {};
-        const tc = pt.typeCounts || {};
-        const solvedInTopic = (pt.questions || []).filter((q) => solvedMap[q.id]).length;
-
-        const breakdownParts = [
-          tc.structured ? `${tc.structured} ${structuredLabel}` : '',
-          tc.mcq ? `${tc.mcq} Paper 1 (MCQ)` : '',
-          `${pt.totalMarks} marks`
-        ].filter(Boolean);
-
-        const diffBadges = [
-          dc.easy ? `<span class="badge easy">${dc.easy} Easy</span>` : '',
-          dc.medium ? `<span class="badge medium">${dc.medium} Medium</span>` : '',
-          dc.hard ? `<span class="badge hard">${dc.hard} Hard</span>` : ''
-        ].filter(Boolean).join('');
-
-        const hasBoth = tc.structured > 0 && tc.mcq > 0;
-        const actionLinks = hasBoth
-          ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=structured">${structuredLabel} (${tc.structured})</a>
-              <a class="launch-btn pp-btn" style="flex:1;margin-top:0;" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}&type=mcq">Paper 1 MCQ (${tc.mcq})</a>
-            </div>`
-          : `<a class="launch-btn pp-btn" href="/past-papers/?class=${slug}&topic=${encodeURIComponent(pt.topicCode)}">Practice ${esc(pt.topicCode)} Past Papers ${I ? I.svg('arrow-right', 'ib-icon-sm') : '→'}</a>`;
-
-        cards.push(`
-          <article class="lesson-card pp-card">
-            <div class="topic-card-top">
-              <span class="topic-code-lbl">Past Paper Bank · ${esc(pt.topicCode)}</span>
-              <span class="badge ok">${solvedInTopic} / ${pt.questionCount} solved</span>
-            </div>
-            <h3>${esc(pt.topicTitle)} — Exam Questions</h3>
-            <p>${slug === 'physics' ? 'Worked practice and links to source exam questions.' : 'Step-by-step practice with revealable solutions and markscheme notes.'}</p>
-            <div class="meta-row">
-              <span>${esc(breakdownParts.join(' · '))}</span>
-            </div>
-            ${diffBadges ? `<div class="pills">${diffBadges}</div>` : ''}
-            ${actionLinks}
-          </article>
-        `);
-      }
-
-      const pt = topic.pastPaperTopic;
-      const solvedInTopic = pt ? (pt.questions || []).filter((q) => solvedMap[q.id]).length : 0;
-      const randTopicBtn = pt && pt.questionCount > 0
-        ? `<button type="button" class="btn-action" id="btn-rand-topic">${I ? I.svg('shuffle', 'ib-icon-sm') : ''} Random ${esc(topic.topicCode)} Q</button>`
-        : '';
-
-      const headerMeta = [
-        topic.lessons.length ? `${topic.lessons.length} ${topic.lessons.length === 1 ? 'lesson' : 'lessons'}` : '',
-        pt ? `${pt.questionCount} past paper Qs` : '',
-        pt ? `${solvedInTopic}/${pt.questionCount} solved` : ''
-      ].filter(Boolean);
-
-      root.innerHTML = `
-        <div class="detail-bar">
-          <button type="button" class="back-themes-btn" id="btn-back-themes">${I ? I.svg('arrow-left', 'ib-icon-sm') : '←'} All Themes</button>
-          ${randTopicBtn}
-        </div>
-        <div class="detail-header">
-          <div>
-            <div class="meta-code">${esc(topic.topicCode)}${headerMeta.length ? ' · ' + esc(headerMeta.join(' · ')) : ''}</div>
-            <h2>${esc(topic.topicTitle)}</h2>
-            <div class="detail-theme-sub">${esc(info.title)}</div>
-          </div>
-        </div>
-        <div class="lesson-grid">${cards.join('')}</div>
-      `;
-
-      document.getElementById('btn-back-themes').addEventListener('click', () => {
-        history.pushState(null, '', window.location.pathname + window.location.search);
-        renderView();
-      });
-      const randBtn = document.getElementById('btn-rand-topic');
-      if (randBtn) {
-        randBtn.addEventListener('click', () => launchRandom({ topic: topic.topicCode }, randBtn));
-      }
     }
 
     function renderView() {
       const code = getHashTopic();
       if (code && topicByCode.has(code)) {
-        renderTopicDetail(topicByCode.get(code));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        renderThemeRows();
+        window.location.replace(bankUrl({ topic: code }));
+        return;
       }
+      renderThemeRows();
     }
 
     window.addEventListener('hashchange', renderView);
