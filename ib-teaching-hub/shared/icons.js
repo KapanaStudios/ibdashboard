@@ -341,6 +341,244 @@ window.IBIcons = (() => {
       <path d="M16.2 4.2c-1.8 0-2.8 1.2-3.2 3.9l-2 7.8c-.4 2.7-1.4 3.9-3.2 3.9"/>
       <circle cx="16.8" cy="4.6" r="1" fill="currentColor" stroke="none"/>
       <circle cx="7.2" cy="19.4" r="1" fill="currentColor" stroke="none"/>
+    `,
+    // Physics Topic Icons
+    'force-vectors': `
+      <rect x="7.5" y="8.5" width="7" height="7" rx="1.2"/>
+      <line x1="14.5" y1="12" x2="21" y2="12"/>
+      <polyline points="18.2 9.2 21 12 18.2 14.8"/>
+      <line x1="7.5" y1="12" x2="3" y2="12"/>
+    `,
+    rotation: `
+      <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/>
+      <polyline points="17.5 3.5 17.5 7.2 13.8 7.2"/>
+      <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+    `,
+    lightcone: `
+      <line x1="12" y1="3" x2="12" y2="21"/>
+      <line x1="3.5" y1="12" x2="20.5" y2="12"/>
+      <line x1="5" y1="5" x2="19" y2="19"/>
+      <line x1="19" y1="5" x2="5" y2="19"/>
+    `,
+    'globe-rays': `
+      <path d="M4.5 18.5a8.5 8.5 0 0 1 15 0"/>
+      <line x1="3" y1="18.5" x2="21" y2="18.5"/>
+      <line x1="8" y1="4.5" x2="10.5" y2="9"/>
+      <polyline points="8.3 8.5 10.6 9.1 11.2 6.8"/>
+      <line x1="16" y1="4.5" x2="13.5" y2="9"/>
+    `,
+    piston: `
+      <path d="M6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V5"/>
+      <line x1="6" y1="10" x2="18" y2="10"/>
+      <line x1="12" y1="3.5" x2="12" y2="10"/>
+      <circle cx="9.5" cy="15.5" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="14.5" cy="14" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="12.5" cy="17.2" r="1" fill="currentColor" stroke="none"/>
+    `,
+    'pv-cycle': `
+      <path d="M4.5 4v15.5H20"/>
+      <path d="M8.5 8.5c4.5.2 7.2 2.2 8.8 5.2l-1.3 2.3c-3.8-.5-6.2-2.2-7.5-4.5z"/>
+    `,
+    circuit: `
+      <path d="M4 12h3.5l1.3-3 2.2 6 2.2-6 1.3 3H20"/>
+      <path d="M4 12v6h6.5"/>
+      <path d="M20 12v6h-6.5"/>
+      <line x1="10.5" y1="15.5" x2="10.5" y2="20.5"/>
+      <line x1="13.5" y1="16.8" x2="13.5" y2="19.2"/>
+    `,
+    pendulum: `
+      <line x1="6" y1="4" x2="18" y2="4"/>
+      <line x1="12" y1="4" x2="15.5" y2="15"/>
+      <circle cx="16.3" cy="17.4" r="2.5"/>
+      <path d="M7 16.5a8.5 8.5 0 0 0 5.5 2.5" stroke-dasharray="2 2"/>
+    `,
+    diffraction: `
+      <line x1="6" y1="4" x2="6" y2="9.5"/>
+      <line x1="6" y1="14.5" x2="6" y2="20"/>
+      <path d="M9.5 9a4.5 4.5 0 0 1 0 6"/>
+      <path d="M13 6.5a8 8 0 0 1 0 11"/>
+      <path d="M16.5 4.5a11.2 11.2 0 0 1 0 15"/>
+    `,
+    'standing-wave': `
+      <line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="2 2"/>
+      <path d="M3 12c2.2-5 6.8-5 9 0s6.8 5 9 0"/>
+      <path d="M3 12c2.2 5 6.8 5 9 0s6.8-5 9 0"/>
+    `,
+    doppler: `
+      <circle cx="15.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+      <circle cx="14" cy="12" r="4"/>
+      <circle cx="12" cy="12" r="7.5"/>
+      <line x1="18.5" y1="12" x2="21.5" y2="12"/>
+    `,
+    orbit: `
+      <circle cx="12" cy="12" r="3"/>
+      <ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-25 12 12)"/>
+      <circle cx="19" cy="8.5" r="1.5" fill="currentColor" stroke="none"/>
+    `,
+    dipole: `
+      <circle cx="6.5" cy="12" r="2.6"/>
+      <circle cx="17.5" cy="12" r="2.6"/>
+      <path d="M8.5 9.8c2-2.8 5-2.8 7 0"/>
+      <path d="M8.5 14.2c2 2.8 5 2.8 7 0"/>
+      <line x1="9.1" y1="12" x2="14.9" y2="12"/>
+    `,
+    lorentz: `
+      <path d="M4 18.5c0-6.5 4.8-11 11.5-11h3"/>
+      <polyline points="15.5 4.8 18.5 7.5 15.5 10.2"/>
+      <circle cx="12" cy="16" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="17" cy="16" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="17" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+    `,
+    coil: `
+      <path d="M3 12h3.5c0-4 2.5-4 2.5 0s2.5 4 2.5 0 2.5-4 2.5 0 2.5 4 2.5 0H21"/>
+      <path d="M7.5 6.5h9"/>
+      <polyline points="14 4.2 16.5 6.5 14 8.8"/>
+    `,
+    'bohr-atom': `
+      <circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="12" r="5.2"/>
+      <circle cx="12" cy="12" r="8.8"/>
+      <circle cx="18.2" cy="5.8" r="1.4" fill="currentColor" stroke="none"/>
+    `,
+    photon: `
+      <path d="M3.5 7l2-1.8 2 3.2 2-3.2 2 1.8"/>
+      <line x1="12" y1="4" x2="12" y2="20"/>
+      <line x1="12" y1="12" x2="20" y2="7.5"/>
+      <polyline points="17 6.8 20 7.5 19.2 10.5"/>
+    `,
+    'decay-curve': `
+      <path d="M4.5 4v15.5H20"/>
+      <path d="M6.5 6c2 7.5 5.5 11.5 12.5 12.2"/>
+    `,
+    fission: `
+      <circle cx="9.5" cy="12" r="2.8"/>
+      <line x1="3" y1="12" x2="6.7" y2="12"/>
+      <line x1="12" y1="10.2" x2="16.2" y2="7.5"/>
+      <line x1="12" y1="13.8" x2="16.2" y2="16.5"/>
+      <circle cx="18" cy="6.5" r="2"/>
+      <circle cx="18" cy="17.5" r="2"/>
+    `,
+    'star-fusion': `
+      <circle cx="12" cy="12" r="3.5"/>
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+    `,
+    // Math AA HL Paper & Cluster Icons
+    calculator: `
+      <rect x="5" y="3" width="14" height="18" rx="2"/>
+      <rect x="8" y="6" width="8" height="3.5" rx="0.6"/>
+      <circle cx="8.8" cy="13" r="0.9" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="13" r="0.9" fill="currentColor" stroke="none"/>
+      <circle cx="15.2" cy="13" r="0.9" fill="currentColor" stroke="none"/>
+      <circle cx="8.8" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+      <circle cx="15.2" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+    `,
+    sigma: `
+      <polyline points="18 5.5 6.5 5.5 13 12 6.5 18.5 18 18.5"/>
+    `,
+    'exp-log': `
+      <path d="M4.5 4v15.5H20"/>
+      <path d="M6 17.5c5.5-.4 9-3.8 11.8-12"/>
+    `,
+    'proof-tree': `
+      <circle cx="12" cy="5.5" r="1.8"/>
+      <circle cx="7.5" cy="12" r="1.8"/>
+      <circle cx="16.5" cy="12" r="1.8"/>
+      <circle cx="5" cy="18.5" r="1.8"/>
+      <circle cx="12" cy="18.5" r="1.8"/>
+      <circle cx="19" cy="18.5" r="1.8"/>
+      <line x1="10.8" y1="7" x2="8.5" y2="10.5"/>
+      <line x1="13.2" y1="7" x2="15.5" y2="10.5"/>
+    `,
+    argand: `
+      <line x1="4" y1="16.5" x2="20" y2="16.5"/>
+      <line x1="7.5" y1="4" x2="7.5" y2="20"/>
+      <line x1="7.5" y1="16.5" x2="17" y2="7"/>
+      <circle cx="17" cy="7" r="1.6" fill="currentColor" stroke="none"/>
+      <path d="M11.5 16.5a4 4 0 0 0-1.2-2.8"/>
+    `,
+    mapping: `
+      <ellipse cx="6.8" cy="12" rx="3" ry="6.5"/>
+      <ellipse cx="17.2" cy="12" rx="3" ry="6.5"/>
+      <line x1="9.8" y1="9.5" x2="14.2" y2="9.5"/>
+      <polyline points="12.5 7.8 14.2 9.5 12.5 11.2"/>
+      <line x1="9.8" y1="14.5" x2="14.2" y2="14.5"/>
+    `,
+    parabola: `
+      <path d="M4 18.5h16"/>
+      <path d="M12 4.5v15"/>
+      <path d="M5.5 6.5c2.2 12 10.8 12 13 0"/>
+    `,
+    asymptote: `
+      <line x1="12" y1="4" x2="12" y2="20" stroke-dasharray="2.2 2.2"/>
+      <line x1="4" y1="12" x2="20" y2="12" stroke-dasharray="2.2 2.2"/>
+      <path d="M13.8 4.8c.5 4.2 2 5.4 5.8 5.7"/>
+      <path d="M10.2 19.2c-.5-4.2-2-5.4-5.8-5.7"/>
+    `,
+    transform: `
+      <path d="M4.5 16.5c2-6 4.5-6 6.5 0"/>
+      <path d="M12.5 12.5c2-6 4.5-6 6.5 0"/>
+      <line x1="9" y1="9.5" x2="13.5" y2="7"/>
+      <polyline points="11.2 6.3 13.5 7 12.8 9.2"/>
+    `,
+    'cube-3d': `
+      <polygon points="12 3.5 19.5 7.8 19.5 16.2 12 20.5 4.5 16.2 4.5 7.8 12 3.5"/>
+      <polyline points="4.5 7.8 12 12 19.5 7.8"/>
+      <line x1="12" y1="12" x2="12" y2="20.5"/>
+    `,
+    'unit-circle': `
+      <circle cx="12" cy="12" r="7.8"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="12" y1="3" x2="12" y2="21"/>
+      <line x1="12" y1="12" x2="17.5" y2="6.5"/>
+    `,
+    'vector-3d': `
+      <line x1="8" y1="15.5" x2="8" y2="4.5"/>
+      <line x1="8" y1="15.5" x2="20" y2="15.5"/>
+      <line x1="8" y1="15.5" x2="4" y2="19.5"/>
+      <line x1="8" y1="15.5" x2="17.5" y2="6.5"/>
+      <polyline points="13.8 6.3 17.5 6.5 17.2 10.2"/>
+    `,
+    'scatter-reg': `
+      <path d="M4.5 4v15.5H20"/>
+      <line x1="6.5" y1="16.5" x2="18.5" y2="6.5"/>
+      <circle cx="8" cy="13.2" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="11.5" cy="14" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="13" cy="9.2" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="16.8" cy="10.2" r="1.1" fill="currentColor" stroke="none"/>
+    `,
+    venn: `
+      <circle cx="9.2" cy="12" r="5.8"/>
+      <circle cx="14.8" cy="12" r="5.8"/>
+    `,
+    'bell-curve': `
+      <line x1="3.5" y1="18.5" x2="20.5" y2="18.5"/>
+      <path d="M4 18c3 0 4.5-12 8-12s5 12 8 12"/>
+    `,
+    'tangent-slope': `
+      <path d="M4.5 18c2.8-8.5 7.5-12 14.5-12"/>
+      <line x1="5" y1="12.5" x2="16.5" y2="4.5"/>
+      <circle cx="10.6" cy="8.6" r="1.5" fill="currentColor" stroke="none"/>
+    `,
+    extrema: `
+      <path d="M3.5 16.5c2.2-9 5.2-9 7.8-2.5s5.6 6.5 9.2-6.5"/>
+      <circle cx="7.4" cy="9.8" r="1.5" fill="currentColor" stroke="none"/>
+      <circle cx="14.5" cy="15.8" r="1.5" fill="currentColor" stroke="none"/>
+    `,
+    'area-curve': `
+      <path d="M4.5 4.5v15H20"/>
+      <path d="M6.5 14c3-6 7.5-7 11.5-3.5"/>
+      <line x1="9" y1="11.2" x2="9" y2="19.5"/>
+      <line x1="12.5" y1="9.2" x2="12.5" y2="19.5"/>
+      <line x1="16" y1="9.6" x2="16" y2="19.5"/>
+    `,
+    'slope-field': `
+      <line x1="4.5" y1="8.5" x2="7.5" y2="6.5"/>
+      <line x1="10.5" y1="8.5" x2="13.5" y2="7.2"/>
+      <line x1="16.5" y1="7.5" x2="19.5" y2="5.5"/>
+      <line x1="4.5" y1="17.5" x2="7.5" y2="15.5"/>
+      <line x1="16.5" y1="17.5" x2="19.5" y2="15.5"/>
+      <path d="M5 15.5c4.5-2.2 8.5-3 14-6.5"/>
     `
   };
 
