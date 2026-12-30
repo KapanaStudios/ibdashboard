@@ -5,6 +5,11 @@
 window.IBSetupWizard = (() => {
   const I = window.IBIcons;
   const S = window.IBSettings;
+  const Sub = window.IBSubjects;
+
+  function subjectAttrs(slug, color) {
+    return Sub ? Sub.attrs(slug, color) : `data-subject="${esc(slug)}"`;
+  }
 
   const MIX_OPTIONS = [
     { value: 20, label: 'Balanced', sub: '80% Struct · 20% MCQ' },
@@ -255,7 +260,7 @@ window.IBSetupWizard = (() => {
           <button
             type="button"
             class="ib-setup-cls-card ${selected ? 'selected' : ''}"
-            data-subject="${esc(cls.slug)}"
+            ${subjectAttrs(cls.slug, cls.color)}
             data-toggle-cls="${esc(cls.slug)}"
             data-morph-slug="${esc(cls.slug)}"
             style="--stagger:${idx};"
@@ -356,7 +361,7 @@ window.IBSetupWizard = (() => {
             : `${selectedSet.size} of ${themes.length} topics`;
 
         return `
-          <div class="ib-setup-acc ${isOpen ? 'open' : ''}" data-subject="${esc(cls.slug)}" data-morph-slug="${esc(cls.slug)}">
+          <div class="ib-setup-acc ${isOpen ? 'open' : ''}" ${subjectAttrs(cls.slug, cls.color)} data-morph-slug="${esc(cls.slug)}">
             <div
               class="ib-setup-acc-head ${hasMultiple ? '' : 'is-static'}"
               ${hasMultiple ? `role="button" tabindex="0" data-toggle-acc="${esc(cls.slug)}" aria-expanded="${isOpen ? 'true' : 'false'}"` : ''}
@@ -399,7 +404,7 @@ window.IBSetupWizard = (() => {
           <button
             type="button"
             class="ib-setup-daily-pill ${on ? 'active' : ''}"
-            data-subject="${esc(cls.slug)}"
+            ${subjectAttrs(cls.slug, cls.color)}
             data-toggle-daily="${esc(cls.slug)}"
             aria-pressed="${on ? 'true' : 'false'}"
           >

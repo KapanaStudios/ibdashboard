@@ -2399,11 +2399,20 @@
     state.topics = bank.topics || [];
     state.questions = bank.questions || [];
 
-    // Apply class subject theme (automatically adapts Light & Dark mineral accents via tokens.css)
-    document.body.dataset.subject = slug;
+    // Apply class subject theme (automatically adapts Classic/Warm Light & Dark accents via tokens.css)
+    if (window.IBSubjects) {
+      window.IBSubjects.apply(document.body, slug, state.classInfo && state.classInfo.color);
+    } else {
+      document.body.dataset.subject = slug;
+    }
     document.documentElement.style.removeProperty('--cls-accent');
     document.documentElement.style.removeProperty('--cls-soft');
     document.title = `${state.classInfo.name} — Past Paper Practice`;
+
+    const subjectIconEl = document.getElementById('topbar-subject-icon');
+    if (subjectIconEl && I) {
+      subjectIconEl.innerHTML = I.subject(slug, 'sm');
+    }
 
     const backLink = document.getElementById('btn-class-home');
     backLink.href = state.classInfo.homeUrl || `/${slug}/`;

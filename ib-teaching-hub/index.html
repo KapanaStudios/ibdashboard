@@ -224,6 +224,9 @@
       cursor: pointer;
       transition: border-color 0.14s, color 0.14s;
     }
+    .daily-picker-btn[hidden] {
+      display: none;
+    }
     .daily-picker-btn:hover,
     .daily-picker-btn[aria-expanded="true"] {
       border-color: var(--border-strong);
@@ -256,6 +259,11 @@
       cursor: pointer;
       transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
+    .daily-opt-pill:hover:not(:disabled):not(.active) {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-subtle);
+    }
     .daily-opt-pill.active {
       border-color: var(--accent);
       color: var(--accent);
@@ -267,22 +275,29 @@
       cursor: not-allowed;
     }
 
-    /* Flattened Daily Items (Separated by Hairlines) */
+    /* Flattened Daily Items (Separated by Hairlines + Left Subject Accent) */
     .daily-cards-list {
       display: flex;
       flex-direction: column;
     }
     .daily-class-card {
-      padding: 15px 0;
+      padding: 14px 10px 14px 14px;
       border-top: 1px solid var(--border);
+      border-left: 3px solid var(--accent-border);
+      border-radius: 0 var(--radius-ctrl) var(--radius-ctrl) 0;
       display: flex;
       flex-direction: column;
       gap: 9px;
       min-width: 0;
       max-width: 100%;
+      transition: border-left-color 0.14s, background 0.14s;
+    }
+    .daily-class-card:hover {
+      border-left-color: var(--accent);
+      background: var(--accent-subtle);
     }
     .daily-class-card:last-child {
-      padding-bottom: 2px;
+      padding-bottom: 12px;
     }
     .daily-card-top {
       display: flex;
@@ -298,6 +313,10 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: color 0.14s;
+    }
+    .daily-class-card:hover .daily-cls-name {
+      color: var(--accent);
     }
     .daily-q-title {
       font-family: var(--font-serif);
@@ -349,23 +368,22 @@
       transition: border-color 0.14s, color 0.14s, background 0.14s, filter 0.14s;
     }
     .btn-sm:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-      background: var(--surface-alt);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-subtle);
     }
     .btn-sm.primary {
       background: var(--accent);
-      color: #fffdf9;
+      color: var(--accent-ink);
       border-color: transparent;
       font-weight: 600;
     }
-    [data-theme="dark"] .btn-sm.primary { color: #151412; }
     .btn-sm.primary:hover {
       filter: brightness(1.08);
       background: var(--accent);
-      color: #fffdf9;
+      color: var(--accent-ink);
+      border-color: transparent;
     }
-    [data-theme="dark"] .btn-sm.primary:hover { color: #151412; }
     .btn-sm.done-btn {
       background: var(--ok-bg);
       color: var(--ok);
@@ -390,7 +408,7 @@
       width: 68px;
       height: 4px;
       border-radius: 999px;
-      background: var(--surface-alt);
+      background: var(--accent-subtle, var(--surface-alt));
       overflow: hidden;
     }
     .prog-fill {
@@ -545,17 +563,28 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 6px 0;
+      padding: 6px 0 6px 9px;
       border-top: 1px solid var(--border);
+      border-left: 2.5px solid var(--accent-border);
+      transition: border-left-color 0.14s;
+    }
+    .cal-detail-item:hover {
+      border-left-color: var(--accent);
+    }
+    .cal-detail-item strong {
+      color: var(--accent);
     }
     .cal-detail-item a {
       color: var(--text);
       text-decoration: none;
       font-weight: 500;
     }
-    .cal-detail-item a:hover { text-decoration: underline; }
+    .cal-detail-item a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
 
-    /* Class Cards (Decluttered — no nested boxes or pill clouds) */
+    /* Class Cards (Decluttered — natural subject hairline & hover presence) */
     .class-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
@@ -564,6 +593,7 @@
     .class-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 2.5px solid var(--accent-border);
       border-radius: var(--radius-card);
       padding: 20px 22px;
       display: flex;
@@ -577,7 +607,13 @@
     .class-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
-      border-color: var(--border-strong);
+      border-color: var(--accent-border);
+      border-top-color: var(--accent);
+    }
+    .class-card .meta-code {
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .cls-top {
       display: flex;
@@ -626,7 +662,7 @@
       width: 100%;
       height: 4px;
       border-radius: 999px;
-      background: var(--surface-alt);
+      background: var(--accent-subtle, var(--surface-alt));
       overflow: hidden;
     }
     .cls-prog-fill {
@@ -651,7 +687,7 @@
       gap: 6px;
       text-decoration: none;
       background: var(--accent);
-      color: #fffdf9;
+      color: var(--accent-ink);
       font-weight: 600;
       font-size: 13px;
       padding: 8px 14px;
@@ -659,7 +695,6 @@
       white-space: nowrap;
       transition: filter 0.14s;
     }
-    [data-theme="dark"] .open-class-btn { color: #151412; }
     .open-class-btn:hover { filter: brightness(1.08); }
     .open-pp-btn {
       display: inline-flex;
@@ -678,9 +713,9 @@
       transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
     .open-pp-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-      background: var(--surface-alt);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-subtle);
     }
     .open-starred-btn {
       display: inline-flex;
@@ -750,6 +785,7 @@
     .quick-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 2.5px solid var(--accent-border);
       border-radius: var(--radius-card);
       padding: 16px 18px;
       display: flex;
@@ -760,11 +796,13 @@
       box-shadow: var(--shadow);
       min-width: 0;
       max-width: 100%;
-      transition: transform 0.12s, border-color 0.14s;
+      transition: transform 0.12s, border-color 0.14s, box-shadow 0.14s;
     }
     .quick-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-strong);
+      border-color: var(--accent-border);
+      border-top-color: var(--accent);
+      box-shadow: var(--shadow-hover);
     }
     .quick-eyebrow {
       display: flex;
@@ -1098,6 +1136,10 @@
 
   <script>
     const I = window.IBIcons;
+    const Sub = window.IBSubjects;
+    function subjectAttrs(slug, color) {
+      return Sub ? Sub.attrs(slug, color) : `data-subject="${esc(slug)}"`;
+    }
 
     // Hydrate static UI icons
     document.getElementById('nav-bank-link').innerHTML = `${I.svg('book')} Past Paper Bank`;
@@ -1201,7 +1243,7 @@
             <button
               type="button"
               class="daily-opt-pill ${opt.selected ? 'active' : ''}"
-              data-subject="${esc(opt.classSlug)}"
+              ${subjectAttrs(opt.classSlug, opt.color)}
               data-daily-opt="${esc(opt.classSlug)}"
               ${opt.hasQuestions ? '' : 'disabled title="No past papers yet"'}
             >${checkIcon} ${esc(opt.className)}</button>
@@ -1261,7 +1303,7 @@
           const pct = card.totalQuestions ? Math.round((card.solvedCount / card.totalQuestions) * 100) : 0;
           if (!card.hasQuestions || !card.dailyQuestion) {
             return `
-              <article class="daily-class-card" data-subject="${esc(card.classSlug)}">
+              <article class="daily-class-card" ${subjectAttrs(card.classSlug, card.color)}>
                 <div class="daily-card-top">
                   <span class="daily-cls-name">${I.subject(card.classSlug, 'sm')} ${esc(card.className)}</span>
                   <span class="badge">No papers yet</span>
@@ -1297,7 +1339,7 @@
               : '';
 
           return `
-            <article class="daily-class-card" data-subject="${esc(card.classSlug)}">
+            <article class="daily-class-card" ${subjectAttrs(card.classSlug, card.color)}>
               <div class="daily-card-top">
                 <span class="daily-cls-name">${I.subject(card.classSlug, 'sm')} ${esc(card.className)} ${themeBadge}</span>
                 ${
@@ -1404,9 +1446,9 @@
       const itemsHtml = rec.items
         .map(
           (it) => `
-          <div class="cal-detail-item">
+          <div class="cal-detail-item" ${subjectAttrs(it.classSlug, it.color)}>
             <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-              <span data-subject="${esc(it.classSlug)}" style="color:var(--accent);display:inline-flex;">${I.svg(it.classSlug, 'ib-icon-sm')}</span>
+              <span style="color:var(--accent);display:inline-flex;flex-shrink:0;">${I.svg(it.classSlug, 'ib-icon-sm')}</span>
               <span class="cal-detail-title">
                 <strong>${esc(it.className)}:</strong>
                 <a href="${esc(it.url)}">${esc(it.label)}</a>
@@ -1517,7 +1559,7 @@
               : '';
 
           return `
-            <article class="class-card" data-subject="${esc(cls.slug)}">
+            <article class="class-card" ${subjectAttrs(cls.slug, cls.color)}>
               <div class="cls-top">
                 <div class="cls-icon-wrap">
                   ${I.subject(cls.slug)}
@@ -1556,7 +1598,7 @@
           .map(({ cls, l }) => {
             const sc = l.slideCounts || { total: 0, learn: 0, check: 0, solidify: 0 };
             return `
-              <a class="quick-card" data-subject="${esc(cls.slug)}" href="${esc(l.url)}">
+              <a class="quick-card" ${subjectAttrs(cls.slug, cls.color)} href="${esc(l.url)}">
                 <div class="quick-eyebrow">
                   <span class="quick-subject-lbl">${I.svg(cls.slug, 'ib-icon-sm')} ${esc(cls.name)}</span>
                   <span>${esc(l.topicCode)} · L${esc(l.lessonNumber)}</span>

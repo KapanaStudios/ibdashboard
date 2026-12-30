@@ -93,6 +93,10 @@ window.SubjectLibrary = (() => {
     })
     .then(({ classes }) => {
       const subject = classes.find((entry) => entry.slug === slug);
+      if (!subject) return;
+      if (window.IBSubjects) {
+        window.IBSubjects.apply(document.body, slug, subject.color);
+      }
       const { pastPaperCount, pastPaperMarks, solvedPastPaperCount, starredPastPaperCount = 0 } = subject;
       summary.textContent = pastPaperCount
         ? `${pastPaperCount} questions · ${pastPaperMarks} marks · ${solvedPastPaperCount} / ${pastPaperCount} solved`

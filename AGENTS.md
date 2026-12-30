@@ -8,8 +8,8 @@ Read **[DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)** before creating or modifying any
    - Every UI addition must work cleanly in **all 4 combinations**:
      - **Classic** (`data-style="classic"`, default) — Light & Dark
      - **Warm Academic** (`data-style="warm"`) — Light & Dark
-   - Always import `/shared/tokens.css` and load `/shared/icons.js` (which syncs `localStorage['ib-hub-style']` across all pages).
-   - Use semantic CSS variables from `ib-teaching-hub/shared/tokens.css` (`--bg`, `--surface`, `--surface-alt`, `--border`, `--text`, `--muted`, `--subtle`, `--accent`, `--ok`, `--warn`, `--danger`, `--solid`, `--radius-card`, `--radius-ctrl`, `--radius-pill`, `--shadow`, `--font-serif`, `--font-sans`, `--font-mono`). Never hardcode hex colors or override subject accents with inline styles—set `data-subject="<slug>"` instead.
+   - Always import `/shared/tokens.css` and load `/shared/icons.js` (which syncs `localStorage['ib-hub-style']` across all pages and exposes `window.IBIcons`, `window.IBSubjects`, and `window.IBSettings`).
+   - Use semantic CSS variables from `ib-teaching-hub/shared/tokens.css` (`--bg`, `--surface`, `--surface-alt`, `--border`, `--text`, `--muted`, `--subtle`, `--accent`, `--accent-ink`, `--accent-subtle`, `--accent-bg`, `--accent-border`, `--accent-ring`, `--ok`, `--ok-ink`, `--warn`, `--danger`, `--danger-ink`, `--solid`, `--radius-card`, `--radius-ctrl`, `--radius-pill`, `--shadow`, `--font-serif`, `--font-sans`, `--font-mono`). Never hardcode hex colors or override subject accents with inline styles—set `data-subject="<slug>"` (and `data-color="<slot>"` via `window.IBSubjects`) instead, and verify changes with `python3 ib-teaching-hub/scripts/check_color_tokens.py`.
    - When a component needs distinct visual treatment per theme, define Warm Academic as the base (or `[data-style="warm"]`) and Classic overrides under `[data-style="classic"]`.
    - If you add new files under `ib-teaching-hub/shared/`, allowlist them in `ib-teaching-hub/serve.py`.
 

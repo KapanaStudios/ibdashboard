@@ -15,11 +15,14 @@
   --text-subtle: var(--subtle);
 
   /* Desaturated Mineral Accents (Default: Physics Slate-Cobalt) */
-  --accent: #2c5282;
-  --accent-bg: rgba(44, 82, 130, 0.10);
-  --accent-border: rgba(44, 82, 130, 0.24);
-  --cls-accent: var(--accent);
-  --cls-soft: var(--accent-bg);
+  --accent-rgb: 44, 82, 130;
+  --accent-ink: #fffdf9;
+  --ok-ink: #fffdf9;
+  --danger-ink: #fffdf9;
+  --accent-subtle-alpha: 0.055;
+  --accent-bg-alpha: 0.10;
+  --accent-border-alpha: 0.26;
+  --accent-ring-alpha: 0.30;
 
   /* Semantic Status Pigments */
   --ok: #2f6f5e;
@@ -38,22 +41,16 @@
   --solid-bg: rgba(107, 70, 122, 0.10);
   --solid-border: rgba(107, 70, 122, 0.24);
 
-  /* Legacy alias bindings for seamless viewer/library compatibility */
+  /* Legacy status alias bindings for seamless viewer/library compatibility */
   --hl: var(--ok);
   --hl-bg: var(--ok-bg);
   --hl-border: var(--ok-border);
-  --learn: var(--accent);
-  --learn-bg: var(--accent-bg);
-  --learn-border: var(--accent-border);
   --check: var(--warn);
   --check-bg: var(--warn-bg);
   --check-border: var(--warn-border);
   --solidify: var(--solid);
   --solidify-bg: var(--solid-bg);
   --solidify-border: var(--solid-border);
-  --blue: var(--accent);
-  --blue-bg: var(--accent-bg);
-  --blue-border: var(--accent-border);
 
   /* Geometry & Elevation (Strictly 3 Radius Tokens) */
   --radius-card: 10px;
@@ -85,11 +82,14 @@
   --text-muted: var(--muted);
   --text-subtle: var(--subtle);
 
-  --accent: #7ea8d9;
-  --accent-bg: rgba(126, 168, 217, 0.14);
-  --accent-border: rgba(126, 168, 217, 0.30);
-  --cls-accent: var(--accent);
-  --cls-soft: var(--accent-bg);
+  --accent-rgb: 126, 168, 217;
+  --accent-ink: #151412;
+  --ok-ink: #151412;
+  --danger-ink: #151412;
+  --accent-subtle-alpha: 0.085;
+  --accent-bg-alpha: 0.15;
+  --accent-border-alpha: 0.32;
+  --accent-ring-alpha: 0.36;
 
   --ok: #6eb59e;
   --ok-bg: rgba(110, 181, 158, 0.14);
@@ -111,68 +111,36 @@
   --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.38);
 }
 
-/* Per-Subject Desaturated Mineral Accents */
-[data-subject="physics"] {
-  --accent: #2c5282;
-  --accent-bg: rgba(44, 82, 130, 0.10);
-  --accent-border: rgba(44, 82, 130, 0.25);
-}
-[data-subject="chemistry"] {
-  --accent: #2f6f5e;
-  --accent-bg: rgba(47, 111, 94, 0.10);
-  --accent-border: rgba(47, 111, 94, 0.25);
-}
-[data-subject="math-aa-hl"] {
-  --accent: #6b467a;
-  --accent-bg: rgba(107, 70, 122, 0.10);
-  --accent-border: rgba(107, 70, 122, 0.25);
-}
-[data-subject="math-ai"] {
-  --accent: #1f6b6b;
-  --accent-bg: rgba(31, 107, 107, 0.10);
-  --accent-border: rgba(31, 107, 107, 0.25);
-}
-[data-subject="computer-science"] {
-  --accent: #2b5b7a;
-  --accent-bg: rgba(43, 91, 122, 0.10);
-  --accent-border: rgba(43, 91, 122, 0.25);
-}
-[data-subject="english"] {
-  --accent: #8c4232;
-  --accent-bg: rgba(140, 66, 50, 0.10);
-  --accent-border: rgba(140, 66, 50, 0.25);
-}
+/* ==========================================================================
+   Per-Subject & Named Palette Slots (10 WCAG AA-Verified Slots × 4 Modes)
+   Each slot defines a single --accent-rgb triplet per mode; derived tokens
+   (--accent, --accent-subtle, --accent-bg, --accent-border, --accent-ring)
+   and legacy aliases rebind locally on every [data-subject] / [data-color].
+   ========================================================================== */
 
-[data-theme="dark"] [data-subject="physics"] {
-  --accent: #7ea8d9;
-  --accent-bg: rgba(126, 168, 217, 0.14);
-  --accent-border: rgba(126, 168, 217, 0.30);
-}
-[data-theme="dark"] [data-subject="chemistry"] {
-  --accent: #6eb59e;
-  --accent-bg: rgba(110, 181, 158, 0.14);
-  --accent-border: rgba(110, 181, 158, 0.30);
-}
-[data-theme="dark"] [data-subject="math-aa-hl"] {
-  --accent: #b994c9;
-  --accent-bg: rgba(185, 148, 201, 0.14);
-  --accent-border: rgba(185, 148, 201, 0.30);
-}
-[data-theme="dark"] [data-subject="math-ai"] {
-  --accent: #67b8b5;
-  --accent-bg: rgba(103, 184, 181, 0.14);
-  --accent-border: rgba(103, 184, 181, 0.30);
-}
-[data-theme="dark"] [data-subject="computer-science"] {
-  --accent: #74b0d6;
-  --accent-bg: rgba(116, 176, 214, 0.14);
-  --accent-border: rgba(116, 176, 214, 0.30);
-}
-[data-theme="dark"] [data-subject="english"] {
-  --accent: #d98e7c;
-  --accent-bg: rgba(217, 142, 124, 0.14);
-  --accent-border: rgba(217, 142, 124, 0.30);
-}
+/* Warm Academic — Light (Desaturated Mineral Pigments) */
+[data-color="cobalt"],   [data-subject="physics"]          { --accent-rgb: 44, 82, 130; }
+[data-color="emerald"],  [data-subject="chemistry"]        { --accent-rgb: 43, 107, 85; }
+[data-color="violet"],   [data-subject="math-aa-hl"]       { --accent-rgb: 107, 70, 122; }
+[data-color="teal"],     [data-subject="math-ai"]          { --accent-rgb: 28, 107, 120; }
+[data-color="copper"],   [data-subject="computer-science"] { --accent-rgb: 154, 78, 38; }
+[data-color="rosewood"], [data-subject="english"]          { --accent-rgb: 141, 52, 88; }
+[data-color="indigo"]   { --accent-rgb: 68, 75, 140; }
+[data-color="olive"]    { --accent-rgb: 77, 107, 52; }
+[data-color="ochre"]    { --accent-rgb: 140, 98, 27; }
+[data-color="magenta"]  { --accent-rgb: 138, 59, 108; }
+
+/* Warm Academic — Dark */
+[data-theme="dark"] [data-color="cobalt"],   [data-theme="dark"] [data-subject="physics"]          { --accent-rgb: 126, 168, 217; }
+[data-theme="dark"] [data-color="emerald"],  [data-theme="dark"] [data-subject="chemistry"]        { --accent-rgb: 110, 184, 154; }
+[data-theme="dark"] [data-color="violet"],   [data-theme="dark"] [data-subject="math-aa-hl"]       { --accent-rgb: 185, 148, 201; }
+[data-theme="dark"] [data-color="teal"],     [data-theme="dark"] [data-subject="math-ai"]          { --accent-rgb: 98, 188, 201; }
+[data-theme="dark"] [data-color="copper"],   [data-theme="dark"] [data-subject="computer-science"] { --accent-rgb: 223, 149, 107; }
+[data-theme="dark"] [data-color="rosewood"], [data-theme="dark"] [data-subject="english"]          { --accent-rgb: 222, 133, 167; }
+[data-theme="dark"] [data-color="indigo"]   { --accent-rgb: 150, 158, 224; }
+[data-theme="dark"] [data-color="olive"]    { --accent-rgb: 152, 189, 118; }
+[data-theme="dark"] [data-color="ochre"]    { --accent-rgb: 219, 176, 98; }
+[data-theme="dark"] [data-color="magenta"]  { --accent-rgb: 214, 140, 184; }
 
 /* ==========================================================================
    THEME 2: CLASSIC (Cool Slate / Crisp Blue-Navy Hub Aesthetic)
@@ -190,11 +158,14 @@
   --text-muted: var(--muted);
   --text-subtle: var(--subtle);
 
-  --accent: #2563eb;
-  --accent-bg: #eff6ff;
-  --accent-border: #bfdbfe;
-  --cls-accent: var(--accent);
-  --cls-soft: var(--accent-bg);
+  --accent-rgb: 37, 99, 235;
+  --accent-ink: #ffffff;
+  --ok-ink: #ffffff;
+  --danger-ink: #ffffff;
+  --accent-subtle-alpha: 0.05;
+  --accent-bg-alpha: 0.11;
+  --accent-border-alpha: 0.28;
+  --accent-ring-alpha: 0.30;
 
   --ok: #059669;
   --ok-bg: #ecfdf5;
@@ -238,11 +209,14 @@
   --text-muted: var(--muted);
   --text-subtle: var(--subtle);
 
-  --accent: #60a5fa;
-  --accent-bg: rgba(37, 99, 235, 0.16);
-  --accent-border: rgba(96, 165, 250, 0.35);
-  --cls-accent: var(--accent);
-  --cls-soft: var(--accent-bg);
+  --accent-rgb: 96, 165, 250;
+  --accent-ink: #0b1120;
+  --ok-ink: #0b1120;
+  --danger-ink: #0b1120;
+  --accent-subtle-alpha: 0.095;
+  --accent-bg-alpha: 0.17;
+  --accent-border-alpha: 0.36;
+  --accent-ring-alpha: 0.38;
 
   --ok: #34d399;
   --ok-bg: rgba(5, 150, 105, 0.16);
@@ -264,66 +238,48 @@
   --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.50);
 }
 
-[data-style="classic"] [data-subject="physics"] {
-  --accent: #2563eb;
-  --accent-bg: rgba(37, 99, 235, 0.12);
-  --accent-border: rgba(37, 99, 235, 0.28);
-}
-[data-style="classic"] [data-subject="chemistry"] {
-  --accent: #059669;
-  --accent-bg: rgba(5, 150, 105, 0.12);
-  --accent-border: rgba(5, 150, 105, 0.28);
-}
-[data-style="classic"] [data-subject="math-aa-hl"] {
-  --accent: #7c3aed;
-  --accent-bg: rgba(124, 58, 237, 0.12);
-  --accent-border: rgba(124, 58, 237, 0.28);
-}
-[data-style="classic"] [data-subject="math-ai"] {
-  --accent: #0f766e;
-  --accent-bg: rgba(15, 118, 110, 0.12);
-  --accent-border: rgba(15, 118, 110, 0.28);
-}
-[data-style="classic"] [data-subject="computer-science"] {
-  --accent: #0369a1;
-  --accent-bg: rgba(3, 105, 161, 0.12);
-  --accent-border: rgba(3, 105, 161, 0.28);
-}
-[data-style="classic"] [data-subject="english"] {
-  --accent: #b45309;
-  --accent-bg: rgba(180, 83, 9, 0.11);
-  --accent-border: rgba(180, 83, 9, 0.28);
-}
+/* Classic — Light (Crisp Vibrant Accents, All WCAG AA >= 4.5:1) */
+[data-style="classic"] [data-color="cobalt"],   [data-style="classic"] [data-subject="physics"]          { --accent-rgb: 37, 99, 235; }
+[data-style="classic"] [data-color="emerald"],  [data-style="classic"] [data-subject="chemistry"]        { --accent-rgb: 4, 120, 87; }
+[data-style="classic"] [data-color="violet"],   [data-style="classic"] [data-subject="math-aa-hl"]       { --accent-rgb: 124, 58, 237; }
+[data-style="classic"] [data-color="teal"],     [data-style="classic"] [data-subject="math-ai"]          { --accent-rgb: 14, 116, 144; }
+[data-style="classic"] [data-color="copper"],   [data-style="classic"] [data-subject="computer-science"] { --accent-rgb: 184, 74, 20; }
+[data-style="classic"] [data-color="rosewood"], [data-style="classic"] [data-subject="english"]          { --accent-rgb: 190, 24, 93; }
+[data-style="classic"] [data-color="indigo"]   { --accent-rgb: 67, 56, 202; }
+[data-style="classic"] [data-color="olive"]    { --accent-rgb: 77, 124, 15; }
+[data-style="classic"] [data-color="ochre"]    { --accent-rgb: 161, 98, 7; }
+[data-style="classic"] [data-color="magenta"]  { --accent-rgb: 162, 28, 175; }
 
-[data-style="classic"][data-theme="dark"] [data-subject="physics"] {
-  --accent: #60a5fa;
-  --accent-bg: rgba(37, 99, 235, 0.18);
-  --accent-border: rgba(96, 165, 250, 0.35);
-}
-[data-style="classic"][data-theme="dark"] [data-subject="chemistry"] {
-  --accent: #34d399;
-  --accent-bg: rgba(5, 150, 105, 0.18);
-  --accent-border: rgba(52, 211, 153, 0.35);
-}
-[data-style="classic"][data-theme="dark"] [data-subject="math-aa-hl"] {
-  --accent: #a78bfa;
-  --accent-bg: rgba(124, 58, 237, 0.18);
-  --accent-border: rgba(167, 139, 250, 0.35);
-}
-[data-style="classic"][data-theme="dark"] [data-subject="math-ai"] {
-  --accent: #5eead4;
-  --accent-bg: rgba(15, 118, 110, 0.22);
-  --accent-border: rgba(94, 234, 212, 0.35);
-}
-[data-style="classic"][data-theme="dark"] [data-subject="computer-science"] {
-  --accent: #7dd3fc;
-  --accent-bg: rgba(3, 105, 161, 0.22);
-  --accent-border: rgba(125, 211, 252, 0.35);
-}
-[data-style="classic"][data-theme="dark"] [data-subject="english"] {
-  --accent: #fbbf24;
-  --accent-bg: rgba(217, 119, 6, 0.18);
-  --accent-border: rgba(251, 191, 36, 0.35);
+/* Classic — Dark */
+[data-style="classic"][data-theme="dark"] [data-color="cobalt"],   [data-style="classic"][data-theme="dark"] [data-subject="physics"]          { --accent-rgb: 96, 165, 250; }
+[data-style="classic"][data-theme="dark"] [data-color="emerald"],  [data-style="classic"][data-theme="dark"] [data-subject="chemistry"]        { --accent-rgb: 52, 211, 153; }
+[data-style="classic"][data-theme="dark"] [data-color="violet"],   [data-style="classic"][data-theme="dark"] [data-subject="math-aa-hl"]       { --accent-rgb: 167, 139, 250; }
+[data-style="classic"][data-theme="dark"] [data-color="teal"],     [data-style="classic"][data-theme="dark"] [data-subject="math-ai"]          { --accent-rgb: 34, 211, 238; }
+[data-style="classic"][data-theme="dark"] [data-color="copper"],   [data-style="classic"][data-theme="dark"] [data-subject="computer-science"] { --accent-rgb: 251, 146, 60; }
+[data-style="classic"][data-theme="dark"] [data-color="rosewood"], [data-style="classic"][data-theme="dark"] [data-subject="english"]          { --accent-rgb: 244, 114, 182; }
+[data-style="classic"][data-theme="dark"] [data-color="indigo"]   { --accent-rgb: 129, 140, 248; }
+[data-style="classic"][data-theme="dark"] [data-color="olive"]    { --accent-rgb: 163, 230, 53; }
+[data-style="classic"][data-theme="dark"] [data-color="ochre"]    { --accent-rgb: 234, 179, 8; }
+[data-style="classic"][data-theme="dark"] [data-color="magenta"]  { --accent-rgb: 232, 121, 249; }
+
+/* Automatic Surface Scale Derivation & Local Legacy Alias Rebinding */
+:root,
+[data-subject],
+[data-color] {
+  --accent: rgb(var(--accent-rgb));
+  --accent-subtle: rgba(var(--accent-rgb), var(--accent-subtle-alpha));
+  --accent-bg: rgba(var(--accent-rgb), var(--accent-bg-alpha));
+  --accent-border: rgba(var(--accent-rgb), var(--accent-border-alpha));
+  --accent-ring: rgba(var(--accent-rgb), var(--accent-ring-alpha));
+
+  --cls-accent: var(--accent);
+  --cls-soft: var(--accent-bg);
+  --learn: var(--accent);
+  --learn-bg: var(--accent-bg);
+  --learn-border: var(--accent-border);
+  --blue: var(--accent);
+  --blue-bg: var(--accent-bg);
+  --blue-border: var(--accent-border);
 }
 
 /* Base Reset & Typography */
@@ -379,7 +335,8 @@ body {
   justify-content: center;
   flex-shrink: 0;
 }
-[data-subject] .subject-icon-box {
+[data-subject] .subject-icon-box,
+[data-color] .subject-icon-box {
   background: var(--accent-bg);
   color: var(--accent);
 }
@@ -465,6 +422,53 @@ body {
   color: var(--subtle);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+/* Reusable Opt-In Subject Surface Primitives (for current & future pages) */
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2.5px solid var(--accent-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  transition: transform 0.14s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
+}
+.subject-card:hover {
+  border-color: var(--accent-border);
+  border-top-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+.subject-row {
+  border-left: 3px solid var(--accent-border);
+  padding-left: 12px;
+  transition: border-color 0.14s, background 0.14s;
+}
+.subject-row:hover {
+  border-left-color: var(--accent);
+  background: var(--accent-subtle);
+}
+.subject-banner {
+  background: linear-gradient(90deg, var(--accent-subtle), transparent 65%), var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+.subject-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
 }
 
 /* Unified Focus Ring */
@@ -834,7 +838,8 @@ html[data-ui="phone"] .ib-seg-btn {
   animation: ibSetupCardIn 280ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 35ms) backwards;
 }
 .ib-setup-cls-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-border);
+  background: var(--accent-subtle);
 }
 .ib-setup-cls-card:active {
   transform: scale(0.985);
@@ -878,16 +883,13 @@ html[data-ui="phone"] .ib-seg-btn {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #fffdf9;
+  color: var(--accent-ink);
   transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
 .ib-setup-cls-card.selected .ib-setup-check {
   background: var(--accent);
   border-color: transparent;
   transform: scale(1.04);
-}
-[data-theme="dark"] .ib-setup-cls-card.selected .ib-setup-check {
-  color: #151412;
 }
 
 /* Step 2: Collapsed-by-default Class Accordions & Borderless Topic Rows */
@@ -903,9 +905,15 @@ html[data-ui="phone"] .ib-seg-btn {
   overflow: hidden;
   transition: border-color 0.16s, background 0.16s;
 }
+.ib-setup-acc:hover:not(.open) {
+  border-color: var(--accent-border);
+}
 .ib-setup-acc.open {
   border-color: var(--accent-border, var(--border-strong));
   background: var(--surface);
+}
+.ib-setup-acc.open .ib-setup-acc-head {
+  background: var(--accent-subtle);
 }
 .ib-setup-acc-head {
   width: 100%;
@@ -1167,6 +1175,10 @@ html[data-ui="phone"] .ib-seg-btn {
   font-weight: 600;
   cursor: pointer;
 }
+.ib-setup-daily-pill:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
 .ib-setup-daily-pill.active {
   border-color: var(--accent);
   background: var(--accent-bg);
@@ -1256,11 +1268,8 @@ html[data-ui="phone"] .ib-seg-btn {
 .ib-setup-btn.primary {
   background: var(--accent);
   border-color: transparent;
-  color: #fffdf9;
+  color: var(--accent-ink);
   font-weight: 600;
-}
-[data-theme="dark"] .ib-setup-btn.primary {
-  color: #151412;
 }
 .ib-setup-btn.primary:hover:not(:disabled) {
   filter: brightness(1.08);
@@ -1535,11 +1544,8 @@ html[data-ui="phone"] .ib-setup-btn {
 .ib-tour-btn.primary {
   background: var(--accent);
   border-color: transparent;
-  color: #fffdf9;
+  color: var(--accent-ink);
   font-weight: 600;
-}
-[data-theme="dark"] .ib-tour-btn.primary {
-  color: #151412;
 }
 .ib-tour-btn.primary:hover {
   filter: brightness(1.08);

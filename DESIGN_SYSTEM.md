@@ -12,7 +12,8 @@ The hub uses two orthogonal HTML attributes on `<html>` (`document.documentEleme
 | :--- | :--- | :--- | :--- |
 | `data-style` | `"classic"` *(default, first choice)* \| `"warm"` | `localStorage['ib-hub-style']` | Selects between **Classic** and **Warm Academic** aesthetics |
 | `data-theme` | `"light"` \| `"dark"` | `localStorage['ib-hub-theme']` | Selects Light or Dark mode within the active theme |
-| `data-subject` | `"physics"` \| `"chemistry"` \| `"math-aa-hl"` \| `"math-ai"` \| `"computer-science"` | DOM attribute on `<body>` or card | Automatically sets `--accent`, `--accent-bg`, and `--accent-border` for the active theme + light/dark mode |
+| `data-subject` | `"physics"` \| `"chemistry"` \| `"math-aa-hl"` \| `"math-ai"` \| `"computer-science"` \| `"english"` \| *(any future slug)* | DOM attribute on `<body>` or card/row | Scopes all subject accent tokens (`--accent`, `--accent-subtle`, `--accent-bg`, `--accent-border`, `--accent-ring`, `--accent-ink`) locally |
+| `data-color` | `"cobalt"` \| `"emerald"` \| `"violet"` \| `"teal"` \| `"copper"` \| `"rosewood"` \| `"indigo"` \| `"olive"` \| `"ochre"` \| `"magenta"` | DOM attribute paired with `data-subject` (set automatically via `window.IBSubjects`) | Binds any current or future subject to one of 10 WCAG AA-verified palette slots across all 4 theme combinations with zero new CSS |
 
 ### Required Imports on Every Page
 Every HTML page in the hub must load the shared tokens and icon/theme sync script:
@@ -22,8 +23,8 @@ Every HTML page in the hub must load the shared tokens and icon/theme sync scrip
 <script src="/shared/icons.js"></script>
 ```
 
-- `/shared/tokens.css` defines all variables for **Warm Academic** (base `:root` + `[data-theme="dark"]`) and **Classic** (`[data-style="classic"]` + `[data-style="classic"][data-theme="dark"]`), plus all 5 per-subject accent overrides for every combination.
-- `/shared/icons.js` immediately restores `localStorage['ib-hub-style'] || 'classic'` onto `document.documentElement.dataset.style` on load, and exposes `window.IBIcons`.
+- `/shared/tokens.css` defines all variables for **Warm Academic** (base `:root` + `[data-theme="dark"]`) and **Classic** (`[data-style="classic"]` + `[data-style="classic"][data-theme="dark"]`), plus **10 WCAG 2.1 AA-verified palette slots** (`--accent-rgb`) that automatically derive `--accent`, `--accent-subtle`, `--accent-bg`, `--accent-border`, `--accent-ring`, and rebind legacy aliases (`--cls-accent`, `--cls-soft`, `--learn`, etc.) locally on every `[data-subject]` / `[data-color]` element.
+- `/shared/icons.js` immediately restores `localStorage['ib-hub-style'] || 'classic'` onto `document.documentElement.dataset.style` on load, and exposes `window.IBIcons`, `window.IBSubjects`, and `window.IBSettings`.
 - Both files are allowlisted in `ib-teaching-hub/serve.py`. If you add any new file under `ib-teaching-hub/shared/`, register its path in `serve.py`.
 
 ---
@@ -38,7 +39,7 @@ Every HTML page in the hub must load the shared tokens and icon/theme sync scrip
 | **Headings Font (`--font-serif`)** | Crisp system sans-serif (`SF Pro Display` / `Segoe UI`) | Editorial serif (`Georgia`, `Iowan Old Style`, `Charter`) |
 | **Body & Controls (`--font-sans`)** | System sans-serif | System sans-serif |
 | **Codes, Marks, Stats (`--font-mono`)** | Monospace (`SF Mono` / `ui-monospace`) with `tabular-nums` | Monospace (`SF Mono` / `ui-monospace`) with `tabular-nums` |
-| **Subject Accents (Light)** | Vibrant: Physics `#2563eb`, Chem `#059669`, Math AA `#7c3aed`, Math AI `#0f766e`, CS `#0369a1` | Desaturated mineral: Physics `#2c5282`, Chem `#2f6f5e`, Math AA `#6b467a`, Math AI `#1f6b6b`, CS `#2b5b7a` |
+| **Subject Accents (Light)** | Vibrant AA: Physics `#2563eb`, Chem `#047857`, Math AA `#7c3aed`, Math AI `#0e7490`, CS `#b84a14`, English `#be185d` | Desaturated mineral AA: Physics `#2c5282`, Chem `#2b6b55`, Math AA `#6b467a`, Math AI `#1c6b78`, CS `#9a4e26`, English `#8d3458` |
 | **Geometry (Radii)** | `--radius-card: 14px`, `--radius-ctrl: 8px`, `--radius-pill: 999px` | `--radius-card: 10px`, `--radius-ctrl: 6px`, `--radius-pill: 6px` |
 | **Elevation (`--shadow`)** | Soft slate ambient shadow | Whisper-light editorial shadow + crisp `1px` hairlines |
 
@@ -53,8 +54,15 @@ Never hardcode hex colors, border radii, shadows, or font families in component 
 
 - **Surfaces & Borders**: `var(--bg)`, `var(--surface)`, `var(--surface-alt)`, `var(--border)`, `var(--border-strong)`
 - **Ink**: `var(--text)`, `var(--muted)`, `var(--subtle)`
-- **Subject Accent**: `var(--accent)`, `var(--accent-bg)`, `var(--accent-border)` (or `var(--cls-accent)` / `var(--cls-soft)` in the Past Paper Viewer)
-- **Status**: `var(--ok)`, `var(--ok-bg)`, `var(--warn)`, `var(--warn-bg)`, `var(--danger)`, `var(--danger-bg)`, `var(--solid)`, `var(--solid-bg)`
+- **Subject Accent Scale**:
+  - `var(--accent)` — primary text, active borders, icons, filled primary CTAs, progress bars (always ≥ 4.5:1 AA on `--surface` and `--bg`)
+  - `var(--accent-ink)` — guaranteed legible text color on `var(--accent)` fills (`#ffffff` / `#fffdf9` in Light, `#0b1120` / `#151412` in Dark)
+  - `var(--accent-subtle)` — whisper-soft (~5%–9%) wash for active rail rows, hovered cards, and subtle banner gradients
+  - `var(--accent-bg)` — soft (~10%–17%) tint for icon boxes, active pills, selected states, and tag hover fills
+  - `var(--accent-border)` — crisp (~26%–36%) hairline for hovered/active cards, accordions, top/left accent bars, and active inputs
+  - `var(--accent-ring)` — focus outlines and spotlight rings
+  *(Legacy aliases `--cls-accent`, `--cls-soft`, `--learn`, `--learn-bg`, `--learn-border` automatically rebind locally on every `[data-subject]` and `[data-color]` element.)*
+- **Status**: `var(--ok)`, `var(--ok-ink)`, `var(--ok-bg)`, `var(--warn)`, `var(--warn-bg)`, `var(--danger)`, `var(--danger-ink)`, `var(--danger-bg)`, `var(--solid)`, `var(--solid-bg)`. Reserve status pigments strictly for feedback (Solved, Pending, Starred, Difficulty, Correct/Wrong)—never use them for subject branding.
 - **Radii & Shadow**: `var(--radius-card)`, `var(--radius-ctrl)`, `var(--radius-pill)`, `var(--shadow)`, `var(--shadow-hover)`
 - **Typography**:
   - Use `font-family: var(--font-serif)` on **all primary headings, panel titles, class names, topic titles, and question titles**. Because Classic maps `--font-serif` to clean sans-serif while Warm Academic maps it to Georgia/Charter serif, this single token automatically gives each theme its signature typographic voice!
@@ -86,21 +94,41 @@ When developing a new component where Classic and Warm Academic should differ st
 }
 ```
 
-### Rule C: Dark Mode Button Contrast
-Primary filled buttons (`background: var(--accent)` or `background: var(--ok)`) have lighter mineral/pastel backgrounds in Dark mode, so always pair light-mode white text with dark-mode ink text:
+### Rule C: On-Accent & Status Button Contrast
+Never hardcode `#fff`, `#fffdf9`, or `#151412` on filled accent/status buttons—always use `var(--accent-ink)`, `var(--ok-ink)`, or `var(--danger-ink)` so Dark Mode stays high-contrast across every subject palette:
 
 ```css
 .my-primary-btn {
   background: var(--accent);
-  color: #fffdf9;
-}
-[data-theme="dark"] .my-primary-btn {
-  color: #151412;
+  color: var(--accent-ink);
 }
 ```
 
-### Rule D: Per-Subject Scoping
-On any card, banner, or page belonging to a subject, attach `data-subject="<slug>"` (e.g., `data-subject="physics"`). Do **not** inject hardcoded hex colors via inline `style="--accent:#..."`—that breaks dark mode and breaks theme switching between Classic and Warm Academic.
+### Rule D: Per-Subject Scoping & Named Palette Slots (10-Slot System)
+On any card, row, banner, or page belonging to a subject, attach `data-subject="<slug>"` (and `data-color="<slot>"` via `window.IBSubjects.attrs(cls.slug, cls.color)` or `window.IBSubjects.apply(el, cls.slug, cls.color)`). Do **not** inject hardcoded hex colors via inline `style="--accent:#..."`—that breaks dark mode and breaks theme switching between Classic and Warm Academic.
+
+| Subject / Reserve | Slot (`data-color`) | Classic Light | Classic Dark | Warm Light | Warm Dark |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **IB Physics HL** (`physics`) | `cobalt` | `#2563eb` | `#60a5fa` | `#2c5282` | `#7ea8d9` |
+| **IB Chemistry HL** (`chemistry`) | `emerald` | `#047857` | `#34d399` | `#2b6b55` | `#6eb89a` |
+| **IB Math AA HL** (`math-aa-hl`) | `violet` | `#7c3aed` | `#a78bfa` | `#6b467a` | `#b994c9` |
+| **IB Math AI** (`math-ai`) | `teal` | `#0e7490` | `#22d3ee` | `#1c6b78` | `#62bcc9` |
+| **IB Computer Science** (`computer-science`) | `copper` | `#b84a14` | `#fb923c` | `#9a4e26` | `#df956b` |
+| **English A L&L** (`english`) | `rosewood` | `#be185d` | `#f472b6` | `#8d3458` | `#de85a7` |
+| *(Future: Further Math / Philosophy / TOK)* | `indigo` | `#4338ca` | `#818cf8` | `#444b8c` | `#969ee0` |
+| *(Future: Biology / ESS)* | `olive` | `#4d7c0f` | `#a3e635` | `#4d6b34` | `#98bd76` |
+| *(Future: Economics / Business / History)* | `ochre` | `#a16207` | `#eab308` | `#8c621b` | `#dbb062` |
+| *(Future: Psychology / Languages B / Arts)* | `magenta` | `#a21caf` | `#e879f9` | `#8a3b6c` | `#d68cb8` |
+
+### Rule E: Adding Future Subjects & Future Pages
+1. **Adding a New Subject (Zero CSS Required)**:
+   - Pick an unused reserve slot (`indigo`, `olive`, `ochre`, `magenta`) and add `"color": "<slot>"` to the new entry in `ib-teaching-hub/classes.json`.
+   - Add a `24×24` monochrome stroke icon (`stroke="currentColor"`, `stroke-width="1.65"`) under the class slug in `PATHS` inside `ib-teaching-hub/shared/icons.js`.
+   - On the class's static HTML pages, set `<body data-subject="<slug>" data-color="<slot>">`. Dynamic views (Hub, Setup Wizard, Past Paper Viewer, Topic Libraries) bind `data-color` automatically via `window.IBSubjects`.
+   - Run `python3 ib-teaching-hub/scripts/check_color_tokens.py` to confirm WCAG AA contrast and ≥ 28° OKLCH hue separation.
+2. **Building Any Future Page (e.g., PDF Library v2, Flashcards, Exam Timer)**:
+   - **Single-subject page**: Import `/shared/tokens.css` and `/shared/icons.js`, set `data-subject` + `data-color` on `<body>`, and style with semantic variables (`--accent`, `--accent-ink`, `--accent-subtle`, `--accent-bg`, `--accent-border`).
+   - **Multi-subject page**: Keep `<body>` neutral and attach `IBSubjects.attrs(cls.slug, cls.color)` to each subject card, filter pill, table row, or accordion. Reuse the opt-in primitives in `tokens.css`: `.subject-card`, `.subject-row`, `.subject-banner`, and `.subject-chip` (or `IBSubjects.badge(slug, label, color)`).
 
 ---
 
@@ -120,7 +148,7 @@ Do not invent new ad-hoc pill or badge classes. Reuse the 4 primitives defined i
 Never use emojis (`🔭`, `🎲`, `📝`, `🔥`, `🌙`, `⚙`, `📦`) in UI buttons, headers, badges, or metrics.
 
 - Use `window.IBIcons.svg(name, extraClass)` for UI chrome icons (`sun`, `moon`, `hub`, `arrow-left`, `arrow-right`, `shuffle`, `book`, `file-text`, `sliders`, `check`, `calendar`, `flame`, `archive`, `pin`, `layers`, `x`, `chevron-down`, `chevron-left`, `chevron-right`).
-- Use `window.IBIcons.subject(slug, size)` for mineral/classic tinted subject badges (`physics`, `chemistry`, `math-aa-hl`, `math-ai`, `computer-science`).
+- Use `window.IBIcons.subject(slug, size)` for mineral/classic tinted subject badges (`physics`, `chemistry`, `math-aa-hl`, `math-ai`, `computer-science`, `english`).
 - **Adding a new icon**: Add its SVG inner paths to `PATHS` in `ib-teaching-hub/shared/icons.js` on a `24x24` viewBox using `stroke="currentColor"`, `fill="none"`, and `stroke-width="1.65"` so it inherits both Classic and Warm Academic colors seamlessly.
 
 ---
@@ -142,7 +170,8 @@ Before committing any UI change, verify all **4 combinations**:
 4. **Warm Academic — Dark** (`data-style="warm"`, `data-theme="dark"`)
 
 Confirm:
-- Zero hardcoded colors breaking dark mode or theme switching.
+- `python3 ib-teaching-hub/scripts/check_color_tokens.py` exits `0`.
+- Zero hardcoded colors breaking dark mode or theme switching (`var(--accent-ink)` used on all filled accent buttons).
 - Zero emojis in UI chrome (custom SVG icons used instead).
 - Clean typography hierarchy (`--font-serif` headings, `--font-sans` UI, `--font-mono` tabular metadata).
 - Zero onboarding/meta blurbs.

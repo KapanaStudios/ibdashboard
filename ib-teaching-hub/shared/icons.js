@@ -60,6 +60,14 @@ window.IBIcons = (() => {
       <polyline points="16 7 21 12 16 17"/>
       <line x1="14" y1="5" x2="10" y2="19"/>
     `,
+    english: `
+      <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5v-15z"/>
+      <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5v-15z"/>
+      <line x1="5.5" y1="8" x2="9" y2="8"/>
+      <line x1="5.5" y1="11.5" x2="9" y2="11.5"/>
+      <line x1="15" y1="8" x2="18.5" y2="8"/>
+      <line x1="15" y1="11.5" x2="18.5" y2="11.5"/>
+    `,
 
     // UI Chrome Icons
     sun: `
@@ -283,7 +291,77 @@ window.IBIcons = (() => {
     return `<span class="subject-icon-box ${size}">${svg(key)}</span>`;
   }
 
-  return { svg, subject };
+  function has(name) {
+    return Boolean(PATHS[name]);
+  }
+
+  return { svg, subject, has };
+})();
+
+/* Shared Subject Color & Metadata Helper (Zero-CSS Future Class Support) */
+window.IBSubjects = (() => {
+  const PALETTES = [
+    'cobalt',
+    'emerald',
+    'violet',
+    'teal',
+    'copper',
+    'rosewood',
+    'indigo',
+    'olive',
+    'ochre',
+    'magenta'
+  ];
+
+  const DEFAULT_COLORS = {
+    physics: 'cobalt',
+    chemistry: 'emerald',
+    'math-aa-hl': 'violet',
+    'math-ai': 'teal',
+    'computer-science': 'copper',
+    english: 'rosewood'
+  };
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function resolveColor(slug, explicitColor) {
+    const raw = String(explicitColor || '').trim().toLowerCase();
+    if (raw && PALETTES.includes(raw)) return raw;
+    return DEFAULT_COLORS[String(slug || '').trim().toLowerCase()] || '';
+  }
+
+  function attrs(slug, explicitColor) {
+    const safeSlug = String(slug || '').trim();
+    const color = resolveColor(safeSlug, explicitColor);
+    const parts = [];
+    if (safeSlug) parts.push(`data-subject="${esc(safeSlug)}"`);
+    if (color) parts.push(`data-color="${esc(color)}"`);
+    return parts.join(' ');
+  }
+
+  function apply(el, slug, explicitColor) {
+    if (!el) return;
+    const safeSlug = String(slug || '').trim();
+    const color = resolveColor(safeSlug, explicitColor);
+    if (safeSlug) el.dataset.subject = safeSlug;
+    else delete el.dataset.subject;
+    if (color) el.dataset.color = color;
+    else delete el.dataset.color;
+  }
+
+  function badge(slug, label, explicitColor) {
+    const I = window.IBIcons;
+    const iconHtml = I ? I.svg(I.has(slug) ? slug : 'book', 'ib-icon-sm') : '';
+    return `<span class="subject-chip" ${attrs(slug, explicitColor)}>${iconHtml}<span>${esc(label || slug)}</span></span>`;
+  }
+
+  return { PALETTES, DEFAULT_COLORS, resolveColor, attrs, apply, badge };
 })();
 
 /* Shared Settings Controller (Visual Theme, Color Mode, Desktop/Phone UI Mode) */
