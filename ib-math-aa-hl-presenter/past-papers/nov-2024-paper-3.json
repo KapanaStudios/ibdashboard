@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Investigation)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics: Analysis & Approaches HL — November 2024 Paper 3",
+  "questions": [
+    {
+      "id": "math-nov24-p3-q1",
+      "label": "Lake Trout Population Recurrence Models and Proof by Induction",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 27,
+      "source": "IB Math AA HL Paper 3 — November 2024 (Q1)",
+      "pdfUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2024%20Examination%20Session/November%202024%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL.pdf",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2024%20Examination%20Session/November%202024%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL_markscheme.pdf",
+      "subtopics": [
+        "Recurrence relations",
+        "Geometric sequences and series",
+        "Exponential and logarithmic equations",
+        "Proof by mathematical induction",
+        "Population modelling"
+      ],
+      "context": "This question asks you to investigate models for the population of trout in a lake.\n\nTrout is a type of fish. At the start of a year, a lake is estimated to contain $6000$ trout.\n\nThe owner of the lake estimates that the number of trout will increase by $10\\%$ per year.\n\nAt the end of each year, the owner proposes to remove $500$ trout from the lake to prevent overpopulation.\n\nTherefore, the relationship between $T_n$, the predicted number of trout at the start of year $n$, and $T_{n+1}$, the predicted number of trout at the start of year $n+1$, is given by\n\n$$T_{n+1} = 1.1T_n - 500 \\quad \\text{and} \\quad T_1 = 6000.$$\n\nFor example, the predicted number of trout at the start of the second year is given by $T_2 = 1.1T_1 - 500$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Verify",
+          "prompt": "Use this formula to verify that $T_2 = 6100$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $T_1 = 6000$ into the recurrence formula",
+              "explanation": "Set $n = 1$ in $T_{n+1} = 1.1T_n - 500$ and substitute the initial population $T_1 = 6000$.",
+              "math": "T_2 = 1.1(6000) - 500 = 6600 - 500",
+              "markTag": "A2"
+            },
+            {
+              "label": "Evaluate to confirm the given value",
+              "explanation": "Subtract $500$ from $6600$ to obtain the required result.",
+              "math": "T_2 = 6100",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A2 $T_2 = 1.1(6000) - 500$ or $T_2 = 6600 - 500$.",
+            "AG $= 6100$."
+          ],
+          "examinerNotes": "Because this is a 'Verify' (AG) question, you must show the explicit substitution $1.1(6000) - 500$ before stating $6100$."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Verify",
+          "prompt": "Verify that $T_3 = 6210$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Substitute $T_2 = 6100$ into the recurrence formula",
+              "explanation": "Set $n = 2$ in $T_{n+1} = 1.1T_n - 500$ and use $T_2 = 6100$ from part (a).",
+              "math": "T_3 = 1.1(6100) - 500 = 6710 - 500 = 6210",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $T_3 = 1.1(6100) - 500$ (or $T_3 = 6710 - 500$).",
+            "AG $= 6210$."
+          ],
+          "examinerNotes": "Show the intermediate product $6710 - 500$ or the substitution $1.1(6100) - 500$ clearly."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Find $T_4$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Apply the recurrence relation for $n = 3$",
+              "explanation": "Substitute $T_3 = 6210$ into $T_4 = 1.1T_3 - 500$.",
+              "math": "T_4 = 1.1(6210) - 500 = 6831 - 500",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Compute $T_4$",
+              "explanation": "Complete the subtraction to obtain the exact value.",
+              "math": "T_4 = 6331",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $T_4 = 1.1(6210) - 500$ or $T_4 = 6831 - 500$.",
+            "A1 $T_4 = 6331$."
+          ],
+          "examinerNotes": "Keep the exact integer $6331$; do not round to 3 significant figures."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Show that",
+          "context": "It is also known that $T_n = 6000(1.1)^{n-1} - \\dfrac{500\\left((1.1)^{n-1} - 1\\right)}{1.1 - 1}$.",
+          "prompt": "Show that $T_n = 1000(1.1)^{n-1} + 5000$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Simplify the fraction by evaluating the denominator",
+              "explanation": "Since $1.1 - 1 = 0.1$, dividing $500$ by $0.1$ gives $5000$.",
+              "math": "T_n = 6000(1.1)^{n-1} - \\frac{500\\left((1.1)^{n-1} - 1\\right)}{0.1} = 6000(1.1)^{n-1} - 5000\\left((1.1)^{n-1} - 1\\right)",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Expand and collect like terms",
+              "explanation": "Distribute $-5000$ across the brackets and combine the $(1.1)^{n-1}$ terms.",
+              "math": "T_n = 6000(1.1)^{n-1} - 5000(1.1)^{n-1} + 5000 = 1000(1.1)^{n-1} + 5000",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to eliminate the denominator ($\\frac{500}{0.1} = 5000$) or combine over a common denominator of $0.1$.",
+            "A1 $T_n = 6000(1.1)^{n-1} - 5000\\left((1.1)^{n-1} - 1\\right)$ (or $6000(1.1)^{n-1} - 5000(1.1)^{n-1} + 5000$).",
+            "AG $T_n = 1000(1.1)^{n-1} + 5000$."
+          ],
+          "examinerNotes": "Watch the double negative $-5000(-1) = +5000$ when expanding the brackets."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Find",
+          "context": "Using $T_n = 1000(1.1)^{n-1} + 5000$ from part (c)(i):",
+          "prompt": "Hence, or otherwise, find $T_6$. Give your answer to the nearest whole number.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $n = 6$ into the explicit formula",
+              "explanation": "Evaluate $T_6$ using $T_n = 1000(1.1)^{n-1} + 5000$ with $n - 1 = 5$.",
+              "math": "T_6 = 1000(1.1)^{6-1} + 5000 = 1000(1.1)^5 + 5000 = 1000(1.61051) + 5000 = 6610.51",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Round to the nearest whole number",
+              "explanation": "Since the decimal part is $0.51 \\ge 0.5$, round up to the nearest integer.",
+              "math": "T_6 = 6611",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to find $T_6$ using $T_6 = 1000(1.1)^{6-1} + 5000$ (or iteratively: $T_5 = 6464.1$, $T_6 = 6610.51$, or GDC Finance Solver with $N=5, I=10\\%, PV=-6000, PMT=500$).",
+            "A1 $6611$ (Note: markscheme also accepts $6610$)."
+          ],
+          "examinerNotes": "Read the rounding instruction carefully: 'Give your answer to the nearest whole number' overrides the default 3 significant figures rule."
+        },
+        {
+          "part": "(d)(i)",
+          "commandTerm": "Show that",
+          "context": "After deciding that the trout population would increase too quickly, the lake owner proposes instead to remove $750$ trout at the end of each year.\n\nThe relationship between $D_n$, the predicted number of trout at the start of year $n$, and $D_{n+1}$, the predicted number of trout at the start of year $n+1$, is now given by\n\n$$D_{n+1} = 1.1D_n - 750 \\quad \\text{and} \\quad D_1 = 6000.$$\n\nIt is also known that $D_n = -1500(1.1)^{n-1} + 7500$.",
+          "prompt": "Show that $D_{n+1} - D_n = -150(1.1)^{n-1}$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Express $D_{n+1} - D_n$ in terms of $D_n$",
+              "explanation": "Substitute the recurrence relation $D_{n+1} = 1.1D_n - 750$ into $D_{n+1} - D_n$.",
+              "math": "D_{n+1} - D_n = (1.1D_n - 750) - D_n = 0.1D_n - 750",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute the explicit formula for $D_n$",
+              "explanation": "Replace $D_n$ with $-1500(1.1)^{n-1} + 7500$ and expand.",
+              "math": "D_{n+1} - D_n = 0.1\\left(-1500(1.1)^{n-1} + 7500\\right) - 750 = -150(1.1)^{n-1} + 750 - 750",
+              "markTag": "A1"
+            },
+            {
+              "label": "Simplify to obtain the given expression",
+              "explanation": "The constant terms $+750$ and $-750$ cancel out.",
+              "math": "D_{n+1} - D_n = -150(1.1)^{n-1}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to express $D_{n+1} - D_n$ in terms of $D_n$ (or directly substitutes the explicit formulas for $D_{n+1}$ and $D_n$).",
+            "(A1) $D_{n+1} - D_n = 0.1D_n - 750$.",
+            "A1 $= 0.1(-1500(1.1)^{n-1} + 7500) - 750 = -150(1.1)^{n-1} + 750 - 750$.",
+            "AG $D_{n+1} - D_n = -150(1.1)^{n-1}$."
+          ],
+          "examinerNotes": "Using $D_{n+1} - D_n = 0.1D_n - 750$ first is much cleaner and less error-prone than subtracting two explicit exponential formulas."
+        },
+        {
+          "part": "(d)(ii)",
+          "commandTerm": "Deduce",
+          "prompt": "Use the result in part (d)(i) to deduce that the predicted number of trout at the start of any year will be greater than the predicted number at the start of the next year.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Determine the sign of $D_{n+1} - D_n$",
+              "explanation": "Since $1.1 > 0$, $(1.1)^{n-1} > 0$ for all $n \\in \\mathbb{Z}^+$. Multiplying by $-150$ makes the difference strictly negative.",
+              "math": "(1.1)^{n-1} > 0 \\implies D_{n+1} - D_n = -150(1.1)^{n-1} < 0",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that the sequence is strictly decreasing",
+              "explanation": "Rearranging the inequality $D_{n+1} - D_n < 0$ yields $D_n > D_{n+1}$ for every year $n$.",
+              "math": "D_{n+1} < D_n \\implies D_n > D_{n+1}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "R1 $D_{n+1} - D_n < 0$ because $(1.1)^{n-1} > 0$ and so $-150(1.1)^{n-1} < 0$ (do not accept arguments based only on specific numerical examples).",
+            "AG Therefore $D_n > D_{n+1}$, so the predicted number of trout at the start of any year is greater than at the start of the next year."
+          ],
+          "examinerNotes": "Never argue a general 'deduce' statement by plugging in $n=1, 2, 3$; state explicitly that $(1.1)^{n-1} > 0$ for all $n$ so $-150(1.1)^{n-1} < 0$."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Determine",
+          "context": "Continuing with the model $D_n = -1500(1.1)^{n-1} + 7500$ ($D_{n+1} = 1.1D_n - 750$):",
+          "prompt": "Determine the first year during which there will be no trout remaining in the lake.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Set up the inequality $D_n \\le 0$",
+              "explanation": "Find the critical value of $n$ for which the predicted population reaches zero.",
+              "math": "-1500(1.1)^{n-1} + 7500 \\le 0 \\implies (1.1)^{n-1} \\ge \\frac{7500}{1500} = 5",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $n$ using logarithms",
+              "explanation": "Take the natural logarithm of both sides (Data Booklet: $\\log_a x = \\frac{\\ln x}{\\ln a}$) and solve for $n$.",
+              "math": "n - 1 \\ge \\frac{\\ln 5}{\\ln 1.1} \\approx 16.8863 \\implies n \\ge 17.8863\\ldots",
+              "markTag": "(A2)"
+            },
+            {
+              "label": "Interpret the year carefully",
+              "explanation": "At the start of year $17$, $D_{17} = -1500(1.1)^{16} + 7500 \\approx 607.54 > 0$ trout remain (which grows by $10\\%$ to $668.29$ before $750$ are removed at the end of year $17$). At the start of year $18$, $D_{18} \\approx -81.71 < 0$. Thus the trout disappear during (at the end of) the $17\\text{th}$ year.",
+              "math": "D_{17} \\approx 607.54 > 0, \\quad D_{18} \\approx -81.71 < 0 \\implies \\text{17th year (markscheme also accepts 18th year)}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts (algebraically, graphically, or numerically) to find the least $n$ such that $D_n \\le 0$ (or $D_n = 0$ or $D_n < 0$).",
+            "(A2) Critical value $n = 17.8863\\ldots$ (or $D_{17} = 607.54\\ldots$ or $D_{18} = -81.705\\ldots$).",
+            "A1 Trout disappears from the lake during (at the end of) the $17\\text{th}$ year (Note: markscheme also accepts $n = 18$, '18th year', or 'start of the 18th year')."
+          ],
+          "examinerNotes": "Always check the boundary values $D_{17} \\approx 607.5$ and $D_{18} \\approx -81.7$ so your interpretation of 'start of year $n$' vs 'during year $n$' is crystal clear."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Find",
+          "context": "The lake owner now considers a more general approach where $d$ trout are removed at the end of each year.\n\nLet $C_n$ denote the predicted number of trout in the lake at the start of the $n\\text{th}$ year where\n\n$$C_n = 6000(1.1)^{n-1} - 10d\\left((1.1)^{n-1} - 1\\right).$$",
+          "prompt": "Find the value of $d$ such that the predicted number of trout at the start of each year is constant.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Group the $(1.1)^{n-1}$ terms in $C_n$",
+              "explanation": "Expand the bracket and factor out $(1.1)^{n-1}$ so the $n$-dependent term is isolated.",
+              "math": "C_n = 6000(1.1)^{n-1} - 10d(1.1)^{n-1} + 10d = (6000 - 10d)(1.1)^{n-1} + 10d",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Set the coefficient of $(1.1)^{n-1}$ equal to zero",
+              "explanation": "For $C_n$ to be independent of $n$ (constant for every year), the coefficient of $(1.1)^{n-1}$ must vanish.",
+              "math": "6000 - 10d = 0",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Solve for $d$",
+              "explanation": "Divide by $10$ to find the equilibrium annual removal.",
+              "math": "d = 600",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(A1) $C_n = (6000 - 10d)(1.1)^{n-1} + 10d$ (or considers $C_{n+1} = 1.1C_n - d$ with $C_1 = 6000$, or $C_2 = C_1 = 6000$).",
+            "(M1) Sets $6000 - 10d = 0$ (or $6000 = 1.1(6000) - d$).",
+            "A1 $d = 600$."
+          ],
+          "examinerNotes": "Intuitively, $10\\%$ of $6000$ trout is $600$ new trout per year, so removing $d = 600$ trout each year keeps the population permanently at $6000$."
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Prove",
+          "context": "To model predicted numbers of trout, the lake owner has been using sequences generated by\n\n$$u_{n+1} = ru_n - d, \\quad \\text{where } d, r \\in \\mathbb{R}^+ \\text{ and } r \\neq 1.$$",
+          "prompt": "Use mathematical induction to prove that $u_n = u_1 r^{n-1} - \\dfrac{d\\left(r^{n-1} - 1\\right)}{r - 1}$, for $n \\in \\mathbb{Z}^+$.",
+          "marks": 7,
+          "steps": [
+            {
+              "label": "Base case ($n = 1$)",
+              "explanation": "Verify that the left-hand side and right-hand side are equal when $n = 1$.",
+              "math": "\\text{LHS} = u_1, \\qquad \\text{RHS} = u_1 r^{1-1} - \\frac{d(r^{1-1} - 1)}{r - 1} = u_1 r^0 - \\frac{d(1 - 1)}{r - 1} = u_1 \\implies \\text{True for } n = 1",
+              "markTag": "R1"
+            },
+            {
+              "label": "Inductive hypothesis",
+              "explanation": "Assume that the formula holds for some arbitrary positive integer $n = k$ ($k \\in \\mathbb{Z}^+$).",
+              "math": "\\text{Assume } u_k = u_1 r^{k-1} - \\frac{d(r^{k-1} - 1)}{r - 1}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Inductive step: substitute into the recurrence relation for $n = k + 1$",
+              "explanation": "Use $u_{k+1} = ru_k - d$ and substitute the inductive hypothesis for $u_k$.",
+              "math": "u_{k+1} = r\\left(u_1 r^{k-1} - \\frac{d(r^{k-1} - 1)}{r - 1}\\right) - d",
+              "markTag": "M1"
+            },
+            {
+              "label": "Combine the fractions over the common denominator $r - 1$",
+              "explanation": "Distribute $r$ and write $-d$ with denominator $r - 1$.",
+              "math": "u_{k+1} = u_1 r^k - \\frac{dr(r^{k-1} - 1)}{r - 1} - \\frac{d(r - 1)}{r - 1} = u_1 r^k - \\frac{dr^k - dr + dr - d}{r - 1}",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Simplify to match the $n = k + 1$ form",
+              "explanation": "Cancel $-dr + dr$ in the numerator and factor out $d$.",
+              "math": "u_{k+1} = u_1 r^k - \\frac{dr^k - d}{r - 1} = u_1 r^{(k+1)-1} - \\frac{d\\left(r^{(k+1)-1} - 1\\right)}{r - 1}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclusion",
+              "explanation": "State the complete principle of mathematical induction conclusion.",
+              "math": "\\text{Since the statement is true for } n = 1 \\text{ and true for } n = k + 1 \\text{ whenever it is true for } n = k, \\text{ it is true for all } n \\in \\mathbb{Z}^+.",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "R1 Base case $n = 1$: $\\text{LHS} = u_1$ and $\\text{RHS} = u_1 r^0 - \\frac{d(r^0 - 1)}{r - 1} = u_1$, so true for $n = 1$.",
+            "M1 Assumes true for $n = k$: $u_k = u_1 r^{k-1} - \\frac{d(r^{k-1}-1)}{r-1}$ (the word 'assume' or 'true' must be clear; do not award for 'let $n=k$').",
+            "M1 Attempts to substitute $u_k$ into $u_{k+1} = ru_k - d$.",
+            "A1 $u_1 r^k - \\frac{dr(r^{k-1}-1)}{r-1} - \\frac{d(r-1)}{r-1}$ (or $u_1 r^k - \\frac{dr^k - dr}{r-1} - d$).",
+            "A1 $u_1 r^k - \\frac{dr^k - dr + dr - d}{r-1}$ (or $u_1 r^k - \\frac{dr^k - d}{r-1}$).",
+            "A1 $u_1 r^k - \\frac{d(r^k - 1)}{r-1}$.",
+            "R1 Complete induction conclusion (awarded only if at least 4 of the previous 6 marks are earned)."
+          ],
+          "examinerNotes": "Watch the negative sign outside the fraction when combining $-\\frac{dr^k - dr}{r-1} - \\frac{dr - d}{r-1} = -\\frac{dr^k - dr + dr - d}{r-1}$!"
+        }
+      ]
+    },
+    {
+      "id": "math-nov24-p3-q2",
+      "label": "Palindromic Polynomial Equations and Reciprocal Root Pairs",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 28,
+      "source": "IB Math AA HL Paper 3 — November 2024 (Q2)",
+      "pdfUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2024%20Examination%20Session/November%202024%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL.pdf",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2024%20Examination%20Session/November%202024%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL_markscheme.pdf",
+      "subtopics": [
+        "Polynomials and roots",
+        "Quadratic equations",
+        "Complex numbers",
+        "Sum and product of roots",
+        "Algebraic proof",
+        "Systems of equations"
+      ],
+      "context": "A polynomial is said to be palindromic if the sequence of its coefficients remains the same in reverse. This question asks you to investigate some properties and solutions of palindromic polynomial equations.\n\nIn parts (a) and (b), consider quadratic equations of the form $ax^2 + bx + a = 0$, where $a \\neq 0$. The sequence of coefficients, $\\{a, b, a\\}$, remains the same in reverse.\n\nThe following table shows three palindromic quadratic equations and their sequence of coefficients.\n\nThe quadratic equation $2x^2 - 5x + 2 = 0$ has roots $2$ and $\\dfrac{1}{2}$. These roots form a \"reciprocal pair\", since one root is the reciprocal of the other.",
+      "table": {
+        "headers": [
+          "Palindromic quadratic equation",
+          "Sequence of coefficients"
+        ],
+        "rows": [
+          [
+            "$2x^2 - 5x + 2 = 0$",
+            "$\\{2, -5, 2\\}$"
+          ],
+          [
+            "$x^2 + 4x + 1 = 0$",
+            "$\\{1, 4, 1\\}$"
+          ],
+          [
+            "$x^2 + 1 = 0$",
+            "$\\{1, 0, 1\\}$"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Determine",
+          "prompt": "Determine the roots of $x^2 + 4x + 1 = 0$. Give these roots in the form $s \\pm \\sqrt{t}$, where $s \\in \\mathbb{Z}$ and $t \\in \\mathbb{Z}^+$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Apply the quadratic formula (or complete the square)",
+              "explanation": "Use $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ (Data Booklet) with $a = 1$, $b = 4$, $c = 1$.",
+              "math": "x = \\frac{-4 \\pm \\sqrt{4^2 - 4(1)(1)}}{2(1)} = \\frac{-4 \\pm \\sqrt{12}}{2}",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Simplify the surd",
+              "explanation": "Write $\\sqrt{12} = 2\\sqrt{3}$ and divide both terms in the numerator by $2$.",
+              "math": "x = \\frac{-4 \\pm 2\\sqrt{3}}{2} = -2 \\pm \\sqrt{3}",
+              "markTag": "A1A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to solve via quadratic formula $x = \\frac{-4 \\pm \\sqrt{4^2 - 4(1)(1)}}{2}$ or completing the square $(x + 2)^2 - 3 = 0$.",
+            "A1 $-2 + \\sqrt{3}$ and A1 $-2 - \\sqrt{3}$."
+          ],
+          "examinerNotes": "Ensure the surd is fully simplified ($\\sqrt{12} = 2\\sqrt{3}$) so the final form matches $s \\pm \\sqrt{t}$ with $s = -2$ and $t = 3$."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence, or otherwise, show that these roots form a reciprocal pair.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Multiply the two roots together",
+              "explanation": "Two numbers form a reciprocal pair if and only if their product equals $1$. Compute the product using the difference of two squares.",
+              "math": "(-2 + \\sqrt{3})(-2 - \\sqrt{3}) = (-2)^2 - (\\sqrt{3})^2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Evaluate the product and conclude",
+              "explanation": "Simplify $4 - 3 = 1$, proving that one root is the reciprocal of the other.",
+              "math": "= 4 - 3 = 1 \\implies \\text{the roots form a reciprocal pair}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Considers the product of the roots $(-2 + \\sqrt{3})(-2 - \\sqrt{3})$ (or rationalises $\\frac{1}{-2-\\sqrt{3}} \\times \\frac{-2+\\sqrt{3}}{-2+\\sqrt{3}}$, or uses $\\frac{c}{a} = \\frac{1}{1}$).",
+            "A1 $(-2 + \\sqrt{3})(-2 - \\sqrt{3}) = 1$ (or $\\frac{-2+\\sqrt{3}}{4-3} = -2+\\sqrt{3}$, or states product of roots is $1$).",
+            "AG Hence the roots form a reciprocal pair."
+          ],
+          "examinerNotes": "Computing the product of the two roots is fast and avoids sign errors during rationalisation."
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the complex roots of $x^2 + 1 = 0$ form a reciprocal pair.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Find the complex roots of $x^2 + 1 = 0$",
+              "explanation": "Solve $x^2 = -1$ over $\\mathbb{C}$ to obtain the two purely imaginary roots.",
+              "math": "x^2 = -1 \\implies x = \\mathrm{i} \\text{ and } x = -\\mathrm{i}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Verify that their product is $1$",
+              "explanation": "Multiply $\\mathrm{i}$ and $-\\mathrm{i}$ using $\\mathrm{i}^2 = -1$ (equivalently $\\frac{1}{\\mathrm{i}} = -\\mathrm{i}$).",
+              "math": "(\\mathrm{i})(-\\mathrm{i}) = -\\mathrm{i}^2 = -(-1) = 1 \\implies \\text{the roots form a reciprocal pair}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Roots are $\\pm\\mathrm{i}$.",
+            "A1 $\\mathrm{i} \\times (-\\mathrm{i}) = 1$ (or $\\frac{1}{\\mathrm{i}} = -\\mathrm{i}$, or product of roots is $1$).",
+            "AG Hence the roots form a reciprocal pair."
+          ],
+          "examinerNotes": "State both roots $\\pm\\mathrm{i}$ explicitly before showing their product is $1$."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Verify",
+          "context": "Let $p(x) = ax^2 + bx + a$, where $a \\neq 0$.",
+          "prompt": "Verify that $p(x) = x^2 p\\left(\\dfrac{1}{x}\\right)$ where $x \\neq 0$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Evaluate $p\\left(\\frac{1}{x}\\right)$",
+              "explanation": "Substitute $\\frac{1}{x}$ for $x$ in $p(x) = ax^2 + bx + a$.",
+              "math": "p\\left(\\frac{1}{x}\\right) = a\\left(\\frac{1}{x}\\right)^2 + b\\left(\\frac{1}{x}\\right) + a = \\frac{a}{x^2} + \\frac{b}{x} + a",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Multiply by $x^2$ and simplify",
+              "explanation": "Distribute $x^2$ across each term to recover $p(x)$.",
+              "math": "x^2 p\\left(\\frac{1}{x}\\right) = x^2\\left(\\frac{a}{x^2} + \\frac{b}{x} + a\\right) = a + bx + ax^2 = ax^2 + bx + a = p(x)",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $p\\left(\\frac{1}{x}\\right) = \\frac{a}{x^2} + \\frac{b}{x} + a$.",
+            "A1 $x^2 p\\left(\\frac{1}{x}\\right) = x^2\\left(\\frac{a}{x^2} + \\frac{b}{x} + a\\right) = ax^2 + bx + a$.",
+            "AG $= p(x)$."
+          ],
+          "examinerNotes": "Work cleanly from the right-hand side $x^2 p(1/x)$ to the left-hand side $p(x)$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "context": "In parts (d) and (e), you may assume the result that a polynomial, $p(x)$, of degree $n$ is palindromic if and only if $p(x) = x^n p\\left(\\dfrac{1}{x}\\right)$.",
+          "prompt": "Use $p(x) = x^n p\\left(\\dfrac{1}{x}\\right)$ to show that if $\\alpha \\neq 0$ is a root of $p(x) = 0$, then $\\dfrac{1}{\\alpha}$ is also a root.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $x = \\alpha$ into the palindromic identity",
+              "explanation": "Since $\\alpha$ is a root of $p(x) = 0$, we have $p(\\alpha) = 0$.",
+              "math": "p(\\alpha) = 0 \\implies \\alpha^n p\\left(\\frac{1}{\\alpha}\\right) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Use $\\alpha \\neq 0$ to conclude $p\\left(\\frac{1}{\\alpha}\\right) = 0$",
+              "explanation": "Because $\\alpha \\neq 0$, it follows that $\\alpha^n \\neq 0$, so we may divide both sides by $\\alpha^n$.",
+              "math": "\\alpha \\neq 0 \\implies \\alpha^n \\neq 0 \\implies p\\left(\\frac{1}{\\alpha}\\right) = 0 \\implies \\frac{1}{\\alpha} \\text{ is also a root}",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $p(\\alpha) = 0 \\implies \\alpha^n p\\left(\\frac{1}{\\alpha}\\right) = 0$.",
+            "R1 $\\alpha \\neq 0$ (hence $\\alpha^n \\neq 0$) $\\implies p\\left(\\frac{1}{\\alpha}\\right) = 0$ (dependent on A1).",
+            "AG So $\\frac{1}{\\alpha}$ is also a root."
+          ],
+          "examinerNotes": "You must explicitly state $\\alpha^n \\neq 0$ (since $\\alpha \\neq 0$) to justify dividing by $\\alpha^n$ and earn the R1 reasoning mark."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "context": "Let $f(x) = p(x)q(x)$, where $p$ and $q$ are palindromic polynomials of degree $n$ and $m$ respectively.",
+          "prompt": "Show that $f$ is a palindromic polynomial.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Write the palindromic identities for $p$ and $q$",
+              "explanation": "By the given characterisation of palindromic polynomials, both $p$ and $q$ satisfy the reciprocal identity.",
+              "math": "p(x) = x^n p\\left(\\frac{1}{x}\\right) \\quad \\text{and} \\quad q(x) = x^m q\\left(\\frac{1}{x}\\right)",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Substitute into $f(x) = p(x)q(x)$",
+              "explanation": "Replace $p(x)$ and $q(x)$ in the product and combine the powers of $x$.",
+              "math": "f(x) = x^n p\\left(\\frac{1}{x}\\right) \\cdot x^m q\\left(\\frac{1}{x}\\right) = x^{n+m} p\\left(\\frac{1}{x}\\right) q\\left(\\frac{1}{x}\\right)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Recognise $f\\left(\\frac{1}{x}\\right)$ and the degree of $f$",
+              "explanation": "Since $f\\left(\\frac{1}{x}\\right) = p\\left(\\frac{1}{x}\\right)q\\left(\\frac{1}{x}\\right)$ and the degree of the product $p(x)q(x)$ is $n + m$, $f$ satisfies the palindromic condition.",
+              "math": "f(x) = x^{n+m} f\\left(\\frac{1}{x}\\right), \\quad \\deg(f) = n + m \\implies f \\text{ is a palindromic polynomial}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $p(x) = x^n p\\left(\\frac{1}{x}\\right)$ and $q(x) = x^m q\\left(\\frac{1}{x}\\right)$.",
+            "(M1) Attempts to substitute for $p(x)$ and $q(x)$ into $f(x) = p(x)q(x)$.",
+            "A1 $f(x) = x^{n+m} p\\left(\\frac{1}{x}\\right) q\\left(\\frac{1}{x}\\right)$.",
+            "A1 $= x^{n+m} f\\left(\\frac{1}{x}\\right)$ (noting $n + m$ is the degree of $f$).",
+            "AG Hence $f$ is a palindromic polynomial."
+          ],
+          "examinerNotes": "Mentioning that the degree of $f(x) = p(x)q(x)$ is $n + m$ completes the 'if and only if' criterion cleanly."
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Determine",
+          "context": "Consider the palindromic polynomial $f(x) = x^4 + 2x^3 - x^2 + 2x + 1$.\n\nThis polynomial can be expressed in the form\n\n$$f(x) = (x^2 + ux + 1)(x^2 + vx + 1), \\quad \\text{where } u, v \\in \\mathbb{Z} \\text{ and } u < v.$$",
+          "prompt": "By forming and solving an appropriate system of equations in $u$ and $v$, determine the value of $u$ and the value of $v$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Expand the factored form",
+              "explanation": "Multiply out $(x^2 + ux + 1)(x^2 + vx + 1)$ and collect like powers of $x$.",
+              "math": "(x^2 + ux + 1)(x^2 + vx + 1) = x^4 + (u + v)x^3 + (uv + 2)x^2 + (u + v)x + 1",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Equate coefficients with $f(x) = x^4 + 2x^3 - x^2 + 2x + 1$",
+              "explanation": "Compare the coefficients of $x^3$ (or $x$) and $x^2$ to form a system of two equations in $u$ and $v$.",
+              "math": "u + v = 2 \\quad \\text{and} \\quad uv + 2 = -1 \\implies uv = -3",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Solve the system of equations",
+              "explanation": "Substitute $v = 2 - u$ into $uv = -3$ to form a quadratic equation in $u$.",
+              "math": "u(2 - u) = -3 \\implies u^2 - 2u - 3 = 0 \\implies (u - 3)(u + 1) = 0 \\implies u = -1 \\text{ or } u = 3",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Select the unique pair satisfying $u < v$",
+              "explanation": "Since $u < v$, choose $u = -1$ and $v = 3$, giving $f(x) = (x^2 - x + 1)(x^2 + 3x + 1)$.",
+              "math": "u = -1, \\quad v = 3",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to expand $(x^2 + ux + 1)(x^2 + vx + 1)$.",
+            "(A1) $x^4 + (u + v)x^3 + (uv + 2)x^2 + (u + v)x + 1$ (or uncollected form).",
+            "(M1) Equates coefficients to form a system of two equations in $u$ and $v$.",
+            "A1 $u + v = 2$ and $uv + 2 = -1$ (i.e. $uv = -3$).",
+            "(M1) Attempts to solve their system of two equations.",
+            "A1 $u = -1, v = 3$ (Award A0 if both $(u, v) = (-1, 3)$ and $(3, -1)$ are left as final answers without applying $u < v$)."
+          ],
+          "examinerNotes": "Do not forget the ordering condition $u < v$—leaving both $(-1, 3)$ and $(3, -1)$ loses the final A1 mark!"
+        },
+        {
+          "part": "(g)",
+          "commandTerm": "Find",
+          "context": "From part (f), $x^4 + 2x^3 - x^2 + 2x + 1 = (x^2 - x + 1)(x^2 + 3x + 1)$.",
+          "prompt": "Hence, find all the exact complex and purely real roots of $x^4 + 2x^3 - x^2 + 2x + 1 = 0$.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Solve the first quadratic factor $x^2 - x + 1 = 0$",
+              "explanation": "Apply the quadratic formula with $a = 1$, $b = -1$, $c = 1$. Since the discriminant is $-3 < 0$, this yields a complex conjugate pair.",
+              "math": "x = \\frac{1 \\pm \\sqrt{(-1)^2 - 4(1)(1)}}{2} = \\frac{1 \\pm \\sqrt{-3}}{2} = \\frac{1}{2} \\pm \\frac{\\sqrt{3}}{2}\\mathrm{i}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Solve the second quadratic factor $x^2 + 3x + 1 = 0$",
+              "explanation": "Apply the quadratic formula with $a = 1$, $b = 3$, $c = 1$. Since the discriminant is $5 > 0$, this yields two purely real roots.",
+              "math": "x = \\frac{-3 \\pm \\sqrt{3^2 - 4(1)(1)}}{2} = \\frac{-3 \\pm \\sqrt{5}}{2} = -\\frac{3}{2} \\pm \\frac{\\sqrt{5}}{2}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to solve at least one of the quadratic equations $x^2 - x + 1 = 0$ or $x^2 + 3x + 1 = 0$.",
+            "A1 $\\frac{1}{2} \\pm \\frac{\\sqrt{3}}{2}\\mathrm{i}$.",
+            "A1 $-\\frac{3}{2} \\pm \\frac{\\sqrt{5}}{2}$."
+          ],
+          "examinerNotes": "Notice each quadratic factor is itself palindromic, so both the complex pair and the real pair are reciprocal pairs!"
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Show that",
+          "context": "Consider the palindromic polynomial equation\n\n$$x^n + a_1 x^{n-1} + a_2 x^{n-2} + \\dots + a_2 x^2 + a_1 x + 1 = 0, \\quad \\text{where } n \\text{ is odd.}$$",
+          "prompt": "Show that $-1$ is always a root of this equation.",
+          "marks": 4,
+          "steps": [
+            {
+              "label": "Use the palindromic identity at $x = -1$",
+              "explanation": "Let $p(x) = x^n + a_1 x^{n-1} + \\dots + a_1 x + 1$. Since $p(x)$ is a palindromic polynomial of degree $n$, it satisfies $p(x) = x^n p\\left(\\frac{1}{x}\\right)$ for all $x \\neq 0$. Substitute $x = -1$.",
+              "math": "p(-1) = (-1)^n p\\left(\\frac{1}{-1}\\right) = (-1)^n p(-1)",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Apply the condition that $n$ is odd",
+              "explanation": "Since $n$ is odd, $(-1)^n = -1$.",
+              "math": "p(-1) = -p(-1) \\implies 2p(-1) = 0",
+              "markTag": "A1"
+            },
+            {
+              "label": "Conclude that $p(-1) = 0$",
+              "explanation": "Dividing by $2$ gives $p(-1) = 0$, proving that $x = -1$ is always a root.",
+              "math": "p(-1) = 0 \\implies -1 \\text{ is always a root}",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "Method 3 (shortest): (M1) Considers $p(x) = x^n p(1/x)$ with $x = -1$. A1 $p(-1) = (-1)^n p(-1)$. A1 $p(-1) = -p(-1)$ (since $n$ is odd). R1 Hence $p(-1) = 0$. AG Hence $-1$ is always a root.",
+            "Method 1 (direct substitution): (M1) Attempts to find $p(-1)$. (A1) $(-1)^n + a_1(-1)^{n-1} + a_2(-1)^{n-2} + \\dots + a_2(-1)^2 + a_1(-1) + 1$. A1 $= -1 + a_1 - a_2 + \\dots + a_2 - a_1 + 1$. R1 Since $n$ is odd, there are $n + 1$ (an even number of) terms, so symmetric pairs cancel giving $p(-1) = 0$. AG Hence $-1$ is always a root."
+          ],
+          "examinerNotes": "Using the identity $p(x) = x^n p(1/x)$ at $x = -1$ gives a remarkably clean 3-line proof; direct substitution also earns full marks as long as you explain why the even number of terms ($n + 1$) guarantees every term pairs off and cancels."
+        }
+      ]
+    }
+  ]
+}

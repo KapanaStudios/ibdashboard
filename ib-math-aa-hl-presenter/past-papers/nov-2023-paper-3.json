@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "classSlug": "math-aa-hl",
+  "topicCode": "P3",
+  "topicTitle": "Paper 3 (Investigation)",
+  "theme": "Past Exam Papers",
+  "section": "past-paper",
+  "paper": "paper3",
+  "source": "IB Mathematics: Analysis & Approaches HL — November 2023 Paper 3",
+  "questions": [
+    {
+      "id": "math-nov23-p3-q1",
+      "label": "Stationary Points and Real Roots of a Cubic Curve Family",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 24,
+      "source": "IB Math AA HL Paper 3 — November 2023 (Q1)",
+      "pdfUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2023%20Examination%20Session/November%202023%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL.pdf",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2023%20Examination%20Session/November%202023%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL_markscheme.pdf",
+      "subtopics": [
+        "Cubic functions",
+        "Stationary points",
+        "Second derivative test",
+        "Number of real roots",
+        "Algebraic inequalities and proof"
+      ],
+      "context": "This question asks you to explore some properties of the family of curves $y = x^3 + ax^2 + b$ where $x \\in \\mathbb{R}$ and $a, b$ are real parameters.\n\nConsider the family of curves $y = x^3 + ax^2 + b$ for $x \\in \\mathbb{R}$, where $a \\in \\mathbb{R}$, $a \\neq 0$ and $b \\in \\mathbb{R}$.",
+      "parts": [
+        {
+          "part": "(a)",
+          "commandTerm": "Find",
+          "context": "First consider the case where $a = 3$ and $b \\in \\mathbb{R}$.",
+          "prompt": "By systematically varying the value of $b$, or otherwise, find the two values of $b$ such that the curve $y = x^3 + 3x^2 + b$ has exactly two $x$-intercepts.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Locate the turning points of $y = x^3 + 3x^2 + b$",
+              "explanation": "A cubic curve has exactly two $x$-intercepts when one of its turning points lies directly on the $x$-axis. Differentiate $y = x^3 + 3x^2 + b$ (or inspect $y = x^3 + 3x^2$ on a GDC) to find the $x$-coordinates of the turning points.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 + 6x = 3x(x + 2) = 0 \\implies x = 0 \\text{ or } x = -2",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Set each turning point's $y$-coordinate to zero",
+              "explanation": "At $x = 0$, $y = b = 0$. At $x = -2$, $y = (-2)^3 + 3(-2)^2 + b = 4 + b = 0 \\implies b = -4$.",
+              "math": "b = -4, \\quad b = 0",
+              "markTag": "A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2023-paper-3/q1a-solution.svg",
+                  "alt": "Graphs of y = x^3 + 3x^2 (b = 0) and y = x^3 + 3x^2 - 4 (b = -4) showing each tangent to the x-axis",
+                  "caption": "Vertical translations of $y = x^3 + 3x^2 + b$ showing the two boundary cases $b = 0$ (local minimum on $x$-axis) and $b = -4$ (local maximum on $x$-axis)."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "(M1) Varies the value of $b$ with $a = 3$ (or differentiates / considers the $b = 0$ case).",
+            "A1 $b = -4, 0$."
+          ],
+          "examinerNotes": "Think geometrically: varying $b$ translates $y = x^3 + 3x^2$ vertically, and the curve has two $x$-intercepts precisely when a turning point touches the $x$-axis."
+        },
+        {
+          "part": "(b)(i)",
+          "commandTerm": "Write down",
+          "context": "Continuing with $a = 3$ and $b \\in \\mathbb{R}$:",
+          "prompt": "Write down the set of values of $b$ such that the curve $y = x^3 + 3x^2 + b$ has exactly one $x$-intercept.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify vertical shifts where both turning points lie on the same side of the $x$-axis",
+              "explanation": "Translating $y = x^3 + 3x^2$ upwards ($b > 0$) puts both turning points above the $x$-axis; translating downwards past $b = -4$ ($b < -4$) puts both turning points below the $x$-axis.",
+              "math": "b < -4 \\quad \\text{or} \\quad b > 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $b < -4$ or $b > 0$."
+          ],
+          "examinerNotes": "Use strict inequalities since $b = -4$ and $b = 0$ give two $x$-intercepts."
+        },
+        {
+          "part": "(b)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the set of values of $b$ such that the curve $y = x^3 + 3x^2 + b$ has exactly three $x$-intercepts.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Identify the interval between the two tangent values",
+              "explanation": "When $b$ lies strictly between $-4$ and $0$, the local maximum $(-2, 4 + b)$ is above the $x$-axis and the local minimum $(0, b)$ is below the $x$-axis, producing three distinct $x$-intercepts.",
+              "math": "-4 < b < 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $-4 < b < 0$."
+          ],
+          "examinerNotes": "Notice how parts (a), (b)(i), and (b)(ii) partition the entire real line $b \\in \\mathbb{R}$."
+        },
+        {
+          "part": "(c)(i)",
+          "commandTerm": "Write down",
+          "context": "Now consider the case where $a = -3$ and $b \\in \\mathbb{R}$.",
+          "prompt": "Write down the set of values of $b$ such that the curve $y = x^3 - 3x^2 + b$ has exactly two $x$-intercepts.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Find the turning-point heights for $y = x^3 - 3x^2 + b$",
+              "explanation": "Here $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 6x = 0$ at $x = 0$ (where $y = b$) and $x = 2$ (where $y = 8 - 12 + b = b - 4$). Setting each to zero gives $b = 0$ and $b = 4$.",
+              "math": "b = 0, \\quad b = 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $b = 0, 4$."
+          ],
+          "examinerNotes": "Replacing $a = 3$ with $a = -3$ reflects $x \\mapsto -x$ and $y \\mapsto -y$ on the $b=0$ curve, flipping the boundary interval from $[-4, 0]$ to $[0, 4]$."
+        },
+        {
+          "part": "(c)(ii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the set of values of $b$ such that the curve $y = x^3 - 3x^2 + b$ has exactly one $x$-intercept.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State the outer regions",
+              "explanation": "Both turning points lie below the $x$-axis when $b < 0$, and both lie above the $x$-axis when $b > 4$.",
+              "math": "b < 0 \\quad \\text{or} \\quad b > 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $b < 0$ or $b > 4$."
+          ],
+          "examinerNotes": "Check with a quick mental test: for $b = 5$, $y(0) = 5 > 0$ and $y(2) = 1 > 0$, confirming only one $x$-intercept."
+        },
+        {
+          "part": "(c)(iii)",
+          "commandTerm": "Write down",
+          "prompt": "Write down the set of values of $b$ such that the curve $y = x^3 - 3x^2 + b$ has exactly three $x$-intercepts.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "State the open interval between the two tangent values",
+              "explanation": "For $0 < b < 4$, the local maximum $(0, b)$ is above the $x$-axis and the local minimum $(2, b - 4)$ is below the $x$-axis.",
+              "math": "0 < b < 4",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $0 < b < 4$."
+          ],
+          "examinerNotes": "Make sure you write strict inequalities $0 < b < 4$."
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "State",
+          "context": "For the following parts of this question, consider the curve $y = x^3 + ax^2 + b$ for $a \\in \\mathbb{R}$, $a \\neq 0$ and $b \\in \\mathbb{R}$.",
+          "prompt": "Consider the case where the curve has exactly three $x$-intercepts. State whether each point of zero gradient is located above or below the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Relate the turning points to the $x$-axis",
+              "explanation": "A cubic curve with two stationary points crosses the $x$-axis three times if and only if its local maximum lies above the $x$-axis and its local minimum lies below the $x$-axis.",
+              "math": "\\text{One point of zero gradient is above the } x\\text{-axis (local maximum) and the other is below the } x\\text{-axis (local minimum).}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 One point of zero gradient is located on either side of the $x$-axis (i.e. one above and one below the $x$-axis)."
+          ],
+          "examinerNotes": "This geometric observation is the key stepping stone for the proof in part (h)."
+        },
+        {
+          "part": "(e)",
+          "commandTerm": "Show that",
+          "prompt": "Show that the curve has a point of zero gradient at $\\mathrm{P}(0, b)$ and a point of zero gradient at $\\mathrm{Q}\\left(-\\dfrac{2}{3}a,\\ \\dfrac{4}{27}a^3 + b\\right)$.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate $y = x^3 + ax^2 + b$ with respect to $x$",
+              "explanation": "Apply the power rule term by term, treating $a$ and $b$ as constants.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 + 2ax",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ for $x$",
+              "explanation": "Factor out $x$ and solve each factor equal to zero.",
+              "math": "x(3x + 2a) = 0 \\implies x = 0 \\quad \\text{or} \\quad x = -\\frac{2}{3}a",
+              "markTag": "M1A1"
+            },
+            {
+              "label": "Find the $y$-coordinate of $\\mathrm{P}$",
+              "explanation": "Substitute $x = 0$ into $y = x^3 + ax^2 + b$.",
+              "math": "x = 0 \\implies y = 0^3 + a(0)^2 + b = b \\implies \\mathrm{P}(0, b)",
+              "markTag": "AG"
+            },
+            {
+              "label": "Find the $y$-coordinate of $\\mathrm{Q}$",
+              "explanation": "Substitute $x = -\\frac{2}{3}a$ into $y = x^3 + ax^2 + b$ and combine the $a^3$ terms over a common denominator of $27$.",
+              "math": "y = \\left(-\\frac{2}{3}a\\right)^3 + a\\left(-\\frac{2}{3}a\\right)^2 + b = -\\frac{8}{27}a^3 + \\frac{4}{9}a^3 + b = -\\frac{8}{27}a^3 + \\frac{12}{27}a^3 + b = \\frac{4}{27}a^3 + b",
+              "markTag": "(M1)A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 + 2ax$.",
+            "M1 Attempts to solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ for $x$ (or substitutes $x=0$ and $x=-\\frac{2}{3}a$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$).",
+            "A1 $x = -\\frac{2}{3}a, 0$; when $x = 0$, $y = b$ so $\\mathrm{P}(0, b)$ is a point of zero gradient (AG).",
+            "(M1) Substitutes $x = -\\frac{2}{3}a$ into $y = x^3 + ax^2 + b$.",
+            "A1 $y = -\\frac{8}{27}a^3 + \\frac{4}{9}a^3 + b$ (or $-\\frac{8}{27}a^3 + \\frac{12}{27}a^3 + b$), giving $\\mathrm{Q}\\left(-\\frac{2}{3}a, \\frac{4}{27}a^3 + b\\right)$ (AG)."
+          ],
+          "examinerNotes": "Show the intermediate fraction $-\\frac{8}{27}a^3 + \\frac{4}{9}a^3 + b$ clearly before writing the given answer $\\frac{4}{27}a^3 + b$."
+        },
+        {
+          "part": "(f)(i)",
+          "commandTerm": "Find / Determine",
+          "context": "Consider the points $\\mathrm{P}(0, b)$ and $\\mathrm{Q}\\left(-\\dfrac{2}{3}a,\\ \\dfrac{4}{27}a^3 + b\\right)$ for $a > 0$ and $b > 0$.",
+          "prompt": "Find an expression for $\\dfrac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$ and hence determine whether each point is a local maximum or a local minimum.",
+          "marks": 3,
+          "steps": [
+            {
+              "label": "Compute the second derivative",
+              "explanation": "Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 + 2ax$ with respect to $x$.",
+              "math": "\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = 6x + 2a",
+              "markTag": "A1"
+            },
+            {
+              "label": "Classify $\\mathrm{P}(0, b)$ using the second derivative test",
+              "explanation": "Substitute $x = 0$ and use the given condition $a > 0$.",
+              "math": "\\left.\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}\\right|_{x=0} = 2a > 0 \\implies \\mathrm{P} \\text{ is a local minimum}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Classify $\\mathrm{Q}\\left(-\\frac{2}{3}a, \\frac{4}{27}a^3 + b\\right)$ using the second derivative test",
+              "explanation": "Substitute $x = -\\frac{2}{3}a$ and use $a > 0$.",
+              "math": "\\left.\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}\\right|_{x=-\\frac{2}{3}a} = 6\\left(-\\frac{2}{3}a\\right) + 2a = -2a < 0 \\implies \\mathrm{Q} \\text{ is a local maximum}",
+              "markTag": "R1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = 6x + 2a$.",
+            "R1 At $x = 0$, $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = 2a > 0$ (since $a > 0$), so $\\mathrm{P}$ is a local minimum.",
+            "R1 At $x = -\\frac{2}{3}a$, $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = -2a < 0$ (since $a > 0$), so $\\mathrm{Q}$ is a local maximum."
+          ],
+          "examinerNotes": "Always state the sign of $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$ explicitly (e.g., $2a > 0$ because $a > 0$) to earn the R1 marks."
+        },
+        {
+          "part": "(f)(ii)",
+          "commandTerm": "Determine",
+          "prompt": "Determine whether each point is located above or below the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Check the signs of the $y$-coordinates of $\\mathrm{P}$ and $\\mathrm{Q}$",
+              "explanation": "Since $a > 0$ and $b > 0$, we have $y_{\\mathrm{P}} = b > 0$ and $y_{\\mathrm{Q}} = \\frac{4}{27}a^3 + b > 0$.",
+              "math": "y_{\\mathrm{P}} = b > 0 \\quad \\text{and} \\quad y_{\\mathrm{Q}} = \\frac{4}{27}a^3 + b > 0 \\implies \\text{both } \\mathrm{P} \\text{ and } \\mathrm{Q} \\text{ are above the } x\\text{-axis}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\mathrm{P}$ and $\\mathrm{Q}$ are both above the $x$-axis."
+          ],
+          "examinerNotes": "When both turning points are above the $x$-axis, the cubic has only one real root."
+        },
+        {
+          "part": "(g)(i)",
+          "commandTerm": "State",
+          "context": "Consider the points $\\mathrm{P}(0, b)$ and $\\mathrm{Q}\\left(-\\dfrac{2}{3}a,\\ \\dfrac{4}{27}a^3 + b\\right)$ for $a < 0$ and $b > 0$.",
+          "prompt": "State whether $\\mathrm{P}$ is a local maximum or a local minimum and whether it is above or below the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Classify $\\mathrm{P}$ when $a < 0$ and $b > 0$",
+              "explanation": "At $x = 0$, $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = 2a < 0$ (since $a < 0$), so $\\mathrm{P}$ is a local maximum. Its $y$-coordinate is $b > 0$, so it lies above the $x$-axis.",
+              "math": "\\mathrm{P} \\text{ is a local maximum and is above the } x\\text{-axis}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\mathrm{P}$ is a local maximum and is above the $x$-axis."
+          ],
+          "examinerNotes": "Both facts ('local maximum' and 'above the $x$-axis') are required for the single A1 mark."
+        },
+        {
+          "part": "(g)(ii)",
+          "commandTerm": "State",
+          "prompt": "State the conditions on $a$ and $b$ that determine when $\\mathrm{Q}$ is below the $x$-axis.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Set the $y$-coordinate of $\\mathrm{Q}$ to be strictly negative",
+              "explanation": "Point $\\mathrm{Q}$ lies below the $x$-axis if and only if its $y$-coordinate is negative.",
+              "math": "\\frac{4}{27}a^3 + b < 0",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{4}{27}a^3 + b < 0$ (or equivalent, e.g. $\\frac{4}{27}a^3 < -b$ or $4a^3 + 27b < 0$)."
+          ],
+          "examinerNotes": "Since $a < 0$ and $b > 0$, this condition requires $a^3$ to be sufficiently negative that $\\frac{4}{27}a^3 + b < 0$."
+        },
+        {
+          "part": "(h)",
+          "commandTerm": "Prove",
+          "prompt": "Prove that if $4a^3 b + 27b^2 < 0$ then the curve, $y = x^3 + ax^2 + b$, has exactly three $x$-intercepts.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Factorise the given inequality in terms of the $y$-coordinates of $\\mathrm{P}$ and $\\mathrm{Q}$",
+              "explanation": "Factor out $27b$ from $4a^3 b + 27b^2 < 0$ to reveal the product $y_{\\mathrm{P}} \\cdot y_{\\mathrm{Q}}$.",
+              "math": "4a^3 b + 27b^2 < 0 \\implies 27b\\left(\\frac{4}{27}a^3 + b\\right) < 0 \\implies b\\left(\\frac{4}{27}a^3 + b\\right) < 0",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Deduce that the two factors have opposite signs",
+              "explanation": "A product of two real numbers is strictly negative if and only if one factor is positive and the other is negative.",
+              "math": "\\left(b > 0 \\text{ and } \\frac{4}{27}a^3 + b < 0\\right) \\quad \\text{or} \\quad \\left(b < 0 \\text{ and } \\frac{4}{27}a^3 + b > 0\\right)",
+              "markTag": "A1"
+            },
+            {
+              "label": "Relate opposite signs to the positions of $\\mathrm{P}$ and $\\mathrm{Q}$",
+              "explanation": "Since $y_{\\mathrm{P}} = b$ and $y_{\\mathrm{Q}} = \\frac{4}{27}a^3 + b$ have opposite signs, one point of zero gradient lies strictly above the $x$-axis and the other lies strictly below the $x$-axis.",
+              "math": "y_{\\mathrm{P}} \\cdot y_{\\mathrm{Q}} < 0 \\implies \\mathrm{P} \\text{ and } \\mathrm{Q} \\text{ lie on opposite sides of the } x\\text{-axis}",
+              "markTag": "R1"
+            },
+            {
+              "label": "Conclude that the cubic has exactly three $x$-intercepts",
+              "explanation": "Because $y = x^3 + ax^2 + b$ is a continuous cubic with $\\lim_{x \\to -\\infty} y = -\\infty$ and $\\lim_{x \\to \\infty} y = +\\infty$, having its two stationary points on opposite sides of the $x$-axis implies it crosses the $x$-axis exactly three times (from part (d)).",
+              "math": "\\text{Therefore, } y = x^3 + ax^2 + b \\text{ has exactly three } x\\text{-intercepts.}",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to factorise $4a^3 b + 27b^2 < 0$.",
+            "A1 $27b\\left(\\frac{4}{27}a^3 + b\\right) < 0$ or $b(4a^3 + 27b) < 0$.",
+            "A1 States both cases: $b > 0$ and $\\frac{4}{27}a^3 + b < 0$, OR $b < 0$ and $\\frac{4}{27}a^3 + b > 0$ (or states that exactly one of $b$ and $\\frac{4}{27}a^3 + b$ is negative).",
+            "R1 Explains that when $b$ and $\\frac{4}{27}a^3 + b$ have opposite signs, $\\mathrm{P}$ and $\\mathrm{Q}$ are located on opposite sides of the $x$-axis.",
+            "R1 Connects this to the curve having exactly three $x$-intercepts.",
+            "AG Hence if $4a^3 b + 27b^2 < 0$, then $y = x^3 + ax^2 + b$ has exactly three $x$-intercepts."
+          ],
+          "examinerNotes": "Work forwards from the hypothesis $4a^3 b + 27b^2 < 0$ to the conclusion—proving the converse (starting from three $x$-intercepts) is capped at 3 out of 5 marks!"
+        }
+      ]
+    },
+    {
+      "id": "math-nov23-p3-q2",
+      "label": "Orthogonal and Isogonal Families of Curves",
+      "difficulty": "hard",
+      "questionType": "structured",
+      "paper": "paper3",
+      "section": "past-paper",
+      "totalMarks": 31,
+      "source": "IB Math AA HL Paper 3 — November 2023 (Q2)",
+      "pdfUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2023%20Examination%20Session/November%202023%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL.pdf",
+      "markschemeUrl": "https://ibdocs.re/p/IB%20PAST%20PAPERS%20-%20YEAR/2023%20Examination%20Session/November%202023%20Examination%20Session/Mathematics/Mathematics_analysis_and_approaches_paper_3_HL_markscheme.pdf",
+      "subtopics": [
+        "Orthogonal trajectories",
+        "Separable differential equations",
+        "Implicit differentiation",
+        "Curve sketching",
+        "Homogeneous differential equations",
+        "Limits of trigonometric functions"
+      ],
+      "context": "This question begins by asking you to examine families of curves that intersect every member of another family of curves at right-angles. You will then examine a family of curves that intersects every member of another family of curves at an acute angle, $\\alpha$.",
+      "parts": [
+        {
+          "part": "(a)(i)",
+          "commandTerm": "Write down",
+          "context": "Consider a family of straight lines, $L$, with equation $y = mx$, where $m$ is a parameter. Each member of $L$ intersects every member of a family of curves, $C$, at right-angles.\n\nNote: In parts (a)(i), (a)(ii) and (a)(iii), you are not required to consider the case where $x = 0$.",
+          "prompt": "Write down an expression for the gradient of $L$ in terms of $x$ and $y$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Express the gradient $m$ in terms of $x$ and $y$",
+              "explanation": "Since $y = mx$ has gradient $m$, solving for $m$ (for $x \\neq 0$) gives the gradient in terms of $x$ and $y$.",
+              "math": "m = \\frac{y}{x}",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{y}{x}$."
+          ],
+          "examinerNotes": "Eliminating the parameter $m$ is the standard first step when finding orthogonal trajectories."
+        },
+        {
+          "part": "(a)(ii)",
+          "commandTerm": "Show that",
+          "prompt": "Hence show that the gradient of $C$ is given by $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = -\\dfrac{x}{y}$.",
+          "marks": 1,
+          "steps": [
+            {
+              "label": "Use the perpendicular gradient condition",
+              "explanation": "Since each curve in $C$ intersects $L$ at right-angles, the product of their gradients is $-1$, so the gradient of $C$ is the negative reciprocal of $\\frac{y}{x}$.",
+              "math": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{1}{\\left(\\frac{y}{x}\\right)} = -\\frac{x}{y}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{1}{y/x}$ (or states negative reciprocal of $\\frac{y}{x}$, or $\\frac{y}{x} \\times \\frac{\\mathrm{d}y}{\\mathrm{d}x} = -1$).",
+            "AG So $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{x}{y}$."
+          ],
+          "examinerNotes": "Show the negative reciprocal step $-\\frac{1}{y/x}$ explicitly before writing the given answer."
+        },
+        {
+          "part": "(a)(iii)",
+          "commandTerm": "Show that",
+          "prompt": "By solving the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = -\\dfrac{x}{y}$, show that the family of curves, $C$, has equation $x^2 + y^2 = k$ where $k$ is a parameter.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Separate variables",
+              "explanation": "Multiply both sides by $y\\,\\mathrm{d}x$ and integrate both sides.",
+              "math": "\\int y\\,\\mathrm{d}y = -\\int x\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Integrate and include the constant of integration",
+              "explanation": "Integrate using the power rule and include an arbitrary constant $c$.",
+              "math": "\\frac{y^2}{2} = -\\frac{x^2}{2} + c",
+              "markTag": "A1"
+            },
+            {
+              "label": "Rearrange into the circle family form",
+              "explanation": "Move $-\\frac{x^2}{2}$ to the left-hand side and multiply through by $2$, setting $k = 2c$.",
+              "math": "x^2 + y^2 = 2c \\implies x^2 + y^2 = k \\quad (\\text{where } k = 2c)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts to separate variables: $\\int y\\,\\mathrm{d}y = -\\int x\\,\\mathrm{d}x$ (or $y\\,\\mathrm{d}y = -x\\,\\mathrm{d}x$).",
+            "A1 $\\frac{y^2}{2} = -\\frac{x^2}{2} + c$ (must include constant of integration; award A0 if omitted).",
+            "AG $x^2 + y^2 = k$ (where $k = 2c$)."
+          ],
+          "examinerNotes": "Never forget the $+c$ immediately upon integrating—omitting it costs the A1 mark even in a 'Show that' question!"
+        },
+        {
+          "part": "(b)",
+          "commandTerm": "Sketch",
+          "context": "A family of curves has equation $y^2 = 4a^2 - 4ax$ where $a$ is a positive real parameter.\n\nA second family of curves has equation $y^2 = 4b^2 + 4bx$ where $b$ is a positive real parameter.\n\nConsider the case where $a = 2$ and $b = 1$.",
+          "prompt": "On the same set of axes, sketch the curves $y^2 = 16 - 8x$ and $y^2 = 4 + 4x$. On your sketch, clearly label each curve and any $x$-intercepts.\n\nNote: You are not required to find the coordinates of any points of intersection of the two curves.",
+          "marks": 3,
+          "drawCanvas": {
+            "mode": "graph",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xMin": -4,
+            "xMax": 6,
+            "xStep": 1,
+            "yMin": -5,
+            "yMax": 5,
+            "yStep": 1
+          },
+          "steps": [
+            {
+              "label": "Identify the vertices ($x$-intercepts) and orientation of each parabola",
+              "explanation": "Both equations define horizontal parabolas symmetric about the $x$-axis.\n- For $y^2 = 16 - 8x$: setting $y = 0$ gives $x = 2$, and since $16 - 8x \\ge 0 \\implies x \\le 2$, the parabola opens to the left with $y$-intercepts $(0, \\pm 4)$.\n- For $y^2 = 4 + 4x$: setting $y = 0$ gives $x = -1$, and since $4 + 4x \\ge 0 \\implies x \\ge -1$, the parabola opens to the right with $y$-intercepts $(0, \\pm 2)$.",
+              "math": "y^2 = 16 - 8x: \\text{ vertex } (2, 0),\\ \\text{opens left}; \\qquad y^2 = 4 + 4x: \\text{ vertex } (-1, 0),\\ \\text{opens right}",
+              "markTag": "A1"
+            },
+            {
+              "label": "Sketch both curves on the same axes",
+              "explanation": "Draw both horizontal parabolas symmetric about the $x$-axis, intersecting in the first and fourth quadrants (at $x = 1, y = \\pm 2\\sqrt{2}$), and clearly label each curve and the $x$-intercepts $-1$ and $2$.",
+              "markTag": "A1A1",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "past-papers/assets/nov-2023-paper-3/q2b-answer.svg",
+                  "alt": "Sketch of y^2 = 16 - 8x opening left from x-intercept 2 and y^2 = 4 + 4x opening right from x-intercept -1, intersecting in quadrants 1 and 4",
+                  "caption": "Answer key sketch of $y^2 = 16 - 8x$ ($x$-intercept $2$) and $y^2 = 4 + 4x$ ($x$-intercept $-1$), intersecting orthogonally in quadrants I and IV."
+                }
+              ]
+            }
+          ],
+          "markscheme": [
+            "A1A1 Two parabolic-shaped curves with approximately correct shape and position (e.g. symmetric about the $x$-axis with two intersection points in the first and fourth quadrants).",
+            "A1 Correct $x$-intercepts $-1$ and $2$ clearly labelled."
+          ],
+          "examinerNotes": "Make sure the intersections lie to the right of the $y$-axis (in Q1 and Q4), since at $x = 0$, $y^2 = 16 - 8x$ has $y = \\pm 4$ which is wider than $y^2 = 4 + 4x$ ($y = \\pm 2$)."
+        },
+        {
+          "part": "(c)",
+          "commandTerm": "Show that",
+          "context": "Continuing with the two families $y^2 = 4a^2 - 4ax$ ($a > 0$) and $y^2 = 4b^2 + 4bx$ ($b > 0$):",
+          "prompt": "By solving $y^2 = 4a^2 - 4ax$ and $y^2 = 4b^2 + 4bx$ simultaneously, show that these curves intersect at the points $\\mathrm{M}\\left(a - b,\\ 2\\sqrt{ab}\\right)$ and $\\mathrm{N}\\left(a - b,\\ -2\\sqrt{ab}\\right)$.",
+          "marks": 6,
+          "steps": [
+            {
+              "label": "Eliminate $y^2$ and group terms",
+              "explanation": "Equate the two expressions for $y^2$ and collect constant terms on one side and $x$ terms on the other.",
+              "math": "4a^2 - 4ax = 4b^2 + 4bx \\implies 4a^2 - 4b^2 = 4ax + 4bx \\implies a^2 - b^2 = (a + b)x",
+              "markTag": "A1"
+            },
+            {
+              "label": "Factorise using the difference of two squares",
+              "explanation": "Factorise $a^2 - b^2 = (a + b)(a - b)$.",
+              "math": "(a + b)(a - b) = (a + b)x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Justify dividing by $a + b$ and solve for $x$",
+              "explanation": "Since $a > 0$ and $b > 0$, we have $a + b > 0$ (in particular $a + b \\neq 0$), so we may divide both sides by $a + b$.",
+              "math": "a + b > 0 \\implies x = a - b",
+              "markTag": "R1A1"
+            },
+            {
+              "label": "Substitute $x = a - b$ to find $y$",
+              "explanation": "Substitute $x = a - b$ into $y^2 = 4a^2 - 4ax$ (or $y^2 = 4b^2 + 4bx$) and simplify.",
+              "math": "y^2 = 4a^2 - 4a(a - b) = 4a^2 - 4a^2 + 4ab = 4ab \\implies y = \\pm 2\\sqrt{ab}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "State both intersection points",
+              "explanation": "Combine $x = a - b$ with $y = \\pm 2\\sqrt{ab}$ to obtain $\\mathrm{M}$ and $\\mathrm{N}$.",
+              "math": "\\mathrm{M}\\left(a - b,\\ 2\\sqrt{ab}\\right) \\quad \\text{and} \\quad \\mathrm{N}\\left(a - b,\\ -2\\sqrt{ab}\\right)",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "A1 $4a^2 - 4b^2 = 4ax + 4bx$ (or $a^2 - b^2 = ax + bx$).",
+            "(M1) Attempts to factorise: $(a + b)(a - b) = (a + b)x$.",
+            "R1 Recognises $a + b > 0$ (since $a > 0, b > 0$), allowing division by $a + b$.",
+            "A1 $x = a - b$ (only awarded if difference of two squares was used).",
+            "(M1) Substitutes $x = a - b$ into either curve equation.",
+            "A1 $y^2 = 4ab \\implies y = \\pm 2\\sqrt{ab}$, giving $\\mathrm{M}(a-b, 2\\sqrt{ab})$ and $\\mathrm{N}(a-b, -2\\sqrt{ab})$ (AG)."
+          ],
+          "examinerNotes": "Always state explicitly why you can divide by $(a + b)$—noting $a + b > 0$ earns the dedicated R1 reasoning mark!"
+        },
+        {
+          "part": "(d)",
+          "commandTerm": "Show that",
+          "prompt": "At point $\\mathrm{M}$, show that the curves $y^2 = 4a^2 - 4ax$ and $y^2 = 4b^2 + 4bx$ intersect at right-angles.",
+          "marks": 5,
+          "steps": [
+            {
+              "label": "Differentiate both curve equations implicitly with respect to $x$",
+              "explanation": "Use implicit differentiation $\\frac{\\mathrm{d}}{\\mathrm{d}x}(y^2) = 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ on each equation.",
+              "math": "2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -4a \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{2a}{y}; \\qquad 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4b \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2b}{y}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Evaluate both gradients at $\\mathrm{M}\\left(a - b,\\ 2\\sqrt{ab}\\right)$",
+              "explanation": "Substitute $y = 2\\sqrt{ab}$ into each derivative expression.",
+              "math": "m_1 = -\\frac{2a}{2\\sqrt{ab}} = -\\frac{a}{\\sqrt{ab}} = -\\sqrt{\\frac{a}{b}}, \\qquad m_2 = \\frac{2b}{2\\sqrt{ab}} = \\frac{b}{\\sqrt{ab}} = \\sqrt{\\frac{b}{a}}",
+              "markTag": "(M1)A1"
+            },
+            {
+              "label": "Compute the product of the two gradients",
+              "explanation": "Multiply $m_1$ and $m_2$ to verify that the tangents are perpendicular.",
+              "math": "m_1 m_2 = \\left(-\\sqrt{\\frac{a}{b}}\\right)\\left(\\sqrt{\\frac{b}{a}}\\right) = -1 \\implies \\text{the curves intersect at right-angles at } \\mathrm{M}",
+              "markTag": "A1 AG"
+            }
+          ],
+          "markscheme": [
+            "(M1) Attempts implicit differentiation on either curve (or chain rule on $y = \\sqrt{4a^2 - 4ax}$ / $y = \\sqrt{4b^2 + 4bx}$).",
+            "A1 Both derivatives correct: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{4a}{2y}$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4b}{2y}$ (or equivalent).",
+            "(M1) Substitutes $y = 2\\sqrt{ab}$ into either derivative.",
+            "A1 Both gradients at $\\mathrm{M}$: $-\\sqrt{\\frac{a}{b}}$ and $\\sqrt{\\frac{b}{a}}$ (or $-\\frac{a}{\\sqrt{ab}}$ and $\\frac{b}{\\sqrt{ab}}$).",
+            "A1 Shows $-\\sqrt{\\frac{a}{b}} \\times \\sqrt{\\frac{b}{a}} = -1$ (or states product of gradients is $-1$).",
+            "AG So at point $\\mathrm{M}$, the curves intersect at right-angles."
+          ],
+          "examinerNotes": "Implicit differentiation is much faster and cleaner than differentiating $y = \\sqrt{4a^2 - 4ax}$ with the chain rule."
+        },
+        {
+          "part": "(e)(i)",
+          "commandTerm": "Show that",
+          "context": "Consider two families of curves, $F$ and $G$. The gradient of $F$ is denoted by $f(x, y)$ and the gradient of $G$ is denoted by $g(x, y)$. Each member of $F$ intersects every member of $G$ at an acute angle, $\\alpha$.\n\nIt can be shown that\n\n$$g(x, y) = \\frac{f(x, y) + \\tan\\alpha}{1 - f(x, y)\\tan\\alpha}.$$\n\nIn part (e), consider the specific case where $f(x, y) = -\\dfrac{x}{y}$, for $x \\neq 0$, $y \\neq 0$ and $\\alpha = \\dfrac{\\pi}{4}$.",
+          "prompt": "Show that $g(x, y) = \\dfrac{y - x}{y + x}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Substitute $f(x, y) = -\\frac{x}{y}$ and $\\alpha = \\frac{\\pi}{4}$",
+              "explanation": "Use the exact trigonometric value $\\tan\\frac{\\pi}{4} = 1$.",
+              "math": "g(x, y) = \\frac{-\\frac{x}{y} + \\tan\\frac{\\pi}{4}}{1 - \\left(-\\frac{x}{y}\\right)\\tan\\frac{\\pi}{4}} = \\frac{-\\frac{x}{y} + 1}{1 + \\frac{x}{y}}",
+              "markTag": "(A1)A1"
+            },
+            {
+              "label": "Clear the denominator $y$",
+              "explanation": "Multiply numerator and denominator by $y$ ($y \\neq 0$).",
+              "math": "g(x, y) = \\frac{-x + y}{y + x} = \\frac{y - x}{y + x}",
+              "markTag": "AG"
+            }
+          ],
+          "markscheme": [
+            "(A1) Substitutes $f(x, y) = -\\frac{x}{y}$ and $\\alpha = \\frac{\\pi}{4}$ into $g(x, y)$.",
+            "A1 Simplifies to $\\frac{-\\frac{x}{y} + 1}{1 + \\frac{x}{y}}$ (or $\\frac{\\frac{-x+y}{y}}{\\frac{y+x}{y}}$).",
+            "AG So $g(x, y) = \\frac{y - x}{y + x}$."
+          ],
+          "examinerNotes": "Watch the double negative in the denominator: $1 - \\left(-\\frac{x}{y}\\right)(1) = 1 + \\frac{x}{y}$."
+        },
+        {
+          "part": "(e)(ii)",
+          "commandTerm": "Find",
+          "prompt": "Hence, by solving the homogeneous differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{y - x}{y + x}$, find a general equation that represents this family of curves, $G$. Give your answer in the form $h(x, y) = d$ where $d$ is a parameter.",
+          "marks": 9,
+          "steps": [
+            {
+              "label": "Introduce the homogeneous substitution $y = vx$",
+              "explanation": "Differentiate $y = vx$ with respect to $x$ using the product rule.",
+              "math": "y = vx \\implies \\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Substitute into the differential equation and simplify the right-hand side",
+              "explanation": "Replace $y$ with $vx$ and cancel $x$ ($x \\neq 0$).",
+              "math": "v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\frac{vx - x}{vx + x} = \\frac{v - 1}{v + 1}",
+              "markTag": "(A1)"
+            },
+            {
+              "label": "Isolate $x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ as a single fraction in $v$",
+              "explanation": "Subtract $v$ from both sides and combine over the common denominator $v + 1$.",
+              "math": "x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\frac{v - 1}{v + 1} - v = \\frac{v - 1 - v(v + 1)}{v + 1} = -\\frac{v^2 + 1}{v + 1}",
+              "markTag": "(M1)(A1)"
+            },
+            {
+              "label": "Separate variables $v$ and $x$",
+              "explanation": "Group all $v$ terms on the left and all $x$ terms on the right.",
+              "math": "\\int \\frac{v + 1}{v^2 + 1}\\,\\mathrm{d}v = -\\int \\frac{1}{x}\\,\\mathrm{d}x",
+              "markTag": "(M1)"
+            },
+            {
+              "label": "Split the left-hand integral and integrate both sides",
+              "explanation": "Write $\\frac{v + 1}{v^2 + 1} = \\frac{v}{v^2 + 1} + \\frac{1}{v^2 + 1}$. Use $\\int \\frac{f'(v)}{f(v)}\\,\\mathrm{d}v = \\ln|f(v)|$ and the Data Booklet standard integral $\\int \\frac{1}{v^2 + 1}\\,\\mathrm{d}v = \\arctan v$.",
+              "math": "\\frac{1}{2}\\ln(v^2 + 1) + \\arctan v = -\\ln|x| + d",
+              "markTag": "A1A1"
+            },
+            {
+              "label": "Substitute back $v = \\frac{y}{x}$ and simplify into $h(x, y) = d$",
+              "explanation": "Move $-\\ln|x|$ to the left-hand side and combine the logarithm terms: $\\frac{1}{2}\\ln\\left(\\frac{y^2}{x^2} + 1\\right) + \\ln|x| = \\frac{1}{2}\\ln\\left(\\frac{y^2 + x^2}{x^2} \\cdot x^2\\right) = \\frac{1}{2}\\ln(x^2 + y^2)$.",
+              "math": "\\frac{1}{2}\\ln\\left(\\frac{y^2}{x^2} + 1\\right) + \\arctan\\left(\\frac{y}{x}\\right) + \\ln|x| = d \\iff \\frac{1}{2}\\ln(x^2 + y^2) + \\arctan\\left(\\frac{y}{x}\\right) = d",
+              "markTag": "A1"
+            }
+          ],
+          "markscheme": [
+            "(M1) Uses substitution $y = vx$.",
+            "(A1) $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+            "(A1) $v + x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\frac{v - 1}{v + 1}$.",
+            "(M1) Attempts to express $x\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ as a single fraction in $v$.",
+            "(A1) $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = -\\frac{v^2 + 1}{v + 1}$ (or equivalent).",
+            "(M1) Attempts to separate variables: $\\int \\frac{v + 1}{v^2 + 1}\\,\\mathrm{d}v = -\\int \\frac{1}{x}\\,\\mathrm{d}x$.",
+            "A1A1 $\\frac{1}{2}\\ln(v^2 + 1) + \\arctan v = -\\ln|x| + d$ (or equivalent).",
+            "A1 $\\frac{1}{2}\\ln\\left(\\frac{y^2}{x^2} + 1\\right) + \\arctan\\frac{y}{x} + \\ln|x| = d$ (or simplified $\\frac{1}{2}\\ln(x^2 + y^2) + \\arctan\\frac{y}{x} = d$)."
+          ],
+          "examinerNotes": "Splitting $\\frac{v + 1}{v^2 + 1}$ into $\\frac{v}{v^2 + 1} + \\frac{1}{v^2 + 1}$ is the classic IB AA HL technique. Geometrically, in polar coordinates $(r, \\theta)$, this family is $\\ln r + \\theta = d$, i.e. logarithmic spirals $r = A\\mathrm{e}^{-\\theta}$ intersecting every circle at $45^\\circ$!"
+        },
+        {
+          "part": "(f)",
+          "commandTerm": "Show that",
+          "context": "Returning to the general formula $g(x, y) = \\dfrac{f(x, y) + \\tan\\alpha}{1 - f(x, y)\\tan\\alpha}$:",
+          "prompt": "By considering $\\lim_{\\alpha \\to \\frac{\\pi}{2}} \\tan\\alpha$, show that, for all finite $f(x, y)$, $\\lim_{\\alpha \\to \\frac{\\pi}{2}} g(x, y) = -\\dfrac{1}{f(x, y)}$.",
+          "marks": 2,
+          "steps": [
+            {
+              "label": "Divide numerator and denominator by $\\tan\\alpha$",
+              "explanation": "To avoid the indeterminate form $\\frac{\\infty}{-\\infty}$, divide every term in the numerator and denominator by $\\tan\\alpha$.",
+              "math": "g(x, y) = \\frac{\\dfrac{f(x, y)}{\\tan\\alpha} + 1}{\\dfrac{1}{\\tan\\alpha} - f(x, y)}",
+              "markTag": "M1"
+            },
+            {
+              "label": "Take the limit as $\\alpha \\to \\frac{\\pi}{2}$",
+              "explanation": "As $\\alpha \\to \\frac{\\pi}{2}$, $|\\tan\\alpha| \\to \\infty$, so $\\frac{1}{\\tan\\alpha} \\to 0$. Since $f(x, y)$ is finite, $\\frac{f(x, y)}{\\tan\\alpha} \\to 0$ as well.",
+              "math": "\\lim_{\\alpha \\to \\frac{\\pi}{2}} g(x, y) = \\frac{0 + 1}{0 - f(x, y)} = -\\frac{1}{f(x, y)}",
+              "markTag": "R1 AG"
+            }
+          ],
+          "markscheme": [
+            "M1 Divides numerator and denominator by $\\tan\\alpha$: $g(x, y) = \\frac{\\frac{1}{\\tan\\alpha}f(x,y) + 1}{\\frac{1}{\\tan\\alpha} - f(x,y)}$ (or rewrites $\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}$ to get $\\frac{\\cos\\alpha\\,f(x,y) + \\sin\\alpha}{\\cos\\alpha - \\sin\\alpha\\,f(x,y)}$).",
+            "R1 States that as $\\alpha \\to \\frac{\\pi}{2}$, $\\frac{1}{\\tan\\alpha} \\to 0$ (or $\\tan\\alpha \\to \\infty$), giving $\\frac{0 + 1}{0 - f(x, y)}$ (dependent on M1).",
+            "AG $\\lim_{\\alpha \\to \\frac{\\pi}{2}} g(x, y) = -\\frac{1}{f(x, y)}$."
+          ],
+          "examinerNotes": "This recovers the perpendicular gradient rule $g(x, y) = -\\frac{1}{f(x, y)}$ as the limiting case $\\alpha \\to \\frac{\\pi}{2}$, unifying both halves of the Paper 3 investigation!"
+        }
+      ]
+    }
+  ]
+}
